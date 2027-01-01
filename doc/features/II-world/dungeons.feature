@@ -1529,6 +1529,16 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14322 @P2 @requirement
+  Scenario: A great place has a map from far over it, by which one finds the way
+    Wanted: "the freeform map as a city overview" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-716)
+    How: drawn from the same large grid as its wards: plain blocks in rows, with walls, gates, water, bridges, great roofs and spires standing
+      out. Acceptance: every gate and bridge on it is come to on foot; a press on a part goes down into it; whoever has not seen it before
+      finds the castle, the market and a way out of the city within ten seconds; a stately house with its park, farms and hills is
+      made by the same rule
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14315 @P1 @requirement
   Scenario: The gatehouse is two great towers and a bridge over the road, out of doors
     Wanted: "I imagined that being much larger (and honestly mostly outdoors, ie part of the castle exterior too)" | the owner, 1 January

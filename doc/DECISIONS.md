@@ -6455,3 +6455,21 @@ Trade-off: streets that wind with the land are given up for levels that are plai
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-685, DR-703. Changes DR-713: its city plan and its table;
 the open gate, the gatehouse and the air stand. Rows: OR-14312 to OR-14316, OR-14321.
+
+### DR-716 · The free-form drawing is kept as the map of a place from far over it · 2027-01-01 · active
+The owner, 1 January: "I do kind of like the freeform map as a city overview (ie equivalent of terrain/area map for the city-as-POI and could be
+useful for nav"; "I'd like to see city walls, simpler structures, and ideally whether it could generate maps of other kinds of POIs like the
+stately manor with rolling hills and vast estates". The lead's calls now, which can be taken back:
+
+- **Two scales, one record.** The map is drawn from the same large grid and its cells that the wards are made from. It shows no street, wall or
+  bridge that cannot be walked to, and nothing is walked in it: a press on a part of it goes down into that part.
+- **It is a map and not a model.** A house is a plain block with its roof, grouped in rows; walls and gates, the water, bridges, great roofs and
+  spires are what one finds the way by, and are drawn larger than the rest.
+- **It is for any place with land about it.** A city is the first. A stately house is the second: its park, drives, lake, farms and woods over
+  rolling hills.
+- **After the levels.** A ward that can be walked comes first, since the map is a map of that.
+
+Trade-off: two ways of drawing are kept, for two things seen from two distances. They share their roofs, stuffs, light and air.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Changes DR-715, where the free-form drawing was not to land. Rows:
+OR-14314, OR-14322.
