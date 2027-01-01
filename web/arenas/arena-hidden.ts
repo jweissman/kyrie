@@ -1,4 +1,5 @@
 import type { Point, StructureMass } from 'kyr-cartographer';
+import { Extent } from '../built/extent';
 import { ArenaEye } from './arena-eye';
 
 // How much of something is to be seen, from 1, all of it, to 0; and how long it has been since it hid anybody.
@@ -21,8 +22,9 @@ export class ArenaHidden {
   private readonly thin = new Map<number, Thinned>();
   constructor(masses: readonly StructureMass[], private readonly up: number) {
     this.all = masses.map(mass => {
-      const [xs, ys] = [0, 1].map(i => mass.outline.map(p => p[i]!)) as [number[], number[]];
-      return { mass, box: [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)] };
+      const [left, right] = Extent.of(mass.outline.map(p => p[0]));
+      const [top, bottom] = Extent.of(mass.outline.map(p => p[1]));
+      return { mass, box: [left, top, right, bottom] };
     });
   }
   // How much of each that is less than whole is left, so many milliseconds on. by: whoever is not to be hidden.

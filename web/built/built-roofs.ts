@@ -1,3 +1,4 @@
+import { Extent } from './extent';
 import type { BuiltMass } from './built-types';
 import type { Point } from 'kyr-cartographer';
 import type { Faces, How, U, V } from './built-mesh';
@@ -92,7 +93,7 @@ export class BuiltRoofs {
     const { a, b } = longest, turn = along === undefined ? Math.atan2(b[1] - a[1], b[0] - a[0]) : along * 2 * Math.PI;
     const across = [-Math.sin(turn), Math.cos(turn)] as const;
     const off = outline.map(p => p[0] * across[0] + p[1] * across[1]);
-    const [least, most] = [Math.min(...off), Math.max(...off)];
+    const [least, most] = Extent.of(off);
     return { across, middle: (least + most) / 2, half: (most - least) / 2 };
   }
   // How far out a place is, from a line across a way.

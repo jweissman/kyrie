@@ -1,3 +1,4 @@
+import { Extent } from './extent';
 import type { How, U, V } from './built-mesh';
 import { BuiltStuffs } from './built-stuffs';
 import { PlainWall } from './plain-wall';
@@ -21,7 +22,7 @@ export class PlainFaces {
     this.all.push({ line: points, way, ink: PlainFaces.lit(PlainFaces.ink(stuff, own), way),
       panes: wall ? PlainFaces.panes(on, how, own, at) : [], beams: wall && stuff === 'timber' ? PlainFaces.beams(on, how, at) : [] });
   }
-  private static reach(on: readonly U[]): U { const up = on.map(p => p[1]); return [Math.min(...up), Math.max(...up)]; }
+  private static reach(on: readonly U[]): U { return Extent.of(on.map(p => p[1])); }
   // The same windows, and the same of them lit, as the card has (built-surface, windowed).
   private static panes(on: readonly U[], { windows = 0, storeys = 1, size }: How, own: number,
     at: PlainWall): PlainFace['panes'] {
