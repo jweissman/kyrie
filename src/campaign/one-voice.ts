@@ -13,9 +13,9 @@ import type { Hears, Host, Telling } from './one-story';
 // Up from the crypt with the founder's tub, a company had been told by the shrine-keeper, in the one breath, of a party
 // gone in for a king's horn, of the bed there was for it, since it had left the founder his bracers, and of the seed he
 // lent every farm.
-// What answers an act done where they are is that act's own; nor does a question put wait here (OneStory), nor what the
-// clock has a part in, nor a warning of who lies in wait, nor anything done to the company; and what one story has them
-// say is one thing, as its author wrote it.
+// What answers an act done where they are is that act's own; nor does a question put wait here (OneStory), nor what
+// they have called the company over to hear, nor what the clock has a part in, nor a warning of who lies in wait, nor
+// anything done to the company; and what one story has them say is one thing, as its author wrote it.
 export class OneVoice {
   private static readonly clock: ReadonlySet<string> = new Set(EngineOwned.clock);
   constructor(private readonly before: World, private readonly act?: Operator) {}
@@ -67,13 +67,23 @@ export class OneVoice {
   // Somebody's word that the act is not what brings out: said as the company comes in, or held before it.
   private unasked({ world, playerActor }: Host, { rule, binding, effects }: Telling): boolean {
     return !!rule.say && !(rule.upkeep || rule.late || rule.again) && !PutQuestions.putBy(rule)
-      && !Happenings.rouses(effects, playerActor) && !effects.some(c => c.call.name === 'forewarned')
-      && !Reads.names(world.module, [rule.when]).some(n => OneVoice.clock.has(n))
-      && (this.came(world, playerActor) || this.before.test(rule.when, binding));
+      && !OneVoice.called(rule) && !Happenings.rouses(effects, playerActor)
+      && !effects.some(c => c.call.name === 'forewarned') && !Reads.names(world.module, [rule.when])
+        .some(n => OneVoice.clock.has(n)) && (this.came(world, playerActor) || this.before.test(rule.when, binding));
   }
   private came(world: World, player = ''): boolean {
     return !!this.act?.movement || world.one('at', player) !== this.before.one('at', player);
   }
+  // Whether a rule is of a trouble that somebody calls the company over for (bonds.kyr's brings_up): the call, or what
+  // they called it over to hear, which is never kept back once they have. Back with somebody who had been lost in the
+  // deep, and thanked for it, a company had been called over by the keeper of the house and told nothing, and had heard
+  // of the candles at Undley House out on the green, as it left.
+  static called(rule: WorldRule): boolean {
+    let reads = false;
+    ModuleWriter.conditionCalls(rule.when, c => { reads ||= this.calls.has(c.name); return c; });
+    return reads || rule.effects.some(e => this.calls.has(e.call.name));
+  }
+  private static readonly calls: ReadonlySet<string> = new Set(['bringingUp', 'remindingOf']);
   // How lately the company did something that a word turns on, by its place in the history; none, before all of it.
   // By what it asks of whom: a tale heard at the inn, or a rope untied, is nothing to the keeper's thanks for a quiet
   // crypt, though the thanks ask what the company knows and how things stand.
