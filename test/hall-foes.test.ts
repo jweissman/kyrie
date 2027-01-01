@@ -85,12 +85,12 @@ describe('a dead ogre', () => {
     played(begun([ogre], { sparks: [...heap, [12, 0]] }), 6);
     expect(HallSpace.far(ogre.at, [20.4, 9.4])).toBeLessThan(1.5);
   });
-  test('has its club up for a second, and whoever has gone aside by then is not struck', () => {
+  test('has its club up for a moment, and whoever has gone aside by then is not struck', () => {
     const { up, wide } = HallOgres.blow, stays = played(begun([comes('ogre', [2.4, 0])]), 1.5);
     const [raised] = of(stays, 'raises'), [fallen] = of(stays, 'smites');
     expect(fallen!.tick - raised!.tick).toBe(up * HallClock.ticks);
     expect([raised!.at, raised!.wide, met(stays)]).toEqual([fallen!.at, wide, 1]);
-    const goes = played(begun([comes('ogre', [2.4, 0])]), 1.5, tick => [-Math.max(0, tick - 12) * 6.75 / 30, 0]);
+    const goes = played(begun([comes('ogre', [2.4, 0])]), 1.5, tick => [-Math.max(0, tick - 4) * 6.75 / 30, 0]);
     expect([of(goes, 'smites').length, met(goes)]).toEqual([1, 0]);
   });
   test('is put aside by no rat, nor by whoever walks into it', () => {
@@ -150,8 +150,8 @@ describe('the other foes on the page', () => {
     const all = new HallFlights();
     all.told({ kind: 'throws', stone: 3, who: 'slinger-8', at: [8, 0], way: [-1, 0] });
     for (let i = 0; i < 30; i++) { all.on(1000 / 60); }
-    expect(all.all.get(3)!.at[0]).toBeCloseTo(3);
-    all.told({ kind: 'breaks', stone: 3, at: [2.5, 0] });
+    expect(all.all.get(3)!.at[0]).toBeCloseTo(1.5);
+    all.told({ kind: 'breaks', stone: 3, at: [1, 0] });
     for (let i = 0; i < 6; i++) { all.on(1000 / 60); }
     expect(all.all.size).toBe(0);
   });
