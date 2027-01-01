@@ -42,6 +42,8 @@ export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: 
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
+  // many: how many bolts the signature is, which a run may make more.
+  many = HallCast.spells().signature.many;
   constructor(readonly pack: HallPack) {}
   // What it asked done, by the game's own acts: why not, where it could not be.
   does(asked: PackAsked): string | undefined {
@@ -61,7 +63,7 @@ export class PackTelling {
   }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack), set = pack.sockets.map(s => s.charm);
+    const spells = new PackSpells(pack, this.many), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: PackTelling.called[id], ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
     cells: this.cells(), spells: spells.told,
@@ -72,11 +74,11 @@ export class PackTelling {
   }
   private static readonly called: Readonly<Record<Reading, string>> = { hits: 'Hit points', armour: 'Armour class',
     pace: 'Pace', harm: 'Signature' };
-  private static signature(): { name: string; many: number; dice: string; thrown: readonly Die[]; kind: string } {
-    const { signature: { ability, many } } = HallCast.spells(), spell = Content.abilities.find(a => a.id === ability)!;
+  private static signature(): { name: string; dice: string; thrown: readonly Die[]; kind: string } {
+    const { signature: { ability } } = HallCast.spells(), spell = Content.abilities.find(a => a.id === ability)!;
     const does = spell.effects.find(e => e.kind === 'damage');
     if (does?.kind !== 'damage') { throw new Error(`${ability} does no harm`); }
-    return { name: spell.name, many, dice: MechanicsText.amount(does.amount).replace(/ \(.*$/, ''),
+    return { name: spell.name, dice: MechanicsText.amount(does.amount).replace(/ \(.*$/, ''),
       thrown: Amounts.dice(does.amount), kind: does.damageType ?? '' };
   }
   // What one bolt throws, and what is added to it: all that its harm comes to past the middle of its dice.
@@ -89,8 +91,8 @@ export class PackTelling {
     if (id === 'hits') { return { value: `${now.hits}`, note: 'at the most' }; }
     if (id === 'armour') { return { value: `${now.armour}`, note: 'lower is harder to hit' }; }
     if (id === 'pace') { return { value: `${PackTelling.number(now.pace)}%`, note: 'of an ordinary run' }; }
-    const { many, name, kind } = PackTelling.signature();
-    return { value: `${many} × ${this.bolt(now.harm)}`, note: `${name}, ${kind}` };
+    const { name, kind } = PackTelling.signature();
+    return { value: `${this.many} × ${this.bolt(now.harm)}`, note: `${name}, ${kind}` };
   }
   private static number(n: number): string { return `${Math.round(n * 100) / 100}`; }
   private static signed(n: number): string { return n < 0 ? `−${this.number(-n)}` : `+${this.number(n)}`; }
@@ -101,8 +103,8 @@ export class PackTelling {
   private part(id: Reading, { by, item, own }: Made, first: boolean): string {
     if (item) { return `${this.pack.catalog.get(this.pack.thing(item)!.definition).name} ${PackTelling.signed(by)}`; }
     if (first) {
-      return { hits: `${by}, a mage of the ${Spellcasting.ordinal(HallPack.level)} level`, armour: `${by}`, pace: `${by}`,
-        harm: `${PackTelling.signature().many} bolts of ${this.bolt(by)} each` }[id];
+      return { hits: `${by}, a mage of the ${Spellcasting.ordinal(this.pack.creature.base.level)} level`, armour: `${by}`, pace: `${by}`,
+        harm: `${this.many} bolts of ${this.bolt(by)} each` }[id];
     }
     const { carried, most } = this.pack.load;
     if (own === 'laden') { return `and half of that, carrying ${carried} of ${most}`; }

@@ -51,7 +51,7 @@ describe('the pack of the hall\'s mage', () => {
     const { telling, id } = told(), needle = id('long_needle'), spell = (n: number) => telling.told.spells[n]!;
     telling.does({ wears: 'spell:burning_hands' });
     const { at } = telling.told.things[needle]!;
-    expect(at!['socket-0']).toEqual({ does: 'Magic Missile: 5 bolts at once, each 1d4 + 1 force. '
+    expect(at!['socket-0']).toEqual({ does: 'Magic Missile: 36 bolts at once, each 1d4 + 1 force. '
       + 'Goes on through to the next behind.' });
     expect(at!['socket-1']!.not).toContain('there is no one shot for the Long Needle to send on');
     expect(telling.does({ wears: needle, at: 'socket-1' })).toBe(at!['socket-1']!.not!);

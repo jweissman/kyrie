@@ -12,9 +12,14 @@ class HallMain {
     const room = HallMain.room(), key = HallMain.asked('key') ?? HallRules.key();
     const rules = new HallRules(HallMain.worker(), key, HallRoom.floor(room));
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
-    window.addEventListener('keydown', e => { if (e.key === 'Escape') { HallMain.leave(); } });
+    const page = new HallPage(document.getElementById('hall')!, { rules, room, others: [HallMain.full],
+      leaves: HallMain.leave });
+    // Before the things of whoever plays hear of it themselves, and let go of what is in the hand.
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !e.repeat && !page.escapes()) { HallMain.leave(); }
+    }, { capture: true });
     // For whoever measures the page or plays it by script, as the reader's own page has (kyrieMono).
-    Object.assign(window, { kyrieHall: new HallPage(document.getElementById('hall')!, { rules, room, others: [HallMain.full] }) });
+    Object.assign(window, { kyrieHall: page });
     window.focus();
   }
   // The hall of the tree, or any other arena that is asked for by its kind; and the plain one, of squares, where that

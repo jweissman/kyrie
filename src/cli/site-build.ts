@@ -218,6 +218,7 @@ export class SiteBuild {
       define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Hall build failed'); }
     for (const file of ['index.html', 'hall.css']) { await cp(join(from, file), join(to, file)); }
+    await cp(join(this.root, 'web/arenas/pack/pack.css'), join(out, 'arenas/pack/pack.css'));
   }
   // And what whoever plays there wears and carries (web/arenas/pack, OR-14294): a page, and the engine in a worker.
   static async pack(out: string) {
