@@ -131,7 +131,7 @@ export class ArenaView {
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
       seconds: still ? ArenaLayers.still : now / 1000, canvas: [width, height], tiles: floor.tiles, over: above.tiles,
-      things: [...who, ...standing.loose(size)].sort((a, b) => a.at[1] - b.at[1]),
+      things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };
   }

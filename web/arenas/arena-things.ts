@@ -43,7 +43,7 @@ export class ArenaThings {
   static pieces(of: Thing, pieces: readonly Piece[]): Thing[] {
     return pieces.map(({ lies, high, weight }, i) => ({ ...this.made(`${of.name}/${i}`, of.kind, of.at), piece: i,
       turn: of.turn, before: of.turn, high, rounds: [[0, 0]], round: Math.max(0.05, Math.min(...lies) / 2),
-      foot: lies, weight, hp: 0, left: 0, hard: 0, ac: 5, awake: true, going: [of.going[0], of.going[1]], moved: true }));
+      foot: lies, weight, hp: 0, left: 0, hard: 0, ac: 5, awake: true, going: [...of.going], moved: true }));
   }
   // Where its circles are now.
   static feet({ at: [x, y], turn, rounds }: Thing): Point[] {

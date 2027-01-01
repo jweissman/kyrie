@@ -7,7 +7,7 @@ const inks = { cloth: '#8a6f4d', shade: '#5f4a33', dim: '#43341f', belt: '#33261
 // of their full pace they are at, from 0, standing, to 1. swing: how far they are through a blow. lies: how far they
 // have gone down. look: their clothes, by the colour of each, and what they hold, which may be changed at any time.
 export interface Bearing { facing: number; gone: number; pace: number; swing?: number; lies?: number; look?: Look }
-export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' };
+export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' | 'staff' | 'sword' };
 type Inks = Record<keyof typeof inks, string>;
 // The canvas, which way they face, how they go, and their colours.
 type Limbs = readonly [CanvasRenderingContext2D, Spot, Gait, Inks];
@@ -97,7 +97,7 @@ export class ArenaFigure {
   }
   // An arm swung against the leg of its side: hanging at a walk, bent and close at a jog.
   private static arm([on, [side, front], { jog }, ink]: Limbs, { out, far }: Side,
-    { back, swing = 0, holds }: { back: number; swing?: number; holds?: 'cudgel' }): void {
+    { back, swing = 0, holds }: { back: number; swing?: number; holds?: 'cudgel' | 'staff' | 'sword' }): void {
     const { arm } = this.long, up = back * 2, fore = up + 0.15 + 1.1 * jog, seen = 0.35;
     const from: Spot = [out[0] * 0.19, -0.93];
     if (swing) { this.blow([on, [side, front], ink], from, swing, holds); return; }
@@ -111,7 +111,7 @@ export class ArenaFigure {
   }
   // The arm that strikes, going round before them from their right to their left, held out and low.
   private static blow([on, [side, front], ink]: readonly [CanvasRenderingContext2D, Spot, Inks], from: Spot,
-    swing: number, holds?: 'cudgel'): void {
+    swing: number, holds?: Look['holds']): void {
     const turn = Math.atan2(front, side) + 1.5 - 3 * Math.min(1, swing * 1.6), { arm } = this.long;
     const to: Spot = [Math.cos(turn), Math.sin(turn) * 0.6];
     const elbow: Spot = [from[0] + to[0] * arm, from[1] + to[1] * arm + 0.08];

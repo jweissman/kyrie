@@ -54,6 +54,20 @@ export class ArenaStanding {
     }
     return out;
   }
+  // The crystals in view: those awake with their light in them, but for the one whose light whoever walks there has taken.
+  crystals(size: Both): Thing[] {
+    const { arena: { kinds = {}, crystals = [] }, person } = this.play;
+    return crystals.filter(c => this.sees(c.at, size, 4)).flatMap(({ of, cut, at, reach }): Thing[] => {
+      const lit = person.can(of) && person.of !== of, kind = kinds[`gem-${cut}`], look = (lit ? kind?.lit : undefined) ?? kind;
+      const picture = look && this.strips.of(look.file);
+      if (!picture) { return []; }
+      const { size: [wide, tall], foot, unit, file } = look;
+      return [{ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit, at, up: 0, wide: reach,
+        ...lit && { glow: { ink: ArenaStanding.inks[of] ?? '#c8d4e8', reach: 2.4 } } }];
+    });
+  }
+  // The light of each that is awake.
+  private static readonly inks: Readonly<Record<string, string>> = { mage: '#7f9cff', warrior: '#ff8a6a' };
   // Which of a strip's pictures a thing turned so is.
   private static turned(turn: number, { turns }: Strip): number {
     const at = Math.round(turn / (2 * Math.PI) * turns) % turns;

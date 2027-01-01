@@ -17,12 +17,16 @@ export interface Loose { name: string; kind: string; at: Point; turn: number; fo
 export interface Strip { file: string; size: readonly [number, number]; unit: number; foot: readonly [number, number];
   turns: number }
 export interface Piece extends Strip { lies: Point; high: number; weight: number }
-export interface LooseKind extends Strip { broken?: readonly Piece[] }
+// lit: the same with its light in it, of a thing that has one.
+export interface LooseKind extends Strip { broken?: readonly Piece[]; lit?: Strip }
 // What burns: how far its coals go from their middle and how high they are, and how strong its light is and how far it
 // goes. Still water: its edge; what of it the near side of its rim does not hide; and how deep it is.
 export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number;
   reach: number }
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; deep: number }
+// A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut: which
+// of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
+export interface Crystal { name: string; of: string; cut: string; at: Point; reach: number }
 // What hangs over the floor: the floor that is beneath it, by its line; and its layers, the lowest first, each in the
 // tiles that have anything on them.
 export interface Overhead { of: string; beneath: readonly Point[];
@@ -36,7 +40,7 @@ export interface Arena {
   box: [number, number, number, number]; picture: { units: number[]; tile: number; over: number }; pointed?: Standing[];
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
-  overhead?: readonly Overhead[];
+  overhead?: readonly Overhead[]; crystals?: readonly Crystal[];
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
   start: { at: Point }; wide: number; tall: number; fine: number; step: number[];
