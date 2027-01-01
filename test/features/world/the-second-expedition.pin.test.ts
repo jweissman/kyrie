@@ -4,6 +4,7 @@ import { HexBoundary } from '../../../src/hex-boundary';
 import { TalkWay } from '../../support/talk-way';
 import { TwoExpeditions } from '../../support/two-expeditions';
 import { Wounded } from '../../support/wounded';
+import { Called } from '../../support/called';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The second expedition (the owner's focus
 // strike, 29 November, late night: "make the second expedition categorically different from the first";
@@ -89,9 +90,10 @@ describe('World › The town leads out', () => {
       // On the landing from the homecoming itself, on the way to the inn, met there or not (OR-8125).
       expect(seen()).toMatch(/good cloth on a pedlar[’']s handcart here has half unravelled/);
       await w.to('taproom');
-      await w.act('^Ask Finnan about the unravelled cloth');
+      const called = Called.town(w.r.session);
+      await w.act(called.say('^Ask {innkeeper} about the unravelled cloth'));
       const told = w.steps.at(-1)!.told.join(' ');
-      expect(told).toMatch(/[‘']Lull cloth,[’'] says Finnan/);
+      expect(told).toMatch(called.like(/[‘']Lull cloth,[’'] says {innkeeper}/));
       expect(w.holds('knows', 'party', 'region__gate_lull_beyond')).toBe(true);
       expect(w.s.aim).toBe('Take the north track from the old ride toward the Lull.');
       expect(w.holds('earned', 'party', 'the_map')).toBe(false);

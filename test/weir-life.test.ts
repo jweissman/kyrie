@@ -15,6 +15,7 @@ import { Glanced } from './support/glanced';
 import { Kept } from './support/kept';
 import { RunnerFind } from './support/runner-find';
 import { TalkWay } from './support/talk-way';
+import { Called } from './support/called';
 
 // The fifth cold play of the golden route (mission-22/cold/cold-5-report.md, the elf mage from Gatesend) and the
 // fourth's threads (cold-4-report.md), replayed by their own lines: the world answers what the company found and did
@@ -346,11 +347,11 @@ describe('the sea-gate answers what was done there', () => {
   }, 300000);
 });
 
-// Cold play 5's 12 (CL-32; doc/history/design/hall-response-audit.md (archived: docs-archive-2026-12-28)): Gek promised
-// "lay ratsbane… It wants a night",
-// and no ratsbane was to be had. Now the merchant says where it is had (her own shelf, the chandler's, or says nothing
-// of it), and the way is played on the weir's mage's own lines: the job asked, a creel of eels sold to Nest for the
-// coin, ratsbane bought of Gek, laid in the cellar, and the rats dead by morning with no fight.
+// Cold play 5's 12 (CL-32; doc/history/design/hall-response-audit.md (archived: docs-archive-2026-12-28)): the merchant
+// promised "lay ratsbane… It wants a night", and no ratsbane was to be had. Now the merchant says where it is had (her
+// own shelf, the chandler's, or says nothing of it), and the way is played on the weir's mage's own lines: the job
+// asked, a creel of eels sold to Nest for the coin, ratsbane bought of the merchant, laid in the cellar, and the rats
+// dead by morning with no fight.
 describe('the corn-store\'s rats, by ratsbane', () => {
   it('is said where it is had, bought, laid, and the rats dead by morning without a fight', async () => {
     const { r, c, s, journey } = await Weir.at(27);
@@ -361,9 +362,9 @@ describe('the corn-store\'s rats, by ratsbane', () => {
     await RunnerFind.act(r, r.said(), /^Collect a creel of eels/);
     await GeneratedWorld.travel(journey.session, 's4_green');
     await RunnerFind.act(r, r.said(), /^Sell Nest the creel of eels/);
-    // Gek took a mage's coin in the spring that was a leaf by noon, and sells a mage nothing until told what is in the
-    // jar marked for salts (OR-11385, OR-11386).
-    await RunnerFind.act(r, r.said(), /^Tell Gek a jar is marked wrong/);
+    // The merchant took a mage's coin in the spring that was a leaf by noon, and sells a mage nothing until told what
+    // is in the jar marked for salts (OR-11385, OR-11386).
+    await RunnerFind.act(r, r.said(), Called.of(r.session, 'region__s4_').like(/^Tell {merchant} a jar is marked wrong/));
     await RunnerFind.act(r, r.said(), /^Buy a twist of ratsbane/);
     await GeneratedWorld.travel(journey.session, 's4_u_cellar');
     expect(plain(await RunnerFind.act(r, r.said(), /^Lay ratsbane at the rats' hole/))).toContain('By morning');
