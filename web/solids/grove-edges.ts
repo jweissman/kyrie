@@ -36,7 +36,7 @@ export class GroveEdges {
       const across = 0.5 + 0.5 * r.of(-1, 1) * r.next() ** 0.4, [a, b, c] = look(across, i < 30 ? 1 - r.of(0,
         0.5) / long : r.next());
       leaves.put({ kind: i % 2 ? 'mass' : 'ragged', at: [a, b + 0.04, c + r.of(-0.02, 0.07)], size: r.of(0.2, 0.33),
-        turn: r.of(0, 6.28), hue: r.of(0.2, 0.46), free: 0.3,
+        turn: r.of(0, 6.28), hue: r.of(0.2, 0.46), whole: true, free: 0.3,
         shade: 0.5 + 0.42 * Math.max(0, c - up) / 1.4 + r.of(0, 0.12) });
     }
   }
@@ -72,7 +72,7 @@ export class GroveEdges {
     for (let i = 0; i < 70; i++) {
       const h = (i / 70) ** 1.1, out = wide * Math.min(1, 0.55 + h * 2.5) * (1 - h) ** 0.65, turn = i * 2.4;
       leaves.put({ kind: i % 3 ? 'ragged' : 'spray', at: [x + Math.cos(turn) * out * 0.8, y + Math.sin(turn) * out * 0.7, up + 0.2 + h * tall], size: r.of(0.42, 0.62) * (1.1 - 0.5 * h),
-        turn: r.of(-0.5, 0.5) + Math.PI * (i % 3 ? 0 : 1), hue: hue + r.of(-0.05, 0.12), free: 0.5 + h,
+        turn: r.of(-0.5, 0.5) + Math.PI * (i % 3 ? 0 : 1), hue: hue + r.of(-0.05, 0.12), whole: true, free: 0.5 + h,
           shade: 0.5 + 0.35 * h + r.of(0, 0.2) });
     }
   }

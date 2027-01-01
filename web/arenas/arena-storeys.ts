@@ -36,7 +36,8 @@ export class ArenaStoreys {
     // there is open sky, and nothing of the floors is opened.
     const clear = !!stair && !!own.solids?.under && !own.solids.under.includes(stair.id);
     const well = floors.well.next({ at, up, ...stair && !clear && { stair: stair.id } },
-      clear ? { floors: [], masses: own.solids?.over ?? [] } : over, seen, ms);
+      clear ? { floors: [], masses: own.solids?.over ?? [] } : over,
+      { ...seen, ...own.solids?.opens && { opens: own.solids.opens } }, ms);
     let more = floors.well.more;
     const all = floors.all.map(({ arena, up: high, tiles, pieces }): Storey => {
       const seeing = ArenaEye.storey(lens, size, high - up);

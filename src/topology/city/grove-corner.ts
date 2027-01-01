@@ -43,7 +43,7 @@ export class GroveCorner {
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
     return { ...laid, storeyed: { ...storeyed!, solids: { of: 'grove-corner', at: [0, 0], across: 25,
-      seen: [-4, -6, 30, 36], ahead: 6.5, under: ['hollow_stair'],
+      seen: [-4, -6, 30, 36], ahead: 6.5, under: ['hollow_stair'], opens: 3.2,
       over: [{ id: 'crown', outline: [[-6, 13], [7.5, 13], [7.5, 22], [-6, 22]], from: 9, to: 14, roof: 'flat', stuff: 'timber' }] } } };
   }
 }

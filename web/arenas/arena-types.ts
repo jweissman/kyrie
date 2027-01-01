@@ -66,7 +66,7 @@ export interface Flight { id: string; at: Box; up: 0 | 1 | 2 | 3; from: number; 
 // with the arena that each is; what stands there that nobody goes into; and the stairs between them.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
   solids?: { of: string; at: Point; across?: number; seen?: Arena['box']; ahead?: number; over?: readonly StructureMass[];
-    under?: readonly string[] };
+    under?: readonly string[]; opens?: number };
   masses?: readonly StructureMass[]; stairs?: readonly Flight[] }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }

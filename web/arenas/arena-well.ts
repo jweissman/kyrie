@@ -8,7 +8,8 @@ import type { Arena, Flight, Storeyed } from './arena-types';
 export interface Over { floors: readonly { arena: Arena; up: number }[]; masses: Storeyed['masses'];
   stairs?: Storeyed['stairs'] }
 // How a place is looked at: the lens, whose squares are as high as whoever plays is; and the view's size.
-export interface Looks { lens: ArenaLens; size: readonly [number, number] }
+// opens: how far about them it goes, where that is not as elsewhere.
+export interface Looks { lens: ArenaLens; size: readonly [number, number]; opens?: number }
 // The opening as it is now: where its middle is on the page, in points, and how wide it is; how much of it is open,
 // from 0 to 1; the row of the floor and the height that whoever plays is at, before and over which it is.
 export interface Opened { at: readonly [number, number]; wide: number; open: number; row: number; up: number }
@@ -47,7 +48,7 @@ export class ArenaWell {
   }
   // at: where they are; up: how high that is. stair: the one that they are on.
   next({ at, up, stair }: { at: Point; up: number; stair?: string }, over: Over, looks: Looks, ms: number): Opened {
-    const { opens, closes, waits, near, far, wide, middle } = ArenaWell, { lens } = looks;
+    const { opens, closes, waits, near, far, middle } = ArenaWell, { lens, opens: wide = ArenaWell.wide } = looks;
     const needs = !!stair || (this.open ? far : near).some(([a, b]) =>
       ArenaWell.covers(lens.view([at[0] + a, at[1] + b]), { at, up }, over, looks));
     this.since = needs ? 0 : this.since + ms;

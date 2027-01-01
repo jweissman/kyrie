@@ -2366,10 +2366,12 @@ Feature: Dungeons and sites
 
   @OR-14382 @P1 @requirement
   Scenario: Water in a place of solids is one surface, and nothing under it is seen through by turns
-    Wanted: "definitely seeing flickering on water surface with some other structure beneath it" | the owner, 1 January (asks/2027-01-01-the-grove-sharper-and-richer.md; DR-736)
-    How: a terrace's pool and streams are one sheet without overlap, over a bed that is clearly lower everywhere inside the banks.
-      Acceptance: by a spec, no two level surfaces of any such place lie nearer than a set distance over the same ground; the view moved by parts of a point over thirty frames, no patch of water becomes another stuff
-    Status: open (1 Jan)
+    Spec: test/solids-level.test.ts
+    In: the surfaces of a place made of solids
+    Test: lie far enough apart to be told from one another in grove-corner
+    Status: closed (1 Jan, grove-sharper-0101): the top of the rock under the middle terrace lay as high, to the last
+      hair, as its water. No two level surfaces of any such place are nearer than a fiftieth of a square, and the bed is
+      clear under the water; over thirty frames, the view moved by parts of a point, no patch of it changes its stuff
     When: M22-beta, World
 
   @OR-14383 @P1 @requirement
@@ -2377,6 +2379,8 @@ Feature: Dungeons and sites
     Wanted: "could be a bit sharper"; "the cave around stairwells seems to protrude a bit too far"; "a little richer and more engaging" | the owner, 1 January (asks/2027-01-01-the-grove-sharper-and-richer.md; DR-736, DR-738)
     How: turf, rock, bark and steps have a grain of one or two points at the nearest view; less haze; the rock beside a stair keeps to the wall's line; falls that break; a few things that answer whoever walks, and somebody on each terrace.
       Acceptance: the same walk filmed before and after at 1622 by 1138, and looked at; five things answer one; the frames are as they were
+      Built (1 Jan, grove-sharper-0101): grain, falls that part, the net of light on the bed, carp that flee, a stone that
+      gives a note, birds that go up, petals that ride all three falls. Wanted: somebody on each terrace
     Status: open (1 Jan)
     When: M22-beta, World
 
