@@ -1,0 +1,169 @@
+import { wells } from '../effects/well-shader';
+import { type SolidStuff, stuffs } from './solid-types';
+
+// What tells whether a place is of one of these stuffs.
+class Kinds {
+  static is(...all: SolidStuff[]): string { return `(${all.map(s => `kind == ${stuffs.indexOf(s)}`).join(' || ')})`; }
+}
+
+// Solids as the card draws them, by the eye that all storeys are seen with (ArenaEye), each place by how near it is.
+// eye: where their first square is on the canvas, its points to a square, and how far off the eye is, in points. page:
+// the middle of the view, and the canvas's size. flip: how high the water lies, whether all is seen turned over in it,
+// and how high whoever plays stands, by which the eye is.
+export const seeing = `uniform vec4 eye, page, flip;
+vec4 put(vec3 p) {
+  if (flip.y > .5) { p.z = 2. * flip.x - p.z; }
+  float z = p.z - flip.z, k = eye.w / (eye.w - z * eye.z);
+  vec2 to = (page.xy + (eye.xy + vec2(p.x, p.y - 1.15 * z) * eye.z - page.xy) * k) / page.zw * 2. - 1.;
+  return vec4(to.x, -to.y, -(1.15 * p.y + p.z - 5.) / 40., 1.);
+}`;
+export const solidCorners = `#version 300 es
+precision highp float;
+layout(location=0) in vec3 place; layout(location=1) in vec3 way; layout(location=2) in vec3 on;
+layout(location=3) in vec4 info;
+invariant gl_Position;
+out vec3 at, n, q; flat out int kind; flat out float own, shade; out float edge;
+${seeing}
+void main() {
+  at = place; n = way; q = on; kind = int(info.x + .5); own = info.y; edge = info.z; shade = info.w;
+  gl_Position = put(place);
+}`;
+// The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
+// whoever plays, all from the solids' own first.
+const opened = `uniform vec4 well, rows; ${wells}
+float stays() { return left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy); }`;
+// Only how near they are, before anything is coloured, so that each point of the canvas is coloured once.
+export const solidNear = `#version 300 es
+precision highp float; in vec3 at; uniform vec4 flip; out vec4 colour; ${opened}
+void main() { colour = vec4(stays()); }`;
+
+// The picture of noise, in three ways, that every stuff has its unevenness from.
+export const grain = `uniform highp sampler3D grain;
+float noise(vec3 p) { return texture(grain, p / 32.).r; }
+float seen(float px, float size) { return 1. - smoothstep(size * .25, size * .7, px); }`;
+// The light of a place. open: how open each box of air is to the sky, and from which side; back: what of the lamp's
+// light comes back to it. dark: what the lamp sees first, every way. lo, span: the box of the place. lamp: where, and
+// how bright.
+export const lights = `uniform highp sampler3D open, back; uniform highp samplerCubeShadow dark;
+uniform vec4 lo, span, lamp, when;
+const vec3 lampInk = vec3(1., .5, .19), skyInk = vec3(.25, .33, .5), none = vec3(.0016, .0022, .004);
+const vec3 V = vec3(0., .7546, .6562);
+float shaded(vec3 p, vec3 n) {
+  vec3 d = p + n * .035 - lamp.xyz; float far = length(d);
+  vec3 w = d / far, a = normalize(cross(w, vec3(.31, .2, .93))), b = cross(w, a);
+  float s = 0., turn = 6.283 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+  for (int i = 0; i < 6; i++) {
+    float t = turn + float(i) * 2.4, r = sqrt((float(i) + .5) / 6.) * (.012 + .016 * far);
+    s += texture(dark, vec4(d + (a * cos(t) + b * sin(t)) * r, (far - .05) / 30.));
+  }
+  return s / 6.;
+}
+float faded(vec3 p) { return smoothstep(-.9, 2.2, p.x) * smoothstep(15.2, 12., p.x); }`;
+
+// How far from flat each stuff is, at a place in its piece.
+const roughness = `float rough(vec3 p) {
+  if (${Kinds.is('wood')}) {
+    return .5 * noise(p * vec3(1.1, 15., 15.)) + .3 * noise(p * vec3(2.6, 42., 42.)) * seen(px, .024)
+      + .3 * noise(p * 2.2);
+  }
+  if (${Kinds.is('clay')}) { return .5 * noise(vec3(1., 1., 26.) * p) * seen(px, .04) + .6 * noise(p * 4.); }
+  if (${Kinds.is('iron', 'flame')}) { return 0.; }
+  return noise(p * 2.7) * 1.2 + noise(p * 7.1 + 3.) * .55 * seen(px, .14) + noise(p * 19. + 7.) * .3 * seen(px, .05)
+    - .35 * smoothstep(.72, .95, noise(p * 6.3 + 31.)) * seen(px, .12);
+}`;
+// What colour a stuff is, how wet, and how it shines: of stone, wood, clay and the rest.
+const stone = `void paved() {
+  ink = mix(vec3(.175, .165, .15), vec3(.115, .122, .13), smoothstep(.15, .85, own * .75 + broad * .4));
+  ink *= .72 + .42 * broad + .26 * (h - .6);
+  ink = mix(ink, ink * 1.55, worn * .6 * step(.2, N.z));
+  float film = smoothstep(.45, .72, noise(at * 1.1 + 11.) * .7 + .3 * mid) * step(.5, N.z);
+  ink = mix(ink, vec3(.15, .122, .088), film * .5 * step(-.5, at.z));
+  float by = smoothstep(1.1, .05, at.y - 4.4 + .9 * (damp - .5)) * step(4.38, at.y) * step(-.3, at.z);
+  ink = mix(ink, vec3(.045, .05, .03), by * .72); ink *= mix(1., .62, smoothstep(4.5, 2.6, at.y));
+  if (${Kinds.is('wet')}) {
+    float low = at.z + .35 * (damp - .5);
+    ink = mix(ink, vec3(.15, .15, .148), .35); wet = smoothstep(-.5, -1.7, low) * .9;
+    ink = mix(ink, vec3(.05, .066, .034), smoothstep(-1.75, -2.2, low) * (.55 + .5 * mid));
+    ink = mix(ink, vec3(.02, .026, .018), smoothstep(-2.3, -2.5, low));
+    ink = mix(ink, vec3(.06, .075, .04), .5 * smoothstep(.1, .6, edge) * smoothstep(.45, .7, damp) * step(at.z, -.3));
+  }
+  float pool = smoothstep(.53, .62, damp + .05 * (own - .5) - .03 * (h - .7)) * smoothstep(.3, 0., edge);
+  wet = max(wet, pool * smoothstep(.8, .97, N.z) * .9);
+}
+void walled() {
+  ink = mix(vec3(.36, .31, .24), vec3(.25, .225, .195), smoothstep(.1, .9, fract(own * 5.)));
+  ink = mix(ink, vec3(.3, .235, .17), step(.86, own));
+  ink *= .7 + .42 * broad + .3 * (h - .6); ink = mix(ink, ink * 1.25, worn);
+  float foot = smoothstep(1.05, .05, at.z - .9 * (damp - .35)) * step(-.1, at.z) * step(at.z, 3.5);
+  ink = mix(ink, ink * vec3(.3, .33, .25), foot * .9); wet = foot * .35;
+  float run = smoothstep(.55, .8, noise(vec3(at.x * 2.6, 3., at.z * .35))) * smoothstep(.4, .7, broad);
+  ink *= 1. - .35 * run;
+}`;
+const others = `void wooden(vec3 p) {
+  float along = noise(p * vec3(.9, 13., 13.));
+  float line = smoothstep(.56, .74, noise(p * vec3(.5, 21., 21.) + 5.)) * seen(px, .05);
+  ink = mix(vec3(.225, .17, .118), vec3(.18, .158, .132), own) * (.7 + .44 * along) * (1. - .4 * line);
+  ink *= .8 + .36 * broad; ink = mix(ink, vec3(.32, .26, .19), worn * .45);
+  ink *= 1. - .35 * smoothstep(.5, 0., at.z) * step(0., at.z); gloss = .16;
+}
+void fired() {
+  float pot = fract(own * 7.);
+  ink = pot < .4 ? vec3(.29, .14, .082) : pot < .75 ? vec3(.31, .215, .14) : vec3(.19, .112, .08);
+  ink *= .6 + .5 * noise(at * 2.3 + own * 9.) + .2 * h;
+  ink = mix(ink, vec3(.36, .32, .26), .4 * smoothstep(.55, .8, noise(at * vec3(3., 3., .8) + own * 70.)));
+  ink *= .55 + .45 * smoothstep(0., .3, q.y); gloss = .22;
+  // What is seen of it from behind is its inside.
+  ink *= mix(.06, 1., step(-.05, dot(N, V)));
+}
+void coloured(vec3 p) {
+  if (${Kinds.is('paving', 'wet')}) { paved(); } else if (${Kinds.is('wall')}) { walled(); } else if (${Kinds.is('wood')}) { wooden(p); }
+  else if (${Kinds.is('clay')}) { fired(); } else if (${Kinds.is('iron')}) { ink = vec3(.035) * (.7 + .6 * mid); gloss = .5; }
+  else { ink = vec3(.085, .075, .062) * (.6 + .8 * broad); }
+  ink *= shade * mix(1., .5, wet);
+}`;
+// bent: the way a face is seen to go, for its roughness. In the picture that is made, what a point has last is how far
+// off it is for whoever stands there (HallPainter.deep): by its row, and for what is stood on, past them.
+export const solid = `#version 300 es
+precision highp float; precision highp int;
+in vec3 at, n, q; flat in int kind; flat in float own, shade; in float edge; out vec4 colour;
+uniform vec4 flip, eye;
+${grain}${lights}
+uniform vec4 rows;
+float px, h, broad, mid, worn, wet = 0., gloss = .12, damp; vec3 N, ink;
+${roughness}${stone}${others}
+vec3 turned(vec3 p) {
+  vec3 on = ${Kinds.is('clay')} ? at : q, dx = dFdx(on), dy = dFdy(on), X = dFdx(at), Y = dFdy(at);
+  float amp = ${Kinds.is('wood')} ? .012 : ${Kinds.is('clay')} ? .014 : ${Kinds.is('wall')} ? .034 : .024;
+  vec2 g = vec2(rough(p + dx), rough(p + dy)) - h; vec3 R1 = cross(Y, N), R2 = cross(N, X); float det = dot(X, R1);
+  return abs(det) > 1e-9 ? normalize(N - clamp(amp * (g.x * R1 + g.y * R2) / det, -.7, .7)) : N;
+}
+float far() {
+  float level = at.z - flip.z, y = at.y - .35 * step(.7, N.z);
+  return N.z > .7 && abs(level) < .16 ? .9 : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.);
+}
+void main() {
+  if (flip.y > .5 && at.z < flip.x) { discard; }
+  px = 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay')} ? at : q) + own * 61.; h = rough(p); vec3 bent = turned(p);
+  broad = noise(p * .9); mid = noise(p * 3.1 + 9.); worn = clamp(edge * (.5 + mid), 0., 1.);
+  damp = noise(at * .55 + 4.) * .6 + noise(at * 1.7) * .4;
+  coloured(p);
+  vec3 w = (at + N * .2 - lo.xyz) / span.xyz, L = lamp.xyz - at;
+  vec4 o = texture(open, w); float k = texture(back, w).r;
+  float air = max(0., o.a * .75 + 3. * dot(o.rgb - .502, bent)); air = mix(air, air * air, .25);
+  float off = length(L); L /= off;
+  float fall = lamp.w / (.25 + off * off) * smoothstep(11., 2., off) * shaded(at, N);
+  vec3 c = ink * (skyInk * air * .9 + lampInk * (fall * max(0., dot(bent, L) * .92 + .08) + k * k * lamp.w * 1.5));
+  float sharp = mix(gloss * 60. + 6., 130., wet);
+  float spec = pow(max(0., dot(mix(bent, N, wet * .6), normalize(L + V))), sharp) * (sharp + 8.) / 25.;
+  c += lampInk * spec * mix(gloss * .1, .28, wet) * fall + skyInk * air * wet * .07 * (1. - .5 * N.z);
+  if (${Kinds.is('flame')}) { float core = clamp(dot(N, V), 0., 1.);
+    c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
+  colour = vec4(mix(none, c, faded(at) * smoothstep(6.4, 4.4, at.z)), far());
+}`;
+// What the lamp sees, and how far off it is.
+export const lampCorners = `#version 300 es
+precision highp float; layout(location=0) in vec3 place; uniform mat4 to; out vec3 at;
+void main() { at = place; gl_Position = to * vec4(place, 1); }`;
+export const lampSees = `#version 300 es
+precision highp float; in vec3 at; uniform vec4 lamp; out vec4 colour;
+void main() { gl_FragDepth = length(at - lamp.xyz) / 30.; colour = vec4(1); }`;

@@ -20,6 +20,7 @@ import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
 import { StoreyPainter } from './storey-painter';
+import { SolidPainter } from '../solids/solid-painter';
 import { ThrownLight } from './thrown-light';
 
 // All that is worked out once for an arena.
@@ -55,6 +56,8 @@ export class HallPainter implements ArenaPainter {
   // The storeys about the one that is stood on, where a place has any.
   private readonly storeys = new StoreyPainter({ card: this.card, shown: this.shown.bind(this), lit: this.of.bind(this),
     field: this.unlit.bind(this) });
+  // A place that is made of solids is drawn by these, in the place of its floors, once its light is there.
+  private readonly solids = new SolidPainter(this.card);
   private readonly sheet: FigureSheet;
   private field?: Target;
   private low?: Target;
@@ -71,6 +74,7 @@ export class HallPainter implements ArenaPainter {
     await wait();
     const { wants } = this.of(arena);
     this.storeys.ahead(arena);
+    await this.solids.ahead(arena, wait);
     if (wants.rest.length > 1) { void this.netted(); }
     await this.making.ahead(wants, wait, idle);
   }
@@ -107,14 +111,15 @@ export class HallPainter implements ArenaPainter {
     const low = HallLedger.gone('mist', spared) || !has.flames ? undefined
       : this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
     const net = HallLedger.gone('net', spared) ? undefined : this.net;
-    const light = frame.storeys && this.storeys.light(frame, fires);
+    const solid = frame.storeys && this.solids.light(frame.arena, frame.storeys.up);
+    const light = solid ?? (frame.storeys && this.storeys.light(frame, fires));
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena),
       ...light && { light } };
     clock.at('under');
     card.onto(undefined, this.standing.ground);
-    if (frame.storeys) { this.storeys.under(frame, hall); }
+    if (frame.storeys && !solid) { this.storeys.under(frame, hall); }
     clock.at('floor');
-    if (frame.storeys) {
+    if (solid) { this.solids.paint(frame); gl.depthMask(false); } else if (frame.storeys) {
       this.storeys.floor(frame, hall);
       clock.at('sky');
       floor.stand(hall);
@@ -130,20 +135,20 @@ export class HallPainter implements ArenaPainter {
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
-    this.standing.draw(frame, hall, { floor, things, pools, effects, has, mist: low?.picture,
-      flames: has.flames ? EffectPlan.cells(frame.storeys
+    this.standing.draw(solid ? { ...frame, holes: [] } : frame, hall, { floor, things, pools, effects, has,
+      mist: low?.picture, flames: has.flames ? EffectPlan.cells(frame.storeys
         ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
     gl.disable(gl.DEPTH_TEST);
     floor.tiles(frame.over, hall, 0.35);
-    if (frame.storeys) {
+    if (frame.storeys && !solid) {
       clock.at('over');
       this.storeys.over(frame, hall);
     }
     clock.at('birds');
     if (frame.aloft?.length) { things.things(frame.aloft, hall); }
     clock.done();
-    return !wants.ready || !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
+    return !wants.ready || !frame.still && (fires.length > 0 || !!low || !!solid || pools.pools.all.length > 0);
   }
   // The sky's light, and how much that of the fires counts for: they are as bright as ever, whatever it is that they
   // are laid over is darker, and so they are taken so many times more of it.

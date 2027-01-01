@@ -1,0 +1,138 @@
+import type { Frame } from '../arenas/arena-painter';
+import type { Arena } from '../arenas/arena-types';
+import { ArenaWell } from '../arenas/arena-well';
+import type { GlCard, Target } from '../effects/gl-card';
+import { SolidLit } from './solid-lit';
+import { SolidPlaces } from './solid-places';
+import { SolidProgram } from './solid-program';
+import { SolidScene } from './solid-scene';
+import { lampCorners, lampSees, solid, solidCorners, solidNear } from './solid-shader';
+import { SoftLight } from './soft-light';
+import { laid, water, waterCorners, whole } from './solid-water';
+
+interface Kept { scene: SolidScene; lit: SolidLit }
+interface Glass { laid: Target; drawn: WebGLFramebuffer; held: readonly WebGLRenderbuffer[] }
+type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp', SolidProgram>>;
+type Told = Readonly<Record<string, readonly number[]>>;
+
+// A place that is made of solids (SolidPlaces), drawn whole by the card in the place of its floors' pictures: all of
+// it in depth, with one lamp that throws shadows, the light that comes about corners, and water that it is seen in.
+// It leaves behind how far off each point is, as whoever stands there is sorted by. Nothing is drawn so until the
+// light is there that the site's build worked out (scripts/solid-lights.ts).
+export class SolidPainter {
+  private readonly kept = new Map<string, Kept>();
+  private readonly asked = new Set<string>();
+  private programs?: Programs;
+  private glass?: Glass;
+  private full?: Glass;
+  constructor(private readonly card: GlCard) {}
+  // Its programs, its faces and its light, before they are wanted.
+  async ahead({ storeyed }: Arena, wait: () => Promise<unknown>): Promise<void> {
+    const told = storeyed?.solids, name = told?.of;
+    if (!told || !name || this.asked.has(name)) { return; }
+    this.asked.add(name);
+    try {
+      const file = await fetch(`made/${name}.light`);
+      if (!file.ok) { return; }
+      const light = new Uint8Array(await file.arrayBuffer());
+      const made = this.programs ??= this.made();
+      await wait();
+      const place = SolidPlaces.of(name)!, [w, h, d] = SoftLight.size(place);
+      if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
+      while (Object.values(made).some(p => !p.ready)) { await wait(); }
+      this.kept.set(name, { scene: new SolidScene(this.card, place, light, made.lamp),
+        lit: new SolidLit(place, told.at, light) });
+    } catch (e) { console.error('The place is not drawn in solids', e); }
+  }
+  private made(): Programs {
+    const { card: { gl } } = this;
+    return { near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners, solid),
+      water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
+      lamp: new SolidProgram(gl, lampCorners, lampSees) };
+  }
+  // Whether an arena is drawn so, and how whoever is there is lit.
+  light({ storeyed }: Arena, up: number): SolidLit | undefined {
+    const lit = this.kept.get(storeyed?.solids?.of ?? '')?.lit;
+    if (lit) { lit.up = up; }
+    return lit;
+  }
+  paint({ arena: { storeyed, box: [, top, , high] }, storeys, seconds }: Frame): void {
+    const { of, at: [left, over] } = storeyed!.solids!, { scene } = this.kept.get(of)!, { place } = scene;
+    const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
+    const [far, open] = ArenaWell.through(well, up), { lamp, bright, lo, hi } = place;
+    const flicker = 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
+    const told: Told = { eye: [x + left * scale, y + over * scale, scale, focal],
+      page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
+      rows: [top - over, high, well.row - over, place.edge],
+      well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
+      span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], 0], lamp: [...lamp, bright * flicker],
+      when: [seconds % 6400, 0, 0, 0] };
+    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
+    this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
+    this.onto(this.glass, () => { this.solids(scene, { ...told, flip: [place.water, 1, up, 0] }); });
+    this.full = this.sized(this.full, [wide, tall]);
+    this.onto(this.full, () => {
+      this.nearest(scene, told);
+      this.solids(scene, told);
+      this.programs!.water.use(told, { ...scene.pictures, glass: [gl.TEXTURE_2D, this.glass!.laid.picture] });
+      scene.drawWater();
+    });
+    this.laid(told, lamp, this.full.laid.picture);
+  }
+  private nearest(scene: SolidScene, told: Told): void {
+    const { card: { gl } } = this;
+    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
+    this.programs!.near.use(told);
+    scene.draw();
+    gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
+  }
+  private solids(scene: SolidScene, told: Told): void { this.programs!.solid.use(told, scene.pictures); scene.draw(); }
+  // On the canvas, with the depth of each point, and the card left as the rest of the hall has it.
+  private laid({ eye, page, flip }: Told, [x, y, z]: readonly number[], shown: WebGLTexture): void {
+    const { card, card: { gl } } = this, [a, b, scale, focal] = eye as [number, number, number, number];
+    const [mx, my, wide, tall] = page as [number, number, number, number], up = z! - flip![2]!;
+    const k = focal / (focal - up * scale), at = [mx + (a + x! * scale - mx) * k,
+      my + (b + (y! - 1.15 * up) * scale - my) * k] as const;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wide, tall);
+    gl.depthFunc(gl.ALWAYS);
+    this.programs!.laid.use({ halo: [at[0], tall - at[1], scale * 3.2, 0.55] }, { shown: [gl.TEXTURE_2D, shown] });
+    gl.bindVertexArray(null);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND);
+    card.back();
+  }
+  private onto({ drawn, laid: { frame, wide, tall } }: Glass, draw: () => void): void {
+    const { card: { gl } } = this;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, drawn); gl.viewport(0, 0, wide, tall);
+    gl.clearColor(0.0016, 0.0022, 0.004, 0.9); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    draw();
+    gl.bindFramebuffer(gl.READ_FRAMEBUFFER, drawn); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, frame);
+    gl.blitFramebuffer(0, 0, wide, tall, 0, 0, wide, tall, gl.COLOR_BUFFER_BIT, gl.NEAREST);
+  }
+  // A picture so large, of light and not of ink, and what it is drawn on first, at four points to one.
+  private sized(was: Glass | undefined, [wide, tall]: readonly [number, number]): Glass {
+    const { card: { gl } } = this;
+    if (was?.laid.wide === wide && was.laid.tall === tall) { return was; }
+    for (const h of was?.held ?? []) { gl.deleteRenderbuffer(h); }
+    if (was) {
+      gl.deleteFramebuffer(was.drawn); gl.deleteFramebuffer(was.laid.frame); gl.deleteTexture(was.laid.picture);
+    }
+    gl.getExtension('EXT_color_buffer_float');
+    const [picture, frame, drawn] = [gl.createTexture(), gl.createFramebuffer(), gl.createFramebuffer()];
+    gl.bindTexture(gl.TEXTURE_2D, picture);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, wide, tall);
+    this.card.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, picture, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, drawn);
+    const held = ([[gl.RGBA16F, gl.COLOR_ATTACHMENT0], [gl.DEPTH_COMPONENT24, gl.DEPTH_ATTACHMENT]] as const)
+      .map(([of, at]) => {
+        const one = gl.createRenderbuffer();
+        gl.bindRenderbuffer(gl.RENDERBUFFER, one);
+        gl.renderbufferStorageMultisample(gl.RENDERBUFFER, 4, of, wide, tall);
+        gl.framebufferRenderbuffer(gl.FRAMEBUFFER, at, gl.RENDERBUFFER, one);
+        return one;
+      });
+    return { laid: { picture, frame, wide, tall }, drawn, held };
+  }
+}
