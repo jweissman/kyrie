@@ -4,6 +4,7 @@ import { HallClock } from '../../../src/survival/hall-clock';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Body, FoeKind, Happening } from '../../../src/survival/hall-types';
 import { HallWeb } from '../../../src/survival/hall-web';
+import type { Dealt } from './hall-blows-seen';
 
 // A blow that can be seen coming: where it falls, how far about that, how many milliseconds since, and for how many it
 // is up before it does.
@@ -18,7 +19,9 @@ export interface Blow { at: Point; wide: number; since: number; up: number }
 // many sparks it has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
   kind: FoeKind; bites?: number; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
-  large?: number; crouches?: number; held?: boolean; dead?: number; struck?: { since: number; way: Point } }
+  large?: number; crouches?: number; held?: boolean; dead?: number; struck?: Hit }
+// How one was struck last, and how long since (Dealt).
+type Hit = Omit<Dealt, 'id' | 'who' | 'at'>;
 
 // The rats that the rules tell of, carried by the frame from each place they are told to be at to the next.
 export class HallRats {
@@ -56,10 +59,9 @@ export class HallRats {
     const rat = this.all.get(HallNames.number(id));
     return rat && rat.dead === undefined ? HallRats.seen(rat) : undefined;
   }
-  // way: which way the blow went, a length of one.
-  struck(id: string, way: Point): void {
-    const rat = this.all.get(HallNames.number(id));
-    if (rat) { rat.struck = { since: 0, way }; }
+  struck({ who, way, hard, share, with: what, kills, last }: Omit<Dealt, 'id' | 'at' | 'since'>): void {
+    const rat = this.all.get(HallNames.number(who));
+    if (rat) { rat.struck = { since: 0, way, hard, share, with: what, kills, last }; }
   }
   falls(id: string): void {
     const rat = this.all.get(HallNames.number(id));

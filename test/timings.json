@@ -3274,6 +3274,7 @@
     "test/beasts.test.ts": 1900,
     "test/city-ward.test.ts": 1700,
     "test/places.test.ts": 2900,
+    "test/hall-harms.test.ts": 1500,
     "test/hall-news.test.ts": 2000
   }
 }

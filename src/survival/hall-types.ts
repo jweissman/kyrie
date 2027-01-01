@@ -58,7 +58,9 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // many stood about them. rules:
 // what the rules say of it, as in any fight of the game. from: of whom a bolt has gone on, or leapt. learns: a spell.
 // lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
-// is about to spring, or to bite.
+// is about to spring, or to bite. harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length
+// of one, and nowhere for a wound; how many points it took, of how many they had, and at the most have; whether they
+// fell by it; and the bolt that brought it.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -77,6 +79,8 @@ export type Happening =
   | { kind: 'breaks'; stone: number; at: Place }
   | { kind: 'raises'; who: string; at: Place; wide: number }
   | { kind: 'smites'; who: string; at: Place }
+  | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;
+    kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }
   | { kind: 'wards'; who: string; left: number }
   | { kind: 'leaves'; spark: number; at: Place }
@@ -87,4 +91,5 @@ export type Happening =
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
   | { kind: 'ends'; by: 'wound' | 'blow'; who?: string; about: number }
   | { kind: 'rules'; event: CombatEvent };
+export type Harms = Extract<Happening, { kind: 'harms' }>;
 export type Receipt = Happening & { tick: number };

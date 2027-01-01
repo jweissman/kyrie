@@ -2467,3 +2467,14 @@ Feature: Fights that cost
     Test: whoever strikes with their hands lifts them first, and they come down where whoever plays was
     Status: closed (1 Jan, hall-runs-0101): src/survival/hall-bands, hall-bites, hall-blows, hall-turns and hall-things; counted without a page
       by scripts/survival/hall-news. Twenty keys by each of four plain players
+
+  @OR-14331 @P2
+  Scenario: Every blow in the hall is told in one record, by which it can be drawn
+    Spec: test/hall-harms.test.ts
+    Test: each blow that does harm is told once: on whom, with what, how much of what they had, and whether it killed
+    Sources: OR-14331 (the lead, 1 January): "for every blow its direction, its harm against what the foe had, and whether it killed"
+    Spec: test/hall-harms.test.ts
+    Test: a blow has the way that it went, a length of one, and a wound has none
+    Spec: test/hall-harms.test.ts
+    Test: the blow of a bolt is seen as the bolt comes there, and of a volley one is the last
+    Status: closed (1 Jan, hall-runs-0101): src/survival/hall-harms, and web/arenas/hall/hall-blows-seen for the page

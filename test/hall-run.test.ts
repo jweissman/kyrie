@@ -3,6 +3,7 @@ import { HallHand, type Plays } from '../scripts/survival/hall-hand';
 import { HallCast } from '../src/survival/hall-cast';
 import type { CombatEvent, Fighter } from '../src/model';
 import { HallDraws } from '../src/survival/hall-draws';
+import { HallNames } from '../src/survival/hall-names';
 import { HallRules } from '../src/survival/hall-rules';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallRun } from '../src/survival/hall-run';
@@ -121,7 +122,7 @@ describe('a run in the hall', () => {
       return { you, said: rules.taken() };
     };
     const light = bitten(), deep = bitten({ damage: '1d4', damageBonus: 2 }), told = ({ said }: { said: CombatEvent[] }): number =>
-      said.filter(e => e.type === 'status' && e.detail === HallRules.wound).length;
+      said.filter(e => e.type === 'status' && e.detail === HallNames.wound).length;
     const single = light.said.filter(e => e.type === 'damage').every(e => e.type === 'damage' && e.amount === 1);
     expect([single, HallRules.bleeds(light.you), told(light)]).toEqual([true, false, 0]);
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);

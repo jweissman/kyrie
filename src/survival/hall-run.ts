@@ -140,7 +140,7 @@ export class HallRun {
     const about = foes.filter(f => HallSpace.far(f.at, at) - f.round < HallRun.about).length;
     const last = this.receipts.findLast(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.target === id);
     const who = last?.kind === 'rules' && last.event.type === 'damage' ? last.event.actor : undefined;
-    return who === HallRules.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by, about }
+    return who === HallNames.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by, about }
       : { by: 'blow', who, about };
   }
   // A thing is put to use as it is picked up. A potion is for one who has been hurt, and lies on until then.
