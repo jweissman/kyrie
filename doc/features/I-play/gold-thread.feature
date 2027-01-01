@@ -453,15 +453,10 @@ Feature: Aims and the gold thread
     Status: open (1 Dec)
     When: M22-beta, Game
 
-  Scenario: leads from a room whose every way has been along on toward a room not yet been to
+  Scenario: leads out of a dead end, and from a room whose every way has been along, on toward a room not yet been to
     Spec: test/small/gold-site-rest.test.ts
     In: gold on through a site's rooms been to
-    Test: leads from a room whose every way has been along on toward a room not yet been to
-
-  Scenario: leads out of a dead end by the one way there is, as far as the rest of the site begins
-    Spec: test/small/gold-site-rest.test.ts
-    In: gold on through a site's rooms been to
-    Test: leads out of a dead end by the one way there is, as far as the rest of the site begins
+    Test: leads out of a dead end, and from a room whose every way has been along, on toward a room not yet been to
 
   Scenario: leads one alone back to the help by gold where nothing more of the deep is open to her
     Spec: test/features/world/gold-to-help.pin.test.ts
