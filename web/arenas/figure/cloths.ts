@@ -61,7 +61,9 @@ export class Cloths {
             // A foot off the floor carries the cloth over it up, or a knee does.
     const [one, two] = late.map(leg => knee ? leg.knee : leg.ankle)
       .map(at => ({ on: at[0], up: Math.max(0, at[2] - high) * lifts })) as [Lift, Lift];
-    const apart = two.on - one.on, rises = (two.up - one.up) * apart / (apart ** 2 + 200) * 0.9;
+    const apart = two.on - one.on, most = 0.42;
+    // But it is heavy, and is not thrown up behind them like a flag.
+    const rises = Math.max(-most, Math.min(most, (two.up - one.up) * apart / (apart ** 2 + 200) * 0.9));
     // No narrower than the hips above it leave it.
     const part = Math.min(1, high / 53);
     return { ahead: (front - back) / 2, right: (right - left) / 2, deep: Math.max(8.5 * part + 4, (front + back) / 2),
