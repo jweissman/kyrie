@@ -68,7 +68,7 @@ export class Environment {
   // One whose night awake has not told on them yet (needs.kyr's upTheNight, an iron gut's) is not weary for want of
   // sleep with the rest; hunger spares nobody.
   static weary(world: World, actor: string | undefined, members: string[]): { weary?: string[] } {
-    if (!actor || !world.declares('weary')) { return {}; }
+    if (!actor || !world.declares('hungry')) { return {}; }
     if (world.related('hungry', actor).length) { return { weary: members }; }
     if (!world.related('weary', actor).length) { return {}; }
     const up = this.upTheNight(world), wearied = members.filter(m => !up.has(m));

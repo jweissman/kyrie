@@ -318,10 +318,14 @@ Module world_core "Bodies, places, time and the shared catalog" {
   // sleep, and lights them again after, with what was left of them (see FieldUse.advance): a candle and a lantern had
   // both burned dry over a night waited out in a cellar under the tower (the fresh playtest of 7 November).
   Relation sittingOut(group).
+  // Too long without sleep (when that comes: needs.kyr). Hours sat out are no sleep, and the morning says so to a company
+  // that is: it had waited a night out weary beside a bed, and was told only that it was morning (OR-7991).
+  Relation weary(group).
   Action wait_for_light(actor: group) "Wait until first light" {
     Requires able(actor) and dark() and not onGuard(actor). Time untilLight(clock). Interrupted when threatened(actor).
     Meanwhile sittingOut(actor).
     Result "The sky greys, then lightens. It is morning.".
+    Result "You have waited, and not slept, and are weary still." when weary(actor).
   }
   Measure untilDark(clock). Measure untilTurn(clock).
   Action wait_for_dark(actor: group) "Wait until dark" {
