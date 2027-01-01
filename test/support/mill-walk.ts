@@ -32,7 +32,7 @@ export class MillWalk {
   // (folded, above), gear shifted from hand to hand, a word with someone who may let the company by (the fight had else
   // is walked), and a blow at a friend.
   private static readonly idle = new RegExp(`^(${['wait\\(', 'wait_for_dark', 'wait_watch', 'search\\(', 'rest_',
-    'talk_to', 'take_leave', 'hold_here', '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds', 'bind_again',
+    'talk_to', 'take_leave', 'hold_here', `part_with\\(party,${MillWalk.own}wenna`, '(un)?equip_item', 'light_item', 'douse_item', 'transfer_item', 'put_item', 'bind_wounds', 'bind_again',
     'jest', 'praise', 'hearten', 'talk_round', 'face_down', 'pass_off', 'look_down', 'take_(from|pile)', `take_item\\(party,${MillWalk.own}held`,
     `attack\\(party,${MillWalk.own}(wenna|miller)`, `${MillWalk.own}(draw_the_gate_bolt|feel_through|why_|aled_|kell_|clear_the_weed|look_in|read_the_tallies)`,
     `${MillWalk.own}captain_(silence|clerk|loft)\\(party,${MillWalk.own}(yard|cellar)`,
@@ -52,8 +52,7 @@ export class MillWalk {
     noon: c => !this.word(c) && !this.holds(c, 'captured', this.id('captain'), 'party') ? 'any hour'
       : this.number(c, 'day') > 1 || this.number(c, 'hour') >= 12 ? 'noon' : 'morning' };
   private static readonly mill: Record<string, Read> = {
-    aled: c => this.holds(c, 'travelsWith', this.id('miller'), 'party') ? 'Aled along'
-      : `Aled at ${this.at(c, this.id('miller'))}${this.holds(c, 'freedBy', this.id('miller'), 'party') ? ', free' : ''}`,
+    aled: c => this.aled(c),
     wenna: c => this.state(c, 'pengrate'), word: c => this.word(c) ? 'on his word' : 'on no word',
     bell: c => this.state(c, 'bellrope') === 'bellrope rung' ? 'bell rung' : 'bell quiet',
     // What he has asked and waits on, there before the company: who holds the light, or whether it is a bargain.
@@ -65,8 +64,19 @@ export class MillWalk {
     // His step on its way down, and the company lying behind the shaft from it.
     heard: c => this.holds(c, 'witnessed', 'party', this.id('tread')) ? 'his step heard'
       : this.holds(c, 'unseen', 'party', this.id('captain')) ? 'hidden' : 'in the open' };
+  // Parted with (an act of its own since OR-13997), he stays where he was left, and the mill asks only whether he is
+  // along: noon hangs him where he is not, and no act asks which room he is in. By each room, its states had been over
+  // four times as many, and the walk as long (OR-14251; test/mill-parted).
+  private static aled(c: Campaign): string {
+    const at = this.at(c, this.id('miller'));
+    if (this.holds(c, 'travelsWith', this.id('miller'), 'party')) { return this.along; }
+    if (!this.holds(c, 'freedBy', this.id('miller'), 'party')) { return `Aled at ${at}`; }
+    return at === 'nowhere' ? 'Aled gone' : this.left;
+  }
+  private static readonly along = 'Aled along';
+  private static readonly left = 'Aled left behind';
   private static readonly hours = /^(wait_hour\(|oubliette__(sit_in_the_straw|lie_still))/;
-  private static key(c: Campaign): string {
+  static key(c: Campaign): string {
     const loose = this.caged['cage']!(c) === 'loose', gone = this.ways['morrow']!(c) === 'Morrow gone';
     return [this.ways, ...gone ? [] : [this.caged], ...gone || !loose ? [] : [this.mill]]
       .flatMap(of => Object.values(of).map(read => read(c))).join(', ');
@@ -93,8 +103,10 @@ export class MillWalk {
   // so past this many the newest goes first, and no more gather (a runner of the night was stopped with two such walks
   // on it, 24 December).
   private static readonly waiting = 100;
-  static async from(session: PlaySession): Promise<MillWalk> {
-    const walk = new MillWalk();
+  // parting: whether Aled is parted with at every state he can be.
+  private constructor(private readonly parting: boolean) {}
+  static async from(session: PlaySession, parting: boolean): Promise<MillWalk> {
+    const walk = new MillWalk(parting);
     walk.found(session, [], undefined);
     while (walk.queue.length) {
       await walk.expand((walk.queue.length > this.waiting ? walk.queue.pop() : walk.queue.shift())!);
@@ -104,8 +116,10 @@ export class MillWalk {
   // All that can be learned in the mill, or said of oneself there, that a way with Morrow asks.
   private static readonly learned = ['knows(party, debt)', 'knows(party, charter)', 'knows(party, mark)',
     'toldBy(captain, party, clerk)'];
+  // Aled is parted with by the one who knows nothing, who has the fewest ways out: what is learned only adds to them.
   static async whole(knowing: 'nothing' | 'all'): Promise<MillWalk> {
-    return this.from((await MillAlone.lit(knowing === 'all' ? { given: this.learned } : {})).session);
+    const { session } = await MillAlone.lit(knowing === 'all' ? { given: this.learned } : {});
+    return this.from(session, knowing === 'nothing');
   }
 
   // The states no road out is reached from, each with the acts that led there.
@@ -134,7 +148,8 @@ export class MillWalk {
     if (!MillWalk.out(key)) { this.queue.push({ state, session }); }
   }
   private async expand({ state, session }: { state: MillState; session: PlaySession }): Promise<void> {
-    const acts = new Map(session.campaign.offered().map(o => o.id).filter(id => !MillWalk.idle.test(id))
+    const acts = new Map(session.campaign.offered().map(o => o.id).filter(id => !MillWalk.idle.test(id)
+      && (this.parting || !id.startsWith('part_with')))
       // Whoever of the company goes first at a risk: one of them, the first to be offered it.
       .reverse().map(id => [id.replace(/member_\w+/, 'member'), id]));
     state.acts = acts.size;
@@ -148,10 +163,12 @@ export class MillWalk {
       }
     }
   }
-  // A room gone into, all else as it is: a state already met is come to from this one too, and not played again.
+  // A room gone into, or Aled parted with or asked along again, all else as it is: a state already met is come to from
+  // this one too, and not played again.
   private met(from: string, act: string): boolean {
-    const to = /^go\(party,\w+,\w+,(\w+)\)$/.exec(act)?.[1]?.replace(MillWalk.own, '');
-    const key = to && from.replace(/^\w+/, to);
+    const to = /^go\(party,\w+,\w+,(\w+)\)$/.exec(act)?.[1]?.replace(MillWalk.own, ''), { along, left } = MillWalk;
+    const key = to ? from.replace(/^\w+/, to) : act.startsWith(`part_with(party,${MillWalk.own}miller`) ? from.replace(along, left)
+      : act.startsWith(`recruit(party,${MillWalk.own}miller`) ? from.replace(left, along) : undefined;
     if (!key || !this.states.has(key)) { return false; }
     this.before.set(key, (this.before.get(key) ?? new Set<string>()).add(from));
     return true;
