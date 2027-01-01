@@ -6,7 +6,7 @@ import type { SpellId } from './hall-types';
 
 // When a spell goes off is for its slot to say, and for nothing else (DR-727), whatever the spell is: in the first,
 // often; in the area's, by a timer; in the aura's it is there all the while, and the less at a time; in the reaction's
-// it waits for a blow that is struck at whoever plays. A ward has one slot that it is made for, and stands in no other.
+// it waits for a blow that is struck at whoever plays, and for no crowd. A ward has one slot that it is made for, and stands in no other.
 export class HallWhen {
   // How long it rests between two, as a part of what it would; and in the aura's how much of its force each has, so
   // that it comes to as much in the end, and how large it is.
@@ -32,7 +32,7 @@ export class HallWhen {
     if (HallWhen.lesser(slot, id)) { one.pace = paces.aura; }
     if (slot === 'aura' || (slot === 'primary' && HallLessons.family(id) === 'cone')) { one.always?.(); }
     if (slot !== 'reaction' || HallLessons.family(id) === 'ward') { return; }
-    one.pace = paces.reaction;
+    [one.pace, one.few] = [paces.reaction, true];
     this.rested.set(one, 0);
   }
   gone(one: Stands): void { this.rested.delete(one); }

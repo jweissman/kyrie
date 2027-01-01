@@ -46,6 +46,9 @@ describe('a slot says when a spell goes off, and nothing else does', () => {
     const { told } = played('fireball', 'reaction', { blows: [100] });
     expect(told.filter(r => r.kind === 'gathers').map(r => r.tick)).toEqual([100]);
     expect(told.filter(r => r.kind === 'bursts')).toHaveLength(1);
+    // One alone, and at hand, is enough; and it does not reach whoever lets it go.
+    const near = played('fireball', 'reaction', { blows: [100], at: [[1.2, 0]] }).told.find(r => r.kind === 'bursts')!;
+    expect(near.kind === 'bursts' && HallSpace.far(near.at, [0, 0]) - near.far).toBeGreaterThan(0.3);
   });
   test.each(spells)('%s waits in the reaction for a blow, goes off at it, and then rests', spell => {
     const at: readonly Place[] = spell === 'web' ? [[6, 0], [7, 1], [7, -1], [6.5, 0]] : crowd;

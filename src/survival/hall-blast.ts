@@ -44,8 +44,8 @@ export class HallBlast extends HallRested implements Stands {
   }
   // Toward where most of them stand in it.
   private best(): Place | undefined {
-    const { around: { player: { at } }, way: { least, near } } = this, all = this.aim.seen(near * this.cast.large);
-    let best: Place | undefined, most = least - 1;
+    const { around: { player: { at } }, way: { near } } = this, all = this.aim.seen(near * this.cast.large);
+    let best: Place | undefined, most = this.least(this.way.least) - 1;
     for (const foe of all) {
       const way = HallSpace.way(at, foe.at), many = all.filter(f => this.in(f, at, way)).length;
       if (many > most) { [best, most] = [way, many]; }

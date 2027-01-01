@@ -1,4 +1,5 @@
 import { HallClock } from './hall-clock';
+import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
@@ -9,7 +10,7 @@ interface Spun { id: number; at: Place; until: number; held: Set<string> }
 // Web in a slot: spun behind whoever plays as they go, or toward the nearest while they stand, and it stays there. It
 // holds whoever fails to spring clear of it, and slows all others, whoever plays among them; and fire burns it, and
 // them in it.
-export class HallWeb implements Stands {
+export class HallWeb extends HallRested implements Stands {
   readonly ability = 'web';
   // The books' twenty feet about its middle, in squares; how far off its edge is from whoever spins it; for how many it
   // waits; how many seconds one stays; and how many to the next.
@@ -21,10 +22,8 @@ export class HallWeb implements Stands {
   // How much of its pace one keeps who has sprung clear, and is in it still.
   private static readonly slow = 0.5;
   all: Spun[] = [];
-  ready = 0;
-  pace = 1;
   private many = 0;
-  constructor(private readonly around: Around) {}
+  constructor(private readonly around: Around) { super(); }
   private in({ at }: Spun, body: Body): boolean {
     return HallSpace.far(body.at, at) <= HallWeb.far && this.around.ground.clear(at, body.at);
   }
@@ -51,11 +50,11 @@ export class HallWeb implements Stands {
   }
   private spins(tick: number): void {
     const { around, around: { player: { at: [x, y] }, ground } } = this, [dx, dy] = around.back();
-    const { far, off, least, lasts, every } = HallWeb, out = far + off;
+    const { far, off, lasts, every } = HallWeb, out = far + off;
     const at = ground.stood([x + dx * out, y + dy * out], 0.3);
-    if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < least) { return; }
+    if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < this.least(HallWeb.least)) { return; }
     const web = { id: ++this.many, at, until: tick + lasts * HallClock.ticks, held: new Set<string>() };
-    this.ready = tick + Math.round(every * this.pace * HallClock.ticks);
+    this.rests(tick, every);
     this.all.push(web);
     around.say({ kind: 'spins', web: web.id, at, far, lasts });
   }

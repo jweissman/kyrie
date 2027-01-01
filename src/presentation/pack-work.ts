@@ -39,8 +39,8 @@ export class PackWork {
     const kind = this.kind(held);
     if (!kind) { return undefined; }
     const did = this.did(held), { harm, harmed, took } = did, n = did[kind], { number } = PackWork;
-    const most = this.lanes.filter(l => this.kind(l) === kind).map(l => this.did(l)[kind]);
-    const all = kind === 'took' ? took + this.work.hurt : Math.max(...most);
+    const all = kind === 'took' ? took + this.work.hurt : this.lanes.filter(l => this.kind(l) === kind)
+      .reduce((most, l) => Math.max(most, this.did(l)[kind]), 0);
     const word = PackWork.met[held.words.find(w => PackWork.met[w.is])?.is ?? 'push']!;
     return { most: number(n), part: all ? n / all : 0,
       says: kind === 'harm' ? `harm, to ${number(harmed)}` : kind === 'took' ? PackWork.took[PackWork.key(held)]! : word,

@@ -126,9 +126,9 @@ html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(
 .lane-small .lane-word[data-lit] figcaption { display: block; font-size: 14px; }
 /* The sheet of all that they have cast. */
 .hall-things[data-face="wears"] .sheet-page, .hall-things[data-face="casts"] .pack-page { display: none; }
-.sheet-page { --gap: 30px; box-sizing: border-box; max-width: 1220px; min-height: 100%; margin: 0 auto; padding: 72px 24px 24px; color: var(--ivory);
+.sheet-page { --gap: 30px; box-sizing: border-box; max-width: 1220px; min-height: 100%; margin: 0 auto; padding: 20px 24px 24px; color: var(--ivory);
   font: 400 16px/1.35 var(--told); }
-.sheet-page header { display: flex; align-items: baseline; gap: 18px; margin: 0 0 10px; }
+.sheet-page header { display: flex; align-items: baseline; gap: 18px; min-height: 52px; margin: 0; }
 .sheet-page h1 { margin: 0; font: 500 24px/1.2 var(--told); }
 .sheet-page header p { margin: 0; color: var(--dim); }
 .sheet-lanes { position: relative; }
@@ -161,7 +161,7 @@ html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(
 :is(.sheet-threads [data-of="heap"], .sheet-uses [data-of="heap"] svg) { color: #a9a497; }
 @media (max-width: 1099px) {
   .sheet-page { padding: 120px 8px 24px; }
-  .sheet-page header { display: block; }
+  .sheet-page header { display: block; margin-bottom: 8px; }
   .sheet-page h1 { font-size: 21px; }
   .sheet-heads, .sheet-gap, .sheet-threads { display: none; }
   .sheet-lane, .sheet-lane[data-empty] { display: flex; flex-wrap: wrap; gap: 8px 0; min-height: 0; margin-bottom: 8px; padding: 10px; }
@@ -171,7 +171,8 @@ html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(
   .sheet-who b { font-size: 18px; }
   .sheet-part { order: 2; gap: 0; justify-content: flex-start; }
   .sheet-part:empty { display: none; }
-  .sheet-part .lane-word { min-width: 0; width: 57px; }
+  .sheet-part .lane-word { min-width: 0; width: 49px; }
+  .sheet-part figcaption { font-size: 13px; }
   .sheet-part .lane-pic { padding: 2px; }
   .sheet-uses:not(:empty) { order: 3; flex: 1 0 100%; display: grid; gap: 2px; margin: 0; padding: 6px 0 0; list-style: none; }
   .sheet-uses li { color: var(--dim); display: flex; align-items: center; gap: 7px; font: 400 14px/1.35 var(--told); }

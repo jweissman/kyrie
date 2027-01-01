@@ -51,6 +51,7 @@ export class HallFilm {
     ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
+  private static readonly struck = HallClock.ticks;
   // At which tick the second of two that are joined stands beside the first.
   private static readonly second = 1.4 * HallClock.ticks;
   // One thing with another of one's own, of which one makes what the other uses: they come thick, and there is time for
@@ -81,17 +82,18 @@ export class HallFilm {
     this.holds(of.joined ? [of.joined] : spell ? [spell, of.beside] : []);
   }
   private holds(those: readonly (SpellId | undefined)[]): void {
-    const { of: { spell, slot, grafts, alone }, fight: { slots } } = this;
-    slots.holds(those, { ...spell && { grafts: { [spell]: grafts } }, ...alone && { slots: { [slot]: alone } } });
+    const { of: { spell, slot, grafts, alone, joined }, fight: { slots } } = this;
+    slots.holds(those, { ...spell && { grafts: { [spell]: grafts } }, ...alone && { slots: { [slot]: alone } } },
+      spell && !joined ? { [spell]: slot } : {});
   }
   // One of the things that are offered, as a film of itself. start: a place in the hall with nothing near.
-  static of({ spells, charm, slots = [], masteries, works }: Offered, { level, grafts = {}, start }: { level: number;
+  static of({ spells, charm, slots = [], masteries, works, goes }: Offered, { level, grafts = {}, start }: { level: number;
     grafts?: Record<string, CharmName[]>; start: Place },
     n: number): HallFilm | undefined {
     const subjects: Subject[] = masteries ? masteries.map(m => this.mastered(m))
       : charm ? slots.map(({ slot, spell }) => spell
       ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
-      : spells.map(spell => ({ slot: 'area', spell, grafts: [] }));
+      : spells.map((spell, at) => ({ slot: goes?.[at]?.slot ?? HallLessons.slot(spell), spell, grafts: [] }));
     const subject = subjects[n], work = works?.[n];
     return subject && new HallFilm(start, level, !work ? subject
       : { ...subject, beside: work.with, joined: work.makes ? subject.spell! : work.with });
@@ -120,6 +122,8 @@ export class HallFilm {
     const again = this.of.twice && signs !== undefined && Math.abs(gone - signs - 1) < 0.01;
     const hand: Hand = gone === signs || again ? { signs: [x + 3, y] } : {};
     fighter.hp = fighter.maxHp;
+    // Nobody is near enough to strike them, and what waits for a blow has one.
+    if (this.of.slot === 'reaction' && this.tick % HallFilm.struck === 1) { fight.slots.blown(this.tick); }
     if (this.of.joined && this.tick === HallFilm.second) { this.holds([this.of.spell, this.of.beside]); }
     return fight.on([x + gone * goes, y], hand);
   }

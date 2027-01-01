@@ -26,8 +26,10 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.
 // ends: it stands there no more. again: it goes off now, however lately it did. ready: the tick from which on it can go
-// off again. always: it is to be there all the while.
-export interface Stands { readonly ability: string; pace?: number; ready?: number; on(tick: number): void;
+// off again. always: it is to be there all the while. few: it
+// waits for no crowd.
+export interface Stands { readonly ability: string; pace?: number; ready?: number; few?: boolean;
+  on(tick: number): void;
   always?(): void;
   burns?(at: Place, far: number, by: string): void; ends?(): void; again?(tick: number): void }
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.

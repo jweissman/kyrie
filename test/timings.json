@@ -3302,6 +3302,8 @@
     "test/storeys-counted.test.ts": 4000,
     "test/hall-held.test.ts": 1500,
     "test/hall-spells-many.test.ts": 900,
-    "test/hall-coats.test.ts": 1500
+    "test/hall-coats.test.ts": 1500,
+    "test/hall-sentence.test.ts": 2500,
+    "test/hall-when.test.ts": 2500
   }
 }
