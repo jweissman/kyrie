@@ -132,11 +132,12 @@ describe('a run in the hall', () => {
     const all = Array.from({ length: 12 }, (_, i) => played('stands', `run-${i}`, () => false));
     const long = all.map(({ run }) => run.fight.tick / HallClock.ticks);
     // It was three quarters of a minute until the first two minutes were made kinder (OR-14330): fewer shoot, turns to
-    // strike are further apart for a minute, and a level makes whoever plays whole. Who only stands still falls.
+    // strike are further apart for a minute, and a level makes whoever plays whole. Who only stands still falls,
+    // by a blow or of the wound that one left.
     expect(long.filter(s => s < 75).length).toBeGreaterThan(6);
     expect(long.filter(s => s < 15)).toEqual([]);
     for (const { run, all: receipts } of all) {
-      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow',
+      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: expect.stringMatching(/^(blow|wound)$/),
         who: expect.stringMatching(/^(rat|slinger|trapper|ogre|goblin)-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
       expect(run.on([1, 1])).toEqual([]);
