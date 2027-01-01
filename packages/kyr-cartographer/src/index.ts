@@ -20,6 +20,7 @@ export { PlanInk, type InkAsked, type InkMarks } from './ink/plan-ink';
 export type { InkAlike, InkName } from './ink/ink-names';
 export type { Piece, Use, UseBook } from './use-book';
 export { PlanRelief, type Picture } from './relief/plan-relief';
+export { PlanGlass, type GlassFall, type GlassOpening } from './relief/glass/plan-glass';
 export { Reach } from './reach';
 export { Runs } from './runs';
 export { StructurePlan, type StructureAsked } from './structure-plan';

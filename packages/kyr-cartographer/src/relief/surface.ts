@@ -52,9 +52,9 @@ export class Surface {
     const length = Math.sqrt(x * x + y * y + z * z);
     if (length < 0.00001) { return; }
     const sign = y * Surface.rise + z >= 0 ? 1 : -1;
-    const { glows } = this;
-    this.facing = glows ? -1 : Math.min(1.5, Math.max(0, (z * Shade.falls - x * Shade.aside - y) * sign / length / Shade.falls));
-    const light = glows ? 1 : Math.min(1.23, 0.69 + 0.43 * Math.max(-0.53, (0.97 * z - 0.63 * x - 0.1 * y) * sign / length));
+    const { glows } = this, way = sign / length, to = (z * Shade.falls - x * Shade.aside - y) * way / Shade.falls;
+    this.facing = glows ? -1 : Math.min(1.5, Math.max(0, to));
+    const light = glows ? 1 : Math.min(1.23, 0.69 + 0.43 * Math.max(-0.53, (0.97 * z - 0.63 * x - 0.1 * y) * way));
     if (this.shadow) { this.scan(this.fallen(a), this.fallen(b), this.fallen(d)); }
     else if (Math.abs(z) > 0.00001) { this.scan(a, b, d); }
     this.scan(a, b, d, [c[0] * light, c[1] * light, c[2] * light]);

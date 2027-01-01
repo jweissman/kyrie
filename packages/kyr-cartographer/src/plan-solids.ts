@@ -12,9 +12,9 @@ export class PlanSolids {
   // How far a foot is kept from any wall.
   static readonly margin = 0.08;
   static readonly high: Partial<Record<StructureThing, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
-    statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4, barrel: 0.45,
-    urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55, mushroom: 0.15,
-    piano: 0.5, billiard: 0.5, sofa: 0.4, greatbed: 0.45, plant: 0.4, cypress: 1.2, tree: 1.2,
+    statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4,
+    barrel: 0.45, urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55,
+    mushroom: 0.15, piano: 0.5, billiard: 0.5, sofa: 0.4, greatbed: 0.45, plant: 0.4, cypress: 1.2, tree: 1.2,
     millstone: 0.52, sacks: 0.42, hay: 0.45, manger: 0.53, trough: 0.35, nestboxes: 0.86, handcart: 0.48,
     logs: 0.3, sawbench: 0.48, bellows: 0.46, grindstone: 0.62, quintain: 0.76, shields: 0.6, well: 0.42,
     breadoven: 0.8, kneadingboard: 0.46, washstand: 0.48, skep: 0.55, herbbed: 0.24, dryingrack: 0.83,
@@ -24,7 +24,8 @@ export class PlanSolids {
   // What a thing leaves clear of its squares, seen from its back: on its left, behind it, on its right, before it.
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
-    bench: [0.1, 0.33, 0.1, 0.33], pew: [0.06, 0.24, 0.06, 0.24], table: [0.15, 0.1, 0.15, 0.1], bed: [0.175, 0.1, 0.175, 0.1],
+    bench: [0.1, 0.33, 0.1, 0.33], pew: [0.06, 0.24, 0.06, 0.24], table: [0.15, 0.1, 0.15, 0.1],
+    bed: [0.175, 0.1, 0.175, 0.1],
     shelf: [0.1, 0.1, 0.1, 0.5], crate: [0.175, 0.175, 0.175, 0.175], rack: [0.1, 0.1, 0.1, 0.6],
     anvil: [0.1, 0.35, 0.1, 0.35], hearth: [0.1, 0.1, 0.1, 0.35], chest: [0.1, 0.225, 0.1, 0.225],
     fire: [0.1, 0.1, 0.1, 0.1], throne: [0.65, 0.1, 0.65, 0.325], rubble: [0.1, 0.1, 0.1, 0.1],

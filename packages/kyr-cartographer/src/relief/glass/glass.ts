@@ -1,14 +1,15 @@
 import type { Colour } from '../brush';
 import type { Point } from '../../plan-types';
 
-// Every colour of glass there is: how much of each light goes through it, of one, as light is and not as a screen says it.
+// Every colour of glass there is: how much of each light goes through it, of one, as light is and not as a screen
+// says it.
 export type Hue = 'cobalt' | 'deep' | 'night' | 'azure' | 'sky' | 'ruby' | 'garnet' | 'murrey' | 'gold' | 'amber'
   | 'horn' | 'white' | 'green' | 'leaf' | 'sea';
 // One cut of glass: which it is, and so where its leads are; its colour; and how light it is among those of its colour.
 export interface Cut { id: number; light: Colour; tone: number }
 // What a window shows: the cut at each point of it, from left to right of its middle and up from its sill. The opening
 // is one wide.
-export type Cartoon = (x: number, y: number) => Cut;
+export interface Cartoon { at(x: number, y: number): Cut }
 
 export class Glass {
   static readonly hues: Record<Hue, Colour> = { cobalt: [0.006, 0.086, 0.4], deep: [0.006, 0.036, 0.2],
@@ -42,7 +43,7 @@ export class Glass {
   static holds(points: readonly Point[], x: number, y: number): boolean {
     let within = false;
     for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-      const [ax, ay] = points[i]!, [bx, by] = points[j]!;
+      const a = points[i]!, b = points[j]!, ax = a[0], ay = a[1], bx = b[0], by = b[1];
       if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) { within = !within; }
     }
     return within;

@@ -21,23 +21,27 @@ export class Bay {
   static of({ tracery }: PlanWindow, nth: number): Bay {
     if (tracery === 'rose') {
       const r = 1.12;
-      return new Bay([{ at: 0, sill: 1.52 - r, wide: 2 * r, round: true, shows: (x, y) => Rose.at(x * 2, y * 2 - 1) }]);
+      return new Bay([{ at: 0, sill: 1.52 - r, wide: 2 * r, round: true, shows: new Rose() }]);
     }
-    const rounds = (at: number, [sill, wide, high]: readonly [number, number, number], key: number): Opening =>
-      ({ at, sill, wide, shape: new Lancet(high), shows: Rounds.of(high, key) });
-    if (!tracery) { return new Bay([-1, 1].map(i => rounds(i * 0.33, [0.16, 0.42, 1.8], nth * 2 + (i > 0 ? 1 : 0)))); }
-    const story: Opening = { at: 0, sill: 0.17, wide: 0.72, shape: new Lancet(Told.high), shows: Told.of(this.stories[nth % 7]!) };
-    return new Bay([rounds(-0.84, [0.17, 0.6, 3], nth * 2), story, rounds(0.84, [0.17, 0.6, 3], nth * 2 + 3)]);
+    if (!tracery) { return new Bay([0, 1].map(i => this.rounds(i * 0.66 - 0.33, [0.16, 0.42, 1.8], nth * 2 + i))); }
+    const shows = new Told(this.stories[nth % 7]!), shape = new Lancet(Told.high), low = [0.17, 0.6, 3] as const;
+    return new Bay([this.rounds(-0.84, low, nth * 2), { at: 0, sill: 0.17, wide: 0.72, shape, shows },
+      this.rounds(0.84, low, nth * 2 + 3)]);
+  }
+  private static rounds(at: number, [sill, wide, high]: readonly [number, number, number], key: number): Opening {
+    return { at, sill, wide, shape: new Lancet(high), shows: new Rounds(high, key) };
   }
   // The opening that a point along the wall is nearest to.
   by(a: number): Opening {
-    return this.openings.reduce((near, o) => Math.abs(a - o.at) - o.wide / 2 < Math.abs(a - near.at) - near.wide / 2 ? o : near);
+    return this.openings.reduce((near, o) =>
+      Math.abs(a - o.at) - o.wide / 2 < Math.abs(a - near.at) - near.wide / 2 ? o : near);
   }
   // The same wall from without, where no more of it is seen than its foot: a low light in place of each, and how far
   // within it a point is. high: how high that foot is.
   static low({ at, wide, round }: Opening, a: number, [z, high]: readonly [number, number]): number {
     const r = high * 0.36;
-    return round ? r - Math.hypot(a - at, z - high * 0.5) : new Lancet(Math.max(0.9, high * 0.7 / wide)).within((a - at) / wide, (z - high * 0.14) / wide) * wide;
+    if (round) { return r - Math.hypot(a - at, z - high * 0.5); }
+    return new Lancet(Math.max(0.9, high * 0.7 / wide)).within((a - at) / wide, (z - high * 0.14) / wide) * wide;
   }
   // How far within an opening a point is, in squares; less than nothing where it is without.
   static within({ at, sill, wide, round, shape }: Opening, a: number, z: number): number {

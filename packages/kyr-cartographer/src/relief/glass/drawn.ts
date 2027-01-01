@@ -23,7 +23,7 @@ export class Drawn {
       for (let i = 0; i < wide; i++, s++) {
         const x = (i + 0.5) / wide - 0.5, y = (j + 0.5) / wide;
         if (Bay.within(of, of.at + x * of.wide, of.sill + y * of.wide) <= 0) { continue; }
-        const cut = of.shows(x, y);
+        const cut = of.shows.at(x, y);
         this.ids[s] = cut.id; this.glass[s] = 1;
         if (!cuts.has(cut.id)) { cuts.set(cut.id, Drawn.melted(cut)); }
       }
@@ -58,6 +58,7 @@ export class Drawn {
   }
   // How light a cut is at a point of it: streaked as it was blown, and not as thick at one end as at the other.
   private static through({ id, lean }: Melted, x: number, y: number): number {
-    return (0.86 + 0.28 * Glass.grain(x * 26 + id % 97, y * 9 + id % 89)) * (1 + lean * Math.sin(x * 11 + y * 7 + id % 7));
+    const streak = Glass.grain(x * 26 + id % 97, y * 9 + id % 89);
+    return (0.86 + 0.28 * streak) * (1 + lean * Math.sin(x * 11 + y * 7 + id % 7));
   }
 }

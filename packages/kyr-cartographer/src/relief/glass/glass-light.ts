@@ -17,6 +17,10 @@ export class GlassLight {
   // How much of the light that is everywhere comes into it, and of what colour that is.
   private static readonly dim = [0.088, 0.1, 0.13] as const;
   private static readonly strong = 4.6;
+  // How much of the glass is still seen with no sun behind it.
+  static readonly still = 0.16;
+  // How much of the company's lantern is seen by day, so that the room stays dark about whoever walks in it.
+  readonly shaded = 0.36;
   private static readonly fine = 16;
   private static readonly reach = [0.02, 0.06, 0.13, 0.25, 0.42];
   // For each window the glass of it as it is seen, by its place among the plan's.
@@ -30,23 +34,32 @@ export class GlassLight {
   // How high over the floor the rays pass that were stopped by what stands before a point, in squares.
   private readonly over: Field;
   private constructor(private readonly sheet: Sheet, things: Brush, windows: readonly PlanWindow[]) {
-    const { unit, wide, from: { left, top, across, down } } = sheet, fine = Math.min(unit, GlassLight.fine), counts = { great: 0, rose: 0, low: 0 };
-    for (const [i, window] of windows.entries()) {
-      if (!window.stained) { continue; }
-      const kind = window.tracery === 'rose' ? 'rose' : window.tracery ? 'great' : 'low', bay = Bay.of(window, counts[kind]++);
-      const drawn = window.side < 2 ? [] : bay.openings.map(o => new Drawn(o, Math.round(Math.min(170, 90 + 1.6 * unit))));
-      const size = [window.wide / 2, window.tracery ? 2.7 : 1.1] as const;
-      if (window.side === 3) { this.seen.set(i, { bay, panel: new Panel(drawn, size, unit, [0.014, 0.16]) }); }
-      if (window.side > 1) {
-        this.lit.push({ panel: new Panel(drawn, size, 20, GlassLight.reach), window, x: window.at[0] - left, y: window.at[1] - top });
-      }
-    }
+    const { unit, wide, from: { across, down } } = sheet, fine = Math.min(unit, GlassLight.fine);
+    this.hang(windows);
     this.over = this.passed(things);
     const own = this.rooms(windows), pool = [0, 1, 2].map(() => new Field(across * fine, down * fine));
     this.fill(pool, fine);
     const round = pool.map(f => f.small(fine / 4, across * 4, down * 4).blurred(5.2));
-    this.rows = [new Coarse(own, unit / 4, wide), ...pool.map(f => new Coarse(f, unit / fine, wide)), ...round.map(f => new Coarse(f, unit / 4, wide))];
-    this.mask = this.rows[0]!.row; this.pool = this.rows.slice(1, 4).map(r => r.row); this.round = this.rows.slice(4).map(r => r.row);
+    this.rows = [...pool.map(f => new Coarse(f, unit / fine, wide)),
+      ...[...round, own].map(f => new Coarse(f, unit / 4, wide))];
+    const rows = this.rows.map(r => r.row);
+    this.pool = rows.slice(0, 3); this.round = rows.slice(3, 6); this.mask = rows[6]!;
+  }
+  // Each window of coloured glass, drawn once: as it is seen, and as its light goes.
+  private hang(windows: readonly PlanWindow[]): void {
+    const { sheet: { unit, from: { left, top } } } = this, counts = { great: 0, rose: 0, low: 0 };
+    for (const [i, window] of windows.entries()) {
+      const { stained, tracery, side, wide, at } = window;
+      if (!stained) { continue; }
+      // A window that the sun does not come by is not drawn, but counted: none is the same as another.
+      const bay = Bay.of(window, counts[tracery === 'rose' ? 'rose' : tracery ? 'great' : 'low']++);
+      if (side < 2) { continue; }
+      const fine = Math.min(170, 90 + 1.6 * unit);
+      const drawn = bay.openings.map(o => new Drawn(o, Math.round(o.round ? fine * 2.2 : fine)));
+      const size = [wide / 2, tracery ? 2.7 : 1.1] as const;
+      if (side === 3) { this.seen.set(i, { bay, panel: new Panel(drawn, size, unit, [0.014, 0.16]) }); }
+      this.lit.push({ panel: new Panel(drawn, size, 20, GlassLight.reach), window, x: at[0] - left, y: at[1] - top });
+    }
   }
   static of(sheet: Sheet, things: Brush): GlassLight | undefined {
     const windows = sheet.plan.shapes?.windows ?? [];
@@ -54,7 +67,8 @@ export class GlassLight {
   }
   // Where the rooms are, and their walls, four points to a square.
   private rooms(windows: readonly PlanWindow[]): Field {
-    const { plan: { rooms, width }, from: { left, top, across, down } } = this.sheet, out = new Field(across * 4, down * 4);
+    const { plan: { rooms, width }, from: { left, top, across, down } } = this.sheet;
+    const out = new Field(across * 4, down * 4);
     const ids = new Set(windows.filter(w => w.stained).map(w => w.room));
     for (const s of rooms.filter(r => ids.has(r.id)).flatMap(r => r.squares)) {
       const x = (s % width - left) * 4, y = (Math.floor(s / width) - top) * 4;
@@ -65,11 +79,12 @@ export class GlassLight {
     return out.blurred(1.2);
   }
   private passed(things: Brush): Field {
-    const { sheet: { unit, wide, from: { across, down } } } = this, q = 8, by = unit / q, out = new Field(across * q, down * q), { falls } = Shade;
+    const { sheet: { unit, wide, from: { across, down } } } = this, { falls, aside } = Shade;
+    const q = 8, by = unit / q, out = new Field(across * q, down * q);
     let last = new Float32Array(out.wide), now = new Float32Array(out.wide);
     for (let y = 0; y < out.tall; y++) {
       for (let x = 0; x < out.wide; x++) {
-        const before = x ? last[x - 1]! * Shade.aside + last[x]! * (1 - Shade.aside) : 0, past = Math.max(0, before - falls / q);
+        const before = x ? last[x - 1]! * aside + last[x]! * (1 - aside) : 0, past = Math.max(0, before - falls / q);
         const s = Math.floor((y + 0.5) * by) * wide + Math.floor((x + 0.5) * by);
         out.at[y * out.wide + x] = past;
         now[x] = Math.max(past, things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! / unit : 0);
@@ -82,8 +97,9 @@ export class GlassLight {
     const { from: { across, down } } = this.sheet, rgb: Rgb = [0, 0, 0], wide = across * fine;
     for (const { window: { wide: w, side }, x, y } of this.lit) {
       // Only so far as its rays go.
-      const long = 3.1 / Shade.falls, half = w / 2 + 0.5, left = side === 3 ? x - half : x, top = side === 3 ? y : y - half;
-      const right = Math.min(across, x + half + long * Shade.aside), foot = Math.min(down, y + long + (side === 3 ? 0 : half));
+      const long = 3.1 / Shade.falls, half = w / 2 + 0.5, back = side === 3;
+      const left = back ? x - half : x, right = Math.min(across, x + half + long * Shade.aside);
+      const top = back ? y : y - half, foot = Math.min(down, y + long + (back ? 0 : half));
       for (let j = Math.max(0, Math.floor(top * fine)); j < foot * fine; j++) {
         for (let i = Math.max(0, Math.floor(left * fine)); i < right * fine; i++) {
           const s = j * wide + i;
@@ -98,10 +114,7 @@ export class GlassLight {
   // The light of every window at a point of the picture, in squares, so high over the floor; added to out.
   // more: how much softer it is than on a floor.
   fallen([x, y]: Point, high: number, out: Rgb, more = 0): void {
-    const { over } = this, { strong } = GlassLight, { falls } = Shade;
-    const u = Math.min(over.wide - 1.01, Math.max(0, x * 8 - 0.5)), v = Math.min(over.tall - 1.01, Math.max(0, y * 8 - 0.5));
-    const i = Math.floor(u), j = Math.floor(v), s = j * over.wide + i, p = u - i, q = v - j, w = over.wide;
-    const past = (over.at[s]! * (1 - p) + over.at[s + 1]! * p) * (1 - q) + (over.at[s + w]! * (1 - p) + over.at[s + w + 1]! * p) * q;
+    const { strong } = GlassLight, { falls } = Shade, past = this.stopped(x * 8 - 0.5, y * 8 - 0.5);
     const open = 1 - Math.min(1, Math.max(0, (past - high - 0.02) * 4));
     if (open <= 0) { return; }
     for (const { panel, window: { side }, x: wx, y: wy } of this.lit) {
@@ -110,6 +123,13 @@ export class GlassLight {
       const along = side === 3 ? x - wx - far * Shade.aside : y - wy - far, step = Math.min(4, 0.2 + far * 0.72 + more);
       panel.read([side === 3 ? along : -along, far * falls + high], step, out, open * strong * (1 - 0.045 * far));
     }
+  }
+  // How high the rays pass there that come over whatever stands before it.
+  private stopped(x: number, y: number): number {
+    const { at, wide: w, tall } = this.over;
+    const u = Math.min(w - 1.01, Math.max(0, x)), v = Math.min(tall - 1.01, Math.max(0, y));
+    const i = Math.floor(u), j = Math.floor(v), s = j * w + i, p = u - i, q = v - j;
+    return (at[s]! * (1 - p) + at[s + 1]! * p) * (1 - q) + (at[s + w]! * (1 - p) + at[s + w + 1]! * p) * q;
   }
   // Where many cuts run together their light goes pale: as much of what is common to all three is taken off again.
   static fuller(rgb: Rgb): void {
