@@ -7,7 +7,7 @@ import { HallRules, type Far } from './hall-rules';
 // The plain hall's own script (OR-13983). The rules are begun before anything else is, and nothing waits for them.
 class HallMain {
   static start(): void {
-    const rules = new HallRules(HallMain.worker(), new URLSearchParams(location.search).get('key') ?? 'one');
+    const rules = new HallRules(HallMain.worker(), HallMain.asked('key') ?? HallRules.key());
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { HallMain.leave(); } });
     // For whoever measures the page or plays it by script, as the reader's own page has (kyrieMono).
@@ -20,6 +20,8 @@ class HallMain {
   }
   // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
   private static full(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl)); }
-  private static leave(this: void): void { location.href = location.protocol === 'file:' ? '../index.html' : '../'; }
+  private static asked(what: string): string | null { return new URLSearchParams(location.search).get(what); }
+  // To the arenas, and the one of them that it was come from.
+  private static leave(this: void): void { location.href = `../index.html#${HallMain.asked('from') ?? ''}`; }
 }
 HallMain.start();

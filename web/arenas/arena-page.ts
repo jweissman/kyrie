@@ -12,8 +12,10 @@ import { ArenaView } from './arena-view';
 import { ArenaWords } from './arena-words';
 
 // What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
-// over its picture; and whoever would draw it before the plain painter does.
-export interface Given { leave(): void; acted(act: Act): void; rules?: Rules;
+// over its picture; whoever would draw it before the plain painter does; the arena that is shown first, by its kind;
+// and what else may be gone to from here, a page of its own each, told which arena it was left from.
+export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; first?: string;
+  places?: readonly { name: string; goes(from?: string): void }[];
   painters?: readonly (() => ArenaPainter)[] }
 
 // The page behind the title's sword (DR-686, OR-14119): the arenas there are, one of them drawn large, somebody who
@@ -43,7 +45,8 @@ export class ArenaPage {
     this.choice.className = 'arena-choice';
     this.choice.setAttribute('aria-label', 'The arenas');
     away.classList.add('arena-away');
-    this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })));
+    this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })),
+      ...(given.places ?? []).map(p => this.button(p.name, () => { p.goes(this.shown?.kind); })));
     page.append(frame, this.choice, this.card, away);
     this.view = new ArenaView(frame, this.moved.bind(this),
       [...given.painters ?? [], ArenaPage.plain]);
@@ -53,7 +56,8 @@ export class ArenaPage {
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
     // A site built without its pictures has none to show, and says so.
-    if (arenas[0]) { void this.show(arenas[0]); } else { this.say('No arena has been drawn here.', []); }
+    const first = arenas.find(a => a.kind === given.first) ?? arenas[0];
+    if (first) { void this.show(first); } else { this.say('No arena has been drawn here.', []); }
   }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private button(label: string, press: () => void): HTMLButtonElement {
@@ -69,8 +73,8 @@ export class ArenaPage {
     const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
     if (way !== undefined || play !== this.play) { play.enters(way); }
     [this.shown, this.play] = [arena, play];
-    for (const [i, b] of [...this.choice.children].entries()) {
-      b.setAttribute('aria-pressed', String(this.arenas[i] === arena));
+    for (const [i, a] of this.arenas.entries()) {
+      this.choice.children[i]!.setAttribute('aria-pressed', String(a === arena));
     }
     await this.view.show(play, way !== undefined);
     for (const { to } of arena.spawns ?? []) {
