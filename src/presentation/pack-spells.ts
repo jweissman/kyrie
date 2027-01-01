@@ -13,19 +13,19 @@ type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
 // The slots for spells and the sockets of their charms, told for the pack's page (OR-14297): what stands in each and
 // what it does now; and of each spell and charm, what it would do in every place, or why it cannot go there.
 export class PackSpells {
-  constructor(private readonly pack: HallPack) {}
+  constructor(private readonly pack: HallPack, private readonly many: number) {}
   static readonly spell = 'spell:';
   // No spell has a picture of its own: what is drawn already that is the likest to each (a flame, a ball of fire).
   private static readonly pictures: Readonly<Record<string, string>> = { burning_hands: 'paintings/gear/torch.webp',
     flaming_sphere: 'paintings/gems/fire_opal.webp' };
   // Of the signature, the bolts it lets go at once in the hall; of any other, its harm, or else the first thing the
   // book says of it.
-  private static does(id: string): string {
-    const { name, description = '', effects, area } = Content.ability(id)!, { ability, many } = HallCast.spells().signature;
+  private does(id: string): string {
+    const { name, description = '', effects, area } = Content.ability(id)!, { ability } = HallCast.spells().signature;
     const harm = effects.find((e): e is Extract<Effect, { kind: 'damage' }> => e.kind === 'damage');
     if (!harm) { return description.split(/(?<=\.) /)[0] ?? name; }
     const does = `${MechanicsText.amount(harm.amount).replace(/ \(.*$/, '')} ${EffectSummary.damageType(harm)}`;
-    return id === ability ? `${many} bolts at once, each ${does}.` : Words.upper(`${does}${area ? ', to all it reaches' : ''}.`);
+    return id === ability ? `${this.many} bolts at once, each ${does}.` : Words.upper(`${does}${area ? ', to all it reaches' : ''}.`);
   }
   // What a charm does to a spell, a line to each of its values.
   static says({ back, through, springs }: Shot): string[] {
@@ -34,13 +34,13 @@ export class PackSpells {
       ...springs ? [`Springs on to ${springs === 1 ? 'another' : `${springs} others`}, for half the harm.`] : []];
   }
   private static next(n: number): string { return n === 1 ? 'the next' : `the next ${n}`; }
-  private static line({ spell, charm }: Socket, pack: HallPack): string {
+  private line({ spell, charm }: Socket, pack: HallPack): string {
     const item = charm && pack.thing(charm), shot = item ? pack.catalog.get(item.definition).socket : undefined;
-    return spell ? [this.does(spell), ...shot ? this.says(shot) : []].join(' ') : '';
+    return spell ? [this.does(spell), ...shot ? PackSpells.says(shot) : []].join(' ') : '';
   }
   get told(): PackSpell[] {
     return this.pack.sockets.map((at, n) => ({ cell: `spell-${n}`, socket: `socket-${n}`,
-      does: PackSpells.line(at, this.pack), ...at.charm && { charm: at.charm },
+      does: this.line(at, this.pack), ...at.charm && { charm: at.charm },
       ...at.spell && { name: Content.ability(at.spell)!.name, thing: PackSpells.spell + at.spell },
       ...!n && { signature: true as const } }));
   }
@@ -62,7 +62,7 @@ export class PackSpells {
   // Tried by another as they stand: what the spell there would do then, or why it may not be.
   private tried(act: (pack: HallPack) => string | undefined, n: number): PackPlace {
     const other = this.pack.another(), not = act(other), at = other.sockets[n]!;
-    return not ? { not } : { does: `${Content.ability(at.spell!)!.name}: ${PackSpells.line(at, other)}` };
+    return not ? { not } : { does: `${Content.ability(at.spell!)!.name}: ${this.line(at, other)}` };
   }
   // first: where it goes when it is only pressed twice: to an empty place, and a charm to a spell before none.
   private goes(kind: 'spell' | 'socket', tried: (n: number) => PackPlace): Goes {

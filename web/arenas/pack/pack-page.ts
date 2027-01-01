@@ -27,7 +27,10 @@ export class PackPage {
     window.addEventListener('pointermove', this.move.bind(this));
     window.addEventListener('pointerup', this.up.bind(this));
     window.addEventListener('pointercancel', this.lets.bind(this));
-    window.addEventListener('keydown', e => { PackKeys.on(e, this.root, this.lets.bind(this)); });
+    window.addEventListener('keydown', e => {
+      // Laid over another page, it has the keys only while it is seen.
+      if (this.root.checkVisibility()) { PackKeys.on(e, this.root, this.lets.bind(this)); }
+    });
   }
   hears({ told, not }: PackSaid): void {
     const at = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-nav]');
@@ -181,7 +184,8 @@ export class PackPage {
   private again(id: string): void {
     if (this.worn(id)) { this.asks({ doffs: id }); } else if (!this.thing(id)!.not) { this.asks({ wears: id }); }
   }
-  private lets(): void {
+  // Out of the hand, and nowhere.
+  lets(): void {
     this.held = this.press = this.aimed = undefined;
     this.ghost?.remove();
     this.ghost = undefined;

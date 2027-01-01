@@ -95,6 +95,35 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(await told.isVisible()).toBe(false);
     await page.close();
   }, 120000);
+  test('I opens what they wear and carry over the hall, which stands still, and goes on from there (OR-14294)', async () => {
+    await opened();
+    const line = page.locator('.hall-line'), things = page.locator('.hall-things'), how = page.locator('.hall-how');
+    await line.filter({ hasText: /0:01$/ }).waitFor();
+    // Nothing is found in the hall yet: the rules' word for it is put in their mouth.
+    await page.evaluate(() => {
+      const { rules } = (window as unknown as { kyrieHall: { rules: { you: object } } }).kyrieHall;
+      let you = rules.you;
+      Object.defineProperty(rules, 'you', { get: () => you && { ...you, things: 1 }, set: (to: object) => { you = to; } });
+    });
+    await how.filter({ hasText: 'I to put on what you have found.' }).waitFor();
+    await page.keyboard.press('KeyI');
+    await things.waitFor();
+    const at = await line.textContent(), stood = await page.evaluate(() => document.title);
+    await page.waitForTimeout(1300);
+    expect(await line.textContent()).toBe(at);
+    await page.locator('[data-cell="weapon"]').dblclick();
+    await page.locator('.pack-tile', { hasText: 'Staff' }).waitFor();
+    await page.keyboard.press('Escape');
+    await things.waitFor({ state: 'hidden' });
+    expect([await page.evaluate(() => document.title), await how.innerText()]).toEqual([stood,
+      expect.not.stringContaining('found')]);
+    await page.waitForFunction(was => document.querySelector('.hall-line')!.textContent !== was, at);
+    await page.keyboard.press('Tab');
+    await things.waitFor();
+    await page.keyboard.press('Tab');
+    await things.waitFor({ state: 'hidden' });
+    await page.close();
+  }, 30000);
   // As the title has them: the arenas in a frame over it, which say to it when they are left (EncyclopediaOverlay).
   test('the hall is among the places of the arenas behind the sword, and the way back leads to the one it was left from',
     async () => {

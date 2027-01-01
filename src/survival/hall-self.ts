@@ -12,8 +12,11 @@ import type { Body } from './hall-types';
 // (pack), and the body of them that fights, which is read again from it at a level and whenever what they wear has
 // changed. The hall adds no number of its own to either, but how far an ordinary pace takes one in a second.
 export class HallSelf {
-  readonly pack = new HallPack(HallSelf.made());
+  readonly pack = new HallPack(HallSelf.made(), ItemCatalog.canon, true);
   private level = 1;
+  // What they came with; and how many things they have found since that could be put on, and are not.
+  private readonly came = new Set(this.pack.things.map(i => i.id));
+  found = 0;
   // body: whose hit points, in a fight, are the ones that count.
   constructor(readonly body: Body) { this.reads(); }
   private static made(): Creature {
@@ -27,6 +30,9 @@ export class HallSelf {
     const { body: { fighter }, pack, pack: { creature, catalog } } = this, { maxHp, equipment } = pack.fighter;
     fighter.hp = Math.min(maxHp, fighter.hp + Math.max(0, maxHp - fighter.maxHp));
     Object.assign(fighter, { maxHp, equipment: structuredClone(equipment) });
+    const set = pack.sockets.map(s => s.charm);
+    this.found = pack.things.filter(i => !i.equipped && !this.came.has(i.id) && !set.includes(i.id)
+      && (catalog.get(i.definition).slot ?? catalog.get(i.definition).socket)).length;
     this.body.pace = HallCast.pace(this.level, fighter,
       Burden.load(catalog, creature) > Burden.capacity(catalog, creature));
   }
@@ -40,6 +46,15 @@ export class HallSelf {
   }
   // The hit points of the fight, to the creature, for whoever reads it while the fight stands still.
   rests(): void { this.changes(({ state }) => { state.hp = Math.max(1, this.body.fighter.hp); }); }
+  // The spells of the hall's slots, to the creature's own places for them, each with the charm that is in its socket.
+  stands(spells: readonly (string | undefined)[]): void {
+    this.changes(creature => {
+      for (const spell of spells) { if (spell) { Advancement.teach(creature, spell); } }
+      const was = creature.state.sockets ?? [];
+      creature.state.sockets = spells.map((spell, n) => ({ ...spell && { spell },
+        ...was[n]?.charm && { charm: was[n].charm } }));
+    });
+  }
   private changes(how: (creature: Creature) => void): void {
     const lease = this.pack.store.acquire([HallNames.you]);
     try { how(lease.creatures[0]!); lease.commit(lease.creatures, { advancement: true }); } finally { lease.release(); }

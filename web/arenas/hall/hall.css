@@ -6,6 +6,16 @@
   margin: 0; width: max-content; max-width: min(440px, calc(100vw - 32px)); text-align: center; text-wrap: balance;
   color: var(--ivory); font: 400 16px/1.45 var(--told);
   text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+@media (pointer: coarse) { .hall-how[data-opens] { pointer-events: auto; padding: 12px; } }
+/* What whoever plays wears and carries, over the hall, which is still seen to stand there. */
+.hall-things { position: fixed; z-index: 1; inset: 0; overflow: auto; background: color-mix(in srgb, var(--ground) 90%, transparent); }
+.hall-things[hidden] { display: none; }
+/* None of the hall's own words are under it. */
+body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away) { visibility: hidden; }
+.hall-back { position: absolute; right: max(24px, env(safe-area-inset-right)); top: max(12px, env(safe-area-inset-top)); min-height: 44px;
+  padding: 0 14px; border: 0; background: var(--surface); color: var(--ivory); font: 500 15px/1.2 var(--do); cursor: pointer; }
+.hall-back:focus-visible { outline: 2px solid var(--accent-line); }
+@media (max-width: 899px) { .hall-things .pack-page { padding-top: 72px; } }
 .hall-lights { position: absolute; left: 16px; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; pointer-events: none;
   max-width: min(360px, calc(100vw - 32px)); color: var(--dim); font: 400 15px/1.4 var(--told); text-shadow: 0 1px 3px #000; }
 .hall-line { position: absolute; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translateX(-50%); margin: 0;

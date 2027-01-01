@@ -9,8 +9,8 @@ import { HallSelf } from '../src/survival/hall-self';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
-// Whoever plays in the hall is one Creature of the engine's (OR-14294): what they wear is put on by the game's own acts,
-// and the fight reads it.
+// Whoever plays in the hall is one Creature of the engine's (OR-14294): what they wear is put on by the game's own
+// acts, and the fight reads it.
 const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
 const begun = (): HallRun => new HallRun('one', ground, HallRoom);
 const given = ({ pack: { store } }: HallRun, definition: string): void => {
@@ -60,4 +60,22 @@ test('the pack shows the hit points of the fight, and the slots what is cast fro
   run.fight.slots.takes('sphere');
   expect(run.spells).toEqual(['magic_missile', 'flaming_sphere', undefined, undefined]);
   for (let i = 0; i < HallClock.ticks; i++) { run.on(HallRoom.start); }
+});
+test('what is found and not put on is counted for the page, and nothing that they came with', () => {
+  const run = begun(), things = (): number | undefined => { run.dressed(); return run.standing.things; };
+  expect(things()).toBeUndefined();
+  given(run, 'boots_of_speed');
+  expect(things()).toBe(1);
+  run.pack.wears('boots_of_speed');
+  expect(things()).toBeUndefined();
+});
+test('the spells of the hall stand in the creature\'s own places, and a charm stays in its socket', () => {
+  const run = begun();
+  given(run, 'long_needle');
+  run.dressed();
+  expect(run.pack.sets('long_needle', 0)).toBeUndefined();
+  run.fight.slots.takes('sphere');
+  run.dressed();
+  expect(run.pack.sockets).toEqual([{ spell: 'magic_missile', charm: 'long_needle' }, { spell: 'flaming_sphere' }, {}, {}]);
+  expect(run.pack.stands('flaming_sphere', 2)).toBe('In the hall the spells stay where they are');
 });

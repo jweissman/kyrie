@@ -40,10 +40,12 @@ export class HallRun {
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.kit = { missile: slot, signature, you, sparks: this.sparks, slots: this.fight.slots };
   }
-  // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still. What
-  // is put on or taken off there tells in the fight once it has been read again (dressed).
+  // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still.
+  // What is put on or taken off there tells in the fight once it has been read again (dressed).
   get pack(): HallPack { this.self.rests(); return this.self.pack; }
-  dressed(): void { this.self.reads(); this.self.rests(); }
+  dressed(): void { this.self.reads(); this.self.rests(); this.self.stands(this.spells); }
+  // How many bolts their signature is now.
+  get fan(): number { return this.kit.signature.many; }
   // Their four spell slots: what is cast from each, the missile's first, and nothing from one that is empty.
   get spells(): readonly (string | undefined)[] {
     const { kit: { missile, slots: { standing } } } = this;
@@ -61,7 +63,7 @@ export class HallRun {
     const { level, got, needs, fight: { tick, slots: { ball }, player } } = this;
     const { fighter, pace, slow = 1, wards = 0 } = player;
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow, wards,
-      bleeds: HallRules.bleeds(fighter), ...ball && { ball } };
+      bleeds: HallRules.bleeds(fighter), ...ball && { ball }, ...this.self.found && { things: this.self.found } };
   }
   // The next tick, as a fight has it. While cards are offered nothing goes on but the taking of one.
   on(at: Place, hand: Hand = {}): readonly Receipt[] {

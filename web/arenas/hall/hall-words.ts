@@ -6,9 +6,9 @@ import type { CardId, Happening, Standing } from '../../../src/survival/hall-typ
 // whether it is over, or there are no rules to be had. edge: how red the edge of the page is, for what they have just
 // lost; asks: what of how to go about they have not done yet, and are told.
 export interface Saying { you?: Standing; offers?: readonly CardId[]; taken: readonly CardId[]; fell: number;
-  edge: number; asks: { walk: boolean; fan: boolean }; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
-// What can be asked of the run by its words: one of the cards, and another run.
-interface Asks { takes(which: number): void; begins(): void }
+  edge: number; asks: { walk: boolean; fan: boolean; things: boolean }; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
+// What can be asked of the run by its words: one of the cards, another run, and what whoever plays wears and carries.
+interface Asks { takes(which: number): void; begins(): void; opens(): void }
 
 // The words over the hall (OR-14055). While it is played they are hit points, level and time and nothing else; at a
 // level, three cards; and at the end, how it went, and another run.
@@ -29,6 +29,8 @@ export class HallWords {
     this.told.hidden = true;
     this.told.setAttribute('role', 'dialog');
     this.box.append(this.edge, this.how, this.sparks, this.line, this.life, this.told);
+    // By a finger, the line is itself the way to them (hall.css).
+    this.how.addEventListener('click', this.asks.opens);
     this.box.addEventListener('contextmenu', e => { e.preventDefault(); });
   }
   private static made(tag: string, className: string, textContent = ''): HTMLElement {
@@ -61,13 +63,15 @@ export class HallWords {
     if (laid !== this.laid) { this.lays(laid, how); }
     const ways = laid === 'none' ? HallWords.ways(how.asks) : '';
     if (this.how.textContent !== ways) { this.how.textContent = ways; }
+    this.how.toggleAttribute('data-opens', laid === 'none' && how.asks.things);
   }
   static get touch(): boolean { return matchMedia('(pointer: coarse)').matches; }
   // How to go about, said at the start: each part of it until it has been done. By touch there is no fan yet.
-  private static ways({ walk, fan }: Saying['asks']): string {
+  private static ways({ walk, fan, things }: Saying['asks']): string {
     const { touch } = this, goes = touch ? 'Touch the floor to walk.' : 'WASD or the right button to walk.';
     return [...walk ? [goes, 'Missiles go off by themselves.'] : [],
-      ...fan && !touch ? ['Q or the middle button for the fan.'] : []].join(' ');
+      ...fan && !touch ? ['Q or the middle button for the fan.'] : [],
+      ...things ? [`${touch ? 'Touch here' : 'I'} to put on what you have found.`] : []].join(' ');
   }
   private static part(bar: HTMLElement, part: number): void {
     const by = `scaleX(${Math.min(1, part).toFixed(3)})`;

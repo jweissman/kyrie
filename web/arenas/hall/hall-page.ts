@@ -15,6 +15,7 @@ import { HallPlay } from './hall-play';
 import type { Room } from './hall-room';
 import { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
+import { HallThings } from './hall-things';
 import { HallWords } from './hall-words';
 
 // The plain hall on the page (OR-13983). In every frame the hand is read first, whoever it walks is moved, and the view
@@ -30,6 +31,7 @@ export class HallPage {
   private readonly painters: ArenaPainters;
   private readonly frames: ArenaFrames;
   private readonly words: HallWords;
+  readonly things: HallThings;
   private readonly rests = new ArenaRests();
   private readonly spared = new ArenaSpared();
   private last = 0;
@@ -56,8 +58,11 @@ export class HallPage {
     this.scene = new HallScene(this.play, this.lens);
     this.painters = new ArenaPainters([...others, HallPage.plain], this.taken.bind(this));
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
-      uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this) });
-    this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this) });
+      uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
+      tabs: this.tabs.bind(this) });
+    this.things = new HallThings(rules, this.play.stops.bind(this.play));
+    this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
+      opens: this.opens.bind(this) });
     box.after(this.words.box, this.lights.line);
     this.page.fit();
     this.sized();
@@ -91,7 +96,12 @@ export class HallPage {
   }
   private square(view: Point): Point { return this.lens.square(view); }
   private stands(): Point { return this.play.walk.at; }
+  // The things of whoever plays, from the floor alone: not while a card is chosen, nor at the end.
+  private tabs(): boolean { return this.things.open || !this.play.still; }
+  private opens(): void { if (this.things.open || !this.play.still) { this.things.turned(); } }
   private other(key: string): void {
+    if (key === 'KeyI' || key === 'Tab') { this.opens(); }
+    if (this.things.open) { return; }
     if (key === 'KeyF') { this.frames.turned(); }
     if (key === 'KeyX') { void this.lights.turned(); }
     this.words.key(key);
@@ -143,6 +153,7 @@ export class HallPage {
   private says(): void {
     const { rules: { none, you }, play: { offers, taken, over, done: { fell }, learned, hurts: { edge } } } = this;
     this.words.says({ none, you, offers, taken, over, fell, edge,
-      asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.tick ?? 0) < HallPage.told * HallClock.ticks } });
+      asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.tick ?? 0) < HallPage.told * HallClock.ticks,
+        things: !this.things.known && !!you?.things } });
   }
 }

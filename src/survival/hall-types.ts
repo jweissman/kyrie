@@ -15,10 +15,10 @@ export interface Parts { fits: Uint8Array; out: Int32Array }
 export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // Somebody in the hall: what the rules know of them; where they stand, and how wide they are, from their middle; and
 // how far they go in a second. lane: how far to a side of the common way it keeps, across and down, so that many do not
-// go in file. wards: how many blows yet do nothing to it. reach:
-// how far off its own blow lands, past the width of both, where that is less than most have (HallSpace.blow). slow: how
-// much of its pace is left it, from 0, where something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; and where one that has a mind
-// of its own would go, or stays: all others come after whoever plays.
+// go in file. wards: how many blows yet do nothing to it. reach: how far off its own blow lands, past the width of
+// both, where that is less than most have (HallSpace.blow). slow: how much of its pace is left it, from 0, where
+// something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; and where one that has
+// a mind of its own would go, or stays: all others come after whoever plays.
 export type FoeKind = 'rat' | 'slinger' | 'ogre';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true;
@@ -30,9 +30,10 @@ export interface Slot { ability: string; every: number; reach: number; pace: num
 export interface Signature extends Slot { many: number; spread: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how many blows yet do nothing to them; whether they bleed; and
-// where the ball of fire is that rolls about them, from where they are.
+// where the ball of fire is that rolls about them, from where they are; and how many things they have found and not
+// put on.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; wards: number; bleeds: boolean; ball?: Place }
+  pace: number; wards: number; bleeds: boolean; ball?: Place; things?: number }
 // A spell that stands in a slot (HallSlots); and what a level is a choice of (HallCards).
 export type SpellId = 'hands' | 'sphere' | 'web';
 export type CardId = SpellId | 'reach' | 'shield' | 'fan' | 'whole';
