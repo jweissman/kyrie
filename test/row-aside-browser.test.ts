@@ -61,6 +61,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a row\'s aside at 390', () => {
       return es.map(e => e.getBoundingClientRect()).map(r => r.top >= told.bottom - 1 && r.bottom <= box.bottom + 1);
     });
     expect([rows.length > 1, rows.every(Boolean)]).toEqual([true, true]);
+    // On a tablet held upright no mark stands over the three that draw the land nearer (OR-14063).
+    await page.setViewportSize({ width: 820, height: 1180 });
+    await page.waitForTimeout(300);
+    expect(await page.evaluate(() => {
+      const box = (e: Element) => e.getBoundingClientRect(), tools = [...document.querySelectorAll('.field-tools button')];
+      const others = [...document.querySelectorAll('button')].filter(b => !tools.includes(b) && b.checkVisibility()).map(box);
+      return [tools.length, tools.map(box).filter(t => others.some(o =>
+        o.left < t.right && o.right > t.left && o.top < t.bottom && o.bottom > t.top)).length];
+    })).toEqual([3, 0]);
     expect(errors).toEqual([]);
     await page.close();
   }, 300000);
