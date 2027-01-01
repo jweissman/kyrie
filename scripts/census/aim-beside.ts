@@ -5,8 +5,11 @@ import { ActSearch, type ActFound } from '../../src/presentation/act-search';
 import { type AimLead, AimLeading } from '../../src/presentation/aim-lead';
 import { AimSought } from '../../src/presentation/aim-sought';
 import { CompanyRecall } from '../../src/presentation/company-recall';
+import { Outmatched } from '../../src/presentation/outmatched';
 import { Processes } from '../../src/process';
 import type { Stand } from '../../src/presentation/stand';
+import { HonestPlayer } from '../../test/support/honest-player';
+import { AimUntold } from './aim-untold';
 
 // The search back from an aim (ActSearch) asked beside the aim's own lead (AimLeading.lead) on every page that a spec
 // or a led life comes to, and leading nobody (DR-704, OR-14208): each page kept with what the two say, where each first
@@ -20,6 +23,8 @@ export interface Beside {
   old: string; now: string; dread?: true; found?: ActFound; threw?: string;
   // What is waited on, and the acts that would bring it, of a page the two differ on.
   waits?: readonly string[]; acts?: readonly string[];
+  // told: of a life whose pages are read; untold: what the search's reason names that none of them has told.
+  told?: true; untold?: readonly string[];
   ms: number; was: number;
 }
 interface Led { lead: AimLead; was: number }
@@ -28,21 +33,57 @@ export class AimBeside {
   static readonly here = 'here';
   static readonly none = 'nowhere';
   private static asking = false;
+  // The pages asked of and not yet drawn, where whoever leads a life says what it is told (drawn).
+  private static waiting: { campaign: CampaignView; page: Beside }[] = [];
+  private static telling = false;
+  private static to?: string;
   static watch(to?: string): void {
-    const own = AimLeading.lead.bind(AimLeading);
-    AimLeading.lead = (campaign, stand, def) => {
-      const from = performance.now(), lead = own(campaign, stand, def), was = performance.now() - from;
-      // The search asks the same lead of its own, where somebody is to be asked along.
-      if (!this.asking) {
-        this.asking = true;
-        try { this.keep(to, this.read(campaign, stand, def, { lead, was })); } finally { this.asking = false; }
-      }
-      return lead;
-    };
+    this.to = to;
+    AimLeading.lead = this.beside.bind(this, AimLeading.lead.bind(AimLeading));
+    // A life led: each page is read before it is answered.
+    if (/met(-night)?\.ts$/.test(Bun.main)) {
+      this.step = HonestPlayer.prototype.step;
+      HonestPlayer.prototype.step = this.stepped;
+      process.on('exit', () => { this.waiting.forEach(w => { this.write(w.page); }); });
+    }
+    Outmatched.warning = this.warning.bind(this, Outmatched.warning.bind(Outmatched));
   }
-  private static keep(to: string | undefined, page: Beside): void {
+  private static beside(own: typeof AimLeading.lead, campaign: CampaignView, stand: Stand, def: Objective): AimLead {
+    const from = performance.now(), lead = own(campaign, stand, def), was = performance.now() - from;
+    // The search asks the same lead of its own, where somebody is to be asked along.
+    if (!this.asking) {
+      this.asking = true;
+      try { this.keep(campaign, this.read(campaign, stand, def, { lead, was })); } finally { this.asking = false; }
+    }
+    return lead;
+  }
+  private static warning(own: typeof Outmatched.warning, ...of: Parameters<typeof Outmatched.warning>):
+    string | undefined {
+    const said = own(...of), [campaign, , taken] = of;
+    if (said) { taken.forEach(t => AimUntold.of(campaign).warned.add(t.id)); }
+    return said;
+  }
+  private static step: typeof HonestPlayer.prototype.step;
+  private static stepped(this: HonestPlayer): Promise<boolean> {
+    AimBeside.drawn(this.s.campaign, [this.glanced.glance, this.glanced.screen]);
+    return AimBeside.step.call(this);
+  }
+  // A life's next page as it is drawn: what the search's reason names that no page of it has told is kept with each.
+  static drawn(campaign: CampaignView, page: unknown): void {
+    const told = AimUntold.of(campaign);
+    this.telling = true;
+    told.page(campaign, page);
+    for (const { campaign: of, page: p } of this.waiting.splice(0)) {
+      const untold = p.found && of === campaign ? told.untold(campaign, p.aim, p.found) : [];
+      this.write({ ...p, told: true, ...untold.length ? { untold } : {} });
+    }
+  }
+  private static keep(campaign: CampaignView, page: Beside): void {
+    if (this.telling) { this.waiting.push({ campaign, page }); } else { this.write(page); }
+  }
+  private static write(page: Beside): void {
     const line = `${JSON.stringify(page)}\n`;
-    if (to) { appendFileSync(to, line); } else { process.stderr.write(`BESIDE ${line}`); }
+    if (this.to) { appendFileSync(this.to, line); } else { process.stderr.write(`BESIDE ${line}`); }
   }
   static read(campaign: CampaignView, stand: Stand, def: Objective, { lead, was }: Led): Beside {
     const old = this.led(campaign, stand.here, lead), asked = this.asked(campaign, stand.here, def), { found } = asked;

@@ -194,7 +194,8 @@ export class AimMeans {
   private static untried(at: { byId: Map<string, Entity>; site: string; been: Set<string> }, id: string): boolean {
     return this.siteOf(at.byId, id) === at.site && !at.been.has(id);
   }
-  private static needs(campaign: CampaignView, passage: string): string[] {
+  // What a way asks for, by kind.
+  static needs(campaign: CampaignView, passage: string): string[] {
     return campaign.world.related('needs').filter(r => r.args[0] === passage).map(r => r.args[1]!);
   }
   // The site a place is in, or the one its ways go into (a site's mouth, outside it: Ironkeep's gate-front).
