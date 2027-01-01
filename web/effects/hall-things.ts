@@ -3,7 +3,7 @@ import type { Effect, Point, View } from './effect-types';
 import type { FigureSheet, Placed } from './figure-sheet';
 import { GlCard } from './gl-card';
 import { HallPictures } from './hall-pictures';
-import { figure, mirror, shade } from './hall-shader';
+import { figure, lights, mirror, shade } from './hall-shader';
 import type { LitFigure, Shadow } from './lit-figure';
 import { Quads } from './quads';
 import { substances } from './substances';
@@ -59,13 +59,18 @@ export class HallThings {
   }
   figures(all: readonly Placed[], hall: Hall, sunk: Sunk): void {
     for (const p of all) { this.figure(p, hall, sunk(p.one.at)); }
-    this.people(figure, { glow: GlCard.part(substances.fire!.light!.colour) });
+    this.people(figure, { glows: HallThings.glows });
   }
+  // The colours that the light of a substance may have.
+  private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
+  private static readonly glows = Array.from({ length: lights },
+    (_, i) => GlCard.part(HallThings.colours[i] ?? [0, 0, 0])).flat();
   private figure({ one: { at, tall, unit }, from, to, feet, square }: Placed, { fires, seconds, deep }: Hall,
     sunk: number): void {
     const { dim, warm } = this.light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
-    const fire = [0, 1].flatMap(i => warm[i] ? [...warm[i].from, warm[i].strong, 0] : [0, 0, 0, 0]);
+    const fire = [0, 1].flatMap(i => warm[i] ? [...warm[i].from, warm[i].strong,
+      HallThings.colours.indexOf(warm[i].colour)] : [0, 0, 0, 0]);
     const told = [dim, line, 0.3, 0, ...fire];
     this.quads.box([to[0], to[1] + sunk * unit, to[2], to[3] + sunk * unit], (a, b) => [
       from[0] + a * (from[2] - from[0]), from[1] + b * (from[3] - from[1]), ...told,

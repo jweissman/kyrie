@@ -8,6 +8,8 @@ import { FireLight } from '../../web/effects/fire-light';
 import { EffectMoments, moments } from '../../web/effects/moments';
 import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
+import { lights } from '../../web/effects/hall-shader';
+import { SpellMarks } from '../../web/effects/spell-marks';
 import { substances } from '../../web/effects/substances';
 import { Triangles } from '../../web/effects/triangles';
 
@@ -42,7 +44,7 @@ describe('An effect is a substance in a shape through its moments', () => {
     expect(names(8)).not.toContain('coals');
   });
   it('gathers from nothing, goes, and fades to nothing, with no leap from one moment to the next', () => {
-    const whole = Object.values(moments).reduce((n, m) => n + m.seconds, 0), to: Point = [14, 10];
+    const whole = ['gather', 'go', 'land', 'linger', 'fade'].reduce((n, m) => n + moments[m]!.seconds, 0), to: Point = [14, 10];
     const at = (s: number) => EffectMoments.at(fire, s, to);
     expect([at(-1), at(whole + 0.01)]).toEqual([undefined, undefined]);
     expect(at(0)!.strong).toBe(0);
@@ -51,6 +53,28 @@ describe('An effect is a substance in a shape through its moments', () => {
     for (let s = 0; s < whole - 0.02; s += 1 / 60) {
       expect(Math.abs(at(s + 1 / 60)!.strong! - at(s)!.strong!)).toBeLessThan(0.05);
     }
+  });
+});
+
+describe('A bolt of a spell', () => {
+  const bolt = (flown: number): Effect => SpellMarks.bolt({ key: 'one', of: 'force', at: [10 + flown, 10], up: 0.8,
+    way: [1, 0], flown });
+  it('goes with its head before it, and comes up to its whole strength as it leaves the hand', () => {
+    expect(bolt(3)).toMatchObject({ at: [13, 10], high: 0.8, substance: 'force', shape: 'dart', strong: 1 });
+    expect(Math.cos(bolt(3).toward!)).toBeCloseTo(-1);
+    expect(bolt(0).strong).toBeWithin(0.2, 0.6);
+  });
+  it('breaks where it lands, and is gone in under half a second; and nothing of it flashes', () => {
+    const at = (since: number): Effect | undefined =>
+      SpellMarks.burst({ key: 'one', of: 'force', at: [13, 10], up: 0.2, since });
+    expect(at(0.5)).toBeUndefined();
+    const strong = Array.from({ length: 21 }, (_, i) => at(i / 60)!.strong!);
+    for (let i = 1; i < strong.length; i++) { expect(strong[i - 1]! - strong[i]!).toBeWithin(0, 0.1); }
+  });
+  it('lights whoever is near in its own colour, which the card has room to be told of', () => {
+    const light = new FireLight(), [lit] = light.at([13.5, 10], [bolt(3)], 0);
+    expect(lit!.colour).toBe(substances.force!.light!.colour);
+    expect(Object.values(substances).filter(s => s.light).length).toBeLessThanOrEqual(lights);
   });
 });
 

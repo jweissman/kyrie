@@ -2032,6 +2032,16 @@ Feature: Fights that cost
     Status: open (31 Dec)
     When: M22-gamma, Game
 
+  @OR-14151 @P2
+  Scenario: A bolt is seen to fly and to break, and lights whatever it goes by in its own colour
+    Spec: test/small/effects.test.ts
+    In: A bolt of a spell
+    Test: lights whoever is near in its own colour, which the card has room to be told of
+    Sources: OR-14151 (the first mark of OR-14113): a page tells of a bolt by plain values, where it is and which way it goes, and
+      the hall draws it, its light and the shadows that it throws
+    Status: closed (31 Dec): web/effects/spell-marks.ts, handed on by a thing's mark or a frame's marks (arena-painter.ts). Twenty
+      in the air cost 1.5 ms of script a frame. With effects off a page's own picture of a bolt is drawn
+
   @OR-14114 @P1 @requirement
   Scenario: Ten fights of a first evening are watched press by press, and what a fight asks of a player is said
     Wanted: "normal combat really needs a rethink"; "The normal condition of combat should be forward progression" | the

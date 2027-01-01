@@ -14,17 +14,19 @@ export class FireLight {
   // How many ways round it is known, and how many fires there may be that are cut.
   static readonly ways = 512;
   static readonly most = 64;
-  private readonly rounds = new Map<string, Float32Array>();
+  private readonly rounds = new Map<string, { at: Point; far: number; round: Float32Array }>();
   constructor(readonly blocks?: Blocks) {}
   // How far one sees each way from it, to a part of its light's reach.
   round(of: Effect): Float32Array | undefined {
-    const at = `${of.key}@${of.at.join()}`, far = EffectPlan.reaches(of);
+    const { rounds } = this, { key, at } = of, far = EffectPlan.reaches(of);
     if (!this.blocks?.all.length || !far) { return undefined; }
-    if (!this.rounds.has(at)) {
-      if (this.rounds.size > FireLight.most * 4) { this.rounds.clear(); }
-      this.rounds.set(at, this.blocks.around(of.at, FireLight.ways, far).map(n => n / far));
-    }
-    return this.rounds.get(at);
+    // Of what goes, as a bolt does, only the last place is kept.
+    const known = rounds.get(key);
+    if (known && known.at[0] === at[0] && known.at[1] === at[1] && known.far === far) { return known.round; }
+    if (rounds.size > FireLight.most * 4) { rounds.clear(); }
+    const round = this.blocks.around(at, FireLight.ways, far).map(n => n / far);
+    rounds.set(key, { at, far, round });
+    return round;
   }
   // Where the middle of a fire's light has leant to, to a part of its reach, as the shader has it.
   static lean([a, b]: Point, up: number): Point {
