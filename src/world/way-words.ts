@@ -1,5 +1,6 @@
 // What a way is or leads to, and what is said of it: why it is shut, where it is. With nothing said it is as any other.
-export interface WayTold { title: string; says?: string }
+// nobody: what is said besides to whoever has no calling.
+export interface WayTold { title: string; says?: string; nobody?: string }
 
 // The ways of a place that have a name, by its kind and the way's own id in it (DR-702): one that is shut says what it
 // will lead to before there is anything there.
@@ -10,7 +11,8 @@ export class WayWords {
     'hall-of-the-tree porters_way': { title: 'The porters\' way',
       says: 'It runs under the court to the guardroom, and is the quickest way back to the hall.' },
     'hall-of-the-tree near_stair': { title: 'The stair to the undercroft',
-      says: 'Down under the hall, where the rats are. Whoever goes as nobody in particular goes as a mage.' },
+      says: 'Down under the hall, where the rats are.',
+      nobody: 'Whoever goes as nobody in particular goes as a mage.' },
     'hall-of-the-tree west_steps': { title: 'The stair in the west tower', says: 'Up to the walk over the gate.' },
     'hall-of-the-tree east_steps': { title: 'The stair in the east tower', says: 'Up to the walk over the gate.' },
     'over-the-gate west_steps': { title: 'The stair in the west tower', says: 'Down to the road.' },

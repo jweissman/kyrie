@@ -1,4 +1,5 @@
 import { join, resolve } from 'node:path';
+import { HallCast } from '../../src/survival/hall-cast';
 
 interface Held { damage: string }
 interface Calling { hitDie: number; attributes: Record<string, number>; weapons: string[]; armor: string[];
@@ -30,6 +31,8 @@ export class ArenaRules {
       const calling = this.found<Calling>(classes, of), { weapon } = this.found<{ weapon: Held }>(arms, arm);
       const worn = this.found<{ armor: { ac: number }; name: string }>(armour, calling.armor[0]!);
       out[of] = { ...this.calling(calling, weapon, worn.armor.ac, of === 'warrior' ? 1 : 0), holds,
+        // As whoever goes down to the run has.
+        ...of === 'mage' && { hp: HallCast.hp(1) },
         ...of !== 'commoner' && { says: this.says(calling, arm, worn.name) } };
     }
     return out;

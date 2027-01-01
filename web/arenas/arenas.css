@@ -5,6 +5,8 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arena-frame { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
 .arena-frame:active { cursor: grabbing; }
 .arena-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .15s; }
+/* What was drawn before, as it goes. */
+.arena-frame .arena-ghost { pointer-events: none; }
 .arena-frame[data-away] canvas { opacity: 0; }
 .arena-frame:focus { outline: none; }
 .arenas button { font: 500 15px/1.2 var(--do); color: var(--dim); background: none; border: 0; padding: 0 14px;
@@ -28,6 +30,7 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 /* While a run is played on the page's stage, the words there are its own. */
 .arenas[data-below] :is(.arena-choice, .arena-card) { display: none; }
 .arenas[data-below] .arena-frame { cursor: default; }
+.arena-card:empty { display: none; }
 /* Nothing pointed at: a quiet line for whoever walks there. */
 .arena-card[data-quiet] { width: auto; padding: 8px 14px; }
 .arena-card[data-quiet] h1 { font-size: 15px; color: var(--dim); }

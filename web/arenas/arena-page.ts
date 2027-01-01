@@ -89,7 +89,8 @@ export class ArenaPage {
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
     const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
-    if (way === undefined) { this.turns(play); }
+    // It has its name from the first, before there is anything of it to see.
+    if (way === undefined) { this.turns(play); this.words(); }
     await this.view.show(play, way === undefined ? undefined : this.passes.bind(this, play, way));
     for (const { to } of arena.spawns ?? []) {
       const next = this.arenas.find(a => a.kind === to?.arena);

@@ -35,4 +35,13 @@ export class ArenaCanvas {
     [canvas.width, canvas.height] = [wide, tall];
     return true;
   }
+  // What is drawn on one just now goes softly from over whatever takes its place in the box.
+  static fades(canvas: HTMLCanvasElement, box: HTMLElement): void {
+    const ghost = Object.assign(document.createElement('canvas'), { width: canvas.width, height: canvas.height });
+    ghost.getContext('2d')!.drawImage(canvas, 0, 0);
+    ghost.className = 'arena-ghost';
+    box.append(ghost);
+    void ghost.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-in-out' }).finished
+      .finally(() => { ghost.remove(); });
+  }
 }

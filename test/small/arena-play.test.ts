@@ -106,6 +106,16 @@ describe('what goes on in an arena', () => {
     play.enters('north');
     expect([play.walk.at, play.walk.facing]).toEqual([[15, 3], Math.PI / 2]);
   });
+  test('a way says besides to whoever has no calling what it would make of them, and to nobody else', () => {
+    const told = { title: 'The stair', says: 'Down.', nobody: 'As a mage.' };
+    const person = new ArenaPerson({ ...Hall.rules, mage: ArenaPerson.nobody });
+    const arena = Hall.of({ spawns: [{ id: 'stair', at: [15, 3], facing: 1, told, to: { arena: 'cellar', way: 'up' } }] });
+    const says = (): readonly string[] => ArenaUses.of({ name: 'stair', of: 'stair', what: 'stair' } as never, arena,
+      { arenas: [Hall.of({ kind: 'cellar' })], person })!.lines;
+    expect(says()).toEqual(['Down.', 'As a mage.']);
+    person.becomes('mage');
+    expect(says()).toEqual(['Down.']);
+  });
   test('one who stands has gone on by the first frame after a key is pressed', () => {
     const play = new ArenaPlay(Hall.of()), [x] = play.bearing.at;
     play.on(20);

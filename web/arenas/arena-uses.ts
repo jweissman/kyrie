@@ -20,7 +20,7 @@ interface Asking { arenas: readonly Arena[]; person: ArenaPerson; stops?(at: Poi
 export class ArenaUses {
   static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [], holes = [] }: Arena,
     asking: Asking): Use | undefined {
-    const { arenas, person } = asking;
+    const { person } = asking;
     for (const { thing, at: mouth, title, says, stopped, by } of holes) {
       const before = asking.stops?.(mouth);
       if (thing === at.name) { return { title, lines: [before ? stopped : says] }; }
@@ -33,8 +33,8 @@ export class ArenaUses {
     const holds = held[at.name];
     if (holds) { return this.reads(at.name, holds); }
     const way = at.of === undefined ? undefined : spawns.find(w => w.id === at.of);
-    return way && (way.key && !person.had(way.key) ? this.way({ ...way, shut: 'barred' }, at, arenas)
-      : this.way({ ...way, ...way.opens && { told: way.opens } }, at, arenas));
+    return way && (way.key && !person.had(way.key) ? this.way({ ...way, shut: 'barred' }, at, asking)
+      : this.way({ ...way, ...way.opens && { told: way.opens } }, at, asking));
   }
   // What it holds is told when it is looked into, and its first sentence before that.
   private static reads(thing: string, held: Held): Use {
@@ -62,13 +62,15 @@ export class ArenaUses {
       verb: 'Give it back', act: { does: 'gives back' } }; }
     return { title: `The ${of}'s crystal`, verb: 'Try its light', lines: says ? [says] : [], act: { does: 'become', thing: name, of } };
   }
-  private static way({ to, shut, told, up }: Way, { what, name }: Standing, arenas: readonly Arena[]): Use | undefined {
+  private static way({ to, shut, told, up }: Way, { what, name }: Standing, { arenas, person }: Asking): Use | undefined {
     const title = told && { title: told.title };
     if (shut) { return { ...title, lines: [told?.says ?? 'It is barred.'] }; }
     if (!to) { return undefined; }
     const there = arenas.find(a => a.kind === to.arena);
     if (!there) { return { lines: ['The way beyond has fallen in.'] }; }
     const verb = what !== 'stair' ? 'Go through' : up ? 'Go up' : 'Go down';
-    return { ...title, verb, lines: [told?.says ?? there.name.replace(/^The /, 'To the ')], act: { does: 'through', thing: name, to } };
+    const nobody = person.of === 'commoner' && told?.nobody;
+    return { ...title, verb, lines: [told?.says ?? there.name.replace(/^The /, 'To the '), ...nobody ? [nobody] : []],
+      act: { does: 'through', thing: name, to } };
   }
 }

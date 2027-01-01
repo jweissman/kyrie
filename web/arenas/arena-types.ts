@@ -10,7 +10,7 @@ export interface Way { id: string; at: Point; facing: number; wide?: true; throu
   // It is a stair up.
   up?: true;
   // What it is or leads to, and what is said of it (src/world/way-words.ts).
-  told?: { title: string; says?: string };
+  told?: { title: string; says?: string; nobody?: string };
   // Of one that opens to whoever carries a thing: what that is called, and what it says to them.
   key?: string; opens?: { title: string; says?: string } }
 // Something that stands on the floor and is no part of it. turn: in sixteenths, clockwise, from how it is first
