@@ -284,7 +284,14 @@ Feature: Towns and their frames
       December (asks/2026-12-30-defects-by-cause.md, DR-639)
     How: acceptance: one world made in two orders has the same people by the same names, and no two in a country share
       a first name unless it is meant. Then OR-11231, OR-12020 and OR-12919 by their own
-    Status: open (30 Dec)
+    Status: open (30 Dec). The pins counted, 1 January: every drawn name was changed, and the whole suite run (53137261351);
+      the same specs were run with the names as they are (53144563283). Of 31 reds, 16 are red either way, and a name in
+      those is not counted; 15 are the names'. Ten, in ten files, only repeat a drawn name: first-hour-speakers,
+      cord-not-given-away, golden-road-home, company-faces, atlas-epistemology, mage-play, set-out-ready, serve,
+      entity-card, origin-successor. Five, in two files, change what happens: first-scene-aims (four seeds, each given
+      another reason to set out) and village-folk (the search for the cat's bell is heard by the boar). What the
+      lanes of led lives keep (loop, held, long) is not in the count. Names dealt by place are begun on a branch of
+      this machine, names-plan-0101
     When: M22-beta, World
 
   @OR-14118 @P3 @direction

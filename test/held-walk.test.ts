@@ -88,6 +88,23 @@ describe('an undertaking held to from the page', () => {
     Pursuit.follow(t.campaign);
     expect(delve.given(glanced()).kept).toBe('nothing');
   }, 20_000);
+  // "Your aim" is the aim followed. The words are put on the page here, which says them truly of its own accord.
+  it('has words that its aim waits against an act of its own here, and never against those of an aim beside it', async () => {
+    const t = await Tiny.start(`Place yard "the yard" is room outdoors. Place hill "the hill" is room outdoors.
+      Relation searched(group). Company party "You" of 1 at yard.
+      Action search(actor: group) "Search the drain" { Requires at(actor, yard) and not searched(actor). Time 5 minutes.
+        On success { Assert searched(actor). } }
+      Objective drain when not searched(party) toward yard "Search the drain.".
+      Objective climb when not been(party, hill) toward hill "Climb the hill.".`, { horizon: ['conflict'] });
+    const page = (aim: string) => {
+      t.follow(aim);
+      const g = new HonestPlayer(t.session).glanced;
+      const glance = { ...g.glance, acts: [], continuance: { ...g.glance.continuance, said: 'Your aim waits.' } };
+      return Object.create(g, { glance: { value: glance } }) as typeof g;
+    };
+    const own = page('drain'), drain = Undertaken.now(own)!;
+    expect([drain.given(own).passed, drain.given(page('climb')).passed]).toEqual(['Search the drain', undefined]);
+  }, 20_000);
   // The dark and the wounded come before any undertaking, followed or not, and the page says so over the row it leads
   // with: three of five threads written lost were under these words (OR-13697).
   it('is barred, and not lost, where a light or the wounded come first and nothing is followed', async () => {
