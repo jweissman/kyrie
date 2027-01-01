@@ -1,0 +1,53 @@
+# The spear, and the breath between waves
+
+1 January 2027 · DR-745 · for whoever builds foes, waves or their pictures
+
+## The spear: a captain of the hobgoblins
+
+All who come now come on. This is the first who fights. There is one of them, and the crowd keeps away from the two of them: that is how one knows.
+
+| What it does | How one sees it | What one can do |
+| --- | --- | --- |
+| **Leaps in,** from out of sight or over the crowd, and comes down with the spear | A shadow on the floor that closes in, for 0.8 s; the crowd scatters from it | Be elsewhere. The stones crack for two squares about, and whoever stands there is thrown |
+| **Thrusts,** three times, each further than the last | The elbow goes back before each, and the point catches the light | Go to its side: a thrust is long and narrow. After the third it is over-reached for most of a second |
+| **Backs off,** if one comes at it or strikes it hard, point forward and low, shield up | It gives ground facing one, in a half circle | What comes from before it is turned. What comes from the side, or falls from above, is not |
+| **Throws,** if one goes on coming | It stands sideways, with its arm drawn back, for half a second | Step aside. It has no spear then |
+| **Goes for the spear,** which stands in the floor where it fell | It runs for it, and looks at nothing else | This is the best moment there is. Or stand upon the spear |
+
+It is quicker than whoever plays, and never for long. Each thing it does leaves it open to something, and it does them in no fixed order but by what one does: who runs is leapt at, who closes is kept off, who stands is thrust at.
+So each way to play meets another captain.
+
+It comes first at about the third minute, alone with a few. Later there are two, and they do not leap at once.
+
+By the books: a hobgoblin of some levels as a fighter, with a shortspear, Dodge, and a leap that is its own. What is turned, and what the fall does, are the rules' own harm and armour. When it is down the spear stays, and can be taken up.
+
+## Waves, each with a face
+
+Until now a little of everything comes all the while, and more and more. From here they come in waves of a minute or so, and **each is one thing that is asked of one**.
+
+| Wave | Who | It asks |
+| --- | --- | --- |
+| The swarm | Rats, by every door | Can you clear? |
+| The pack | Wolves, from two sides, and one that waits | Can you turn? |
+| The file | Goblins behind shields, archers behind them | Can you go round, or through? |
+| The slings | Kobolds on the gallery and along the walls | Can you come to them? |
+| The dead | Many, slow, from all sides, and ogres | Can you keep a way open? |
+| The circle | Adepts, with a guard who will not leave them | Whom do you take first? |
+| The spear | One captain, and few | Can you fight? |
+| Two together | Any two of these that help each other | All of it |
+
+- No two alike follow one another, and by the seventh minute one has met them all. Which comes next is drawn by the run's own key.
+- From the twentieth level each has somebody seasoned at its head.
+
+## The breath between
+
+When most of a wave is down the rest run, the doors shut, and **it is quiet for twenty seconds**. That is when:
+
+- the gold on the floor comes to one by itself;
+- levels that were won are chosen, one after another, with time to read them, and the sheet can be looked at. In the fight a level only rings, and is kept;
+- things are put on, traps are set, and one picks where to stand;
+- **the next wave is told** by the hall: wolves are heard at the east door; a light goes along the gallery; dust falls from the lintel; or one pair of feet, and no more.
+
+Whoever is ready walks to a door and knocks, and the wave comes at once, with more gold for it. The breath shortens as the run goes on, from twenty seconds to eight, and there is none before the last.
+
+**What it must not do** is make the run slower. The same number come in the same time: a wave is thicker by as much as the breath is empty. The first choice still comes within half a minute.
