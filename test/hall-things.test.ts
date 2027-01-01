@@ -49,6 +49,8 @@ test('a shield wears out as the books have it, a suit of wood is gone with one b
   for (const [id, of] of ['suit_of_wood', 'round_shield'].entries()) { run.things.lying.push({ id, of, at: start }); }
   run.on(start);
   expect([has('suit_of_wood'), has('round_shield')]).toEqual([true, true]);
+  // Battered already: to wear out a sound one takes more than a minute of a full hall.
+  fighter.equipment.bearing!.hits = 2;
   const kinds = new Set<string>();
   for (let i = 0; i < 180 * HallClock.ticks && (has('suit_of_wood') || has('round_shield')); i++) {
     fighter.hp = fighter.maxHp;

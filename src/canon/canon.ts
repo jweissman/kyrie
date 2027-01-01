@@ -1,5 +1,6 @@
 import { Venoms } from './venoms';
 import { SpellVersions } from './spell-versions';
+import { BookFamilies } from './spell-families';
 import { Subschools } from './subschools';
 import abilities from '../../data/catalog/abilities.json';
 import { Installed, type InstalledDomain } from '../ports/installed';
@@ -443,7 +444,7 @@ export const FantasyRules: InstalledDomain = Object.freeze({
   vocabulary: { context: Canon.vocabulary.bind(Canon) },
   catalog: FantasyCatalog.domain,
   abilities: { ability: Canon.abilityOf.bind(Canon), all: Canon.allAbilities.bind(Canon),
-    study: Canon.study.bind(Canon) },
+    study: Canon.study.bind(Canon), familiar: BookFamilies.of.bind(BookFamilies) },
   traits: { one: Canon.traitOf.bind(Canon), table: Canon.traitTable.bind(Canon) },
   callings: { one: Canon.callingOf.bind(Canon), table: Canon.callingTable.bind(Canon) },
   effects: { element: Canon.elementOf.bind(Canon), lower: Canon.lowerAbility.bind(Canon), verb: FantasyVerbs.resolve },

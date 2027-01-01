@@ -58,8 +58,8 @@ export class HallScene {
     mage.becomes('mage');
     this.look = mage.look;
   }
-  // The pictures for the size that is seen, once the view has come to it, and for the last few that were: the films of a
-  // level are each of another (HallReels).
+  // The pictures for the size that is seen, once the view has come to it, and for the last few that were: the films
+  // of a level are each of another (HallReels).
   private pictures(points: number): Made {
     const { lens, mades } = this, unit = Math.round(lens.scale * points), had = mades.get(unit);
     if (!had && this.made && !lens.resting) { return this.made; }

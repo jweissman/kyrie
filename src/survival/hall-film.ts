@@ -1,5 +1,5 @@
 import { Charms, type CharmName, type SlotName } from '../rules/charms';
-import { Families } from '../rules/families';
+import { Abilities } from '../ports/abilities';
 import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
@@ -48,7 +48,8 @@ export class HallFilm {
     const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
     for (let n = 1; n < level; n++) { self.rises(); }
     if (spell && spell !== 'magic_missile') { self.learns(spell); }
-    const scene = HallFilm.scenes[spell ? Families.of(spell)!.family : slot] ?? { goes: 0, foes: HallFilm.sides };
+    const shows = spell ? Abilities.familiar(spell)!.family : slot;
+    const scene = HallFilm.scenes[shows] ?? { goes: 0, foes: HallFilm.sides };
     // What is done to a ward is seen where there are some on either side.
     this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
     const { foes: all, slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {

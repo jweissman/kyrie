@@ -1,5 +1,5 @@
 import { Charms, type Charmed, type SlotName } from '../rules/charms';
-import { Families } from '../rules/families';
+import { Abilities } from '../ports/abilities';
 import { HallDecoys } from './hall-decoys';
 import { HallDouble } from './hall-double';
 import { HallFireball } from './hall-fireball';
@@ -40,7 +40,7 @@ export class HallSlots {
     }
   }
   private spell(id: SpellId): Stands {
-    const { around } = this, family = Families.of(id)!.family, cast = Charms.cast(family, this.held.grafts?.[id]);
+    const { around } = this, { family } = Abilities.familiar(id)!, cast = Charms.cast(family, this.held.grafts?.[id]);
     switch (family) {
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast);
