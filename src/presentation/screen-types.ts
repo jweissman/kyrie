@@ -261,6 +261,8 @@ export interface ItemRow {
   // was packed at the start, where from (the calling's kit, the background's), so a bundle of firewood is accounted
   // for (the owner, 9 November: "firewood in my inventory without understanding how or why").
   stow: 'worn' | 'supplies' | 'carried'; packed?: string;
+  // How it was come by, where that was done where the company stands now (Wearing.gained).
+  gained?: 'bought' | 'found';
   // Using it brings light, and how bright beside the others, 0 the brightest; and what it burns, where it is a lamp
   // (the catalog's fuel).
   light?: boolean; bright?: number; fuel?: string;

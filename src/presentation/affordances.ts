@@ -59,7 +59,8 @@ export interface Reading {
   // homing: those that give the company a room or a house of its own (RowSets).
   willing?: Set<string>; enlists?: Set<string>; homing?: ReadonlySet<string>;
   // What the company's last act opened, by command, or brought, by who (Leaves.brought): led first, as what came of it.
-  opened?: Set<string>;
+  // wear: what was come by here to be worn or held, and is not yet, by its row (Wearing).
+  opened?: Set<string>; wear?: ReadonlySet<string>;
   // The choices that teach what an aim held and not followed waits on, or where it lies (see Undertakings.serving).
   // And those whose answer would give the company an aim (Givers).
   // anew: whoever has something new since the company last spoke with them, and the acts that bear it out (Anew).
@@ -575,7 +576,7 @@ export class Affordances {
       ? (c.children ?? []).find(k => r.schema.get(k.command ?? '') === 'wait_for_light') : undefined;
     const mended = kind === 'tend' && [...n.hurt].some(id => c.id === `mend:${id}`);
     const whys: Why[] = [...kind === 'light' && screen.dark ? ['dark' as const] : [], ...lit ? ['dark' as const] : [],
-      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
+      ...mended ? ['hurt' as const] : [], ...c.id.startsWith('ward:') ? ['ward' as const] : [], ...r.wear?.has(c.id) ? ['opened' as const] : [], ...n.hungry && CompanyLodging.feeds(c.command, r) ? ['hungry' as const] : [],
       ...Home.abed(c, r) || n.emptied === 'dusk' && r.schema.get(c.command ?? '') === 'wait_for_dark' ? ['night' as const] : [], ...kind === 'camp' && !late && ((n.night && !n.settled) || n.weary) ? ['exposed' as const] : [],
       // Not a rest with nothing to eat, which mends nothing ("you would get up no better"): a hungry company had been
       // led to lie down and get up again, over and over (the laboratory's lost turns).
@@ -592,7 +593,7 @@ export class Affordances {
       ...r.schema.get(c.command ?? '') === 'lie_still' ? ['helpless' as const] : []];
     // A light lit in the dark says nothing more: the page says there is no light above it (M19-57).
     return [this.candidate(c, { kind, whys, r, notes: { ...lit ? { dark: 'until first light' } : {}, night: Home.abed(c, r) ? CompanyLodging.abed(n) : 'then a bed until first light',
-      helpless: 'you cannot move', ward: 'before going on', hungry: 'you are hungry', exposed: n.weary ? 'you are weary' : 'night in the open', named: 'where your aim is',
+      helpless: 'you cannot move', ward: 'before going on', opened: 'not yet worn or in hand', hungry: 'you are hungry', exposed: n.weary ? 'you are weary' : 'night in the open', named: 'where your aim is',
       hurt: kind === 'tend' ? c.note ?? '' : 'you are hurt' }, ...lit?.command ? { command: lit.command } : {} })];
   }
   // Whether something the company can do of itself answers a danger here: its success changes a threat's standing

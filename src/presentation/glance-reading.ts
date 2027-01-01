@@ -34,6 +34,7 @@ import { TalkingWith } from './talking-with';
 import { TownFirst } from './town-first';
 import { Undertakings } from './undertakings';
 import { WayPast } from './way-past';
+import { Wearing } from './wearing';
 import { WaysLed, type Aims } from './ways-led'; import { WaysOfAim } from './ways-of-aim';
 
 type Rows = ReturnType<typeof PlayerFrame.of>['rows'];
@@ -98,7 +99,8 @@ export class GlanceReading {
   private static seen(page: GlancePage) {
     const { campaign, screen, told, lines: { lived: life, pointed } } = page;
     const here = [...screen.people, ...screen.things].map(t => t.id);
-    return { sensed: Perception.notes(campaign, page.sensed), lairs: Guarded.lairs(campaign, screen.exits),
+    return { wear: Wearing.fresh(page), sensed: Perception.notes(campaign, page.sensed),
+      lairs: Guarded.lairs(campaign, screen.exits),
       opened: Leaves.brought(told, told && campaign.changed(told.event),
         TalkWeight.raised(campaign, page.recall.met)),
       pointed, signs: this.signs(page),

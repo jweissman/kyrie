@@ -27,7 +27,7 @@ import { CarriedFlame } from './carried-flame'; import { WornSlots } from '../pr
 import { ItemStow } from './item-stow'; import { PerkText } from '../presentation/perk-text'; import { Exposure } from './exposure';
 import { Headings } from '../presentation/headings';
 import { ItemUses } from '../presentation/item-uses'; import { ItemKnown } from '../presentation/item-known'; import { Skies } from './skies';
-import { Words } from '../presentation/words';
+import { Words } from '../presentation/words'; import { Wearing } from '../presentation/wearing';
 import { ScreenBeside } from './screen-beside'; import { MemberSheets } from './member-sheets';
 import { Stakes } from '../presentation/stakes';
 import type { Act, ItemRow, MemberRow, Screen, TargetRow } from '../presentation/screen-types';
@@ -451,7 +451,7 @@ export class ScreenModel {
     return ConditionSense.of(status)?.grants?.includes('light') ? { bright: CarriedFlame.bright(status) } : undefined;
   }
   private static items(campaign: CampaignView, grouped: Grouped, entities: Map<string, Entity>): ItemRow[] {
-    const state = campaign.readout;
+    const state = campaign.readout, come = Wearing.gained(campaign);
     const party = state.creatures.filter(c => state.partyIds.includes(c.id)), carried = ItemUses.carried(party);
     return party.flatMap(c => (c.state.inventory ?? []).map(i => {
       const catalog = campaign.catalog, d = catalog.get(i.definition), acts = grouped.items.get(i.id) ?? [];
@@ -464,7 +464,7 @@ export class ScreenModel {
         owner: c.id, ownerName: c.name, equipped: !!i.equipped, ...ItemStow.of(catalog, c, i, !!bright),
         ...bright ? { light: true, ...bright } : {}, ...d.fuel ? { fuel: d.fuel } : {}, ...mends ? { mends } : {},
         ...d.charm?.gives?.includes('light') ? { shines: `${c.id === state.partyIds[0] ? 'your' : `${c.name}'s`} ${d.name.replace(/^the /i, '')}` } : {},
-        acts, ...kept ? { kept } : {}, ...points ? { points } : {} };
+        ...come.get(i.id), acts, ...kept ? { kept } : {}, ...points ? { points } : {} };
     }));
   }
 }
