@@ -160,6 +160,9 @@ Aled leaves the wheel-shaft: not at(miller, cellar)
 Aled is with you: travelsWith(miller, you)
 Aled is not with you: not travelsWith(miller, you)
 Aled is by you: travelsWith(miller, you) or (at(you, cellar) and at(miller, cellar))
+Aled is in the mill: at(miller, pit) or at(miller, cellar) or at(miller, wheelpit) or at(miller, pen) or at(miller, stones) or at(miller, loft) or at(miller, bank) or at(miller, yard)
+Aled is where you are: at(you, ?p) and at(miller, ?p)
+Aled is taken up to the wheel: at(miller, yard) and captured(captain, miller) and not freedBy(miller, you) and not willing(miller, you) and not waitsHere(miller, you)
 Aled is on the rope: at(miller, yard) and holds(captain, yard) and not freedBy(miller, you)
 Aled is dead: memberOf(?m, miller) and slain(?m)
 Aled is still alive: not (memberOf(?m, miller) and slain(?m))
@@ -520,11 +523,18 @@ THE RACE RATS: the race rats, rats of the millrace (nowhere)
 ---
 // The clock: noon, the hour Morrow hangs Aled. With the company in the mill, Aled is taken up to the wheel, and hangs
 // within the hour; with the company gone from it, he hangs at noon. While the wheel turns there is no hanging anyone
-// from it. First of the pages, so that the world's clock moves before any page reads it.
+// from it. First of the pages, so that the world's clock moves before any page reads it. Cut loose and left in the mill,
+// he is taken again, as he says he will be; left outside it, he lives (OR-14268).
 EVENT noon_wheel when it is noon and Morrow holds the mill and you are in the mill and Aled is roped in the cellar and not the wheel turns
 (Aled is taken from the cellar) (Aled is brought to the yard)
 ---
-EVENT noon_hangs when it is noon and Morrow holds the mill and Aled is still alive and Aled is not with you and not the wheel turns and Aled's hour is up
+EVENT noon_takes when it is noon and Morrow holds the mill and Aled is free and Aled is not with you and Aled is where you are and you are in the mill and not the wheel turns
+*Two of Morrow's men come for Aled.* (Aled is taken up to the wheel)
+---
+EVENT noon_finds when it is noon and Morrow holds the mill and Aled is free and Aled is not with you and Aled is in the mill and not Aled is where you are and you are in the mill and not the wheel turns
+(Aled is taken up to the wheel)
+---
+EVENT noon_hangs when it is noon and Morrow holds the mill and Aled is still alive and Aled is not with you and Aled is in the mill and not the wheel turns and Aled's hour is up
 (Aled dies) (Aled is taken from the cellar) (Aled is taken from the yard)
 ---
 SCENE IN THE PIT at pit
@@ -804,6 +814,8 @@ SCENE THE CELLAR at cellar
     *You cut the ropes with a sickle from the wall.*
     ALED. I'll stand with you.
     (Aled is free) (Aled is no longer Morrow's) (Aled joins you) (Aled leaves the wheel-shaft) -> back
+* when Aled is with you and Aled is up and Morrow holds the mill:
+    ALED. Leave me in the mill, and Morrow has his hanging.
 * when Aled is with you and Aled is up and Wenna is penned and the race runs and the bar is on the shaft:
     ALED. Shut the sluice, out past the loft, and my girl's grating will lift.
 * when Aled is free and Aled is with you and your reason is your sister:
