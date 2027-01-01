@@ -2,7 +2,8 @@ import type { Point } from 'kyr-cartographer';
 import { HallBlows } from '../../../src/survival/hall-blows';
 import { HallClock } from '../../../src/survival/hall-clock';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Body, FoeKind, Happening } from '../../../src/survival/hall-types';
+import { HallShooters } from '../../../src/survival/hall-shooters';
+import type { Body, FoeKind, Happening, Missile } from '../../../src/survival/hall-types';
 import { HallWeb } from '../../../src/survival/hall-web';
 import type { Dealt } from './hall-blows-seen';
 
@@ -58,6 +59,10 @@ export class HallRats {
   where(id: string): Point | undefined {
     const rat = this.all.get(HallNames.number(id));
     return rat && HallRats.seen(rat);
+  }
+  // What it throws or shoots, if it does either.
+  throws(id: string): Missile | undefined {
+    return HallShooters.shoots(this.all.get(HallNames.number(id))?.kind)?.what;
   }
   // Where it is while it is up.
   stands(id: string): Point | undefined {

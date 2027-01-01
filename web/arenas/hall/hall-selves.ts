@@ -8,34 +8,24 @@ export interface Alike { id: string; as: Likeness['as'] | 'image'; at: Point; fa
   since: number }
 
 // All who look like whoever plays (DR-727): the likenesses that run from them, the double that casts, and the mirror
-// images about them; and the panes of force that stand up at a blow. The rules say where each is; the page carries them
-// from one word of theirs to the next.
+// images about them. The rules say where each is; the page carries them from one word of theirs to the next.
 export class HallSelves {
-  // How far off the images stand, and how far round they go in a second; and how long a pane is lit by a blow.
+  // How far off the images stand, and how far round they go in a second.
   private static readonly about = { off: 0.85, turns: 0.7, most: 5 } as const;
-  static readonly lit = 260;
   static readonly shared = 320;
   all: Alike[] = [];
   images = 0;
-  // Which way each pane stands from whoever plays, and how long since it took a blow.
-  panes: { way: number; since: number }[] = [];
   // To where a blow has gone on from whoever plays, and how long since.
   shares: { to: Point; since: number }[] = [];
   private time = 0;
-  clear(): void { [this.all, this.images, this.panes, this.shares] = [[], 0, [], []]; }
-  // A pane may stand up at the blow that it takes, and so is told of it before it is there.
-  private readonly struck = new Set<number>();
+  clear(): void { [this.all, this.images, this.shares] = [[], 0, []]; }
   told(r: Happening): void {
-    if (r.kind === 'turned') { this.struck.add(r.pane); }
     if (r.kind === 'shared') { this.shares.push({ to: r.at, since: 0 }); }
   }
-  on(ms: number, { likenesses = [], images = 0, panes = [] }: Partial<Standing> = {}): void {
+  on(ms: number, { likenesses = [], images = 0 }: Partial<Standing> = {}): void {
     const had = new Map(this.all.map(a => [a.id, a]));
     this.time += ms;
     this.images = images;
-    this.panes = panes.map((way, n) => ({ way,
-      since: this.struck.has(n) ? 0 : (this.panes[n]?.since ?? HallSelves.lit) + ms }));
-    this.struck.clear();
     for (const one of this.shares) { one.since += ms; }
     this.shares = this.shares.filter(s => s.since < HallSelves.shared);
     this.all = likenesses.map(({ id, as, at }) => {
