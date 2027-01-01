@@ -3285,7 +3285,7 @@
     "test/rat-goes.test.ts": 400,
     "test/hall-late.test.ts": 1200,
     "test/gate-town.test.ts": 2800,
-    "test/places-of-solids.test.ts": 2600,
+    "test/places-of-solids.test.ts": 4200,
     "test/hall-joined-browser.test.ts": 340,
     "test/hall-fork.test.ts": 1500,
     "test/arena-people.test.ts": 300,
@@ -3298,6 +3298,7 @@
     "test/hall-jars.test.ts": 900,
     "test/hall-slope.test.ts": 700,
     "test/hall-levels.test.ts": 2500,
-    "test/hall-slope-runs.test.ts": 95000
+    "test/hall-slope-runs.test.ts": 95000,
+    "test/storeys-counted.test.ts": 4000
   }
 }

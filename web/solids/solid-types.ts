@@ -2,7 +2,8 @@ export type V = readonly [x: number, y: number, z: number];
 export type U = readonly [number, number];
 // What solids are of, by the number that the card knows each by: its place among them.
 export const stuffs = ['wet', 'paving', 'wall', 'wood', 'clay', 'iron', 'flame', 'dirt', 'pool', 'leaf',
-  'cloth', 'net', 'salt', 'gold', 'scale', 'sack', 'fall', 'pane', 'slate'] as const;
+  'cloth', 'net', 'salt', 'gold', 'scale', 'sack', 'fall', 'pane', 'slate',
+  'grass', 'rock', 'bark'] as const;
 export type SolidStuff = (typeof stuffs)[number];
 // What is to be known of a solid besides its faces: whether a place is in it.
 export interface Body { lo: V; hi: V; has(x: number, y: number, z: number): boolean }
@@ -18,13 +19,24 @@ export interface Piece extends Finish { at: V; half: V; ways?: readonly [V, V, V
 // and how far its top leans, for each square that it is high.
 export type Line = readonly U[];
 export interface Turned { shade?: number; sides?: number; lean?: U; cast?: boolean; whole?: true }
-// What hangs: where it is at each of so many places across and down, and which way it looks.
-export interface Hung { many: U; at: (this: void, across: number, down: number) => V; out: V; stuff: SolidStuff;
-  shade?: number }
+// What hangs: where it is at each of so many places across and down, and which way it looks. about: of what goes all
+// round, its middle so far down, which it looks away from; and then it throws a shadow.
+export interface Hung { many: U; at: (this: void, across: number, down: number) => V; out?: V; stuff: SolidStuff;
+  about?: (this: void, down: number) => V; shade?: number;
+  worn?: (x: number, y: number) => number; whole?: boolean }
+// What is long and round, and bends: where its middle goes, and how thick it is at each of those. lobes: how deep its
+// sides are folded, and into how many.
+export interface Tube { along: readonly V[]; thick: readonly number[]; sides?: number; lobes?: U; shade?: number;
+  stuff: SolidStuff }
+// A garden's sun comes down through a crown: the middle of the ground under that, how far it goes, and how much of the
+// sun it takes. falls: where water comes down behind a pool: its middle and half its width, at which row, and its top.
+export type Four = readonly [number, number, number, number];
+// What a place has besides what is solid: leaves (Leafage), and sheets of mist and of falling water (AirSheets).
+export interface Airy { leaves: Float32Array; sheets: Float32Array }
 // A place made of solids: those; where its lamp is, and how bright; how high its water lies, and from which row it is
 // open; the row of the wall that damp comes up at (foot); and the box that all of it is in. day: whether it is lit by
-// the sun, and lamp is then the way to that; each: how large the boxes are that its light is kept for, in squares, where
-// it is large.
+// the sun, and lamp is then the way to that; each: how large the boxes are that its light is kept for, in squares,
+// where it is large.
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
   bodies: readonly Body[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
-  day?: true; each?: number }
+  day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy }

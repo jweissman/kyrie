@@ -13,7 +13,11 @@ export class SolidProgram {
   // Whether the card has made it, where it can say so without one's waiting for it.
   get ready(): boolean {
     const more = this.gl.getExtension('KHR_parallel_shader_compile');
-    return !more || this.gl.getProgramParameter(this.made, more.COMPLETION_STATUS_KHR) as boolean;
+    if (more && !(this.gl.getProgramParameter(this.made, more.COMPLETION_STATUS_KHR) as boolean)) { return false; }
+    if (!(this.gl.getProgramParameter(this.made, this.gl.LINK_STATUS) as boolean)) {
+      throw new Error(`The card has not made a program: ${this.gl.getProgramInfoLog(this.made)}`);
+    }
+    return true;
   }
   private where(name: string): WebGLUniformLocation | null {
     if (!this.at.has(name)) { this.at.set(name, this.gl.getUniformLocation(this.made, name)); }

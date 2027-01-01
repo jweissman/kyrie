@@ -15,13 +15,13 @@ export class SolidChance {
   }
   private static soft(t: number): number { return t * t * (3 - 2 * t); }
   // A number from -1 to 1 that goes slowly from place to place.
-  static noise(x: number, y: number, z: number): number {
+  static noise(this: void, x: number, y: number, z: number): number {
     const [i, j, k] = [Math.floor(x), Math.floor(y), Math.floor(z)];
-    const [u, v, w] = [this.soft(x - i), this.soft(y - j), this.soft(z - k)];
+    const [u, v, w] = [SolidChance.soft(x - i), SolidChance.soft(y - j), SolidChance.soft(z - k)];
     let out = 0;
     for (let c = 0; c < 8; c++) {
       const [a, b, d] = [c & 1, c >> 1 & 1, c >> 2];
-      out += this.at(i + a, j + b, k + d) * (a ? u : 1 - u) * (b ? v : 1 - v) * (d ? w : 1 - w);
+      out += SolidChance.at(i + a, j + b, k + d) * (a ? u : 1 - u) * (b ? v : 1 - v) * (d ? w : 1 - w);
     }
     return out * 2 - 1;
   }

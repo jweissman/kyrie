@@ -6,6 +6,13 @@ import { GrandFountain } from './grand-fountain';
 import { GrandGardens } from './grand-gardens';
 import { GrandGround } from './grand-ground';
 import { GrandHouse } from './grand-house';
+import { GroveEdges } from './grove-edges';
+import { GroveGround } from './grove-ground';
+import { GroveGrown } from './grove-grown';
+import { grove } from './grove-measures';
+import { GroveRock } from './grove-rock';
+import { GroveTree } from './grove-tree';
+import { Leafage } from './leafage';
 import { QuayJars } from './quay-jars';
 import { quay } from './quay-measures';
 import { QuaySalt } from './quay-salt';
@@ -18,7 +25,7 @@ import { Solids } from './solids';
 // The places that are made of solids, by the name that an arena tells of its own.
 export class SolidPlaces {
   private static readonly made = new Map<string, SolidPlace>();
-  static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court'];
+  static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner'];
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }
@@ -26,7 +33,7 @@ export class SolidPlaces {
   }
   private static laid(name: string): SolidPlace | undefined {
     return name === 'quay-bay' ? this.bay() : name === 'palace-court' ? this.court()
-      : name === 'kings-court' ? this.grand() : undefined;
+      : name === 'kings-court' ? this.grand() : name === 'grove-corner' ? this.corner() : undefined;
   }
   // Its water is the basin's alone, which is a solid.
   private static court(): SolidPlace {
@@ -43,6 +50,17 @@ export class SolidPlaces {
     const { floats, faces, bodies } = of;
     return { solids: { floats, ...faces, bodies }, lamp: Ways.unit([-0.62, 0.68, 0.62]), bright: 1.75, water: -9,
       edge: Infinity, foot: -50, lo: [-6, -8, -1], hi: [42, 31, 22], day: true, each: 0.5 };
+  }
+  // With the sun low in the west, which comes down through the crown along the rock.
+  private static corner(): SolidPlace {
+    const of = new Solids(), leaves = new Leafage(), lamp = Ways.unit([-0.72, 0.04, 0.58]);
+    new GroveRock(of).put(); new GroveTree(of, leaves).put(); new GroveGround(of).put(); new GroveGrown(leaves).put();
+    new GroveEdges(of, leaves).put();
+    const { floats, faces, bodies } = of;
+    return { solids: { floats, ...faces, bodies }, lamp, bright: 5, water: -9, edge: Infinity, foot: -50, lo: [-10, -3,
+      -1.2],
+      hi: [32, 33, 17], day: true, each: 0.5, crown: [9, 25, 20, 1], falls: [grove.fall, 0.9, 15.4, 3.4],
+      airy: { leaves: leaves.cards, sheets: GroveGrown.sheets(lamp) } };
   }
   private static bay(): SolidPlace {
     const of = new Solids();

@@ -23,7 +23,7 @@ export class ArenaStoreys {
   private constructor(private readonly arena: Arena, private readonly floors: ArenaFloors,
     private readonly own: NonNullable<Arena['storeyed']>) {
     this.stairs = new ArenaStairs(arena);
-    this.over = { floors: floors.all, masses: own.masses, stairs: own.stairs };
+    this.over = { floors: floors.all, masses: [...own.masses ?? [], ...own.solids?.over ?? []], stairs: own.stairs };
   }
   static of(arena: Arena, floors: ArenaFloors): ArenaStoreys | undefined {
     return arena.storeyed && new ArenaStoreys(arena, floors, arena.storeyed);
@@ -32,7 +32,11 @@ export class ArenaStoreys {
   laid(seen: Seen, { at, up, stair }: Who, ms: number, laid: readonly Tile[] = []): { storeys: Storeys;
     more: boolean } {
     const { own, floors, over } = this, { lens, size, points } = seen;
-    const well = floors.well.next({ at, up, ...stair && { stair: stair.id } }, over, seen, ms);
+    // Of a place made of solids it may be told which of its stairs go up under something (solids.under): on any other
+    // there is open sky, and nothing of the floors is opened.
+    const clear = !!stair && !!own.solids?.under && !own.solids.under.includes(stair.id);
+    const well = floors.well.next({ at, up, ...stair && !clear && { stair: stair.id } },
+      clear ? { floors: [], masses: own.solids?.over ?? [] } : over, seen, ms);
     let more = floors.well.more;
     const all = floors.all.map(({ arena, up: high, tiles, pieces }): Storey => {
       const seeing = ArenaEye.storey(lens, size, high - up);

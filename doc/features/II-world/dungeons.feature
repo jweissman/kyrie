@@ -2138,10 +2138,11 @@ Feature: Dungeons and sites
 
   @OR-14372 @P1 @requirement
   Scenario: Each storey of a place that is walked is a place of its own, and five things of it are counted from the plan
-    Wanted: "Deepen architectural composition and verticality" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-738)
-    How: a thing of its own on each layer, two ways of different kinds between neighbours, a loop through the height, a view between layers, and something under whatever stands above.
-      Acceptance: one command tells it of every place that is kept; those that fail are named, and none new may
-    Status: open (1 Jan)
+    Spec: test/storeys-counted.test.ts
+    In: the storeys of a place
+    Test: are each a place of its own, joined in a loop, in every place but those that are named
+    Status: closed (1 Jan, palace-corner-0101): `bun scripts/storeys-counted.ts` counts five things of every place with
+      more than one storey; 44 faults of seven places are named (scripts/storeys-named.json), and that list only falls
     When: M22-beta, World
 
   @OR-14373 @P1 @requirement

@@ -3,6 +3,7 @@ import { ArenaSheets } from './arena-sheets';
 import type { Arena, Laid } from './arena-types';
 import { BridgeWard } from '../city/bridge-ward';
 import { CanalAndCastle } from '../city/canal-and-castle';
+import { GroveCorner } from '../city/grove-corner';
 import { HarbourBay } from '../city/harbour-bay';
 import { GateTown } from '../city/gate-town';
 import { KingsCourt } from '../city/kings-court';
@@ -28,7 +29,7 @@ export class Arenas {
   static readonly others: readonly string[] = [TheUndercroft.kind, UnderTheHall.kind, OverTheGate.kind, KingsRoad.kind,
     ...GatehouseFloors.kinds, ...BridgeWard.kinds, ...CanalAndCastle.kinds,
     ...GateTown.kinds, ...HarbourBay.kinds,
-    ...PalaceCourt.kinds, ...KingsCourt.kinds];
+    ...PalaceCourt.kinds, ...KingsCourt.kinds, ...GroveCorner.kinds];
   private wards: CanalAndCastle | undefined;
   // city: what one is made of, for the wards that are made by rule.
   constructor(private readonly props: PropPatterns, private readonly city: PlaceBook) {}
@@ -46,6 +47,7 @@ export class Arenas {
     if (HarbourBay.kinds.includes(kind)) { return HarbourBay.laid(key, kind); }
     if (PalaceCourt.kinds.includes(kind)) { return PalaceCourt.laid(key, kind); }
     if (KingsCourt.kinds.includes(kind)) { return KingsCourt.laid(key, kind); }
+    if (GroveCorner.kinds.includes(kind)) { return GroveCorner.laid(key, kind); }
     if (GateTown.kinds.includes(kind)) { return GateTown.laid(key, kind); }
     if (CanalAndCastle.kinds.includes(kind)) {
       return (this.wards ??= new CanalAndCastle(this.city)).laid(key, kind);

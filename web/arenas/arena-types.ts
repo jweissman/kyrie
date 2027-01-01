@@ -64,7 +64,9 @@ export interface Flight { id: string; at: Box; up: 0 | 1 | 2 | 3; from: number; 
 // The building of several storeys that a place is one of: how high its own floor is, and all of them, the lowest first,
 // with the arena that each is; what stands there that nobody goes into; and the stairs between them.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
-  solids?: { of: string; at: Point; across?: number; seen?: Arena['box']; ahead?: number }; masses?: readonly StructureMass[]; stairs?: readonly Flight[] }
+  solids?: { of: string; at: Point; across?: number; seen?: Arena['box']; ahead?: number; over?: readonly StructureMass[];
+    under?: readonly string[] };
+  masses?: readonly StructureMass[]; stairs?: readonly Flight[] }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
 // A place for somebody to stand, by name (src/topology/arenas); and somebody who stands at one (Arena.people). looks:

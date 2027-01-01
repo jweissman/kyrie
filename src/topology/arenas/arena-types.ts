@@ -36,7 +36,8 @@ export interface Flight { id: string; at: Box; up: Side; from: number; to: numbe
 // the view is, where what they go to lies there.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
   masses?: Structure['masses']; stairs?: readonly Flight[];
-  solids?: { of: string; at: Point; across?: number; seen?: Box; ahead?: number } }
+  solids?: { of: string; at: Point; across?: number; seen?: Box; ahead?: number; over?: Structure['masses'];
+    under?: readonly string[] } }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[];
@@ -47,6 +48,8 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   storeyed?: Storeyed;
   // Where somebody may be given a place to stand, by name.
   stands?: readonly Stand[];
+  // What one storey of a place has that no other of it has, and who belongs there (DR-738).
+  own?: { thing: string; who: string };
   // Where the corner that it is all told from is, when something is built on to the north or the west of it: a place
   // less this stays what it was, whatever is built on after.
   from?: Point;

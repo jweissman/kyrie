@@ -16,11 +16,11 @@ export class GrandFountain {
   put(): void {
     const { of } = this, { fountain: [x, y] } = grand, { basin, stem, upper, finial } = GrandFountain;
     for (const [out, high] of [[3.7, 0.14], [3.38, 0.28]] as const) {
-      of.turned([x, y, 0], [[out, 0], [out, high - 0.03], [out - 0.04, high], [2.6, high]], 'paving', { sides: 56,
+      of.turned([x, y, 0], [[out, 0], [out, high - 0.03], [out - 0.04, high], [2.6, high]], 'paving', { sides: 44,
         shade: 1.5 });
     }
-    of.turned([x, y, 0.26], basin, 'wall', { sides: 56, shade: 1.6 });
-    of.turned([x, y, 0], [[2.72, 0.76], [1.9, 0.761], [1, 0.762], [0, 0.763]], 'pool', { sides: 48, cast: false });
+    of.turned([x, y, 0.26], basin, 'wall', { sides: 44, shade: 1.6 });
+    of.turned([x, y, 0], [[2.72, 0.76], [1.9, 0.761], [1, 0.762], [0, 0.763]], 'pool', { sides: 40, cast: false });
     of.turned([x, y, 0.4], stem, 'wall', { sides: 20, shade: 1.5 });
     this.bowl(1.5, 1.7); of.turned([x, y, 1.9], upper, 'wall', { sides: 16, shade: 1.5 });
     this.bowl(0.82, 2.6); of.turned([x, y, 2.78], finial, 'gold', { sides: 14 });
@@ -37,6 +37,6 @@ export class GrandFountain {
   private falls(out: number, from: number, to: number): void {
     const { of } = this, { fountain: [x, y] } = grand, high = from - to;
     of.turned([x, y, to], [0, 0.25, 0.5, 0.75, 1].map(t => [out + 0.16 * (1 - t * t), high * t] as const), 'fall',
-      { sides: 48, cast: false });
+      { sides: 40, cast: false });
   }
 }

@@ -17,6 +17,7 @@ export class SolidsAsked {
   }
   light(arena: Arena, up: number): SolidLit | undefined { return this.painter?.light(arena, up); }
   paint(frame: Frame): void { this.painter?.paint(frame); }
+  before(): void { this.painter?.before(); }
   // Where it does not come, the place is drawn by its floors.
   private async loaded(): Promise<SolidPainter | undefined> {
     const tag = document.createElement('script');
