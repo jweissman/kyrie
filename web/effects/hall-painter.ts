@@ -20,7 +20,7 @@ import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
 import { StoreyPainter } from './storey-painter';
-import { SolidPainter } from '../solids/solid-painter';
+import { SolidsAsked } from '../solids/solids-asked';
 import { ThrownLight } from './thrown-light';
 
 // All that is worked out once for an arena.
@@ -57,7 +57,7 @@ export class HallPainter implements ArenaPainter {
   private readonly storeys = new StoreyPainter({ card: this.card, shown: this.shown.bind(this), lit: this.of.bind(this),
     field: this.unlit.bind(this) });
   // A place that is made of solids is drawn by these, in the place of its floors, once its light is there.
-  private readonly solids = new SolidPainter(this.card);
+  private readonly solids = new SolidsAsked(this.card);
   private readonly sheet: FigureSheet;
   private field?: Target;
   private low?: Target;

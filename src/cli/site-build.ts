@@ -206,6 +206,10 @@ export class SiteBuild {
     const result = await Bun.build({ entrypoints: [join(from, 'arenas-main.ts')], target: 'browser', format: 'iife',
       outdir: to, naming: 'arenas.js', minify: true });
     if (!result.success) { throw new AggregateError(result.logs, 'Arenas build failed'); }
+    // What draws places made of solids is a script by itself, which is asked for by whoever comes near one.
+    const solids = await Bun.build({ entrypoints: [join(this.root, 'web/solids/solids-main.ts')], target: 'browser',
+      format: 'iife', outdir: to, naming: 'solids.js', minify: true });
+    if (!solids.success) { throw new AggregateError(solids.logs, 'Solids build failed'); }
     for (const file of ['index.html', 'arenas.css']) { await cp(join(from, file), join(to, file)); }
   }
   // The plain hall beside them (web/arenas/hall, OR-13983): its page, which has none of the rules in it, and the rules

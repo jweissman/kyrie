@@ -22,6 +22,7 @@ precision highp float;
 layout(location=0) in vec3 place; layout(location=1) in vec3 way; layout(location=2) in vec3 on;
 layout(location=3) in vec4 info;
 invariant gl_Position;
+invariant gl_Position;
 out vec3 at, n, q; flat out int kind; flat out float own, shade; out float edge;
 ${seeing}
 void main() {

@@ -1,5 +1,6 @@
 import { StructurePlan, type PlanLeaving, type Point, type Structure, type StructureTheme } from 'kyr-cartographer';
 import { ArenaDraft } from '../arenas/arena-draft';
+import { ArenaLinks } from '../arenas/arena-links';
 import type { Laid, Spawn } from '../arenas/arena-types';
 import { WardSeen } from './ward-seen';
 
@@ -25,8 +26,10 @@ export class WardFloors {
       const on = rooms.filter(r => r.id === a || r.id === b).map(r => r.floor ?? 0).find(f => f !== floor);
       return { ...ArenaDraft.end(id, at, side), to: { arena: this.kinds.get(on!)!, way: id } };
     }
-    // Where these end the city goes on, and nobody is stopped by a gate.
+    // Where these end the city goes on, and nobody is stopped by a gate; or the next place does (ArenaLinks).
     const [[x, y], , [r, b]] = line as [Point, Point, Point], [dx, dy] = ArenaDraft.toward[side];
-    return { id, at: [(x + r) / 2 - dx * 1.6, (y + b) / 2 - dy * 1.6], facing: (side + 2) % 4 as Spawn['facing'] };
+    const to = ArenaLinks.to(this.kinds.get(floor)!, id);
+    return { id, at: [(x + r) / 2 - dx * 1.6, (y + b) / 2 - dy * 1.6], facing: (side + 2) % 4 as Spawn['facing'],
+      ...to && { to, through: [x, y, r - x, b - y] as const } };
   }
 }

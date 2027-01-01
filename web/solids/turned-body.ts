@@ -5,7 +5,8 @@ export class TurnedBody implements Body {
   readonly lo: V;
   readonly hi: V;
   constructor(private readonly at: V, private readonly line: Line) {
-    const [x, y, z] = at, most = Math.max(...line.map(p => p[0])), tall = Math.max(...line.map(p => p[1]));
+    const [x, y, z] = at, [most, tall] = line.reduce(([a, b], [out, up]) => [Math.max(a, out), Math.max(b, up)],
+      [0, 0]);
     this.lo = [x - most, y - most, z];
     this.hi = [x + most, y + most, z + tall];
   }
