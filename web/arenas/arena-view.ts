@@ -9,6 +9,7 @@ import type { ArenaPainter, Frame } from './arena-painter';
 import { ArenaPainters } from './arena-painters';
 import type { ArenaPlay } from './arena-play';
 import { ArenaRests } from './arena-rests';
+import { ArenaSpared } from './arena-spared';
 import { ArenaStanding } from './arena-standing';
 import { ArenaTiles } from './arena-tiles';
 
@@ -31,6 +32,7 @@ export class ArenaView {
   // Whether a picture may yet be handed to the painter in this frame.
   private room = true;
   private readonly rests = new ArenaRests();
+  private readonly spared = new ArenaSpared();
   private last = 0;
   // How many times its own size the picture is drawn at the nearest, and does not yet look soft.
   private static readonly enlarged = 1.6;
@@ -108,6 +110,7 @@ export class ArenaView {
     // One that fails out of sight fails again as it is asked to draw, and is done without from then on.
     const next = by && play && await aside.taken(play, by).catch(() => undefined);
     painters.turned(by);
+    this.spared.again();
     if (next) { this.put(next); }
     this.wake();
   }
@@ -167,7 +170,9 @@ export class ArenaView {
     [this.frame, this.room] = [0, true];
     if (!shown) { return; }
     if (this.rests.due(now, performance.now() - now)) { this.wake(); return; }
-    this.frames.drawn(now, this.last && now - this.last, this.drawing.bind(this));
+    const gap = this.last && now - this.last, { now: painter } = this.painters;
+    this.spared.drawn(gap, painter.spares ?? 0);
+    this.frames.drawn(now, gap, this.drawing.bind(this), painter);
     const { play } = shown.standing, lives = play.moving;
     if (lives) { play.on(ms); }
     const { acting } = play;
@@ -210,7 +215,8 @@ export class ArenaView {
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
-      seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined, tiles: floor.tiles, over: above.tiles,
+      seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
+      spared: this.spared.gone, tiles: floor.tiles, over: above.tiles,
       things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };

@@ -30,6 +30,10 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 @media (pointer: coarse) { .arena-card .arena-use::before { content: none; } }
 .arena-frames { position: absolute; z-index: 1; left: 50%; top: 8px; transform: translateX(-50%); margin: 0; padding: 4px 10px;
   background: var(--surface); color: var(--dim); font: 400 13px/1.4 var(--told); pointer-events: none; }
+.arena-frames p { margin: 0; }
+.arena-costs { margin: 4px auto 0; border-spacing: 14px 0; font-variant-numeric: tabular-nums; }
+.arena-costs th { font-weight: 400; }
+.arena-costs :is(td, th) + * { text-align: right; }
 @media (max-width: 599px) {
   .arena-choice { left: 12px; right: 76px; top: max(12px, env(safe-area-inset-top)); flex-direction: row; overflow-x: auto; }
   .arena-choice button { white-space: nowrap; }

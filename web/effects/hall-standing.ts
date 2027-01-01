@@ -27,20 +27,28 @@ export class HallStanding {
   get ground(): HallMarks['ground'] { return this.marks.ground; }
   draw(frame: Frame, hall: Hall, by: With): void {
     const { marks, card: { gl } } = this, { view, deep } = hall, { points } = frame, { deeps } = HallStanding;
-    const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view));
+    const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view)), { clock } = this.card;
+    clock.at('people');
     const loose = all.filter((t): t is Thing => !('draw' in t) && !t.mark);
     const people = sheet.place(all.filter((t): t is Stood => 'draw' in t), frame.seconds);
+    clock.at('marks');
     marks.holes(frame.holes, view, deeps.floor);
+    clock.at('things');
     by.things.things(loose, hall, deeps.floor);
+    clock.at('people');
     by.things.shadows(people, hall, deeps.floor);
+    clock.at('water');
     this.pools(frame, hall, people, by);
+    clock.at('mist');
     if (by.mist) { this.misted(hall, by.mist); }
+    clock.at('marks');
     marks.rings(frame.rings.filter(r => !r.through), view, { points, deep: deeps.marks });
     if (frame.swing) { marks.swept(frame.swing, view, { round: ArenaBlows, deep: deeps.marks }); }
     // A ring that is seen through whatever hides it is drawn again there, and there alone.
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
     this.stood(hall, { loose, people }, by);
+    clock.at('marks');
     gl.depthFunc(gl.GREATER);
     marks.rings(through, view, { points, hidden: true, deep });
     gl.depthFunc(gl.LEQUAL);
@@ -73,8 +81,11 @@ export class HallStanding {
     const near = { loose: [] as Thing[], people: [] as Placed[] };
     for (const t of loose) { (HallStanding.behind(by.flames, t.at) ? far : near).loose.push(t); }
     for (const p of people) { (HallStanding.behind(by.flames, p.one.at) ? far : near).people.push(p); }
+    const { clock } = this.card;
+    clock.at('things');
     this.mingled(hall, far, by);
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
+    clock.at('things');
     this.mingled(hall, near, by);
   }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.

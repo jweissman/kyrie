@@ -1,5 +1,5 @@
 import { ArenaCanvas } from '../arenas/arena-canvas';
-import type { ArenaPainter, Frame, Picture } from '../arenas/arena-painter';
+import type { ArenaPainter, Cost, Frame, Picture } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import { Blocks } from './blocks';
 import { EffectPainter } from './effect-painter';
@@ -11,6 +11,7 @@ import { type Crowd, FigureSheet } from './figure-sheet';
 import { FireLight } from './fire-light';
 import { GlCard, type Target } from './gl-card';
 import { HallFloor } from './hall-floor';
+import { HallLedger } from './hall-ledger';
 import { HallMarks } from './hall-marks';
 import { figure, lying, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
 import { HallStanding } from './hall-standing';
@@ -31,6 +32,7 @@ export class HallPainter implements ArenaPainter {
   readonly name = 'hall';
   readonly canvas = document.createElement('canvas');
   readonly bitmaps = true;
+  readonly spares = HallLedger.gives.length;
   // How much of the sky's light is left: the floors are painted by the whole of it, and within walls there is less.
   private static readonly sky = [0.745, 0.753, 0.796, 1];
   // How many of the canvas's points there are to one of the light's, and of the mist's.
@@ -59,27 +61,40 @@ export class HallPainter implements ArenaPainter {
     await this.card.ahead(HallPainter.shaders, wait);
     await this.sheet.ahead(wait);
   }
+  timed(on: boolean): void { this.card.clock.turned(on); }
+  // How many effects were done without in the last frame.
+  private spared = 0;
+  costs(): Cost[] { return HallLedger.costs(this.card.clock, this.spared); }
   drop(): void { this.card.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   dropped(key: string): void {
     const was = this.pictures.get(key);
     if (was) { this.card.gl.deleteTexture(was); this.pictures.delete(key); }
   }
   paint(frame: Frame): boolean {
-    const { card, card: { gl } } = this, view = this.seen(frame), { seconds } = frame;
+    const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, spared = 0 } = frame;
     const { mists, floor, pools, things, effects, fires: kept } = this.of(frame.arena), { sky } = HallPainter;
     const fires = HallPainter.burning(kept, frame);
+    this.spared = spared;
+    clock.at('light');
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
     effects.lights(EffectPlan.lights(fires, view, seconds));
-    const low = this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
+    clock.at('mist');
+    const low = HallLedger.gone('mist', spared) ? undefined
+      : this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
     const hall = { view, field: this.field.picture, sky, fires, seconds, deep: HallPainter.deep(frame.arena) };
+    clock.at('floor');
     card.onto(undefined, this.standing.ground);
     floor.tiles(frame.tiles, hall);
+    clock.at('sky');
     floor.light(hall);
+    clock.at('flames');
     this.standing.draw(frame, hall, { things, pools, effects, mist: low?.picture,
-      flames: EffectPlan.cells(fires, view, seconds) });
+      flames: EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) });
+    clock.at('crown');
     gl.disable(gl.DEPTH_TEST);
     floor.tiles(frame.over, hall, 0.35);
+    clock.done();
     return !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
   }
   // The fires of the place, and whatever spells are seen there: they light it alike.

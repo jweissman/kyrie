@@ -36,7 +36,14 @@ export interface Ring { at: Point; wide: number; through?: number; part?: number
 export interface Frame { view: ArenaLens; points: number; seconds: number; still: boolean; size: [number, number];
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
   over: readonly Tile[]; things: readonly (Stood | Thing)[]; rings: readonly Ring[]; holes: readonly Point[];
-  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed }
+  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed;
+  // How many of the painter's effects are done without, the first to go first (ArenaSpared): none, if it is not said.
+  spared?: number }
+// What a part of the picture costs in the middle frame of the last hundred or so, in milliseconds: of the page's own
+// thread, and of the card where that can be told; what was kept of it, the thread's, and the card's at two sizes; and
+// whether it is done without now.
+export interface Cost { name: string; is: string; thread?: number; card?: number; kept?: readonly number[];
+  gone: boolean }
 // Whoever draws the floor of an arena (ArenaPlain, and the one in web/effects), on a canvas of their own.
 export interface ArenaPainter {
   // What it is called, for whoever asks who draws (ArenaFrames).
@@ -54,6 +61,11 @@ export interface ArenaPainter {
   // A picture that will be wanted, handed over before it is, one to a frame: sent as it is first drawn, a whole row of
   // them would come into view at once.
   takes?(key: string, picture: Picture): void;
+  // How many of its effects it can do without.
+  readonly spares?: number;
+  // Whether it is to take note of what each part costs; and what each has, of late.
+  timed?(on: boolean): void;
+  costs?(): readonly Cost[];
   // The picture of a key is let go.
   dropped?(key: string): void;
   drop(): void;
