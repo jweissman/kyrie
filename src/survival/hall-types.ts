@@ -59,11 +59,11 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // stops it, and is then in the floor, in what it met, or in whoever it harmed. raises, smites: a club is up, and has
 // come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound,
 // and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game. from: of
-// whom a bolt has gone on, or leapt. learns: a spell.
-// lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
-// is about to spring, or to bite. harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length
-// of one, and nowhere for a wound; how many points it took, of how many they had, and at the most have; whether they
-// fell by it; and the bolt that brought it.
+// whom a bolt has gone on, or leapt. learns: a spell. lies, finds: a thing of the catalogue (of) is left, and what it
+// is worth in gold; and is picked up. crouches: a rat is about to spring, or to bite. catches, quenched: a foe has
+// begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down. harms: a blow has told on
+// somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how many points it
+// took, of how many they had, and at the most have; whether they fell by it; and the bolt that brought it.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -81,6 +81,8 @@ export type Happening =
   | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number }
   | { kind: 'bursts'; ball: number; at: Place; far: number }
   | { kind: 'crouches'; who: string }
+  | { kind: 'catches'; who: string; from?: string }
+  | { kind: 'quenched'; who: string }
   | { kind: 'whirls'; who: string }
   | { kind: 'draws'; who: string }
   | { kind: 'throws'; stone: number; who: string; at: Place; way: Place; what: Missile; far: number }

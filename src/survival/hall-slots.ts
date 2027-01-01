@@ -24,7 +24,8 @@ export class HallSlots {
         : spell === 'web' ? new HallWeb(around)
           : spell === 'fireball' ? new HallFireball(around, fire) : new HallWard(around));
   }
-  private fire(at: Place, far: number): void { for (const spell of this.standing.values()) { spell.burns?.(at, far); } }
+  // Fire has come to a place.
+  fire(at: Place, far: number): void { for (const spell of this.standing.values()) { spell.burns?.(at, far); } }
   on(tick: number): void { for (const spell of this.standing.values()) { spell.on(tick); } }
   // Where a spell strikes from, if not from whoever plays.
   from(ability: string): Place | undefined {
