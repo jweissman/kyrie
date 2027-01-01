@@ -59,9 +59,9 @@ export class SceneTold {
   static fresh(glance: Pick<Glance, 'arrival'> | undefined): boolean {
     return glance?.arrival === 'first' || glance?.arrival === 'opening';
   }
-  // In the dark with nothing to see by, said with what a light costs and where it is had: a dark room had not said
-  // that a light is cheap, nor where it is sold (the authors' AB-05).
-  static readonly unlit = 'It is dark here. You have no light to see by. A torch or a candle is a coin at a chandler’s or a general store.';
+  // In the dark with nothing to see by. That a light is cheap, and where it is sold (the authors' AB-05), is told
+  // after it by the name of a shop the company knows (LightHad).
+  static readonly unlit = 'It is dark here. You have no light to see by.';
   // The dark is the engine's to say (its own line, or what is heard and felt in it): the page's own "It is dark here."
   // had stood in italic over the undercroft's one sentence heard (OR-2310). Said only where a light is had, to a
   // company the engine says has none to hand (its need, "No light"), and none it can make. Not where the place says

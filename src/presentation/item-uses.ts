@@ -30,7 +30,7 @@ export class ItemUses {
     const fuel = catalog.get(kind).fuel;
     if (fuel) {
       return carried.has(fuel) ? undefined
-        : `for light · burns ${catalog.get(fuel).name.replace(/^flask of /i, '').toLowerCase()}, none to spare`;
+        : `for light · burns ${this.burnt(catalog, fuel)}, none to spare`;
     }
     const use = catalog.use(kind);
     if (!use) { return undefined; }
@@ -41,6 +41,10 @@ export class ItemUses {
   }
   // What a kind of lamp burns, if it is one (the catalog's fuel), by its bare kind.
   static fuel(catalog: ItemCatalog, kind: string): string | undefined { return catalog.find(kind)?.fuel; }
+  // What is in a flask of it: "lamp oil".
+  static burnt(catalog: ItemCatalog, fuel: string): string {
+    return catalog.get(fuel).name.replace(/^flask of /i, '').toLowerCase();
+  }
   // The kinds the company carries, among them a lamp's fuel.
   static carried(members: { state: { inventory?: { definition: string }[] } }[]): Set<string> {
     return new Set(members.flatMap(c => (c.state.inventory ?? []).map(i => i.definition)));
