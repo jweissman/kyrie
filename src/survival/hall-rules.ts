@@ -38,8 +38,8 @@ export class HallRules {
   private context(what: string, actor?: Fighter): EffectContext {
     return { ...actor && { actor }, fighters: this.fighters, turn: this.round, events: this.events,
       content: this.content,
-      areas: this.areas, abilities: this.kit.ids, retreat: false, location: null, expressions: this.dice.keyed(what),
-      hook: HallRules.hook, lapse: HallRules.lapse };
+      areas: this.areas, abilities: this.kit.ids, retreat: false, location: null, placed: true,
+      expressions: this.dice.keyed(what), hook: HallRules.hook, lapse: HallRules.lapse };
   }
   static up(f: Fighter): boolean { return f.hp > 0 && !Nonlethal.out(f); }
   // Whether somebody can do anything now: up, and held by nothing.

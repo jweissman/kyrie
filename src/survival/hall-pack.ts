@@ -1,4 +1,5 @@
 import { Items } from '../campaign/items';
+import { Sockets } from '../campaign/sockets';
 import { CombatProjection } from '../combat-projection';
 import { Content } from '../content';
 import type { Creature, ItemInstance } from '../creature';
@@ -6,10 +7,12 @@ import { CreatureStore } from '../creature-store';
 import { Effects } from '../effects';
 import { ItemCatalog } from '../item-catalog';
 import type { Fighter } from '../model';
+import { Advancement } from '../rules/advancement';
 import { Amounts } from '../rules/amounts';
 import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Pace } from '../rules/pace';
+import type { Socket } from '../rules/shots';
 import { HallCast } from './hall-cast';
 import { HallNames } from './hall-names';
 
@@ -29,14 +32,19 @@ export class HallPack {
   constructor(creature: Creature, readonly catalog: ItemCatalog = ItemCatalog.canon) {
     this.store = new CreatureStore(catalog, [creature]);
   }
-  // A mage of the first level, as the books make one, with a dozen things out of the catalogue in the pack.
-  static readonly things: readonly string[] = ['boots_of_speed', 'greater_boots_of_speed', 'ring_of_protection', 'ring_of_minor_protection',
-    'ring_of_fire_resistance', 'bracers_of_defense', 'cloak_of_protection', 'cloak_of_swiftness',
-    'amulet_of_protection', 'singing_stone', 'round_shield', 'darkwood_staff', 'longsword', 'healing_potion',
-    'healing_potion'];
+  // A mage of the third level, from which the books have one cast Web, with a dozen things out of the catalogue in the
+  // pack, and taught what can stand in a slot: the signature in the first, where it stays, and these.
+  static readonly level = 3;
+  static readonly spells: readonly string[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield'];
+  static readonly things: readonly string[] = ['boots_of_speed', 'greater_boots_of_speed', 'ring_of_protection',
+    'ring_of_minor_protection', 'ring_of_fire_resistance', 'bracers_of_defense', 'cloak_of_protection',
+    'cloak_of_swiftness', 'singing_stone', 'round_shield', 'longsword', 'rams_horn', 'long_needle', 'looking_glass'];
   static mage(things = this.things): HallPack {
-    const you = new Content(`hall:${HallNames.you}`).createCreature(ItemCatalog.canon, HallNames.you, HallCast.kind);
-    const had = you.state.inventory ?? [];
+    const you = new Content(`hall:${HallNames.you}`).createCreature(ItemCatalog.canon, HallNames.you,
+      { ...HallCast.kind, level: this.level });
+    const had = you.state.inventory ?? [], { ability } = HallCast.spells().signature;
+    for (const spell of [ability, ...this.spells]) { Advancement.teach(you, spell); }
+    you.state.sockets = [{ spell: ability }, {}, {}, {}];
     return new HallPack({ ...you, name: 'The mage', state: { ...you.state, inventory: [...had,
       ...things.map((definition, n) => ({ id: `pack-${n}`, definition }))] } });
   }
@@ -55,6 +63,33 @@ export class HallPack {
     try { Items.equip(this.store, HallNames.you, id); return undefined; } catch (e) { return (e as Error).message; }
   }
   doffs(id: string): void { if (this.thing(id)?.equipped) { Items.unequip(this.store, HallNames.you, id); } }
+  // The places for spells, each with what stands there and the charm in its socket; and the spells they know that can.
+  get sockets(): readonly Socket[] {
+    const { sockets } = this.creature.state;
+    return Array.from({ length: Sockets.most }, (_, n) => sockets?.[n] ?? {});
+  }
+  get known(): readonly string[] {
+    const { base: { abilities }, state: { learnedAbilities } } = this.creature;
+    const all = [...abilities, ...learnedAbilities];
+    return [HallCast.spells().signature.ability, ...HallPack.spells].filter(id => all.includes(id));
+  }
+  // A spell to a place, and a charm to the socket of one; out again, with no place said. Why not, in words, where not.
+  stands(spell: string, at?: number): string | undefined {
+    const now = this.sockets.findIndex(s => s.spell === spell);
+    if (now === 0 || at === 0) { return 'The signature stays where it is'; }
+    return this.tries(() => {
+      if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
+        Sockets.leaves(this.store, HallNames.you, now);
+      }
+    });
+  }
+  sets(charm: string, at?: number): string | undefined {
+    return this.tries(() => { if (at === undefined) { Sockets.draws(this.store, HallNames.you, charm); } else {
+      Sockets.sets(this.store, HallNames.you, charm, at); } });
+  }
+  private tries(act: () => void): string | undefined {
+    try { act(); return undefined; } catch (e) { return (e as Error).message; }
+  }
   // Another as they stand, to try a thing on, of whom nothing is kept.
   another(): HallPack { return new HallPack(structuredClone(this.creature), this.catalog); }
   // What is in the same place as a thing where that holds no more, one of which comes off for it.

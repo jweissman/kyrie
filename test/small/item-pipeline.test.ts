@@ -32,9 +32,11 @@ describe('the things of the catalog, defined to integrated', () => {
       expect(of(id)).toContain('useful');
     }
     expect(readings.find(r => r.id === 'box')!.tiers).toEqual([]);
-    // Everything has its place but the two that are worn in the hall alone as yet, neither sold nor found (OR-14301).
+    // Everything has its place but what is worn in the hall alone as yet, neither sold nor found (OR-14301), and
+    // the charms of a spell's socket (OR-14297).
     expect(readings.filter(r => !r.named.length && !r.tiers.length).map(r => r.id))
-      .toEqual(['greater_boots_of_speed', 'cloak_of_swiftness']);
+      .toEqual(['rams_horn', 'long_needle', 'looking_glass', 'greater_boots_of_speed',
+        'cloak_of_swiftness']);
   });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.
