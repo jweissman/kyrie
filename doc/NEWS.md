@@ -508,6 +508,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Whoever is owed an answer hears it first** (OR-14233): come back to with what they wanted, they speak of that before any other news, and the leading row
   is the saying of it. **Whoever has something to ask puts it** (OR-14234), and the company's own words are told as it said them, with a row for
   the truth of somebody's death (OR-14235). Two of these had stopped a blind play or spoiled it.
+- **A night waited out is no sleep, and says so** (OR-7991): whoever sits up till morning is told that they are weary still.
+- **Doves sleep on the star of the king's forecourt**: they step aside for one who walks and go up over the arches from one who runs. Shift walks.
 
 ## Next to land
 
