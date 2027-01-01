@@ -70,7 +70,7 @@ export class HallShots {
   nearest(at: Place, reach: number, of?: (foe: Body) => boolean): Body | undefined {
     let best: Body | undefined, least = reach;
     for (const foe of this.fight.foes()) {
-      const far = HallSpace.far(at, foe.at);
+      const far = HallSpace.far(at, foe.at) - Math.max(0, foe.round - 0.5);
       if ((best ? far < least : far <= least) && (!of || of(foe)) && this.seen(foe.at)
         && this.ground.clear(at, foe.at)) {
         [best, least] = [foe, far];

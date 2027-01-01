@@ -23,7 +23,7 @@ const played = (plays: Plays, key: string, until: (run: HallRun) => boolean): { 
   }
   return { run, all };
 };
-const levelled = (): HallRun => played('stands', 'two', r => !!r.offers).run;
+const levelled = (): HallRun => played('keeps', 'two', r => !!r.offers).run;
 
 describe('a run in the hall', () => {
   test('begins with five, each out of sight, and more come in each half minute than in the last', () => {
@@ -35,13 +35,14 @@ describe('a run in the hall', () => {
       expect(HallSpace.far(ground.stood([x, y], HallCast.rat.round), [x, y])).toBeLessThan(0.15);
     }
     run.fight.player.wards = 1e6;
-    for (let i = 1, seen = 5; i < 2700; i += run.offers ? 0 : 1) {
+    const rats = new Set(run.fight.foes.map(f => f.fighter.id));
+    for (let i = 1; i < 2700; i += run.offers ? 0 : 1) {
+      const were = rats.size;
       run.on(start, run.offers && { takes: 0 });
-      const many = Math.max(seen, ...run.fight.foes.slice(-1).map(f => Number(f.fighter.id.slice(4)) + 1));
-      came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + many - seen;
-      seen = many;
+      for (const { kind, fighter: { id } } of run.fight.foes) { if (kind === undefined || kind === 'rat') { rats.add(id); } }
+      came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + rats.size - were;
     }
-    expect(came).toEqual([31, 39, 45]);
+    expect(came).toEqual([25, 29, 34]);
   });
   test('nothing at the start is as quick as whoever plays, and a rat is half as quick as the books have a human', () => {
     expect(HallCast.rat.pace / HallCast.mage.pace).toBeCloseTo(15 / 30, 1);
@@ -109,7 +110,7 @@ describe('a run in the hall', () => {
     expect(long.filter(s => s < 90).length).toBeGreaterThan(6);
     expect(long.filter(s => s < 20)).toEqual([]);
     for (const { run, all: receipts } of all) {
-      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow', who: expect.stringMatching(/^rat-/) }]);
+      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow', who: expect.stringMatching(/^(rat|slinger|ogre)-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
       expect(run.on([1, 1])).toEqual([]);
     }

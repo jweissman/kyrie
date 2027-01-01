@@ -88,7 +88,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
       }
       await page.waitForTimeout(250);
     }
-    expect(await told.innerText()).toMatch(/rat.*killed you|bled to death/);
+    expect(await told.innerText()).toMatch(/killed you|bled to death/);
     await page.waitForTimeout(700);
     await page.keyboard.press('Enter');
     await page.waitForFunction(() => /0:0[1-3]$/.test(document.querySelector('.hall-line')!.textContent!));

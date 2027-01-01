@@ -172,7 +172,7 @@ describe('the hand in the plain hall', () => {
 describe('a run in the hall as a painter is told of it', () => {
   test('tells whoever draws it whether a rat runs or stands, and how far down one is that has fallen', () => {
     const rats = new HallRats();
-    const told = (x: number): void => { rats.told(new Float32Array([7, x, 6])); rats.on(frame * 2); };
+    const told = (x: number): void => { rats.told(new Float32Array([7, x, 6, 0, 0])); rats.on(frame * 2); };
     for (const x of [5, 5.1, 5.2]) { told(x); }
     const rat = rats.all.get(7)!, seen = [HallRats.runs(rat), HallRats.down(rat)];
     for (let i = 0; i < 6; i++) { told(5.2); }
@@ -203,7 +203,7 @@ describe('a run in the hall as a painter is told of it', () => {
   // There are leaves over all that is past the ninth square; the mage stands at the fifth.
   test('has the leaves thinned for each living rat that is near, and its line drawn over them (OR-14059)', () => {
     const rats = new HallRats(), lines = Array.from({ length: 16 }, () => ({}) as HTMLCanvasElement);
-    rats.told(new Float32Array([1, 8, 6, 0, 2, 10, 6, 0, 3, 10, 6, 0, 4, 30, 6, 0]));
+    rats.told(new Float32Array([1, 8, 6, 0, 0, 2, 10, 6, 0, 0, 3, 10, 6, 0, 0, 4, 30, 6, 0, 0]));
     rats.falls('rat-3');
     rats.all.get(4)!.facing = -5.25 * 2 * Math.PI;
     const leaves = { laid: () => ({ tiles: [], over: [], things: [] }),

@@ -2237,3 +2237,28 @@ Feature: Fights that cost
     Status: closed (1 Jan, hall-flare-0101): web/arenas/hall/hall-flare draws each fan for the very way it goes, once, in 1 to 4 ms; looked at
       over the pale floor, the dark star and beneath the tree, each of four ways, with the effects off and on. With them on, the mage had
       been black for as long as flames went straight across or down: a light that reaches nowhere was divided by nought
+
+  @OR-14280 @P1
+  Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
+    Spec: test/hall-foes.test.ts
+    In: a kobold with a sling
+    Test: comes as near as it throws from and no nearer, and goes back from whoever comes at it
+    Sources: OR-14280 (the lead, 1 January; DR-683): "one slow that cannot be walked round, one that keeps off and has to be gone to"; "I
+      would like the second to change how one moves: something slow that holds ground, say, so that keeps away is not always the best
+      hand"; "a stone in the air must be seen in time to step aside, over the pale floor and beneath the tree alike, and the ogre must not
+      be frightening by gore (DR-589)"
+    Calls: each can be taken back. Kobolds come from 25 s on, one in 12 s and six at the most; dead ogres from 50 s on, one in 40 s and three
+      at the most; both have the books' hit points and blows. A kobold keeps five to eight squares off, whirls its sling for nine tenths of a
+      second, and the stone goes straight to where the mage was then. An ogre walks slower than the books have it, and for the mage only
+      within five squares: else it goes to the thickest heap of sparks, has them come to it, and leaves them all again where it falls. Its
+      club is up for a second over a round that is marked on the floor. Fewer rats come to make room for them
+    Spec: test/hall-foes.test.ts
+    In: a kobold with a sling
+    Test: misses whoever steps aside once the stone is in the air
+    Spec: test/hall-foes.test.ts
+    In: a dead ogre
+    Test: goes to where the most sparks lie, and not to whoever keeps away
+    Spec: test/hall-foes.test.ts
+    In: a dead ogre
+    Test: gathers the sparks that lie about it, and leaves them all again where it falls
+    Status: STATUS

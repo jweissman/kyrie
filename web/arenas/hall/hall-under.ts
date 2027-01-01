@@ -19,6 +19,7 @@ export class HallUnder {
     lines: readonly HTMLCanvasElement[] }, [[l, t], [r, b]]: readonly [Point, Point]): Tile[] {
     const { across } = HallPictures.rat, out: Tile[] = [];
     for (const rat of HallUnder.alive(rats)) {
+      if (rat.kind !== 'rat') { continue; }
       const at = HallRats.seen(rat), way = HallPictures.way(rat.facing);
       if (at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1 || !floor?.hides?.(at)) { continue; }
       out.push({ key: `hall/line/${way}/${unit}`, picture: lines[way]!, part: 1,

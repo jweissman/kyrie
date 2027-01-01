@@ -1,13 +1,19 @@
 import type { Point } from 'kyr-cartographer';
 import { HallClock } from '../../../src/survival/hall-clock';
-import type { Body } from '../../../src/survival/hall-types';
+import { HallNames } from '../../../src/survival/hall-names';
+import type { Body, FoeKind, Happening } from '../../../src/survival/hall-types';
 import { HallWeb } from '../../../src/survival/hall-web';
 
+// A blow of a club: where it falls, how far about that, and how many milliseconds since.
+export interface Blow { at: Point; wide: number; since: number }
 // A rat as it is shown: where it was and is, by the last ticks the rules told of; how long since; which way it faces
 // and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
 // struck, and which way the blow went; all in milliseconds.
 // held: whether a web has a hold on it.
+// kind: what it is, as the other foes go and stand and fall as a rat does (HallFoes): one that whirls a sling, for so
+// long; one whose club is up, over a place, or has come down there; and how many sparks it has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
+  kind: FoeKind; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
   held?: boolean; dead?: number; struck?: { since: number; way: Point } }
 
 // The rats that the rules tell of, carried by the frame from each place they are told to be at to the next.
@@ -19,33 +25,71 @@ export class HallRats {
   // How long it takes to fall; and how long it must have stood before it is seen to, as one in a press starts and
   // stops by turns.
   private static readonly takes = { falling: 260, standing: 130 } as const;
-  static is(id: string): boolean { return id.startsWith('rat-'); }
+  static is(id: string): boolean { return id !== HallNames.you; }
+  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'ogre'];
   clear(): void { this.all.clear(); }
-  // What is told of one to the page: its number, across and down, and whether a web holds it.
+  // What is told of one to the page: its number, across and down, whether a web holds it, and its kind.
   static telling(foe: Body): number[] {
-    return [Number(foe.fighter.id.slice(4)), foe.at[0], foe.at[1], HallWeb.has(foe) ? 1 : 0];
+    return [HallNames.number(foe.fighter.id), foe.at[0], foe.at[1], HallWeb.has(foe) ? 1 : 0,
+      HallRats.kinds.indexOf(foe.kind ?? 'rat')];
   }
   told(rats: Float32Array): void {
-    for (let i = 0; i < rats.length; i += 4) {
+    for (let i = 0; i < rats.length; i += 5) {
       const at: Point = [rats[i + 1]!, rats[i + 2]!], rat = this.all.get(rats[i]!);
       const held = !!rats[i + 3];
       if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0, held }); continue; }
-      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held });
+      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held,
+        kind: HallRats.kinds[rats[i + 4] ?? 0]! });
     }
   }
   where(id: string): Point | undefined {
-    const rat = this.all.get(Number(id.slice(4)));
+    const rat = this.all.get(HallNames.number(id));
     return rat && HallRats.seen(rat);
+  }
+  // Where it is while it is up.
+  stands(id: string): Point | undefined {
+    const rat = this.all.get(HallNames.number(id));
+    return rat && rat.dead === undefined ? HallRats.seen(rat) : undefined;
   }
   // way: which way the blow went, a length of one.
   struck(id: string, way: Point): void {
-    const rat = this.all.get(Number(id.slice(4)));
+    const rat = this.all.get(HallNames.number(id));
     if (rat) { rat.struck = { since: 0, way }; }
   }
   falls(id: string): void {
-    const rat = this.all.get(Number(id.slice(4)));
+    const rat = this.all.get(HallNames.number(id));
     if (rat && rat.dead === undefined) { Object.assign(rat, { dead: 0, was: HallRats.seen(rat),
       at: HallRats.seen(rat) }); }
+  }
+  // What the rules say that one does, besides to go.
+  does(r: Happening): void {
+    const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
+    if (!rat) { return; }
+    if (r.kind === 'whirls') { rat.whirls = 0; }
+    if (r.kind === 'throws') { delete rat.whirls; }
+    if (r.kind === 'raises') { rat.raised = { at: r.at, wide: r.wide, since: 0 }; }
+    if (r.kind === 'smites') {
+      [rat.smote, rat.raised] = [{ at: r.at, wide: rat.raised?.wide ?? 1, since: 0 }, undefined];
+    }
+  }
+  // One more spark that it has.
+  has(id: string): void {
+    const rat = this.all.get(HallNames.number(id));
+    if (rat) { rat.has = (rat.has ?? 0) + 1; }
+  }
+  // So much longer at what it does; and one that stands looks at whoever plays.
+  private passes(rat: Rat, ms: number, you?: Point): void {
+    if (rat.whirls !== undefined) { rat.whirls += ms; }
+    if (rat.raised) { rat.raised.since += ms; }
+    if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
+    if (rat.kind !== 'rat' && you && !HallRats.runs(rat)) {
+      HallRats.turns(rat, [you[0] - rat.at[0], you[1] - rat.at[1]], ms);
+    }
+  }
+  static readonly smites = 420;
+  private static turns(rat: Rat, [dx, dy]: Point, ms: number): void {
+    const turn = Math.atan2(dy, dx) - rat.facing;
+    rat.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-ms / 70));
   }
   static seen({ was, at, since }: Rat): Point {
     const part = Math.min(1, since / this.each);
@@ -56,7 +100,7 @@ export class HallRats {
     return dead === undefined ? 0 : Math.min(1, (dead + 16) / this.takes.falling);
   }
   static runs({ stood }: Rat): boolean { return stood < this.takes.standing; }
-  on(ms: number): void {
+  on(ms: number, you?: Point): void {
     for (const [n, rat] of this.all) {
       if (rat.struck) { rat.struck.since += ms; }
       if (rat.dead !== undefined) {
@@ -67,10 +111,8 @@ export class HallRats {
       const [dx, dy] = [rat.at[0] - rat.was[0], rat.at[1] - rat.was[1]], far = Math.hypot(dx, dy);
       rat.stood = far > 0.03 ? 0 : rat.stood + ms;
       // One that is only jostled does not turn about for it.
-      if (far > 0.03) {
-        const turn = Math.atan2(dy, dx) - rat.facing;
-        rat.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-ms / 70));
-      }
+      if (far > 0.03) { HallRats.turns(rat, [dx, dy], ms); }
+      this.passes(rat, ms, you);
       if (rat.since < HallRats.each) { rat.gone += far * Math.min(ms, HallRats.each - rat.since) / HallRats.each; }
       rat.since += ms;
     }
