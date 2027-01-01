@@ -11,6 +11,7 @@ import { MapMenu } from '../../../web/reader/map-menu';
 import type { ReaderApp } from '../../../web/reader/reader-app';
 import { Glanced } from '../../support/glanced';
 import { GoldenWalk } from '../../support/golden-walk';
+import { Called } from '../../support/called';
 
 // Conflict › An engagement answered (OR-163; the owner, 17 November and 20 November late): with a live threat, the
 // company may only respond to it: act on it, act on the place, flee, or stand its ground. No wait but standing, no
@@ -43,9 +44,9 @@ describe('Conflict › An engagement answered', () => {
   it('in a1\'s corn-store runs, the rats warning: only the answers to them, and the map put away', async () => {
     const { journey: j } = await PlayTool.start(PlayTool.parse(['--earned', '--world', 'a1', '--as', 'human/warrior/Aud']));
     // Re-pinned on purpose: OR-8722's rename in the library's Common (Lowmouth is Riverview).
-    for (const step of ['To the landing at Riverview', 'Read the notice', 'To Mik\'s salt-house', 'Talk to Mik',
-      'Ask Mik about the rats', 'Take your leave', 'To the landing at Riverview', 'To the old corn-store',
-      'a torch: Light', 'Down to the corn-store cellar', 'To the rat-runs']) { await j.step(step); }
+    for (const step of ['To the landing at Riverview', 'Read the notice', 'To {merchant}\'s salt-house', 'Talk to {merchant}',
+      'Ask {merchant} about the rats', 'Take your leave', 'To the landing at Riverview', 'To the old corn-store',
+      'a torch: Light', 'Down to the corn-store cellar', 'To the rat-runs']) { await j.step(Called.town(j).say(step)); }
     Engagement.answer(j.session, 'region__s1_u_rats');
     // Answered (the rats beaten), the company carries on as before: its waits, its search, its aims again.
     await j.step('Attack');

@@ -4,6 +4,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { RunnerFind } from '../../support/runner-find';
 import { PlaySession } from '../../../src/session/play-session';
 import { Kept } from '../../support/kept';
+import { Called } from '../../support/called';
 
 // A room of one's own in the first town (the first-hour beat sheet's checkpoint 7, a home; data/generation/town/
 // room.kyrt): rented of the keeper by the week for four coin, a thing left in its chest, two days out of the town,
@@ -31,7 +32,7 @@ describe('a room of one\'s own at the inn', () => {
     // Two days out of Porthalen, and back.
     await journey.play('>s2_green', '==day 3 16:00');
     const back = curl(await journey.play('>s1_taproom'));
-    expect(back).toContain("'Back, then,' says Kynes. 'I kept your room.");
+    expect(back).toContain(Called.town(journey).say("'Back, then,' says {innkeeper}. 'I kept your room."));
     const room = curl(await journey.play('>s1_room'));
     expect(room).toContain('Your room is as you left it, the chest where it stood.');
     expect(kept()).toBe(true);

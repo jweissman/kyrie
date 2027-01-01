@@ -172,10 +172,10 @@ Feature: Pastimes and pleasures
     In: Pleasure › The antler tavern (a Fun Friday)
     Test: asks the room made over one way, keeps it, and takes the company after the elk next morning
 
-  Scenario: is seen at the landing, asked of Finnan, named, and opens the map toward the boats
+  Scenario: is seen at the landing, asked of the innkeeper, named, and opens the map toward the boats
     Spec: test/features/pleasure/fog-in-the-first-town.pin.test.ts
     In: Pleasure › A lead to the waterside
-    Test: is seen at the landing, asked of Finnan, named, and opens the map toward the boats
+    Test: is seen at the landing, asked of the innkeeper, named, and opens the map toward the boats
 
   Scenario: is a boat lent, rowed out in the mist and at sunset, and a fish brought home
     Spec: test/features/pleasure/rowing-out.pin.test.ts

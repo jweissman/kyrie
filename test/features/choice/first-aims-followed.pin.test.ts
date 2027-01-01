@@ -11,6 +11,7 @@ import { GoldFollower } from '../../support/gold-follower';
 import { GoldenWalk } from '../../support/golden-walk';
 import { HonestPlayer } from '../../support/honest-player';
 import { TalkWay } from '../../support/talk-way';
+import { Called } from '../../support/called';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Choice and consequence › The First Aims followed
 // (OR-468): the warrior's walk, then the page's lead alone (HonestPlayer) until the undertaking is there to take up;
@@ -25,10 +26,10 @@ describe('Choice and consequence › The First Aims followed', () => {
     for (const line of GoldenWalk.lines().slice(0, GoldenWalk.opened())) { await AsMeant.ask(r, line); }
     // Down into the workings under the town by the corn-store, as the first-aims pin goes: two things done, and the
     // undertaking there to take up.
-    for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house",
-      '^Holgar: the rats in the corn-store', '^Buy a torch', '^To the old corn-store', '^Light a torch',
+    for (const step of ['^Read the notice on the well-post', "^To {merchant}'s salt-house",
+      '^{merchant}: the rats in the corn-store', '^Buy a torch', '^To the old corn-store', '^Light a torch',
       '^Down to the corn-store cellar']) {
-      const row = (await TalkWay.find(r, r.said('look'), TalkWay.called(new RegExp(step, 'i')))).o;
+      const row = (await TalkWay.find(r, r.said('look'), TalkWay.called(Called.town(r.session).like(new RegExp(step, 'i'))))).o;
       expect([step, row?.label]).toEqual([step, expect.any(String)]);
       await AsMeant.ask(r, JSON.stringify({ act: row!.id }));
     }

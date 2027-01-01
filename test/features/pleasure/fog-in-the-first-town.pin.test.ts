@@ -14,6 +14,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Instruments } from '../../../src/presentation/instruments';
 import { NightSky } from '../../../src/narrative/night-sky';
 import { Kept } from '../../support/kept';
+import { Called } from '../../support/called';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Pleasure › Fog in the first town (the arcana's first
 // proof: "one table at the first town's inn"; register OR-2582;
@@ -25,6 +26,8 @@ import { Kept } from '../../support/kept';
 // the tavern's keeper, the hero and the wizard are s0's Brookfast's, at the Merry Spear.
 const town = 'region__s3', landing = /^(?:Out t|T)o the landing at Brookfast/;
 const inn = /^(?:Into|To|Out to) (?:the taproom of )?the Merry Spear/;
+// Of the house's keeper, by a row whose words are as long as his name lets them be.
+const about = /^(?:(?:Ask .+|Talk to .+ — ask) about|[^:]+:) Garrick Thorne$/;
 const come = async (journey: Journey, room: string) => { await journey.play(`>s3_${room}`); };
 const rows = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]).map(o => o.label);
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Oakhythe is
@@ -151,7 +154,7 @@ describe('World › The fading folk hero', () => {
     // The house's keeper is asked once Garrick has told his own tale (6 December, town-1210).
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
     s = await RunnerFind.act(r, s, /^Take your leave of Garrick Thorne/);
-    s = await RunnerFind.act(r, s, /^(?:Ask .+|Talk to .+ — ask) about Garrick Thorne$/);
+    s = await RunnerFind.act(r, s, about);
     expect(text(s)).toContain('His fingers shake so, he drinks with two.');
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
     expect(text(s)).toContain('Twelve coin, and not a word to the children.');
@@ -176,7 +179,7 @@ describe('World › The fading folk hero', () => {
     let s = said(r);
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about the Blackwater wolf/);
     s = await RunnerFind.act(r, s, /^Take your leave of Garrick Thorne/);
-    s = await RunnerFind.act(r, s, /^(?:Ask .+|Talk to .+ — ask) about Garrick Thorne$/);
+    s = await RunnerFind.act(r, s, about);
     s = await RunnerFind.act(r, s, /^Ask Garrick Thorne about his hand/);
     s = await RunnerFind.act(r, s, /^Say you will kill it for him/);
     s = await RunnerFind.act(r, s, landing);
@@ -289,35 +292,36 @@ describe('Pleasure › The night sky, for every life', () => {
 });
 // Pleasure › A lead to the waterside (Fun Friday, 24 December; the Fun Friday review of 23 December: the waterside's
 // boat, riddle and drawing were a map journey from the first town, and nobody there spoke of them). Of an afternoon a
-// girl brings eels to the green at Streamhold; one who has seen her asks Finnan where she comes from, and is told the
-// village by name and why to go (RegionWaterside.lead). Known, it is on the map once a map is bought: a reason to open
-// it that is not a fight. Never among the four on arrival, and never gold.
+// girl brings eels to the green at Streamhold; one who has seen her asks the innkeeper where she comes from, and is
+// told the village by name and why to go (RegionWaterside.lead). Known, it is on the map once a map is bought: a reason
+// to open it that is not a fight. Never among the four on arrival, and never gold.
 describe('Pleasure › A lead to the waterside', () => {
   const text = (s: Said) => s.scene.lines.join(' ').replace(/[‘’]/g, "'");
   const all = (s: Said) => [...s.offer.primary, ...s.offer.rest].flatMap(o => [o, ...o.opens ?? []]);
-  it('is seen at the landing, asked of Finnan, named, and opens the map toward the boats', async () => {
+  it('is seen at the landing, asked of the innkeeper, named, and opens the map toward the boats', async () => {
     const journey = await Kept.asked(['--world', 's0', '--as', 'human/thief/Wenna']);
     const r = new Runner(journey.session), c = journey.session.campaign;
+    const called = Called.town(journey);
     const knows = (fact: string) => c.world.test(ModuleWriter.call('knows', 'party', fact));
-    // Not asked on grounds the character has not got: Finnan has nothing to say of it before the boat is seen.
+    // Not asked on grounds the character has not got: the innkeeper has nothing to say of it before the boat is seen.
     // (The village's green, and his house a door off it: DR-510, 28 December.)
     let s = await RunnerFind.act(r, r.said() as Said, /^To Streamhold green/);
-    s = await RunnerFind.act(r, s, /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, called.like(/^To {innkeeper}'s house/));
     expect(all(s).some(o => /girl with the eels/.test(o.label))).toBe(false);
     s = await RunnerFind.act(r, s, /^To Streamhold green/);
     for (let i = 0; i < 10 && !knows('region__s1_ws_seen'); i++) { s = await RunnerFind.act(r, s, /^Wait an hour/); }
     expect(text(s)).toContain('A girl crosses the green with a basket of eels, her skirts soaked from rowing.');
     // Found, not handed out: not among the four on coming back to the house.
-    s = await RunnerFind.act(r, s, /^To Finnan's house/);
+    s = await RunnerFind.act(r, s, called.like(/^To {innkeeper}'s house/));
     expect(s.offer.primary.some(o => /girl with the eels/.test(o.label))).toBe(false);
     // Asked first who would come along, as every keeper of the village is, and then of what was seen.
     // He puts his own question at the same press (OR-13434), and is answered first.
-    s = await RunnerFind.act(r, s, /^(Ask Finnan|Finnan:) who would come along/);
+    s = await RunnerFind.act(r, s, called.like(/^(Ask {innkeeper}|{innkeeper}:) who would come along/));
     s = await RunnerFind.act(r, s, /^Say you are going up to the old stones/);
     // And then who goes along (OR-7330), which is answered before anything else is asked of him.
     s = await RunnerFind.act(r, s, /^Say you know no one here/);
-    s = await RunnerFind.act(r, s, /^Ask Finnan where the girl with the eels comes from/);
-    expect(text(s)).toMatch(/^'Brookfast,' says Finnan\. '\w+ keeps the boats there/);
+    s = await RunnerFind.act(r, s, called.like(/^Ask {innkeeper} where the girl with the eels comes from/));
+    expect(text(s)).toMatch(called.like(/^'Brookfast,' says {innkeeper}\. '\w+ keeps the boats there/));
     expect(knows('region__s1_ws_heard')).toBe(true);
     // A lead, not an aim: no gold toward it.
     expect(all(s).filter(o => o.aspects.includes('undertaking')).some(o => /Brookfast/.test(o.label))).toBe(false);

@@ -11,6 +11,7 @@ import { AdventureCensus } from '../scripts/adventure-census';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { AdventureHeads } from '../src/world/adventure-heads';
 import { Glanced } from './support/glanced';
+import { Called } from './support/called';
 import { HeldActs } from '../src/presentation/held-acts';
 import { Pursuit } from '../src/session/pursuit';
 import { Itineraries } from '../src/presentation/itinerary';
@@ -127,7 +128,8 @@ describe('an adventure heard of in the first town', () => {
     const was = known(), aims = Undertakings.held(c).map(o => o.id);
     await r.ask('{"look":true}'); await act('wait');
     let said = await act(`talk:${town}_priest`), page = 0;
-    const news = () => said.offer.primary.find(o => o.label === 'Ask Samwise for news');
+    const ask = Called.of({ campaign: c }, `${town}_`).say('Ask {priest} for news');
+    const news = () => said.offer.primary.find(o => o.label === ask);
     while (!news() && page < 4) { said = await act(`focus:page:${++page}`); }
     said = await act(news()!.id);
     const told = [...known()].filter(k => !was.has(k) && k.startsWith('hearsay__'));

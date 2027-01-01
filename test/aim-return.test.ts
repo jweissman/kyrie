@@ -4,6 +4,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { Runner, type Said } from '../src/cli/runner';
 import type { PlaySession } from '../src/session/play-session';
 import { TalkWay } from './support/talk-way';
+import { Called } from './support/called';
 
 // Continuity of intention (the experience pins' family 3): an aim left unmet leads back from wherever the company has
 // wandered. EX-01's navigational confusion (81 lost turns over the generated tier) had two causes, each traced:
@@ -17,7 +18,8 @@ class Walked {
     const r = new Runner(s);
     return new Walked(s, r, r.said());
   }
-  async take(label: RegExp) {
+  async take(words: RegExp) {
+    const label = Called.town(this.r.session).like(words);
     const o = [...this.said.offer.primary, ...this.said.offer.rest].find(TalkWay.called(label))!;
     this.said = await this.r.ask(JSON.stringify({ act: o.id })) as Said;
   }
@@ -34,7 +36,7 @@ class Walked {
 describe('an aim left unmet', () => {
   it('leads out of a shop over a landing passed twice doing nothing there', async () => {
     const w = await Walked.start();
-    await w.take(/^Give Eogan the brothers' letter/);
+    await w.take(/^Give {priest} the brothers' letter/);
     await w.follow(/old writing/);
     // (The general store off the market street, its quarter: ways follow topology, OR-8098.)
     for (const step of [/^To the landing/, /^To the market street/, /general store/, /^To the landing/,

@@ -18,6 +18,8 @@ export class Called {
   }
   // Words with everybody in them named: "Ask {innkeeper} about the old woods".
   say(words: string): string { return words.replace(/\{(\w+)\}/g, (_, who: string) => this.name(who)); }
+  // Each of several: a walk by the labels a player sees.
+  all(...words: string[]): string[] { return words.map(w => this.say(w)); }
   // The same as a pattern, its names taken as they are written.
   like(words: RegExp): RegExp {
     return new RegExp(words.source.replace(/\{([a-z]\w*)\}/gi, (_, who: string) => this.name(who)

@@ -8,6 +8,7 @@ import { WorldAssembler } from '../src/world/world-assembler';
 import { PlaySession } from '../src/session/play-session';
 import { BoundSite } from './support/bound-site';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The first blind cold play's continuity (OR-249 to OR-254, careful reader, iscoed, 24 November), each by its cause:
 // a line said while its fact no longer held (Dai's beast, the empty socket); the weather told where the sky was not
@@ -60,30 +61,31 @@ describe('the first cold play\'s continuity', () => {
     expect(j.seen()).toMatch(/still empty, its rim scraped bright/);
   }, 120000);
   // Gek's coin on the cord was iscoed's s4 thread; the threads are dealt to the towns by their ids now (OR-10361), and
-  // none of iscoed's names its holder by a pronoun, so the coin is asked where it is dealt: thorn's s2, Lindal's.
+  // none of iscoed's names its holder by a pronoun, so the coin is asked where it is dealt: thorn's s2, its chandler's.
   it('has the coin\'s keeper one pronoun, his own, in the row and the answer (OR-253)', async () => {
     const w = await WorldAssembler.assemble('thorn', NodeBundleSource.shared,
       { party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] });
     const j = Journey.of(await PlaySession.start(w.path, 'thorn', w.source));
+    const called = Called.of(j, 'region__s2_');
     j.put('party', 'region__s2_green');
     expect(labels(j, /coin on the cord/)[0]).toMatch(/round his neck/);
-    await j.play('Ask Lindal about the coin on the cord');
-    // The answer's own words, not the page's: Lindal, stood before with nobody having come in, brings up a trouble of
-    // the farms' in the same breath (OR-11113), whose "their corn" is the farms' own.
+    await j.play(called.say('Ask {merchant} about the coin on the cord'));
+    // The answer's own words, not the page's: the chandler, stood before with nobody having come in, brings up a
+    // trouble of the farms' in the same breath (OR-11113), whose "their corn" is the farms' own.
     const answer = j.campaign.history.at(-1)!.response ?? '';
-    expect(answer).toMatch(/says Lindal/);
+    expect(answer).toMatch(called.like(/says {merchant}/));
     expect(answer).not.toMatch(/\bThey\b|\btheir\b/);
   }, 120000);
   // Re-pinned on purpose: OR-8722's rename in the library's Common (Black Howe is Black Mound).
-  it('notes Dreg as telling of Black Mound only in his own words (OR-254)', async () => {
-    const j = await life();
+  it('notes the guest-master as telling of Black Mound only in his own words (OR-254)', async () => {
+    const j = await life(), called = Called.of(j, 'region__s4_');
     j.assert('knows', 'party', 'howe__ridge_told');
     await j.play('>region__s4_taproom');
     // The mound is told apart by its side of the country and its land, not by a town (OR-812).
-    expect(j.latest).toMatch(/.Black Mound,. says Dreg\./);
+    expect(j.latest).toMatch(called.like(/.Black Mound,. says {innkeeper}\./));
     expect(j.latest).toMatch(/That is the name of the (?:[a-z-]+ern )?grassed mound\b[^.:]* you heard of/);
     const named = `${await BoundSite.of('iscoed', 'bound-howe', 'howe')}_named`;
     const howe = PlayerView.observe(j.campaign).knowledge.find(k => k.id === named);
-    expect([howe?.source, howe?.from?.split(',')[0]]).toEqual(['heard', 'Dreg']);
+    expect([howe?.source, howe?.from?.split(',')[0]]).toEqual(['heard', called.name('innkeeper')]);
   }, 120000);
 });

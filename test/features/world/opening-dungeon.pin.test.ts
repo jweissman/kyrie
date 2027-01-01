@@ -7,6 +7,7 @@ import { ScreenModel } from '../../../src/ui/screen-model';
 import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
+import { Called } from '../../support/called';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The opening dungeon, unmistakable (OR-311;
 // the owner's playtest of 23-24 November: "the loop: notice the dungeon, prepare, recruit, explore, face danger,
@@ -30,7 +31,7 @@ describe('World › The opening dungeon, unmistakable', () => {
     const play = async (steps: string[]) => {
       for (const step of steps) {
         // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-        const way = step === 'through' ? undefined : await TalkWay.find(r, s, TalkWay.called(new RegExp(step, 'i')));
+        const way = step === 'through' ? undefined : await TalkWay.find(r, s, TalkWay.called(Called.town(r.session).like(new RegExp(step, 'i'))));
         if (way) { s = way.said; }
         const found = way?.o;
         if (step !== 'through') { expect([step, found?.label]).toEqual([step, expect.any(String)]); }
@@ -55,11 +56,11 @@ describe('World › The opening dungeon, unmistakable', () => {
       `^Ask ${hand.name.split(', ')[0]} to join the company`]);
     expect(c.readout.partyIds.length).toBe(2);
     // Prepare: light and a ration, at the salter's; then explore, face danger, discover and return.
-    await play(["^To Holgar's salt-house", '^Holgar: the rats in the corn-store', '^Buy a torch',
-      '^Buy one ration from Holgar', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar',
+    await play(["^To {merchant}'s salt-house", '^{merchant}: the rats in the corn-store', '^Buy a torch',
+      '^Buy one ration from {merchant}', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar',
       '^To the rat-runs', '^Attack the rats', 'through', '^Down to the nest', '^Attack the old buck rat', 'through',
-      '^Light a candle', '^Search here', '^Out to the market street', "^To Holgar's salt-house",
-      '^Tell Holgar the rats under the corn-store are dead']);
+      '^Light a candle', '^Search here', '^Out to the market street', "^To {merchant}'s salt-house",
+      '^Tell {merchant} the rats under the corn-store are dead']);
     expect(fights).toBe(2);
     expect(holds('region__s1_u_paid', 'region__s1_u_rats_job')).toBe(true);
     expect(ScreenModel.build(c).party.every(m => m.hp > 0)).toBe(true);

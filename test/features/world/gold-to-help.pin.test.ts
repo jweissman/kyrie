@@ -237,21 +237,21 @@ describe('World › One thread of gold to the help', () => {
 // talk with nothing gold (the oubliette's builder had made Wenna's plan an act of the pit for it). Where the place's
 // gold carries the aim on, the talk's page has it as a row, and the leave only where it is no one row's.
 describe('World › The leave carries the aim on', () => {
-  it('leaves Hadrian at the shrine by gold, the aim followed, on pufopude', async () => {
-    const talks: { who: string; gold: string[] }[] = [];
+  it('leaves the priest at the shrine by gold, the aim followed, on pufopude', async () => {
+    const priest = 'region__s1_priest', talks: { who: string | undefined; gold: string[] }[] = [];
     await GoldFollower.walk('pufopude', 'order', 12, (f: Frame) => {
       const talk = f.question?.talk;
       if (!talk || !f.screen.aims?.some(a => a.followed)) { return; }
-      talks.push({ who: talk.talk.subject.name, gold: GoldFollower.rows(f).filter(x => x.tone === 'gold')
+      talks.push({ who: talk.talk.subject.id, gold: GoldFollower.rows(f).filter(x => x.tone === 'gold')
         .map(x => x.row.command ?? x.row.id) });
     });
-    expect(talks.map(t => t.who)).toContain('Hadrian');
+    expect(talks.map(t => t.who)).toContain(priest);
     expect(talks.filter(t => !t.gold.length)).toEqual([]);
     // (The aim's next step itself, a row of his page: DR-332, OR-13285.) Beside him in the church stands the one who
     // copies its names, likeliest to know of the writing the aim is for: she is asked after it first, and her page has
     // the way down (OR-13470, 29 December; his own had it, until then: DR-510). She is somebody else, so she is met on
     // the church's page, and the gold is the leaving of his talk (DR-591, the same day; her row stood in it till then).
-    expect(talks.find(t => t.who === 'Hadrian')!.gold).toEqual(['focus:place']);
+    expect(talks.find(t => t.who === priest)!.gold).toEqual(['focus:place']);
     expect(talks.at(-1)!.gold).toEqual(['travel:region__s1_ud']);
   }, 60000);
 });
@@ -265,11 +265,12 @@ describe('World › The banner said true, back at the shrine', () => {
     // sister herself (OR-12835), by the crypt under the church, which opens on the workings (DR-510, 28 December; by
     // the air shaft Wenna went in by, until then), whole to the vault beyond it, which she has walked (OR-13489). The
     // priest is led to for the dressing itself, at one press (OR-12946; for a talk that held it, until then).
-    expect(await ImpatientWalk.shrine()).toEqual({ at: 'region__s1_shop',
-      sale: 'You can carry no more: Myriil at the gate of Grovewatch buys such things, and your errand will wait.',
+    const { called, ...read } = await ImpatientWalk.shrine();
+    expect(read).toEqual({ at: 'region__s1_shop',
+      sale: called.say('You can carry no more: {merchant} at the gate of Grovewatch buys such things, and your errand will wait.'),
       back: ['travel:region__s1_crypt_vault', []],
       down: [{ kind: 'gilded', witness: 'region__s1_priest/0:Ask for a dressing, and a prayer said over it — 2 coin',
-        need: true, said: ImpatientWalk.tended }, []] });
+        need: true, said: called.say(ImpatientWalk.tended) }, []] });
   }, 120000);
 });
 

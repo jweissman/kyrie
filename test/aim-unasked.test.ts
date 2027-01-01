@@ -7,6 +7,7 @@ import { ActionFeedbackView } from '../src/presentation/action-feedback';
 import { Narrator } from '../src/presentation/narrator';
 import { AimWords } from '../src/presentation/aim-words';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // An aim is taken up by the player's choice, or is the company's own errand (OR-248, the first blind cold play's P102:
 // asking Gek what the old workings are worth gave two aims unasked, "A new aim" each). An answer that makes aims hold
@@ -16,9 +17,9 @@ const start = async (seed: string) => Journey.of(await DrawnWorld.start(seed, { 
   party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] }, NodeBundleSource.shared));
 describe('an aim given unasked', () => {
   it('is offered by an answer, to take up, and not taken', async () => {
-    const j = await start('iscoed');
-    await j.play('Ask Gek how things are');
-    const c = j.find('Ask Gek what the old workings are worth')!;
+    const j = await start('iscoed'), called = Called.of(j, 'region__s4_');
+    await j.play(called.say('Ask {merchant} how things are'));
+    const c = j.find(called.say('Ask {merchant} what the old workings are worth'))!;
     const before = PlayerView.observe(j.campaign), event = await Played.leg(j.session, c.command);
     const feedback = ActionFeedbackView.read(j.campaign, event, before);
     expect([feedback.aims, feedback.taken]).toEqual([undefined, undefined]);

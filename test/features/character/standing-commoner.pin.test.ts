@@ -6,6 +6,7 @@ import { Milestones, ModuleWriter } from 'kyr-lang';
 import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
+import { Called } from '../../support/called';
 import { EngineHost } from '../../../web/engine/engine-host';
 import { Journey } from '../../../src/session/journey';
 import { CompanyLight } from '../../../src/presentation/company-light';
@@ -35,7 +36,7 @@ describe('Character › The commoner lives in the engine', () => {
     // Every turn: the purse never below nothing, and no work taken weary.
     const act = async (words: string) => {
       const weary = holds('weary', 'party');
-      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(words, 'i')));
+      const way = await TalkWay.find(r, s, TalkWay.called(Called.town(r.session).like(new RegExp(words, 'i'))));
       s = way.said;
       if (!way.o) { throw new Error(`${words}: ${labels().join(' | ')}`); }
       if (/^Hire on|^Split wood/.test(way.o.label)) { expect(weary).toBe(false); }
@@ -59,7 +60,7 @@ describe('Character › The commoner lives in the engine', () => {
       expect(holds('refusesService', P('merchant'), 'party')).toBe(days === 1);
       await act('^Hire on');
       expect(holds('refusesService', P('merchant'), 'party')).toBe(false);
-      await act('^To Streamhold green'); await act("^To Finnan's house");
+      await act('^To Streamhold green'); await act("^To {innkeeper}'s house");
       await act('^Split wood');
       // Spent: nobody takes on a weary body.
       expect(holds('weary', 'party')).toBe(true);
@@ -67,7 +68,7 @@ describe('Character › The commoner lives in the engine', () => {
       await act('^To Streamhold green'); await act('^To the church');
       // Weary, as at night, the shrine's keeper is led for the bed, the row doing it and saying so
       // ("Talk to Samwise — take a pallet…": TB-01, CL-45; OR-7534).
-      await act('^(Talk to Samwise — )?Take .*pallet');
+      await act('^(Talk to {priest} — )?Take .*pallet');
       expect(holds('weary', 'party')).toBe(false);
       await act('^To Streamhold green');
     }
@@ -90,9 +91,9 @@ describe('Character › The commoner lives in the engine', () => {
     }
     let s = r.said('look');
     // Holgar gives no credit, and sells a commoner nothing until he has carried water for him (25 December, OR-11386).
-    for (const step of ['^Read the notice on the well-post', "^To Holgar's salt-house", '^Holgar: the rats in the corn-store',
-      '^Carry water for Holgar', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
-      const way = await TalkWay.find(r, s, TalkWay.called(new RegExp(step, 'i')));
+    for (const step of ['^Read the notice on the well-post', "^To {merchant}'s salt-house", '^{merchant}: the rats in the corn-store',
+      '^Carry water for {merchant}', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']) {
+      const way = await TalkWay.find(r, s, TalkWay.called(Called.town(r.session).like(new RegExp(step, 'i'))));
       s = way.said;
       const said = await AsMeant.ask(r, JSON.stringify({ act: way.o?.id ?? RunnerFight.through }));
       expect([step, 'error' in said ? said.error : '']).toEqual([step, '']);
