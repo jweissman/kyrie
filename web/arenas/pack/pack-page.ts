@@ -14,6 +14,8 @@ export class PackPage {
   private held?: string;
   private ghost?: HTMLElement;
   private press?: Press;
+  // Which place it is over, the pack (kept), or none ('').
+  private aimed?: string;
   // Dragged since the press, so that the click which ends it is none.
   private dragged = false;
   private static readonly far = 5;
@@ -56,7 +58,7 @@ export class PackPage {
   }
   // Pointed at or come to by a key, with nothing in the hand: what it is, and what it would change.
   private over(e: Event): void {
-    if (this.held && !this.ghost) { this.aims(PackPage.on(e, '[data-cell]')); return; }
+    if (this.held && !this.ghost) { this.aims(e.target as Element); return; }
     if (this.held || !this.told) { return; }
     const of = this.thing(PackPage.on(e, '[data-thing]')?.dataset.thing), number = PackPage.on(e, '[data-number]');
     if (of) { this.tells(of); } else {
@@ -65,14 +67,15 @@ export class PackPage {
       if (made) { this.say([PackDrawn.line(made)]); }
     }
   }
-  private tells(of: PackThing, off = of.off[0] ?? ''): void {
-    const does = this.ghost ? 'Let it go' : 'Press it again', would = of.would[off] ?? {};
-    const instead = this.thing(off)?.name, now = this.told!.numbers.filter(n => would[n.id]);
-    const changes = now.map(n => `${n.label} ${n.value} → ${would[n.id]}`);
-    const into = this.ghost ? ' in the pack' : '', [on, out] = of.at ? ['in', 'out'] : ['on', 'off'];
-    this.say(PackDrawn.says(of, this.worn(of.id) ? `${does}${into} to take it ${out}.`
-      : `${does} to put it ${on}${instead ? ` in place of the ${instead}` : ''}.`, changes));
+  // then: what letting go of it, or another press of it, would do.
+  private tells(of: PackThing, off = of.off[0] ?? '', then = `Press it again to ${this.does(of, off)}.`): void {
+    const would = of.would[off] ?? {}, now = this.told!.numbers.filter(n => would[n.id]);
+    this.say(PackDrawn.says(of, then, now.map(n => `${n.label} ${n.value} → ${would[n.id]}`)));
     PackDrawn.would(this.root, would);
+  }
+  private does(of: PackThing, off = ''): string {
+    const [on, out] = of.at ? ['in', 'out'] : ['on', 'off'], instead = this.thing(off)?.name;
+    return this.worn(of.id) ? `take it ${out}` : `put it ${on}${instead ? ` in place of the ${instead}` : ''}`;
   }
   private down(e: PointerEvent): void {
     const id = PackPage.on(e, '[data-thing]')?.dataset.thing;
@@ -87,7 +90,7 @@ export class PackPage {
     // What was let go waits where it is for the engine's answer.
     if (!this.held || !this.ghost) { return; }
     this.ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
-    this.aims(PackPage.on(document.elementFromPoint(e.clientX, e.clientY), '[data-cell]'));
+    this.aims(document.elementFromPoint(e.clientX, e.clientY));
   }
   private drags(id: string): void {
     this.lifts(id);
@@ -97,7 +100,6 @@ export class PackPage {
     this.ghost.append(from?.cloneNode() ?? this.thing(id)!.name);
     document.body.append(this.ghost);
     this.dragged = true;
-    this.tells(this.thing(id)!);
   }
   // In the hand: where it could go is lit.
   private lifts(id: string): void {
@@ -119,16 +121,28 @@ export class PackPage {
     return [...this.root.querySelectorAll<HTMLElement>(`[data-cell][data-slot="${of.slot}"]`)]
       .filter(el => !el.dataset.thing || of.off.includes(el.dataset.thing));
   }
-  // Over one place of those it could go to: what it would change there.
-  private aims(cell?: HTMLElement): void {
-    const of = this.thing(this.held);
+  // The place that a point of the page is, for what is in the hand: to a charm, any part of a spell's card is a socket.
+  private place(at: Element | null): { cell?: HTMLElement; fits: boolean; not?: string; does?: string } {
+    const goes = this.thing(this.held)?.at, card = goes && PackPage.on(at, '.pack-spell');
+    const cell = card ? [...card.querySelectorAll<HTMLElement>('[data-cell]')].find(c => goes[c.dataset.cell!])
+      : PackPage.on(at, '[data-cell]');
+    return { cell, fits: !!cell?.hasAttribute('data-fits'), ...goes?.[cell?.dataset.cell ?? ''] };
+  }
+  // Over a place, or over none: that one is lit, and it is said what letting go there would do, or why it would not.
+  private aims(at: Element | null): void {
+    const of = this.thing(this.held), { cell, fits, not, does } = this.place(at);
+    const kept = !!this.ghost && !!PackPage.on(at, '.pack-kept')?.hasAttribute('data-fits');
+    const where = fits || not ? cell!.dataset.cell! : kept ? 'kept' : '';
+    if (!of || where === this.aimed) { return; }
+    this.aimed = where;
     for (const el of this.root.querySelectorAll('[data-aimed]')) { el.removeAttribute('data-aimed'); }
-    const place = of?.at?.[cell?.dataset.cell ?? ''];
-    if (of && place?.not) { this.say(PackDrawn.says({ ...of, not: place.not }, '', [])); return; }
-    if (!of || !cell?.hasAttribute('data-fits')) { return; }
-    cell.setAttribute('data-aimed', '');
-    if (place) { this.say(PackDrawn.says(of, place.does!, [])); return; }
-    this.tells(of, cell.dataset.thing ?? '');
+    if (fits) { cell!.setAttribute('data-aimed', ''); }
+    const off = fits && !of.at ? cell!.dataset.thing ?? '' : undefined;
+    if (not) { this.say(PackDrawn.says({ ...of, not }, '', [])); return; }
+    if (!this.ghost && !does) { this.tells(of, off); return; }
+    const then = !fits && !kept ? 'Let go here, it goes back.'
+      : `${this.ghost ? 'Let it go' : 'Press there'} to ${fits && this.worn(of.id) ? 'move it there' : this.does(of, off)}.`;
+    this.tells(of, off, does && fits ? `${does} ${then}` : then);
   }
   private up(e: PointerEvent): void {
     this.press = undefined;
@@ -136,15 +150,15 @@ export class PackPage {
   }
   // Let go somewhere: the engine is asked, where that is a place for it.
   private puts(on: Element | null): void {
-    const { held } = this, cell = PackPage.on(on, '[data-cell]'), into = PackPage.on(on, '.pack-kept');
-    if (held && cell?.hasAttribute('data-fits')) {
+    const { held } = this, { cell, fits, not } = this.place(on), into = PackPage.on(on, '.pack-kept');
+    if (held && cell && fits) {
       const off = cell.dataset.thing, at = this.thing(held)?.at && cell.dataset.cell;
       this.asks({ wears: held, ...at ? { at } : off && { off } });
     } else if (held && into?.hasAttribute('data-fits')) { this.asks({ doffs: held }); } else {
-      // Why it cannot go there stays said.
-      const not = this.thing(held)?.at?.[cell?.dataset.cell ?? '']?.not;
+      // It goes back, and why stays said.
+      const name = this.thing(held)?.name ?? '', went = !!this.ghost;
       this.lets();
-      if (not) { this.say([PackDrawn.line(not)]); }
+      if (not ?? went) { this.say([PackDrawn.line(`${not ? `${not}. ` : ''}${name} goes back where it was.`)]); }
     }
   }
   // What follows the hand stays where it was let go until the engine has answered.
@@ -152,9 +166,9 @@ export class PackPage {
   private click(e: MouseEvent): void {
     if (this.dragged) { this.dragged = false; return; }
     const { held } = this, on = PackPage.on(e, '[data-nav]'), id = on?.dataset.thing;
-    if (held && on?.hasAttribute('data-fits')) { this.puts(on); return; }
     if (held && id === held) { this.again(held); return; }
-    if (held && this.thing(held)?.at?.[on?.dataset.cell ?? '']) { this.puts(on!); return; }
+    const { fits, not } = this.place(e.target as Element);
+    if (held && (fits || not)) { this.puts(e.target as Element); return; }
     if (!id) { if (held) { this.puts(e.target as Element); } return; }
     this.lifts(id);
     // By a key, the hand goes to where it would be put: an empty place before a full one.
@@ -168,8 +182,7 @@ export class PackPage {
     if (this.worn(id)) { this.asks({ doffs: id }); } else if (!this.thing(id)!.not) { this.asks({ wears: id }); }
   }
   private lets(): void {
-    this.held = undefined;
-    this.press = undefined;
+    this.held = this.press = this.aimed = undefined;
     this.ghost?.remove();
     this.ghost = undefined;
     for (const mark of ['data-held', 'data-fits', 'data-aimed']) {

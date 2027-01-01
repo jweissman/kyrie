@@ -14,6 +14,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pack by hand', () => {
   const cell = (id: string): Locator => page.locator(`[data-cell="${id}"]`);
   const shows = async (id: string, value: string): Promise<void> =>
     page.locator(`[data-number="${id}"] b`, { hasText: value }).waitFor({ timeout: 10000 });
+  const says = async (words: string): Promise<void> =>
+    page.locator('.pack-says', { hasText: words }).waitFor({ timeout: 10000 });
   const drags = async (from: Locator, to: Locator): Promise<void> => {
     await from.hover();
     await page.mouse.down();
@@ -47,8 +49,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pack by hand', () => {
     await spell(1, 'Burning Hands');
     await drags(thing('Long Needle'), cell('socket-1'));
     await page.mouse.up();
-    await page.locator('.pack-says', { hasText: 'no one shot for the Long Needle' }).waitFor();
-    await drags(thing('Long Needle'), cell('socket-0'));
+    await says('no one shot for the Long Needle');
+    await drags(thing('Long Needle'), cell('spell-2'));
+    await says('No spell stands there for the Long Needle to change');
+    await page.mouse.up();
+    // Any part of a spell's card is its socket to a charm; and what is let go beside every place goes back.
+    await drags(thing('Long Needle'), page.locator('.pack-load'));
+    await says('Let go here, it goes back.');
+    await page.mouse.up();
+    await says('Long Needle goes back where it was.');
+    await drags(thing('Long Needle'), page.locator('.pack-spell b').first());
+    await says('Let it go to put it in.');
     await page.mouse.up();
     await spell(0, 'Goes on through to the next behind.');
     await page.close();
