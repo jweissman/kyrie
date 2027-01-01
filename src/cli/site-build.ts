@@ -8,6 +8,7 @@ import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
 import { HeadsMade } from './heads-made';
+import { SpellBook } from '../looks/spell-book';
 import { PackTelling } from '../presentation/pack-told';
 import { HallPack } from '../survival/hall-pack';
 import { ScriptText } from './script-text';
@@ -179,6 +180,7 @@ export class SiteBuild {
     await this.arenas(out);
     await this.hall(out);
     await this.pack(out);
+    await this.spells(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
@@ -230,6 +232,14 @@ export class SiteBuild {
       outdir: to, naming: 'pack-rules.js', minify: true, plugins: SiteBuild.engines, define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Pack build failed'); }
     for (const file of ['index.html', 'pack.css']) { await cp(join(from, file), join(to, file)); }
+  }
+  // The book of spells (web/arenas/spells, OR-14319): every spell there is as the grammar tells it, worked out here.
+  static async spells(out: string) {
+    const from = join(this.root, 'web/arenas/spells'), to = join(out, 'arenas/spells');
+    const page = await Bun.build({ entrypoints: [join(from, 'spells-main.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'spells.js', minify: true, define: { KYRIE_SPELLS: JSON.stringify(SpellBook.all()) } });
+    if (!page.success) { throw new AggregateError(page.logs, 'The book of spells failed'); }
+    for (const file of ['index.html', 'spells.css']) { await cp(join(from, file), join(to, file)); }
   }
   // What a worker of the rules alone is built with.
   private static ruled(): Record<string, string> {

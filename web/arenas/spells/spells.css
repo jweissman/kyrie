@@ -1,0 +1,26 @@
+/* The book of spells (web/arenas/spells): the spell on the left, and all there are on the right. */
+body { margin: 0; background: #0A0B0E; color: #D9D6CF; font: 16px/1.4 var(--sans, "Source Sans 3", system-ui, sans-serif); }
+.spells { display: grid; grid-template-columns: 1fr 21rem; height: 100dvh; }
+.seen { display: grid; grid-template-rows: 1fr auto; min-width: 0; min-height: 0; }
+.seen canvas { width: 100%; height: 100%; display: block; min-height: 0; }
+.seen footer { display: grid; grid-template-columns: 1fr auto; gap: 0 1.5rem; padding: 0.9rem 1.5rem 1.1rem; background: #101218; }
+.seen h1 { margin: 0; font: 500 1.5rem/1.25 var(--serif, Newsreader, Georgia, serif); color: #F1EDE4; }
+.seen p { margin: 0; color: #A8A59E; }
+.seen nav { grid-area: 1 / 2 / 3 / 3; display: flex; gap: 0.5rem; align-items: center; }
+.spells button { font: inherit; color: inherit; background: #1B1E27; border: 0; border-radius: 4px; padding: 0.5rem 0.8rem; cursor: pointer; }
+.spells button:hover { background: #262A36; }
+.spells button:focus-visible, .spells input:focus-visible { outline: 2px solid #C9B98E; outline-offset: 1px; }
+.spells aside { display: grid; grid-template-rows: auto auto auto auto auto 1fr; gap: 0.7rem; padding: 1rem; background: #0E1015; min-height: 0; }
+.by { display: flex; flex-wrap: wrap; gap: 0.3rem; }
+.by button { padding: 0.25rem 0.55rem; font-size: 0.9rem; }
+#of button::before { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--own); margin-right: 0.4rem; }
+.by [aria-pressed="true"] { background: #3A3F50; color: #FFF; }
+.spells input { font: inherit; color: inherit; background: #1B1E27; border: 0; border-radius: 4px; padding: 0.5rem 0.7rem; }
+#count { margin: 0; font-size: 0.9rem; color: #A8A59E; }
+#list { overflow-y: auto; display: flex; flex-direction: column; gap: 1px; min-height: 0; }
+#list button { text-align: left; background: none; padding: 0.35rem 0.6rem; flex: none; }
+#list button:hover { background: #1B1E27; }
+#list [aria-current] { background: #2B3040; color: #FFF; }
+#list .none { color: #8A8780; }
+@media (max-width: 760px) { .spells { grid-template-columns: 1fr; grid-template-rows: 62dvh 1fr; }
+  .seen footer { grid-template-columns: 1fr; } .seen nav { grid-area: auto; margin-top: 0.6rem; } }

@@ -15,8 +15,9 @@ export type MomentName = typeof momentNames[number];
 export const meaningNames = ['harm', 'help', 'hindrance', 'intent'] as const;
 export type MeaningName = typeof meaningNames[number];
 
-// Lengths are in squares of the floor, and times in seconds. far: how far off it may be sent; wide: how far out it
-// goes, or how long a wall is; lasts: how long it stays; strength: from 0 to 1, of what the mightiest spell has.
-export interface Measure { far: number; wide: number; lasts: number; strength: number }
+// Lengths are in squares of the floor, and times in seconds. far: how far off it may be sent, which is none for whoever
+// casts it alone; wide: how far out it goes, or how long a wall is; each: how many it finds, one after another; lasts:
+// how long it stays; strength: from 0 to 1, of what the mightiest spell has.
+export interface Measure { far: number; wide: number; each: number; lasts: number; strength: number }
 
 export interface Parts { shape: ShapeName; of: SubstanceName; means: MeaningName; measure: Measure }

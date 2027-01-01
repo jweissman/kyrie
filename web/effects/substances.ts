@@ -1,4 +1,5 @@
 import type { Substance } from './effect-types';
+import { substanceLooks } from './grammar/values';
 
 // The substances, a few plain values each: a new one is a new line here and no new code (DR-688).
 export const substances: Readonly<Record<string, Substance>> = {
@@ -63,4 +64,9 @@ export const substances: Readonly<Record<string, Substance>> = {
     rises: 0.8, widens: 1.5, sways: 0.3, grain: { size: 1, long: 1, ragged: 1.2, speed: 0.12, gaps: 0.5 } },
   water: { colours: [[9, 13, 27], [52, 53, 66], [112, 108, 112], [196, 214, 236]], strong: 1, hides: 0.6,
     rises: 0.1, widens: 1.05, sways: 0.1, grain: { size: 0.7, long: 1, ragged: 0.3, speed: 1 } },
+  // The light of each substance of the grammar (DR-714), with nothing to be seen of what gives it.
+  ...Object.fromEntries(Object.entries(substanceLooks).flatMap(([name, { light, colours }]) => light
+    ? [[`light of ${name}`, { colours, strong: 0, hides: 0, rises: 0, widens: 1, sways: 0,
+      grain: { size: 1, long: 1, ragged: 0, speed: 0 },
+      light: { colour: light, reach: 0, bright: 1, wavers: 0 } }]] : [])),
 };

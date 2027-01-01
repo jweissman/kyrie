@@ -5,7 +5,8 @@ import { figures } from './figures';
 // figure is its own (figures.ts). at: the point, in squares from where the shape begins, its way being across, or as
 // the floor is where it has none. form: the shape's number, how long it is or how far out, half the width of its
 // stroke, and how high. turned: the way it goes, how much of it has come, and how much is worn. self: two numbers of
-// its own, the time, and how strong it is. stood: how much is added to its heart.
+// its own, the time, and how strong it is. stood: where on the floor it begins, and how much is added to its heart.
+// holes: who stands about, and how much room each is given.
 const shape = `
 vec2 f, g, seed, drift; float d, e, fine, along, across, lane, t, thick, lead, rim, come;
 float lobes(vec2 p) {
@@ -18,23 +19,25 @@ float circle(vec2 p, float L, float W) {
   star += step(L * 0.8, r) * 9.0;
   return mix(-1.0, W - min(min(abs(r - L), abs(r - L * 0.8)), star), drawn);
 }
-// What is at somebody's feet: points that break outward; a whole ring, and strokes that rise from it; blades that close.
-float feet(vec2 p, float k, float L, float W) {
-  float r = length(p), turn = atan(p.y, p.x) / 6.2831853, far;
-  if (k < 10.5) {
-    far = (r / L - 0.5) * 2.0; float aside = abs(fract(turn * 11.0 + seed.x) - 0.5) / 11.0 * 6.2831853 * r;
-    return far < 0.0 || far > 1.0 ? -1.0 : W * 1.5 * (1.0 - far) * smoothstep(0.0, 0.15, far) - aside;
+// Of a thing that fills squares of the floor: how far inside them a point is. Each square of it comes as the whole does,
+// out from its own middle; and it goes round whoever stands in it.
+float grown(vec2 c, vec2 o, float R) {
+  float from = length(c - o); return from < R ? clamp((come * (R + 0.7) - from) * 2.0, 0.0, 1.0) : 0.0;
+}
+float squares(vec2 p, float R) {
+  vec2 o = fract(stood.xy) * vec2(1.0, -1.0), q = p + o, c = floor(q) + 0.5; float in_ = min(1.0, 0.35 + R - length(p)), out_ = 9.0;
+  float own_ = grown(c, o, R);
+  for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
+    vec2 to = c + vec2(x, y), far = abs(q - to); float much = grown(to, o, R);
+    if (much < 1.0) { in_ = min(in_, length(max(far - 0.5, 0.0))); }
+    if (much > 0.0) { far -= 0.5 * much; out_ = min(out_, length(max(far, 0.0)) + min(max(far.x, far.y), 0.0)); }
+  } }
+  // Its edge is its own, and is not ruled.
+  float d_ = (own_ < 1.0 ? -out_ : in_) + 0.2 * (noise(p * 2.1 + seed) - 0.62);
+  for (int i = 0; i < 4; i++) {
+    if (holes[i].z > 0.0) { d_ = min(d_, (length(stood.xy + vec2(p.x, -p.y) - holes[i].xy) - holes[i].z) * 3.0); }
   }
-  if (k < 11.5) {
-    far = W - abs(r - L);
-    for (int i = 0; i < 6; i++) {
-      float n = float(i), u = fract(t * 0.55 + n * 0.381); vec2 o = L * vec2(cos(n * 1.0472 + 0.5), sin(n * 1.0472 + 0.5));
-      vec2 v = p - o - vec2(0.0, u * form.w); v.y -= clamp(v.y, 0.0, 0.24); far = max(far, W * 1.1 * sin(u * 3.14159) - length(v));
-    }
-    return far;
-  }
-  float u = fract(turn * 5.0 - t * 0.28);
-  return u > 0.86 ? -1.0 : W * 1.5 * smoothstep(0.0, 0.5, u) - abs(r - L * (1.28 - 0.5 * u));
+  return d_;
 }
 // How far inside the shape a point is, in squares.
 float deep(vec2 p) {
@@ -45,8 +48,12 @@ float deep(vec2 p) {
     return W * (k < 1.5 ? 0.75 + 0.25 * u / L : 1.0) - length(p - vec2(u, 0.0));
   }
   if (k < 3.5) { return min((p.x * 0.5 - abs(p.y)) * 0.894 + 0.06, L * come - r); }
-  if (k < 4.5) { return L * come * (1.0 + 0.05 * lobes(p)) - r; }
-  if (k < 5.5) { return L * come * (0.9 + 0.17 * lobes(p)) - r - 0.5 * max(0.0, noise(p * 0.85 + seed) + 0.1) * thick; }
+  // It has a height: half a ball of it, which from where it is seen goes up past what it covers; and its middle clears.
+  if (k < 4.5) {
+    r = length(p / vec2(1.0, p.y > 0.0 ? 1.41 : 1.0));
+    return min(L * come * (1.0 + 0.05 * lobes(p)) - r, r - L * 1.05 * turned.w);
+  }
+  if (k < 5.5) { return squares(p, L); }
   if (k < 6.5) {
     float top = form.w * (0.86 + 0.16 * noise(vec2(p.x * 0.9, t * 0.3) + seed)) * min(1.0, come * 1.5) - p.y;
     return min(min(p.x + 0.12, L * come + 0.12 - p.x), min(p.y + 0.1, top));
@@ -54,7 +61,6 @@ float deep(vec2 p) {
   if (k < 7.5) { return W - abs(r - L * (0.4 + 0.6 * come)); }
   if (k < 8.5) { return W - abs(length(p / vec2(1.0, 1.75)) - L * mix(1.9, 1.0, come)) * (1.0 + 0.3 * abs(p.y)); }
   if (k < 9.5) { return circle(p, L, W); }
-  if (k < 12.5) { return feet(p, k, L, W); }
   return min(L - abs(p.x), p.y + 0.3);
 }`;
 const helps = `
@@ -109,7 +115,7 @@ export class SpellShader {
   // flow: how fast it goes, and how much of that is up; and how much it hides.
   static of(figure: string): string {
     return `${noise}
-uniform vec4 colours[4], flow;
+uniform vec4 colours[4], flow, holes[4];
 ${shape}${helps}
 void main() {
   float much = 0.0, heat = 0.0, worn = turned.w, k = form.x; t = self.z; seed = self.xy; f = at; come = turned.z;
@@ -120,9 +126,11 @@ void main() {
   // Where it has just come to is the brighter; and what is worn is eaten from its edge and in spots.
   lead = come < 0.999 && k > 0.5 ? exp(-max(d, 0.0) * 5.0) : 0.0;
   d -= worn * thick * (0.9 + 1.5 * noise(f * 1.9 + seed + 3.0)); e = clamp(d / thick, 0.0, 1.0);
+  // Of half a ball, the side that is toward the light is the lighter; and of a block, what is uppermost.
+  vec2 n_ = f / (form.y * max(come, 0.1)); float high = k > 3.5 && k < 4.5 ? 0.3 * dot(n_, vec2(-0.5, 0.75)) : 0.0;
   ${figures[figure]!}
   much = clamp(much, 0.0, 1.0) * (1.0 - 0.35 * smoothstep(0.0, 0.9, worn)) * self.w;
-  gl_FragColor = vec4(tone(heat + stood.y) * much, much * flow.z);
+  gl_FragColor = vec4(tone(heat + stood.z + high) * much, much * flow.z);
 }`;
   }
 }

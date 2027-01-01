@@ -8,10 +8,10 @@ import { EffectPlaces } from '../../web/effects/effect-places';
 import { EffectSheet } from '../../web/effects/effect-sheet';
 import type { Effect, Point, View } from '../../web/effects/effect-types';
 import { FireLight } from '../../web/effects/fire-light';
+import { GlCard } from '../../web/effects/gl-card';
 import { EffectMoments, moments } from '../../web/effects/moments';
 import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
-import { lights } from '../../web/effects/hall-shader';
 import { SpellFields } from '../../web/effects/spell-fields';
 import { SpellMarks } from '../../web/effects/spell-marks';
 import { substances } from '../../web/effects/substances';
@@ -99,10 +99,10 @@ describe('A bolt of a spell', () => {
     }
     expect(substances.dust!.light).toBeUndefined();
   });
-  it('lights whoever is near in its own colour, which the card has room to be told of', () => {
+  it('lights whoever is near in its own colour, which the card is told of in one number', () => {
     const light = new FireLight(), [lit] = light.at([13.5, 10], [bolt(3)], 0);
     expect(lit!.colour).toBe(substances.force!.light!.colour);
-    expect(Object.values(substances).filter(s => s.light).length).toBeLessThanOrEqual(lights);
+    expect([[0, 0, 0], [255, 255, 255], [0, 255, 0]].map(c => GlCard.packed(c as never))).toEqual([0, 262143, 4032]);
   });
   it('lights nobody where it is told to reach none, whoever stands at the very place', () => {
     const [x, y] = bolt(3).at;
