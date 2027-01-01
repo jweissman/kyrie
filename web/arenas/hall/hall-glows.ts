@@ -33,12 +33,9 @@ export class HallGlows {
   eyes(all: readonly Eye[]): Thing[] {
     return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false), glows: true }));
   }
-  // Gold, by its own light, and what it throws on the floor about it. There is a great deal of it at times, and so both
-  // are pictures, and only the nearest are fires to whoever draws them (HallMarks.golds).
-  gold(at: Point, size: number): Thing[] {
-    const wide = Math.max(0.1, size), on = { at, up: 0.18 };
-    return [{ ...this.thing(on, HallGlows.box(5, 0), 0.66 * wide, false), glows: true },
-      { ...this.thing({ at, up: 0 }, HallGlows.none, 2.2 * wide), shade: HallGlows.box(6, 0) }];
+  // Gold, by its own light: what it throws on the floor is told apart from it (HallMarks.golds).
+  gold(at: Point, size: number): Thing {
+    return { ...this.thing({ at, up: 0.18 }, HallGlows.box(5, 0), 0.42 * Math.max(0.1, size), false), glows: true };
   }
   // For a painter of effects the picture stands for nothing at all.
   private static unseen({ id, at }: Pick<Shown, 'id' | 'at'>): Pick<Thing, 'mark'> {
@@ -91,18 +88,18 @@ export class HallGlows {
     floor: [[0, 'rgba(190, 120, 255, .42)'], [0.4, 'rgba(160, 90, 250, .2)'], [1, 'rgba(140, 70, 240, 0)']],
     trail: [[0, 'rgba(250, 226, 255, .95)'], [0.35, 'rgba(200, 120, 255, .7)'], [1, 'rgba(130, 50, 230, 0)']],
   } as const;
+  // In the page's own memory, since it is drawn from there for the card's sheet: to have it back from the card took the
+  // page a tenth of a second.
   private static drawn(): HTMLCanvasElement {
     const { one, steps } = this.is, canvas = Object.assign(document.createElement('canvas'),
-      { width: one * steps, height: one * 2 }), on = canvas.getContext('2d')!;
+      { width: one * steps, height: one * 2 }), on = canvas.getContext('2d', { willReadFrequently: true })!;
     this.at(on, [0, 0], () => { this.glow(on, 30, HallGlows.inks.head); });
     this.at(on, [1, 0], () => { this.glow(on, 62, HallGlows.inks.floor); });
     this.at(on, [2, 0], () => { this.glow(on, 22, HallGlows.inks.trail); });
     this.at(on, [4, 0], () => { this.glow(on, 60, [[0, '#fff6de'], [0.3, '#ffd08a'], [0.46, 'rgba(255, 130, 40, .7)'],
       [1, 'rgba(230, 70, 10, 0)']]); });
     this.at(on, [5, 0], () => { this.glow(on, 60, [[0, '#fffbe6'], [0.2, '#ffe08a'], [0.34, 'rgba(250, 184, 66, .85)'],
-      [0.5, 'rgba(232, 146, 36, .28)'], [1, 'rgba(220, 120, 20, 0)']]); });
-    this.at(on, [6, 0], () => { this.glow(on, 62, [[0, 'rgba(255, 190, 80, .4)'], [0.35, 'rgba(250, 170, 60, .2)'],
-      [1, 'rgba(230, 130, 30, 0)']]); });
+      [0.5, 'rgba(232, 156, 56, .16)'], [1, 'rgba(220, 120, 20, 0)']]); });
     for (let n = 0; n < steps; n++) { this.at(on, [n, 1], () => { this.breaks(on, n / steps); }); }
     return canvas;
   }

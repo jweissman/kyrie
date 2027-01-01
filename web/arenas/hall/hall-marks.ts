@@ -24,20 +24,16 @@ export class HallMarks {
   static staff(at: Point): Effect {
     return { key: 'staff', at, substance: 'radiance', shape: 'none', size: 1, reach: 7, bright: 0.42 };
   }
-  // What the gold about them throws on whoever is near it: of each the less, the further off they are, so that none is
-  // seen to come or go; and of no more than a few, as it is asked of everybody in view.
-  static golds({ all }: HallSparks, [x, y]: Point): Effect[] {
-    const { near, most } = HallMarks.gold, out: Effect[] = [];
-    for (const [id, lit] of all) {
-      const left = 1 - Math.hypot(lit.at[0] - x, lit.at[1] - y) / near;
-      if (left <= 0) { continue; }
-      out.push({ key: `gold/${id}`, at: lit.at, substance: 'gold', shape: 'none', size: 1, reach: 1.9,
-        strong: Math.min(1, left * 2) * HallSparks.size(lit) });
-    }
-    return out.sort((a, b) => b.strong! - a.strong!).slice(0, most);
+  // What gold throws on the floor about it, and on nobody: with a hundred foes about, to ask it of each of them took
+  // longer than all the rest. Where frames fall behind, only the nearest few do.
+  static golds({ all }: HallSparks, [x, y]: Point, spared = 0): Effect[] {
+    const out = Array.from(all, ([id, lit]): Effect => ({ key: `gold/${id}`, at: lit.at, substance: 'gold', shape: 'none',
+      size: 0.105 * Math.max(0.05, HallSparks.size(lit)), floor: true }));
+    if (!spared || out.length <= HallMarks.few) { return out; }
+    const far = ({ at }: Effect): number => Math.hypot(at[0] - x, at[1] - y);
+    return out.sort((a, b) => far(a) - far(b)).slice(0, HallMarks.few);
   }
-  // How near it is that they are lit by, in squares, and how many of it.
-  private static readonly gold = { near: 7, most: 12 } as const;
+  private static readonly few = 12;
   // The lights behind it, each a length of the way that it has come.
   static trail({ id, arc, flown }: Shown): Effect[] {
     const long = HallArc.long(arc) || 1, { many, apart, less } = HallGlows.trail, out: Effect[] = [];
