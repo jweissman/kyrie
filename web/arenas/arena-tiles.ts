@@ -116,7 +116,8 @@ export class ArenaTiles {
     if (!this.over) { this.ask(); this.how.wake(); }
   }
   // A bitmap is made of the file itself, out of the page's way: made of an image, it is the page that copies it.
-  static async unpacked(from: string, { bitmaps }: Pick<ArenaPainter, 'bitmaps'>): Promise<HTMLImageElement | ImageBitmap> {
+  static async unpacked(from: string, { bitmaps }: Pick<ArenaPainter, 'bitmaps'>):
+  Promise<HTMLImageElement | ImageBitmap> {
     // A page opened from the disk may not fetch.
     if (bitmaps && location.protocol !== 'file:') {
       const file = await fetch(from);

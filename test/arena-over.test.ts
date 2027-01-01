@@ -17,7 +17,7 @@ describe('an arch over the floor', () => {
   const was = globalThis.ImageBitmap, asked: string[] = [];
   let missing = '', over: ArenaOver, lens: ArenaLens, now = 0;
   beforeEach(async () => {
-    const clock = spyOn(performance, 'now'), pictures = spyOn(ArenaTiles, 'picture');
+    const clock = spyOn(performance, 'now'), pictures = spyOn(ArenaTiles, 'unpacked');
     globalThis.ImageBitmap = Bitmap as unknown as typeof ImageBitmap;
     asked.length = 0; missing = ''; now = 0;
     clock.mockImplementation(() => now);
@@ -27,7 +27,8 @@ describe('an arch over the floor', () => {
       return new Bitmap() as unknown as ImageBitmap;
     });
     lens = new ArenaLens(true); lens.of([...box], [...size]);
-    over = new ArenaOver(arena, { ceiling: 1e6, painter: {} as ArenaPainter, wake: () => undefined, room: () => true });
+    over = new ArenaOver(arena, { ceiling: 1e6, painter: {} as ArenaPainter, wake: () => undefined, room: () => true,
+      wait: async () => undefined });
     await over.ready();
   });
   afterEach(() => { globalThis.ImageBitmap = was; mock.restore(); });
@@ -64,7 +65,8 @@ describe('an arch over the floor', () => {
   it('lies on a floor that asks for none of the tiles that nothing is on', async () => {
     asked.length = 0;
     const bare = { ...arena, picture: { ...arena.picture, tile: 240, tiles: ['12/0-0', '12/1-1'] } };
-    const how = { ceiling: 1e6, painter: {} as ArenaPainter, wake: () => undefined, room: () => true };
+    const how = { ceiling: 1e6, painter: {} as ArenaPainter, wake: () => undefined, room: () => true,
+      wait: async () => undefined };
     await new ArenaTiles(bare, how).ready();
     expect(asked).toEqual(['made/court/12/0-0.webp', 'made/court/12/1-1.webp']);
   });
