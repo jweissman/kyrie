@@ -6473,3 +6473,20 @@ Trade-off: two ways of drawing are kept, for two things seen from two distances.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Changes DR-715, where the free-form drawing was not to land. Rows:
 OR-14314, OR-14322.
+
+### DR-717 · Six spells are made truly good before a rule draws the rest · 2027-01-01 · active
+The owner, 1 January, of a book in which a rule drew 594 spells of 605: "needs a _lot_ of work -- it seems very rough to me". The lead had praised it
+by its count, which its maker had marked. The lead's calls, which can be taken back:
+
+- **Depth first.** Fireball, Cone of Cold, Lightning Bolt, Magic Missile, Web and Cure Light Wounds are made as good as we can make them, by hand
+  where need be. What makes them good then goes back into the shapes and substances, and the rest rise with them.
+- **On a true stage:** the hall's floor and dark, with people and beasts in the round who cast, are struck, are moved and are helped.
+- **An effect is quick to come and slow to leave.** It is gathered, goes, meets, and leaves something behind; it has height, throws its light
+  on all that is near, and is never one even swell.
+- **Judged by film, and not by its maker.** A strip of frames is looked at beside the last one; no count of "well" is told that whoever made the
+  rule has marked alone.
+- **Nothing goes over to it before then,** and the book does not land.
+
+Trade-off: the hall keeps its present effects for longer.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-book-of-spells-is-rough.md). Changes the order of DR-714. Rows: OR-14319.
