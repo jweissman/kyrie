@@ -2309,6 +2309,31 @@ Feature: Fights that cost
       over the pale floor, the dark star and beneath the tree, each of four ways, with the effects off and on. With them on, the mage had
       been black for as long as flames went straight across or down: a light that reaches nowhere was divided by nought
 
+  @OR-14334 @P1 @requirement
+  Scenario: Plain foes in the hall shoot plain arrows and sling plain stones
+    Wanted: "they need to be mundane arrows" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-725)
+    How: a bow in the hand, seen drawn; an arrow that points where it flies, on an arc over its shadow, and sticks where it lands. Acceptance: no
+      light, trail or colour on a shot from whoever casts no spells; one can see who is about to shoot, and step aside
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14335 @P1 @requirement
+  Scenario: The Shield spell is known for a shield at first sight, and for a spent one when it bursts
+    Wanted: "not clear it's actually a shield at all" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-725)
+    How: a tall pane of force with a rim, off the body, turned to the nearest danger, before or behind the figure by where it stands. Acceptance: it
+      goes through nobody from any of the eight sides; somebody told nothing calls it a shield; a blow turned aside is seen to be
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14336 @P1 @requirement
+  Scenario: Each choice at a level changes how the next minute is played
+    Wanted: "the choices need to be much more meaningful" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-725)
+    How: a spell starts small; two or three ways on are offered, which pull apart and shut each other out; some pairs make a third thing. Acceptance:
+      players who differ by one choice differ in where they stand, how near they let foes come and what they do; no choice is best in
+      most runs; the owner, after three runs, can tell them apart by what was chosen
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

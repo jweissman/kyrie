@@ -6622,3 +6622,21 @@ in front". It had been filled with work, and the filling hid it. The lead's call
 Trade-off: there is no harbour to walk in until then, and no ship.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-720, DR-722, DR-723. Rows: OR-14329, OR-14331.
+
+### DR-725 · The hall's fight comes first: what it has is made good and plain, and a choice changes how one plays · 2027-01-01 · active
+The owner, 1 January, after playing: "Everything looks very cheap and rough"; "10x more engaging and clear"; "the choices need to be much more
+meaningful". The lead's calls, which can be taken back:
+
+- **Most hands go to the hall** until the owner finds its fight engaging. No new foe, spell or thing comes in before those it has are good.
+- **Plain foes do plain things.** An arrow is an arrow: shaft, head, fletching, a shadow, and it sticks where it lands. A sling throws a stone. Light
+  in a shot belongs to whoever casts spells, so that light means magic.
+- **A thing is known by its shape.** The Shield spell is a shield of force held off on the side that danger comes from, and rings, cracks and
+  bursts. A wooden shield, worn and broken, is another thing (DR-710).
+- **No mark is laid on.** The ring with its ticks goes; a blow is seen on the body it struck.
+- **A spell starts small and plain.** The sphere is one ball that rolls and is gone.
+- **A choice after that changes how one plays, never by how much.** What is taken shuts something else, and a few pairs do together what neither does
+  alone. Players who differ by one choice stand, move and dare differently in the next minute, and no choice is best in most runs.
+
+Trade-off: the harbour's bay goes on with one pair of hands, and the party's dive rests.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-710, DR-712, DR-720. Rows: OR-14334, OR-14335, OR-14336.

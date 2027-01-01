@@ -15,3 +15,9 @@ And later in the morning:
 > I guess more broadly from a design perspective -- we really shouldn't be choosing abstract 'upgrades' but specific things. A "shield" should be an _actual shield you equip_ with specific durability, not a three-hit damage-prevention boon (we can _also_ have something like that but it's mechanically closer to a magic ward or an aura? Or possibly some big wooden suit that absorbs a hit before breaking apart completely etc?) --In any case everything we offer to the player should be _concrete_ and ideally adding value to the entire engine (ie an Ioun stone for the mystic should have the same effect in the normal engine as in the explorer/survivor test; a charm applied to the signature spell slot should have a similar effect etc -- we probably need to start sketching at least a minimal inventory manager and slots we can drag items between; this is potentially an MWE of it's own -- simple stats output + equipment slots + inventory slots)
 
 Ruled on in DR-709 and DR-710, which name the rows.
+
+And at half past twelve, of main as it then stood (commit f421d49f, engine 3985bdf70cade781):
+
+> I just tried playing a bit -- I'm really still pretty disappointed by the combat effects. Everything looks very cheap and rough. Basic enemies shouldn't throw magic-looking projectiles at you -- they need to be mundane arrows? The shield looks miserable (it's just an oval and intersects your character at top and bottom so just looks broken?) and not clear it's actually a shield at all. Anyway maybe a lot of this is already addressed -- this needs to be 10x more engaging and clear and the choices need to be much more meaningful (flaming hands needs to be much better, the rolling fireball needs to start simpler etc)
+
+Ruled on in DR-725, which names the rows.
