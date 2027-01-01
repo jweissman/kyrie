@@ -570,6 +570,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   being drawn goes where it was made.
 - **Whoever is played is seen under any number of floors** (OR-14324), through one opening in all of them, and a stair is climbed evenly, the view
   with it (OR-14325). No place that is offered has such floors yet.
+- **Fireball in the hall** (OR-14319), from the fifth level: gathered at the hand, thrown into the thickest of them, a fire that holds people in it,
+  throws and blackens them, and leaves smoke, embers and a scorch.
 
 ## Next to land
 
