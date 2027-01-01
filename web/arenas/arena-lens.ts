@@ -122,6 +122,12 @@ export class ArenaLens {
     this.follow = undefined;
     this.way = { from: { at: this.at, scale: this.scale }, to, long: this.still ? 1 : long, gone: 0 };
   }
+  // Over a place at once, at a size, and followed from there.
+  stands(at: Point, scale: number): void {
+    this.stop();
+    this.scale = this.most(scale);
+    this.at = this.kept(at, this.scale);
+  }
   // The place it goes to comes nearer in the view at an even pace, as its size does.
   private glided(ms: number): boolean {
     const way = this.way!, { from, to } = way;

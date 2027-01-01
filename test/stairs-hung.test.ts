@@ -52,6 +52,17 @@ describe('a stair from one place to another', () => {
       }
     }, 20000);
   }
+  it('is gone on to at its head alone, its other sides having a kerb that a bolt goes over', () => {
+    const { laid: { plan }, stair: { at: [x, y, w, h], side }, spawn } = end('hall-of-the-tree', 'one', 'stair');
+    const { step, bolt, fine, wide } = PlanStops.of(plan), [cx, cy] = [x + w / 2, y + h / 2];
+    const past = [0, 1, 2, 3].map(i => {
+      const [px, py] = [cx + Ground.dx[i]! * (w / 2 + 0.1), cy + Ground.dy[i]! * (h / 2 + 0.1)];
+      const s = Math.floor(py * fine) * wide + Math.floor(px * fine);
+      return [step[s], bolt[s]];
+    });
+    expect(spawn.facing).toBe(Ground.back(side));
+    expect(past).toEqual([0, 1, 2, 3].map(i => i === spawn.facing ? [0, 0] : [1, 0]));
+  });
   it('has the floor at its foot seen from its head, as large as it is and of less contrast', () => {
     const { plan } = ArenaBook.all.laid('under-the-hall', 'one'), own = ArenaSheets.painted(plan, 4);
     const seen = SeenBelow.picture(plan, 4);

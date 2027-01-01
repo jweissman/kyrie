@@ -91,16 +91,18 @@ describe('what goes on in an arena', () => {
     }
     expect([play.thing('urn'), play.pointed.length, play.loose.all.length]).toEqual([undefined, 0, 2]);
   });
-  test('a way names where it goes as an act, and is gone through by nobody who only stands on it', () => {
+  test('a way names where it goes as an act, and is gone through by whoever walks half way along it, and not by one who stops before', () => {
     const gate = { name: 'north', what: 'way', kind: 'passage', at: [14, 1, 2, 2], outline: [], of: 'north' } as const;
     const arena = Hall.of({ pointed: [gate as never], spawns: [
       { id: 'north', at: [15, 3], facing: 1, through: [13, 1, 4, 3], to: { arena: 'cellar', way: 'up' } }] });
     const play = new ArenaPlay(arena, new ArenaPerson(Hall.rules)), cellar = Hall.of({ kind: 'cellar', name: 'The cellar' });
     play.head([0, -1]);
-    Hall.ran(play, 80);
-    expect([play.wakes, play.faced?.name]).toEqual([undefined, 'north']);
+    for (let i = 0; i < 80 && play.walk.at[1] > 2.9; i++) { Hall.ran(play, 1); }
+    expect([play.leads, play.faced?.name]).toEqual([undefined, 'north']);
     expect(ArenaUses.of(play.faced!, arena, { arenas: [cellar], person: play.person })).toEqual({ verb: 'Go through', lines: ['To the cellar'],
       act: { does: 'through', thing: 'north', to: { arena: 'cellar', way: 'up' } } });
+    Hall.ran(play, 80);
+    expect(play.leads?.to).toEqual({ arena: 'cellar', way: 'up' });
     play.enters('north');
     expect([play.walk.at, play.walk.facing]).toEqual([[15, 3], Math.PI / 2]);
   });

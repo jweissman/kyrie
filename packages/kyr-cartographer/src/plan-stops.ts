@@ -1,4 +1,4 @@
-import type { FloorPlan, Point } from './plan-types';
+import type { FloorPlan, PlanLeaving, Point } from './plan-types';
 import { PlanSolids } from './plan-solids';
 import { Reach } from './reach';
 import { Sheet } from './relief/sheet';
@@ -58,6 +58,7 @@ export class PlanStops {
       const shape = line.map(([x, y]): Point => [x * fine, y * fine]);
       Scan.each(shape, [wide, tall], (from, to) => { this.bolt.fill(1, from, to); });
     }
+    for (const l of plan.leaving.filter(one => one.inside && one.goes === 'down' && one.mouth)) { this.kerbed(l); }
     this.lying(plan.shapes?.marks ?? []);
     for (const tree of plan.shapes?.trees ?? []) { this.rooted(TreeRoots.of(tree)); }
     this.stand(plan);
@@ -114,6 +115,14 @@ export class PlanStops {
     }
     for (let y = t; y < f; y++) { for (let s = y * wide + l; s < y * wide + r; s++) { if (!keep[s]) { step[s] = 1; } } }
   }
+  // A stair down through a floor is gone on to by its one end, and has a kerb along the rest.
+  private kerbed({ at: [x, y, w, h], side }: PlanLeaving): void {
+    const kerb = PlanStops.kerb, from = (side + 2) % 4;
+    const sides = [[x + w, y - kerb, kerb, h + 2 * kerb], [x - kerb, y + h, w + 2 * kerb, kerb],
+      [x - kerb, y - kerb, kerb, h + 2 * kerb], [x - kerb, y - kerb, w + 2 * kerb, kerb]] as const;
+    for (const [i, one] of sides.entries()) { if (i !== from) { this.box(one, 'step'); } }
+  }
+  private static readonly kerb = 0.25;
   // What lies on the floor, each over those before it: planks over water are walked on.
   private lying(marks: readonly StructureMark[]): void {
     const { fine, wide, tall } = this, on = new Uint8Array(wide * tall);

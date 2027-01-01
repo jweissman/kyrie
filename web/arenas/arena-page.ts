@@ -94,14 +94,14 @@ export class ArenaPage {
     this.view.wake();
   }
   // Gone to a way of another arena: the picture goes dark, and comes up again there.
-  private static readonly dark = 250;
+  private static readonly dark = 150;
   async comes({ arena, way }: WayTo): Promise<void> {
     const there = this.arenas.find(a => a.kind === arena);
     if (!there || this.passing) { return; }
     this.passing = true;
     this.frame.toggleAttribute('data-away', true);
     await new Promise(done => { setTimeout(done, ArenaPage.dark); });
-    await this.show(there, way);
+    if (there === this.shown) { this.play!.enters(way); this.view.stands(); } else { await this.show(there, way); }
     this.frame.toggleAttribute('data-away', false);
     this.passing = false;
     this.hands.headed();
@@ -139,6 +139,7 @@ export class ArenaPage {
   private moved(): void {
     const { play } = this;
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
+    if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({ does: 'through', thing: id, to: to! }); }
     if (this.byKeys) { this.beside(); } else { this.hands.again(); }
   }
   private look(point: Point): void {
