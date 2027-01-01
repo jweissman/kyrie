@@ -15,9 +15,9 @@ export class Deeds {
   private static readonly blow: readonly (readonly [when: number, round: number, high: number, out: number,
     given: number])[] = [[0, 0.9, 62, 24, 0], [0.22, 1.75, 92, 26, 1], [0.5, 0, 84, 33, 1], [0.68, -1.15, 70, 28, 1],
     [1, 0.5, 62, 24, 0]];
-  // A spell cast by the left hand: when; where the hand is, to the right, before them and up; how far the chest is turned
-  // after it and how far it leans; and how much of the arm is given to it. It is drawn back beside the head, thrown,
-  // held out a moment, and let sink.
+  // A spell cast by the left hand: when; where the hand is, to the right, before them and up; how far the chest is
+  // turned after it and how far it leans; and how much of the arm is given to it. It is drawn back beside the head,
+  // thrown, held out a moment, and let sink.
   private static readonly cast: readonly (readonly [when: number, right: number, before: number, high: number,
     twist: number, lean: number, given: number])[] = [[0, -5, 12, 67, 0, 0, 0], [0.26, -24, -9, 92, -0.5, -0.1, 1],
     [0.42, -25, -12, 96, -0.58, -0.13, 1], [0.5, -3, 37, 84, 0.42, 0.2, 1], [0.72, -4, 36, 82, 0.36, 0.16, 1],
@@ -36,7 +36,8 @@ export class Deeds {
   private static readonly tall = 118;
   private static casts(stance: Stance, part: number): Pose {
     const pose = Stances.of(stance, 'stand', Moves.of('stand', 0)), [left, right] = pose.arms;
-    const [, x, y, z, twist, lean, given] = this.reached(part) as [number, number, number, number, number, number, number];
+    const [x, y, z, twist, lean, given] = this.reached(part)
+      .slice(1) as [number, number, number, number, number, number];
     return { ...pose, down: (pose.down ?? 0) + 3 * given, lean: (pose.lean ?? 0) + lean,
       twist: (pose.twist ?? 0) + twist, arms: [{ ...left, to: [x, y, z], by: Math.max(given, left.by ?? 1) }, right],
       feet: this.set(pose.feet, given) };

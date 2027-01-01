@@ -104,17 +104,31 @@ export class HallStanding {
     clock.at('things');
     this.mingled(hall, near, by);
   }
-  // Where there is a spell among them: each piece of it in its turn, as far off as its own row.
+  // Where there is a spell among them: each piece of it in its turn, by its own row; and all those at once that have
+  // nobody between them, for a card minds many small goes more than all that is in them.
   private amid(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
     among: readonly Piece[]): void {
-    let row = -Infinity;
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    for (const to of [...new Set(among.map(HallStanding.row)), Infinity]) {
-      const mine = [...loose.filter(t => t.at[1] > row && t.at[1] <= to)];
-      this.mingled(hall, { loose: mine, people: people.filter(({ one: { at: [, y] } }) => y > row && y <= to) }, by);
-      this.pieces.draw(among.filter(p => HallStanding.row(p) === to), hall.view, hall.deep);
-      row = to;
+    const { row } = HallStanding;
+    const rows = [...loose.map(t => t.at[1]), ...people.map(p => p.one.at[1])].sort((a, b) => a - b);
+    let past = -Infinity, next = 0;
+    for (let i = 0; i < among.length;) {
+      const from = i, to = row(among[i]!);
+      while (next < rows.length && rows[next]! <= to) { next++; }
+      const until = rows[next] ?? Infinity;
+      while (i < among.length && row(among[i]!) < until) { i++; }
+      this.between(hall, { loose, people }, by, [past, to]);
+      this.pieces.draw(among.slice(from, i), hall.view, hall.deep);
+      past = to;
     }
+    this.between(hall, { loose, people }, by, [past, Infinity]);
+  }
+  // Whoever stands past one row of the floor, and no further than another.
+  private between(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
+    [past, to]: readonly [number, number]): void {
+    const mine = { loose: loose.filter(t => t.at[1] > past && t.at[1] <= to),
+      people: people.filter(({ one: { at: [, y] } }) => y > past && y <= to) };
+    if (mine.loose.length || mine.people.length) { this.mingled(hall, mine, by); }
   }
   private static row(this: void, { row, at }: Piece): number { return row ?? at[1]; }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.

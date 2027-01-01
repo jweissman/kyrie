@@ -43,7 +43,8 @@ export class PersonPlayed implements Played {
   private does({ gone, pace, swing = 0, cast = 0 }: Body, stance: Stance, seconds: number): Between {
     const { poses } = this, { run, walk } = PersonPlayed.paces;
     if (swing) {
-      return pace < walk ? poses.once('strike', swing, stance) : this.strikes([stance, pace < 0.65 ? 'walk' : 'run'], swing, gone);
+      return pace < walk ? poses.once('strike', swing, stance)
+        : this.strikes([stance, pace < 0.65 ? 'walk' : 'run'], swing, gone);
     }
     if (cast && pace < walk) { return poses.once('cast', cast, stance); }
     if (pace > run) { return poses.at('run', gone, stance); }

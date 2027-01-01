@@ -41,15 +41,17 @@ float inside(vec3 p) {
   if (k < 0.5) {
     // It lifts off the floor and narrows as it cools, and the higher the further it drifts.
     float up = max(0.0, p.z); vec3 q = (p - vec3(L * up * up * 0.045, 0.0, stood.x)) / vec3(R, R, R * stood.y); float r = length(q);
-    // What is seen lies along the floor and up alike, and so is made the finer that way, or its lobes are drawn out.
-    vec3 b = q * vec3(2.2, 3.3, 3.0) + own - vec3(0.0, 0.0, flow) - q / (r + 0.3) * flow * 0.55;
     // Balls of unlike sizes, some tongues that run out ahead of them, and the skirt, which rolls out along the floor.
     float d = 0.74 - r;
     for (int i = 0; i < 4; i++) { vec4 o = balls[i]; d = max(d, o.w * 1.05 - length(q - o.xyz)); }
     for (int i = 0; i < 3; i++) { vec4 o = runs[i]; float on = clamp(dot(q, o.xyz), 0.0, o.w); d = max(d, 0.34 * (1.0 - 0.72 * on / o.w) - length(q - o.xyz * on)); }
     vec2 roll = vec2(length(p.xy) / R - turned.x * (0.94 + 0.62 * solid(vec3(p.xy / (length(p.xy) + 0.1) * 1.5, own.x))), (p.z / R - turned.y * 0.55) * 1.25);
-    d = max(d, turned.y - length(roll));
-    return d + 0.4 * (lobes(b) - 0.3) + 0.07 * solid(b * 7.0) - turned.z;
+    d = max(d, turned.y - length(roll)) - turned.z;
+    // Its lobes put out no more than this, and are not asked for where there can be none of it.
+    if (d < -0.36) { return d; }
+    // What is seen lies along the floor and up alike, and so is made the finer that way, or its lobes are drawn out.
+    vec3 b = q * vec3(2.2, 3.3, 3.0) + own - vec3(0.0, 0.0, flow) - q / (r + 0.3) * flow * 0.55;
+    return d + 0.4 * (lobes(b) - 0.3) + 0.07 * solid(b * 7.0);
   }
   if (k < 1.5) {
     vec2 w = turned.xy; vec3 a = vec3(w.x, -w.y * 0.5, w.y * 0.5) / sqrt(w.x * w.x + w.y * w.y * 0.5 + 1e-4);
@@ -61,6 +63,7 @@ float inside(vec3 p) {
   // turned.xy: how far its top leans, or drifts.
   vec2 o = (p.xy - turned.xy * u * u - vec2(sway, sway * 0.5) * (k < 2.5 ? R * 0.8 : R * 1.6)) / R;
   if (k < 2.5) {
+    if (dot(o, o) > 3.4) { return -1.0; }
     // Each side of it goes up to a height of its own, and so it has tongues, which part from it as they go.
     float high = 0.5 + 0.95 * solid(vec3(o * 1.55, flow * 0.42) + own) + 0.3 * solid(vec3(o * 3.4, flow * 0.8) + own), v = u / max(0.2, high);
     return (1.0 - 0.3 * v) * sqrt(clamp(1.0 - v, 0.0, 1.0)) - length(o) - 0.08
@@ -76,11 +79,11 @@ vec3 shines(float h) {
   return mix(c, vec3(1.0, 0.86, 0.5), smoothstep(0.58, 1.0, h));
 }
 void main() {
-  float k = form.x, R = form.y, heat = form.w, thick = turned.w, far = R * 1.5, n = ${steps}.0;
+  float k = form.x, R = form.y, heat = form.w, thick = turned.w, far = R * 1.5, n = k < 1.5 ? ${steps}.0 : k < 2.5 ? 16.0 : 22.0;
   float mid = k < 1.5 ? 0.0 : k < 2.5 ? -at.y * 0.5 + R : 0.0, near = mid + far, each = 2.0 * far / n;
   // A burst is drawn in slabs, the furthest first, so that whoever is in it has some of it before them.
   if (k < 0.5) { parts(); n = ${slabs.steps}.0; each = R * ${(slabs.deep * 2 / slabs.of / slabs.steps).toFixed(5)}; near = at.y * 0.5 + R * (${(slabs.deep * 2 / slabs.of).toFixed(5)} * (stood.z + 1.0) - ${slabs.deep.toFixed(2)}); }
-  float left = 1.0, from = fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
+  float left = 1.0, from = 0.25 + 0.5 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
   vec3 c = vec3(0.0);
   for (int i = 0; i < ${steps}; i++) {
     if (float(i) >= n) { break; }
@@ -92,7 +95,8 @@ void main() {
     float h = k > 2.5 ? 0.0 : clamp(heat * (k < 0.5 ? mix(-0.06, 0.34, clamp(heat, 0.0, 1.0)) + 1.5 * d : 0.3 + 1.1 * d), 0.0, 1.0);
     if (k > 0.5 && k < 1.5) { h *= 1.0 - 0.62 * smoothstep(0.0, 0.9, -dot(p, vec3(turned.x, -turned.y * 0.5, turned.y * 0.5)) / form.z); }
     if (k > 1.5 && k < 2.5) { h *= 1.15 - 0.75 * p.z / form.z; }
-    float shade = smoothstep(-0.1, 0.55, d - inside(p + above * R * 0.34)), low = k < 0.5 ? clamp(1.0 - p.z / (R * 1.6), 0.0, 1.0) : 0.2;
+    // What shines has no shade that could be seen.
+    float shade = h > 0.34 ? 1.0 : smoothstep(-0.1, 0.55, d - inside(p + above * R * 0.34)), low = k < 0.5 ? clamp(1.0 - p.z / (R * 1.6), 0.0, 1.0) : 0.2;
     vec3 smoke = vec3(0.045, 0.042, 0.05) + vec3(0.25, 0.235, 0.25) * shade * shade + vec3(0.6, 0.17, 0.035) * heat * low * (1.0 - 0.5 * shade);
     vec3 own = mix(smoke, shines(h) * (0.75 + 0.75 * h), smoothstep(0.1, 0.34, h));
     c += own * a * left; left *= 1.0 - a; if (left < 0.02) { break; }
@@ -100,8 +104,8 @@ void main() {
   gl_FragColor = vec4(c, 1.0 - left) * self.w;
 }`;
 
-// What lies on the floor of it. form: 0, a scorch with embers in it, or 1, the air that it drives before it; how far out
-// that is; how hot the embers are; how dark it is.
+// What lies on the floor of it. form: 0, a scorch with embers in it, or 1, the air that it drives before it; how far
+// out that is; how hot the embers are; how dark it is.
 export const fireFloor = `${noise}
 vec3 shines(float h) {
   return mix(mix(vec3(0.2, 0.02, 0.0), vec3(0.95, 0.24, 0.03), smoothstep(0.1, 0.55, h)), vec3(1.0, 0.72, 0.3), smoothstep(0.55, 1.0, h));

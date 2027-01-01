@@ -4,15 +4,19 @@ import type { Arena } from '../arena-types';
 import type { Stood } from '../arena-painter';
 import type { Point } from '../../effects/effect-types';
 import { HallPainter } from '../../effects/hall-painter';
-import type { Shown } from '../../effects/spells/fireball';
+import type { Shown } from '../../effects/spells/fire-parts';
 import { FigurePlayed } from '../figure/figure-played';
 import type { HallFloor } from '../hall/hall-floor';
 import { HallTiles } from '../hall/hall-floor';
 import { Peoples } from '../beasts/peoples';
 
 // Somebody on the stage: who, where, which way they face, and what they are at (Body). up: how high they are thrown.
-export interface Somebody { id: string; of: string; at: Point; up?: number; facing: number; swing?: number; cast?: number; hurt?: number;
-  lies?: number; burnt?: number; pale?: number }
+export interface Somebody { id: string; of: string; at: Point; up?: number; facing: number; swing?: number;
+  cast?: number; hurt?: number; lies?: number; burnt?: number; pale?: number }
+
+// A moment of what is played there. aside: how far the view is put from its middle.
+export interface Played { size: readonly [number, number]; points: number; seconds: number;
+  people: readonly Somebody[]; seen: Shown; aside?: Point }
 
 // The stage on which spells are seen (DR-717): the floor of a hall in its own dark, with the same painter, the same
 // people and the same slant as when it is played.
@@ -35,8 +39,7 @@ export class SpellHall {
     if (of === 'mage') { return { tall: ArenaFigure.tall, wide: ArenaFigure.wide }; }
     return of in Peoples.met ? Peoples.room(of) : of === 'ogre' ? { tall: 2.9, wide: 1.5 } : { tall: 1.5, wide: 0.8 };
   }
-  draw([wide, tall]: readonly [number, number], points: number, seconds: number, people: readonly Somebody[], seen: Shown,
-    aside: Point = [0, 0]): void {
+  draw({ size: [wide, tall], points, seconds, people, seen, aside = [0, 0] }: Played): void {
     const { lens, arena, middle } = this, canvas = [Math.round(wide * points), Math.round(tall * points)] as const;
     lens.points = points; lens.sharpest = Infinity;
     lens.of(arena.box, [wide, tall]);

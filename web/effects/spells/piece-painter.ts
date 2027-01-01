@@ -1,5 +1,5 @@
 import type { Point, View } from '../effect-types';
-import { GlCard } from '../gl-card';
+import { GlCard, type Shaders } from '../gl-card';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
 import type { Four, Piece } from './piece';
@@ -7,6 +7,8 @@ import type { Four, Piece } from './piece';
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark } as const;
+  // What the card must make before any of them is drawn (HallMaking).
+  static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];
   private readonly quads: Quads;
   constructor(private readonly card: GlCard) { this.quads = new Quads(card); }
