@@ -2,6 +2,8 @@ import { Journey } from '../../src/session/journey';
 import type { PlaySession } from '../../src/session/play-session';
 import { QuantityDescents, type Delver } from './descending';
 
+// What one walk has met with: the ways a band kept, and the rooms one of the page's own walks was taken from.
+interface Round { held: Set<string>; taken: Set<string> }
 // How the careful player goes from one place to another (QuantityExpeditions): the shortest way it can take; and where
 // a band keeps that way, the company run back from it, round by another; else a night slept where it stands, if it may
 // be, and the way fought through. s4's Wenna, at the foot of the chute with a band on the shaft bottom, had pressed the
@@ -13,17 +15,22 @@ export class QuantityWay {
   // By the furthest walk the page has along the way, as its player goes (known ground is one press, OR-13449), and way
   // by way where it has none; from a place below the company made sure, the way out in one act, and on from where it
   // comes.
-  static async walk(s: PlaySession, to: string, d: Delver, held = new Set<string>()): Promise<void> {
-    for (const [passage, room] of this.round(s, to, held)) {
+  // A room a walk of the page's was taken from once is gone on from way by way if the company comes back to it
+  // (taken): the page may go home by one way and the shortest way by another. In s6's haulage hall the page's walk
+  // out led through the haulage way, where the bone hounds stopped it each time; the shortest way led back through the
+  // hall; and the gate went round between the two until its job was cut off at forty-five minutes (OR-14309).
+  static async walk(s: PlaySession, to: string, d: Delver, on: Round = { held: new Set(), taken: new Set() }):
+    Promise<void> {
+    for (const [passage, room] of this.round(s, to, on.held)) {
       if (!s.campaign.running || !d.standing(s)) { return; }
-      const out = QuantityDescents.out(s);
-      if (out && await QuantityDescents.journey(s, out, d)) { return this.walk(s, to, d, held); }
-      const from = d.here(s), known = this.known(s, to, held);
+      const from = d.here(s), once = !on.taken.has(from), out = once && QuantityDescents.out(s);
+      if (out && await QuantityDescents.journey(s, out, d)) { on.taken.add(from); return this.walk(s, to, d, on); }
+      const known = once && this.known(s, to, on.held);
       if (known && await QuantityDescents.journey(s, known, d) && d.here(s) !== from) {
-        return this.walk(s, to, d, held);
+        on.taken.add(from); return this.walk(s, to, d, on);
       }
       if (!await d.act(s, `go(${passage},${room})`)) { return; }
-      if (d.here(s) !== room) { return this.kept(s, to, d, { held, passage }); }
+      if (d.here(s) !== room) { return this.kept(s, to, d, { ...on, passage }); }
     }
   }
   // The walk to the furthest place along the way that the page has one to, further than a step (Screen.around).
@@ -33,12 +40,12 @@ export class QuantityWay {
     const furthest = this.round(s, to, held).slice(1).findLast(([, room]) => walks.has(room));
     return furthest && `travel:${furthest[1]}`;
   }
-  private static async kept(s: PlaySession, to: string, d: Delver, at: { held: Set<string>; passage: string }) {
+  private static async kept(s: PlaySession, to: string, d: Delver, at: Round & { passage: string }) {
     if (this.cornered || at.held.size > 3) { return; }
-    if (!at.held.has(at.passage)) { return this.walk(s, to, d, at.held.add(at.passage)); }
+    if (!at.held.has(at.passage)) { at.held.add(at.passage); return this.walk(s, to, d, at); }
     await d.act(s, d.ids(s).find(id => /^(camp|rest)/.test(id)));
     this.cornered = true;
-    try { await this.walk(s, to, d, at.held); } finally { this.cornered = false; }
+    try { await this.walk(s, to, d, at); } finally { this.cornered = false; }
   }
   // The shortest way, or, where it goes by one held against the company, the shortest that does not, if there is any.
   private static round(s: PlaySession, to: string, held: Set<string>): [string, string][] {
