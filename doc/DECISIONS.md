@@ -6778,3 +6778,19 @@ Trade-off: it will be too much at times, and is cut back from there.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-overdoing-the-juice.md). Adds to: DR-720, DR-728, DR-729, DR-732. Changes: DR-035 (for whoever is struck in a fight).
 Rows: OR-14358, OR-14359, OR-14360.
+
+### DR-734 · The city has a form, and each place drawn is a part of it: two centres, three ways kept apart, and water that goes down · 2027-01-01 · active
+The owner, 1 January: "gardens and a grand fountain immediately before the house of the king"; "a whole market and districts between the king's castle and
+the wharf"; "think a little more structurally/topologically about urbanism and the city form". The lead's calls, which can be taken back:
+
+- **The plan comes before the next place.** [The form of the city](design/2027-01-01-the-form-of-the-city.md) says which ward lies by which, by what ways, and
+  why. It is Dun Rierdan's, with the streets that the story has.
+- **Two centres:** the Concourse is the city's, and the King's Court the king's; the Law Steps stand between them.
+- **Three ways kept apart:** ceremony up the front, goods up the back, and everybody's streets between.
+- **Water tells who is favoured.** The king's fountain plays above, and the Concourse's is dry.
+- **Its loops, its single ways and its crossings are counted** from the streets alone, before anything is drawn.
+- **Next are the King's Court with gardens and fountain, then the Great Market,** and then the Concourse.
+
+Trade-off: the plan binds what is drawn after it, and is changed when a place that has been walked shows it wrong.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-form-of-the-city-asked-for.md). Adds to: DR-718, DR-719, DR-722, DR-730, DR-731. Rows: OR-14361, OR-14362.

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 1240" width="1180" height="1240" font-family="Georgia, serif">
+<title>The form of Dun Rierdan: wards, ways and water</title>
+<rect width="1180" height="1240" fill="#f4efe3"/>
+<path d="M20 330 C 40 760, 150 1105, 560 1120 C 960 1130, 1120 960, 1150 560" fill="none" stroke="#9fb9c4" stroke-width="74" stroke-linecap="round"/>
+<path d="M150 300 C 175 720, 270 985, 560 1010 C 850 1015, 990 870, 1015 560 C 1020 330, 850 60, 560 50 C 300 45, 140 120, 150 300 Z" fill="#e9dfc8" stroke="#8c7a5c" stroke-width="5"/>
+<path d="M560 130 V 640" fill="none" stroke="#8a2f2a" stroke-width="11" stroke-linejoin="round"/>
+<path d="M790 985 V 800 H 850 V 235 H 690" fill="none" stroke="#a8761f" stroke-width="9" stroke-linejoin="round"/>
+<path d="M600 690 H 790" fill="none" stroke="#a8761f" stroke-width="5" stroke-linejoin="round"/>
+<path d="M560 690 V 985" fill="none" stroke="#6d6250" stroke-width="5" stroke-linejoin="round"/>
+<path d="M560 690 H 260" fill="none" stroke="#6d6250" stroke-width="5" stroke-linejoin="round"/>
+<path d="M560 690 L 760 540" fill="none" stroke="#6d6250" stroke-width="5" stroke-linejoin="round"/>
+<path d="M1050 745 H 620" fill="none" stroke="#6d6250" stroke-width="5" stroke-linejoin="round"/>
+<path d="M260 690 H 95" fill="none" stroke="#6d6250" stroke-width="5" stroke-linejoin="round"/>
+<path d="M560 850 H 690" fill="none" stroke="#6d6250" stroke-width="4" stroke-linejoin="round"/>
+<path d="M560 975 H 790" fill="none" stroke="#6d6250" stroke-width="4" stroke-linejoin="round"/>
+<path d="M330 690 V 860 H 560" fill="none" stroke="#6d6250" stroke-width="4" stroke-linejoin="round"/>
+<path d="M330 690 V 420 H 528" fill="none" stroke="#6d6250" stroke-width="4" stroke-linejoin="round" stroke-dasharray="9 7"/>
+<path d="M758 560 V 664" fill="none" stroke="#6d6250" stroke-width="4" stroke-linejoin="round"/>
+<path d="M505 130 V 640" fill="none" stroke="#3d7f95" stroke-width="4" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<rect x="395.0" y="88.0" width="330" height="64" rx="9" fill="#cfc3ab" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="560" y="117" text-anchor="middle" font-size="18" fill="#2b241a">The old fortress</text>
+<text x="560" y="136" text-anchor="middle" font-size="13.5" fill="#5b4f3b">the hall of the tree, the cellars</text>
+<rect x="435.0" y="203.0" width="250" height="58" rx="9" fill="#e0c9a0" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="560" y="229" text-anchor="middle" font-size="18" fill="#2b241a">The house of the king</text>
+<text x="560" y="248" text-anchor="middle" font-size="13.5" fill="#5b4f3b">its front south, its stores behind</text>
+<rect x="415.0" y="303.0" width="290" height="84" rx="9" fill="#c3cfa4" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="560" y="342" text-anchor="middle" font-size="18" fill="#2b241a">The king's gardens</text>
+<text x="560" y="361" text-anchor="middle" font-size="13.5" fill="#5b4f3b">terraces, hedges, water going down</text>
+<circle cx="560" cy="425" r="31" fill="#b9d3da" stroke="#3d7f95" stroke-width="3"/><circle cx="560" cy="425" r="11" fill="#3d7f95"/>
+<text x="604" y="431" font-size="16" fill="#2b241a">The King's Court and the grand fountain</text>
+<rect x="450.0" y="507.0" width="220" height="56" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="560" y="532" text-anchor="middle" font-size="18" fill="#2b241a">The Law Steps</text>
+<text x="560" y="551" text-anchor="middle" font-size="13.5" fill="#5b4f3b">everybody is stopped here</text>
+<circle cx="560" cy="690" r="76" fill="#efe5cc" stroke="#8c7a5c" stroke-width="3"/><text x="560" y="688" text-anchor="middle" font-size="18" fill="#2b241a">The Concourse</text><text x="560" y="707" text-anchor="middle" font-size="13.5" fill="#5b4f3b">its fountain is dry</text>
+<rect x="255.0" y="663.0" width="150" height="54" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="330" y="687" text-anchor="middle" font-size="18" fill="#2b241a">The Bells</text>
+<text x="330" y="706" text-anchor="middle" font-size="13.5" fill="#5b4f3b">pilgrims, the school</text>
+<rect x="695.0" y="663.0" width="150" height="54" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="770" y="687" text-anchor="middle" font-size="18" fill="#2b241a">The Exchange</text>
+<text x="770" y="706" text-anchor="middle" font-size="13.5" fill="#5b4f3b">the Tower of Coin</text>
+<rect x="675.0" y="508.0" width="166" height="54" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="758" y="532" text-anchor="middle" font-size="18" fill="#2b241a">Lamp Hill</text>
+<text x="758" y="551" text-anchor="middle" font-size="13.5" fill="#5b4f3b">the watch; great houses</text>
+<rect x="765.0" y="317.0" width="170" height="56" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="850" y="342" text-anchor="middle" font-size="18" fill="#2b241a">The king's stores</text>
+<text x="850" y="361" text-anchor="middle" font-size="13.5" fill="#5b4f3b">the tenth is weighed</text>
+<rect x="670.0" y="791.0" width="210" height="62" rx="9" fill="#e6c98f" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="775" y="819" text-anchor="middle" font-size="18" fill="#2b241a">The Great Market</text>
+<text x="775" y="838" text-anchor="middle" font-size="13.5" fill="#5b4f3b">four rows round a hall</text>
+<rect x="465.0" y="826.0" width="190" height="58" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="560" y="852" text-anchor="middle" font-size="18" fill="#2b241a">Playhouse Row</text>
+<text x="560" y="871" text-anchor="middle" font-size="13.5" fill="#5b4f3b">with Quill Alley behind</text>
+<rect x="240.0" y="826.0" width="180" height="58" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="330" y="852" text-anchor="middle" font-size="18" fill="#2b241a">Makers' yards</text>
+<text x="330" y="871" text-anchor="middle" font-size="13.5" fill="#5b4f3b">dyers, coopers, ropes</text>
+<rect x="465.0" y="949.0" width="190" height="52" rx="9" fill="#d9c6a0" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="560" y="972" text-anchor="middle" font-size="18" fill="#2b241a">The Salt Quay</text>
+<text x="560" y="991" text-anchor="middle" font-size="13.5" fill="#5b4f3b">fish, salt, nets</text>
+<rect x="710.0" y="939.0" width="180" height="52" rx="9" fill="#d9c6a0" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="800" y="962" text-anchor="middle" font-size="18" fill="#2b241a">The wharf</text>
+<text x="800" y="981" text-anchor="middle" font-size="13.5" fill="#5b4f3b">barges, cranes, customs</text>
+<rect x="975.0" y="718.0" width="150" height="54" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="1050" y="742" text-anchor="middle" font-size="18" fill="#2b241a">The River Gate</text>
+<text x="1050" y="761" text-anchor="middle" font-size="13.5" fill="#5b4f3b">the King's Road</text>
+<rect x="25.0" y="663.0" width="140" height="54" rx="9" fill="#dccdaa" stroke="#8c7a5c" stroke-width="1.6"/>
+<text x="95" y="687" text-anchor="middle" font-size="18" fill="#2b241a">Gate of Dust</text>
+<text x="95" y="706" text-anchor="middle" font-size="13.5" fill="#5b4f3b">to the Field</text>
+<path d="M60 1180 h46" fill="none" stroke="#8a2f2a" stroke-width="7" stroke-linejoin="round"/>
+<text x="116" y="1186" font-size="16" fill="#2b241a">the king's way: ceremony</text>
+<path d="M330 1180 h46" fill="none" stroke="#a8761f" stroke-width="7" stroke-linejoin="round"/>
+<text x="386" y="1186" font-size="16" fill="#2b241a">the way of goods</text>
+<path d="M560 1180 h46" fill="none" stroke="#6d6250" stroke-width="7" stroke-linejoin="round"/>
+<text x="616" y="1186" font-size="16" fill="#2b241a">everybody's streets</text>
+<path d="M800 1180 h46" fill="none" stroke="#3d7f95" stroke-width="4" stroke-linejoin="round" stroke-dasharray="3 6"/>
+<text x="856" y="1186" font-size="16" fill="#2b241a">water, from the spring down</text>
+<text x="60" y="1218" font-size="14" fill="#5b4f3b">North is up, and up is higher: the hill falls from the fortress to the river. Broken line: a postern, shut by order.</text></svg>

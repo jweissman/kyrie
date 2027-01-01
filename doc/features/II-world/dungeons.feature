@@ -2099,6 +2099,23 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14361 @P1 @requirement
+  Scenario: Dun Rierdan hangs together as a city: its loops, its single ways and the way of its goods are counted
+    Wanted: "think a little more structurally/topologically about urbanism and the city form" | the owner, 1 January (asks/2027-01-01-the-form-of-the-city-asked-for.md; DR-734)
+    How: the market, the makers' yards, the king's stores and the gardens are places of the city with their streets. Acceptance: read from the
+      passages alone, no ward hangs by one way but the two meant to, goods reach the stores without the gardens, and with any one street shut
+      every ward can still be come to
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14362 @P1 @requirement
+  Scenario: Before the house of the king lie his gardens and a grand fountain, seen whole from the Law Steps
+    Wanted: "gardens and a grand fountain immediately before the house of the king" | the owner, 1 January (asks/2027-01-01-the-form-of-the-city-asked-for.md; DR-734)
+    How: one long view uphill, terraces to each side, the fountain in the middle and the house at the end. Acceptance: the owner walks it from the
+      steps to the door; the water moves and is heard; the frames hold
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
