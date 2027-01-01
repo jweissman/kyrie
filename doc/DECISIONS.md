@@ -5811,3 +5811,29 @@ and a layer that fails is left out and not the page.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-one-engine-and-a-pool.md). Adds to: DR-686, DR-688, DR-690. Rows: OR-14180,
 OR-14181, OR-14142, OR-14147, OR-14148.
+
+### DR-693 · The explorer is another player of the same world, and goes up and down as well as out · 2026-12-31 · active
+
+The owner, 31 December, of the hall and where it may go: "let us walk through the architecture that Deem generates, inspect its
+contents, and progressively discover the larger world"; "Do not make these experiments new prerequisites for closing Beta". The
+lead's calls, which can be taken back:
+
+- **It is a player like the others.** It reads the rows that the page reads and presses them by their ids, and keeps nothing of a
+  life but where in a room somebody stands. The storybook, the voice and the explorer can take up the same life in turn.
+- **A step is free, a threshold is an act.** To walk about a room costs no time and asks nothing of the world. To go through a door, to
+  speak or to take does, and only when it is pressed: to come near shows what can be done, and does none of it.
+- **Every way says both its ends, and how high each is.** To be in a place, beside it, able to go there and able to see it are four
+  things, each told apart: a bridge overhead is seen from the street and not reached from it.
+- **The first building with height is the castle's own gatehouse:** two storeys, a court, a walk along the wall and a small cellar. So one
+  piece of work serves the messenger, the stairs and the wings. The storey overhead fades as one goes under it, as the tree's crown
+  does; the court is seen from the wall, paler. A city of towers comes after that is good.
+- **The four slots are every calling's** (DR-683): a stroke, a sweep, a guard and a great blow for a warrior, and as much for a ranger
+  and a monk. The crystals choose between them (DR-691).
+- **No second language of templates.** Deem's tables and places make the buildings as they make the rooms.
+- **A story and a build are both pieces,** put together again in other company. A story's piece exists, as a situation. A build's is a
+  charm or a calling's trait that says what it needs and what it goes with, and begins with the first four charms.
+
+Trade-off: two ways of playing one world can drift apart. What holds them together is that neither has rules of its own.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-the-westernesse-explorer.md). Adds to: DR-683, DR-685, DR-686, DR-689, DR-691,
+DR-692. Rows: OR-14183 to OR-14187.
