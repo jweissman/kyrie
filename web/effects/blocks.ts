@@ -26,14 +26,23 @@ export class Blocks {
   // The outlines, as they are drawn, of whatever stands at all within a box: a way about them on a canvas, by where
   // the floor's corner is on it and its points to a square. lap: how much of their foot is left out.
   traced(on: CanvasRenderingContext2D, [x, y, scale]: readonly [number, number, number], within?: Box, lap = 0): void {
-    for (const { drawn, box: [l, t, r, b] } of this.all) {
-      if (within && (l > within[2] || r < within[0] || t - 4 > within[3] || b < within[1])) { continue; }
+    for (const { drawn, box: [, , , b] } of within ? this.near(within) : this.all) {
       const middle = (Math.min(...drawn.map(p => p[1])) + b) / 2;
-      for (const [i, [px, py]] of drawn.entries()) {
-        on[i ? 'lineTo' : 'moveTo'](x + px * scale, y + (py - (py > middle ? lap : 0)) * scale);
-      }
-      on.closePath();
+      Blocks.line(on, drawn.map(([px, py]) => [px, py > middle ? py - lap : py] as const), [x, y, scale]);
     }
+  }
+  // Those any of which is within a box, as it is drawn.
+  near([left, top, right, bottom]: Box): Block[] {
+    return this.all.filter(({ high, box: [l, t, r, b] }) => l < right && r > left && t - high < bottom && b > top);
+  }
+  static path(on: CanvasRenderingContext2D, line: readonly Point[], at: readonly [number, number, number]): void {
+    on.beginPath();
+    Blocks.line(on, line, at);
+  }
+  private static line(on: CanvasRenderingContext2D, line: readonly Point[],
+    [x, y, scale]: readonly [number, number, number]): void {
+    for (const [i, [px, py]] of line.entries()) { on[i ? 'lineTo' : 'moveTo'](x + px * scale, y + py * scale); }
+    on.closePath();
   }
   private static about(foot: readonly Point[]): Box {
     const [xs, ys] = [foot.map(p => p[0]), foot.map(p => p[1])];
