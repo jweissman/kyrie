@@ -83,15 +83,22 @@ export class HallBurning {
     one.until = tick + (least + more * draws.of('long', id, tick)) * HallClock.ticks;
   }
   private touches(one: Alight, foes: readonly Body[], tick: number): void {
-    const { foe, foe: { at, round, fighter: { id } }, had } = one;
+    const { foe, foe: { at, round } } = one;
     this.near.fire(at, round);
     for (const other of foes) {
       if (one.force < HallBurning.least) { return; }
-      const { id: who } = other.fighter;
-      if (other === foe || had.has(who) || this.has(other)
-        || HallSpace.far(other.at, at) - other.round - round > HallBurning.near) { continue; }
-      if (this.draws.of('passes', id, who, tick) < one.force
-        && this.lights(other, `${id}:${tick}`, { force: one.force / 2, from: id, had })) { one.force /= 2; }
+      if (other === foe || HallSpace.far(other.at, at) - other.round - round > HallBurning.near) { continue; }
+      this.passes(one, other, tick);
     }
+  }
+  // One that is thrown has come against another, and burns (HallThrown).
+  meets(by: Body, on: Body, tick: number): void {
+    const one = this.all.get(by.fighter.id);
+    if (one && one.force >= HallBurning.least) { this.passes(one, on, tick); }
+  }
+  private passes(one: Alight, other: Body, tick: number): void {
+    const { foe: { fighter: { id } }, had } = one, { id: who } = other.fighter;
+    if (had.has(who) || this.has(other) || this.draws.of('passes', id, who, tick) >= one.force) { return; }
+    if (this.lights(other, `${id}:${tick}`, { force: one.force / 2, from: id, had })) { one.force /= 2; }
   }
 }

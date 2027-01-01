@@ -8,6 +8,7 @@ import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
+import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
 import type { Body, SpellId, Use } from './hall-types';
@@ -30,8 +31,6 @@ export class HallSelf {
     you.state.sockets = [{ spell: ability }, {}, {}, {}];
     return you;
   }
-  // Whether a level is the last there is.
-  static last(level: number): boolean { return !Number.isFinite(Advancement.threshold(level + 1)); }
   // What the creature is now, to the body that fights. Its level there stays the first: each missile is cast by
   // itself, and would else be as many again.
   reads(): void {
@@ -44,8 +43,10 @@ export class HallSelf {
     this.body.pace = HallCast.pace(this.level, fighter,
       Burden.load(catalog, creature) > Burden.capacity(catalog, creature));
   }
-  // The next level, as the engine gives one to whoever has learned enough for it (Advancement).
+  // The next level, as the engine gives one to whoever has learned enough for it (Advancement); past the books' last
+  // the body stays.
   rises(): void {
+    if (HallLevels.past(this.level + 1)) { return; }
     this.changes(creature => {
       creature.state.experience = Advancement.threshold(++this.level);
       Advancement.train(creature, HallNames.you);
