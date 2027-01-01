@@ -1,8 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaFigure } from './arena-figure';
-import type { Stood } from './arena-layer';
 import type { ArenaLens } from './arena-lens';
-import type { ArenaPainter, Thing } from './arena-painter';
+import type { ArenaPainter, Stood, Thing } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
 import { ArenaRatFigure } from './arena-rat-figure';
 import { ArenaStrips } from './arena-strips';

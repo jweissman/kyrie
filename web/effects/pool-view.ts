@@ -1,4 +1,4 @@
-import type { LayerSight, Stood } from '../arenas/arena-layer';
+import type { Frame, Stood } from '../arenas/arena-painter';
 import type { Blocks } from './blocks';
 import type { Effect, Point, View } from './effect-types';
 import type { Beyond, Surface } from './pool-painter';
@@ -20,7 +20,7 @@ export class PoolView {
       beyond: { piers: Pools.mirrored(pool, blocks.all), fires: Pools.burning(pool, fires) } }]));
   }
   // What is to be drawn of them now.
-  see({ who, seconds, still }: Pick<LayerSight, 'who' | 'seconds' | 'still'>, view: View): Surface[] {
+  see({ who, seconds, still }: Pick<Frame, 'who' | 'seconds' | 'still'>, view: View): Surface[] {
     for (const one of who) { this.stepped(one, seconds, still); }
     this.rings = this.rings.filter(r => seconds - r.since < Pools.rings.seconds).slice(-Pools.rings.most);
     return this.pools.all.filter(pool => PoolView.seen(pool, view))

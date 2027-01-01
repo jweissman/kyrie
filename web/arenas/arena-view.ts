@@ -1,7 +1,6 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFrames } from './arena-frames';
-import { ArenaLayers } from './arena-layer';
 import { ArenaLens } from './arena-lens';
 import { ArenaMarks } from './arena-marks';
 import { ArenaOver } from './arena-over';
@@ -81,6 +80,8 @@ export class ArenaView {
     this.shown = next;
     this.wake();
   }
+  // What the time is held at for one who asks for less motion.
+  private static readonly still = 7.3;
   // How long it takes to be drawn in from the whole of an arena to whoever stands there, once, on coming in.
   private static readonly coming = 1500;
   // As near as one begins: so many squares across, fewer on a phone.
@@ -138,14 +139,17 @@ export class ArenaView {
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
-      seconds: still ? ArenaLayers.still : now / 1000, canvas: [width, height], tiles: floor.tiles, over: above.tiles,
+      seconds: still ? ArenaView.still : now / 1000, canvas: [width, height], tiles: floor.tiles, over: above.tiles,
       things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };
   }
+  // Wiped only of something that was drawn there, since a canvas as large as the page is dear to wipe on every frame.
+  private marked = false;
   private outlined(): void {
-    const { at, page: { on, points, canvas: { width, height } } } = this;
-    on.clearRect(0, 0, width, height);
+    const { at, marked, page: { on, points, canvas: { width, height } } } = this;
+    if (marked) { on.clearRect(0, 0, width, height); }
     if (at) { this.marks.outlined(at, points); }
+    this.marked = !!at;
   }
 }
