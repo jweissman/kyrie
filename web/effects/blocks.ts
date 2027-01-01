@@ -16,12 +16,24 @@ export class Blocks {
   // the same again so much higher up the picture as it is high.
   static of(pointed: readonly Pointed[]): Blocks {
     return new Blocks(pointed.filter(p => p.what === 'pier' || (p.high ?? 0) >= Blocks.least).flatMap(p => {
-      const ys = p.outline.map(q => q[1]!), high = p.at[1]! - Math.min(...ys);
+      const ys = p.outline.map(q => q[1]!), high = p.high ?? p.at[1]! - Math.min(...ys);
       const middle = (Math.min(...ys) + Math.max(...ys)) / 2;
       const foot = p.outline.map(([x, y]) => [x!, y! < middle ? y! + high : y!] as const);
       const drawn = p.outline.map(([x, y]) => [x!, y!] as const);
       return high >= Blocks.least ? [{ foot, high, box: Blocks.about(foot), drawn }] : [];
     }));
+  }
+  // The outlines, as they are drawn, of whatever stands at all within a box: a way about them on a canvas, by where
+  // the floor's corner is on it and its points to a square. lap: how much of their foot is left out.
+  traced(on: CanvasRenderingContext2D, [x, y, scale]: readonly [number, number, number], within?: Box, lap = 0): void {
+    for (const { drawn, box: [l, t, r, b] } of this.all) {
+      if (within && (l > within[2] || r < within[0] || t - 4 > within[3] || b < within[1])) { continue; }
+      const middle = (Math.min(...drawn.map(p => p[1])) + b) / 2;
+      for (const [i, [px, py]] of drawn.entries()) {
+        on[i ? 'lineTo' : 'moveTo'](x + px * scale, y + (py - (py > middle ? lap : 0)) * scale);
+      }
+      on.closePath();
+    }
   }
   private static about(foot: readonly Point[]): Box {
     const [xs, ys] = [foot.map(p => p[0]), foot.map(p => p[1])];

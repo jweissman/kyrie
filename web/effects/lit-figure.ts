@@ -6,6 +6,8 @@ import { FireLight, type Lit } from './fire-light';
 export type Drawn = (on: CanvasRenderingContext2D, at: Point, unit: number) => void;
 // Where they stand: at, in squares of the floor; put, on the canvas; unit, the canvas's points to a square; and when.
 export interface Stood { at: Point; put: Point; unit: number; seconds: number }
+// How they are drawn, and what burns about them.
+interface By { draw: Drawn; fires: readonly Effect[] }
 interface Shadow { way: Point; long: number; dark: number }
 
 // Somebody in the light of the place where they stand (DR-690): darker where the floor is in shade, warm on the side
@@ -28,9 +30,7 @@ export class LitFigure {
   private readonly sharp = LitFigure.canvas();
   private readonly blurred = LitFigure.canvas();
   private readonly light: FireLight;
-  constructor(private readonly blocks: Blocks, private readonly fires: readonly Effect[]) {
-    this.light = new FireLight(blocks);
-  }
+  constructor(private readonly blocks: Blocks) { this.light = new FireLight(blocks); }
   private static canvas(): CanvasRenderingContext2D { return document.createElement('canvas').getContext('2d')!; }
   // How far they are in the shade of something between them and the sun, from 0 to 1, by a few points about their feet.
   shaded([x, y]: Point): number {
@@ -38,20 +38,29 @@ export class LitFigure {
     const dark = spots.filter(([a, b]) => !this.blocks.clear([x + a, y + b], [x + a - sx * 1.6, y + b - sy * 1.6]));
     return dark.length / spots.length;
   }
-  shadows(on: CanvasRenderingContext2D, stood: Stood, draw: Drawn): void {
+  shadows(on: CanvasRenderingContext2D, stood: Stood, { draw, fires }: By): void {
     const { sun: [sx, sy], dark, tall, reach } = LitFigure, long = Math.hypot(sx, sy);
     const light = 1 - this.shaded(stood.at);
     const all: Shadow[] = [{ way: [sx / long, sy / long], long: tall * long, dark: dark * (0.15 + 0.85 * light) }];
     // The nearest three fires: more shadows than that are none.
-    for (const { from: [x, y], far, strong } of this.near(stood).slice(0, 3)) {
+    for (const { from: [x, y], far, strong } of this.near(stood, fires).slice(0, 3)) {
       all.push({ way: [-x, -y], long: Math.min(reach, 1.3 + 0.42 * far), dark: 0.55 * Math.min(1, 1.4 * strong) });
     }
     this.outline(stood.unit, draw);
     on.save();
+    this.spared(on, stood);
     for (const s of all) { this.shadow(on, stood, s); }
     on.restore();
   }
-  figure(on: CanvasRenderingContext2D, stood: Stood, draw: Drawn): void {
+  // A shadow on the floor goes behind what stands there, and not up over it.
+  private spared(on: CanvasRenderingContext2D, { at: [ax, ay], put: [x, y], unit }: Stood): void {
+    const { reach } = LitFigure, [w, h] = [on.canvas.width, on.canvas.height];
+    on.beginPath(); on.rect(0, 0, w, h);
+    const within = [ax - reach, ay - reach, ax + reach, ay + reach] as const;
+    this.blocks.traced(on, [x - ax * unit, y - ay * unit, unit], within);
+    on.clip('evenodd');
+  }
+  figure(on: CanvasRenderingContext2D, stood: Stood, { draw, fires }: By): void {
     const { wide, feet } = LitFigure, { put: [x, y], unit, at } = stood;
     const side = Math.ceil(wide * unit), p = this.picture;
     // Its corner on a whole point of the canvas, so that they are as sharp as if drawn there.
@@ -60,14 +69,14 @@ export class LitFigure {
     LitFigure.cleared(p, side);
     draw(p, [fx + x - left, fy + y - top], unit);
     p.globalCompositeOperation = 'source-atop';
-    const near = this.near(stood), lit = Math.min(1, near.reduce((n, l) => n + l.strong, 0));
+    const near = this.near(stood, fires), lit = Math.min(1, near.reduce((n, l) => n + l.strong, 0));
     p.fillStyle = `rgba(16, 17, 30, ${Math.max(0, 0.16 + 0.24 * this.shaded(at) - 0.3 * lit)})`;
     p.fillRect(0, 0, side, side);
     for (const l of near) { LitFigure.warmed(p, l, unit); }
     on.drawImage(p.canvas, left - fx, top - fy);
   }
-  private near({ at, seconds }: Stood): Lit[] {
-    return this.light.at(at, this.fires, seconds).sort((a, b) => b.strong - a.strong);
+  private near({ at, seconds }: Stood, fires: readonly Effect[]): Lit[] {
+    return this.light.at(at, fires, seconds).sort((a, b) => b.strong - a.strong);
   }
   private static cleared(p: CanvasRenderingContext2D, side: number): void {
     if (p.canvas.width !== side) { [p.canvas.width, p.canvas.height] = [side, side]; }
