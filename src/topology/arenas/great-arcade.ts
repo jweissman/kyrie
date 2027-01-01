@@ -43,9 +43,9 @@ export class GreatArcade {
     }
     d.mark(round([mid - this.court, at], [4.2, 4.2], 48), { lies: 'grass', tone: 1, through: 0.05 });
     d.pool('court_pool', [mid + this.court, at], 8);
-    d.mark(round(middle, [far + 3.4, far + 3.4], 64), { lies: 'inlay', tone: 1, through: 0.5 });
+    d.mark(round(middle, [far + 3, far + 3], 96), { lies: 'path', through: 0.62 });
     d.mark(box(mid - 5.6, 0, 11.2, 69), { lies: 'slabs' });
-    d.mark(round(middle, [far + 2.6, far + 2.6], 64), { lies: 'slabs' });
+    d.mark(round(middle, [far + 1.6, far + 1.6], 96), { lies: 'slabs' });
     for (const side of [-1, 1]) {
       for (const [out, wide, tone] of [[2, 0.5, 1], [5.5, 0.3, 1]] as const) {
         for (const [from, to] of [[0, at - far], [at + far, 69]] as const) {
@@ -54,7 +54,7 @@ export class GreatArcade {
         }
       }
     }
-    d.mark(box(mid - 2, -5.6, 4, 9.6), { lies: 'carpet', tone: 0 });
+    d.mark(box(mid - 2, -7.1, 4, 11.1), { lies: 'carpet', tone: 0 });
     d.mark(round(middle, [11.2, 11.2], 64), { lies: 'inlay', tone: 2, through: 0.7 });
     d.star(middle, 9);
   }
