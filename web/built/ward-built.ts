@@ -1,3 +1,4 @@
+import { Extent } from './extent';
 import type { StructureMass } from 'kyr-cartographer';
 import type { Faces } from './built-mesh';
 import { BuiltRoofs } from './built-roofs';
@@ -18,7 +19,7 @@ export class WardBuilt<Mesh extends Faces> {
   // storeys: which floor each is, and how high that lies, the lowest first. mesh: who takes its faces.
   constructor(all: readonly StructureMass[], storeys: readonly Storey[], readonly mesh: Mesh) {
     this.masses = all.map(m => WardBuilt.built(m));
-    const order = all.map((m, i) => ({ i, last: Math.max(...m.outline.map(p => p[1])) }))
+    const order = all.map((m, i) => ({ i, last: Extent.of(m.outline.map(p => p[1]))[1] }))
       .sort((a, b) => a.last - b.last);
     this.parts = storeys.flatMap(({ up, floor }, storey) => order.flatMap(({ i }) => {
       const first = this.mesh.faces, from = storey ? up : -Infinity;
@@ -59,7 +60,7 @@ export class WardBuilt<Mesh extends Faces> {
     const { outline, roof, walls } = mass, [x, y] = Flat.middle(outline);
     if (roof !== 'gable' && roof !== 'hip' || walls === 'ashlar' && own % 3) { return []; }
     const { across: [a, b] } = BuiltRoofs.ridge(mass), along = outline.map(p => p[0] * b - p[1] * a);
-    const long = (Math.max(...along) - Math.min(...along)) / 2 - 1.1, side = own % 2 ? 1 : -1;
+    const [from, to] = Extent.of(along), long = (to - from) / 2 - 1.1, side = own % 2 ? 1 : -1;
     const at = [side, ...long > 3.5 && own % 5 ? [-side] : []];
     return at.map(s => [x + b * long * s + a * 0.5, y - a * long * s + b * 0.5] as const);
   }
