@@ -467,6 +467,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A net of light on the bed of the water** (OR-14215), blue from the sky and amber from a fire; whoever wades breaks it. And what each part of the
   hall costs to draw is kept in one ledger, shown under F.
 - **"Rats in the hall" stands behind the sword** (OR-14056), among the arenas: the survival game is begun from the title, and Escape comes back.
+- **The floor below is seen past the edge of the floor one stands on** (DR-703), dim, and only the rooms that have been stood in and the one at the
+  stair's foot.
+- **The water throws its net of light up** on its rim, on the pillars near it and on whoever stands at its edge, and under the great tree the light
+  comes through the leaves in spots that the wind moves (OR-14215).
+- **Whoever gives an aim warns any company that its fight is beyond them** (OR-14049, DR-707), and once; it had been said only to one who came alone.
+- **A prince's purse is never said as a number** (OR-14232), where coin is paid, got or traded.
 
 ## Next to land
 
