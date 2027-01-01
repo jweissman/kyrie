@@ -89,9 +89,12 @@ export class ThrownLight {
     gl.blendFunc(gl.DST_COLOR, gl.ONE);
     for (const [all, sky] of [[up, ThrownLight.water], [down, ThrownLight.leaves]] as const) {
       if (!all.long) { continue; }
+      // What comes from above falls on whatever stands there too.
+      if (all === down) { gl.disable(gl.DEPTH_TEST); }
       card.use(thrown, { onto, how, sky }, { net, field }, standing);
       card.again(all);
     }
+    gl.enable(gl.DEPTH_TEST);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
   }
 }

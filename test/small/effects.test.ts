@@ -94,6 +94,10 @@ describe('What stands in the way of a light, or of an eye', () => {
     const round = blocks.around([10, 10], 8, 20);
     expect([...round].map(n => Math.round(n * 10) / 10)).toEqual([3, 20, 20, 20, 20, 20, 20, 20]);
   });
+  it('sprawls where it goes along the floor and not up, as roots do, and a pillar does not', () => {
+    const roots = Blocks.of([{ what: 'thing', at: [14, 20], high: 2, outline: [[4, 5], [24, 5], [24, 20], [4, 20]] }]);
+    expect([blocks.all[0]!.sprawls, roots.all[0]!.sprawls]).toEqual([undefined, true]);
+  });
   it('puts whoever is behind it out of the fire\'s light, which wavers slowly where it falls and never flashes', () => {
     const light = new FireLight(blocks), lit = (at: Point, s: number) => light.at(at, [fire], s)[0]?.strong ?? 0;
     let [least, greatest] = [1, 0];

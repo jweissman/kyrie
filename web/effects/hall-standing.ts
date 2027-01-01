@@ -5,6 +5,7 @@ import type { Cell } from './effect-plan';
 import type { Point } from './effect-types';
 import type { Placed } from './figure-sheet';
 import { GlCard, type Kept } from './gl-card';
+import type { HallFloor } from './hall-floor';
 import type { Ready } from './hall-making';
 import type { HallMarks } from './hall-marks';
 import { picture } from './hall-shader';
@@ -16,8 +17,8 @@ import { PoolView } from './pool-view';
 // What there is besides the frame: who draws things, the water and the flames; the flames in view; and the mist, drawn
 // small, where there is any.
 interface With {
-  things: HallThings; pools: PoolView; effects: EffectPainter; flames: readonly Cell[]; mist?: WebGLTexture;
-  has: Ready;
+  floor: HallFloor; things: HallThings; pools: PoolView; effects: EffectPainter; flames: readonly Cell[];
+  mist?: WebGLTexture; has: Ready;
 }
 
 // All that is on an arena's floor, once that is drawn and lit, in the order that the eye has it (OR-14180).
@@ -43,6 +44,7 @@ export class HallStanding {
     this.pools(frame, hall, people, by);
     clock.at('mist');
     if (by.mist) { this.misted(hall, by.mist); }
+    by.floor.hides(hall);
     clock.at('marks');
     marks.rings(frame.rings.filter(r => !r.through), view, { points, deep: deeps.marks });
     if (frame.swing) { marks.swept(frame.swing, view, { round: ArenaBlows, deep: deeps.marks }); }
