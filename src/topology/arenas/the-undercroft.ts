@@ -51,6 +51,7 @@ export class TheUndercroft {
   private static stands(d: ArenaDraft): void {
     for (const x of [39, 75]) { for (const y of [28, 58]) { d.thing('greatfire', [x, y], { size: [2, 2] }); } }
     for (const [x, y] of [[13, 43], [102, 43], [57, 14], [57, 73]] as const) { d.thing('brazier', [x, y]); }
+    for (const x of [51, 63, 75, 87]) { for (const y of [36, 51]) { d.thing('brazier', [x, y]); } }
     for (const x of [41, 42, 43, 50, 51, 52]) { d.thing('barrel', [x, 4], { room: 'casks' }); }
     for (const x of [64, 68, 72]) { d.thing('tomb', [x, 5], { size: [2, 1], room: 'bones' }); }
     d.thing('table', [45, 80], { size: [4, 2], room: 'old_guardroom' });
