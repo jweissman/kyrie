@@ -16,7 +16,8 @@ export class ArenaBelow {
   private readonly below?: Below;
   constructor(private readonly arena: Arena, private readonly been: ReadonlySet<string>,
     private readonly how: { painter: ArenaPainter; wake(): void }) {
-    if (arena.below) { this.below = arena.below; }
+    // Told in an older way than this page knows, as where its pictures are older than it is, it is as good as lost.
+    if (arena.below?.box) { this.below = arena.below; }
   }
   // An arena that has lost its picture of it is shown without.
   async ready(): Promise<void> {
