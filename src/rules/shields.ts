@@ -1,8 +1,8 @@
-import type { EffectContext } from './effect-context';
-import { Effects } from './effects';
-import type { Bearing } from './item-catalog';
-import type { Fighter } from './model';
-import { Fighting, type AttackRoll, type Combatant } from './rules/fighting';
+import type { EffectContext } from '../effect-context';
+import { Effects } from '../effects';
+import type { Bearing } from '../item-catalog';
+import type { Fighter } from '../model';
+import { Fighting, type AttackRoll, type Combatant } from './fighting';
 
 // What a blow does to what it strikes, and to the shield that turned it (OR-14307).
 //
