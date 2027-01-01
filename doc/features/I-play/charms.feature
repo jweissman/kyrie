@@ -46,3 +46,11 @@ Feature: Charms with identities and properties of their own, fitted or not
     How: no modifier yet multiplies harm by its kind against a trait, nor reads the world's daylight in a fight;
       add a damage multiplier by type and target trait, gated by the fight's light (dark()), and set it on the Wick
     When: M22-beta, Instruments
+
+  @OR-14193 @P3 @requirement
+  Scenario: A mystic sets a stone going about the head, and it changes every slot at once
+    Wanted: "equip Power stones around their head (a specialized mode of equipping a charm that only the mystic and certain monks can do
+      which amplifies all modes at once?)" | the owner, 31 December (asks/2026-12-31-one-figure-looked-at-closely.md; DR-698)
+    How: a second way of wearing the same charm, allowed by a skill and not by a name; one stone at first and more with the levels.
+      Acceptance: the stone changes one slot for a mage and four for a mystic; the sheet says which, and why it cannot be for the others;
+      the figure shows the stones going round

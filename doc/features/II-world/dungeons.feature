@@ -1714,3 +1714,21 @@ Feature: Dungeons and sites
       but its values
     Status: open (31 Dec)
     When: M22-gamma, Game and World, after OR-14149
+
+  @OR-14191 @P2 @requirement
+  Scenario: One figure is looked at closely on a page of its own, in whatever it wears and however it moves
+    Wanted: "a full-page MWE for reviewing a single character model, ie be able to swap their gear at least and see their movements" | the
+      owner, 31 December (asks/2026-12-31-one-figure-looked-at-closely.md; DR-697)
+    How: a view of the arenas at `/arenas/figure`, drawn by the hall's own figure. Keys and a short list choose the calling, the thing in
+      each place of the sheet, and the movement; the figure turns, goes near and far, and goes slowly or stands at any moment of a step.
+      Acceptance: all ten callings; a thing put on is seen on the page and in the hall from the one drawing; eight ways of facing side by
+      side; the outline alone; the size it is played at beside the large one; it works with no WebGL
+
+  @OR-14192 @P2 @requirement
+  Scenario: A body of a few joints wears each calling's clothes and is known by its outline
+    Wanted: "find a simple anatomy that's workable and start a deeper stage of design. But mostly the thing would be clothing and gear and
+      working out presentations for each of the classes" | the owner, 31 December (asks/2026-12-31-one-figure-looked-at-closely.md; DR-697)
+    How: joints in space put on the floor's own slant; movements as angles over time: to stand, walk, run, strike, cast, be hurt, fall and
+      take up; clothing as layers hung on the joints, told by values and no code to a garment. Acceptance: the mage, the warrior and the
+      mystic first; of the ten outlines in black at the size played, somebody who was not told names eight; an arm never goes through the
+      chest in any of the eight facings; a hall with twenty of them keeps its frames

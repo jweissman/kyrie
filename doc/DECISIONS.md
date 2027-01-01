@@ -5952,3 +5952,70 @@ Trade-off: most who play will never find them, and that is their worth. They are
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-secrets-of-the-throne-room.md). Adds to: DR-234, DR-538, DR-691, DR-693. Rows:
 OR-14190, OR-14149, OR-14181.
+
+### DR-697 · A figure is a whole person, looked at closely, and is made small only when it is drawn · 2026-12-31 · active
+
+The owner, 31 December: "a full-page MWE for reviewing a single character model … swap their gear at least and see their movements";
+"we're going to leave a lot on the table if we continue thinking of them as "small"". The lead's calls, which can be taken back:
+
+- **One page, and no second engine.** It is a view of the arenas (DR-692): one figure, large, on a floor under the hall's own light. What
+  draws it there draws it in the hall, so that a cloak mended on the page is mended in play.
+- **The body is a few joints in space:** hips, chest, neck and head; shoulder, elbow and hand; thigh, knee and foot. A movement is the
+  angles of the joints over time. Nothing is drawn for one facing by hand.
+- **Clothing hangs on the joints,** in layers: what is next the skin, the coat or robe, the armour, the belt, the cloak, what is on the
+  head, what is in the hands and what goes about them. A heavy thing follows a little late.
+- **What they wear is the game's own.** The page puts on things of the catalogue, in the places of the sheet. What has no drawing says so.
+- **Each calling is told by its outline first,** filled with black and as small as it is played; then by how it stands; and only then by
+  its colours.
+- **Drawn once and kept.** A figure's pictures are made for what it wears and are then only laid down, so that a closer drawing costs the
+  hall nothing in a frame.
+
+Trade-off: a body of joints is stiffer at first than a picture made by hand, and every calling gains by each joint mended.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-one-figure-looked-at-closely.md). Adds to: DR-692, DR-688. Rows: OR-14191, OR-14192.
+
+### DR-698 · The mystic is the most terrible to fight, and wears their stones about the head · 2026-12-31 · active
+
+The owner, 31 December: "we should be able to equip Power stones around their head (a specialized mode of equipping a charm that only the
+mystic and certain monks can do which amplifies all modes at once?)"; "psionic should easily be the nastiest specimen we can imagine
+combat wise". The lead's calls, which can be taken back:
+
+- **A stone is a charm, worn another way.** In the hand or about the neck it is an ordinary charm, and changes the one slot it is given
+  to. Set going about the head it changes all four, each in that slot's own manner.
+- **It is a skill of theirs,** the mystic's and that of the monks whose discipline is the mind. The others may carry the same stone as a
+  charm, so that no find is dead in the hand.
+- **The stones are seen.** They go round the head slowly at rest, hold still when the mystic does, and close in before a blow. That is the
+  warning a foe is given, and the figure's outline.
+- **Their arts go to the mind and pass by armour.** A lance kills outright whoever fails against it, and whoever holds is badly hurt all the
+  same. A wave of madness over a room turns foes on one another. An aura puts out life about them.
+- **The aura does not spare the mystic.** It takes from them while it stands, and from their friends. The strongest thing in the game to
+  have beside one is also the worst to stand beside.
+- **Told as dread** (DR-589). A head burst by a thought is as final as was asked, and is told by the silence, the helm that rings on the
+  floor, the light gone. The page does not dwell on the wound.
+- **What cannot be reached has no mind:** the made, the mindless dead, a shut door. That is where the others are wanted.
+
+Trade-off: foes that save or die make short fights. The price is in the aura, in few castings, and in foes that have mystics of their own.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-one-figure-looked-at-closely.md). Adds to: DR-683, DR-696, DR-629. Rows: OR-14193, OR-14194.
+
+### DR-699 · The mathematician has no power of their own, and every impossible thing they do can be written out · 2026-12-31 · active
+
+The owner, 31 December: their tricks "should outclass just about everyone and seem "impossible" except they're largely just
+using/chaining effects and metamagic in unusual ways (contingency+blink+echo+time step to create ten temporal clones and all of them fire
+an energy weapon for 10x radiant damage etc)". The lead's calls, which can be taken back:
+
+- **There is no spell named for a trick.** A trick is a chain of effects that others have, each by the rules, and the rules do the rest.
+  If the chain of the ten selves is not worth ten shots, the fault is in the rules and is mended there.
+- **So effects must compose.** One waits on another, one is done again by an echo, one is done in time that is not counted. They are values
+  that go into one another, and no list of permitted pairs is kept.
+- **It is set out beforehand.** The mathematician's work is in the quiet before, when a chain is laid and its condition named. In the fight
+  it is one press.
+- **The proof can be read.** What was done is written out line by line for whoever asks, each step with the effect it was. A player may take
+  the lines and make their own.
+- **The price is the sum of its steps,** in castings and in the time to lay it, and a chain that is broken stops at the break.
+- **The same chain is open to a foe,** and to any mage who finds it out. The mathematician only does it sooner and longer.
+
+Trade-off: chains nobody foresaw will be found, and some will be too strong. That is the calling's whole delight. What is bounded is how
+many steps a chain may have, and never which.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-one-figure-looked-at-closely.md). Adds to: DR-683, DR-696. Rows: OR-14195.

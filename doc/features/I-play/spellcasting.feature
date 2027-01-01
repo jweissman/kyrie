@@ -1514,3 +1514,20 @@ Feature: Spellcasting
     How: a property of the ability in data/catalog for each kind of question asked, the names left out one kind at a time
     Status: open (29 Dec)
     When: M22-gamma, Game
+
+  @OR-14194 @P3 @requirement
+  Scenario: The mystic's arts reach the mind past any armour, and the aura does not spare the one who bears it
+    Wanted: "psionic should easily be the nastiest specimen we can imagine combat wise. Area attacks that cause insanity; psychic lances that
+      detonate heads (or boil their brains if they make the save); antilife auras that don't exclude them" | the owner, 31 December
+      (asks/2026-12-31-one-figure-looked-at-closely.md; DR-698)
+    How: three arts, in the survival game's slots first: the lance, the wave of madness, the aura that puts out life. Acceptance: who fails
+      against the lance is dead, and who holds is hurt; foes in the wave strike one another by the fight's own rules; the aura takes from
+      the mystic and their friends each round; the mindless are untouched and the page says so; told by DR-589
+
+  @OR-14195 @P3 @requirement
+  Scenario: The mathematician's impossible things are chains of common effects, and each can be read line by line
+    Wanted: "using/chaining effects and metamagic in unusual ways (contingency+blink+echo+time step to create ten temporal clones and all of
+      them fire an energy weapon for 10x radiant damage etc)" | the owner, 31 December (asks/2026-12-31-one-figure-looked-at-closely.md; DR-699)
+    How: effects that take effects: one that waits, one that repeats, one that is done in uncounted time. Acceptance: the ten selves come of
+      four common effects with no code of their own, and ten shots are resolved as ten; the chain is written out with a line to a step;
+      a step taken away makes the lesser thing that is left and no error; a mage given the same four can do it
