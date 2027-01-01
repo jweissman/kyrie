@@ -37,19 +37,20 @@ export class Terrain {
   static lay(sheet: Sheet, name: Exclude<StructureLand, 'under'>, [rgb, solid]: readonly [Float32Array, Float32Array]): void {
     const terrain = new Terrain(sheet, name, rgb), { wide, tall, unit } = sheet, { night } = this;
     const wides: Wides = { great: terrain.wide(11, 1), mid: terrain.wide(3.4, 2), bend: terrain.wide(6, 3) };
-    const trod = new Coarse(terrain.trodden(), unit / 4, wide), over = terrain.scattered();
+    const trod = new Coarse(terrain.trodden(), unit / 4, wide), over = terrain.scattered(solid);
+    const [ox, oy] = [(over.from.left - sheet.from.left) * unit, (over.from.top - sheet.from.top) * unit];
     const fine = sheet.stoneGrain(1 / 5, 31), row = sheet.row();
     for (let y = 0, s = 0; y < tall; y++) {
       wides.great.read(y); wides.mid.read(y); wides.bend.read(y); trod.read(y); sheet.grain(fine, y, row);
       for (let x = 0; x < wide; x++, s++) {
         if (!solid[s]) { continue; }
         terrain.point(s * 3, [x, y], wides);
-        const tone = 0.93 + 0.14 * row[x]!, much = over.paint[s * 4 + 3]!;
+        const o = ((y - oy) * over.wide + x - ox) * 4, tone = 0.93 + 0.14 * row[x]!, much = over.paint[o + 3]!;
         const rubbed = trod.row[x]! - 0.45 + (wides.mid.row[x]! - 0.5) * 0.7 + (row[x]! - 0.5) * 0.2;
         const worn = Math.min(0.8, Math.max(0, rubbed * 3));
         for (let i = 0, p = s * 3; i < 3; i++, p++) {
           const ground = rgb[p]! + (this.earth[i]! * (0.86 + 0.3 * wides.great.row[x]!) - rgb[p]!) * worn;
-          rgb[p] = (ground + (over.paint[s * 4 + i]! - ground) * much * (1 - worn * 0.75)) * tone * night[i]!;
+          rgb[p] = (ground + (over.paint[o + i]! - ground) * much * (1 - worn * 0.75)) * tone * night[i]!;
         }
       }
     }
@@ -109,11 +110,14 @@ export class Terrain {
     rgb[p + 2] = rgb[p + 2]! + 34 * glow + 6 * about;
   }
   // The small things on it, square by square, each by chances of its own: on a small picture fewer of them, and larger.
-  private scattered(): Brush {
-    const { sheet, look, sheet: { unit, from: { left, top, across, down } } } = this, on = sheet.brush();
+  // solid: where the land is seen; on a square that is not by any of that there is nothing to scatter.
+  private scattered(solid: Float32Array): Brush {
+    const { sheet, look, sheet: { unit, from: { left, top, across, down } } } = this, seen = this.by(solid);
+    const [l, t, r, f] = this.within(seen), on = new Brush((r - l) * unit, (f - t) * unit, { unit, left: l, top: t });
     const few = Math.min(1, unit / 30), large = Math.min(1.7, Math.max(1, 20 / unit));
     for (let y = top - 1; y <= top + down; y++) {
       for (let x = left - 1; x <= left + across; x++) {
+        if (!seen[(y - top + 1) * (across + 2) + x - left + 1]) { continue; }
         const dice = new Dice(x * 7919 + y * 104729 + 13), long = this.long(x + 0.5, y + 0.5);
         const thick = (0.4 + 1.2 * dice.next()) * long;
         for (let n = look.tufts * thick * few + dice.next(); n >= 1; n--) {
@@ -125,6 +129,32 @@ export class Terrain {
       }
     }
     return on;
+  }
+  // Which squares have any land on them or beside them, from one before the first of a row to one past the last.
+  private by(solid: Float32Array): Uint8Array {
+    const { unit, wide, tall, from: { across, down } } = this.sheet, row = across + 2;
+    const out = new Uint8Array(row * (down + 2));
+    for (let y = 0; y < tall; y++) {
+      for (let x = 0, s = y * wide, n = (Math.floor(y / unit) + 1) * row + 1; x < wide; x++, s++) {
+        if (!solid[s]) { continue; }
+        const at = n + Math.floor(x / unit);
+        if (out[at]! & 2) { continue; }
+        out[at] = 3;
+        for (const over of [-row, 0, row]) { for (let i = -1; i < 2; i++) { out[at + over + i]! |= 1; } }
+      }
+    }
+    return out;
+  }
+  // The least box that all of those with land on them are in, in squares.
+  private within(seen: Uint8Array): readonly [left: number, top: number, right: number, foot: number] {
+    const { left, top, across } = this.sheet.from;
+    let [l, t, r, f] = [Infinity, Infinity, -Infinity, -Infinity];
+    for (let s = 0; s < seen.length; s++) {
+      if (!(seen[s]! & 2)) { continue; }
+      const x = left + s % (across + 2) - 1, y = top + Math.floor(s / (across + 2)) - 1;
+      l = Math.min(l, x); t = Math.min(t, y); r = Math.max(r, x + 1); f = Math.max(f, y + 1);
+    }
+    return l === Infinity ? [left, top, left, top] : [l, t, r, f];
   }
   // How long the grass is there, and how thick: three times as thick by the wall of a court, where nobody walks.
   private long(x: number, y: number): number {

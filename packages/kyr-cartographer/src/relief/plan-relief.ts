@@ -70,7 +70,8 @@ export class PlanRelief {
     const [left, top, across, down] = part
       ? [part[0] - about, part[1] - about, part[2] + 2 * about, part[3] + 2 * about] : all;
     this.sheet = new Sheet(plan, unit, { left, top, across, down },
-      { corner: plan.shapes?.framed ? plan.from : [all[0], all[1]], ...close && { close }, ...cold && { cold } });
+      { corner: plan.shapes?.framed ? plan.from : [all[0], all[1]], ...close && { close }, ...cold && { cold },
+        ...part && { part } });
     if (part) { this.part = part; }
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
