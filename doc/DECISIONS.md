@@ -6850,3 +6850,39 @@ The owner, 1 January: "Deepen architectural composition and verticality"; and of
 Trade-off: fewer new places for a while, and deeper ones.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-two-goals-and-thirty-levels.md). Adds to: DR-721, DR-723, DR-734, DR-736. Rows: OR-14372 to OR-14374.
+
+### DR-739 · All that is done in a fight is one sentence of seven parts, and a source can be sent like any load; the ranger is the exercise for it · 2027-01-01 · active
+The owner, 1 January: "_really_ start layout out a much broader combat algebra"; "tiny boxes that become turrets, which themselves could shoot _ray of frost_"; "Auras should be very powerful and variable"; "use the ranger as a design
+exercise for projectiles". The lead's calls, which can be taken back:
+
+- **When, source, carrier, way, load, whom, leaves** ([the algebra, mapped](design/2027-01-01-the-algebra-mapped.md)). A new word in one of these is good for everything that is there already.
+- **A load can be a source, and a source has a sentence of its own.** Turrets, mines, likenesses and servants are one rule. A source shares its maker's force, and does not make another, to begin with.
+- **An aura is strong and costs something.** Push, pull and lay bare come first. The simplest reaction is thorns.
+- **The ranger comes before the mystic.** An arrow has a head, a shaft and feathers; the shot is fast and straight, and the volley goes up in an arc and is seen by its shadows.
+
+Trade-off: the map is far larger than what will be built this month; it says which word comes next, and is no promise of every cell.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-ranger-and-a-broader-algebra.md). Adds to: DR-726, DR-727, DR-737. Rows: OR-14375, OR-14376, OR-14377, OR-14381.
+
+### DR-740 · Whatever makes a difference in the hall is shown: as it happens, on the card or on the sheet · 2027-01-01 · active
+The owner, 1 January: "if it makes a difference in the game it should be reflected in the UI would be a good baseline principle of transparency". The lead's calls, which can be taken back:
+
+- **Three places, and no more:** in the hall as it happens, on the card where it is chosen, and on a sheet that is opened when the run is stopped. The hall itself gets no new words or meters.
+- **The sheet shows a build as its sentences,** a charm upon the part it changes, and a thread from whatever makes a thing to whatever uses it; under each slot is its work of the last minute, from the record of blows.
+- **A word of the rules without a picture, a name and a place on the sheet fails a spec.**
+
+Trade-off: a rule costs more to add, since it has to be drawn.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-ranger-and-a-broader-algebra.md). Adds to: DR-714, DR-727. Row: OR-14378.
+
+### DR-741 · A signature is a spell of the second or third level that grows as one chooses; greater spells are let go by the same key, held · 2027-01-01 · active
+The owner, 1 January: "use lvl 2/3 spells as signatures and build them up in different ways; but then let you drop higher-level spells as you level up (as mage/priest anyway, although bard should cast spells too)". The lead's calls,
+which can be taken back:
+
+- **A signature is kept from the fifth level on,** and grows by choices that exclude one another.
+- **The meter fills a second ring.** Tapped, the key gives the signature; held, with the second ring full, the greatest spell one has. No key is added.
+- **Great spells come at the levels the books give them,** to mages, priests and bards, each from their own list. Each changes the floor for a while.
+
+"Drop" is read as let go upon them. Trade-off: a great spell that is an event is dear to draw, and two come first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-ranger-and-a-broader-algebra.md). Adds to: DR-726, DR-737. Row: OR-14379.

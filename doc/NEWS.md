@@ -590,6 +590,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - The Salt Quay is walked in a life: behind the title's sword, L and "Dun Rierdan". One speaks with Ebba over the quay, and goes by the lane to the draper's page and back.
 - A web is ropes that sag and bind; whoever burns trails flames and passes them on. Three builds of a mage can be tried at the fifteenth level
   (scripts/survival/hall-late.ts plays --build=fire, shield or many).
+- The algebra of combat is mapped (doc/design/2027-01-01-the-algebra-mapped.md): one sentence of seven parts, in which a thing set down can act by itself;
+  the ranger comes next after the warrior; and whatever makes a difference is shown.
 
 ## Next to land
 

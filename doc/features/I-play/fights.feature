@@ -2522,6 +2522,54 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Instruments
 
+  @OR-14375 @P1 @requirement
+  Scenario: A ranger goes down into the hall, with a shot, a volley and arrows that are made better by craft and by magic
+    Wanted: "use the ranger as a design exercise for projectiles" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-739)
+    How: the shot is very fast and direct; the volley goes up in an arc, three arrows and then more, and is told by its shadows; heads by craft, shafts by substance.
+      Acceptance: nock, draw, loose and follow-through are seen; arrows stay where they stuck; every substance does a thing of its own; the ranger's hand cannot be exchanged with the mage's
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14376 @P1 @requirement
+  Scenario: What is set down in the hall can act by itself: caltrops, a mine, and a box that opens into a turret
+    Wanted: "your primary attack could be dropping caltrop or mines, or even tiny boxes that become turrets" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-739)
+    How: one rule for every source: it has a sentence of its own, shares its maker's force, and there are only so many.
+      Acceptance: a turret shoots any spell that a slot can hold, with its charms; seeded runs end; each of the three can be a primary
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14377 @P1 @requirement
+  Scenario: An aura changes how near one wants to be
+    Wanted: "Auras should be very powerful and variable -- pushing, pulling, dealing damage, imparting elemental or magical weaknesses" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-739)
+    How: push, pull and lay bare first, each with its cost; then burn, slow and drink.
+      Acceptance: with an aura changed and all else alike, the nearest foe stands clearly nearer or farther off, and a hand that plays to it lives longer
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14378 @P1 @requirement
+  Scenario: Whatever makes a difference in the hall is shown, and a build is read on a sheet of its own
+    Wanted: "if it makes a difference in the game it should be reflected in the UI" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-740)
+    How: five lanes, a sentence in each, charms on the parts they change, threads from maker to user, and the last minute's work of each.
+      Acceptance: every word that the rules know has a picture, a name and a place, by a spec; the hall itself has no more on it than before; looked at, at 1280 and 390
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14379 @P1 @requirement
+  Scenario: A signature grows by choices, and a great spell is let go by the same key held
+    Wanted: "use lvl 2/3 spells as signatures and build them up in different ways; but then let you drop higher-level spells as you level up" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-741)
+    How: Fireball in three ways first; the meter's second ring; then two great spells, as Wall of Fire and Meteor Swarm.
+      Acceptance: the three Fireballs are told apart with their names covered; a great spell comes once or twice in five minutes, and the frames hold
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14381 @P2 @requirement
+  Scenario: Whoever strikes one who has thorns is struck
+    Wanted: "Reaction should include simple thorns" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-739)
+    How: a part of each blow goes back, by the rules' own harm; then spikes that fly off, and a step back.
+      Acceptance: the record shows the blow and its answer; it can be had by arms and by magic
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
