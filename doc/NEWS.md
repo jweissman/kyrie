@@ -478,6 +478,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Nobody is told of who is not there** (OR-14227, OR-14228): only somebody present who has met the company says that they will stay behind, and a
   stranger heard in the dark is told as heard, and never as looking for work. Both were found by blind plays.
 - **Of several with a trouble to tell, whoever has told the fewest speaks first** (OR-14164), and then the nearest.
+- **A dry lantern is said to be dry** (OR-14229), and oil or a light is sent for only to a shop that the company knows. **A guard that has been fed no
+  longer refuses the way** (OR-14230). **A list emptied by the last thing done closes, and whoever has just spoken can be answered from any page**
+  (OR-14231). The blind plays of this morning had stopped on the first and the last of these.
 
 ## Next to land
 
