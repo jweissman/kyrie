@@ -5,13 +5,18 @@ import type { ArenaGround } from './arena-ground';
 import { ArenaThings, type Thing } from './arena-things';
 import type { Arena } from './arena-types';
 
+// Two bodies one in the other: which way is out for the first, how deep it is, and from the middle of each to where
+// they meet.
+interface Met { n: Point; deep: number; arms: readonly [Point, Point] }
+
 // What is loose on a floor and may be struck (OR-14145): each a body of its own weight that flies, slides, turns,
 // knocks against walls and against others, is broken by harm, and comes to rest. Only what moves is gone through in a
-// tick, so that a hall full of barrels at rest costs nothing. Nothing of it is drawn here, and nothing is left to chance
-// but by the key's own draws, so that the same blows leave the same hall.
+// tick, so that a hall full of barrels at rest costs nothing. Nothing of it is drawn here, and nothing is left to
+// chance but by the key's own draws, so that the same blows leave the same hall.
 export class ArenaLoose {
   // How fast a blow sends one pound, in squares a tick, falling with the root of its weight; the fastest anything goes;
-  // what is left of its pace after a tick on the floor, and of that into a wall when it comes off it; and how fast it falls.
+  // what is left of its pace after a tick on the floor, and of that into a wall when it comes off it; and how fast it
+  // falls.
   private static readonly sends = 2.6;
   private static readonly most = 0.55;
   private static readonly drag = 0.85;
@@ -30,7 +35,8 @@ export class ArenaLoose {
   private out(at: [number, number], wide: number): [number, number] {
     let [x, y] = at;
     for (const t of this.all) {
-      if (t.piece !== undefined || t.up > 0.5 || Math.abs(t.at[0] - x) > 3.5 || Math.abs(t.at[1] - y) > 3.5) { continue; }
+      if (t.piece !== undefined || t.up > 0.5) { continue; }
+      if (Math.abs(t.at[0] - x) > 3.5 || Math.abs(t.at[1] - y) > 3.5) { continue; }
       for (const [fx, fy] of ArenaThings.feet(t)) {
         const far = Math.hypot(x - fx, y - fy), want = wide + t.round;
         if (far >= want) { continue; }
@@ -147,8 +153,8 @@ export class ArenaLoose {
     }
   }
   // How deep one lies in another, and which way is out.
-  private met(t: Thing, o: Thing): { n: Point; deep: number; arms: readonly [Point, Point] } | undefined {
-    let out: { n: Point; deep: number; arms: readonly [Point, Point] } | undefined;
+  private met(t: Thing, o: Thing): Met | undefined {
+    let out: Met | undefined;
     const theirs = ArenaThings.feet(o), want = t.round + o.round;
     for (const [x, y] of ArenaThings.feet(t)) {
       for (const [ox, oy] of theirs) {
@@ -160,8 +166,9 @@ export class ArenaLoose {
     }
     return out;
   }
-  private shared(t: Thing, o: Thing, { n: [nx, ny], deep, arms }: { n: Point; deep: number; arms: readonly [Point, Point] }): void {
-    const mine = o.weight / (t.weight + o.weight), into = (t.going[0] - o.going[0]) * nx + (t.going[1] - o.going[1]) * ny;
+  private shared(t: Thing, o: Thing, { n: [nx, ny], deep, arms }: Met): void {
+    const mine = o.weight / (t.weight + o.weight);
+    const into = (t.going[0] - o.going[0]) * nx + (t.going[1] - o.going[1]) * ny;
     t.at = [t.at[0] + nx * deep * mine, t.at[1] + ny * deep * mine];
     if (deep * (1 - mine) > 0.002) {
       o.at = [o.at[0] - nx * deep * (1 - mine), o.at[1] - ny * deep * (1 - mine)];

@@ -44,9 +44,10 @@ export class ArenaPage {
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })));
     page.append(frame, this.choice, this.card, away);
     this.view = new ArenaView(frame, this.moved.bind(this),
-      [...given.painters ?? [], () => new ArenaPlain(given.layers)]);
+      [...given.painters ?? [], ArenaPlain.of.bind(ArenaPlain, given.layers)]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
-      walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this), use: this.use.bind(this) });
+      walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
+      use: this.use.bind(this) });
     window.addEventListener('keydown', this.keyed.bind(this));
     // A site built without its pictures has none to show, and says so.
     if (arenas[0]) { void this.show(arenas[0]); } else { this.say('No arena has been drawn here.', []); }
@@ -148,7 +149,13 @@ export class ArenaPage {
     if (play.to(at)) { this.go(); }
   }
   private strike(): void { if (!this.passing) { this.play?.strike(); this.view.wake(); } }
-  private use(): void { const at = this.play?.faced; if (at && !this.passing) { this.byKeys = true; this.beside(); this.does(at); } }
+  private use(): void {
+    const at = this.play?.faced;
+    if (!at || this.passing) { return; }
+    this.byKeys = true;
+    this.beside();
+    this.does(at);
+  }
   // The act a thing is for is named and handed out, and never done here.
   private does(at: Standing): void {
     const act = ArenaUses.of(at, this.shown!, this.arenas)?.act;

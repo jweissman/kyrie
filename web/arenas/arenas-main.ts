@@ -15,11 +15,12 @@ class ArenasMain {
   // What is laid over an arena's picture, in this order (web/effects).
   private static layers(): ArenaLayer[] { return [new FireLayer()]; }
   // What a pressed thing comes to. Here each way is only gone through; a life would be told of it first (OR-14184).
-  private static does(page: ArenaPage, act: Act): void { void page.comes(act.to); }
+  private static page?: ArenaPage;
+  private static does(this: void, act: Act): void { void ArenasMain.page?.comes(act.to); }
   static start(): void {
     const { kyrieArenas = [], kyrieRules } = window as { kyrieArenas?: Arena[]; kyrieRules?: Rules };
-    const page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
-      layers: ArenasMain.layers(), acted: act => { ArenasMain.does(page, act); } });
+    ArenasMain.page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
+      layers: ArenasMain.layers(), acted: ArenasMain.does });
     window.focus();
   }
 }

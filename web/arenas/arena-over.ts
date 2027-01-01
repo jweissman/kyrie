@@ -4,15 +4,17 @@ import type { ArenaPainter, Tile } from './arena-painter';
 import { ArenaTiles } from './arena-tiles';
 import type { Arena } from './arena-types';
 
-interface Hung { beneath: readonly Point[]; layers: readonly { tiles: ArenaTiles; least: number }[]; part: number; under: boolean }
+interface Hung { beneath: readonly Point[]; layers: readonly { tiles: ArenaTiles; least: number }[]; part: number;
+  under: boolean }
 // How an arena is seen: its lens, the view's size, and the canvas's points to one of the page's.
 interface Seen { lens: ArenaLens; size: readonly [number, number]; points: number }
 
 // What hangs over the floor of an arena, as a great tree's crown does: drawn after all that is under it, and thinned
 // while somebody walks beneath it or it is pointed beneath. The nearer the eye a layer is, the less of it is left.
 export class ArenaOver {
-  // What is left of each layer with somebody under it, the lowest first: a faint net of boughs, and nearly no leaves. How
-  // long it takes to thin, in milliseconds; and how far out from under it somebody is before it closes again, in squares.
+  // What is left of each layer with somebody under it, the lowest first: a faint net of boughs, and nearly no leaves.
+  // How long it takes to thin, in milliseconds; and how far out from under it somebody is before it closes again, in
+  // squares.
   private static readonly least = [0.28, 0.07];
   private static readonly slow = 250;
   private static readonly slack = 0.8;

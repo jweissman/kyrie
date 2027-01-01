@@ -34,10 +34,12 @@ export class ArenaMarks {
     this.on.rect(0, 0, this.on.canvas.width, this.on.canvas.height);
     this.on.clip('evenodd');
   }
-  // A room by its line alone: a tint over so much of the floor only dulls it.
+  // A room by its line alone: a tint over so much of the floor only dulls it. The line is the thinner the further off
+  // it is seen, or a great thing's is louder than all else.
   outlined(at: Pointed, points: number): void {
     this.path(at, points);
-    Object.assign(this.on, { fillStyle: this.ink.glow, strokeStyle: this.ink.line, lineWidth: 2 * points, lineJoin: 'round' });
+    Object.assign(this.on, { fillStyle: this.ink.glow, strokeStyle: this.ink.line, 
+      lineWidth: Math.max(0.75, Math.min(2, this.lens.scale / 20)) * points, lineJoin: 'round' });
     if (at.what !== 'room') { this.on.fill('evenodd'); }
     this.on.stroke();
   }
@@ -58,7 +60,7 @@ export class ArenaMarks {
   // How far a blow goes round before whoever strikes: a band on the floor as far off as it reaches, laid down as it
   // goes and paling.
   swept(at: Point, points: number, { facing, swing }: { facing: number; swing: number }): void {
-    const { on, lens: { scale } } = this, [x, y] = this.lens.view(at), { reach, wide } = ArenaBlows, unit = scale * points;
+    const { on, lens } = this, [x, y] = lens.view(at), { reach, wide } = ArenaBlows, unit = lens.scale * points;
     const from = facing + wide, to = from - 2 * wide * Math.min(1, swing * 1.9);
     on.save();
     on.beginPath();

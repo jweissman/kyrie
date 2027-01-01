@@ -4,7 +4,8 @@ import type { ArenaView } from './arena-view';
 interface Finger { at: Point; id: number }
 // What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
 // that the picture has been moved by hand; a blow struck; and whatever is stood by put to its use.
-interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void; strike(): void; use(): void }
+interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void;
+  strike(): void; use(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
 // fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is; and whoever
