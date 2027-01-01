@@ -23,6 +23,8 @@ export class HallJets {
   // How long ago what is still in the air can have left a hand; and how often the floor is marked, both in seconds.
   private static readonly kept = BurningHands.times.runs + 0.1;
   private static readonly marks = 0.14;
+  // within: the play, whose ground tells whether nothing stands between two places that stops a flame.
+  constructor(private readonly within?: { readonly ground: { clear(from: Point, to: Point): boolean } }) {}
   clear(): void { this.all = []; }
   // level: of whoever plays; their flames are the greater for it.
   // you: where they are.
@@ -48,14 +50,25 @@ export class HallJets {
       // The rules say it thirty times a second, and it goes to that evenly.
       one.aim += HallJets.turn(one.to - one.aim) * (1 - Math.exp(-ms / 45));
       const { aim } = one, way: Point = [Math.cos(aim), Math.sin(aim)];
-      aimed.push({ t: since, hands: [HallJets.hand(at, aim, -1), HallJets.hand(at, aim, 1)], way });
+      const hands = [HallJets.hand(at, aim, -1), HallJets.hand(at, aim, 1)] as const;
+      aimed.push({ t: since, hands, way, ...this.stopped(at, way, far) });
       while (aimed[1] && aimed[1].t < since - kept) { aimed.shift(); }
       if (since > 0.4 && since < lasts + 0.2 && since - (burnt.at(-1)?.t ?? 0) > marks) {
-        const off = far * (0.55 + 0.42 * (burnt.length * 0.618 % 1));
+        const off = Math.min(far * (0.55 + 0.42 * (burnt.length * 0.618 % 1)), aimed.at(-1)?.open ?? Infinity);
         burnt.push({ at: [at[0] + way[0] * off, at[1] + way[1] * off], t: since });
       }
     }
     this.all = this.all.filter(one => one.since < BurningHands.over(one));
+  }
+  // How far from the hands the stone is that they are held toward, if it is near enough to stop what they send.
+  private stopped([x, y]: Point, way: Point, far: number): { open?: number } {
+    let [from, to] = [0, far * 1.4], off = to;
+    for (let i = 0; i < 7; i++, off = (from + to) / 2) {
+      const open = this.within?.ground.clear([x, y], [x + way[0] * off, y + way[1] * off]) ?? true;
+      if (open) { from = off; } else { to = off; }
+      if (from === to) { return {}; }
+    }
+    return { open: Math.max(0.15, from - 0.45) };
   }
   private static turn(by: number): number { return Math.atan2(Math.sin(by), Math.cos(by)); }
   // Where a hand is that is held out, of somebody who stands at a place and faces one way. side: -1 for the left.

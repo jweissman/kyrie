@@ -4,8 +4,9 @@ import { widths } from './jet-body';
 import type { Piece } from './piece';
 
 // Both hands at a moment of it: when, in seconds since they were first held out; where each is; and which way they were
-// held then, a length of one along the floor.
-export interface Aimed { t: number; hands: readonly [Held, Held]; way: Point }
+// held then, a length of one along the floor. open: how far it is from the hands to what stands that way, such as a
+// wall, where it is near.
+export interface Aimed { t: number; hands: readonly [Held, Held]; way: Point; open?: number }
 // Flames out of both hands (OR-14319, DR-717). aimed: the moments of it, the oldest first; far: how far they go; lasts:
 // for how long they are held; large: how great they are, one being the least; burnt: the places of the floor that they
 // have been over, and when; among: who stands there, and how wide.
@@ -38,7 +39,7 @@ export class BurningHands {
     const [a, b] = [aimed[i - 1]!, aimed[i]!], u = (t - a.t) / (b.t - a.t || 1);
     const [x, y] = this.mixed(a.way, b.way, u), off = Math.hypot(x, y) || 1;
     return { t, hands: [this.held(a.hands[0], b.hands[0], u), this.held(a.hands[1], b.hands[1], u)],
-      way: [x / off, y / off] };
+      way: [x / off, y / off], ...b.open === undefined ? {} : { open: (a.open ?? b.open) * (1 - u) + b.open * u } };
   }
   private static mixed([a, b]: Point, [c, d]: Point, u: number): Point { return [a + (c - a) * u, b + (d - b) * u]; }
   private static held(a: Held, b: Held, u: number): Held {
@@ -46,15 +47,17 @@ export class BurningHands {
   }
   // Where what left one of the hands so long ago is now. side: -1 for the left.
   private static place({ aimed, far }: Jets, t: number, { age, side }: { age: number; side: number }): Held {
-    const n = side < 0 ? 0 : 1, { hands, way: [x, y] } = this.when(aimed, t - age), out = this.out(age);
+    const n = side < 0 ? 0 : 1, { hands, way: [x, y], open = Infinity } = this.when(aimed, t - age);
+    const out = this.out(age);
     // They go with whoever runs as they send them out, as what is thrown by a runner does.
     const { up } = hands[n], at = this.mixed(hands[n].at, this.when(aimed, t).hands[n].at, this.carried);
     // They draw together, and then part a little.
-    const go = far * this.past * out, aside = side * (0.1 * Math.min(1, out * 4)
-      + 0.62 * (far / this.usual) ** 1.7 * out ** 1.5);
+    const all = far * this.past * out, go = Math.min(all, open), more = all - go;
+    // What a wall stops spreads along it and climbs.
+    const aside = side * (0.1 * Math.min(1, out * 4) + 0.62 * (far / this.usual) ** 1.7 * out ** 1.5 + 0.5 * more);
     // Down to the floor by the middle of its way, and up again as it slows and rolls.
     return { at: [at[0] + x * go - y * aside, at[1] + y * go + x * aside],
-      up: up + (0.34 - up) * F.soft(out / 0.6) + 0.75 * F.soft((out - 0.68) / 0.32) ** 1.5 };
+      up: up + (0.34 - up) * F.soft(out / 0.6) + 0.75 * F.soft((out - 0.68) / 0.32) ** 1.5 + 0.3 * more };
   }
   static at(one: Jets, t: number): Shown {
     const { gathers } = this.times, { aimed, lasts } = one;
@@ -78,11 +81,21 @@ export class BurningHands {
     return F.ball(`${key}/palm/${side}`, hands[side < 0 ? 0 : 1], { R: 0.05 + 0.1 * part, long: 0.16, way: [0, 1],
       flow: t * 5, heat: 0.7 + 0.5 * part, strong: part * off });
   }
+  // How old the last of a stream is that is still seen: what a wall has stopped is soon spent there, and no longer one
+  // with what goes by the wall since.
+  private static whole({ aimed, far }: Jets, t: number, last: number): number {
+    for (let age = 0, before = 0; age < last; age += 0.01) {
+      const all = far * this.past * this.out(age), go = Math.min(all, this.when(aimed, t - age).open ?? Infinity);
+      if (all - go > 0.55 || Math.abs(go - before) > 0.14 * far) { return age; }
+      before = go;
+    }
+    return last;
+  }
   // One stream, in lengths by rows of the floor, so that whoever stands in it has some of it before them.
   private static jet(one: Jets, t: number, side: number): Piece[] {
     const { times: { gathers, runs }, nodes } = this, { key, lasts, far, large } = one, since = t - gathers;
     // Let go, they stay at the hands and fail from the far end back.
-    const last = Math.min(since, runs) * (1 - F.soft((t - lasts) / 0.34));
+    const last = this.whole(one, t, Math.min(since, runs) * (1 - F.soft((t - lasts) / 0.34)));
     if (last < 0.02) { return []; }
     const ages = Array.from({ length: nodes + 1 }, (_, i) => last * (i / nodes) ** 1.35);
     const line = ages.map(age => this.place(one, t, { age, side })), { usual } = this, whole = usual * this.past;

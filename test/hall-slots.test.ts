@@ -156,6 +156,13 @@ describe('the spells on the page', () => {
     expect(Math.min(...streams.flatMap(p => p.line!.map(q => q.at[0])))).toBeGreaterThan(5.9);
     expect(turn(streams[0]!.line!)).toBeGreaterThan(turn(ends.slice(-2)));
   });
+  test('flames that are held toward a wall go no further than it', () => {
+    const jets = new HallJets({ ground: { clear: (_, [x]) => x < 7 } });
+    jets.told({ kind: 'fans', at: [5, 5], way: [1, 0], far: 3, lasts: 1 });
+    for (let i = 0; i < 40; i++) { jets.on(1000 / 60, [5, 5]); }
+    const streams = jets.shown(new Map(), false).among.filter(p => p.of === 'fireJet');
+    expect(Math.max(...streams.flatMap(p => p.line!.map(q => q.at[0])))).toBeWithin(6.3, 7.1);
+  });
   test('the page is told which of them a web holds', () => {
     const rats = new HallRats(), caught = Array.from({ length: 8 }, (_, i) => straw([7, i - 3.5]));
     const fight = begun(['web'], caught);

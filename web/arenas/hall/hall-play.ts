@@ -46,7 +46,7 @@ export class HallPlay {
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
     yours: this.feel.gold.bind(this.feel) };
   readonly balls = new HallBalls();
-  readonly jets = new HallJets();
+  readonly jets = new HallJets(this);
   webs: HallWebs;
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
