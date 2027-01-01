@@ -43,7 +43,8 @@ SITUATION king-court-scene at king_court
 *The King's Court is a flagged yard under the King's Tower, where petitioners wait on benches painted with their trades. A halberdier in a tabard stands at each end of the yard. Between them a small dog, belonging to no-one, has made the sunniest spot its own.*
 ---
 SITUATION salt-quay-scene at salt_quay
-*The Salt Quay has a smell you could stand a spoon in. Wives in blue aprons gut herring on slabs and call the weather to each other from stall to stall. A boy runs between the stalls with a bucket, and a wife says without looking up: 'Rain by Thursday, and the Warden's wig in the gutter.'*
+[when hour(clock) >= 6 and hour(clock) < 18] *The Salt Quay has a smell you could stand a spoon in. Wives in blue aprons gut herring on slabs and call the weather to each other from stall to stall. A boy runs between the stalls with a bucket, and a wife says without looking up: 'Rain by Thursday, and the Warden's wig in the gutter.'*
+[when hour(clock) >= 18 or hour(clock) < 6] *The Salt Quay is empty of its wives. The slabs are washed down and shining, and the boats knock together in the dark. One window is lit in the Tower of Salt, where they have all gone in.*
 ---
 SITUATION draper-scene at draper
 *Mistress Pardew's draper's is a long dim shop with bolts of cloth from floor to ceiling in every colour that can be dyed, and a few that cannot. A tape-measure on a stick hangs over the counter like a sleeping snake. Costumes hang in the window on dummies, and the dummies are wearing wigs.*

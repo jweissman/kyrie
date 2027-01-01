@@ -1,0 +1,44 @@
+Module pentrice "Gosse's Company" {
+  // ── The Salt Quay by day: one of the herring-wives, at her slab (OR-14352) ─────────────────────────────────────
+  // Whoever walks the quay can speak with her, a stranger to the city too: nothing here waits on the King's Players.
+  Relation watchPromised(group). Relation sailSeen(group). Relation sailTold(group). Relation lapwingHome(group).
+  Person herring_wife "Ebba Garrow" at salt_quay { Role "a herring-wife of the guild of Salt, gutting the morning's catch".
+    Ancestry human. Peaceable. Pronouns she. Manner acerbic.
+    Greets "Ebba Garrow has a short knife in her hand and silver scales to the elbow. 'Mind the wet,' she says, and does not stop.". }
+  // She works by daylight, and sits in the guild's hall after it.
+  Rule herring_wife_home when (hour(clock) >= 18 or hour(clock) < 6) and at(herring_wife, salt_quay) { Assert at(herring_wife, salt_hall). }
+  Rule herring_wife_out when hour(clock) >= 6 and hour(clock) < 18 and at(herring_wife, salt_hall) { Assert at(herring_wife, salt_quay). }
+  Topic quay_work with herring_wife "Ask Ebba about her work" when true {
+    Says "'Forty a minute,' says Ebba Garrow, 'when there is somebody to see it.' The knife goes in under the gill and out again. 'The heads go to the gulls, the fish to the barrel, and the barrel to the King. My mother had this slab, and hers. The stone is worn to our hands.'".
+  }
+  Topic quay_city with herring_wife "Ask Ebba what a stranger should see of the city" when true {
+    Says "She points the knife over the roofs. 'The Tower of Lamps. Up the Quay Stairs, through the Concourse, and up Lamp Hill, and they let anybody climb to the roof. You can see every street from there, and every sail out to the bar. Kings have gone up to look at it, and come down quiet.'".
+  }
+  Topic quay_sail with herring_wife "Ask Ebba why she looks at the water" when not sailTold(party) once {
+    Says "The knife stops. 'The Lapwing,' she says. 'My son's boat, a brown sail with a white patch. She is four days late, and from the roof of the Lamps you would see her before I do.'".
+  }
+  Topic quay_sail_yes with herring_wife "I'll go up and look for her" answering quay_sail when true {
+    Says "She wipes her hand on the blue apron and holds it out, and it is as cold as the fish. 'I will be here till dark,' she says.".
+    On discuss { Assert watchPromised(actor). }
+  }
+  Topic quay_sail_no with herring_wife "I can't promise that" answering quay_sail when true {
+    Says "'No,' says Ebba. 'Well. You said so to my face.' The knife goes in under the gill again.".
+  }
+  Objective sail_watched when watchPromised(party) and not sailSeen(party) toward lamp_roof "Look for the Lapwing's brown sail from the roof of the Tower of Lamps.".
+  Action watch_for_sail "Look out past the bar for a brown sail" at lamp_roof {
+    Requires watchPromised(actor) and not sailSeen(actor) and hour(clock) >= 6 and hour(clock) < 18.
+    Time 20 minutes.
+    On success { Assert sailSeen(actor). }
+    Result "The sea past the bar is as wide as the land behind you. For a long time there is nothing on it. Then, far out, where the light comes down in one place, there is a speck of brown, and in the brown a patch of white. She is coming home.".
+  }
+  Objective sail_told when sailSeen(party) and not sailTold(party) toward salt_quay "Tell Ebba Garrow that the Lapwing is coming home.".
+  Topic quay_sail_told with herring_wife "Tell Ebba the Lapwing is past the bar" when sailSeen(party) and not sailTold(party) {
+    Says "She lays the knife down on the slab, straight, as one lays a thing down in church. She looks at the water, where there is nothing yet to see. 'Past the bar,' she says. Along the quay, one after another, the knives stop.".
+    On discuss { Assert sailTold(actor). }
+  }
+  // The boat comes in on the night's tide.
+  Rule lapwing_in when sailTold(party) and hour(clock) < 6 and not lapwingHome(party) { Assert lapwingHome(party). }
+  Topic quay_after with herring_wife "Ask Ebba how her son does" when lapwingHome(party) {
+    Says "'Thin,' says Ebba Garrow, 'and he has lost a good net, and he has eaten everything in the house.' She picks out the best fish on the slab and wraps it in a dock leaf. 'He knows who was on the roof. So does the whole Quay.'".
+  }
+}
