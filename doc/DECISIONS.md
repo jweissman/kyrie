@@ -5779,7 +5779,8 @@ class?" The lead's calls, which can be taken back:
 - **A crystal is dark until its class can be played,** and says so when it is faced. So the star shows how far the game has come, and
   no choice on it is empty. The mage's wakes first (DR-683), then a warrior's, whose slots are strokes and not spells.
 - **The star has a point for each class** that the rules hold, and the floor is laid to their number, not the classes cut to the
-  floor's.
+  floor's. It is the old star of the last king's hall, eight plain points in two greys: a floor's pattern is few large shapes, with
+  nothing jagged in it (the owner, the same evening).
 - **Its colour is its own,** and is a lit stone's: it glows on the floor about it and is told by shape and word as well, for whoever
   does not see the difference. It is none of the menu's marks (DR-031).
 
@@ -5862,3 +5863,24 @@ which can be taken back:
 Trade-off: a dark room hides what stands in it. What can be used is found by candle, by pool and by the card, and not by a lit floor.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-the-church-and-its-glass.md). Adds to: DR-663, DR-690, DR-692. Rows: OR-14188.
+
+### DR-695 · There is one wind in a place, and all that is light enough goes with it · 2026-12-31 · active
+
+The owner, 31 December: "brush the leaves and cause them to flutter around as you run"; "even simple wind system could prove really
+useful later for blowing things back". The lead's calls, which can be taken back:
+
+- **The wind is a coarse field over what is in view,** a strength and a way for each square. Whatever moves the air adds to it, and it dies
+  away by itself: somebody running, a blow, a door thrown open, a fire's heat, a slow breath through the court.
+- **Nothing makes its own wind.** Leaves, mist, smoke, flames, banners and water read the one field. So mist parting about a walker and
+  leaves stirred by them are one piece of work.
+- **What is heavy reads it too, when it is strong enough.** A gust that throws a crate back is the field with a greater source, and what is
+  hurt by it is the rules' affair. That is the down payment.
+- **A leaf at rest costs nothing.** It lies till the wind about it is strong enough, flutters, turns, and lies again where it came down.
+- **It steps by the page's own clock,** in even steps, with its chances from a key, so that the same walk stirs the same leaves.
+- **It has a budget,** a half of a thousandth of a second in a frame, and what goes over is fewer leaves and not a slower hall. At less
+  motion no wind blows.
+
+Trade-off: a coarse wind has no eddies, and a leaf goes round a pillar only by being turned aside from it.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-shadows-and-fog.md). Adds to: DR-688, DR-690, DR-692. Rows: OR-14189, OR-14148,
+OR-14145.

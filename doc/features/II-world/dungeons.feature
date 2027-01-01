@@ -1656,3 +1656,14 @@ Feature: Dungeons and sites
       nave is walked in the one engine, and the colours pass over a shoulder
     Status: open (31 Dec)
     When: M22-gamma, World, as map-props-1231 comes in
+
+  @OR-14189 @P2 @requirement
+  Scenario: Leaves lie under the great tree, and are stirred by whoever runs through them, by one wind that all light things read
+    Wanted: "brush the leaves and cause them to flutter around as you run" | the owner, 31 December
+      (asks/2026-12-31-shadows-and-fog.md; DR-695)
+    How: a wind field of one cell to a square, with sources that add to it; some two hundred leaves that sleep till it wakes them, and
+      one now and then let go by the crown; then the mist, the smoke and the flames read it in place of their own. Acceptance: a run
+      through the court leaves a wake, and a walk stirs few; a blow throws them the way it was struck; no leaf lies within a pillar;
+      the same walk stirs the same leaves; half a millisecond a frame at the most; at less motion all lie still
+    Status: open (31 Dec)
+    When: M22-gamma, Game and World, after OR-14181

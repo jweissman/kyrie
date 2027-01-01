@@ -402,6 +402,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A shelf, a crate and a tomb say what they hold** (OR-14121), by the name each has, and the same each time; no page draws it yet.
 - **A speaker's rule is said once** (OR-14123), and the great wheel under a village says what its turning means to those above (OR-14124).
 - **Ruled on:** the explorer is another player of the same world, and goes up and down as well as out (DR-693).
+- **Ruled on:** a church is dark and lit by its windows (DR-694); there is one wind in a place, and all light things go with it (DR-695).
 
 ## Next to land
 
