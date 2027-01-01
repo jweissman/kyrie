@@ -403,6 +403,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A speaker's rule is said once** (OR-14123), and the great wheel under a village says what its turning means to those above (OR-14124).
 - **Ruled on:** the explorer is another player of the same world, and goes up and down as well as out (DR-693).
 - **Ruled on:** a church is dark and lit by its windows (DR-694); there is one wind in a place, and all light things go with it (DR-695).
+- **A room on a plan has the tools of its work** (DR-687): benches, presses, great instruments, shrines, carvings and trees built solid, each
+  throwing its own shadow, and glass in the walls of a chapel whose colours fall on the floor.
 
 ## Next to land
 
