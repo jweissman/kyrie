@@ -3170,7 +3170,7 @@
     "test/small/carried-used.test.ts": 1200,
     "test/heavy-memory.test.ts": 9000,
     "test/floor-plans.test.ts": 3600,
-    "test/came-after.test.ts": 5300,
+    "test/came-after.test.ts": 6500,
     "test/year-uncut.test.ts": 6000,
     "test/typecheck.test.ts": 6000,
     "test/situations-met.test.ts": 7400,

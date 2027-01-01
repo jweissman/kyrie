@@ -76,15 +76,17 @@ describe('somebody who came after the company', () => {
     const t = await down(), before = t.campaign.tickState.current.elapsed;
     await t.play('Sit down by', 'Stay with');
     expect([dead(t), t.campaign.tickState.current.elapsed - before >= 6]).toEqual([true, true]);
-    await t.play(...GraveTable.up, ...asked, 'Say that he went down after the silver');
-    expect(t.journey.latest).toContain('when you say that you were by him, and that he talked about');
+    await t.play(...GraveTable.up, ...asked, 'Say that he died looking for silver');
+    expect(t.journey.latest).toContain("'Was anybody with him?' says Nan Pell.");
+    await t.play('Say that you were by him');
+    expect(t.journey.latest).toMatch(/'About an? .+,' says Nan Pell\. 'He would\.'/);
     expect(await seen(t)).toContain('Somebody has laid a silver spoon on it');
   });
   it('carried, dies in the air at the foot of the steps; and a kindness is cut there as it was told', async () => {
     const t = await down();
     await t.play('Sit down by', 'Carry');
     expect([dead(t), t.where()]).toEqual([true, 't__v_crypt']);
-    await t.play('church', 'To the green', ...asked, 'Say that he went down to see');
+    await t.play('church', 'To the green', ...asked, 'Say that he died looking for you', 'Say that you carried him');
     expect(t.journey.latest).toContain('He never liked a shut door');
     expect(await seen(t)).toContain('who went down to see that others were safe');
   });
@@ -92,6 +94,25 @@ describe('somebody who came after the company', () => {
     const t = await down();
     await t.play('Sit down by', 'a light, and go on', 'ledge', 'vault', 'Light a torch');
     expect([dead(t), t.journey.seen().includes('The lantern by him has burned dry')]).toEqual([true, true]);
+  });
+  // "Say that he went down to see that you were safe" had been answered with "when you say that you carried him as far
+  // as the air", which nobody had said, and none of the three rows told that he was dead (OR-14235): the truth has a
+  // row beside the kind lie, whatever the company did below, and how he died is told only as the company says it.
+  it('is told of in the company\'s own words: that he died, the truth or a kindness, and who was with him', async () => {
+    const ends: [string[], string, string][] = [[['Sit down by', 'Stay with'], 'looking for silver', 'you were by him'],
+      [['Sit down by', 'Carry', 'church'], 'looking for silver', 'you carried him'],
+      [['Sit down by', 'a light, and go on', 'bone-house'], 'looking for silver', 'you left him a light'],
+      [['bone-house'], 'under the church', 'nobody was']];
+    for (const [did, truth, was] of ends) {
+      const t = await down(), rows = () => t.journey.choices().map(c => c.label).filter(l => l.startsWith('Say that'));
+      await t.play(...did);
+      if (t.where() !== 't__v_shrine') { await t.play(...t.where() === 't__v_crypt_vault' ? ['bone-house'] : [], 'To the crypt', 'church'); }
+      await t.play('To the green', ...asked);
+      expect(rows()).toEqual([`Say that he died ${truth}`, 'Say that he died looking for you', 'Say that you have not seen him']);
+      await t.play('Say that he died looking for you');
+      expect(t.journey.latest).not.toMatch(/\byou (?:say|have no good answer)/);
+      expect(rows()).toEqual([expect.stringContaining(`Say that ${was}`), 'Say that it was quick']);
+    }
   });
   // Marian Brook had put the hammer down with something to ask, and it was never put (OR-14234): her talk of him over,
   // she is there to be talked to, and asks it.
@@ -101,7 +122,7 @@ describe('somebody who came after the company', () => {
         out bound to v_crypt_bones. giver bound to v_smith. owed bound to v_innkeeper. hearer bound to v_priest.
         word bound to v_word. answered bound to v_answered. }`, { more: `Entity v_answered: fact "A light was answered.".
       Topic spare with v_smith "Ask about iron" when true { Says "'Dear,' says Nan Pell.". }` });
-    await t.play(...GraveTable.down, 'Sit down by', 'Carry', 'church', 'To the green', ...asked, 'Say that he went down to see');
+    await t.play(...GraveTable.down, 'Sit down by', 'Carry', 'church', 'To the green', ...asked, 'Say that he died looking for you', 'Say that it was quick');
     expect(t.screen.aims?.map(a => a.text)).toEqual(['Hear what Nan Pell has to ask.']);
     expect(GraveTable.rows(t)[0]).toBe('Talk to Nan Pell');
     await t.play('Talk to Nan Pell');
