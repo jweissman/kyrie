@@ -60,9 +60,9 @@ class Hire {
     return (t.campaign.readout.elapsed - from) / 6;
   }
   static rows(t: Tiny) { return this.place(t).rows; }
-  static place(t: Tiny) {
+  static place(t: Tiny, page = 0) {
     const screen = ScreenModel.build(t.campaign), told = { screen, leaf: Narrator.leaf(t.campaign, screen) };
-    return MenuTree.question(told, { kind: 'place' }, undefined, t.campaign).place!;
+    return MenuTree.question(told, { kind: 'place', page }, undefined, t.campaign).place!;
   }
   // Their talk as it is asked, the page of what they can do where that is turned to; owing, with more yet to say.
   static talk(t: Tiny, { brings, owing }: { brings?: true; owing?: true } = {}) {
@@ -77,6 +77,16 @@ class Hire {
   }
 }
 describe('somebody hired for a week', () => {
+  // Their two orders had been two rows of the place's own pages each (OR-14249).
+  it('is one row beside Your character, which opens their own page', async () => {
+    const t = await hired();
+    await t.play('Talk to Giles', Hire.join);
+    const own = Hire.place(t, Hire.place(t).page.own).rows, giles = t.screen.party.find(m => m.terms)!;
+    expect(own.map(r => [r.label, r.command])).toEqual([['Your character', 'view:hero'],
+      ['Giles Marsh', `view:hero:${giles.id}`]]);
+    expect(HeroPage.of(t.screen, giles.id, HeroPage.part)!.rows.map(r => r.label)).toEqual(['Wait here',
+      'Part with Giles', 'Back']);
+  }, 30000);
   it('is taken on by the first rows of their talk, and what they can do is a page of its own', async () => {
     const t = await hired(), taking = ['Ask Giles Marsh to join the company', 'Offer a share in place of a wage'];
     const talk = Hire.talk(t, { owing: true });

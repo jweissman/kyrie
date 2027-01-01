@@ -11,6 +11,7 @@ import { TalkFocus } from '../presentation/talk-focus';
 import { Wearing } from '../presentation/wearing';
 import { BoxRow } from './box-row';
 import { DangerRows } from './danger-rows';
+import { HeroPage } from './hero-page';
 import type { Seats } from './four-seats';
 import type { MenuNode } from './menu-tree';
 import { JustTold, type Told } from './just-told';
@@ -34,12 +35,20 @@ export class PlaceRest {
   static kept(page: RestingPage, four: readonly Choice[]): Choice[] {
     const { frame, menu } = page, spent = new Set(frame.leaf.glance?.spent ?? []), far = this.far(frame);
     const led = new Set([...page.led.map(r => r[0]!), ...four].flatMap(c => [c.id, c.command ?? '']));
-    const own = [this.yourself, ...this.top(menu), ...this.lensed(frame, menu), ...this.used(frame, menu)]
-      .filter(c => !ItemUses.unlit(c.command, frame.screen));
+    const own = this.along(frame, [this.yourself, ...this.top(menu), ...this.lensed(frame, menu),
+      ...this.used(frame, menu)].filter(c => !ItemUses.unlit(c.command, frame.screen)));
     const at = { led, spent, own }, stowed = BoxRow.stowed(frame, menu);
     return own.filter(c => !this.had(c, at) && !stowed.has(c.id) && !far.has(c.command ?? c.id)
       && !this.idle(frame, menu, c, led))
       .flatMap(c => ThingAsked.rows(frame, menu, c)).filter(c => !this.had(c, at));
+  }
+  // Each who has come along is one row, which opens their own page (HeroPage), where they are told to wait or parted
+  // with and each says what it costs: two rows to each of them had made the company's own pages two and three beside
+  // every place of a town, and whoever looks about had turned them at each who joined (OR-14249).
+  private static along({ screen }: RestingPage['frame'], own: Choice[]): Choice[] {
+    const theirs = own.some(c => TalkFocus.orders.has(c.does ?? ''))
+      ? screen.party.flatMap(m => m.terms ? HeroPage.faced(screen, m.terms.who) ?? [] : []) : [];
+    return theirs.length ? [...own.filter(c => !TalkFocus.orders.has(c.does ?? '')), ...theirs] : own;
   }
   // The question's pages: the four, those its counted rows turn to, the rest by kind; then the company's own, which are
   // the person lens's (OR-8198), on pages after the rest and never turned to by next. The waits and rests are neither
