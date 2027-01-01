@@ -12,7 +12,7 @@ export class HallCrowd {
   // How much of its way one that is thrown still goes in each tick after.
   private static readonly lasts = 0.75;
   // How many times in a tick they are put off one another.
-  private static readonly times = 5;
+  private static readonly times = 6;
   // How far apart two may be and still be put into one another by it, in squares.
   private static readonly slack = 0.3;
   // How wide one is, from its middle, that gives way to nobody who is less.

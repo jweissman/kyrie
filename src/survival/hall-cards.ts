@@ -25,7 +25,7 @@ export class HallCards {
   static open(card: CardId, { signature, sparks, slots, you: { fighter: { hp, maxHp } } }: Kit,
     level: number): boolean {
     if (this.spell(card)) { return slots.open(card, level); }
-    return { reach: sparks.reach < 11, shield: true, fan: signature.many < 32,
+    return { reach: sparks.reach < 11, shield: true, fan: signature.many < 44,
       whole: hp < maxHp }[card];
   }
   static takes(card: CardId, { missile, signature, sparks, slots, you, you: { fighter } }: Kit): void {

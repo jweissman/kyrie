@@ -6,12 +6,12 @@ import type { Signature, Slot } from './hall-types';
 export class HallSignature {
   // How many go off, over how much of a turn, how far, through how many more than the first, and how many squares it
   // throws back whoever it meets (DR-710: the names of a shot's own values).
-  private static readonly is = { many: 24, spread: 2 * Math.PI, reach: 10, through: 99, back: 3 } as const;
+  private static readonly is = { many: 36, spread: 2 * Math.PI, reach: 10, through: 99, back: 3 } as const;
   // How near one is thrown back who is met by none of them, in squares.
   static readonly near = 3.5;
   // What a level needs, in sparks; and how much one who falls is worth to it, by what they are.
-  private static readonly first = 40;
-  private static readonly more = 25;
+  private static readonly first = 45;
+  private static readonly more = 32;
   private got = 0;
   static of(slot: Slot): Signature { return { ...slot, ...this.is }; }
   static needs(level: number): number { return this.first + this.more * (level - 1); }

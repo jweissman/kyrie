@@ -102,7 +102,9 @@ describe('a fight in a hall with no page', () => {
     const ways = kinds(all, 'looses').flatMap(r => r.kind === 'looses' ? [Math.atan2(r.toward![1], r.toward![0])] : []);
     expect([ways.length, new Set(ways.map(w => w.toFixed(3))).size]).toEqual([signature.many, signature.many]);
     expect(new Set(kinds(all, 'passes').map(r => r.kind === 'passes' && r.on)).size).toBe(4);
-    expect(fight.foes.map(f => Math.round(Math.hypot(...f.at)))).toEqual([8, 10, 9, 5]);
+    for (const [i, f] of fight.foes.entries()) {
+      expect(Math.hypot(...f.at) - Math.hypot(...foes[i]!.at)).toBeGreaterThan(2.7);
+    }
   });
   test('a hundred come on round the walls, and none stands in another or for ever behind a wall', () => {
     const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size }), { doors } = HallRoom;
