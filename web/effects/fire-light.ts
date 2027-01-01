@@ -28,7 +28,7 @@ export class FireLight {
   }
   // Where the middle of a fire's light has leant to, to a part of its reach, as the shader has it.
   static lean([a, b]: Point, up: number): Point {
-    return [0.1 * Noise.at(up * 0.5, a), -0.1 * Noise.at(b, up * 0.44)];
+    return [0.065 * Noise.at(up * 0.5, a), -0.065 * Noise.at(b, up * 0.44)];
   }
   at([x, y]: Point, fires: readonly Effect[], seconds: number): Lit[] {
     return fires.flatMap(of => {
@@ -38,7 +38,7 @@ export class FireLight {
       const own = EffectPlan.own(`${of.key}/${of.substance}`), up = EffectPlan.up(seconds, grain.speed);
       const [lx, ly] = FireLight.lean(own, up), whole = 1 + light.wavers * 0.45 * Noise.at(up * 0.4, own[0]);
       const past = this.past(of, [dx - lx * 0.5, dy - ly * 0.5]);
-      const strong = (1 - far) ** 1.6 * whole * past * (of.strong ?? 1);
+      const strong = (1 - far * far) ** 2 / (1 + 4 * far * far) * whole * past * (of.strong ?? 1);
       return strong > 0.02 ? [{ by: of.key, strong: Math.min(1, strong), far: far * reach, colour: light.colour,
         from: FireLight.one([lx * 0.5 - dx, ly * 0.5 - dy]) }] : [];
     });
