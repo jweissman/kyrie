@@ -24,8 +24,7 @@ export class ArenaTiles {
   // The tiles in view, and those likely to be next.
   private wanted: Tile[] = [];
   private ahead: Tile[] = [];
-  // Those last drawn, the smallest size first; and when.
-  private laid: Tile[] = [];
+  // When it was last drawn.
   private now = 0;
   // ceiling: how many bytes of picture may be held, the smallest size and what is in view apart.
   constructor(private readonly arena: Arena, private readonly ceiling: number, private readonly wake: () => void) {}
@@ -126,8 +125,7 @@ export class ArenaTiles {
       for (const one of tiles) { if (!covered.has(one.at)) { laid.push(one); } }
       for (const at of this.under(tiles, covered, now)) { covered.add(at); }
     }
-    this.laid = laid.reverse();
-    for (const one of laid) { this.lay(on, lens, one, points); }
+    for (const one of laid.reverse()) { this.lay(on, lens, one, points); }
     this.spare(now);
     return this.come.length > 0 || laid.some(one => this.held.has(one.at) && !this.full(one, now));
   }
@@ -148,15 +146,6 @@ export class ArenaTiles {
   private full({ at }: Tile, now: number): boolean {
     const held = this.held.get(at);
     return !!held && now - held.since >= ArenaTiles.slow;
-  }
-  // So much of the floor drawn again as it was last drawn, for whoever has set the canvas to keep only a part of it.
-  again(on: CanvasRenderingContext2D, lens: ArenaLens, [l, t, r, b]: readonly [number, number, number, number],
-    points: number): void {
-    const { box: [left, top], picture: { tile } } = this.arena;
-    for (const at of this.laid) {
-      const across = tile / at.unit, [x, y] = [left + at.x * across, top + at.y * across];
-      if (x < r && y < b && x + across > l && y + across > t) { this.lay(on, lens, at, points); }
-    }
   }
   private lay(on: CanvasRenderingContext2D, lens: ArenaLens, { at, unit, x, y }: Tile, points: number): void {
     const held = this.held.get(at), { box: [left, top], picture: { tile, over, units } } = this.arena;
