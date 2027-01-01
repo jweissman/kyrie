@@ -6,8 +6,8 @@ import { HallRoom, type Room } from './hall-room';
 import { HallRules } from './hall-rules';
 import type { HallStage } from './hall-stage';
 
-// The run as the arenas' page has it (DR-730, OR-14349): begun in the undercroft on the page's own stage, by whoever goes
-// down there, and ended as they come up. Its rules are read and its first foes drawn while they are still above.
+// The run as the arenas' page has it (DR-730, OR-14349): begun in the undercroft on the page's own stage, by whoever
+// goes down there, and ended as they come up. Its rules are read and its first foes drawn while they are still above.
 export class HallBelow implements Runs {
   readonly within = 'the-undercroft';
   readonly by = 'up';
