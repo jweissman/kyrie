@@ -55,11 +55,11 @@ export class HallRun {
     this.sees = hand.sees ?? this.sees;
     for (let n = tide.many(fight.tick, fight.foes.length); n > 0; n--) {
       const { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
-      fight.enters(HallCast.foe(born, door));
+      this.enters(HallCast.foe(born, door));
     }
     for (const kind of tide.others(fight.tick, k => fight.foes.filter(f => f.kind === k).length)) {
       const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round);
-      fight.enters(HallCast.comes(kind, born, door));
+      this.enters(HallCast.comes(kind, born, door));
     }
     tide.strays(fight.tick, fight.foes, at, this.sees);
     tide.meets(fight.tick, fight.foes, at, this.sees);
@@ -75,6 +75,9 @@ export class HallRun {
     this.got += this.sparks.on(at);
     if (this.got >= this.needs) { this.rises(); }
     return this.receipts;
+  }
+  private enters(foe: Body): void {
+    this.fight.enters({ ...foe, pace: foe.pace * HallTide.quickens(this.fight.tick) });
   }
   // The stronger leave more, and whatever they had gathered.
   private leaves(foe: Body, at: Place): void {

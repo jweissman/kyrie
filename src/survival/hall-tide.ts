@@ -10,10 +10,12 @@ export class HallTide {
   // before; and the most there are at once.
   private static readonly first = 14;
   private static readonly more = { at: 30, by: 10, faster: 0.6 } as const;
-  static readonly most = 240;
+  static readonly most = 110;
+  // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
+  private static readonly haste = { by: 0.03, most: 1.4 } as const;
   // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
-  private static readonly besides = { slinger: { from: 15, every: 6, most: 8 },
-    ogre: { from: 40, every: 25, most: 4 } } as const;
+  private static readonly besides = { slinger: { from: 15, every: 6, most: 4 },
+    ogre: { from: 40, every: 25, most: 2 } } as const;
   // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
   // and how many places are tried for it.
   private static readonly past = 1.5;
@@ -40,6 +42,11 @@ export class HallTide {
     const many = Math.max(0, Math.floor(this.owed));
     this.owed -= many;
     return many;
+  }
+  // How quick one is that comes in at a tick, as a part of its kind's own pace.
+  static quickens(tick: number): number {
+    const { by, most } = HallTide.haste;
+    return Math.min(most, 1 + by * tick / (10 * HallClock.ticks));
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
   place(from: Place, sees: Place, round: number): { n: number; at: Place } {
