@@ -152,11 +152,12 @@ export class FightStage {
       <ol className="order" ref={list} aria-label="Who acts this round, in turn">{order.names!.map((n, i) => <li key={`${i}:${n}`}
         className={i ? undefined : 'next'}>{Typography.curl(n)}</li>)}</ol></>}</p>;
   }
-  // The order cut to its first line: from its end, each name on a later line hidden, the last left marked (then).
+  // The order cut to its first line: from its end, each name on a later line hidden, the last left marked (then). On a
+  // phone three at the most, however many have room: a fourth had been a name the page says four times as it is.
   static fit(ol: HTMLElement) {
-    const items = [...ol.children] as HTMLElement[];
+    const items = [...ol.children] as HTMLElement[], most = window.innerWidth > 600 ? items.length : 3;
     for (const li of items) { li.hidden = false; li.classList.remove('then'); }
-    for (let n = items.length; n > 1 && items[n - 1]!.offsetTop > items[0]!.offsetTop; n--) {
+    for (let n = items.length; n > 1 && (n > most || items[n - 1]!.offsetTop > items[0]!.offsetTop); n--) {
       items[n - 1]!.hidden = true;
       for (const li of items) { li.classList.remove('then'); }
       items[n - 2]!.classList.add('then');
