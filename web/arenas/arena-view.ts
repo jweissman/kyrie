@@ -100,9 +100,9 @@ export class ArenaView {
   // going on till then. It is then seen at once and from as near as they were, and not drawn in from the whole of it.
   async show(play: ArenaPlay, by?: () => Promise<void>): Promise<void> {
     const { arena } = play;
-    const near = this.lens.scale;
+    const near = this.lens.scale, first = !by && !this.shown && !ArenaView.town(arena) && !this.painters.now.ahead;
     await this.inTurn(async () => {
-      const next = await this.drawnBy(play);
+      const next = first ? await this.made(play, this.painters.now) : await this.drawnBy(play);
       await by?.();
       this.put(next);
     });
@@ -113,9 +113,29 @@ export class ArenaView {
     this.lens.of(floors.box, this.page.size, arena.storeyed?.up);
     this.lifted();
     floors.well.again();
-    if (by) { this.stands(near); } else { this.lens.glide(play.walk.at, this.near, ArenaView.coming); }
+    if (by) { this.stands(near); } else if (first && this.effects) { void this.lit(play); } else { this.nearer(play); }
     this.wake();
     setTimeout(() => void this.inTurn(async () => this.readied(play)), ArenaView.coming);
+  }
+  private nearer(play: ArenaPlay): void {
+    this.far = undefined;
+    this.lens.glide(play.walk.at, this.near, ArenaView.coming, true);
+    this.wake();
+  }
+  // The first arena of the page is seen whole and plain as soon as its floor is there; its lights come up over that,
+  // and then whoever stands in it is drawn near (OR-14349), or as soon as they walk. Nobody waits for lights longer
+  // than so many milliseconds.
+  private static readonly dark = 7000;
+  private far?: ArenaPlay | undefined;
+  private async lit(play: ArenaPlay): Promise<void> {
+    const is = (): boolean => this.shown?.standing.play === play;
+    this.far = play;
+    const turned = this.inTurn(async () => {
+      if (!is() || this.painters.now.ahead || !this.painters.other()) { return; }
+      await this.turn(true);
+    });
+    await Promise.race([turned, new Promise(done => { setTimeout(done, ArenaView.dark); })]).catch(() => undefined);
+    if (is() && this.far) { this.nearer(play); }
   }
   // Whether the effects are asked for, as they are from the first but on a phone: whoever walks in the hall is the same
   // lit person who fights under it (OR-14349). A town is drawn by the card with them or without, and is as still as a
@@ -206,10 +226,12 @@ export class ArenaView {
     if (shown && ArenaView.town(shown.standing.play.arena) && painters.now.ahead) { this.wake(); return; }
     void this.inTurn(this.turn.bind(this));
   }
-  private async turn(): Promise<void> {
+  // softly: what was there is seen to go.
+  private async turn(softly = false): Promise<void> {
     const { painters, shown, aside } = this, by = painters.other(), play = shown?.standing.play;
     // One that fails out of sight fails again as it is asked to draw, and is done without from then on.
     const next = by && play && await aside.taken(play, by).catch(() => undefined);
+    if (softly && next && !this.still) { ArenaCanvas.fades(painters.now.canvas, this.box); }
     painters.turned(by);
     this.spared.again();
     if (next) { this.put(next); }
@@ -294,6 +316,7 @@ export class ArenaView {
     if (lens.follow) { lens.follow = play.bearing.at; }
     const moved = lens.step(ms);
     if (moved || lives) { this.moved(); }
+    if (this.far && lens.follow) { this.nearer(this.far); }
     lens.resting = !moved && !acting && !lens.moving;
     if (!lens.resting) { this.stirred = now; }
     // By a stair, they may be on another storey since.

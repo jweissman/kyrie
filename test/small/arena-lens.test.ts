@@ -50,6 +50,19 @@ describe('an arena looked at', () => {
     expect(lens.at[0]).toBeGreaterThan(past);
     expect(lens.view([4, 0])[0]).toBeLessThan(645);
   });
+  test('drawn near to somebody, it comes to where they have walked by then, by even steps', () => {
+    const lens = Looking.of(), ends = lens.least * 4;
+    lens.glide([40, 40], ends, 1000, true);
+    let most = 0;
+    for (let i = 0; i < 75; i++) {
+      const was = lens.scale;
+      lens.follow = [40 + i / 10, 40];
+      lens.step(16.7);
+      most = Math.max(most, lens.scale / was);
+    }
+    expect([lens.scale, most < 1.1]).toEqual([ends, true]);
+    expect(Math.abs(lens.at[0] - 47.4)).toBeLessThan(4);
+  });
   test('for whoever asks for less motion it is there in one frame', () => {
     const lens = Looking.of(true);
     lens.nearer(2, Looking.hand); lens.step(16.7);

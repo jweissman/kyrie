@@ -103,6 +103,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
     await opened('k45');
+    // Without its lights: where no card draws them a run is twice as long as it is on the clock.
+    await page.keyboard.press('x');
     const told = page.locator('.hall-told'), line = page.locator('.hall-line');
     await page.waitForFunction(() => /^5 of 5 hit points/.test(document.querySelector('.hall-line')!.textContent!));
     const cards: number[] = [];

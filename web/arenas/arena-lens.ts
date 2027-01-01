@@ -33,7 +33,9 @@ export class ArenaLens {
   private size: Both = [1, 1];
   private aim?: Aim;
   // A way to another view, taken evenly in so many milliseconds, unless a hand or a walk takes it over.
-  private way?: { from: { at: Both; scale: number }; to: { at: Both; scale: number }; long: number; gone: number };
+  // walks: it goes on to whoever is followed, wherever they have walked by then.
+  private way?: { from: { at: Both; scale: number }; to: { at: Both; scale: number };
+    long: number; gone: number; walks: boolean };
   // Somebody the view keeps near its middle while they walk, in squares.
   follow?: Point;
   constructor(private readonly still = false) {}
@@ -117,12 +119,12 @@ export class ArenaLens {
     return [this.at[0] - kept[0], this.at[1] - kept[1]];
   }
   // To another view evenly, over a place or over the middle of the picture; at once, where less motion is asked for.
-  glide(at: Point | undefined, scale: number, long: number): void {
+  glide(at: Point | undefined, scale: number, long: number, walks = false): void {
     const { box: [left, top, wide, tall] } = this, size = this.most(scale);
     const to = { at: this.kept(at ?? [left + wide / 2, top + tall / 2], size), scale: size };
     this.stop();
-    this.follow = undefined;
-    this.way = { from: { at: this.at, scale: this.scale }, to, long: this.still ? 1 : long, gone: 0 };
+    if (!walks) { this.follow = undefined; }
+    this.way = { from: { at: this.at, scale: this.scale }, to, long: this.still ? 1 : long, gone: 0, walks };
   }
   // Over a place at once, at a size, and followed from there.
   stands(at: Point, scale: number): void {
@@ -163,8 +165,11 @@ export class ArenaLens {
   // The next frame, so many milliseconds on. Whether anything moved.
   step(ms: number): boolean {
     const { aim } = this;
-    if (this.follow) { this.way = undefined; return this.after(this.follow, ms); }
-    if (this.way) { return this.glided(ms); }
+    if (this.follow && !this.way?.walks) { this.way = undefined; return this.after(this.follow, ms); }
+    if (this.way) {
+      if (this.follow) { this.way.to.at = this.kept(this.follow, this.way.to.scale); }
+      return this.glided(ms);
+    }
     if (!aim) { return false; }
     const part = this.eased(ms, aim.slow), out = this.out();
     const near = Math.abs(Math.log(aim.scale / this.scale)) * (1 - part) < 5e-4;
