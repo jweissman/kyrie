@@ -1640,6 +1640,7 @@
     "test/small/rope-is-no-stealth.test.ts": 222,
     "test/small/cold-rows-by-number.test.ts": 66,
     "test/small/arena-aside.test.ts": 21,
-    "test/small/arena-spared.test.ts": 6
+    "test/small/arena-spared.test.ts": 6,
+    "test/small/light-net.test.ts": 24
   }
 }

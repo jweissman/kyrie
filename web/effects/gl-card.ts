@@ -102,11 +102,19 @@ export class GlCard {
     gl.bindTexture(gl.TEXTURE_2D, into);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, at, of.length, 1, gl.LUMINANCE, gl.UNSIGNED_BYTE, of);
   }
-  // How the picture last taken up is read: between its points, or the nearest; and past its sides.
-  read(how: number, beside: number): void {
+  // How the picture last taken up is read: between its points, or the nearest; and past its sides, and its ends.
+  read(how: number, beside: number, ends: number = this.gl.CLAMP_TO_EDGE): void {
     const { gl } = this;
     for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, how], [gl.TEXTURE_MAG_FILTER, how], [gl.TEXTURE_WRAP_S, beside],
-      [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) { gl.texParameteri(gl.TEXTURE_2D, k, v); }
+      [gl.TEXTURE_WRAP_T, ends]] as const) { gl.texParameteri(gl.TEXTURE_2D, k, v); }
+  }
+  // A picture that goes on for ever, over and over, each way, and is soft where it is far off.
+  tile(of: Shown): WebGLTexture {
+    const { gl } = this, into = this.picture(of);
+    this.read(gl.LINEAR, gl.REPEAT, gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    return into;
   }
   // The same one, while it is the size that is wanted.
   target(was: Target | undefined, wide: number, tall: number): Target {
