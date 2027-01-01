@@ -84,7 +84,7 @@ export class ArenaPage {
     }
   }
   // Out of a run, up to the hall; and out of that, to the title.
-  private away(): void { if (this.below) { this.up(); } else if (!this.passing) { this.given.leave(); } }
+  private away(): void { if (this.below) { this.up(); } else { this.given.leave(); } }
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
     const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
