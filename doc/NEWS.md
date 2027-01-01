@@ -426,6 +426,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   search (DR-704); one net of light is baked for water, leaves and heat (DR-705); the whole hall is to be drawn in half a frame (OR-14214).
 - **Every stair of an arena lies on the same squares above and below,** goes the same way, and has a clear pace at either end and a fire at its
   foot; and the floor under the hall has its faint picture, for the page to hang beneath it (DR-703, OR-14207, in part).
+- **Whoever is hired has a mind of their own** (OR-14041, OR-14043): they will not see the founder robbed of what he wears, and after a night together,
+  when coin has come in, ask for a share of that coin. What they ask is on the page with its answers, and a yes says what it costs now.
+- **A counter asks whom a thing is for,** of what is worn or held, compares it with what that one has, and a weapon handed to empty hands is taken up
+  (OR-13999). **The page says one line of the aims it holds,** and one set aside waits among them (OR-13722).
 
 ## Next to land
 
