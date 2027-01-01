@@ -553,6 +553,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The signature has a meter** (OR-14293), a ring at the mage's feet; let go, it clears the floor about them.
 - **Charms go into a spell's slot** (OR-14297) and change whatever spell stands there; the pack opens over the stopped hall (OR-14294).
 - **A shield wears out in the hall** (OR-14307) by the books' hardness and hit points, and is gone once broken. Elsewhere none wears yet.
+- **What lies on the hall's floor is a real thing** (OR-14318), in its own light and named as it falls, in place of the cards: boots, cloaks,
+  rings, charms, and a suit of wood that takes one blow whole. The mage learns spells by the books' levels.
+- **A foe is thrown by a blow and burns away as it falls** (OR-14296); stone, sling and club are seen coming, in a red of their own. Many
+  lights together make a brighter light of their colour, and no white.
 
 ## Next to land
 
