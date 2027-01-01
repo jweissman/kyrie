@@ -3,7 +3,7 @@ import type { Layer, Prop } from '../prop-patterns';
 import { Instrument } from './instrument';
 import { Statues } from './statues';
 import { StillLife } from './still-life';
-import { Grown } from './grown';
+import { Trees } from './trees';
 import { motifs, type Stroke } from './motifs';
 import type { Placed, ThingBrush } from './thing-brush';
 
@@ -41,11 +41,13 @@ export class PropPainter {
     }
     const unit = Math.min(Math.hypot(...own.right), Math.hypot(...own.down)) / 10;
     const design = motifs[draw];
-    if (typeof design === 'string') {
+    if (!Array.isArray(design)) {
       const [cx, cy] = this.at(own, 0.5, 0.5), half = unit * 5;
       const placed: Placed = { ...this.it, cx, cy, box: [cx - half, cy - half, 2 * half, 2 * half] };
       const angle = Math.atan2(own.right[1], own.right[0]);
-      if (design === 'bound' || design === 'spread' || design === 'fountain') {
+      if (typeof design !== 'string') {
+        new Trees(placed, this.by).paint(design.tree, own.lift, angle);
+      } else if (design === 'bound' || design === 'spread' || design === 'fountain') {
         new StillLife(placed, this.by).paint(design, own.lift, angle);
       } else if (design === 'guard' || design === 'bust' || design === 'victory' || design === 'enthroned') {
         new Statues(placed, this.by).paint(design, own.lift, angle);
@@ -72,13 +74,11 @@ export class PropPainter {
         { colour: [235, 199, 127], high: frame.lift + 0.01 });
     }
   }
-  private stroke(frame: Frame, unit: number, { colour, points, width, radius, rise, foliage }: Stroke): void {
+  private stroke(frame: Frame, unit: number, { colour, points, width, radius, rise }: Stroke): void {
     const path = points.map(p => this.at(frame, Math.floor(p / 10) / 10, p % 10 / 10));
     frame.lift += 0.018;
     const high = frame.lift;
-    if (foliage) {
-      Grown.bough(this.by, this.it.dice, [...path[0]!, 4.6 * unit, high + 0.34], [colour, foliage]);
-    } else if (radius) { this.by.dome([...path[0]!, radius * unit], colour, high + (rise ?? 0), high); }
+    if (radius) { this.by.dome([...path[0]!, radius * unit], colour, high + (rise ?? 0), high); }
     else if (width) { this.by.on.line(path, width * unit, { colour, high }); }
     else { this.by.on.shape(path, { colour, high }); }
   }
