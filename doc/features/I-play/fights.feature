@@ -2052,3 +2052,19 @@ Feature: Fights that cost
       conditions have to be understood to be beaten; companies and crowds on a drawn country. Each its own row when begun
     Status: open (31 Dec)
     When: M23, Game
+
+  @OR-14202 @P2 @requirement
+  Scenario: A mage and a foe fight in a hall with no page, on even ticks, by the rules and with places to stand
+    Wanted: "the critical path to the survivor game so we can go about it in a structured way" | the owner, 31 December
+      (asks/2026-12-31-the-path-to-the-survival-game.md; DR-683)
+    How: a small engine apart from web/, which is given a floor's ground that can be walked, who stands where, and each tick where the player
+      goes; the rules settle every spell and blow, and give back receipts. Acceptance: a bolt goes off by itself at the nearest in reach
+      and is stopped by a wall; a round is about a second; the same key and moves end the same twice; a minute with one foe is resolved
+      in under a second; the page draws from the receipts and settles nothing
+
+  @OR-14203 @P2 @requirement
+  Scenario: A hundred foes come on round the pillars, and neither stand in one another nor cost a path each
+    Wanted: "crazy ragdoll physics magic-orb bullet hell" | the owner, 31 December (asks/2026-12-31-the-map-asks-the-world.md; DR-683)
+    How: one field of ways to the player over the hall's ground, worked out again as the player moves and read by every foe; bodies push one
+      another apart. Acceptance: none goes through a wall or stands for ever behind a pillar; a hundred come on from four doors and the hall
+      keeps its frames (OR-14197); the same key ends the same twice with no page
