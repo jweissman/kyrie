@@ -65,15 +65,15 @@ export class ArenaView {
     lens.points = page.points;
     lens.sharpest = Math.floor(units.at(-1)! * ArenaView.enlarged) / page.points;
   }
-  // once: at once, with no drawing in from the whole of it, for one who came by a way.
+  // once: at once and from as near as they were, with no drawing in from the whole of it, for one who came by a way.
   async show(play: ArenaPlay, once = false): Promise<void> {
-    const { arena } = play;
+    const { arena } = play, near = this.lens.scale;
     await this.inTurn(async () => this.set(play));
     [this.at, this.units] = [undefined, arena.picture.units];
     this.page.fit();
     this.sharpened();
     this.lens.of(arena.box, this.page.size);
-    this.lens.glide(play.walk.at, this.near, once ? 1 : ArenaView.coming);
+    if (once) { this.stands(near); } else { this.lens.glide(play.walk.at, this.near, ArenaView.coming); }
     this.wake();
     setTimeout(() => void this.inTurn(async () => this.readied(play)), ArenaView.coming);
   }
@@ -91,6 +91,11 @@ export class ArenaView {
   }
   // The page's next frame, whether or not it has anything to draw in it.
   private async next(): Promise<void> { await new Promise(done => { requestAnimationFrame(done); }); }
+  // Over whoever walks there, at once.
+  stands(scale = this.lens.scale): void {
+    if (this.shown) { this.lens.stands(this.shown.standing.play.walk.at, scale); }
+    this.wake();
+  }
   // How evenly it is drawn told of, or no longer.
   measured(): void { this.frames.turned(); this.wake(); }
   // Until whoever walks here has stood for half a second, and the view with them. The card does nothing else while it

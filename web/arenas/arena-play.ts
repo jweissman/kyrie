@@ -4,12 +4,13 @@ import { ArenaBlows, type Figures } from './arena-blows';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
 import { ArenaGround } from './arena-ground';
+import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
 import { ArenaPerson } from './arena-person';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaThings, type Thing } from './arena-things';
-import type { Arena, Standing, WayTo } from './arena-types';
+import type { Arena, Standing, Way, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
 
 // What goes on in an arena, with nothing drawn (OR-14145): somebody who walks, strikes, is hurt and falls, the rats
@@ -21,6 +22,9 @@ export class ArenaPlay {
   readonly loose: ArenaLoose;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
+  // A way that they have gone on to, and are not yet through.
+  leads?: Way | undefined;
+  private readonly ways: ArenaLeads;
   // How many rats they have killed.
   killed = 0;
   private readonly ground: ArenaGround;
@@ -38,6 +42,7 @@ export class ArenaPlay {
   constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
     const { rules: { rat } } = person;
     this.ground = new ArenaGround(arena);
+    this.ways = new ArenaLeads(arena);
     this.been = new ArenaBeen(arena, person.been(arena.kind));
     this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
     this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,
@@ -50,7 +55,8 @@ export class ArenaPlay {
     const by = this.arena.spawns?.find(w => w.id === way);
     this.walk.set(by?.at ?? this.arena.start.at);
     this.walk.facing = by ? by.facing * Math.PI / 2 : Math.PI / 2;
-    [this.wakes, this.swing, this.lain, this.stood] = [undefined, 0, 0, 0];
+    [this.wakes, this.leads, this.swing, this.lain, this.stood] = [undefined, undefined, 0, 0, 0];
+    this.ways.from(way);
   }
   get figures(): Figures { return this.person.figures; }
   get left(): number { return this.person.left; }
@@ -85,6 +91,7 @@ export class ArenaPlay {
     this.been.at(walk.at);
     this.loose.shoved(walk.at, walk.heads);
     this.stood = walk.pace > 0.05 ? 0 : this.stood + 1;
+    if (!this.lain) { this.leads ??= this.ways.at(walk.at, this.stood > 2); }
     if (this.swing) { this.swung(); }
     this.loose.on(this.flown.bind(this));
     const harm = this.rats.on({ at: walk.at, runs: walk.pace > 0.4, stood: this.stood, figures: this.figures });
