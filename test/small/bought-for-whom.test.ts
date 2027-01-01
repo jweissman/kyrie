@@ -9,7 +9,7 @@ import { Tiny } from '../support/tiny';
 const shop = `
   Place shop "the shop" is room.
   Person mabel "Mabel" at shop { Role "a chandler". Ancestry human. Peaceable. Pronouns she.
-    Sells dagger for 2 coin from 2. Sells torch for 1 coin from 6. }
+    Sells dagger for 2 coin from 2. Sells torch for 1 coin from 6. Sells longsword for 90 coin from 1. }
   Company party "You" of 2 at shop.
   Goal false.`;
 const rows = async (t: Tiny, ...presses: string[]) => {
@@ -28,6 +28,8 @@ describe('a thing on a counter', () => {
     const counter = await rows(t, ...open), row = (of: RegExp) => counter.find(r => of.test(r.label))!;
     expect([row(/dagger/i), row(/torch/i)].map(r => [r.label, r.command!.split('(')[0]]))
       .toEqual([['A dagger…', 'focus:ask:trade:dagger'], ['A torch', 'buy_item']]);
+    // One that none of them can pay for is shut once.
+    expect(counter.filter(r => /longsword/i.test(r.label)).map(r => [r.label, !!r.disabled])).toEqual([['A longsword', true]]);
     const whom = await rows(t, row(/dagger/i).command!);
     expect(whom.map(r => [r.label, r.priced?.versus])).toEqual([['A dagger for you', 'worse than your battleaxe'],
       ['A dagger for Bran', 'worse than their battleaxe']]);

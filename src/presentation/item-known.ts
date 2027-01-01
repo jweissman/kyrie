@@ -3,6 +3,7 @@ import type { ItemCatalog, ItemDefinition } from '../item-catalog';
 import { Abilities } from '../ports/abilities';
 import { Conditions as ConditionSense } from '../ports/conditions';
 import { MechanicsText } from './mechanics-text';
+import { Words } from './words';
 
 // What a thing is known to be for, from the catalog's own facts (a weapon's kind, a tool's trade, what a use does,
 // where it is worn), said short beside its name: "scythe" alone in a house had left the owner asking whether it was
@@ -13,7 +14,7 @@ export class ItemKnown {
     const item = catalog.find(kind) ?? catalog.find(kind.split('__').pop()!);
     if (!item) { return undefined; }
     if (item.weapon) {
-      const what = item.weapon.kind ? `a ${item.weapon.kind}` : 'a weapon';
+      const what = Words.article(item.weapon.kind ?? 'weapon');
       return `${what}, for ${item.weapon.missile ? 'shooting' : 'fighting'}`;
     }
     if (item.category === 'armor') { return 'armour, worn in a fight'; }

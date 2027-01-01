@@ -78,9 +78,12 @@ export class TradeQuestion {
     return { rows, page: { at: at.page, of: 1 }, hidden: [], asks: true,
       list: { id: this.buying, label: `${Words.upper(w.name)}: for whom?`, rows: rows.map(r => r.id) } };
   }
-  // Whether buying it asks whom it is for: where two or more of the company could have it (OR-13999: a counter had a
+  // Whether buying it asks whom it is for: one of several of the company, where any could have it (OR-13999: a counter had a
   // row for each of them of each thing, and was as many times as long as the company).
-  private static asks(w: Ware): boolean { return (w.buy?.children?.filter(c => c.command).length ?? 0) > 1; }
+  private static asks(w: Ware): boolean {
+    const each = w.buy?.children ?? [];
+    return each.length > 1 && each.some(c => c.command);
+  }
   // Each such row, by what it holds: marked by the fold of it.
   private static each(q: Trading): Record<string, Choice[]> {
     return Object.fromEntries(q.wares.filter(w => this.asks(w)).map(w => [this.asking(w), w.buy!.children!]));
@@ -158,7 +161,12 @@ export class TradeQuestion {
     return this.bought(w, purse);
   }
   private static bought(w: Ware, purse: number): Choice[] {
-    const each = !!w.buy!.children?.length;
+    const [first, ...more] = w.buy!.children ?? [];
+    // One that nobody can have for now is shut once, and not for each of them.
+    if (first && more.length && !this.asks(w)) {
+      return this.bought({ ...w, buy: { ...w.buy!, children: [], disabled: first.disabled ?? 'Not to be bought today' } }, purse);
+    }
+    const each = !!first;
     return (each ? w.buy!.children! : [w.buy!]).map(k => {
       const versus = k.versus;
       const priced: Priced = { coin: w.price, left: w.stock,
