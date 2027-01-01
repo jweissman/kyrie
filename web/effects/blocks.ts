@@ -3,8 +3,10 @@ import { Spans } from './spans';
 
 // Something that stands: its foot upon the floor, going round; how high it is; and its outline as it is drawn, foot and
 // top together. sprawls: whether it goes along the floor much further than it goes up, as the roots of a tree do, and
-// has no one top: a wall has one, however long it is. All in squares.
-export interface Block { foot: readonly Point[]; high: number; box: Box; drawn: readonly Point[]; sprawls?: boolean }
+// has no one top: a wall has one, however long it is. shaped: it is no upright block but a thing with some shape of its
+// own, as a statue is with its wings, and hides only what is behind its outline. All in squares.
+export interface Block { foot: readonly Point[]; high: number; box: Box; drawn: readonly Point[]; sprawls?: boolean;
+  shaped?: boolean }
 interface Pointed { what?: string; kind?: string; at: readonly number[]; outline: readonly (readonly number[])[];
   high?: number }
 
@@ -21,14 +23,26 @@ export class Blocks {
   // From what can be pointed at in an arena, whose outline is of the thing as it is drawn: its foot below, and its top
   // the same again so much higher up the picture as it is high.
   static of(pointed: readonly Pointed[]): Blocks {
-    return new Blocks(pointed.filter(p => p.what === 'pier' || (p.high ?? 0) >= Blocks.least).flatMap(p => {
+    return new Blocks(pointed.filter(p => p.what === 'pier' || (p.high ?? 0) >= Blocks.least).flatMap((p): Block[] => {
       const ys = p.outline.map(q => q[1]!), high = p.high ?? p.at[1]! - Spans.least(ys);
       const middle = (Spans.least(ys) + Spans.most(ys)) / 2;
       const foot = p.outline.map(([x, y]) => [x!, y! < middle ? y! + high : y!] as const);
       const drawn = p.outline.map(([x, y]) => [x!, y!] as const);
       const sprawls = p.kind !== 'wall' && Spans.most(ys) - Spans.least(ys) > 4 * high;
-      return high < Blocks.least ? [] : [{ foot, high, box: Spans.box(foot), drawn, ...sprawls && { sprawls } }];
+      if (high < Blocks.least) { return []; }
+      if (!sprawls && p.what === 'thing' && p.kind !== 'wall') {
+        const base = Blocks.base(drawn, high);
+        return [{ foot: base, high, box: Spans.box(base), drawn, shaped: true }];
+      }
+      return [{ foot, high, box: Spans.box(foot), drawn, ...sprawls && { sprawls } }];
     }));
+  }
+  // What such a thing stands on: as wide as its outline is at the floor, and as deep as it is drawn lower than it is
+  // high.
+  private static base(drawn: readonly Point[], high: number): Point[] {
+    const [, t, , b] = Spans.box(drawn), deep = Math.max(0.2, b - t - high);
+    const [l, , r] = Spans.box(drawn.filter(([, y]) => y >= b - Math.max(deep, 0.3 * (b - t))));
+    return [[l, b - deep], [r, b - deep], [r, b], [l, b]];
   }
   // The outlines, as they are drawn, of whatever stands at all within a box: a way about them on a canvas, by where
   // the floor's corner is on it and its points to a square. lap: how much of their foot is left out.

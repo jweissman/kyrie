@@ -81,9 +81,9 @@ export class HallThings {
     this.people(figure, { how: [seconds % 6400, pale, edge / wide, edge / tall] },
       net && { net });
   }
-  // Those whom something hides, faintly through it, and only there (DR-733): with the card set to draw what is hidden.
+  // Whoever plays again, as through a veil, over whatever hides them (DR-733): where nothing does it changes nothing.
   through(all: readonly Placed[], hall: Hall): void {
-    for (const p of all) { this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.45 }); }
+    for (const p of all) { this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.75 }); }
     this.people(figure, { how: [0, 0, 0, 0] });
   }
   // A small light among them, as it is.

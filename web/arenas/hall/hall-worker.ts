@@ -5,7 +5,7 @@ import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told
 import { HallFilm } from '../../../src/survival/hall-film';
 import { HallRun } from '../../../src/survival/hall-run';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Body, Happening, Receipt } from '../../../src/survival/hall-types';
+import type { Body, Calling, Happening, Receipt } from '../../../src/survival/hall-types';
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
@@ -21,8 +21,8 @@ class HallWorker {
   private static floor: Floor = HallRoom.room();
   private static ground = HallRoom.ground(HallWorker.floor);
   private static say(said: Said, over: Transferable[] = []): void { this.scope.postMessage(said, over); }
-  private static opened(key: string): HallRun {
-    return new HallRun(key, this.ground, this.floor);
+  private static opened(key: string, calling?: Calling): HallRun {
+    return new HallRun(key, this.ground, this.floor, calling);
   }
   static hear(this: void, { data }: MessageEvent<Told>): void {
     if ('key' in data) { HallWorker.open(data); return; }
@@ -73,15 +73,15 @@ class HallWorker {
     return Float32Array.from([...foes, ...corpses].flatMap(foe => HallRats.telling(foe)));
   }
   // Another is begun first for a few seconds and thrown away, so that the first bolt of this one is not the slowest.
-  private static open({ key, floor, from }: Extract<Told, { key: string }>): void {
+  private static open({ key, floor, from, calling }: Extract<Told, { key: string }>): void {
     if (floor) { [this.floor, this.ground] = [floor, HallRoom.ground(floor)]; }
     const { start } = this.floor;
     if (!this.run) {
-      const first = this.opened('first');
+      const first = this.opened('first', calling);
       for (let i = 0; i < 120; i++) { first.on(start, i === 60 ? { strikes: true, signs: [start[0], 0] } : {}); }
       HallFilm.of({ spells: ['burning_hands'] }, { level: 2, start }, 0)!.on();
     }
-    this.run = this.opened(key);
+    this.run = this.opened(key, calling);
     this.telling = new PackTelling(this.run.pack);
     const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });

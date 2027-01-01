@@ -17,8 +17,8 @@ import { HallCast } from './hall-cast';
 import { HallNames } from './hall-names';
 
 // What is read of whoever plays, each a number of the rules': their hit points at the most, their armour class, which
-// is better the lower it is, their pace, in hundredths of an ordinary one (Pace), and the harm one bolt of their
-// signature does.
+// is better the lower it is, their pace, in hundredths of an ordinary one (Pace), and the harm that one bolt of their
+// signature does, or else one stroke.
 export type Reading = 'hits' | 'armour' | 'pace' | 'harm';
 export type Readings = Readonly<Record<Reading, number>>;
 // One thing a number is made of: so much by what is worn (item), or by what they are (own).
@@ -106,13 +106,21 @@ export class HallPack {
   get readings(): Readings {
     const { fighter, laden } = this;
     return { hits: fighter.maxHp, armour: Fighting.armorClass(Effects.combatant(fighter)),
-      pace: HallPack.pace(fighter, laden), harm: HallPack.harm(fighter) };
+      pace: HallPack.pace(fighter, laden), harm: this.armed ? HallPack.stroke(fighter) : HallPack.bolt(fighter) };
   }
   private static pace(f: Fighter, laden = false): number {
     return Math.round(1000 * Pace.of({ level: f.level, modifiers: Effects.modifiers(f), laden })) / 10;
   }
+  // Whether they fight with arms, and have no signature.
+  get armed(): boolean { return !this.known.includes(HallCast.spells().signature.ability); }
+  // A stroke of what is in their hand, by the middle of its dice, and all that they add to it.
+  private static stroke(f: Fighter): number {
+    const you = Effects.combatant(f), { bonusMeleeDamage = 0, bonusDamage = 0 } = you.modifiers;
+    const [dice, more, all] = [you.weapon.damage, bonusMeleeDamage, bonusDamage].map(n => Amounts.mean(Amounts.of(n)));
+    return dice! + Fighting.weaponDamage(you, 0, false, more).amount + all!;
+  }
   // A bolt of the signature's, by the middle of its dice, and what its caster adds to every spell.
-  private static harm(f: Fighter): number {
+  private static bolt(f: Fighter): number {
     const { signature: { ability } } = HallCast.spells();
     const does = Content.abilities.find(a => a.id === ability)?.effects.find(e => e.kind === 'damage');
     if (does?.kind !== 'damage') { throw new Error(`${ability} does no harm`); }

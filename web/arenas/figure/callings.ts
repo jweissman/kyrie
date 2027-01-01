@@ -19,12 +19,16 @@ export class Callings {
     // Robe and hood are of their own deep blue: no cloth that people dye comes near it, and no foe wears it, so that
     // whoever plays is found among a hundred (DR-733).
     mage: { wears: { head: 'cowl', body: 'cloth', weapon: 'staff', feet: 'boots' }, manner: 'learned',
-      clothing: { ...Wardrobe.robe('blue', 'gold'), inks: { cloth: [30, 62, 158], trim: [150, 126, 72], hose: [24, 46, 118] } },
+      clothing: { ...Wardrobe.robe('blue', 'gold'),
+        inks: { cloth: [30, 62, 158], trim: [150, 126, 72], hose: [24, 46, 118] } },
       inks: { hood: [34, 72, 176] }, own: [30, 62, 158],
       face: { slope: -0.3, nose: 0.5, chin: 0.4, jaw: -0.5 } },
-    warrior: { wears: { head: 'iron_helm', body: 'ring', weapon: 'longsword', shield: 'round_shield', feet: 'boots' },
-      manner: 'square',
-      clothing: Wardrobe.tunic('madder', 'gall', 'walnut'), face: { slope: 0.1, jaw: 0.8, brow: -0.2, cheeks: 0.2 } },
+    // A red that no foe wears, in the cloak and the skirts of the coat, and dark mail between (DR-733).
+    warrior: { wears: { head: 'iron_helm', body: 'ring', back: 'war_cloak', weapon: 'longsword', shield: 'round_shield',
+      feet: 'boots' }, manner: 'square',
+      clothing: { ...Wardrobe.tunic('scarlet', 'gall', 'walnut'),
+        inks: { cloth: [168, 26, 26], trim: [120, 90, 54], hose: [58, 46, 42] } },
+      face: { slope: 0.1, jaw: 0.8, brow: -0.2, cheeks: 0.2 } },
     mystic: { wears: { body: 'cloth', charm: 'aeon_stone', feet: 'boots' }, manner: 'still',
       clothing: Wardrobe.robe('linen', 'grey'),
       inks: { hair: [58, 54, 52], belt: [118, 104, 82] }, face: { slope: -0.7, eyes: -0.5, cheeks: -0.7, jaw: -0.3 } },

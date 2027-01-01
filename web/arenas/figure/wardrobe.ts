@@ -54,6 +54,7 @@ export class Wardrobe {
   static readonly own: Readonly<Record<string, Worn & { place: string; own: string }>> = {
     hood: { place: 'head', own: 'Hood, up', parts: ['hood'], hides: ['hair'] },
     cowl: { place: 'head', own: 'Hood, down', parts: ['cowl'] },
+    war_cloak: { place: 'back', own: 'Red cloak', parts: ['cloak'], inks: { cloak: [172, 24, 24] } },
     iron_helm: { ...Wardrobe.helm([126, 130, 134], [104, 106, 110]), place: 'head', own: 'Iron helm' },
   };
   static of(thing: string): Worn | undefined { return this.things[thing] ?? this.own[thing]; }

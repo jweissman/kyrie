@@ -1,6 +1,7 @@
 import type { Family } from '../rules/spell-family';
 import type { CharmName, SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
+import { HallArms } from './hall-arms';
 import type { Offered, SpellId } from './hall-types';
 
 // One thing that can be chosen: where it goes, what stands there, what it does; and all of that shortly, for the end.
@@ -43,7 +44,8 @@ export class HallLessons {
       fork: { name: 'Fork',
         alone: { area: 'Two likenesses run out, and draw them off.', aura: 'Mirror images stand about you.',
           reaction: 'Who stands nearest shares each blow with you.', signature: 'For a while two of you cast.' },
-        on: { magic_missile: 'Each missile parts in two where it strikes.', burning_hands: 'Flames go out behind you too.',
+        on: { magic_missile: 'Each missile parts in two where it strikes.',
+          burning_hands: 'Flames go out behind you too.',
           flaming_sphere: 'The ball parts in two where it strikes.', force_shield: 'A second shield stands behind you.',
           fireball: 'Two lesser balls, at two crowds.' } },
     };
@@ -56,13 +58,16 @@ export class HallLessons {
   private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };
   // What is offered, in words, each in the order it is taken by.
-  static told({ spells, charm, slots = [], masteries }: Offered): Choice[] {
+  static told({ spells, charm, slots = [], masteries, again }: Offered): Choice[] {
     if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
     const of = charm && this.charms[charm];
     return of ? slots.map(({ slot, spell }) => {
       const at = this.slots[slot], name = spell ? this.all[spell].name : 'Yourself';
       return { slot: at, name, says: (spell ? of.on[spell] : of.alone[slot])!,
         short: `${of.name} ${spell ? `on ${name}` : `as ${at.toLowerCase()}`}` };
-    }) : spells.map(id => ({ ...this.all[id], short: this.all[id].name }));
+    }) : spells.map(id => {
+      const { name, says } = HallArms.is(id) ? HallArms.told(id, again) : this.all[id];
+      return { name, says, short: name };
+    });
   }
 }

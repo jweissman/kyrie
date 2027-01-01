@@ -61,9 +61,10 @@ export class HallScene {
   private static readonly sizes = 6;
   // play: what goes on in it; it can be given another (HallReels).
   constructor(private play: HallPlay, private readonly lens: ArenaLens) {
-    const mage = new ArenaPerson({ mage: { ...ArenaPerson.nobody, holds: 'staff' } });
-    mage.becomes('mage');
-    this.look = mage.look;
+    const { calling } = play, one = new ArenaPerson({ [calling]: { ...ArenaPerson.nobody,
+      holds: calling === 'mage' ? 'staff' : 'sword' } });
+    one.becomes(calling);
+    this.look = one.look;
   }
   // The pictures for the size that is seen, once the view has come to it, and for the last few that were: the films
   // of a level are each of another (HallReels).
@@ -81,14 +82,15 @@ export class HallScene {
   }
   private stood(points: number): Stood[] {
     const { play: { walk, swing, arm, aim }, lens, look } = this, unit = lens.scale * points;
+    const { wields } = this.play, how = { facing: walk.facing + wields.spun, gone: walk.gone, pace: walk.pace, swing };
     const [a, b] = this.play.shield.pushed, at: Point = [walk.at[0] + a, walk.at[1] + b];
-    const how = { facing: walk.facing, gone: walk.gone, pace: walk.pace, swing };
     const { balls: { casts: cast }, jets } = this.play;
     const bearing = { ...how, look, ...arm && { casts: { aim, up: arm } } };
-    return [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall,
-      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast,
+    return [{ id: 'walker', at, put: this.put([at[0], at[1] - walk.up], points), unit, tall: ArenaFigure.tall,
+      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing),
+        body: { of: this.play.calling, ...how, cast, wields: wields.now,
         looses: this.play.flings, spreads: jets.held, aims: jets.aim - walk.facing },
-      pale: 0.6 * this.play.feel.part('hurt'), seen: 1 }];
+      pale: 0.35 * this.play.feel.part('hurt'), seen: 1 }];
   }
   // part: how much of them is seen.
   private static faintly(this: void, { part, ...bearing }: Parameters<typeof ArenaFigure.as>[0] & { part: number },
@@ -104,7 +106,8 @@ export class HallScene {
     return [...selves.all, ...selves.around(walk.at, walk)].map(({ id, at, facing, gone, pace, as }) => {
       const how = { facing, gone, pace }, part = as === 'double' ? 0.8 : 0.5;
       return { id, at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
-        draw: HallScene.faintly.bind(undefined, { ...how, look, part }), body: { of: 'mage', ...how }, pale: 0.18 };
+        draw: HallScene.faintly.bind(undefined, { ...how, look, part }), body: { of: this.play.calling, ...how },
+          pale: 0.18 };
     });
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
@@ -182,7 +185,7 @@ export class HallScene {
   private lights({ still }: Page): { marks: Effect[] } {
     const { play: { walk: { at }, rats, ready } } = this;
     return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2)] : [],
-        ...HallDangers.marks(rats.all, still), ...this.play.feel.marks(at)] };
+        ...HallDangers.marks(rats.all, still), ...this.play.wields.marks(still), ...this.play.feel.marks(at)] };
   }
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and
   // only while there is any.
@@ -190,7 +193,8 @@ export class HallScene {
     const { lens, play, play: { balls, rats, walk: { at, facing } } } = this;
     const view = [...lens.square([0, 0]), ...lens.square(size)] as const;
     const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, view);
-    const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
+    const cuts = FireParts.both(HallTaken.shown(play, still), play.wields.shown(at, facing, still));
+    const jets = FireParts.both(cuts, play.jets.shown(rats.all, still));
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
     const shown = [jets, seen, burning, play.hexes.shown(rats.all, still),

@@ -5,10 +5,11 @@ import type { HallLevel } from './hall-level';
 // What there is to say of a run: how whoever plays stands, which spells are offered and were learned, what was found
 // (had) and what the last thing found does (finds), how many have fallen, and whether it is over, or there are no rules
 // to be had. edge: how red the edge of the page is, for what they have just lost; asks: what of how to go about they
-// have not done yet, and are told.
+// have not done yet, and are told; arms: they strike, and throw no missiles.
 export interface Saying { you?: Standing; offers?: Offered; taken: readonly string[]; fell: number;
-  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean };
+  had: readonly string[]; finds?: string; edge: number; asks: Ways;
   over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
+interface Ways { walk: boolean; fan: boolean; things: boolean; arms: boolean }
 // What can be asked of the run by its words: one of the spells, another run, what whoever plays wears and carries, and
 // the way out, where there is somewhere that it leads.
 interface Asks { level: HallLevel; takes(which: number): void; begins(): void; opens(): unknown; leaves?(): void }
@@ -77,9 +78,9 @@ export class HallWords {
   }
   static get touch(): boolean { return matchMedia('(pointer: coarse)').matches; }
   // How to go about, said at the start: each part of it until it has been done. By touch there is no fan yet.
-  private static ways({ walk, fan, things }: Saying['asks']): string {
+  private static ways({ walk, fan, things, arms }: Saying['asks']): string {
     const { touch } = this, goes = touch ? 'Touch the floor to walk.' : 'WASD or the right button to walk.';
-    return [...walk ? [goes, 'Missiles go off by themselves.'] : [],
+    return [...walk ? [goes, arms ? 'You strike whoever is before you.' : 'Missiles go off by themselves.'] : [],
       ...fan && !touch ? ['The ring is full. Q or the middle button lets it go.'] : [],
       ...things ? [`${touch ? 'Touch here' : 'I'} to put on what you have found.`] : []].join(' ');
   }
@@ -92,7 +93,9 @@ export class HallWords {
     this.told.hidden = laid === 'none';
     this.told.dataset.laid = laid;
     this.told.toggleAttribute('data-charm', !!how.offers?.charm);
-    if (laid === 'cards') { this.told.replaceChildren(...this.asks.level.lays(how.offers!)); } else { this.asks.level.away(); }
+    if (laid === 'cards') { this.told.replaceChildren(...this.asks.level.lays(how.offers!)); } else {
+      this.asks.level.away();
+    }
     if (laid === 'end') { this.told.replaceChildren(...this.end(how)); }
     if (laid === 'away') {
       this.told.replaceChildren(HallWords.made('p', '', 'The rules are not to be had here. You can walk about.'));

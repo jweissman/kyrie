@@ -28,7 +28,8 @@ export class LooseBody {
   // start: the pose it was struck in, of somebody who faces so; size: how much larger than it was made.
   constructor(private readonly joints: Jointed, private readonly start: Float32Array,
     { thrown, facing, size }: { thrown: Thrown; facing: number; size: number }) {
-    const turn = Rig.turned([0, 0, 0], { aside: facing }), { limbs, trunk, head, tail } = joints;
+    const turn = Rig.turned([0, 0, 0], { aside: facing }, [0, 0, (thrown.from ?? 0) * 100 / size]),
+      { limbs, trunk, head, tail } = joints;
     this.was = Array.from({ length: start.length / 12 }, (_, n) =>
       Rig.then(turn, [...start.subarray(n * 12, n * 12 + 12)]));
     const points: Point3[] = limbs.map(({ places: [top] }, i) =>
@@ -76,7 +77,8 @@ export class LooseBody {
   // them.
   private static ties(out: Tie[], { chain: { places }, points, on }: Hung, rest: readonly V[]): void {
     if (points[0] === -1) {
-      const [a, b, c] = on === 'before' ? [2, 3, 0] : [0, 1, 2], end = points.length === 2 ? places.at(-1)! : places[1]!;
+      const [a, b, c] = on === 'before' ? [2, 3, 0] : [0, 1, 2],
+        end = points.length === 2 ? places.at(-1)! : places[1]!;
       for (const n of [a!, b!]) { out.push(this.tied([n, points[1]!], Space.from(rest[n]!, end))); }
       const far = Math.hypot(...Space.from(rest[c!]!, end));
       out.push({ a: c!, b: points[1]!, least: far * 0.8, most: far * 1.15, firm: 0.5 });
@@ -89,7 +91,7 @@ export class LooseBody {
     out.push({ a: points[0]!, b: points.at(-1)!, least: long * 0.45, most: long, firm: 0.6 });
   }
   // How fast it falls that comes up so high and down again in so long, in squares to a second in a second.
-  private static pull({ high, lasts }: Thrown): number { return 8 * high / (lasts / 1000) ** 2; }
+  private static pull({ high, lasts, held }: Thrown): number { return held ? 14 : 8 * high / (lasts / 1000) ** 2; }
   // How many parts of a turn one goes over that is thrown, by how far; and how much of the blow its limbs have at once.
   private static readonly over = { least: 0.3, each: 0.11, most: 1.25, chance: 0.35 } as const;
   private static readonly limp = 0.45;
@@ -99,7 +101,7 @@ export class LooseBody {
     return (at - Math.floor(at)) * 2 - 1;
   }
   // The trunk with the blow and over by it, its upper part the faster, and somewhat about; the limbs less.
-  private static paces(points: readonly Point3[], mid: V, { id, way: [x, y], far, lasts, high }: Thrown,
+  private static paces(points: readonly Point3[], mid: V, { id, way: [x, y], far, lasts, high, from = 0 }: Thrown,
     size: number): V[] {
     const { least, each, most, chance } = this.over, s = lasts / 1000, unit = 100 / size;
     const turns = Math.min(most, least + each * far) * (1 + chance * this.chance(id, 1)) * 2 * Math.PI / s;
@@ -108,7 +110,7 @@ export class LooseBody {
       const turned = Space.cross(spin, Space.from(mid, at)), part = light === 1 ? this.limp : 1;
       const pace = far * 0.8 / s * unit;
       return [x * pace * part + turned[0] * part, y * pace * part + turned[1] * part,
-        4 * high / s * unit + turned[2] * part];
+        (4 * high - from) / s * unit + turned[2] * part];
     });
   }
   // Whether this throw is another than the one it was made for.
@@ -126,7 +128,7 @@ export class LooseBody {
     for (; this.spare >= LoosePoints.step; this.spare -= LoosePoints.step) {
       points.steps(goal ? 0 : this.pull, () => {
         const mid = LooseBody.middle([0, 1, 2, 3].map(n => points.at(n)));
-        points.shift(0, 4, [want[0] - mid[0], want[1] - mid[1]]);
+        points.shift(0, 4, [want[0] - mid[0], want[1] - mid[1], thrown.held ? thrown.up * unit - mid[2] : 0]);
         if (goal) { points.drawn(goal, 0.06 + 0.5 * risen ** 2); }
       });
     }

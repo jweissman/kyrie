@@ -9,6 +9,7 @@ import type { Jointed } from './jointed';
 import { Moves, type Move } from './moves';
 import { type Between, Poses } from './poses';
 import type { Stance } from './stances';
+import { Wields } from './wielding';
 
 // How one kind of body holds itself at each moment of what it does (Body).
 export interface Played {
@@ -47,8 +48,8 @@ export class PersonPlayed implements Played {
     if (by && !PersonPlayed.reaches(body)) { by.row = PersonPlayed.nearest(now); }
     return now;
   }
-  private static reaches({ looses, spreads }: Body): boolean {
-    return !!spreads || !!looses && looses.since < Deeds.flung;
+  private static reaches({ looses, spreads, wields }: Body): boolean {
+    return !!wields || !!spreads || !!looses && looses.since < Deeds.flung;
   }
   private static nearest([a, b, t]: Between): number { return t < 0.5 ? a : b; }
   // With a weight of their own: as they stop, as they turn about, or as they go, and so far into it from what they were
@@ -85,12 +86,15 @@ export class PersonPlayed implements Played {
     return pace < walk ? PersonPlayed.between(stands, walks, pace / walk)
       : PersonPlayed.between(walks, poses.at('run', gone, stance), (pace - walk) / (run - walk));
   }
-  // An arm flung toward a place, or both held out, while the rest of them stands or goes as it did.
-  private lives({ facing, gone, pace, looses, spreads = 0, aims }: Body, stance: Stance, seconds: number): Between {
+  // An arm flung toward a place, or both held out, or a weapon wielded, while the rest of them stands or goes as it
+  // did.
+  private lives({ facing, gone, pace, looses, spreads = 0, aims, wields }: Body, stance: Stance,
+    seconds: number): Between {
     const { paces: { walk } } = PersonPlayed, move = pace < 0.15 ? 'stand' : pace < (walk + 1) / 2 ? 'walk' : 'run';
     const still = move === 'stand', part = still ? seconds / Moves.lasts.stand : gone;
     const [now, one, two] = [0, 0.05, 0.09].map(late => {
       const pose = Poses.of(stance, move, part - (still ? 0 : late));
+      if (wields) { return Wields.pose(pose, { ...wields, since: Math.max(0, wields.since - late * 0.4) }, still); }
       return spreads ? Deeds.spreads(pose, spreads, aims)
         : looses ? Deeds.looses(pose, looses.aim - facing, looses) : pose;
     });

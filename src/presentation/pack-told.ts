@@ -66,7 +66,7 @@ export class PackTelling {
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
     const spells = new PackSpells(pack, this.many), set = pack.sockets.map(s => s.charm);
-    return { numbers: HallPack.all.map(id => ({ id, label: PackTelling.called[id], ...this.figure(id, now),
+    return { numbers: HallPack.all.map(id => ({ id, label: this.called(id), ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
     cells: this.cells(), spells: spells.told,
     pack: [...pack.things.filter(i => !i.equipped && !set.includes(i.id)).map(i => i.id), ...spells.kept],
@@ -74,8 +74,18 @@ export class PackTelling {
       ...spells.things]),
     load: WornSlots.load(pack.catalog, pack.creature).said };
   }
-  private static readonly called: Readonly<Record<Reading, string>> = { hits: 'Hit points', armour: 'Armour class',
-    pace: 'Pace', harm: 'Signature' };
+  private called(id: Reading): string {
+    return { hits: 'Hit points', armour: 'Armour class', pace: 'Pace',
+      harm: this.pack.armed ? 'Stroke' : 'Signature' }[id];
+  }
+  // What they strike with: its name, as the catalogue has it, and what the rules have of it.
+  private get held(): { name: string; dice: string; kind: string } {
+    const { pack: { things, catalog, fighter: { equipment } } } = this,
+      { damage = '1d2', type = 'blunt' } = equipment?.weapon ?? {};
+    const thing = things.find(i => i.equipped && catalog.get(i.definition).slot === 'weapon');
+    return { name: thing ? Words.upper(catalog.get(thing.definition).name) : 'Bare hands', dice: `${damage}`,
+      kind: type };
+  }
   private static signature(): { name: string; dice: string; thrown: readonly Die[]; kind: string } {
     const { signature: { ability } } = HallCast.spells(), spell = Content.abilities.find(a => a.id === ability)!;
     const does = spell.effects.find(e => e.kind === 'damage');
@@ -85,6 +95,10 @@ export class PackTelling {
   }
   // What one bolt throws, and what is added to it: all that its harm comes to past the middle of its dice.
   private bolt(harm: number): string {
+    if (this.pack.armed) {
+      const { dice } = this.held, more = harm - Amounts.mean(dice);
+      return more ? `${dice}+${PackTelling.number(more)}` : dice;
+    }
     const { thrown } = PackTelling.signature(), dice = thrown.map(d => `${d.count}d${d.sides}`).join('+');
     const more = harm - thrown.reduce((n, d) => n + d.count * (d.sides + 1) / 2, 0);
     return more ? `${dice}+${more}` : dice;
@@ -93,20 +107,22 @@ export class PackTelling {
     if (id === 'hits') { return { value: `${now.hits}`, note: 'at the most' }; }
     if (id === 'armour') { return { value: `${now.armour}`, note: 'lower is harder to hit' }; }
     if (id === 'pace') { return { value: `${PackTelling.number(now.pace)}%`, note: 'of an ordinary run' }; }
-    const { name, kind } = PackTelling.signature();
+    const { name, kind } = this.pack.armed ? this.held : PackTelling.signature();
+    if (this.pack.armed) { return { value: this.bolt(now.harm), note: `${name}, ${kind}` }; }
     return { value: `${this.many} × ${this.bolt(now.harm)}`, note: `${name}, ${kind}` };
   }
   private static number(n: number): string { return `${Math.round(n * 100) / 100}`; }
   private static signed(n: number): string { return n < 0 ? `−${this.number(-n)}` : `+${this.number(n)}`; }
   private made(id: Reading, now: Readings, of: readonly Made[]): string {
     const parts = of.map((m, i) => this.part(id, m, i === 0));
-    return `${PackTelling.called[id]} ${this.figure(id, now).value}: ${parts.join(', ')}.`;
+    return `${this.called(id)} ${this.figure(id, now).value}: ${parts.join(', ')}.`;
   }
   private part(id: Reading, { by, item, own }: Made, first: boolean): string {
     if (item) { return `${this.pack.catalog.get(this.pack.thing(item)!.definition).name} ${PackTelling.signed(by)}`; }
     if (first) {
-      return { hits: `${by}, a mage of the ${Spellcasting.ordinal(this.pack.creature.base.level)} level`, armour: `${by}`, pace: `${by}`,
-        harm: `${this.many} bolts of ${this.bolt(by)} each` }[id];
+      const { armed, creature: { classId, base: { level } } } = this.pack;
+      return { hits: `${by}, a ${classId} of the ${Spellcasting.ordinal(level)} level`, armour: `${by}`, pace: `${by}`,
+        harm: armed ? this.bolt(by) : `${this.many} bolts of ${this.bolt(by)} each` }[id];
     }
     const { carried, most } = this.pack.load;
     if (own === 'laden') { return `and half of that, carrying ${carried} of ${most}`; }

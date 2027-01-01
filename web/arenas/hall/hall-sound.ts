@@ -45,7 +45,9 @@ export class HallSound {
   }
   told(r: Happening, rats: HallRats, you: Point): void {
     const at = 'at' in r ? r.at : 'who' in r && r.who ? rats.stands(r.who) : undefined;
-    if (!at || (r.kind !== 'draws' && r.kind !== 'whirls' && r.kind !== 'throws' && r.kind !== 'breaks')) { return; }
+    if (!at || (r.kind !== 'draws' && r.kind !== 'whirls' && r.kind !== 'throws' && r.kind !== 'breaks'
+      && r.kind !== 'strokes' && r.kind !== 'heaves' && r.kind !== 'circled' && r.kind !== 'parries'
+      && r.kind !== 'leaps' && r.kind !== 'treads')) { return; }
     const on = this.context(), to = on && HallSound.from(on, at, you);
     if (!on || !to) { return; }
     if (r.kind === 'draws') { this.creaks(on, to); }
@@ -59,6 +61,30 @@ export class HallSound {
       this.hiss(on, to, { from: 1500, to: 500, narrow: 2, loud: 0.12, long: 0.16 });
     }
     if (r.kind === 'breaks') { this.comes(on, to, r.in); }
+    if (r.kind === 'strokes') { this.cuts(on, to, r.beat > 1 || r.hard > 0.5, r.met); }
+    if (r.kind === 'circled') { this.cuts(on, to, true, r.met); }
+    if (r.kind === 'parries') { this.rings(on, to); }
+    if (r.kind === 'leaps') { this.hiss(on, to, { from: 300, to: 900, narrow: 1.3, loud: 0.22, long: r.lasts }); }
+    if (r.kind === 'treads') {
+      HallSound.note(on, to, { from: 82, to: 34, loud: 0.7, long: 0.3 });
+      this.hiss(on, to, { from: 700, to: 140, narrow: 0.8, loud: 0.4, long: 0.24 });
+    }
+    if (r.kind === 'heaves') { this.hiss(on, to, { from: 420, to: 190, narrow: 1.4, loud: 0.3, long: 0.3 }); }
+  }
+  // The wind of a blade, the lower of the greatest of three; and a dull beat under it where it has met anybody.
+  private cuts(on: AudioContext, to: AudioNode, great: boolean, met: number): void {
+    const [from, down] = great ? [1500, 380] : [2300, 700];
+    this.hiss(on, to, { from, to: down, narrow: 1.2, loud: great ? 0.3 : 0.18, long: great ? 0.26 : 0.17 });
+    if (!met) { return; }
+    HallSound.note(on, to, { from: great ? 105 : 140, to: 48, loud: great ? 0.5 : 0.3, long: 0.16 });
+    this.hiss(on, to, { from: 900, to: 260, narrow: 1, loud: Math.min(0.4, 0.14 + 0.05 * met), long: 0.09 });
+  }
+  // Steel upon steel: notes that no one string would give together, and are soon gone.
+  private rings(on: AudioContext, to: AudioNode): void {
+    for (const [i, from] of [1870, 2790, 4130].entries()) {
+      HallSound.note(on, to, { from, to: from * 0.985, loud: 0.16 / (i + 1), long: 0.34 - i * 0.08, shape: 'triangle' });
+    }
+    this.hiss(on, to, { from: 5200, to: 2400, narrow: 1.2, loud: 0.2, long: 0.05 });
   }
   // Fainter with its distance, and on its own side.
   private static from(on: AudioContext, [x, y]: Point, [ax, ay]: Point): AudioNode {

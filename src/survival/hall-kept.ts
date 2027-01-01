@@ -18,9 +18,9 @@ export interface Kept { tick: number; at: Place; level: number; got: number; spe
 export class HallKept {
   private static round(n: number): number { return Math.round(n * 100) / 100; }
   private static place([x, y]: Place): [number, number] { return [this.round(x), this.round(y)]; }
-  static of({ fight, fight: { tick, player, foes }, level, got, pack, sparks, things }: HallRun): Kept {
+  static of({ fight, fight: { tick, player, foes }, level, got, pack, arms, sparks, things }: HallRun): Kept {
     return { tick, at: this.place(player.at), level, got,
-      spells: pack.sockets.slice(1).flatMap(s => s.spell ?? []),
+      spells: [...pack.sockets.slice(1).flatMap(s => s.spell ?? []), ...arms],
       charms: pack.creature.state.charms,
       found: pack.things.filter(i => i.id.startsWith('found-')).map(i => i.definition),
       foes: foes.filter(f => f.fighter.hp > 0 && !fight.over).map(({ kind = 'rat', great = false, at, fighter }) =>

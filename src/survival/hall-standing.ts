@@ -1,3 +1,4 @@
+import type { Thrust } from './hall-thrown';
 import type { Body, Ground, Happening, Place } from './hall-types';
 
 // When a spell comes to somebody: a word of its own for this casting, with how much of its force, from where, and
@@ -22,6 +23,12 @@ export interface Stands { readonly ability: string; pace?: number; on(tick: numb
   burns?(at: Place, far: number): void; ends?(): void; again?(tick: number): void }
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.
 export interface Passing { ability: string; by: Place; from: Place; to: Place }
+// What arms ask of it besides (HallArms): a blow with what is in the hand, which the rules settle, as another act of
+// theirs than a plain one (act), or with so much of its force; to have somebody
+// thrown; and whether one is thrown already, or lies for it.
+export interface Armed extends Around {
+  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string; force?: number }): void;
+  throws(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
 // (Body.to), and does the rest by itself. strikes: a blow that has met somebody, for the rules to settle,
 // and whether it did harm. casts: the same of a spell of theirs, by its name in the rules; stops: where such a spell

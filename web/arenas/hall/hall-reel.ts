@@ -13,12 +13,13 @@ export class HallReel {
   private static readonly is = { step: 40, still: 1400 } as const;
   readonly canvas = document.createElement('canvas');
   readonly play: HallPlay;
-  private readonly filmed = new HallFilmed();
+  private readonly filmed: HallFilmed;
   private across = 1;
   // How many milliseconds have gone by since it was last drawn; and whether it has been.
   private due = 0;
   private drawn = false;
   constructor(hall: HallPlay, private readonly still: boolean) {
+    this.filmed = new HallFilmed(hall.calling);
     this.play = new HallPlay(this.filmed, hall.room, hall);
   }
   shows({ across, all }: Film): void {
