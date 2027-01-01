@@ -11,7 +11,7 @@ export class QuayStones {
     const { of, of: { chance: r } } = this, { from, to, edge } = quay, joint = 0.018;
     of.piece({ at: [(from + to) / 2, edge - 0.95, -1.9], half: [(to - from) / 2, 0.68, 1.75], stuff: 'dirt', round: 0,
       shade: 0.5 });
-    for (let k = 0; k < 6; k++) {
+    for (let k = 0; k < 5; k++) {
       const top = -0.36 - k * 0.52;
       this.masonry.row(from + r.of(-0.5, 0), to, [0.85, 1.6], (a, b) => {
         of.piece({ at: [(a + b) / 2, edge - 0.3 + 0.03 * k + r.of(-0.02, 0.02), top - 0.26],
@@ -49,11 +49,12 @@ export class QuayStones {
   private walls(): void {
     const { masonry } = this, { from, to, wall, loft, up, mouth } = quay;
     const { rough, courses: { low, high } } = QuayStones;
-    const arch = { ...mouth, over: mouth.half + 0.44 };
-    masonry.wall([from, to], [wall, 0], low, { ...rough, arch });
+    const arch = { ...mouth, over: mouth.half + 0.44 }, door = { ...quay.door, over: quay.door.half + 0.44 };
+    masonry.wall([from, to], [wall, 0], low, { ...rough, arches: [door, arch] });
     masonry.wall([from, to], [loft, up], high, rough);
-    masonry.cores([from, to], arch, 3.7, wall); masonry.core([from, to], [up, up + 2.4], loft);
-    masonry.arch(arch, wall, 11);
+    masonry.cores([from, 1.8], door, 3.7, wall); masonry.cores([1.8, to], arch, 3.7, wall);
+    masonry.core([from, to], [up, up + 2.4], loft);
+    masonry.arch(arch, wall, 11); masonry.arch(door, wall, 7);
   }
   // The store behind it: its sides, its back and the boards over it.
   private within(): void {

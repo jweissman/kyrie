@@ -23,20 +23,28 @@ layout(location=0) in vec3 place; layout(location=1) in vec3 way; layout(locatio
 layout(location=3) in vec4 info;
 invariant gl_Position;
 invariant gl_Position;
-out vec3 at, n, q; flat out int kind; flat out float own, shade; out float edge;
+out vec3 at, n, q; flat out int kind; flat out float own, shade, keeps; out float edge;
 ${seeing}
 void main() {
-  at = place; n = way; q = on; kind = int(info.x + .5); own = info.y; edge = info.z; shade = info.w;
+  at = place; n = way; q = on; kind = int(info.x + .5);
+  own = fract(info.y); keeps = step(1., info.y); edge = info.z; shade = info.w;
   gl_Position = put(place);
 }`;
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
 // whoever plays, all from the solids' own first.
 const opened = `uniform vec4 well, rows; ${wells}
-float stays() { return left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy); }`;
+float stays() { return max(keeps * step(.02, flip.z), 
+  left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy)); }
+// How much there is of a net at a place on it: its cords, which are as thin as they are seen.
+float corded(vec2 q) {
+  vec2 p = q * vec2(11., 9.); p = vec2(p.x + p.y, p.x - p.y); vec2 d = abs(fract(p) - .5), f = fwidth(p);
+  vec2 on = smoothstep(.5 - .045 - f, .5 - .045 + f * .3, d); return max(on.x, on.y);
+}`;
 // Only how near they are, before anything is coloured, so that each point of the canvas is coloured once.
 export const solidNear = `#version 300 es
-precision highp float; in vec3 at; uniform vec4 flip; out vec4 colour; ${opened}
-void main() { colour = vec4(stays()); }`;
+precision highp float; precision highp int; in vec3 at, q; flat in int kind; flat in float keeps;
+uniform vec4 flip; out vec4 colour; ${opened}
+void main() { colour = vec4(stays() * (${Kinds.is('net')} ? corded(q.xy) : 1.)); }`;
 
 // The picture of noise, in three ways, that every stuff has its unevenness from.
 export const grain = `uniform highp sampler3D grain;
@@ -68,7 +76,7 @@ const roughness = `float rough(vec3 p) {
       + .3 * noise(p * 2.2);
   }
   if (${Kinds.is('clay')}) { return .5 * noise(vec3(1., 1., 26.) * p) * seen(px, .04) + .6 * noise(p * 4.); }
-  if (${Kinds.is('iron', 'flame')}) { return 0.; }
+  if (${Kinds.is('iron', 'flame', 'gold', 'cloth', 'net', 'pool')}) { return 0.; }
   return noise(p * 2.7) * 1.2 + noise(p * 7.1 + 3.) * .55 * seen(px, .14) + noise(p * 19. + 7.) * .3 * seen(px, .05)
     - .35 * smoothstep(.72, .95, noise(p * 6.3 + 31.)) * seen(px, .12);
 }`;
@@ -116,10 +124,25 @@ void fired() {
   // What is seen of it from behind is its inside.
   ink *= mix(.06, 1., step(-.05, dot(N, V)));
 }
+// A banner: red, with a border and a sun of old gold, by where on it a place is.
+void clothed() {
+  vec2 p = q.xy; float rim = min(min(p.x, 1. - p.x) * 1., (1. - p.y) * 2.6), line = fwidth(rim) + .004;
+  vec2 d = vec2(p.x - .5, (p.y - .42) * 2.6); float r = length(d), turn = atan(d.y, d.x);
+  float sun = smoothstep(.19 + .008, .19, r)
+    + smoothstep(.01, -.01, r - .25 - .09 * abs(sin(turn * 6.))) * smoothstep(.215, .225, r);
+  float gold = max(clamp(sun, 0., 1.), smoothstep(.07 - line, .07, rim) * smoothstep(.115 + line, .115, rim));
+  ink = mix(vec3(.2, .016, .018), vec3(.4, .255, .07), gold) * (.78 + .4 * noise(at * 7.)); gloss = .2;
+}
 void coloured(vec3 p) {
   if (${Kinds.is('paving', 'wet')}) { paved(); } else if (${Kinds.is('wall')}) { walled(); } else if (${Kinds.is('wood')}) { wooden(p); }
   else if (${Kinds.is('clay')}) { fired(); } else if (${Kinds.is('iron')}) { ink = vec3(.035) * (.7 + .6 * mid); gloss = .5; }
-  else if (${Kinds.is('pool')}) { ink = vec3(.012, .024, .024); wet = 1.; }
+  else if (${Kinds.is('pool')}) { ink = vec3(.012, .03, .032); wet = 1.; }
+  else if (${Kinds.is('cloth')}) { clothed(); }
+  else if (${Kinds.is('gold')}) { ink = vec3(.5, .31, .08) * (.7 + .5 * mid); gloss = .8; }
+  else if (${Kinds.is('scale')}) { ink = mix(vec3(.3, .34, .38), vec3(.1, .14, .17), smoothstep(.2, .9, N.z)); gloss = .7; }
+  else if (${Kinds.is('sack')}) { ink = vec3(.34, .29, .2) * (.65 + .5 * mid + .2 * noise(at * 30.)); }
+  else if (${Kinds.is('net')}) { ink = vec3(.2, .165, .11) * (.6 + .6 * mid); }
+  else if (${Kinds.is('salt')}) { ink = vec3(.62, .62, .6) * (.72 + .3 * mid + .25 * (noise(at * 34.) - .5)); }
   else if (${Kinds.is('leaf')}) { ink = vec3(.05, .085, .035) * (.35 + 1.1 * noise(at * 9.) * (.5 + mid)); }
   else { ink = vec3(.085, .075, .062) * (.6 + .8 * broad); }
   ink *= shade * mix(1., .5, wet);
@@ -140,13 +163,22 @@ vec3 turned(vec3 p) {
   vec2 g = vec2(rough(p + dx), rough(p + dy)) - h; vec3 R1 = cross(Y, N), R2 = cross(N, X); float det = dot(X, R1);
   return abs(det) > 1e-9 ? normalize(N - clamp(amp * (g.x * R1 + g.y * R2) / det, -.7, .7)) : N;
 }
+// The top of small water, which rings go out over from where more falls into it.
+vec3 rippled() {
+  vec2 p = at.xy; float t = when.x;
+  vec2 lean = vec2(noise(vec3(p * 2.6, t * .5)) - noise(vec3(p * 2.6 + .4, t * .5)),
+    noise(vec3(p * 3.1 + 9., t * .5)) - noise(vec3(p * 3.1 + 9.4, t * .5))) * .5;
+  lean += vec2(cos(q.x * 2.), sin(q.x * 2.)) * .035 * sin(q.z * 30. - t * 4.) * smoothstep(.68, .2, q.z) * seen(px, .2);
+  return normalize(vec3(lean, 1.));
+}
 float far() {
   float level = at.z - flip.z, y = at.y - .35 * step(.7, N.z);
   return N.z > .7 && abs(level) < .16 ? .9 : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.);
 }
 void main() {
-  if (flip.y > .5 && at.z < flip.x) { discard; }
+  if (flip.y > .5 && (at.z < flip.x || ${Kinds.is('net')})) { discard; }
   px = 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay')} ? at : q) + own * 61.; h = rough(p); vec3 bent = turned(p);
+  if (${Kinds.is('pool')}) { N = rippled(); bent = N; }
   broad = noise(p * .9); mid = noise(p * 3.1 + 9.); worn = clamp(edge * (.5 + mid), 0., 1.);
   damp = noise(at * .55 + 4.) * .6 + noise(at * 1.7) * .4;
   coloured(p);
