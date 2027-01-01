@@ -10,7 +10,8 @@ import type { HallRats } from './hall-rats';
 import { HallTaken } from './hall-taken';
 
 type Casts = Extract<Happening, { kind: 'casts' }>;
-type Gone = Casts & { since: number; gone?: number; burnt?: Point; from: Point };
+// by: where whoever plays is, if it goes out of their hand.
+type Gone = Casts & { since: number; gone?: number; burnt?: Point; from: Point; by?: Point };
 // How a spell is drawn; for how many seconds it is seen past its own time; the moment of it that is shown whole to
 // whoever asks for less motion.
 interface Way { draws(this: void, one: Went): Shown; after: number; rests: number }
@@ -20,7 +21,7 @@ interface Way { draws(this: void, one: Went): Shown; after: number; rests: numbe
 export class HallCasts {
   private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
     scorching_ray: { draws: RaysSeen.scorching.bind(RaysSeen), after: 0.4, rests: 0.12 },
-    ray_of_frost: { draws: RaysSeen.frost.bind(RaysSeen), after: 0.5, rests: 0.1 },
+    ray_of_frost: { draws: RaysSeen.frost.bind(RaysSeen), after: 1.1, rests: 0.1 },
     lightning_bolt: { draws: RaysSeen.lightning.bind(RaysSeen), after: 0.3, rests: 0.05 },
     acid_arrow: { draws: RaysSeen.acid.bind(RaysSeen), after: 2.5, rests: 0.1 },
     cone_of_cold: { draws: BlastsSeen.cold.bind(BlastsSeen), after: 4.4, rests: 0.5 },
@@ -37,8 +38,10 @@ export class HallCasts {
     const one = r.kind === 'ceases' && this.all.find(o => o.id === r.id && o.ability === r.ability);
     if (one) { Object.assign(one, { gone: 0, ...r.burnt && { burnt: r.burnt } }); }
   }
-  on(ms: number): void {
+  on(ms: number, you: Point): void {
     for (const one of this.all) {
+      const own = one.by ?? (one.since === 0 && Math.hypot(one.from[0] - you[0], one.from[1] - you[1]) < 1.5);
+      if (own) { one.by = [you[0], you[1]]; }
       one.since += ms / 1000;
       if (one.gone !== undefined) { one.gone += ms / 1000; }
     }
@@ -49,22 +52,28 @@ export class HallCasts {
   }
   // The line of one in the air: out of a hand that is held out, or off the body of whoever it goes on from, to the
   // middle of whoever it is for, who may have gone on since.
-  private line({ line, to, ability, from, since, lasts }: Gone, you: Point, rats: HallRats): Held[] {
+  private line({ line, to, ability, by, since, lasts }: Gone, rats: HallRats): Held[] {
     const all = (line ?? []).map(([x, y]): Point => [x, y]), body = to ? HallTaken.meets(to).up * 0.75 : 0.6;
-    const now = to && ability === 'acid_arrow' && since < lasts ? rats.stands(to) : undefined;
-    if (now) { all[all.length - 1] = now; }
+    const held = ability === 'ray_of_frost', now = to && (held || ability === 'acid_arrow') && since < lasts ? rats.stands(to) : undefined;
+    if (held && by) { all[0] = by; }
+    if (now) { all[1] = held ? HallCasts.through(all, now) : now; }
     const [a, b] = [all[0]!, all[1]!], far = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
-    const hand = Math.hypot(from[0] - you[0], from[1] - you[1]) < 1.5 ? 0.5 : 0.12;
+    const hand = by ? 0.5 : 0.12;
     return all.map((at, i): Held => i ? { at, up: to ? body : 0.7 }
       : { at: [at[0] + (b[0] - a[0]) / far * hand, at[1] + (b[1] - a[1]) / far * hand], up: hand > 0.3 ? 0.95 : 0.5 });
   }
-  shown(you: Point, rats: HallRats, still: boolean): Shown {
+  // Where a line that goes on through somebody comes to, as far as it went at first.
+  private static through([a, b]: readonly Point[], now: Point): Point {
+    const far = Math.hypot(b![0] - a![0], b![1] - a![1]), off = Math.hypot(now[0] - a![0], now[1] - a![1]) || 1;
+    return [a![0] + (now[0] - a![0]) / off * far, a![1] + (now[1] - a![1]) / off * far];
+  }
+  shown(rats: HallRats, still: boolean): Shown {
     let out = FireParts.nothing;
     for (const one of this.all) {
       const { ability, id, at, far, lasts, since, way, line, gone, burnt } = one,
         { draws, rests, after } = HallCasts.ways[ability]!;
       const went: Went = { key: `${ability}/${id}`, at: [at[0], at[1]], far, lasts, since: still ? rests : since,
-        ...way && { way: [way[0], way[1]] }, ...line && { line: this.line(one, you, rats) },
+        ...way && { way: [way[0], way[1]] }, ...line && { line: this.line(one, rats) },
         ...gone !== undefined && !still && { gone }, ...burnt && { burnt } };
       const { soft } = FireParts,
         left = gone === undefined ? 1 - soft((since - lasts - after * 0.3) / (after * 0.6)) : 1 - soft(gone / 0.8);

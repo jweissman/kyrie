@@ -2,6 +2,7 @@ import { Charms, type Cast, type Step } from '../rules/charms';
 import { HallAim } from './hall-aim';
 import { HallLater } from './hall-later';
 import { HallRested } from './hall-rested';
+import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place, SpellId } from './hall-types';
 
@@ -11,11 +12,12 @@ interface Way { every: number; reach: number; lasts: number; chills?: number; mo
 interface Struck { force: number; tick: number; on: readonly Step[]; had: Set<Body> }
 
 // A ray in a slot: straight, at once, at one. Scorching Ray is for whoever has the most left of them, and is seldom;
-// Ray of Frost for the nearest that is not frozen yet, and hardly ever stops.
+// Ray of Frost is a line that is held on the nearest that is not frozen yet, and goes on through: the first has the
+// harm of it, and all that it crosses are chilled.
 export class HallRays extends HallRested implements Stands {
   private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
     scorching_ray: { every: 3.4, reach: 9, lasts: 0.5, more: [7, 11] },
-    ray_of_frost: { every: 0.75, reach: 7, lasts: 0.34, chills: 1, more: [] },
+    ray_of_frost: { every: 0.75, reach: 7, lasts: 0.85, chills: 1, more: [] },
   };
   private static readonly springs = 4.5;
   private readonly aim: HallAim;
@@ -51,13 +53,28 @@ export class HallRays extends HallRested implements Stands {
   private strikes(from: Place, foe: Body, { force, tick, on, had }: Struck): void {
     const { around, aim, ability, way: { lasts, chills } } = this, { at, fighter: { id: to } } = foe, id = ++this.many;
     had.add(foe);
-    around.say({ kind: 'casts', id, ability, at: from, line: [from, at], to, far: 0, lasts });
+    around.say({ kind: 'casts', id, ability, at: from, line: [from, chills ? this.end(from, at) : at], to, far: 0, lasts });
     around.falls(ability, foe, { when: `${tick}:${id}`, force, from });
-    if (chills) { around.chills(foe, chills); }
+    if (chills) { for (const one of this.crossed(from, at)) { around.chills(one, one === foe ? chills : chills / 2); } }
     const next = Charms.next(on, force);
     for (let n = 0; n < (next?.many ?? 0); n++) {
       const other = aim.next(foe, HallRays.springs, had);
       if (other) { this.strikes(at, other, { force: next!.force, tick, on: next!.on, had }); }
     }
+  }
+  // Where a line comes to that goes on through a place, as far as it reaches or as the first stone.
+  private end(from: Place, at: Place): Place {
+    const { around: { ground }, way: { reach } } = this, [x, y] = HallSpace.way(from, at);
+    let off = HallSpace.far(from, at);
+    for (; off < reach && ground.clear(from, [from[0] + x * (off + 0.5), from[1] + y * (off + 0.5)]); off += 0.5) {
+      /* on */ }
+    return [from[0] + x * off, from[1] + y * off];
+  }
+  private crossed(from: Place, at: Place): Body[] {
+    const end = this.end(from, at), [x, y] = HallSpace.way(from, at), far = HallSpace.far(from, end);
+    return this.around.foes().filter(({ at: [a, b], round }) => {
+      const on = (a - from[0]) * x + (b - from[1]) * y;
+      return on > 0 && on < far && Math.abs((a - from[0]) * y - (b - from[1]) * x) < round + 0.15;
+    });
   }
 }

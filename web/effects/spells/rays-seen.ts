@@ -36,20 +36,26 @@ export class RaysSeen {
     return { ...F.nothing, among: among.sort(F.rows), over, lights: on < 0.02 ? [] : [F.light(`${key}/a`, b.at, 2.3, 1.1 * on),
       F.light(`${key}/b`, a.at, 1.3, 0.5 * on)] };
   }
-  // Thin and clear, two threads about a third; ice leaps off whoever it meets, and its breath hangs there.
+  // A line that is held, and goes on through: clear, with two threads about it; ice leaps off it all along, its breath
+  // sinks from it, and the floor is rimed below it when it is gone.
   static frost(one: Went): Shown {
-    const { key, since: t, lasts } = one, [a, b, [x, y]] = this.ends(one), turn = Math.atan2(-y, -x),
-      over: Piece[] = [];
-    const on = F.soft(t / 0.04) * (1 - F.soft((t - lasts * 0.4) / (lasts * 0.6)));
-    const among = M.ray(key, 'cold', M.straight(a, M.between(a, b, F.soft(t / 0.08))), { wide: 0.17, strong: on, t });
-    for (let i = 0; i < 5; i++) {
-      for (const p of M.thrown(`${key}/ice/${i}`, b, t - 0.06, { tint: 'ice', turn, spread: 1.3, fast: 1.7, rise: 2, wide: 0.05,
-        lives: 0.5 })) { over.push(p); }
+    const { key, since: t, lasts } = one, [a, b] = this.ends(one), over: Piece[] = [], under: Piece[] = [];
+    const on = F.soft(t / 0.05) * (1 - F.soft((t - lasts + 0.1) / 0.3)), whole = M.off(a, b), run = F.soft(t / 0.1);
+    const among = M.ray(key, 'cold', M.straight(a, M.between(a, b, run)), { wide: [0.2, 0.34], strong: on, t });
+    for (let i = 0; i < whole * 3; i++) {
+      const own = `${key}/ice/${i}`, u = (i + F.part(own)) / (whole * 3), from = M.between(a, b, u);
+      for (const p of M.thrown(own, from, t - u * 0.1 - F.part(`${own}/of`) * lasts * 0.8, { tint: 'ice', turn: 0, spread: Math.PI,
+        fast: 1.3, rise: 1.3, wide: 0.05, lives: 0.45 })) { over.push(p); }
     }
-    if (t > 0.05 && t < 0.75) {
-      among.push(M.breath(`${key}/breath`, b, { R: 0.3 + 0.35 * F.nears(t, 4), thick: 0.55, old: t / 0.75, tint: [0.6, 0.76, 0.95] }));
+    for (let i = 0; i < whole * 1.4; i++) {
+      const own = `${key}/low/${i}`, u = (i + 0.5) / (whole * 1.4), from = M.between(a, b, u), old = (t - u * 0.1) / (lasts + 0.5);
+      if (old <= 0 || old >= 1) { continue; }
+      among.push(M.breath(own, { at: from.at, up: from.up * (1 - 0.7 * old) },
+        { R: 0.3 + 0.3 * old, thick: 0.34, old, tint: [0.56, 0.72, 0.92], long: 1.4 }));
+      for (const p of M.pool(own, from.at, 'frost', { far: 0.42, come: F.soft(t * 3 - u), seen: 0.55 * (1 - F.soft((t - lasts - 0.3) / 0.8)), t })) { under.push(p); }
     }
-    return { ...F.nothing, among, over, lights: this.light(key, 'light of cold', [b.at, 1.5, 0.45 * on]) };
+    const lights = [0.3, 0.8].flatMap((u, i) => this.light(`${key}/${i}`, 'light of cold', [M.between(a, b, u).at, 2, 0.5 * on]));
+    return { under, among: among.sort(F.rows), over, lights };
   }
   private static light(key: string, substance: string, [at, reach, bright]: readonly [Point, number,
     number]): Effect[] {
@@ -101,21 +107,22 @@ export class RaysSeen {
   static acid(one: Went): Shown {
     const { key, since: t, lasts } = one, [a, b] = this.ends(one), among: Piece[] = [], over: Piece[] = [];
     if (t < lasts) {
-      const u = t / lasts, from = Math.max(0, u - 0.34),
+      const u = t / lasts, from = Math.max(0, u - 0.42),
         line = Array.from({ length: 7 }, (_, i) =>
         this.lobbed([a, b], from + (u - from) * i / 6));
-      for (const p of M.ray(key, 'acid', line, { wide: [0.07, 0.25], strong: 1, t })) { among.push(p); }
+      for (const p of M.ray(key, 'acid', line, { wide: [0.1, 0.46], strong: 1, t })) { among.push(p); }
     }
     const s = t - lasts;
-    for (let i = 0; i < 12 && s > 0; i++) {
-      for (const p of M.thrown(`${key}/drop/${i}`, b, s, { tint: 'acid', turn: 0, spread: Math.PI, fast: 2.3, rise: 2.6, wide: 0.06,
+    for (let i = 0; i < 22 && s > 0; i++) {
+      for (const p of M.thrown(`${key}/drop/${i}`, b, s, { tint: 'acid', turn: 0, spread: Math.PI, fast: 2.8, rise: 2.8, wide: 0.08,
         lives: 0.6 })) { over.push(p); }
     }
     for (let i = 0; i < 2 && s > 0 && s < 1; i++) {
       among.push(M.breath(`${key}/fume/${i}`, { at: [b.at[0] + (i - 0.5) * 0.3, b.at[1]], up: b.up + s * 0.7 },
         { R: 0.3 + 0.3 * s, thick: 0.5, old: s, tint: [0.34, 0.44, 0.16], hides: 0.8 }));
     }
-    return { under: s > 0 ? M.pool(`${key}/pool`, [b.at[0], b.at[1] + 0.05], 'acid', { far: 0.5, come: F.nears(s, 9), seen: 1 - F.soft((s - 1.4) / 1),
-      t: s }) : [], among, over, lights: [] };
+    return { under: s > 0 ? M.pool(`${key}/pool`, [b.at[0], b.at[1] + 0.05], 'acid', { far: 0.62, come: F.nears(s, 9), seen: 1 - F.soft((s - 1.4) / 1),
+      t: s }) : [], among, over, lights: this.light(key, 'light of acid', [t < lasts ? M.between(a, b, t / lasts).at : b.at, 1.7,
+        0.6 * (1 - F.soft(s / 0.5))]) };
   }
 }

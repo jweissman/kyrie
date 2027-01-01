@@ -12,6 +12,7 @@ export interface Went { key: string; at: Point; far: number; lasts: number; sinc
 type Rgb = readonly [number, number, number];
 export const tints = { ice: { hue: [0.5, 0.68, 0.88], heart: [0.97, 1, 1.05] }, stone: { hue: [0.24, 0.24, 0.27],
   heart: [0.5, 0.5, 0.53] }, acid: { hue: [0.22, 0.45, 0.04], heart: [0.85, 1.05, 0.35] },
+  leaf: { hue: [0.42, 0.3, 0.07], heart: [0.85, 0.66, 0.2] }, dry: { hue: [0.3, 0.16, 0.06], heart: [0.6, 0.36, 0.14] },
   dust: { hue: [0.36, 0.33, 0.3], heart: [0.56, 0.53, 0.5] }, grease: { hue: [0.1, 0.08, 0.04], heart: [0.4, 0.33,
     0.18] } } as const;
 // How something is thrown: which way at first, and how far to either side; how fast along the floor, and up; and how
