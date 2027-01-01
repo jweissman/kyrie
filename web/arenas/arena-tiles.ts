@@ -3,7 +3,8 @@ import type { ArenaPainter, Picture, Tile as Laid } from './arena-painter';
 import type { Arena } from './arena-types';
 
 interface Tile { unit: number; x: number; y: number; at: string; far: number }
-interface Held { picture: Picture; since: number; used: number }
+// bytes: reckoned once, since to ask a picture for its size is dear when a hundred are asked on every frame.
+interface Held { picture: Picture; bytes: number; since: number; used: number }
 
 // ceiling: how many bytes of picture may be held, the smallest size and what is in view apart. painter: whoever draws
 // them. path, tiles: of a layer of the picture, where it is kept, and the tiles there are of it.
@@ -51,7 +52,7 @@ export class ArenaTiles {
     }
   }
   // How many bytes of picture are held.
-  get bytes(): number { return [...this.held.values()].reduce((n, { picture }) => n + ArenaTiles.bytes(picture), 0); }
+  get bytes(): number { return [...this.held.values()].reduce((n, { bytes }) => n + bytes, 0); }
   private static bytes({ width, height }: Picture): number { return width * height * 4; }
   drop(): void {
     this.over = true;
@@ -111,7 +112,7 @@ export class ArenaTiles {
     const { tile, over } = this.arena.picture, long = tile + 2 * over;
     for (const { at, image } of this.come.splice(0, most)) {
       const picture = image instanceof ImageBitmap ? image : this.drawn(image, long);
-      this.held.set(at, { picture, since: now, used: now });
+      this.held.set(at, { picture, bytes: ArenaTiles.bytes(picture), since: now, used: now });
     }
   }
   private drawn(image: HTMLImageElement, long: number): HTMLCanvasElement {
@@ -139,9 +140,9 @@ export class ArenaTiles {
     if (past <= 0) { return; }
     const least = `${this.arena.picture.units[0]}/`;
     const idle = [...this.held].filter(([at, h]) => h.used < now && !at.startsWith(least));
-    for (const [at, { picture }] of idle.sort(([, a], [, b]) => a.used - b.used)) {
+    for (const [at, { picture, bytes }] of idle.sort(([, a], [, b]) => a.used - b.used)) {
       if (past <= 0) { return; }
-      past -= ArenaTiles.bytes(picture); this.gone(at, picture); this.held.delete(at);
+      past -= bytes; this.gone(at, picture); this.held.delete(at);
     }
   }
   // The tiles to draw as the lens sees the picture, in their order, points being the screen's to one of the page's; and
