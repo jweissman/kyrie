@@ -102,7 +102,7 @@ export class ActSearch {
     this.stops.clear();
     const { every } = this.process.waitsOn, known = this.known(every?.wants ?? new Map());
     const best = this.least([...every?.ends ?? [], ...this.told()], known) ?? this.named(known);
-    return best && !best.price[1] ? best : this.routed() ?? best;
+    return best && !best.price[1] ? best : this.routed() ?? this.sure(known) ?? best;
   }
   // The way its author says that it is gone to by, not taken yet: as good as known, and so before anything hoped for.
   private routed(): Plan | undefined {
@@ -130,11 +130,28 @@ export class ActSearch {
   private at(act: string, places: readonly string[]): ChainLink[] { return places.map(at => ({ act, at, asks: [] })); }
   // With no act that brings it: where its author or its words say that it is; and come there, the rooms of its site.
   private named(known: ReadonlyMap<string, Plan>): Plan | undefined {
-    const { target, places, about } = this.process, at = CompanyRecall.toward(this.campaign, target);
-    const on = [...new Set([...at ? [at] : [], ...places, ...about])].filter(id => id !== this.here);
-    const fresh = on.filter(id => !CompanyRecall.of(this.campaign).been(id));
-    return this.least(this.go(fresh), known) ?? this.hoped() ?? this.least(this.go(on), known)
-      ?? this.stood([...at ? [at] : [], ...places, ...about]);
+    const names = this.names, on = names.filter(id => id !== this.here);
+    return this.least(this.go(this.untried), known) ?? this.hoped() ?? this.least(this.go(on), known)
+      ?? this.stood(names);
+  }
+  // Or, with nothing but hope of what brings it, a place so named and not tried yet, where a way known goes to it.
+  private sure(known: ReadonlyMap<string, Plan>): Plan | undefined {
+    const plan = this.least(this.go(this.untried), known);
+    return plan && !plan.price[1] ? plan : undefined;
+  }
+  private get names(): string[] {
+    const { said } = this, { places, about } = this.process;
+    return [...new Set([...said ? [said] : [], ...places, ...about])];
+  }
+  // Where its author says that it is done, or where whoever it is of was last known to be.
+  private get said(): string | undefined { return CompanyRecall.toward(this.campaign, this.process.target); }
+  // Not been to yet; or the one its author says, outside the site that the company is in, until it has been left twice
+  // with nothing done there and no news since.
+  private get untried(): string[] {
+    const recall = CompanyRecall.of(this.campaign), { byId } = EntityIndex.of(this.campaign.module.entities);
+    const site = AimSought.site(byId, this.here);
+    return this.names.filter(id => id !== this.here && (!recall.been(id)
+      || (id === this.said && !recall.idle(id) && !(site && AimSought.site(byId, id) === site))));
   }
 
   private go(ids: readonly string[]): ChainLink[] { return ids.map(id => ({ act: 'go', whom: [id], asks: [] })); }
@@ -195,8 +212,9 @@ export class ActSearch {
   }
   private heard(place: string): boolean {
     const { about, places, target: t } = this.process, { byId } = EntityIndex.of(this.campaign.module.entities);
-    return place === this.here || this.ways.known.told(place) || [...about, ...places, ...[t?.actionAt, t?.routeTo].flatMap(id => id ?? [])]
-      .some(id => id === place || AimSought.site(byId, place) === id);
+    const named = [...about, ...places, ...[t?.actionAt, t?.routeTo].flatMap(id => id ?? [])];
+    return place === this.here || this.ways.known.told(place)
+      || named.some(id => id === place || AimSought.site(byId, place) === id);
   }
   // An act of the place the company stands in that nothing offers it there: no step, whatever its schema says.
   private waits(act: string, place: string, of: readonly string[]): boolean {

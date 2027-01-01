@@ -6,6 +6,7 @@ import { type AimLead, AimLeading } from '../../src/presentation/aim-lead';
 import { AimSought } from '../../src/presentation/aim-sought';
 import { CompanyRecall } from '../../src/presentation/company-recall';
 import { Outmatched } from '../../src/presentation/outmatched';
+import { Undertakings } from '../../src/presentation/undertakings';
 import { Processes } from '../../src/process';
 import type { Stand } from '../../src/presentation/stand';
 import { HonestPlayer } from '../../test/support/honest-player';
@@ -27,6 +28,8 @@ export interface Beside {
   told?: true; untold?: readonly string[];
   // Asked of a place the company does not stand in, for what would be led to there.
   ahead?: true;
+  // Which life it is of, and whether the aim is the one followed.
+  life: string; followed?: true;
   ms: number; was: number;
 }
 interface Led { lead: AimLead; was: number }
@@ -80,6 +83,13 @@ export class AimBeside {
       this.write({ ...p, told: true, ...untold.length ? { untold } : {} });
     }
   }
+  private static readonly lives = new WeakMap<object, string>();
+  private static count = 0;
+  private static life(campaign: CampaignView): string {
+    const was = this.lives.get(campaign) ?? `${process.pid}.${++this.count}`;
+    this.lives.set(campaign, was);
+    return was;
+  }
   private static keep(campaign: CampaignView, page: Beside): void {
     if (this.telling) { this.waiting.push({ campaign, page }); } else { this.write(page); }
   }
@@ -92,7 +102,9 @@ export class AimBeside {
     const now = !found?.step || found.idle ? this.none : found.first ?? this.here;
     const kind = this.same(campaign, lead, found) ? 'same' : this.kind(old, now);
     const { waitsOn } = Processes.of(campaign, def);
-    return { aim: def.id, here: stand.here, turn: campaign.history.length, kind, source: lead.source, next: lead.next,
+    return { aim: def.id, life: this.life(campaign),
+      ...Undertakings.followed(campaign)?.id === def.id ? { followed: true } : {},
+      here: stand.here, turn: campaign.history.length, kind, source: lead.source, next: lead.next,
       ...campaign.world.one('at', campaign.playerActor ?? 'party') === stand.here ? {} : { ahead: true as const },
       old, now, ...found?.price?.[0] ? { dread: true as const } : {}, ...asked, was,
       ...kind === 'same' ? {} : { waits: waitsOn.calls.map(c => World.key(c)),
