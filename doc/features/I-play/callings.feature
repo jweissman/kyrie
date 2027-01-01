@@ -325,3 +325,8 @@ Feature: Each calling with something of its own
     Spec: test/features/character/the-warrior-first-hour.pin.test.ts
     In: Character › The warrior's first hour
     Test: sweeps and cleaves in the barrow's fight
+
+  Scenario: is walked with nobody else at work on it
+    Spec: test/features/character/first-hour.pin.test.ts
+    In: Character › Each calling's first hour
+    Test: is walked with nobody else at work on it
