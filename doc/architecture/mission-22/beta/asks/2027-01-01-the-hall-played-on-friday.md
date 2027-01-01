@@ -27,3 +27,9 @@ And of a tree of choices for every spell, which the lead had shown them:
 > Okay, but the development "steps" shouldn't be customized _per ability_ -- or rather the interaction between a given _generic_ "build development step", which generally we've been calling "charms" before and the idea is they can be grafted onto a spell to permanently enhance it -- the effect the specific charm has, e.g. "fork" charm, can be designed to be unique/singular per family. Anyway it's hard to describe I guess but we want an extensible system, and ideally most wizard spells available soon even if the animations are rough
 
 Ruled on in DR-726, which names the rows.
+
+And a little after one, after playing to about the sixteenth level with Fireball in the hall:
+
+> The fireball is fun; most of the other effects need work. I got to about level 16 and it was getting very laggy. I'm not sure the rat's eyes need to be glowing. My biggest issues are with visual presentation of things like _flame hands_ which doesn't read as continuous jets but just a tiny quick animation; and we should probably actually have a chance to catch enemies on fire, for fire to spread. Most of the other effects besides fireball still don't look that great. Let's try to deepen things here and make it feel right. Even the nova felt off somehow, like it had a very flat perspective even though our projection implies at least _some_ tilt
+
+Ruled on in DR-728, which names the rows.
