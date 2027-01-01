@@ -81,9 +81,10 @@ export class BurningHands {
   // One stream, in lengths by rows of the floor, so that whoever stands in it has some of it before them.
   private static jet(one: Jets, t: number, side: number): Piece[] {
     const { times: { gathers, runs }, nodes } = this, { key, lasts, far, large } = one, since = t - gathers;
-    const [near, last] = [Math.max(0, t - lasts), Math.min(since, runs)];
-    if (last - near < 0.02) { return []; }
-    const ages = Array.from({ length: nodes + 1 }, (_, i) => near + (last - near) * (i / nodes) ** 1.35);
+    // Let go, they stay at the hands and fail from the far end back.
+    const last = Math.min(since, runs) * (1 - F.soft((t - lasts) / 0.34));
+    if (last < 0.02) { return []; }
+    const ages = Array.from({ length: nodes + 1 }, (_, i) => last * (i / nodes) ** 1.35);
     const line = ages.map(age => this.place(one, t, { age, side })), { usual } = this, whole = usual * this.past;
     // All is told to the card as of one that goes the usual way, so that a longer one is larger in every part.
     const more = far / usual * (1 + (large - 1) * 0.25);
@@ -95,7 +96,7 @@ export class BurningHands {
       out.push({ of: 'fireJet', at: part[0]!.at, up: part[0]!.up, row: row + 0.12, box: [0, 0, 0, 0], line: part,
         turns: [line[i - 1], line[i + 4]], wides: [this.wide(from) * more, this.wide(to) * more],
         form: [from, to, 1.12 * (1 - 0.5 * F.soft((t - lasts) / runs)), t * 7.5],
-        turned: [...met[0]!, long], stood: met[1]!, self: [a, b, near ? went[0]! : 0, more * usual / far] });
+        turned: [...met[0]!, long], stood: met[1]!, self: [a, b, 0, more * usual / far] });
     }
     return out;
   }

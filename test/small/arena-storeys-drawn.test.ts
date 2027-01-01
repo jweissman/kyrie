@@ -71,7 +71,8 @@ describe('the floors of a place of storeys', () => {
       if (of) { sent.push(of); }
       use(source, values, pictures, ...rest);
     };
-    for (let i = 0; i < 60; i++) { by.paint(frame({ quiet: true, still: true })); }
+    // Its programs are made one in every few frames, however many there are of them.
+    for (let i = 0; i < 200 && by.paint(frame({ quiet: true, still: true })); i++) { continue; }
     sent.length = 0;
     expect(by.paint(frame({ quiet: true, still: true }))).toBe(false);
     expect(sent).toEqual(['deep', 'yard', 'high']);
