@@ -6342,4 +6342,21 @@ abilities". The lead's calls, which can be taken back:
 - **Every effect is on by itself** once it can be drawn, and gives way where frames fall behind. X turns them off.
 - **One key stops the run and shows its numbers,** each with what raised it, and the slots to put spells and charms in.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-683, DR-703. Rows: OR-14292 to OR-14297.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-683, DR-703. Rows: OR-14292 to OR-14297. Its first point
+is told again by DR-710: what changes a shot is a thing, and not a card.
+
+### DR-710 · Whatever the player is offered is a thing, and does the same wherever Kyrie is played · 2027-01-01 · active
+The owner, 1 January: "we really shouldn't be choosing abstract 'upgrades' but specific things"; "everything we offer to the player should be
+_concrete_ and ideally adding value to the entire engine". The lead's calls, which can be taken back:
+
+- **The hall has no upgrades.** A level is a level of the books: hit points, slots, spells, one missile more. All else is a thing that lies
+  there, is picked up, and is worn, drunk or set in a slot.
+- **A thing is defined once,** in the engine's catalogue, and the hall reads its effect from the same creature that the rest of the game would.
+  Where the engine lacks something the hall wants, the engine is given it.
+- **A shield is a shield:** it is worn on the arm, turns blows by its armour class, and wears out as the books have things break, by hardness
+  and hit points. What takes a count of blows is a ward, and a spell. A suit of wood that takes one blow and flies apart is a thing too.
+- **A charm is set into a spell's slot,** and changes whatever spell stands there, in a fight by turns as in the hall.
+- **There is one page to put things in their places:** the numbers with what raised each, the body's slots, the pack, the spell slots and their
+  sockets. It is made by itself first, and opens over the hall by a key.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-683, DR-693, DR-709. Rows: OR-14294, OR-14297.
