@@ -6886,3 +6886,16 @@ which can be taken back:
 "Drop" is read as let go upon them. Trade-off: a great spell that is an event is dear to draw, and two come first.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-ranger-and-a-broader-algebra.md). Adds to: DR-726, DR-737. Row: OR-14379.
+
+### DR-742 · The palace has a vast theatre with a very small stage: to have come there wakes the bard, and its players change how one looks · 2027-01-01 · active
+The owner, 1 January: "a vast amphitheater you can go to in the palace, with a little proscenium stage and curtains, and just visiting is enough to unlock bard"; "several actors on the stage and they can change your costume, gender, maybe
+other cosmetic things". The lead's calls, which can be taken back:
+
+- **It is made in layers from its section:** the rim, the upper seats, a covered ring beneath them, the lower seats, the floor, the stage, and the tiring-house behind ([the king's theatre](design/2027-01-01-the-kings-theatre.md)).
+- **The bard's crystal wakes** when the curtain goes up, which it does for whoever comes in sight of it. Nothing is asked.
+- **Five players, one thing each:** costume; man, woman or neither; face and hair; a mask; how one stands. It is free, can be changed back, lasts everywhere, and alters no rule.
+- **The sign of a calling stays** on whatever is worn.
+
+Trade-off: looks that last are one more thing that every figure must draw, so only the walker and their own likenesses have them. It comes after the Salt Quay and the King's Court.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-theatre-in-the-palace.md). Adds to: DR-721, DR-736, DR-738. Rows: OR-14384, OR-14385, OR-14386.

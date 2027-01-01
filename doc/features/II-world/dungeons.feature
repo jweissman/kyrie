@@ -2177,6 +2177,30 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14384 @P2 @requirement
+  Scenario: The palace has a vast theatre with a very small stage
+    Wanted: "a vast amphitheater you can go to in the palace, with a little proscenium stage and curtains" | the owner, 1 January (asks/2027-01-01-a-theatre-in-the-palace.md; DR-742)
+    How: made from its section in seven layers, from the rim under the pines to the trap beneath the stage.
+      Acceptance: walked from the gardens by the rim and by the covered ring; the count of storeys finds no fault in it; frames as elsewhere; filmed and looked at
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14385 @P2 @requirement
+  Scenario: Whoever has come to the theatre has woken the bard
+    Wanted: "just visiting is enough to unlock bard" | the owner, 1 January (asks/2027-01-01-a-theatre-in-the-palace.md; DR-742)
+    How: the curtain goes up as one comes in sight of it, four notes are played, and the bard's crystal wakes in the hall.
+      Acceptance: nothing is pressed for it; the crystal is awake when one comes back, and after a page is loaded again
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14386 @P2 @requirement
+  Scenario: The players on the stage change how one looks
+    Wanted: "several actors on the stage and they can change your costume, gender, maybe other cosmetic things" | the owner, 1 January (asks/2027-01-01-a-theatre-in-the-palace.md; DR-742)
+    How: five players: costume; man, woman or neither; face and hair; a mask; how one stands.
+      Acceptance: each change is acted and can be taken back at no cost; it lasts in the city, in a run and in the story; people use the right word for one; no rule reads it; the calling's sign is still seen
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
