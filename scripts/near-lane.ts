@@ -101,14 +101,21 @@ export class NearLane {
       `--reporter-outfile=${report}`, ...specs.map(s => `./${s}`)], { cwd, stdout: 'pipe', stderr: 'pipe' });
     const [out, said] = await Promise.all([new Response(child.stdout).text(), new Response(child.stderr).text()]);
     console.log(`${out}${said}`);
-    return await child.exited === 0 ? [] : this.reds(report, specs);
+    return await child.exited === 0 ? [] : this.reds(report, specs, said);
   }
-  static reds(report: string, specs: readonly string[]): string[] {
+  // By the process's report, and by what it said of a file that threw as it was loaded, which the report leaves out:
+  // one such had all seventy specs of its share run again, each said to fail only beside others (batch 84, 1 January).
+  static reds(report: string, specs: readonly string[], said = ''): string[] {
     let xml = '';
     try { xml = readFileSync(report, 'utf8'); } catch { return [...specs]; }
-    const reds = [...xml.matchAll(/<testsuite name="([^"]+)" file="([^"]+)"[^>]*\bfailures="([1-9]\d*)"/g)]
-      .filter(m => m[1] === m[2]).map(m => m[2]!);
-    return reds.length ? reds : [...specs];
+    const reds = new Set([...xml.matchAll(/<testsuite name="([^"]+)" file="([^"]+)"[^>]*\bfailures="([1-9]\d*)"/g)]
+      .filter(m => m[1] === m[2]).map(m => m[2]!));
+    let at: string | undefined;
+    for (const line of said.split('\n')) {
+      at = specs.find(s => line === `${s}:` || line === `::group::${s}:`) ?? at;
+      if (at && line.startsWith('# Unhandled error')) { reds.add(at); }
+    }
+    return reds.size ? [...reds] : [...specs];
   }
   static async main(args: string[]): Promise<number> {
     const budget = Number(args.find(a => a.startsWith('--budget='))?.split('=')[1] ?? this.budget) * 1000;
