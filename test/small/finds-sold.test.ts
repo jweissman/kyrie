@@ -90,4 +90,10 @@ describe('all that was found, sold at once', () => {
     expect([all(t), sales(t).length > 0]).toEqual([undefined, true]);
     expect(all(await home('Initially Retract buysValuables(osk). Initially Set pays(osk, ore) to 0.'))).toBeUndefined();
   });
+  // "Sell the 0 things you found" had led a counter shut from end to end (r6-0101e-impatient, T19: OR-14270).
+  it('is no row of a buyer who will not serve the company: each thing by itself is shown refused', async () => {
+    const t = await home('Initially Assert refusesService(osk, party).');
+    expect(all(t)).toBeUndefined();
+    expect(sales(t).map(a => [a.label.startsWith('Sell a garnet'), !!a.disabled])).toContainEqual([true, true]);
+  });
 });

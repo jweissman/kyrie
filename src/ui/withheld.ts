@@ -5,6 +5,7 @@ import { SpellWords } from '../presentation/spell-words';
 import { Spells } from '../process';
 import { CoinReading } from '../presentation/coin-reading';
 import { RefusalReading, FullReading } from '../presentation/refusal-reading';
+import { FindsRow } from './finds-row';
 
 // The choices, with who makes each skilled one possible; and what the company could do, and why not now: a skill or
 // a thing nobody in it has (SkillReading), the coin for a ware on a counter (CoinReading), someone's will to serve it
@@ -24,10 +25,15 @@ export class Withheld {
       wanting: this.wanting(w) })),
     ...CoinReading.read(campaign, Withheld.browsed)
       .map(s => ({ choice: { ...s.choice, time: s.choice.time ?? 1 }, action: s.action, wanting: CoinReading.why(s) })),
-    ...RefusalReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
+    ...this.refused(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
       wanting: RefusalReading.why(campaign, r) })),
     ...FullReading.read(campaign).map(r => ({ choice: { ...r.choice, time: r.choice.time ?? 1 }, action: r.action,
       wanting: FullReading.said(campaign) }))];
+  }
+  // A buyer who will not serve the company shows each thing it would sell them, and never all of them in one row, whose
+  // count is of what they would buy: none (OR-14270).
+  private static refused(campaign: CampaignView) {
+    return RefusalReading.read(campaign).filter(r => !FindsRow.sells(r));
   }
   // Of an act a spell is cast for (SpellAnswers), its cast: who casts what, and what it spends.
   private static cast(campaign: CampaignView, r: Row): Pick<Row, 'cast'> {

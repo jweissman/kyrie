@@ -28,8 +28,9 @@ export class FindsRow {
     this.finds = new Map(all.flatMap(r => this.buyer(r) ?? []).map(b => [b, Sellers.finds(campaign, b)]));
   }
   private buyer(r: Row): string | undefined {
-    return r.action.schema === 'sell_finds' ? r.action.bindings?.buyer : undefined;
+    return FindsRow.sells(r) ? r.action.bindings?.buyer : undefined;
   }
+  static sells(r: Pick<Row, 'action'>): boolean { return r.action.schema === 'sell_finds'; }
   // The frame's rows, without it where it is not drawn.
   get rows(): readonly Row[] {
     return this.finds.size ? this.all.filter(r => (this.finds.get(this.buyer(r) ?? '')?.length ?? 2) > 1) : this.all;
