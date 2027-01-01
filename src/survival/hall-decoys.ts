@@ -14,7 +14,7 @@ export class HallDecoys implements Stands {
     most: 5, clear: 0.7 } as const;
   all: (Likeness & { way: Place; until: number; met?: number })[] = [];
   get shown(): readonly Likeness[] { return [...this.all, ...this.ring]; }
-  private ready = 0;
+  ready = 0;
   private many = 0;
   private led = new Set<Body>();
   constructor(private readonly around: Around) {}

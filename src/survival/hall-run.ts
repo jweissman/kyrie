@@ -20,6 +20,7 @@ import { HallSpace } from './hall-space';
 import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
+import { HallWork } from './hall-work';
 import type { Body, FoeKind, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
   SpellId, Standing, Use } from './hall-types';
 
@@ -52,6 +53,8 @@ export class HallRun {
   private readonly tide: HallTide;
   private readonly jars: HallJars;
   private readonly answers = new HallAnswers();
+  // What each of their things did in the last minute.
+  readonly work = new HallWork();
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
   // Whether each tick finds whoever plays unhurt (Kept).
@@ -76,7 +79,9 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    const { standing } = this.self;
+    this.fight.slots.holds(standing.map(s => s.spell), this.self.charms,
+      Object.fromEntries(standing.map(s => [s.spell, s.slot])));
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
   // What is grafted on each of their spells.
@@ -120,6 +125,7 @@ export class HallRun {
       if (fight.tick > this.signed + HallRun.after) { this.signature.fills(HallRun.worth(foe), this.level); }
     }
     this.sparks.gathers(fight.foes.filter(f => f.kind === 'ogre'));
+    this.work.hears(this.receipts);
     this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length + fight.slots.images);
     this.won = this.last && !fight.over && !this.due.length && !fight.foes.length;
     if (this.over) { this.say({ kind: 'ends', ...this.ended() }); return this.receipts; }

@@ -12,6 +12,7 @@ import { Expressions } from '../rules/expressions';
 import { Nonlethal } from '../rules/nonlethal';
 import { Shots } from '../rules/shots';
 import { ShakingOff } from '../rules/shaking-off';
+import type { Blast } from '../rules/coats';
 import { SpellAreas } from '../spell-areas';
 import { HallNames } from './hall-names';
 
@@ -87,6 +88,17 @@ export class HallRules {
     this.effect(actor, { kind: 'damage', target: 'enemy', damageType: 'fire', amount, triggers: false }, on,
       { when: `${ability}:fire:${when}`, level, of: act });
   }
+  // Whether what an ability does is fire.
+  burning(ability: string): boolean {
+    return this.act(ability).effects.some(e => e.kind === 'damage' && e.damageType === 'fire');
+  }
+  // What Shatter does to what is of crystal, by the books: a die of six for each level, to ten.
+  cracks(actor: Fighter, on: Fighter, { when, level, force = 1 }: { when: string; level: number;
+  force?: number }): void {
+    const of = this.act('shatter'), effect: Effect = { kind: 'damage', target: 'enemy', damageType: 'sonic', triggers: false,
+      amount: { kind: 'deem', expression: 'roll(cappedLevel(10), 6)' } };
+    this.effect(actor, Shots.part(effect, Math.round(1 / force), 1), on, { when: `shatter:${when}`, level, of });
+  }
   // Fire that has come to somebody from another who burns: they save, as the rules have them do who are harmed by fire,
   // or burn; and whoever fire does nothing to does not.
   kindles(actor: Fighter, on: Fighter, when: string): void {
@@ -94,6 +106,14 @@ export class HallRules {
     const { triggerSave: difficulty, triggerTurns: duration } = RuleConstants.combat, context = this.context(`${when}:${on.id}`, actor);
     if (Effects.save(on, Effects.status('burning').saveKind!, difficulty, context)) { return; }
     Effects.condition({ kind: 'apply', status: 'burning', duration, target: 'enemy' }, on, context);
+  }
+  // What lay on somebody has gone off, upon them or whoever is beside them, who has a half of it: nobody's spell.
+  blasts(actor: Fighter, on: Fighter, { harm, dice }: Blast, { when, half }: { when: string; half: boolean }): void {
+    if (!HallRules.up(on)) { return; }
+    const what = `${actor.id}:${when}:${on.id}`, expression = half ? `ceil((${dice}) / 2)` : dice;
+    AbilityUse.effectOn({ kind: 'damage', target: 'enemy', damageType: harm, amount: { kind: 'deem', expression } }, on,
+      { expressions: this.dice.keyed(what), ability: 'blast', context: { ...this.context(what, actor),
+        areas: undefined } });
   }
   private effect(actor: Fighter, effect: Effect, on: Fighter, { when, level, of }: { when: string; level: number;
     of: ArenaAbility }): void {

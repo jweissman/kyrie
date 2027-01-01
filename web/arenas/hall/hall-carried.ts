@@ -1,13 +1,20 @@
 import { PackPage } from '../pack/pack-page';
+import { SheetDrawn } from '../pack/sheet-drawn';
 import type { Standing } from '../../../src/survival/hall-types';
 import type { HallRules } from './hall-rules';
 import type { HallSound } from './hall-sound';
 
-// What whoever plays wears and carries, opened over the hall while it stands still (OR-14294): the pack's own page, and
-// what it asks is asked of the run's own rules. stops: that the hall is to stand, or to go on from where it stood.
+type Face = 'casts' | 'wears';
+// What whoever plays casts, wears and carries, opened over the hall while it stands still: the sheet of their slots
+// (OR-14378), as the run is stopped, and the pack's own page (OR-14294), by its key; and what that asks is asked of the
+// run's own rules. stops: that the hall is to stand, or to go on from where it stood.
 export class HallCarried {
   private readonly box = document.createElement('section');
   private readonly page: PackPage;
+  private readonly sheet: SheetDrawn;
+  // Which of the two is seen, and the way to the other.
+  private face: Face = 'wears';
+  private readonly turn = HallCarried.way('', this.turns.bind(this));
   // Whether the hall stands still for it, from the press that opens it; it is seen as soon as the rules have told it.
   open = false;
   // Whether it was ever opened with something found in it, and with anything learned, so that the key need not be said.
@@ -16,16 +23,19 @@ export class HallCarried {
   constructor(private readonly rules: HallRules, private readonly on: { stops(still: boolean): void; leaves(): void;
     sound: HallSound }) {
     const ways = document.createElement('nav'), root = document.createElement('div');
+    const sheet = document.createElement('div');
     this.box.className = 'hall-things';
     this.box.hidden = true;
     this.box.setAttribute('aria-label', 'What you wear and carry');
     root.className = 'pack-page';
+    sheet.className = 'sheet-page';
     ways.className = 'hall-ways';
-    ways.append(HallCarried.way('Back to the run', this.shut.bind(this)), HallCarried.way('Leave the run', on.leaves),
+    ways.append(HallCarried.way('Back to the run', this.shut.bind(this)), this.turn, HallCarried.way('Leave the run', on.leaves),
       this.sounds(on.sound));
-    this.box.append(root, ways);
+    this.box.append(sheet, root, ways);
     document.body.append(this.box);
     this.page = new PackPage(root, rules.packs.bind(rules), this.box);
+    this.sheet = new SheetDrawn(sheet);
     rules.packed = this.told.bind(this);
   }
   // The one line there is of the sound: whether it is on, and its key.
@@ -47,13 +57,24 @@ export class HallCarried {
   private told({ pack, not }: Parameters<NonNullable<HallRules['packed']>>[0]): void {
     if (!this.open) { return; }
     this.box.hidden = false;
+    this.shows();
     this.page.hears({ told: pack, ...not && { not } });
+    this.sheet.hears(pack, this.rules.you!.level);
+  }
+  private turns(): void {
+    this.face = this.face === 'casts' ? 'wears' : 'casts';
+    this.page.lets();
+    this.shows();
+  }
+  private shows(): void {
+    this.box.dataset.face = this.face;
+    this.turn.textContent = this.face === 'casts' ? 'What you wear' : 'What you cast';
   }
   // By the one key, opened and shut; and whether there was anything to open or shut.
-  turned(): boolean {
+  turned(face: Face = 'wears'): boolean {
     if (this.open) { this.shut(); return true; }
     if (!this.rules.you || this.rules.none) { return false; }
-    this.open = true;
+    [this.open, this.face] = [true, face];
     const { level, things } = this.rules.you;
     this.known.has ||= level > 1;
     this.known.found ||= !!things;
@@ -69,7 +90,7 @@ export class HallCarried {
   // Whether something of them is in the hand, which Escape lets go of first.
   get holds(): boolean { return this.open && !!this.box.querySelector('[data-holds]'); }
   // The run is over, and all of this with it.
-  ends(): void { this.page.ends(); this.box.remove(); }
+  ends(): void { this.page.ends(); this.sheet.ends(); this.box.remove(); }
   private shut(): void {
     this.open = false;
     this.page.lets();

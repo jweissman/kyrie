@@ -8,7 +8,7 @@ export class HallImages implements Stands {
   static readonly spell = 'mirror_image';
   private static readonly is = { status: 'mirror_images', rests: 6, most: 4 } as const;
   readonly ability = HallImages.spell;
-  private ready = 0;
+  ready = 0;
   private had = 0;
   // How many have been struck away since this was last asked.
   lost(): number {

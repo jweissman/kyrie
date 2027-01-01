@@ -66,7 +66,7 @@ export class EffectPlan {
   static own(key: string): Point {
     const { owns } = EffectPlan, known = owns.get(key);
     if (known) { return known; }
-    if (owns.size > 1000) { owns.clear(); }
+    if (owns.size > 12000) { owns.clear(); }
     const own = EffectPlan.drawn(key);
     owns.set(key, own);
     return own;

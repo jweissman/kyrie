@@ -12,7 +12,7 @@ export class HallGlobe implements Stands {
   // How far about them it stands, as the books have it, in squares; and how many seconds are between two.
   static readonly is = { far: 2, rests: 8 } as const;
   private readonly lays: string;
-  private ready = 0;
+  ready = 0;
   private up = false;
   constructor(readonly ability: string, private readonly around: Around) {
     const laid = Content.abilities.find(a => a.id === ability)?.effects.find(e => e.kind === 'apply');

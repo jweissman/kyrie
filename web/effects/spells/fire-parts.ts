@@ -14,6 +14,14 @@ export class FireParts {
   static own(key: string): Point { const [a, b] = EffectPlan.own(key); return [a!, b!]; }
   // One of those, from 0 to 1.
   static part(key: string): number { return FireParts.own(key)[0] / 64; }
+  // A number from 0 to 1 of one of very many, by numbers alone: no name is made for it in any frame.
+  static drawn(seed: number, one: number, which = 0): number {
+    let n = Math.imul(seed ^ 0x9e3779b9, 0x85ebca6b) ^ Math.imul(one + 1, 0xc2b2ae35) ^ Math.imul(which + 1,
+      0x27d4eb2f);
+    n = Math.imul(n ^ n >>> 15, 0x2c1b3c6d);
+    n = Math.imul(n ^ n >>> 12, 0x297a2d39);
+    return ((n ^ n >>> 15) >>> 0) / 4294967296;
+  }
   static soft(u: number): number { const v = Math.max(0, Math.min(1, u)); return v * v * (3 - 2 * v); }
   // How far something has come that is quick at first and slower the nearer.
   static nears(t: number, pace: number): number { return 1 - Math.exp(-Math.max(0, t) * pace); }
@@ -45,7 +53,9 @@ export class FireParts {
   private static less(p: Piece, strong: number): Piece {
     const { form: [heat, much, c, d], self: [a, b, flow, was] = [0, 0, 0, 1] as Four } = p;
     return p.of === 'fireSpark' ? { ...p, form: [heat, much * strong, c, d] }
-      : p.of === 'fireJet' ? { ...p, form: [heat, much, c * strong, d] } : { ...p, self: [a, b, flow, was * strong] };
+      : p.of === 'mist' ? { ...p, form: [heat, much * strong, c, d] }
+      : p.of === 'pool' ? { ...p, form: [heat, much, c, d * strong] }
+      : p.of === 'fireJet' || p.of === 'ray' ? { ...p, form: [heat, much, c * strong, d] } : { ...p, self: [a, b, flow, was * strong] };
   }
   static both(a: Shown, b: Shown): Shown {
     return { under: [...a.under, ...b.under], among: [...a.among, ...b.among].sort(FireParts.rows),

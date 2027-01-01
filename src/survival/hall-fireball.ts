@@ -32,7 +32,8 @@ export class HallFireball implements Stands {
   private static readonly flare = { least: 5, most: 6, far: 1.9 } as const;
   // Who was burning as the last one burst.
   private lit = new Set<string>();
-  private ready = 0;
+  ready = 0;
+  pace = 1;
   private many = 0;
   // From which tick it lies in the hand, gathered; and those that fly.
   private held?: number;
@@ -65,7 +66,7 @@ export class HallFireball implements Stands {
     const all = this.around.foes().filter(this.seen.bind(this)).map(f => this.soon(f));
     const first = this.thickest(all, HallFireball.least, []);
     if (!first) { return; }
-    [this.held, this.ready] = [undefined, tick + Math.round((every - gathers) * HallClock.ticks)];
+    [this.held, this.ready] = [undefined, tick + Math.round((every * this.pace - gathers) * HallClock.ticks)];
     for (const from of casters()) {
       const to: Place[] = [first];
       for (let n = 1; n < many; n++) { to.push(this.thickest(all, 1, to) ?? this.beside(first, n)); }
@@ -115,14 +116,15 @@ export class HallFireball implements Stands {
       // One that comes back draws them in to the middle of it.
       if (path === 'returns') {
         const [x, y] = foe.at;
-        around.falls(this.ability, foe, { ...how, from: [2 * x - to[0], 2 * y - to[1]], back: Math.max(0, off - 0.5) });
+        around.falls(this.ability, foe, { ...how, from: [2 * x - to[0], 2 * y - to[1]], back: Math.max(0, off - 0.5),
+          heaps: true });
         continue;
       }
       // Out past the edge of it, from wherever they were, each a little nearer or further.
       const own = back.less + (1 - back.less) * (HallNames.number(foe.fighter.id) * 0.618 % 1);
       around.falls(this.ability, foe, { ...how, from: to, back: (Math.max(0, far - off) + back.past) * own });
     }
-    around.fire(to, far);
+    around.fire(to, far, this.ability);
     this.goesOn(ball, tick);
   }
   // Where it is to spring on it goes off again upon each who was burning already; and where nobody was, it is thrown

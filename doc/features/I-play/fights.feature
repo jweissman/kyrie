@@ -2512,7 +2512,11 @@ Feature: Fights that cost
     Wanted: "start developing the configuration/buildlet side of things" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
     How: coat, stir, spread and set off first; then cold and a heavy blow, drawing together and one stroke, a guard and its answer.
       Acceptance: each is had from three spells or blows at the least; the record of blows shows one using what the other made; the page of a level says it in a line
-    Status: open (1 Jan)
+    Spec: test/hall-coats.test.ts
+    Test: shows one of them using what the other made, for every pair that there is
+    Status: closed (1 Jan, hall-coats-0101): oil, web and rime lie on a foe, one to four deep (src/rules/coats.ts), laid by substance and set off by
+      the kind of a harm, by no spell's name; any other blow works a coat in, who stands by catches it, and a missile that springs carries it. Oil
+      is had from grease, from jars and from what is spilt; rime from every cold; who was driven together is told of the blow that then falls on them
     When: M22-beta, Game
 
   @OR-14369 @P1 @requirement
@@ -2568,7 +2572,11 @@ Feature: Fights that cost
     Wanted: "if it makes a difference in the game it should be reflected in the UI" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-740)
     How: five lanes, a sentence in each, charms on the parts they change, threads from maker to user, and the last minute's work of each.
       Acceptance: every word that the rules know has a picture, a name and a place, by a spec; the hall itself has no more on it than before; looked at, at 1280 and 390
-    Status: open (1 Jan)
+    Spec: test/hall-sentence.test.ts
+    Test: every word of the rules has a picture, a name and a place on the sheet
+    Status: closed (1 Jan, hall-sheet-0101): src/survival/hall-sentence.ts tells each slot in its words, hall-work.ts its last minute from the
+      record of blows, and web/arenas/pack draws both: on the sheet at Escape, small on the page of one's things, and on a level's card, where what
+      a charm changes is lit. That a slot says when, whatever the spell, is held by test/hall-when.test.ts
     When: M22-beta, Game
 
   @OR-14379 @P1 @requirement

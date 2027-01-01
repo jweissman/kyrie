@@ -82,7 +82,7 @@ class HallWorker {
       HallFilm.of({ spells: ['burning_hands'] }, { level: 2, start }, 0)!.on();
     }
     this.run = this.opened(key);
-    this.telling = new PackTelling(this.run.pack);
+    this.telling = new PackTelling(this.run.pack, this.run.work);
     const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });
     if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run.fight) }); }

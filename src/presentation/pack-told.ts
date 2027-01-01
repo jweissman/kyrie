@@ -7,10 +7,13 @@ import type { SlotName } from '../rules/charms';
 import { Spellcasting } from '../rules/spellcasting';
 import { HallCast } from '../survival/hall-cast';
 import { HallPack, type Made, type Reading, type Readings } from '../survival/hall-pack';
+import type { Word } from '../survival/hall-sentence';
+import type { HallWork } from '../survival/hall-work';
 import { DrawnEmblems } from './drawn-emblems';
 import { EmblemCategories } from './emblem-categories';
 import { MechanicsText } from './mechanics-text';
 import { PackSpells } from './pack-spells';
+import type { PackDid, PackJoin } from './pack-work';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
 import { WearTold } from './wear-told';
@@ -30,15 +33,18 @@ export interface PackThing { id: string; name: string; picture?: string; mark?: 
 export interface PackPlace { does?: string; not?: string }
 // A place of the body: the catalogue's slot, the cell it is drawn in, and the thing there.
 export interface PackCell { slot: string; cell: string; label: string; thing?: string }
-// A slot of theirs, in the words of a level's card (HallLessons): which it is (slot, label); the spell there, by its
+// A slot of theirs, in the words of a level's card (HallLessons): which it is (slot, label; key: on the page);
+// the sentence of what stands there, in its parts (HallSentence), and what it did of late; the spell there, by its
 // own name (of) and how it is called, or what a charm alone is called; what it does; how many of it go off at once, in
 // words; every charm on it; and for how many more there is room. Where things can be put in it, the cells of it and of
 // its socket, and the thing in each: the signature is the missiles', and has none.
-export interface PackSpell { slot: SlotName; label: string; of?: string; name?: string; says: string; many?: string;
+export interface PackSpell { slot: SlotName; key: string; words: readonly Word[]; did?: PackDid; label: string;
+  of?: string; name?: string; says: string; many?: string;
   charms: readonly PackCharm[]; room: number; cell?: string; socket?: string; thing?: string; charm?: string }
 export interface PackCharm { of: string; name: string; says: string }
 export interface PackTold { numbers: readonly PackNumber[]; cells: readonly PackCell[]; pack: readonly string[];
-  things: Readonly<Record<string, PackThing>>; spells: readonly PackSpell[]; load: string }
+  things: Readonly<Record<string, PackThing>>; spells: readonly PackSpell[]; load: string;
+  joins: readonly PackJoin[]; fell: string }
 // What a hand asks of the pack. off: what is to come off for it, where one of two was pointed at; at: the cell, for a
 // spell or a charm.
 export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: string };
@@ -50,7 +56,8 @@ export class PackTelling {
   private readonly was = new Map<string, string>();
   // How many bolts the signature is.
   private readonly many = HallCast.spells().signature.many;
-  constructor(readonly pack: HallPack) {}
+  // work: what each of their slots did of late, where there is a run to tell it.
+  constructor(readonly pack: HallPack, private readonly work?: HallWork) {}
   // What it asked done, by the game's own acts: why not, where it could not be.
   does(asked: PackAsked): string | undefined {
     const { pack } = this, id = 'doffs' in asked ? asked.doffs : asked.wears, spell = PackSpells.of(pack, id);
@@ -69,10 +76,10 @@ export class PackTelling {
   }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack), set = pack.sockets.map(s => s.charm);
+    const spells = new PackSpells(pack, this.work), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: PackTelling.called[id], ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
-    cells: this.cells(), spells: spells.told,
+    cells: this.cells(), ...spells.told,
     pack: [...pack.things.filter(i => !i.equipped && !set.includes(i.id)).map(i => i.id), ...spells.kept],
     things: Object.fromEntries([...pack.things.map(i => [i.id, this.thing(i, now, spells)] as const),
       ...spells.things]),

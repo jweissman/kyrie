@@ -101,8 +101,10 @@ export class HallPage implements OnStage {
   // The things of whoever plays, from the floor and over a card, which waits; not once the run is at its end.
   private tabs(): boolean { return this.things.open || !this.play.over; }
   private opens(): boolean { return this.tabs() && this.things.turned(); }
-  // Escape leaves no run: it opens their things, where the way out is, and shuts them. Whether there was a run.
-  escapes(): boolean { return this.things.holds || this.opens(); }
+  private halts(): boolean { return this.tabs() && this.things.turned('casts'); }
+  // Escape leaves no run: it stops it, with the sheet of their slots, where the way out is, and has it go on again.
+  // Whether there was a run.
+  escapes(): boolean { return this.things.holds || this.halts(); }
   private other(key: string): void {
     if (key === 'KeyI' || key === 'Tab') { this.opens(); }
     if (key === 'KeyM') { this.play.sound.turned(); }
