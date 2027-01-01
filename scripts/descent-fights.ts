@@ -9,6 +9,7 @@ import { NoviceFights, type Setup } from './novice-fights';
 import { Environment } from '../src/campaign/environment';
 import type { PlaySession } from '../src/session/play-session';
 import type { CombatEvent } from '../src/model';
+import { Called } from '../test/support/called';
 
 // The opening's and the first dungeon's fights on the representative route (CB-01: "the opening's and the first
 // dungeon's fights cost hit points or a choice on the representative route; challenge measured per round"), as each
@@ -47,13 +48,13 @@ export class DescentFights {
     '~tell Dai you will get him out', '?~(Ask|Take) Dai', '~Lift the fallen prop with Dai', '~old drift',
     '~To the landing at Porthalen'];
   // The loop pin's route, by the words of its rows (see the pin for what each part is).
-  static readonly established = ['~Read the notice on the well-post', "~To Holgar's salt-house",
-    '~Ask Holgar about the rats in the corn-store', '~Buy a torch', '~Buy one ration from Holgar',
+  static readonly established = ['~Read the notice on the well-post', "~To {merchant}'s salt-house",
+    '~Ask {merchant} about the rats in the corn-store', '~Buy a torch', '~Buy one ration from {merchant}',
     '~To the old corn-store', '?~Light a torch', '~Down to the corn-store cellar', '~To the rat-runs', '~Attack the rats',
     'through', '~Down to the nest', '~Attack the old buck rat', 'through', '?~Light a candle', '~Search here',
-    '~Out to the landing at Porthalen', "~To Holgar's salt-house", '~Tell Holgar the rats under the corn-store are dead',
-    '~To the taproom of the Stone Horn', '~Talk to Kynes', '~Take a bed and supper', '~Out to the landing at Porthalen',
-    "~To Holgar's salt-house", '~Fill a lantern', '~To the landing at Porthalen'];
+    '~Out to the landing at Porthalen', "~To {merchant}'s salt-house", '~Tell {merchant} the rats under the corn-store are dead',
+    '~To the taproom of the Stone Horn', '~{innkeeper} about the old quarry|{innkeeper}: the old quarry', '~Take a bed and supper', '~Out to the landing at Porthalen',
+    "~To {merchant}'s salt-house", '~Fill a lantern', '~To the landing at Porthalen'];
   static readonly careful = ['~To the old quarry pit', '~quarry adit', '~cut gallery', '~Attack the spider',
     'through', '~To the brood-chamber', "~Attack the spiders' mother", 'through', '~Search here', '~To the cut gallery',
     '~Down to the old working face', '~undercroft', '~Rest six hours', '~To the charnel passage',
@@ -77,7 +78,7 @@ export class DescentFights {
     const s = journey.session, r = new Runner(s), met: Met[] = [];
     let said: Said = r.said('look'), aside: string | undefined, step = '', other: string[] = [];
     let known = FirstHourFights.said(s), tried: Tried | undefined;
-    const steps = [...calling === 'mage' ? this.aditWithDai : this.adit, ...route];
+    const steps = Called.town(s).all(...calling === 'mage' ? this.aditWithDai : this.adit, ...route);
     let last = '';
     for (const step0 of steps) {
       // A step marked ? is taken where it is offered (a light already lit is not lit again).

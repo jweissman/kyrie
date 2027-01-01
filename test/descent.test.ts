@@ -6,6 +6,7 @@ import { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { Earned, ModuleWriter } from 'kyr-lang';
 import type { CreatureStore } from '../src/creature-store';
+import { Called } from './support/called';
 import { FavourAsked } from './support/favour-asked';
 import { Quartered } from './support/quartered';
 import { WrenRecord } from './support/wren-record';
@@ -55,6 +56,10 @@ class Descent {
   static choices(seed: string): string[] {
     return readFileSync(new URL(`./fixtures/descent/${seed}.choices`, import.meta.url), 'utf8').split('\n').filter(Boolean);
   }
+  // A record says who is meant by what they are in the country's towns, and the country names them: {s1_innkeeper}.
+  static called(s: PlaySession): Called { return Called.of(s, 'region__'); }
+  // The company's names, as its record has them.
+  static company(s: PlaySession, ...joined: string[]): string[] { return ['Wenna', ...joined.map(j => this.called(s).name(j))]; }
   static async play(seed: string, classId: string) {
     const w = await WorldAssembler.assemble(seed, NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId }] });
@@ -73,9 +78,10 @@ class Descent {
     const store = (s.campaign as unknown as { creatures: CreatureStore }).creatures;
     const lease = store.acquire(s.campaign.state.partyIds);
     try { lease.creatures[0]!.state.gold += 120; lease.commit(lease.creatures); } finally { lease.release(); }
+    const called = Descent.called(s);
     for (const [i, step] of this.choices(seed).entries()) {
       // Taken as a player would where the town's ways follow its quarters (OR-8098): by the quarter's heart.
-      const c = await Quartered.choice(s, new RegExp(step, 'i'));
+      const c = await Quartered.choice(s, called.like(new RegExp(step, 'i')));
       // What the record used on somebody hurt, where the dice have left nobody hurt.
       if (!c && this.tends.test(step) && this.whole(s)) { continue; }
       const offered = () => PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ');
@@ -94,7 +100,7 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   it('goes down the vein to its second level, by the page\'s own choices alone', async () => {
     const s = await Descent.play('wren', 'warrior');
     expect(s.campaign.world.one('at', 'party')).toBe('region__w9_haulage_shaft_bottom');
-    expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Thoradin']);
+    expect(s.campaign.state.party.map(m => m.name)).toEqual(Descent.company(s, 's1_traveller'));
   }, 900000);
   // Thorn's record played again through the cisterns as now drawn, 21 December, and claims what it reaches (OR-8921):
   // the rats at the head of the stair fought, the bronze sluice-keys taken where they are drawn now (the master
@@ -114,7 +120,7 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   it('goes down through the drained cisterns to the Wardens\' archive, by a second company in a second world', async () => {
     const s = await Descent.play('thorn', 'ranger');
     expect(s.campaign.world.one('at', 'party')).toBe('region__w8_cistern_archive');
-    expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Arlen', 'Yoriel']);
+    expect(s.campaign.state.party.map(m => m.name)).toEqual(Descent.company(s, 's1_traveller', 's4_traveller'));
     const r = s.campaign.readout;
     expect(r.partyIds.every(id => (r.creatures.find(c => c.id === id)?.state.hp ?? 0) > 0)).toBe(true);
   }, 900000);
@@ -128,13 +134,13 @@ describe.skipIf(!process.env.KYRIE_LONG)('deep sites played to their hearts', ()
   it('brings the Stone-Singers\' tuning-stone up out of their hall, by a bard who reads the old script', async () => {
     const s = await Descent.play('d4', 'bard');
     expect(s.campaign.world.test(ModuleWriter.call('region__w8_raised'))).toBe(true);
-    expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Gareth', 'Akarn']);
+    expect(s.campaign.state.party.map(m => m.name)).toEqual(Descent.company(s, 's1_traveller', 's4_traveller'));
   }, 900000);
   // (27 December: Aghavan is on his feet at the stair's foot, two hit points left him, and there is nothing to bind.)
   it('comes down past the dead who hold the king-barrow\'s stair, their scholar still on his feet', async () => {
     const s = await Descent.play('a1', 'warrior'), w = s.campaign.world;
     expect(w.one('at', 'party')).toBe('region__w8_halls_stair_foot');
     expect(w.test(ModuleWriter.call('dead', 'region__w8_barrow_back_stone_dwellers'))).toBe(true);
-    expect(s.campaign.state.party.map(m => m.name)).toEqual(['Wenna', 'Cyril', 'Aghavan']);
+    expect(s.campaign.state.party.map(m => m.name)).toEqual(Descent.company(s, 's1_traveller', 's3_traveller'));
   }, 900000);
 });

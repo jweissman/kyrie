@@ -1,16 +1,16 @@
 ^Take the road to the bailey of Streamwatch
 ^Take the door of the Silk Ship
-^Ask Adrian how things are
-^Ask Adrian about the singing halls
-^Ask Adrian about the cave that sings
-^Ask Gareth whether
-^Ask Gareth to join
-^Buy one ration from Adrian
-^Buy one ration from Adrian
-^Buy one ration from Adrian
-^Buy one ration from Adrian
+^Ask {s1_innkeeper} how things are
+^Ask {s1_innkeeper} about the singing halls
+^Ask {s1_innkeeper} about the cave that sings
+^Ask {s1_traveller} whether
+^Ask {s1_traveller} to join
+^Buy one ration from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
+^Buy one ration from {s1_innkeeper}
 ^Buy a torch(?! for)
-^Buy a torch for Gareth
+^Buy a torch for {s1_traveller}
 ^Take the door of the Silk Ship to the bailey
 ^Take the path into Elmgrove
 ^Take the track to Speech Hollow
@@ -22,8 +22,8 @@
 ^Collect a cantor.s token(?! for)
 ^Take silvered bracers out of a rotted pack(?! for)
 ^Equip silvered bracers(?! on)
-^Collect a coil of rope for Gareth
-^Collect a torch for Gareth
+^Collect a coil of rope for {s1_traveller}
+^Collect a torch for {s1_traveller}
 ^Take the smooth passage to the echoing gallery
 ^Gather up the coins
 ^Take the curving way to the head of the stair
@@ -33,20 +33,20 @@
 ^Take the way in to Speech Hollow
 ^Take the track to the edge of Elmgrove
 ^Take the path into Elmgrove to the bailey
-^Take Liora's door
-^Ask Liora how things are
-^Ask Liora what is in the singing halls
+^Take {s1_merchant}'s door
+^Ask {s1_merchant} how things are
+^Ask {s1_merchant} what is in the singing halls
 ^Sell a cantor's token
-^Buy a crowbar for Gareth
+^Buy a crowbar for {s1_traveller}
 ^Buy a ten-foot pole(?! for)
-^Buy a lantern for Gareth
-^Buy a flask of lamp oil for Gareth
-^Buy a flask of lamp oil for Gareth
-^Take Liora's door
+^Buy a lantern for {s1_traveller}
+^Buy a flask of lamp oil for {s1_traveller}
+^Buy a flask of lamp oil for {s1_traveller}
+^Take {s1_merchant}'s door
 ^Take the Quickstream road
 ^Take the ford of the Quickstream|^Take the road to .*Mossrun|^Take .* to the green
-^Ask Akarn whether
-^Ask Akarn to join
+^Ask {s4_traveller} whether
+^Ask {s4_traveller} to join
 ^Take the path into Elmgrove to the edge of Elmgrove by Mossrun
 ^Take a carters' track, soft with leaf to the edge of Elmgrove by Streamwatch
 ^Take the track to Speech Hollow
@@ -66,8 +66,8 @@
 ^Take .* to the choir$
 ^Gather up the coins
 ^Unstrap the notebook
-^Take a ring of minor strength out of a rotted pack for Akarn
-^Equip a ring of minor strength on Akarn
+^Take a ring of minor strength out of a rotted pack for {s4_traveller}
+^Equip a ring of minor strength on {s4_traveller}
 ^Take a scroll of domination out of a rotted pack(?! for)
 ^Break through the rough wall
 ^Gather up what lies here
@@ -90,7 +90,7 @@
 ^Take the crack in the unsung stone
 ^Rest and recover at the cantors
 ^Raise Constitution
-^Have Akarn raise Strength
+^Have {s4_traveller} raise Strength
 ^Fill a lantern
 ^Take the crack in the unsung stone
 ^Take the passage to the chorus
@@ -98,9 +98,9 @@
 ^Gather up the coins
 ^Knock the humming thing over with the pole
 ^Take the passage to the unfinished hall
-^Collect a dirge bell for Gareth
+^Collect a dirge bell for {s1_traveller}
 ^Take .* to the long hall
-^Equip a dirge bell on Gareth
+^Equip a dirge bell on {s1_traveller}
 ^Take the passage to the last hall
 ^Collect the tuning-stone of the Stone-Singers(?! for)
 ^Collect a choir-master's seal(?! for)

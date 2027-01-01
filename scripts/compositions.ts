@@ -14,6 +14,7 @@ import type { PlaySession } from '../src/session/play-session';
 import { PlayerView } from '../src/presentation/player-view';
 import { SiteBuild } from '../src/cli/site-build';
 import { Moments } from '../web/compositions/moments';
+import { Called } from '../test/support/called';
 import { WrenRecord } from '../test/support/wren-record';
 
 export interface Recorded { steps: Record<number, { said: string; id: string }>; frames: Record<number, Frame>;
@@ -36,8 +37,9 @@ export class CompositionBuild {
     WrenRecord.clear(inner.session);
     const lines = (await readFile(join(this.root, 'test/fixtures/descent/wren.choices'), 'utf8')).split('\n')
       .filter(Boolean);
+    const called = Called.of(inner.session, 'region__');
     for (let n = 1; n <= last; n++) {
-      const re = new RegExp(lines[n - 1]!, 'i'), campaign = inner.session.campaign;
+      const re = called.like(new RegExp(lines[n - 1]!, 'i')), campaign = inner.session.campaign;
       const c = this.offered(inner).find(x => re.test(x.choice.name));
       if (!c) { throw new Error(`The wren record has no choice for step ${n}: ${lines[n - 1]}`); }
       fights = [];
@@ -46,7 +48,7 @@ export class CompositionBuild {
       let frame = await host.handle(over ? { kind: 'travel', destination: over } : { kind: 'perform', command: c.choice.id });
       // Where the next step's door is off a quarter's heart, the way to that heart is taken as part of this step, so
       // that each step's frame offers the next (ways follow topology, OR-8098).
-      const next = lines[n] ? new RegExp(lines[n]!, 'i') : undefined, here = this.offered(inner);
+      const next = lines[n] ? called.like(new RegExp(lines[n]!, 'i')) : undefined, here = this.offered(inner);
       const via = next && !here.some(x => next.test(x.choice.name))
         && KnownWays.quarterWay(campaign, next.source, here.map(x => ({ command: x.choice.id })));
       if (via) { frame = await host.handle({ kind: 'perform', command: via.command }); }
