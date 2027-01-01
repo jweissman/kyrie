@@ -587,6 +587,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - Two goals are set: in the hall, several strategies of magic and of arms that are played unlike, over thirty levels
   (doc/design/2027-01-01-ways-to-win-in-the-hall.md); in the places one walks, height that is composed (doc/design/2027-01-01-building-upward.md).
 - Fire catches in the hall, and is passed on. Each of five slots takes a charm, and a level shows its offers by film. The mage wears the deep blue.
+- The Salt Quay is walked in a life: behind the title's sword, L and "Dun Rierdan". One speaks with Ebba over the quay, and goes by the lane to the draper's page and back.
+- A web is ropes that sag and bind; whoever burns trails flames and passes them on. Three builds of a mage can be tried at the fifteenth level
+  (scripts/survival/hall-late.ts plays --build=fire, shield or many).
 
 ## Next to land
 

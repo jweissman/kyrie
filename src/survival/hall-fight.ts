@@ -199,7 +199,7 @@ export class HallFight {
     const { hp } = on.fighter;
     const away = on === this.player ? this.slots.apart(by) : [];
     this.rules.does(by.fighter, blow, on.fighter.id, this.tick);
-    on.fighter.statuses.push(...away);
+    for (const status of away) { on.fighter.statuses.push(status); }
     this.told({ with: 'melee', way: HallSpace.way(by.at, on.at) });
     const harmed = on.fighter.hp < hp;
     if (!other) { return harmed; }
