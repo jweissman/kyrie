@@ -6,11 +6,11 @@ import { SolidLit } from './solid-lit';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
-import { lampCorners, lampSees, solid, solidCorners, solidNear } from './solid-shader';
+import { lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
 import { laid, water, waterCorners, whole } from './solid-water';
 
-interface Kept { scene: SolidScene; lit: SolidLit }
+interface Kept { scene: SolidScene; lit: SolidLit; by: Programs }
 interface Glass { laid: Target; drawn: WebGLFramebuffer; held: readonly WebGLRenderbuffer[] }
 type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp', SolidProgram>>;
 type Told = Readonly<Record<string, readonly number[]>>;
@@ -22,7 +22,8 @@ type Told = Readonly<Record<string, readonly number[]>>;
 export class SolidPainter {
   private readonly kept = new Map<string, Kept>();
   private readonly asked = new Set<string>();
-  private programs?: Programs;
+  // Those for a lamp, and those for the sun.
+  private readonly programs: Partial<Record<'lamp' | 'sun', Programs>> = {};
   private glass?: Glass;
   private full?: Glass;
   constructor(private readonly card: GlCard) {}
@@ -35,20 +36,20 @@ export class SolidPainter {
       const file = await fetch(`made/${name}.light`);
       if (!file.ok) { return; }
       const light = new Uint8Array(await file.arrayBuffer());
-      const made = this.programs ??= this.made();
+      const place = SolidPlaces.of(name)!, made = this.programs[place.day ? 'sun' : 'lamp'] ??= this.made(!!place.day);
       await wait();
-      const place = SolidPlaces.of(name)!, [w, h, d] = SoftLight.size(place);
+      const [w, h, d] = SoftLight.size(place);
       if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
       while (Object.values(made).some(p => !p.ready)) { await wait(); }
       this.kept.set(name, { scene: new SolidScene(this.card, place, light, made.lamp),
-        lit: new SolidLit(place, told.at, light) });
+        by: made, lit: new SolidLit(place, told.at, light) });
     } catch (e) { console.error('The place is not drawn in solids', e); }
   }
-  private made(): Programs {
+  private made(day: boolean): Programs {
     const { card: { gl } } = this;
-    return { near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners, solid),
+    return { near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners, day ? sunned : solid),
       water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
-      lamp: new SolidProgram(gl, lampCorners, lampSees) };
+      lamp: new SolidProgram(gl, lampCorners, day ? sunSees : lampSees) };
   }
   // Whether an arena is drawn so, and how whoever is there is lit.
   light({ storeyed }: Arena, up: number): SolidLit | undefined {
@@ -57,52 +58,53 @@ export class SolidPainter {
     return lit;
   }
   paint({ arena: { storeyed, box: [, top, , high] }, storeys, seconds }: Frame): void {
-    const { of, at: [left, over] } = storeyed!.solids!, { scene } = this.kept.get(of)!, { place } = scene;
+    const { of, at: [left, over] } = storeyed!.solids!, kept = this.kept.get(of)!, { scene } = kept, { place } = scene;
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
     const [far, open] = ArenaWell.through(well, up), { lamp, bright, lo, hi } = place;
-    const flicker = 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
+    const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const told: Told = { eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
-      when: [seconds % 6400, 0, 0, 0] };
+      when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun } };
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     const wet = Number.isFinite(place.edge);
     if (wet) {
       this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
-      this.onto(this.glass, () => { this.solids(scene, { ...told, flip: [place.water, 1, up, 0] }); });
+      this.onto(this.glass, () => { this.solids(kept, { ...told, flip: [place.water, 1, up, 0] }); });
     }
     this.full = this.sized(this.full, [wide, tall]);
     this.onto(this.full, () => {
       // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
-      this.nearest(scene, told);
+      this.nearest(kept, told);
       gl.depthFunc(gl.EQUAL);
-      this.solids(scene, told);
+      this.solids(kept, told);
       gl.depthFunc(gl.LEQUAL);
       if (!wet) { return; }
-      this.programs!.water.use(told, { ...scene.pictures, glass: [gl.TEXTURE_2D, this.glass!.laid.picture] });
+      kept.by.water.use(told, { ...scene.pictures, glass: [gl.TEXTURE_2D, this.glass!.laid.picture] });
       scene.drawWater();
     });
-    this.laid(told, lamp, this.full.laid.picture);
+    this.laid(kept, told, this.full.laid.picture);
   }
-  private nearest(scene: SolidScene, told: Told): void {
+  private nearest({ scene, by }: Kept, told: Told): void {
     const { card: { gl } } = this;
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
-    this.programs!.near.use(told);
+    by.near.use(told);
     scene.draw();
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
   }
-  private solids(scene: SolidScene, told: Told): void { this.programs!.solid.use(told, scene.pictures); scene.draw(); }
+  private solids({ scene, by }: Kept, told: Told): void { by.solid.use(told, scene.pictures); scene.draw(); }
   // On the canvas, with the depth of each point, and the card left as the rest of the hall has it.
-  private laid({ eye, page, flip }: Told, [x, y, z]: readonly number[], shown: WebGLTexture): void {
+  private laid({ by, scene: { place: { lamp: [x, y, z], day } } }: Kept, { eye, page, flip }: Told,
+    shown: WebGLTexture): void {
     const { card, card: { gl } } = this, [a, b, scale, focal] = eye as [number, number, number, number];
-    const [mx, my, wide, tall] = page as [number, number, number, number], up = z! - flip![2]!;
-    const k = focal / (focal - up * scale), at = [mx + (a + x! * scale - mx) * k,
-      my + (b + (y! - 1.15 * up) * scale - my) * k] as const;
+    const [mx, my, wide, tall] = page as [number, number, number, number], up = z - flip![2]!;
+    const k = focal / (focal - up * scale), at = [mx + (a + x * scale - mx) * k,
+      my + (b + (y - 1.15 * up) * scale - my) * k] as const;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wide, tall);
     gl.depthFunc(gl.ALWAYS);
-    this.programs!.laid.use({ halo: [at[0], tall - at[1], scale * 3.2, 0.55] }, { shown: [gl.TEXTURE_2D, shown] });
+    by.laid.use({ halo: [at[0], tall - at[1], scale * 3.2, day ? 0 : 0.55] }, { shown: [gl.TEXTURE_2D, shown] });
     gl.bindVertexArray(null);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND);

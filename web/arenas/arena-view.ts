@@ -110,7 +110,7 @@ export class ArenaView {
     this.page.fit();
     this.sharpened();
     const { floors } = this.shown!;
-    this.lens.of(floors.box, this.page.size, arena.storeyed?.up);
+    this.lens.of(arena.storeyed?.solids?.seen ?? floors.box, this.page.size, arena.storeyed?.up);
     this.lifted();
     floors.well.again();
     if (by) { this.stands(near); } else if (first && this.effects) { void this.lit(play); } else { this.nearer(play); }
@@ -119,7 +119,7 @@ export class ArenaView {
   }
   private nearer(play: ArenaPlay): void {
     this.far = undefined;
-    this.lens.glide(play.walk.at, this.near, ArenaView.coming, true);
+    this.lens.glide(this.towards(play), this.near, ArenaView.coming, true);
     this.wake();
   }
   // The first arena of the page is seen whole and plain as soon as its floor is there; its lights come up over that,
@@ -201,7 +201,7 @@ export class ArenaView {
     const { shown, lens } = this;
     if (shown) {
       this.lifted();
-      lens.stands(shown.standing.play.walk.at, scale);
+      lens.stands(this.towards(shown.standing.play), scale);
       shown.floors.well.again();
     }
     this.wake();
@@ -279,12 +279,19 @@ export class ArenaView {
   // How long it takes to be drawn in from the whole of an arena to whoever stands there, once, on coming in.
   private static readonly coming = 1500;
   // As near as one begins: so many squares across, fewer on a phone.
-  private get near(): number { const [wide] = this.page.size; return this.lens.whole(wide / (wide < 600 ? 12 : 24)); }
+  private get near(): number {
+    const [wide] = this.page.size, across = this.shown?.standing.play.arena.storeyed?.solids?.across ?? 24;
+    return this.lens.whole(wide / (wide < 600 ? across / 2 : across));
+  }
+  // What the view is over when whoever plays is at a place.
+  private towards({ arena: { storeyed }, walk }: ArenaPlay, [x, y]: Point = walk.at): Point {
+    return [x, y - (storeyed?.solids?.ahead ?? 0)];
+  }
   // The whole of it seen, or from there whoever walks in it.
   whole(): void {
     const { lens, shown } = this;
     if (lens.scale > lens.least * 1.05) { lens.glide(undefined, lens.least, 500); }
-    else if (shown) { lens.glide(shown.standing.play.walk.at, this.near, 500); }
+    else if (shown) { lens.glide(this.towards(shown.standing.play), this.near, 500); }
     this.wake();
   }
   // Something outlined, or nothing; and where the hand points, whether or not at anything.
@@ -313,7 +320,7 @@ export class ArenaView {
     if (lives) { play.on(ms); }
     this.lifted();
     const { acting } = play;
-    if (lens.follow) { lens.follow = play.bearing.at; }
+    if (lens.follow) { lens.follow = this.towards(play, play.bearing.at); }
     const moved = lens.step(ms);
     if (moved || lives) { this.moved(); }
     if (this.far && lens.follow) { this.nearer(this.far); }
