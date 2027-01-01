@@ -1,5 +1,6 @@
 import descriptors from '../../data/catalog/spell-descriptors.json';
 import durations from '../../data/catalog/spell-durations.json';
+import ranges from '../../data/catalog/spell-ranges.json';
 import versions from '../../data/catalog/spell-versions.json';
 import type { Ability } from '../rules/catalog-schema';
 import type { RuleConstantsDomain } from '../ports/rule-constants';
@@ -18,6 +19,10 @@ export class SpellVersions {
         const spell = this.spell(all, id);
         spell.descriptors = [...spell.descriptors ?? [], descriptor];
       }
+    }
+    for (const [range, ids] of Object.entries(ranges.reaches)) {
+      const feet = Number(range);
+      for (const id of ids) { this.spell(all, id).range = feet || range as 'close'; }
     }
     for (const id of durations.instantaneous) { this.spell(all, id).instantaneous = true; }
     for (const [id, v] of Object.entries(versions as Record<string, Version>)) {

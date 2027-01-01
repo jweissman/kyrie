@@ -176,7 +176,8 @@ export interface Ability {
     creaturesOnly?: true; willingAllies?: true; resistance?: boolean;
     repeatTarget?: true; contestLevel?: true;
     sustain?: number | Amount; ignition?: Amount; onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
-    like?: string; secret?: true; petition?: true; convey?: true; rite?: string };
+    like?: string; secret?: true; petition?: true; convey?: true; rite?: string;
+    range?: NonNullable<ArenaAbility['spell']>['range'] };
   // Orsino's ability level gate for a technique (a level-2 skill such as Meditate).
   level?: number;
   // Orsino's spell save: offensive spells whose damage halves or negates give each target a save first.

@@ -93,7 +93,9 @@ export interface ArenaAbility {
     repeatTarget?: true; contestLevel?: true;
     sustain?: number | Amount;
     creaturesOnly?: true; willingAllies?: true; resistance?: boolean; ignition?: Amount;
-    onEntry?: true; lingers?: true; zoneDuration?: number | Amount };
+    onEntry?: true; lingers?: true; zoneDuration?: number | Amount;
+    // How far it reaches: by the SRD's words, or in feet (data/catalog/spell-ranges.json; SpellRange).
+    range?: 'touch' | 'personal' | 'close' | 'medium' | 'long' | number };
   level?: number;
   resist?: { kind: string; difficulty: Amount };
   // orEnemy: conditions of the one aimed at, any of which serves as well as the user's own status does.

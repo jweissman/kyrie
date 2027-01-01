@@ -1,0 +1,71 @@
+import { AbilityUse } from '../ability-use';
+import { BattleAbilities } from '../battle-abilities';
+import { Content } from '../content';
+import type { EffectContext } from '../effect-context';
+import { Effects } from '../effects';
+import { KindDefenses } from '../kind-defenses';
+import type { CombatEvent, Fighter } from '../model';
+import { Muster } from '../muster';
+import { Expressions } from '../rules/expressions';
+import { Nonlethal } from '../rules/nonlethal';
+import { ShakingOff } from '../rules/shaking-off';
+import { SpellAreas } from '../spell-areas';
+
+// The rules as a hall asks them (DR-667, DR-683): every spell and blow is settled by the code of the game's own fights
+// (AbilityUse), and what lasts in rounds runs down by them. Who is near enough to whom is the hall's to say.
+export class HallRules {
+  readonly fighters: Fighter[];
+  // What the rules have said since it was last taken.
+  private readonly events: CombatEvent[] = [];
+  private readonly kit: BattleAbilities;
+  private readonly content: Content;
+  private readonly areas = new SpellAreas();
+  private round = 0;
+  private dice: Expressions;
+  private static readonly hook = AbilityUse.hooks.bind(AbilityUse);
+  private static readonly lapse = AbilityUse.lapse.bind(AbilityUse);
+  // those: who is in the hall first, whose own ways of fighting are among what can be done there.
+  constructor(private readonly key: string, those: readonly Fighter[]) {
+    this.kit = new BattleAbilities(Muster.armed(Content.abilities, those));
+    this.content = new Content(`${key}:summons`);
+    this.dice = new Expressions(`${key}:0`);
+    this.fighters = [...those];
+  }
+  // Each throw is keyed by the round, and by who does what, so that what one does never moves another's dice.
+  private context(what: string, actor?: Fighter): EffectContext {
+    return { ...actor && { actor }, fighters: this.fighters, turn: this.round, events: this.events,
+      content: this.content,
+      areas: this.areas, abilities: this.kit.ids, retreat: false, location: null, expressions: this.dice.keyed(what),
+      hook: HallRules.hook, lapse: HallRules.lapse };
+  }
+  static up(f: Fighter): boolean { return f.hp > 0 && !Nonlethal.out(f); }
+  // Whether somebody can do anything now: up, and held by nothing.
+  static able(f: Fighter): boolean { return this.up(f) && !f.statuses.some(s => Effects.skips(s.id)); }
+  // A spell cast, or a blow struck, at one who is in its reach. when: told apart from another of the same round. In a
+  // slot a spell is cast again without being spent, which is the one rule that is bent (DR-683).
+  does(actor: Fighter, ability: string, target: string, when: number): void {
+    const act = this.kit.get(ability), dice = this.dice.keyed(`${actor.id}:${ability}:${when}`);
+    if (!act) { throw new Error(`There is no ${ability} in the rules`); }
+    const context = this.context(`${actor.id}:${ability}:${when}`, actor);
+    AbilityUse.perform(act, target, dice, act.spell ? { ...context, free: true } : context);
+  }
+  // A round gone by: what lasts has one round less to last, and what tells on each in a turn has told on them.
+  passes(): void {
+    this.round++;
+    this.dice = new Expressions(`${this.key}:${this.round}`);
+    const up = this.fighters.filter(f => HallRules.up(f));
+    ShakingOff.round(up, this.context('round'));
+    for (const f of up) { this.turn(f); }
+  }
+  private turn(f: Fighter): void {
+    const context = this.context(`${f.id}:turn`);
+    for (const s of f.statuses) { delete s.waits; delete s.barrier; }
+    KindDefenses.fastHeal(f, context);
+    if (HallRules.able(f)) { Effects.turnEnd(f, context); } else { ShakingOff.tick(f, { ...context, actor: f }); }
+    Effects.advance(f, 'owner-turn', context);
+  }
+  // One come into the hall, and one gone from it.
+  enters(f: Fighter): void { this.fighters.push(f); }
+  leaves(f: Fighter): void { ShakingOff.depart(f, this.context('leaves')); }
+  taken(): CombatEvent[] { return this.events.splice(0); }
+}
