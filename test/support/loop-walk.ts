@@ -130,11 +130,13 @@ export class LoopWalk {
     const { rows = [], others = [] } = this.player.question().place ?? {};
     return [...rows, ...others].find(r => r.command?.startsWith('go(') && r.command.endsWith(`,${to})`))?.command;
   }
+  // The way on, which a talk has among its rows, is no question: three readers had gone down by it from the counter,
+  // with "Sell the 4 things you found" the first row of the page they left (OR-14252).
   private async ask(): Promise<void> {
     for (let i = 0; i < 6; i++) {
       const talk = this.player.question().talk;
       const next = talk?.rows.find(r => r.command && !Focusing.own(r.command) && !talk.asked.includes(r.command)
-        && !/^(take_leave|buy|sell)/.test(r.command) && !r.disabled && (talk.marks[r.id]?.length || !i));
+        && !/^(take_leave|buy|sell|go\(|travel:)/.test(r.command) && !r.disabled && (talk.marks[r.id]?.length || !i));
       if (!next?.command) { return; }
       await this.act(next.command);
     }
