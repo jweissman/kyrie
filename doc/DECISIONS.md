@@ -6550,3 +6550,21 @@ lead's calls, which can be taken back:
 Trade-off: fewer new things in a day, and the count of things made says nothing of how near we are.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-book-of-spells-is-rough.md). Adds to: DR-717, DR-718, DR-719. Rows: OR-14327.
+
+### DR-721 · People in a town have work that something waits on, and the work moves things one can see · 2027-01-01 · active
+The owner, 1 January, of twelve people in a market: "pretty wander-y and not really that interesting behaviorally"; "give them useful things to
+do". The lead's calls, which can be taken back:
+
+- **Nobody walks for the sake of walking.** Whoever crosses a square goes to fetch, bring, mend, sell, ask, meet or watch, and one can see which.
+- **Work is offered by things and places.** A stall that runs low wants fish, a well gives water, a lamp wants lighting at dusk. Whoever does that
+  work takes the nearest that waits. What a room gives and wants (DR-671) is the same list, so a city made by rule has its work made with it.
+- **The goods are real.** A barge empties as baskets go up the stair, the stall fills and is sold down, and the cook's basket goes in at a door.
+  One who watches can follow a fish from the water to the kitchen.
+- **One person's work meets another's.** They wait for each other, give way on a stair, haggle, quarrel, help with a load, and stop to talk.
+- **It can be broken, and somebody minds.** Stand in the way, take the basket, put out the lamp, or carry the load oneself: the work halts or goes
+  on by that, and whoever waited for it says so or comes to see.
+- **Few, and whole.** One chain of five or six people before a second; no crowd to fill a square.
+
+Trade-off: a square looks emptier at first than one with twenty walkers in it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-045, DR-671, DR-718. Rows: OR-14328.

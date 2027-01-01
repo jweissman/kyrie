@@ -29,3 +29,9 @@ And of the things the city wants in it:
 > I've got another system entirely working on props, so hopefully things in that doc are already being first-drafted (you can review soon ofc!)
 
 Ruled on in DR-719, which names the rows.
+
+And a little later, after a first film of twelve people in the old ward's market:
+
+> Yeah, the people seem pretty wander-y and not really that interesting behaviorally yet? And yes some of that is the dull environment too! But we should think about ways to give them useful things to do
+
+Ruled on in DR-721, which names the row.

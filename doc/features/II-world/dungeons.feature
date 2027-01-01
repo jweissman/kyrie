@@ -1535,6 +1535,15 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14328 @P1 @requirement
+  Scenario: The people of a town do work that others wait on, and whoever plays can help, hinder or follow it
+    Wanted: "give them useful things to do" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-721)
+    How: places and things offer work, people take it, and goods are moved and counted. Acceptance: in the town at the gate a fish goes from barge
+      to stall to kitchen by three pairs of hands; every walk has an end one can name; stop the porter, and the stall runs out and its keeper
+      comes to see why; carry the basket up oneself, and somebody thanks one for it; who has watched for a minute can say what three people do
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14327 @P1 @requirement
   Scenario: What is looked at most in the hall and the town has each been made with care, alone, and liked
     Wanted: "a similarly careful treatment of _most_ elements" | the owner, 1 January
