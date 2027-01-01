@@ -67,7 +67,9 @@ export class HallSelf {
     const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
-    const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
+    // What a slot is its own for comes into that one, and all else into the last.
+    const over = HallLessons.late.includes(spell) && spell !== 'fireball' ? own : 'reaction';
+    const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf(over);
     this.changes(creature => { Advancement.learn(creature, spell); });
     const not = this.pack.stands(spell, n);
     if (not) { throw new Error(not); }

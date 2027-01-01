@@ -13,8 +13,8 @@ interface Subject { slot: SlotName; spell?: SpellId; beside?: SpellId; grafts: C
   twice?: true }
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
 // go at; when the signature is let go, in seconds; how many squares are
-// seen across it; how long it lasts; and what they are, if they are not rats.
-interface Scene { goes: number; foes: readonly Place[]; kind?: FoeKind; slow?: number; signs?: number; across?: number;
+// seen across it; how long it lasts; and what they are, by turns, if they are not rats.
+interface Scene { goes: number; foes: readonly Place[]; kinds?: readonly FoeKind[]; slow?: number; signs?: number; across?: number;
   lasts?: number }
 
 // A few seconds of a fight with one thing that can be chosen and nothing else (DR-725), by the same rules as the run it
@@ -41,9 +41,13 @@ export class HallFilm {
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
-    invulnerability: { goes: 0, foes: [[7, -1.6], [7.6, 1.4], [-7, 0.4]], kind: 'adept', across: 17, lasts: 3.6 },
-    protection_from_arrows: { goes: 0, foes: [[7.5, -1.4], [8, 1.2], [-7.5, 0.5], [-7, -1.6]], kind: 'archer',
+    invulnerability: { goes: 0, foes: [[7, -1.6], [7.6, 1.4], [-7, 0.4]], kinds: ['adept'], across: 17, lasts: 3.6 },
+    protection_from_arrows: { goes: 0, foes: [[7.5, -1.4], [8, 1.2], [-7.5, 0.5], [-7, -1.6]], kinds: ['archer'],
       across: 17, lasts: 3.4 },
+    mages_sword: { goes: 0, foes: [[6.5, 0.3], [4, 1.4], [4.4, -1.6], [-4.5, 0.8], [-5, -0.9], [5.4, -0.6]],
+      kinds: ['ogre', 'rat', 'goblin', 'rat', 'goblin', 'rat'], slow: 0.6, across: 14, lasts: 4.4 },
+    resilient_sphere: { goes: 2.2, foes: [[4.2, 0], [7.6, -0.5], [7.9, 0.6], [8.8, 0.1], [9.6, -0.8], [9.8, 0.9]],
+      kinds: ['ogre', 'rat', 'goblin', 'rat', 'rat', 'goblin'], slow: 0.35, across: 15, lasts: 4.4 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
   private readonly fight: HallFight;
@@ -58,8 +62,8 @@ export class HallFilm {
       ?? HallFilm.scenes[spell ? HallLessons.family(spell) : slot] ?? { goes: 0, foes: HallFilm.sides };
     // What is done to a ward is seen where there are some on either side.
     this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
-    const { foes: all, kind = 'rat', slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {
-      const foe = HallCast.comes(kind, n, [start[0] + x, start[1] + y]);
+    const { foes: all, kinds = ['rat'], slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {
+      const foe = HallCast.comes(kinds[n % kinds.length]!, n, [start[0] + x, start[1] + y]);
       return { ...foe, pace: foe.pace * slow };
     });
     const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? grafts : []);

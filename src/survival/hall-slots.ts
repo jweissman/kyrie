@@ -7,8 +7,10 @@ import { HallFlames } from './hall-flames';
 import { HallGlobe } from './hall-globe';
 import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
+import { HallShut } from './hall-shut';
 import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands } from './hall-standing';
+import { HallSword } from './hall-sword';
 import type { Body, Likeness, Place, Rolling, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
@@ -45,14 +47,18 @@ export class HallSlots {
       this.standing.set(id, one);
     }
   }
+  // Those that go by a way of their own, and not by their family's.
+  private static readonly own: Readonly<Partial<Record<SpellId, new (id: SpellId, around: Around) => Stands>>> = {
+    invulnerability: HallGlobe, protection_from_arrows: HallArrows, mages_sword: HallSword,
+    resilient_sphere: HallShut };
   private spell(id: SpellId): Stands {
+    const Own = HallSlots.own[id];
+    if (Own) { return new Own(id, this.around); }
     const { around } = this, family = HallLessons.family(id), cast = Charms.cast(family, this.held.grafts?.[id]);
     switch (family) {
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast);
       case 'field': return new HallWeb(around);
-      case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around)
-        : id === 'protection_from_arrows' ? new HallArrows(id, around) : new HallWard(id, around, cast);
       case 'ball': return new HallFireball(id, around, cast);
       default: return new HallWard(id, around, cast);
     }
@@ -103,6 +109,8 @@ export class HallSlots {
   stops(spell: Passing): Place | undefined { return this.of(HallGlobe)?.stops(spell); }
   // Where what is shot stops in the air, if there is a ward that stops it.
   hangs(from: Place, to: Place): Place | undefined { return this.of(HallArrows)?.hangs(from, to); }
+  // Whoever is shut in a ball of force, if anybody is.
+  get shut(): Body | undefined { return this.of(HallShut)?.shut; }
   leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }

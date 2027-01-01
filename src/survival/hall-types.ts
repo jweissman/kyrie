@@ -50,7 +50,7 @@ export interface Rolling { id: number; at: Place }
 export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place; faces?: number }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
-  | 'invulnerability' | 'protection_from_arrows';
+  | 'invulnerability' | 'protection_from_arrows' | 'mages_sword' | 'resilient_sphere';
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
 // stands there, for good, or alone where none does; or, past the books' last level, one of these masteries.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
@@ -77,19 +77,21 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // a wound, and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game.
 // from: of whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the spell
 // there. turned: a pane of force has taken a blow from a place; way: where it stands, as an angle; covers: how far to
-// either side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls
-// on them. cracks: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
-// goes out at once, all round and so far, so many blows of them. masters: a mastery, and what it gives a choice of at
-// once. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home as one.
-// shared: a blow has told on another too, who is not whoever
-// plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
-// flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
-// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down. harms:
-// a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how
-// many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that brought
-// it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it has come
-// against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the jars stand
-// (HallJars), and one is broken, by what came so.
+// either side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and
+// falls on them. cracks: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that
+// it took goes out at once, all round and so far, so many blows of them. masters: a mastery, and what it gives a
+// choice of at once. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes
+// home as one. shared: a blow has told on another too, who is not whoever plays. lies, finds: a thing of the catalogue
+// (of) is left, and what it is worth in gold; and is picked up. ebbs: the flames that were to be held for so long are
+// let go now. crouches: a rat is about to spring, or to bite. catches, quenched: a foe has begun to burn, and of whom
+// it caught it, if not of a spell; and burns no more, or is down. harms: a blow has told on somebody (HallHarms):
+// whose, with what, which way, a length of one, and nowhere for a wound; how many points it took, of how many they had,
+// and at the most have; whether they fell by it; and the bolt that brought it. flies: one is thrown by a blow
+// (HallThrown), for so many seconds off the floor; knocks, slams: it has come against another, or a wall; drops: it has
+// come to rest; rises: it is up again. jars, shatters: where the jars stand (HallJars), and one is broken, by what
+// came so. hovers: a sword of force is by whoever plays, until a tick; aims: it goes for one, whom it will have come to
+// in so many seconds; hews: it strikes. shuts: one is shut in a ball of force so wide, until a tick; rolls: the ball is
+// set going by whoever plays; opens: it is gone.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -115,6 +117,12 @@ export type Happening =
   | { kind: 'hangs'; stone: number; at: Place }
   | { kind: 'throws'; stone: number; who: string; at: Place; way: Place; what: Missile; far: number;
     ability?: string }
+  | { kind: 'hovers'; until: number }
+  | { kind: 'aims'; who: string; lasts: number }
+  | { kind: 'hews'; who: string; at: Place; way: Place }
+  | { kind: 'shuts'; who: string; at: Place; far: number; until: number }
+  | { kind: 'rolls'; who: string; at: Place; way: Place }
+  | { kind: 'opens'; who: string; at: Place }
   | { kind: 'globes'; far: number; until: number }
   | { kind: 'dies'; stone: number; ability: string; from: Place; at: Place }
   | { kind: 'breaks'; stone: number; at: Place; in: 'floor' | 'wall' | 'body' }

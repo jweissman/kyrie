@@ -7,10 +7,12 @@ import { Effects } from '../effects';
 import { KindDefenses } from '../kind-defenses';
 import type { CombatEvent, Fighter } from '../model';
 import { Muster } from '../muster';
+import { Conditions } from '../ports/conditions';
 import { RuleConstants } from '../ports/rule-constants';
 import { Expressions } from '../rules/expressions';
 import { Nonlethal } from '../rules/nonlethal';
 import { Shots } from '../rules/shots';
+import { StrikeMagic } from '../rules/strike-magic';
 import { ShakingOff } from '../rules/shaking-off';
 import { SpellAreas } from '../spell-areas';
 import { HallNames } from './hall-names';
@@ -79,6 +81,14 @@ export class HallRules {
     force?: number }): void {
     const act = this.weaker(ability, force);
     for (const effect of act.effects) { this.effect(actor, effect, on, { when: `${ability}:${when}`, level, of: act }); }
+  }
+  // One blow of what the rules have go after somebody by itself (Condition.pursuit), and then it lets them be: when it
+  // strikes again is for whoever asked.
+  pursues(actor: Fighter, ability: string, on: Fighter, { when, level }: { when: string; level: number }): void {
+    const had = new Set(on.statuses);
+    this.falls(actor, ability, on, { when, level });
+    StrikeMagic.pursue(on, this.context(`${ability}:pursues:${when}:${on.id}`));
+    on.statuses = on.statuses.filter(s => had.has(s) || !Conditions.of(s.id)?.pursuit);
   }
   // What a web does to whoever is in it as it burns.
   burns(actor: Fighter, ability: string, on: Fighter, { when, level }: { when: string; level: number }): void {

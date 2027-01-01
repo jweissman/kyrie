@@ -77,7 +77,7 @@ export class HallFight {
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
-      gives: this.gives.bind(this), alight: this.alight.bind(this) });
+      gives: this.gives.bind(this), alight: this.alight.bind(this), cuts: this.cuts.bind(this) });
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
   }
@@ -85,7 +85,11 @@ export class HallFight {
   private at(): number { return this.level; }
   private seen(): Place { return this.shots.sees; }
   private able(): boolean { return HallRules.able(this.player.fighter); }
-  private all(): readonly Body[] { return this.foes; }
+  // Whoever is shut in a ball of force is out of it.
+  private all(): readonly Body[] {
+    const { foes, slots: { shut } } = this;
+    return shut ? foes.filter(f => f !== shut) : foes;
+  }
   private casters(): readonly Place[] { return [this.player.at, ...this.slots.doubles.map(d => d.at)]; }
   private lesser(): readonly Place[] { return this.slots.lesser; }
   private burns(at: Place, far: number): void { this.slots.burns(at, far); }
@@ -162,6 +166,11 @@ export class HallFight {
     // It throws them though it does no harm.
     if (back && HallRules.up(on.fighter) && !this.thrown.has(on)) { this.thrown.throws(on, way, { squares: back }); }
   }
+  // A thing of force that goes by itself strikes: the rules lay it on them, and have its blow.
+  private cuts(ability: string, on: Body, { when, back }: Falls): void {
+    this.rules.pursues(this.player.fighter, ability, on.fighter, { when, level: this.level });
+    this.told({ with: ability, way: HallSpace.way(this.player.at, on.at), back });
+  }
   private self(ability: string, when: string): void {
     const { player: { fighter }, level } = this;
     this.rules.falls(fighter, ability, fighter, { when, level });
@@ -199,7 +208,7 @@ export class HallFight {
   flings(near: number, back: number): void {
     const { player: { at } } = this;
     this.breaks(at, near);
-    for (const foe of this.foes) {
+    for (const foe of this.all()) {
       if (HallSpace.far(at, foe.at) - foe.round >= near) { continue; }
       this.thrown.throws(foe, HallSpace.way(at, foe.at), { squares: back });
     }

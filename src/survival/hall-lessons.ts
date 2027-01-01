@@ -29,11 +29,15 @@ export class HallLessons {
       family: 'ward', slot: 'aura' },
     protection_from_arrows: { name: 'Protection from Arrows', says: 'Shafts and stones stop in the air, and drop.',
       family: 'ward', slot: 'aura' },
+    mages_sword: { name: "Mage's Sword", says: 'Goes by itself for the greatest of them.',
+      family: 'servant' },
+    resilient_sphere: { name: 'Resilient Sphere', says: 'Shuts the greatest in a ball. Run at it.',
+      family: 'field' },
   };
   // By how each goes, as the list of the books' spells has it (data/catalog/spell-families.json).
   static family(id: SpellId): Family { return this.all[id].family; }
   // What is offered even to one whose slots are all full, and then takes the place of the last of them.
-  static readonly late: readonly SpellId[] = ['fireball'];
+  static readonly late: readonly SpellId[] = ['fireball', 'resilient_sphere', 'mages_sword'];
   // The missile is known from the beginning.
   static readonly ids = (Object.keys(this.all) as SpellId[]).filter(id => id !== 'magic_missile');
   static is(id: string): id is SpellId { return (this.ids as readonly string[]).includes(id); }
