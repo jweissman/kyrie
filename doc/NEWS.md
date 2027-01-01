@@ -596,6 +596,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   stopped and hurt by walls, slide, and lie as they fell; those who live get up. Fire throws all it reaches out past its edge. Jars stand by the
   walls, and break. **A heavy blow is felt** (OR-14360): time stops for less than a tenth of a second, the view shakes by its weight and side, and
   chips fly; none of it for whoever asks for less motion.
+- The opening's telling is read whole to its last line (OR-14390). A measure of time can have the machine to itself: `scripts/machine/alone.sh`.
 
 ## Next to land
 
