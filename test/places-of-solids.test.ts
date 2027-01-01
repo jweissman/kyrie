@@ -17,7 +17,7 @@ describe('a place made of solids', () => {
   });
   it('has the city\'s own passages for its ways', () => {
     const ways = floors.flatMap(({ kind, spawns }) => spawns.map(({ id, facing }) => `${kind} ${id} ${facing}`));
-    expect(ways).toEqual(expect.arrayContaining(['palace-court court_tower 1', 'palace-court to_court 3',
+    expect(ways).toEqual(expect.arrayContaining(['palace-court to_fortress 1', 'palace-court house_front 3',
       'harbour-bay quay_draper 0', 'harbour-bay salt_in 1', 'harbour-bay-gallery row_quay 2']));
   });
   it('is drawn in fewer than a hundred thousand faces, each of corners that are there', () => {

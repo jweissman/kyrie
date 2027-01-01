@@ -1,4 +1,3 @@
-import { Masonry } from './masonry';
 import { quay } from './quay-measures';
 import type { Line, U, V } from './solid-types';
 import type { Solids } from './solids';
@@ -62,8 +61,9 @@ export class QuaySalt {
   }
   private net(): void {
     const { lip, up, net: [a, b] } = quay, y = lip + 0.02;
-    this.of.hung({ many: [18, 14], out: [0, 1, 0], stuff: 'net', at: (across, down) => [a + (b - a) * across,
-      y + 0.05 + 0.06 * Math.sin(across * 9) * down,
-      up + 1.06 - down * (1.75 + 0.5 * Math.sin(across * Math.PI) + 0.12 * Math.sin(across * 14))] });
+    this.of.hung({ many: [18, 14], out: [0, 1, 0], stuff: 'net', at(across, down) {
+      return [a + (b - a) * across, y + 0.05 + 0.06 * Math.sin(across * 9) * down,
+        up + 1.06 - down * (1.75 + 0.5 * Math.sin(across * Math.PI) + 0.12 * Math.sin(across * 14))];
+    } });
   }
 }

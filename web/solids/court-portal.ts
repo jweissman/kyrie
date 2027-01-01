@@ -53,9 +53,9 @@ export class CourtPortal {
       const y = side < 0 ? wall + 0.34 : far + 0.1;
       const from = x + side * (out + 1.08) - wide / 2;
       of.beam([from - 0.12, y, 3.42], [from + wide + 0.12, y, 3.42], [0.06, 0.06], { stuff: 'gold', round: 0 });
-      of.hung({ many: [14, 16], out: [0, 1, 0], stuff: 'cloth', shade: 1.25, at: (across, down) =>
-        [from + across * wide,
-        y + 0.05 + 0.05 * Math.sin(across * 13 + side) * (0.3 + down), 3.4 - down * 2.5] });
+      of.hung({ many: [14, 16], out: [0, 1, 0], stuff: 'cloth', shade: 1.25, at(across, down) {
+        return [from + across * wide, y + 0.05 + 0.05 * Math.sin(across * 13 + side) * (0.3 + down), 3.4 - down * 2.5];
+      } });
     }
   }
 }

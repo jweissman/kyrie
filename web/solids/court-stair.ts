@@ -23,7 +23,7 @@ export class CourtStair {
     const { stair: { foot, top, far, landing, many }, up } = court, tall = 0.42, masonry = new Masonry(this.of);
     for (let z = 0; z < up - 0.5; z += tall) {
       const end = foot - ((z + tall + 0.14) * (many + 1) / up - 1) * (foot - top) / many;
-      masonry.wall([landing, Math.max(landing + 0.5, end)], [far - 0.03, z], [tall], { long: [0.8, 1.3],
+      masonry.wall([landing, Math.max(landing + 0.5, end + 0.12)], [far - 0.03, z], [tall], { long: [0.8, 1.3],
         out: [-0.008, 0.008], look: { stuff: 'wall', round: 0.03, rough: 0.014, fine: 0.9, shade: 0.9, whole: true } });
     }
   }

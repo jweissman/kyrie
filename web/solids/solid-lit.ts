@@ -13,15 +13,16 @@ export class SolidLit implements Pick<LitFigure, 'shadows' | 'lit'> {
     private readonly bytes: Uint8Array) { this.size = SoftLight.size(place); }
   // How open to the sky a place is, and how much of the lamp is seen there, each from 0 to 1.
   private at([x, y, z]: V): { open: number; lamp: number } {
-    const { size: [w, h, d], place: { lo }, bytes } = this, { each } = SoftLight, whole = w * h * d;
+    const { size: [w, h, d], place: { lo }, bytes } = this, each = SoftLight.each(this.place), whole = w * h * d;
     const cell = [x, y, z].map((v, i) => Math.max(0, Math.min(this.size[i]! - 1, Math.floor((v - lo[i]!) / each))));
     const c = cell[0]! + w * (cell[1]! + h * cell[2]!);
     return { open: bytes[c * 4 + 3]! / 255, lamp: bytes[whole * 4 + c * 2 + 1]! / 255 };
   }
   private near({ at: [a, b], tall }: There): { strong: number; open: number; way: V; far: number } {
-    const { from: [x, y], up, place: { lamp } } = this, here: V = [a - x, b - y, up + tall * 0.6];
+    const { from: [x, y], up, place: { lamp, day } } = this, here: V = [a - x, b - y, up + tall * 0.6];
     const seen = [0, 0.3, -0.3].map(by => this.at([here[0] + by, here[1], here[2]]));
     const open = seen.reduce((n, s) => n + s.open, 0) / 3, part = seen.filter(s => s.lamp > 0.02).length / 3;
+    if (day) { return { strong: part, open, way: lamp, far: 0 }; }
     const way: V = [lamp[0] - here[0], lamp[1] - here[1], lamp[2] - here[2]], far = Math.hypot(way[0], way[1], way[2]);
     return { strong: part * Math.min(1, 7 / (1 + far * far)), open, way, far };
   }
@@ -29,15 +30,20 @@ export class SolidLit implements Pick<LitFigure, 'shadows' | 'lit'> {
     const long = Math.hypot(x, y) || 1;
     return [x / long, y / long];
   }
+  private static readonly sun: Warm['colour'] = [255, 206, 140];
   shadows(there: There): Shadow[] {
     const { strong, open, way } = this.near(there), [x, y] = SolidLit.flat(way), { up, place: { lamp } } = this;
-    const over = Math.max(0.5, lamp[2] - up - there.tall), long = Math.hypot(way[0], way[1]) * there.tall / over;
+    const over = this.place.day ? lamp[2] : Math.max(0.5, lamp[2] - up - there.tall), long = Math.hypot(way[0], way[1]) * there.tall / over;
     const all: Shadow[] = [{ way: [0, -1], long: there.tall * 0.35, dark: 0.3 * open }];
-    if (strong > 0.05) { all.push({ way: [-x, -y], long: Math.min(3.8, long), dark: Math.min(0.75, strong * 1.6) }); }
+    if (strong > 0.05) { all.push({ way: [-x, -y], long: Math.min(3.8, long), dark: Math.min(this.place.day ? 0.5 : 0.75, strong * 1.6) }); }
     return all;
   }
   lit(there: There): { dim: number; warm: readonly Warm[] } {
     const { strong, open, way } = this.near(there);
+    if (this.place.day) {
+      return { dim: 0.22 - 0.1 * open - 0.12 * strong, warm: strong > 0.03 ? [{ from: SolidLit.flat(way),
+        strong: 0.4 * strong, colour: SolidLit.sun }] : [] };
+    }
     return { dim: Math.max(0.05, 0.42 - 0.26 * open - 0.4 * strong),
       warm: strong > 0.03 ? [{ from: SolidLit.flat(way), strong: Math.min(0.9, strong * 1.3),
         colour: substances.fire!.light!.colour }] : [] };

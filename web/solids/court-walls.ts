@@ -51,7 +51,7 @@ export class CourtWalls {
   }
   // The floor of the terrace; its edge, which stands out over the wall on a second course; and the rail along it.
   private terrace(): void {
-    const { of, of: { chance: r }, masonry } = this, { from, to, lip, loft, up, stair: { landing, top } } = court;
+    const { of, of: { chance: r }, masonry } = this, { from, to, lip, loft, up, stair: { top } } = court;
     for (const [a, b] of [[loft - 0.2, 3.5], [3.5, lip - 0.5]] as const) {
       masonry.row(from, to, [1.3, 2], (c, d) => {
         of.piece({ at: [(c + d) / 2, (a + b) / 2, up - 0.1 + r.of(-0.008, 0.008)],
