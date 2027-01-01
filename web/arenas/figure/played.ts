@@ -47,8 +47,8 @@ export class PersonPlayed implements Played {
   // at before.
   private borne(by: Carriage, stance: Stance, [body, seconds]: readonly [Body, number]): Between {
     const { poses } = this, { stops, turns, mixes, from, gone, pace } = by, { nearest } = PersonPlayed;
-    // A blow goes on over the same steps.
-    if (body.swing) { return this.does({ ...body, gone, pace }, stance, seconds); }
+    // A blow, or a casting, goes on over the same steps.
+    if (body.swing || body.cast) { return this.does({ ...body, gone, pace }, stance, seconds); }
     const now = stops ? poses.slowly(`${stance} stops ${stops.from}`, [Halts.moments, stops.part],
       Halts.bones.bind(Halts, stance, stops.from / Halts.steps)) : this.does({ gone, pace }, stance, seconds);
     if (from !== undefined && mixes < 1) { return [from, nearest(now), Halts.eased(mixes)]; }

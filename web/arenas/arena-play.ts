@@ -38,7 +38,7 @@ export class ArenaPlay {
   private readonly been: ArenaBeen;
   readonly flames: ArenaFlames;
   // How the weight of whoever walks there comes after them, where they are drawn in the round.
-  private readonly borne = new Carriage();
+  private borne = new Carriage();
   private spare = 0;
   private stood = 0;
   private ticks = 0;
@@ -72,10 +72,10 @@ export class ArenaPlay {
     this.ways.from(way);
   }
   // Come on to by a stair from another storey, half way: nothing of whoever does is changed by it.
-  steps({ walk, spare, stood, swing, holds }: ArenaPlay): void {
+  steps({ walk, spare, stood, swing, holds, borne }: ArenaPlay): void {
     this.walk.goes(walk);
     [this.wakes, this.leads, this.lain] = [undefined, undefined, 0];
-    Object.assign(this, { spare, stood, swing, holds });
+    Object.assign(this, { spare, stood, swing, holds, borne });
     this.ways.from();
   }
   // The stair on which they have gone so far that they are on the other storey.
