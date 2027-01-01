@@ -68,6 +68,9 @@ export interface Modifiers {
   // The SRD's Blind-Fight: in a melee, a blow lost to concealment is thrown for once more (Fighting.attack). And its
   // Spell Penetration: that much on the caster's throw against a creature's spell resistance (SpellResistance).
   rerollConcealment?: boolean; spellPenetration?: number; missChance?: number; weaponPenalty?: number;
+  // How much quicker than their own ordinary pace they go on foot, in hundredths of it, added to whatever else quickens
+  // them (Pace): no fight by turns reads it.
+  pace?: number;
   // Orsino's untargetable (invulnerable, mazed, time-walking): no one but its holder aims anything at it, nor catches
   // it in what falls on many (see Targeting.candidates).
   untargetable?: boolean;
@@ -75,7 +78,7 @@ export interface Modifiers {
 export type DiceModifier = 'bonusDamage' | 'bonusMeleeDamage' | 'bonusHealing' | 'spellSaveDamage';
 export type NumericModifier = 'toHit' | 'ac' | 'hide' | 'evasion' | 'damageReduction' | 'criticalRangeIncrease' | 'initiative'
   | 'allRolls' | 'saveVersusAll' | 'bonusSpellDC' | 'bonusSpellDamage' | 'extraAttacksPerTurn' | 'reflectDamagePercent'
-  | 'spellPenetration' | 'missChance' | 'weaponPenalty';
+  | 'spellPenetration' | 'missChance' | 'weaponPenalty' | 'pace';
 export type FlagModifier = 'noActions' | 'noSpellcasting' | 'randomActions' | 'changeAllegiance' | 'controlledActions'
   | 'noMissiles' | 'flee' | 'invisible' | 'seeInvisible' | 'darkvision' | 'blindsight' | 'ignoreConcealment'
   | 'rerollNaturalOnes' | 'untargetable'
@@ -85,7 +88,7 @@ export class ModifierSet {
   static readonly numeric: NumericModifier[] = ['toHit', 'ac', 'hide', 'evasion', 'damageReduction', 'criticalRangeIncrease',
     'initiative', 'allRolls', 'saveVersusAll', 'bonusSpellDC', 'bonusSpellDamage', 'extraAttacksPerTurn',
     // Orsino's reflect: the share of a blow (0.25, 0.5, 0.75) its holder sends back on whoever dealt it.
-    'reflectDamagePercent', 'spellPenetration', 'missChance', 'weaponPenalty'];
+    'reflectDamagePercent', 'spellPenetration', 'missChance', 'weaponPenalty', 'pace'];
   static readonly dice: DiceModifier[] = ['bonusDamage', 'bonusMeleeDamage', 'bonusHealing', 'spellSaveDamage'];
   static readonly broadSaves: readonly string[] = SaveProgression.kinds;
   static readonly flags: FlagModifier[] = ['noActions', 'noSpellcasting', 'randomActions', 'changeAllegiance',
