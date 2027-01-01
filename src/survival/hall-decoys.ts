@@ -1,4 +1,5 @@
 import { HallClock } from './hall-clock';
+import { HallLures, type Lure } from './hall-lures';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Likeness, Place } from './hall-types';
@@ -7,24 +8,23 @@ import type { Body, Likeness, Place } from './hall-types';
 // run out to either side, and draw off the foes who are near, until one is struck or a few seconds have gone by.
 export class HallDecoys implements Stands {
   readonly ability = 'fork';
-  // How many seconds from one pair to the next, and how long each lasts; how far they go in a second, and for how long
-  // one that has somebody at it stands; from how far off they draw anybody; and for how many they go out. clear:
-  // for how long nobody catches one, as it gets away.
-  private static readonly is = { every: 8, lasts: 3.5, pace: 6.5, struck: 0.6, near: 7, least: 3, reach: 0.9,
-    most: 5, clear: 0.7 } as const;
-  all: (Likeness & { way: Place; until: number; met?: number })[] = [];
+  // How many seconds from one pair to the next, and how long each lasts; how far they go in a second; how near
+  // foes are, and how many, for whom they go out. clear: for how long nobody catches one, as it gets away.
+  private static readonly is = { every: 8, lasts: 3.5, pace: 6.5, near: 7, least: 3, most: 5,
+    clear: 0.7 } as const;
+  all: (Lure & { way: Place; until: number })[] = [];
   get shown(): readonly Likeness[] { return [...this.all, ...this.ring]; }
   private ready = 0;
   private many = 0;
-  private led = new Set<Body>();
-  constructor(private readonly around: Around) {}
+  private readonly lures: HallLures;
+  constructor(private readonly around: Around) { this.lures = new HallLures(around); }
   // How many have come to the end of their time with nobody at them, since this was last asked.
   private home: Place[] = [];
   homes(): readonly Place[] { return this.home.splice(0); }
   again(tick: number): void { this.ready = tick; }
   // The images of whoever plays, while they have those too (HallSlots.feeds): each stands off from them on its own side
   // and looks outward, so that the crowd goes at the nearest and parts. Who has been caught, by where each stood.
-  ring: (Likeness & { met?: number })[] = [];
+  ring: Lure[] = [];
   rings(many: number, tick: number): readonly Place[] {
     const { player: { at: [x, y], round }, ground } = this.around, { off, turns } = HallDecoys.ringed;
     const caught = this.ring.filter(o => o.met !== undefined && tick >= o.met);
@@ -47,8 +47,8 @@ export class HallDecoys implements Stands {
     around.say({ kind: 'steps', who: this.sends(at, way, tick), at, way });
   }
   private sends(at: Place, way: Place, tick: number): string {
-    const id = `likeness-${++this.many}`;
-    this.all.push({ id, as: 'likeness', at, way, until: tick + HallDecoys.is.lasts * HallClock.ticks });
+    const id = `likeness-${++this.many}`, { lasts, clear } = HallDecoys.is, { ticks } = HallClock;
+    this.all.push({ id, as: 'likeness', at, way, until: tick + lasts * ticks, clear: tick + clear * ticks });
     return id;
   }
   on(tick: number): void {
@@ -64,24 +64,5 @@ export class HallDecoys implements Stands {
     const [x, y] = around.way();
     for (const way of [[-y, x], [y, -x]] as const) { this.sends(at, way, tick); }
   }
-  // Whoever is nearer to one of them than to whoever plays goes after it. One that stands to a blow, or to throw, is
-  // not moved from it.
-  leads(all: readonly Body[], tick: number): void {
-    const { near, reach, struck, lasts, clear } = HallDecoys.is, { player: { at } } = this.around;
-    const led = new Set<Body>(), those = [...this.all, ...this.ring];
-    for (const foe of those.length ? all : []) {
-      const one = those.reduce((a, b) => HallSpace.far(a.at, foe.at) <= HallSpace.far(b.at, foe.at) ? a : b);
-      const far = HallSpace.far(one.at, foe.at);
-      // A wolf goes by the nose, and after nobody else.
-      if (foe.kind === 'wolf' || foe.to === 'stays' || far > near || far > HallSpace.far(at, foe.at) + 1) { continue; }
-      foe.to = one.at;
-      led.add(foe);
-      const from = 'until' in one ? (one.until as number) - tick : 0;
-      if (far < reach + foe.round && from < (lasts - clear) * HallClock.ticks) {
-        one.met ??= tick + struck * HallClock.ticks;
-      }
-    }
-    for (const foe of this.led) { if (!led.has(foe) && foe.to !== 'stays') { foe.to = undefined; } }
-    this.led = led;
-  }
+  leads(all: readonly Body[], tick: number): void { this.lures.leads([...this.all, ...this.ring], all, tick); }
 }

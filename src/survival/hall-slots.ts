@@ -7,6 +7,7 @@ import { HallFlames } from './hall-flames';
 import { HallGlobe } from './hall-globe';
 import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
+import { HallMirror } from './hall-mirror';
 import { HallShut } from './hall-shut';
 import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands } from './hall-standing';
@@ -50,7 +51,7 @@ export class HallSlots {
   // Those that go by a way of their own, and not by their family's.
   private static readonly own: Readonly<Partial<Record<SpellId, new (id: SpellId, around: Around) => Stands>>> = {
     invulnerability: HallGlobe, protection_from_arrows: HallArrows, mages_sword: HallSword,
-    resilient_sphere: HallShut };
+    resilient_sphere: HallShut, mirror_image: HallMirror };
   private spell(id: SpellId): Stands {
     const Own = HallSlots.own[id];
     if (Own) { return new Own(id, this.around); }
@@ -83,7 +84,7 @@ export class HallSlots {
   // steps out as a likeness, which casts as whoever plays does; and one that nobody has caught comes home as an image.
   private get feed(): [HallImages, HallDecoys] | undefined {
     const images = this.of(HallImages), decoys = this.of(HallDecoys);
-    return images && decoys ? [images, decoys] : undefined;
+    return images && decoys && !(images instanceof HallMirror) ? [images, decoys] : undefined;
   }
   private feeds(tick: number): void {
     const [images, decoys] = this.feed ?? [];
@@ -111,17 +112,24 @@ export class HallSlots {
   hangs(from: Place, to: Place): Place | undefined { return this.of(HallArrows)?.hangs(from, to); }
   // Whoever is shut in a ball of force, if anybody is.
   get shut(): Body | undefined { return this.of(HallShut)?.shut; }
-  leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
+  leads(all: readonly Body[], tick: number): void {
+    for (const kind of [HallDecoys, HallMirror]) { this.of<HallDecoys | HallMirror>(kind)?.leads(all, tick); }
+  }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }
   // And those who cast a missile at a time and nothing else.
-  get lesser(): readonly Place[] { return this.feed ? this.feed[1].shown.map(l => l.at) : []; }
+  get lesser(): readonly Place[] {
+    return [...this.feed ? this.feed[1].shown : [], ...this.mirrored].map(l => l.at);
+  }
+  private get mirrored(): readonly Likeness[] { return this.of(HallMirror)?.shown ?? []; }
   get likenesses(): readonly Likeness[] {
-    return [...this.double.all, ...this.of(HallDecoys)?.shown ?? []]
+    return [...this.double.all, ...this.of(HallDecoys)?.shown ?? [], ...this.mirrored]
       .map(({ id, as, at, faces }) => ({ id, as, at, ...faces !== undefined && { faces } }));
   }
   // Those that are close about whoever plays, and are not seen to stand by themselves.
-  get images(): number { return this.feed ? 0 : this.of(HallImages)?.many ?? 0; }
+  get images(): number {
+    return this.feed || this.mirrored.length ? 0 : this.of(HallImages)?.many ?? 0;
+  }
   get panes(): readonly number[] { return this.of(HallWard)?.shown ?? []; }
   get balls(): readonly Rolling[] { return (this.of(HallSphere)?.all ?? []).map(({ id, at }) => ({ id, at })); }
   get webs(): readonly Place[] { return this.of(HallWeb)?.all.map(w => w.at) ?? []; }

@@ -1,7 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import type { Thing, Tile } from '../arena-painter';
 import { HallFlights, type Down } from './hall-flights';
-import { HallFoes } from './hall-foes';
 import type { HallRats } from './hall-rats';
 import { HallHung } from './hall-hung';
 import { HallShafts } from './hall-shafts';
@@ -18,16 +17,40 @@ export class HallStones {
     draw(canvas.getContext('2d', { willReadFrequently: true })!);
     return canvas;
   }
-  // A plain grey stone, with a dark edge; and its shadow.
+  // A river stone in the round: no two sides of it alike, lit from above and to the left, and grained; and its shadow.
   private static pictured(): HTMLCanvasElement {
-    return this.canvas([80, 40], on => {
-      HallFoes.stone(on, [20, 20], 9);
+    return this.canvas([160, 80], on => {
+      const light = on.createRadialGradient(33, 31, 1, 40, 40, 21);
+      for (const [at, ink] of [[0, '#d3cfc4'], [0.3, '#a5a198'], [0.68, '#67645f'], [1, '#2f2d30']] as const) {
+        light.addColorStop(at, ink);
+      }
+      on.save();
+      on.beginPath();
+      for (const [x, y, tx, ty] of this.round) { on.quadraticCurveTo(x, y, tx, ty); }
+      on.closePath();
+      on.fillStyle = light;
+      on.fill();
+      on.clip();
+      for (const [x, y, wide, ink] of this.grain) {
+        on.fillStyle = ink;
+        on.beginPath();
+        on.ellipse(x, y, wide, wide * 0.55, 0.5, 0, 7);
+        on.fill();
+      }
+      on.restore();
       on.fillStyle = 'rgba(8, 8, 12, .5)';
       on.beginPath();
-      on.ellipse(60, 20, 10, 6, 0, 0, 7);
+      on.ellipse(120, 40, 20, 11, 0, 0, 7);
       on.fill();
     });
   }
+  // Its outline, each bend of it and where that ends; and the spots and the pale vein on it.
+  private static readonly round = [[23, 42, 23, 37], [24, 25, 37, 23], [52, 21, 57, 33], [61, 46, 50, 54],
+    [37, 60, 28, 51], [23, 46, 23, 37]] as const;
+  private static readonly grain = [[46, 44, 7, 'rgba(38, 36, 40, .22)'], [34, 47, 5, 'rgba(38, 36, 40, .2)'],
+    [44, 31, 4, 'rgba(226, 222, 210, .2)'], [32, 32, 3, 'rgba(250, 248, 240, .5)'],
+    [38, 40, 1.5, 'rgba(40, 38, 42, .4)'], [50, 38, 1.5, 'rgba(40, 38, 42, .35)'],
+    [41, 50, 1.3, 'rgba(210, 206, 196, .35)']] as const;
   // Where a club shall fall: a dark round on the floor, its edge the clearest.
   private static blows(): HTMLCanvasElement {
     return this.canvas([192, 192], on => {
@@ -44,8 +67,8 @@ export class HallStones {
     });
   }
   private stone(at: Point, up: number): Thing {
-    return { key: 'hall/stone', picture: this.grey, cut: [0, 0, 40, 40], shade: [40, 0, 40, 40], foot: [20, 20],
-      unit: 84, at, up, wide: 0.2 };
+    return { key: 'hall/stone', picture: this.grey, cut: [0, 0, 80, 80], shade: [80, 0, 80, 80], foot: [40, 40],
+      unit: 168, at, up, wide: 0.2 };
   }
   // All that is in the air, and all that has come down. lit: for a painter with lights, by which what flies is seen as
   // it is, however dark the floor is.

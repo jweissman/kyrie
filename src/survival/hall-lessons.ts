@@ -29,6 +29,8 @@ export class HallLessons {
       family: 'ward', slot: 'aura' },
     protection_from_arrows: { name: 'Protection from Arrows', says: 'Shafts and stones stop in the air, and drop.',
       family: 'ward', slot: 'aura' },
+    mirror_image: { name: 'Mirror Image', says: 'Goes as in a glass. It draws them, and casts.',
+      family: 'change' },
     mages_sword: { name: "Mage's Sword", says: 'Goes by itself for the greatest of them.',
       family: 'servant' },
     resilient_sphere: { name: 'Resilient Sphere', says: 'Shuts the greatest in a ball. Run at it.',

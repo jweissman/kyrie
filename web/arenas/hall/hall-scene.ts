@@ -193,7 +193,7 @@ export class HallScene {
     const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
-    const shown = [jets, seen, burning, play.hexes.shown(rats.all, still),
+    const shown = [jets, seen, burning, play.hexes.shown(rats.all, still), play.forces.shown(still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f))]
       .reduce((all, one) => FireParts.both(all, one));
@@ -214,7 +214,7 @@ export class HallScene {
   // among those who stand there.
   private shields({ points, still }: Page): Stood[] {
     const { play: { shield, walk, stones }, lens } = this, unit = lens.scale * points;
-    return [...shield.shown(walk.at, still).map((ward): Stood => {
+    return [...this.play.forces.plain(still, unit, at => this.put(at, points)), ...shield.shown(walk.at, still).map((ward): Stood => {
       const at = Ward.place(ward);
       return { id: ward.key, at, put: this.put(at, points), unit, tall: 1.8, wide: 0.9,
         draw: WardPlain.draw.bind(undefined, ward) };

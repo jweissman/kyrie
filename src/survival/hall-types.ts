@@ -50,7 +50,8 @@ export interface Rolling { id: number; at: Place }
 export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place; faces?: number }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
-  | 'invulnerability' | 'protection_from_arrows' | 'mages_sword' | 'resilient_sphere';
+  | 'invulnerability' | 'protection_from_arrows' | 'mages_sword' | 'resilient_sphere'
+  | 'mirror_image';
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
 // stands there, for good, or alone where none does; or, past the books' last level, one of these masteries.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
@@ -91,7 +92,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // come to rest; rises: it is up again. jars, shatters: where the jars stand (HallJars), and one is broken, by what
 // came so. hovers: a sword of force is by whoever plays, until a tick; aims: it goes for one, whom it will have come to
 // in so many seconds; hews: it strikes. shuts: one is shut in a ball of force so wide, until a tick; rolls: the ball is
-// set going by whoever plays; opens: it is gone.
+// set going by whoever plays; opens: it is gone. shivers: an image of
+// whoever plays has been struck, and can be so often yet.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -117,6 +119,7 @@ export type Happening =
   | { kind: 'hangs'; stone: number; at: Place }
   | { kind: 'throws'; stone: number; who: string; at: Place; way: Place; what: Missile; far: number;
     ability?: string }
+  | { kind: 'shivers'; who: string; at: Place; left: number }
   | { kind: 'hovers'; until: number }
   | { kind: 'aims'; who: string; lasts: number }
   | { kind: 'hews'; who: string; at: Place; way: Place }

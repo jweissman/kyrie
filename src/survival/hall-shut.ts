@@ -16,7 +16,7 @@ export class HallShut implements Stands {
   // is to the next, and how long where one has sprung clear; how fast it rolls off, in squares a second, how much of
   // that it keeps in each tick, after a wall and after each that it meets; how slow one harms nobody; and how far each is
   // thrown.
-  static readonly is = { round: 1.15, near: 6.5, stands: 11, every: 16, saved: 3, pace: 12, keeps: 0.982, wall: 0.7,
+  static readonly is = { round: 1.25, near: 6.5, stands: 11, every: 16, saved: 3, pace: 13, keeps: 0.965, wall: 0.7,
     meets: 0.94, least: 2.5, back: 3.4 } as const;
   private static readonly lays = 'force_sphere';
   private ready = 0;

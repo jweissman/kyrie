@@ -113,3 +113,29 @@ describe('a resilient sphere', () => {
     expect([Served.of(all, 'shuts').length, Served.of(all, 'rolls').length > 0]).toEqual([1, true]);
   });
 });
+
+describe('a mirror image', () => {
+  const those = [['rat', [5, -5]], ['rat', [6, -6]]] as const;
+  test('goes the other way from whoever plays, as far from the glass as they are', () => {
+    const fight = Served.fight('mirror_image', []);
+    Served.on(fight, 1);
+    const [one] = fight.slots.likenesses, [x, y] = one!.at;
+    expect([fight.slots.likenesses.length, one!.as, fight.slots.images]).toEqual([1, 'double', 0]);
+    expect(Math.hypot(x, y)).toBeCloseTo(2.4, 5);
+    // Away from it by a square, and it goes a square too.
+    const away: Place = [-x / 2.4, -y / 2.4], from = { ...one! };
+    Served.on(fight, 0.5, s => [away[0] * Math.min(1, s * 4), away[1] * Math.min(1, s * 4)]);
+    const [now] = fight.slots.likenesses;
+    expect(HallSpace.far(now!.at, from.at)).toBeCloseTo(1, 1);
+    expect(HallSpace.far(now!.at, away)).toBeCloseTo(4.4, 1);
+  });
+  test('draws those who are nearer to it, breaks when it is struck, and is gone when it has no more images', () => {
+    const fight = Served.fight('mirror_image', those);
+    for (const foe of fight.foes) { Object.assign(foe, { pace: 5 }); }
+    const all = Served.on(fight, 14), shivers = Served.of(all, 'shivers');
+    expect(shivers.length).toBeGreaterThan(1);
+    for (const [i, { left }] of shivers.entries()) { if (i) { expect(left).toBeLessThan(shivers[i - 1]!.left + 1); } }
+    expect(shivers.at(-1)!.left).toBe(0);
+  });
+  test('is filmed', () => { expect(Served.of(Served.films('mirror_image'), 'steps').length).toBe(1); });
+});

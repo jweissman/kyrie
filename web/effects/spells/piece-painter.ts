@@ -5,6 +5,8 @@ import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail } from './force-body';
 import { webSilk, webShade } from './web-body';
+import { bladeBody, bladeSweep } from './blade-body';
+import { orbBody } from './orb-body';
 import { globeBody, globeFleck, globePane } from './globe-body';
 import { wardBody, wardFacet, wardFleck, wardThrown } from './ward-body';
 import type { Air, Four, Piece, Pieces } from './piece';
@@ -16,7 +18,7 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
     bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, wardThrown,
-    wardFacet, globeBody, globePane, globeFleck } as const;
+    wardFacet, bladeBody, bladeSweep, orbBody, globeBody, globePane, globeFleck } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];
@@ -37,7 +39,7 @@ export class PiecePainter {
     }
   }
   // Those whose lines are as fine as the canvas has points.
-  private static readonly finely: ReadonlySet<Piece['of']> = new Set(['wardBody', 'globeBody', 'globePane']);
+  private static readonly finely: ReadonlySet<Piece['of']> = new Set(['wardBody', 'bladeBody', 'orbBody', 'globeBody', 'globePane']);
   // What a program is told besides the pieces themselves.
   private values(of: Piece['of'], view: View, thins?: Pieces['thins']): Record<string, Four> {
     if (PiecePainter.finely.has(of)) {
