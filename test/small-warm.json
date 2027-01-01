@@ -1661,6 +1661,7 @@
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 98,
     "test/small/missile.test.ts": 7,
-    "test/small/spell-programs.test.ts": 20
+    "test/small/spell-programs.test.ts": 20,
+    "test/small/arena-marks.test.ts": 2
   }
 }
