@@ -3287,6 +3287,10 @@
     "test/gate-town.test.ts": 2800,
     "test/places-of-solids.test.ts": 2600,
     "test/hall-joined-browser.test.ts": 340,
-    "test/hall-fork.test.ts": 1500
+    "test/hall-fork.test.ts": 1500,
+    "test/hall-thrown.test.ts": 600,
+    "test/loose-body.test.ts": 300,
+    "test/blow-felt.test.ts": 100,
+    "test/hall-jars.test.ts": 900
   }
 }

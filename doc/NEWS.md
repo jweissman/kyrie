@@ -587,6 +587,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - Two goals are set: in the hall, several strategies of magic and of arms that are played unlike, over thirty levels
   (doc/design/2027-01-01-ways-to-win-in-the-hall.md); in the places one walks, height that is composed (doc/design/2027-01-01-building-upward.md).
 - Fire catches in the hall, and is passed on. Each of five slots takes a charm, and a level shows its offers by film. The mage wears the deep blue.
+- **A hard blow in the hall throws whoever it strikes** (OR-14347): they fly the way it went, limbs trailing, strike the first in their way, are
+  stopped and hurt by walls, slide, and lie as they fell; those who live get up. Fire throws all it reaches out past its edge. Jars stand by the
+  walls, and break. **A heavy blow is felt** (OR-14360): time stops for less than a tenth of a second, the view shakes by its weight and side, and
+  chips fly; none of it for whoever asks for less motion.
 
 ## Next to land
 

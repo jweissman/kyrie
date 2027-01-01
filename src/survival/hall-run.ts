@@ -4,6 +4,7 @@ import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallFight } from './hall-fight';
 import type { Kept } from './hall-kept';
+import { HallJars } from './hall-jars';
 import { HallNames } from './hall-names';
 import { HallOffers } from './hall-offers';
 import type { HallPack } from './hall-pack';
@@ -44,6 +45,7 @@ export class HallRun {
   private readonly draws: HallDraws;
   private readonly chooses: HallOffers;
   private readonly tide: HallTide;
+  private readonly jars: HallJars;
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
   // Whether each tick finds whoever plays unhurt (Kept).
@@ -51,8 +53,9 @@ export class HallRun {
   constructor(key: string, ground: Ground, hall: Hall) {
     const you = HallCast.you(hall.start), { slot, signature } = HallCast.spells();
     this.self = new HallSelf(you);
+    this.jars = new HallJars(key, ground, hall.start);
     this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature,
-      sparks: this.lie.bind(this) });
+      sparks: this.lie.bind(this), jars: this.jars });
     this.draws = new HallDraws(key);
     this.chooses = new HallOffers(this.draws);
     this.tide = new HallTide(this.draws, ground, hall);
@@ -93,6 +96,7 @@ export class HallRun {
     if (this.over) { return []; }
     if (this.offers) { this.takes(hand.takes); return this.receipts; }
     const { fight, tide } = this;
+    this.jars.tells(this.say.bind(this));
     this.sees = hand.sees ?? this.sees;
     const does = this.signs(hand), { fighter } = fight.player;
     if (this.whole) { fighter.hp = fighter.maxHp; }
