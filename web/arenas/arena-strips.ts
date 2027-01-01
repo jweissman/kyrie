@@ -2,8 +2,8 @@ import type { ArenaPainter, Picture } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
 
 // The pictures of what is loose in an arena, every kind and the pieces it breaks to, each held on a canvas of its own
-// from the start: a picture first drawn when a thing breaks is only then made ready by the page, which stands still for a
-// tenth of a second as it is (31 December).
+// from the start: a picture first drawn when a thing breaks is only then made ready by the page, which stands still for
+// a tenth of a second as it is (31 December).
 export class ArenaStrips {
   private readonly held = new Map<string, Picture>();
   private over = false;

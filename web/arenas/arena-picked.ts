@@ -10,11 +10,17 @@ export class ArenaPicked {
   private static readonly near = 1.6;
   // Where the arena is one room, that room is the arena, and nothing answers for it.
   static at<T extends Pointed>(all: readonly T[], at: Point, scale: number): T | undefined {
-    return Pointing.at(all.filter(p => p.what !== 'room' && this.long(p) * scale >= this.large), at) ?? this.room(all, at);
+    const large = all.filter(p => p.what !== 'room' && this.long(p) * scale >= this.large);
+    return this.one(large, at) ?? this.room(all, at);
   }
   private static room<T extends Pointed>(all: readonly T[], at: Point): T | undefined {
     const rooms = all.filter(p => p.what === 'room');
-    return rooms.length > 1 ? Pointing.at(rooms, at) : undefined;
+    return rooms.length > 1 ? this.one(rooms, at) : undefined;
+  }
+  // The one of them that answers, as it was given.
+  private static one<T extends Pointed>(all: readonly T[], at: Point): T | undefined {
+    const one = Pointing.at(all, at);
+    return all.find(p => p === one);
   }
   // What an outline lies within: its left, top, right and bottom.
   static within(outline: readonly Point[]): [number, number, number, number] {
@@ -30,7 +36,9 @@ export class ArenaPicked {
     return Math.max(r - l, b - t);
   }
   // Whether somebody at a place stands by a thing.
-  static close(at: Pointed | undefined, from: Point): boolean { return !!at && Math.hypot(...this.off(at, from)) < this.near; }
+  static close(at: Pointed | undefined, from: Point): boolean {
+    return !!at && Math.hypot(...this.off(at, from)) < this.near;
+  }
   // How far off a thing's nearest edge is, across and down.
   private static off({ at: [l, t, w, h] }: Pointed, [x, y]: Point): [number, number] {
     return [Math.max(l, Math.min(l + w, x)) - x, Math.max(t, Math.min(t + h, y)) - y];

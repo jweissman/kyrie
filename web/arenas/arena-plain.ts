@@ -20,6 +20,7 @@ export class ArenaPlain implements ArenaPainter {
   private tall: { thing: Pointed; within: Within }[] = [];
   private arena?: Arena;
   constructor(layers: readonly ArenaLayer[] = []) { this.layers = new ArenaLayers(layers); }
+  static of(layers?: readonly ArenaLayer[]): ArenaPlain { return new ArenaPlain(layers); }
   drop(): void { this.canvas.width = 0; }
   private ready({ arena, view, canvas: [wide, tall] }: Frame): void {
     const { canvas } = this;
@@ -33,7 +34,8 @@ export class ArenaPlain implements ArenaPainter {
   }
   paint(frame: Frame): boolean {
     this.ready(frame);
-    const { layers, on } = this, { view, points, tiles, over, things, rings, holes, swing } = frame, marks = this.marks!;
+    const { view, points, tiles, over, things, rings, holes, swing } = frame, { layers, on } = this;
+    const marks = this.marks!;
     const sight: LayerSight = { ...frame, clear: this.clear.bind(this, points) }, unit = view.scale * points;
     const laid = things.filter((t): t is Thing => !('draw' in t));
     marks.cleared(...frame.canvas);
@@ -80,7 +82,9 @@ export class ArenaPlain implements ArenaPainter {
   }
   private clear(points: number, on: CanvasRenderingContext2D, [x, y]: Point, reach: number): void {
     const box = [x - reach, y - reach, x + reach, y + reach] as const;
-    for (const { thing, within } of this.tall) { if (ArenaPlain.meets(within, box)) { this.marks!.off(thing, points); } }
+    for (const { thing, within } of this.tall) {
+      if (ArenaPlain.meets(within, box)) { this.marks!.off(thing, points); }
+    }
   }
   // What stands tall between something and the eye.
   private before([x, y]: Point, [l, t, r, b]: Within): Pointed[] {

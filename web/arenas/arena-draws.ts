@@ -10,5 +10,7 @@ export class ArenaDraws {
     return ((n ^ n >>> 16) >>> 0) / 2 ** 32;
   }
   // A die of so many sides.
-  die(sides: number, ...names: readonly (string | number)[]): number { return 1 + Math.floor(this.of(...names) * sides); }
+  die(sides: number, ...names: readonly (string | number)[]): number {
+    return 1 + Math.floor(this.of(...names) * sides);
+  }
 }

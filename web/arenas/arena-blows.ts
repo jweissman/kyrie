@@ -16,7 +16,7 @@ export class ArenaBlows {
   static readonly lands = 3;
   // The harm of one blow, or nothing where it does not land: twenty on the die always does, one never, and no blow that
   // lands does less than one.
-  static harm(draws: ArenaDraws, by: Figures, on: Figures, ...names: readonly (string | number)[]): number {
+  static harm(draws: ArenaDraws, by: Figures, on: Pick<Figures, 'ac'>, ...names: readonly (string | number)[]): number {
     const die = draws.die(20, 'hit', ...names);
     if (die === 1 || (die < 20 && die + by.hit < on.ac)) { return 0; }
     return Math.max(1, draws.die(by.die, 'harm', ...names) + by.plus);

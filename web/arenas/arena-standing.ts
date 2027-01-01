@@ -45,11 +45,12 @@ export class ArenaStanding {
   loose(size: Both): Thing[] {
     const { play } = this, { kinds = {} } = play.arena, out: Thing[] = [];
     for (const t of play.loose.all) {
-      const look = ArenaThings.look(t, kinds), picture = look && this.strips.of(look.file), { at, turn } = play.thingAt(t);
+      const look = ArenaThings.look(t, kinds), picture = look && this.strips.of(look.file);
+      const { at, turn } = play.thingAt(t);
       if (!picture || !this.sees(at, size, 4)) { continue; }
       const { size: [wide, tall], foot, unit, file } = look, left = ArenaStanding.turned(turn, look) * wide;
-      out.push({ key: file, picture, cut: [left, 0, wide, tall], shade: [left, tall, wide, tall], foot, unit, at, up: t.up,
-        wide: Math.max(...t.foot) / 2 });
+      out.push({ key: file, picture, cut: [left, 0, wide, tall], shade: [left, tall, wide, tall], foot, unit, at,
+        up: t.up, wide: Math.max(...t.foot) / 2 });
     }
     return out;
   }

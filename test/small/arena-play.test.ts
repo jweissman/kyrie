@@ -4,10 +4,11 @@ import { ArenaPlay, type Rules } from '../../web/arenas/arena-play';
 import type { Arena, Loose } from '../../web/arenas/arena-types';
 import { ArenaUses } from '../../web/arenas/arena-uses';
 
-// What goes on in an arena (OR-14145), with nothing drawn: a blow, rats, and what flies when it is struck, the same from
-// the same key and the same presses. A floor of 30 squares by 20 with walls two squares thick.
+// What goes on in an arena (OR-14145), with nothing drawn: a blow, rats, and what flies when it is struck, the same
+// from the same key and the same presses. A floor of 30 squares by 20 with walls two squares thick.
 class Hall {
-  static readonly rules: Rules = { rat: { hp: 1, ac: 14, hit: 4, die: 3, plus: -4 }, commoner: { hp: 4, ac: 10, hit: 0, die: 6, plus: 0 } };
+  static readonly rules: Rules = { rat: { hp: 1, ac: 14, hit: 4, die: 3, plus: -4 },
+    commoner: { hp: 4, ac: 10, hit: 0, die: 6, plus: 0 } };
   static barrel(name: string, at: Point, of = 'wood', weight = 70): Loose {
     return { name, kind: 'barrel', at, turn: 0, foot: 0.3, high: 0.64, of, weight };
   }
@@ -22,19 +23,23 @@ class Hall {
       pointed: [...loose.map(l => ({ name: l.name, what: 'thing' as const, kind: l.kind,
         at: [l.at[0] - 0.5, l.at[1] - 0.5, 1, 1] as const, outline: [l.at] })), ...more.pointed ?? []] } as Arena;
   }
-  static ran(play: ArenaPlay, ticks: number): ArenaPlay { for (let i = 0; i < ticks; i++) { play.tick(); } return play; }
+  static ran(play: ArenaPlay, ticks: number): ArenaPlay {
+    for (let i = 0; i < ticks; i++) { play.tick(); }
+    return play;
+  }
   // A while of walking about and striking, the same each time.
-  static played(arena: Arena, { on = 0 } = {}): ArenaPlay {
+  static played(arena: Arena): ArenaPlay {
     const play = new ArenaPlay(arena, this.rules);
     for (let i = 0; i < 400; i++) {
       if (i % 40 === 0) { play.head([[1, 0], [0, 1], [-1, 0], [0, -1]][i / 40 % 4] as [number, number]); }
       if (i % 15 === 0) { play.strike(); }
-      if (on) { for (let ms = 0; ms < 1000 / 30 - 1e-6; ms += on) { play.on(Math.min(on, 1000 / 30 - ms)); } } else { play.tick(); }
+      play.tick();
     }
     return play;
   }
   static told(play: ArenaPlay): unknown {
-    return [play.left, play.killed, play.walk.at, play.rats.all.map(r => [r.at, r.doing]), play.loose.all.map(t => [t.name, t.at, t.left])];
+    return [play.left, play.killed, play.walk.at, play.rats.all.map(r => [r.at, r.doing]),
+      play.loose.all.map(t => [t.name, t.at, t.left])];
   }
 }
 const far = (a: Point, b: Point): number => Math.hypot(a[0] - b[0], a[1] - b[1]);
