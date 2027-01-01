@@ -48,7 +48,7 @@ export interface Reading {
   // Whom the company has met, or has by name (see Acquainted): anyone else is led as talking to them (Doable.called).
   known?: Set<string>;
   // Whom the last act, done where the company stands, spoke to (see TalkingWith); its own room, standing in it (Home).
-  talking?: string; home?: HomeReading;
+  talking?: string; spoke?: ReadonlySet<string>; home?: HomeReading;
   // Who could join the company (see Companions); the places one way off where the company perceives someone who might
   // (see Perception).
   // sensed: each way along which someone who might join is perceived, with the words its row says of them.
@@ -692,7 +692,7 @@ export class Affordances {
       order: 0, marks: this.marksOf(c, command), ...command ? {} : Leaves.sole(c),
       ...this.risky(c) ? { risk: true } : {}, ...c.own ? { own: true } : {}, ...c.teaches ? { teaches: true } : {},
       ...at.r.gives?.has(at.leaves?.asked ?? '') ? { gives: true as const } : {},
-      ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {}, ...Leaves.opened(c, command, at.r),
+      ...!at.subject && Leaves.chore(command, at.r) ? { chore: true as const } : {}, ...Leaves.opened(c, command, at),
       ...command && at.r.done.has(command) ? { known: true } : {}, ...c.disabled ? { barred: true } : {},
       ...command && at.r.again?.has(command) ? { again: true as const } : {},
       ...at.visited !== undefined ? { visited: at.visited } : {}, ...at.pointed ? { pointed: true } : {},

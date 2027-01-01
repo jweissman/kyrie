@@ -1,6 +1,7 @@
 import type { Lens } from '../../../src/presentation/glance-types';
 import type { ReaderApp } from '../reader-app';
 import { Explorer, type Part } from './explorer';
+import { LensRows } from './lens-rows';
 import { Pastime } from './pastime';
 import { SceneRail } from './scene-rail';
 import { WorldStage } from './world-stage';
@@ -40,6 +41,12 @@ export class LensHeld {
     const { frame, outdoors, pending } = app.state, q = frame?.question;
     return !!q && !pending && !outdoors && !frame.combat && !q.opening && q.focus.kind === 'place'
       && !q.focus.asking && !q.place?.page.at && !q.place?.self?.on;
+  }
+  // A lens of the engine's that has no row of its own here, but those kept in sight above it: left open over the thing
+  // just done with, it had left one row on the page, and the ways down and back gone (a stone listened at: OR-14231).
+  static empty(app: ReaderApp, lens: Lens): boolean {
+    const lensed = app.state.frame?.leaf.glance?.lenses?.[lens];
+    return !!lensed && !LensRows.of(app, lens, lensed).all.length;
   }
   private static holds(app: ReaderApp, lens: Lens): boolean {
     switch (lens) {

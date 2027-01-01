@@ -4,6 +4,7 @@ import { MenuCensus } from '../support/menu-census';
 import { PageCensus } from '../support/page-census';
 import { EngineHost } from '../../web/engine/engine-host';
 import { PlaySession } from '../../src/session/play-session';
+import { LensQuestion } from '../../src/frame/lens-question';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { RailMarks } from '../../src/frame/rail-marks';
 import { MenuTree } from '../../src/frame/menu-tree';
@@ -26,6 +27,22 @@ const lane = `
     Change unload "Unload the cart" from laden to empty. }
   Thing crib "a crib" at loft { State full "A crib of hay.". State bare "The crib is bare.".
     Change strew "Strew the hay" from full to bare. }
+  Goal false.`;
+const fell = `
+  Place fell "the fell" is room outdoors. Place forge "the forge" is room. Place cellar "the cellar" is room.
+  Passage track "the track" is path between fell and forge. Passage steps "the steps" is path between fell and cellar.
+  Company party "You" of 1 at fell.
+  Thing stone "the stone lying apart" at fell {
+    Marvel. Tries listening. State still "One stone lies apart.". }
+  Entity heard: fact "The stone hums low.".
+  Observe hums near stone when tried(stone, listening) "With your ear on it, the stone hums low." teaches heard.
+  Person smith "Marian Brook" at forge { Role "the smith". Ancestry human. Peaceable. }
+  Entity hailed: fact "Marian Brook has something to ask.".
+  Rule hails when at(party, forge) and not knows(party, hailed) says "'I have something to ask you,' says Marian Brook." said by smith teaches hailed { }
+  Entity asked: fact "Marian Brook wants a lantern taken down.".
+  Objective hear when knows(party, hailed) until knows(party, asked) toward smith "Hear what Marian Brook has to ask.".
+  Topic asks with smith "Ask what it is" when knows(actor, hailed) once { Says "'Will you take a lantern down?'".
+    On discuss { Assert knows(actor, asked). } }
   Goal false.`;
 // The page over the engine's own host: the state a lens reads, each frame settled as the page settles it.
 class Page {
@@ -99,6 +116,24 @@ describe('a lens chosen', () => {
     Explorer.open(page.app, 'go');
     expect(LensHeld.brief(page.app)).toBe(true);
     expect(told()).not.toContain('Wat the carter sits');
+  });
+  // Two blind plays of 1 January (OR-14231): a stone listened at under Look left one row, a walk of two hours for a
+  // light, the ways down and back gone; and no row answered a smith who had something to ask, until Escape.
+  it('leaves the ways on the page when its last thing is done, and a word with who has just spoken', async () => {
+    const t = await Tiny.start(fell, { horizon: ['probing'] });
+    const host = new EngineHost(() => undefined), page = new Page(host, host.adopt(t.session));
+    Explorer.open(page.app, 'look');
+    await page.does('ear to the stone');
+    // Left open over what was done in it, as the page leaves it where the company stays (ReaderApp.keeps).
+    page.setState({ exploring: 'look' });
+    Explorer.settle(page.app);
+    expect([page.on, t.session.lens]).toEqual([undefined, 'things']);
+    const kept = (lens: 'places' | 'things') => page.frame.question!.lenses![lens]!
+      .levels[LensQuestion.first]!.rows.map(r => r.id);
+    Explorer.open(page.app, 'go');
+    await page.does('To the forge');
+    expect([page.frame.screen.place.name, page.on]).toEqual(['the forge', 'go']);
+    expect(kept('places')).toContain('t__smith#talk');
   });
   it('gives way to the place\'s own page turned to: one lens at a time', async () => {
     const { t, page } = await begun();

@@ -519,6 +519,8 @@ export class ReaderApp extends Component<{ query: URLSearchParams }, AppState> {
         outdoors, walking: undefined,
         // One lens at a time (OR-9216): the person lens turned to puts away whichever was open over the scene.
         exploring: keeps && !ReaderApp.selfTurned(frame, next) ? this.state.exploring : undefined, kept: keeps,
+        // And what it holds is read from its first page: it is drawn of a place the act has changed (OR-14231).
+        paged: undefined, ...next.screen.place.id === frame.screen.place.id ? {} : { focused: undefined },
         // Talk is a lens on one place: gone on to another, it is put away (the contact sheet, 12 November: the rats
         // lay dead in the next room's foot, Talk still on).
         talking: next.screen.place.id === frame.screen.place.id && !ReaderApp.selfTurned(frame, next)
