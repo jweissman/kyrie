@@ -19,9 +19,18 @@ export class HallFalls {
     shake: 380 } as const;
   // When one that lies begins to burn away, and when nothing of it is left, in milliseconds.
   private static readonly burns = { from: 380, to: 1150 } as const;
+  // Whoever a great fire kills is thrown so many times as far, and up, so many squares; it is longer on its way, and
+  // burns longer before it is gone.
+  private static readonly blast = { far: 3.4, up: 1.1, dies: 460, from: 1700, to: 3300 } as const;
+  private static blasted({ struck, dead }: Rat): boolean { return dead !== undefined && struck?.with === 'fireball'; }
+  // How high off the floor one is that was thrown so.
+  static up(rat: Rat, still: boolean): number {
+    const { blast: { up, dies } } = HallFalls, s = Math.min(1, (rat.dead ?? 0) / dies);
+    return still || !HallFalls.blasted(rat) ? 0 : up * (rat.kind === 'ogre' ? 0.15 : 1) * 4 * s * (1 - s);
+  }
   // How much of it has: 0 while it is whole, and 1 once it is gone.
-  static burnt({ dead = 0 }: Rat): number {
-    const { from, to } = HallFalls.burns;
+  static burnt(rat: Rat): number {
+    const { dead = 0 } = rat, { from, to } = HallFalls.blasted(rat) ? HallFalls.blast : HallFalls.burns;
     return Math.max(0, Math.min(1, (dead - from) / (to - from)));
   }
   // Which way it faces: whoever falls is turned about by the blow.
@@ -36,8 +45,10 @@ export class HallFalls {
     const at = HallRats.seen(rat), { struck, dead, kind } = rat;
     if (!struck || still) { return at; }
     const { way: [x, y], since } = struck, [far, further] = HallFalls.thrown[kind], { back, dies } = HallFalls.lasts;
-    const s = Math.min(1, since / (dead === undefined ? back : dies));
-    const on = dead === undefined ? far * 6.75 * s * (1 - s) ** 2 : further * (1 - (1 - s) ** 3);
+    const blasted = HallFalls.blasted(rat), { blast } = HallFalls;
+    const s = Math.min(1, since / (dead === undefined ? back : blasted ? blast.dies : dies));
+    const on = dead === undefined ? far * 6.75 * s * (1 - s) ** 2
+      : further * (blasted ? blast.far : 1) * (1 - (1 - s) ** 3);
     return [at[0] + x * on, at[1] + y * on];
   }
   // How pale it is for the blow, from 0 to 1: up over three frames, and then away.

@@ -39,7 +39,7 @@ export interface Signature extends Slot { many: number; spread: number }
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
   pace: number; ready: number; bleeds: boolean; warded: boolean; ball?: Place; things?: number }
 // A spell that stands in a slot (HallSlots), by its name in the rules.
-export type SpellId = 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web';
+export type SpellId = 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball';
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
@@ -52,7 +52,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
   pace: number; through?: number; back?: number; times?: number; wide?: number;
   met?: string[]; springs?: number; half?: true }
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
-// the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. whirls,
+// the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. gathers,
+// hurls, bursts: a ball of fire is gathered in the hand, is thrown, for so many seconds, and has come down. whirls,
 // throws, breaks: a sling, and its stone. raises, smites: a club is up, and has come down. signs: the
 // signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose, and how
 // many stood about them. rules:
@@ -73,6 +74,9 @@ export type Happening =
   | { kind: 'fans'; at: Place; way: Place; far: number }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean }
+  | { kind: 'gathers'; ability: string; lasts: number }
+  | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number }
+  | { kind: 'bursts'; ball: number; at: Place; far: number }
   | { kind: 'crouches'; who: string }
   | { kind: 'whirls'; who: string }
   | { kind: 'throws'; stone: number; who: string; at: Place; way: Place }

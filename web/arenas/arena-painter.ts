@@ -1,5 +1,6 @@
 import type { Point, Pointed } from 'kyr-cartographer';
 import type { Effect, View } from '../effects/effect-types';
+import type { Pieces } from '../effects/spells/piece';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
 
@@ -23,8 +24,8 @@ export interface Pose { key: string;
 // being hurt by one, or down. light: whether it holds one up in its free hand (LightHeld);
 // whirls: for how many seconds a sling has gone round over its head (BeastPlayed). who: which of those of one name it
 // is, by any number, where they are not all alike (Peoples.crowd).
-export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; hurt?: number;
-  lies?: number; light?: boolean; whirls?: number; who?: number }
+export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; cast?: number;
+  hurt?: number; lies?: number; light?: boolean; whirls?: number; who?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that
@@ -57,7 +58,9 @@ export interface Frame { view: ArenaLens; points: number; seconds: number; still
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
   over: readonly Tile[]; storeys?: Storeys;
   things: readonly (Stood | Thing)[]; aloft?: readonly Thing[]; rings: readonly Ring[]; holes: readonly Point[];
-  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed;
+  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[];
+  // What is seen of the spells there, in the round, for a painter that can have it.
+  spells?: Pieces; outlined?: Pointed;
   // How far it has grown dark, from 0, the light that its floor is painted by, to 1, where hardly any is left but what
   // the fires and the spells there give. Bodies are seen through it all.
   dusk?: number;

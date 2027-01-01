@@ -58,7 +58,7 @@ export class HallFight {
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this),
-      self: this.self.bind(this) });
+      self: this.self.bind(this), sees: this.seen.bind(this) });
   }
   private static none(this: void): readonly Place[] { return []; }
   private seen(): Place { return this.shots.sees; }

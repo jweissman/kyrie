@@ -109,7 +109,8 @@ describe('a run in the hall', () => {
     self.rises();
     expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web']);
     for (const spell of ['burning_hands', 'web', 'force_shield'] as const) { self.rises(); self.learns(spell); }
-    expect(self.lessons).toEqual([]);
+    // Every slot is full, and so nothing more is offered but what may take the place of the last (HallLessons.late).
+    expect(self.lessons).toEqual(['fireball']);
   });
   test('a common rat does a single point and leaves no wound, and what bites harder may', () => {
     const bitten = (more?: { damage: string; damageBonus: number }): { you: Fighter; said: CombatEvent[] } => {

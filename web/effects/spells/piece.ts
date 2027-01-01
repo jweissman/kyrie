@@ -1,0 +1,15 @@
+import type { Box, Point } from '../effect-types';
+
+// One thing that is drawn of a spell, by plain values (DR-717). of: which program draws it. at: where on the floor it
+// is, and up: how far over that. box: what it covers about there, in squares, up being more. way: turns the box that
+// way on the screen, for what flies. row: the row of the floor by which it is before or behind others, where not its
+// own. form, turned, self and stood are its program's.
+export interface Piece { of: 'fireBody' | 'fireFloor' | 'fireSpark'; at: Point; up?: number; box: Box; way?: Point; row?: number;
+  form: Four; turned?: Four; self?: Four; stood?: Three }
+export type Four = readonly [number, number, number, number];
+type Three = readonly [number, number, number];
+// All that is seen of a spell in one frame. under: on the floor, beneath everybody; among: with whoever stands there,
+// before those behind it and behind those before it; over: what flies about before all of them. thins: about whom fire
+// and smoke are thin, so that whoever plays is never out of their own sight: where, and how high.
+export interface Pieces { under: readonly Piece[]; among: readonly Piece[]; over: readonly Piece[];
+  thins?: { at: Point; up: number } }

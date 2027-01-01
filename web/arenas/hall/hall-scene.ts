@@ -1,9 +1,11 @@
 import type { Point } from 'kyr-cartographer';
 import type { Effect } from '../../effects/effect-types';
+import { FireParts, type Shown } from '../../effects/spells/fire-parts';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
 import type { Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
+import { HallBurnt } from './hall-burnt';
 import { HallDangers } from './hall-dangers';
 import { HallEyes } from './hall-eyes';
 import { HallFalls } from './hall-falls';
@@ -66,9 +68,10 @@ export class HallScene {
   private stood(points: number): Stood[] {
     const { play: { walk, swing, arm, aim }, lens, look } = this, unit = lens.scale * points;
     const how = { facing: walk.facing, gone: walk.gone, pace: walk.pace, swing };
+    const { balls: { casts: cast } } = this.play;
     const bearing = { ...how, look, ...arm && { casts: { aim, up: arm } } };
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
-      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how },
+      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast },
       pale: 0.6 * this.play.feel.part('hurt') }];
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
@@ -110,17 +113,20 @@ export class HallScene {
       const step = Math.floor(rat.gone / whole * steps) % steps;
       const y = rat.dead !== undefined ? steps : rat.crouches ? steps + 1 : step;
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
-        foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: 0, wide: 0.5 * large,
+        foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: HallFalls.up(rat, still),
+        wide: 0.5 * large,
         body: { of: 'rat', facing: HallFalls.facing(rat, still), gone: rat.gone, pace: HallRats.runs(rat) ? 1 : 0,
           lies: HallRats.down(rat), ...!still && { hurt: rat.crouches ? 0.5 : HallMarks.hurt(rat) },
-          tall: 0.25 * large }, burnt, pale: this.pale(rat, still) });
+          tall: 0.25 * large }, burnt, pale: this.pale(rat, still, lit) });
       if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
     }
     return out;
   }
-  // For a blow, or else by the light that there is on it.
-  private pale(rat: Rat, still: boolean): number {
-    return Math.max(HallFalls.pale(rat, still), HallEyes.pale(rat, this.play.walk.at));
+  // For a blow; or else as black as fire has left them, for a painter that has that; or else by the light that there is
+  // on it.
+  private pale(rat: Rat, still: boolean, lit: boolean): number {
+    const soot = lit ? HallBurnt.sooty(rat) : 0;
+    return Math.max(HallFalls.pale(rat, still), soot > 0.05 ? 0 : HallEyes.pale(rat, this.play.walk.at)) || -soot;
   }
   // The other foes in view, and the threads about those that a web holds.
   private foes({ points, size: [wide, tall], still, lit }: Page): (Stood | Thing)[] {
@@ -130,8 +136,9 @@ export class HallScene {
       .filter(([, { kind, at: [x, y] }]) => kind !== 'rat' && x > l - 2 && x < r + 2 && y > t - 1 && y < b + 4)
       .flatMap(([n, rat]) => {
         const at = HallFalls.at(rat, still), held = rat.held && rat.dead === undefined;
-        const one = HallFoes.stood(rat, { id: `${rat.kind}-${n}`, at, put: this.put(at, points),
-          unit: lens.scale * points, pale: this.pale(rat, still), burnt: lit ? HallFalls.burnt(rat) : 0 }, still);
+        const unit = lens.scale * points, [x, y] = this.put(at, points);
+        const one = HallFoes.stood(rat, { id: `${rat.kind}-${n}`, at, put: [x, y - HallFalls.up(rat, still) * unit],
+          unit, pale: this.pale(rat, still, lit), burnt: lit ? HallFalls.burnt(rat) : 0 }, still);
         return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : [],
           ...lit && rat.dead === undefined
             ? HallBeasts.gathered(rat, at).map(g => this.glows.gold(g.at, 0.6, g.up)) : []];
@@ -151,6 +158,12 @@ export class HallScene {
       marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at)] : [], ...HallMarks.golds(sparks, at, spared),
         ...HallDangers.marks(rats.all, stones, still), ...this.play.feel.marks(at)] };
   }
+  // The fire that is thrown, and what it has come upon; for a painter of effects alone, and only while there is any.
+  private burns({ size, still }: Page): Shown | undefined {
+    const { lens, play: { balls, rats, walk: { at, facing } } } = this, [l, t] = lens.square([0, 0]);
+    const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, [l, t, ...lens.square(size)]);
+    return balls.all.length || on.length ? FireParts.both(seen, { ...FireParts.nothing, among: on }) : undefined;
+  }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
     const ms = (seconds - this.last) * 1000;
@@ -159,6 +172,7 @@ export class HallScene {
     const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
     const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points);
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
+    const spells = lit ? this.burns(page) : undefined;
     const stones = this.stones.things(play.stones).map(t => lit ? { ...t, glows: true as const } : t);
     const things = [...this.rats(page, made), ...this.sparks(page), ...who, ...lights?.eyes ?? [],
       ...this.glows.things(play.bolts, still, lit), ...this.foes(page), ...stones,
@@ -174,8 +188,9 @@ export class HallScene {
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: lights && [...play.found.marks(), ...lights.marks, ...HallMarks.all(play, still),
-        ...HallFires.marks(play.spells, at)],
-      rings: this.rings(ready, still), holes: [],
+        ...HallFires.marks(play.spells, at), ...spells?.lights ?? []],
+      ...spells && { spells: { ...spells, thins: { at, up: 0.6 } } },
+      rings: [...this.rings(ready, still), ...lit ? [] : play.balls.rings()], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
   // The one about whoever plays is the signature's alone, and fills as it does.

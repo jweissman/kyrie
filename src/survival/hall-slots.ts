@@ -1,3 +1,4 @@
+import { HallFireball } from './hall-fireball';
 import { HallFlames } from './hall-flames';
 import { HallLessons } from './hall-lessons';
 import { HallSphere } from './hall-sphere';
@@ -20,14 +21,15 @@ export class HallSlots {
     const { around } = this, fire = this.fire.bind(this);
     this.standing.set(spell, spell === 'burning_hands' ? new HallFlames(around, fire)
       : spell === 'flaming_sphere' ? new HallSphere(around, fire)
-        : spell === 'web' ? new HallWeb(around) : new HallWard(around));
+        : spell === 'web' ? new HallWeb(around)
+          : spell === 'fireball' ? new HallFireball(around, fire) : new HallWard(around));
   }
   private fire(at: Place, far: number): void { for (const spell of this.standing.values()) { spell.burns?.(at, far); } }
   on(tick: number): void { for (const spell of this.standing.values()) { spell.on(tick); } }
   // Where a spell strikes from, if not from whoever plays.
   from(ability: string): Place | undefined {
-    const sphere = ability === 'flaming_sphere' ? this.standing.get(ability) : undefined;
-    return sphere instanceof HallSphere ? sphere.at : undefined;
+    const one = ability === 'flaming_sphere' || ability === 'fireball' ? this.standing.get(ability) : undefined;
+    return one instanceof HallSphere ? one.at : one instanceof HallFireball ? one.from : undefined;
   }
   // Where the sphere is from whoever plays, where there is one.
   get ball(): Place | undefined {

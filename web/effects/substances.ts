@@ -63,4 +63,8 @@ export const substances: Readonly<Record<string, Substance>> = {
     rises: 0.8, widens: 1.5, sways: 0.3, grain: { size: 1, long: 1, ragged: 1.2, speed: 0.12, gaps: 0.5 } },
   water: { colours: [[9, 13, 27], [52, 53, 66], [112, 108, 112], [196, 214, 236]], strong: 1, hides: 0.6,
     rises: 0.1, widens: 1.05, sways: 0.1, grain: { size: 0.7, long: 1, ragged: 0.3, speed: 1 } },
+  // The light of fire, with nothing to be seen of what gives it, for a fire that is drawn by its own program (DR-717).
+  'light of fire': { colours: [[110, 18, 6], [214, 66, 14], [250, 146, 46], [255, 230, 166]], strong: 0, hides: 0,
+    rises: 0, widens: 1, sways: 0, grain: { size: 1, long: 1, ragged: 0, speed: 0 },
+    light: { colour: [255, 106, 14], reach: 0, bright: 1, wavers: 0 } },
 };

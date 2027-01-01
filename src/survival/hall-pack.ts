@@ -35,7 +35,7 @@ export class HallPack {
   // A mage of the third level, from which the books have one cast Web, with a dozen things out of the catalogue in the
   // pack, and taught what can stand in a slot: the signature in the first, where it stays, and these.
   static readonly level = 3;
-  static readonly spells: readonly string[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield'];
+  static readonly spells: readonly string[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield', 'fireball'];
   static readonly things: readonly string[] = ['boots_of_speed', 'greater_boots_of_speed', 'ring_of_protection',
     'ring_of_minor_protection', 'ring_of_fire_resistance', 'bracers_of_defense', 'cloak_of_protection',
     'cloak_of_swiftness', 'singing_stone', 'round_shield', 'longsword', 'rams_horn', 'long_needle', 'looking_glass'];

@@ -36,6 +36,10 @@ export class GlCard {
   }
   // A card that is lost is said to be, so that somebody else may draw.
   held(): void { if (this.gl.isContextLost()) { throw new Error('The WebGL context is lost.'); } }
+  // A colour as one whole number that a corner may carry, six bits to each of its three.
+  static packed([r, g, b]: Rgb): number {
+    return [r, g, b].reduce((all, n) => all * 64 + Math.round(n * 63 / 255), 0);
+  }
   static part(c: Rgb): number[] { return [...c.map(n => n / 255), 0]; }
   // Takes up a program, and hands it its values, four numbers to each or to each of a row; and its pictures.
   // corners: how its corners are placed, where not as the card's others are. Values in the same array as the last time

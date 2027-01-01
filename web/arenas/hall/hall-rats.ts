@@ -19,7 +19,9 @@ export interface Blow { at: Point; wide: number; since: number; up: number }
 // many sparks it has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
   kind: FoeKind; bites?: number; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
-  large?: number; crouches?: number; held?: boolean; dead?: number; struck?: Hit }
+  large?: number; crouches?: number; held?: boolean; dead?: number; struck?: Hit;
+  burns?: number }
+// burns: how long since a great fire came upon it.
 // How one was struck last, and how long since (Dealt).
 type Hit = Omit<Dealt, 'id' | 'who' | 'at'>;
 
@@ -62,6 +64,7 @@ export class HallRats {
   struck({ who, way, hard, share, with: what, kills, last }: Omit<Dealt, 'id' | 'at' | 'since'>): void {
     const rat = this.all.get(HallNames.number(who));
     if (rat) { rat.struck = { since: 0, way, hard, share, with: what, kills, last }; }
+    if (rat && what === 'fireball') { rat.burns = 0; }
   }
   falls(id: string): void {
     const rat = this.all.get(HallNames.number(id));
@@ -122,6 +125,7 @@ export class HallRats {
   on(ms: number, you?: Point): void {
     for (const [n, rat] of this.all) {
       if (rat.struck) { rat.struck.since += ms; }
+      if (rat.burns !== undefined) { rat.burns += ms; }
       if (rat.dead !== undefined) {
         rat.dead += ms;
         if (rat.dead > HallRats.lies) { this.all.delete(n); }
