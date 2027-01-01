@@ -8,7 +8,7 @@ import type { CardId, Happening, Standing } from '../../../src/survival/hall-typ
 export interface Saying { you?: Standing; offers?: readonly CardId[]; taken: readonly CardId[]; fell: number;
   edge: number; asks: { walk: boolean; fan: boolean; things: boolean }; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
 // What can be asked of the run by its words: one of the cards, another run, and what whoever plays wears and carries.
-interface Asks { takes(which: number): void; begins(): void; opens(): void }
+interface Asks { takes(which: number): void; begins(): void; opens(): unknown }
 
 // The words over the hall (OR-14055). While it is played they are hit points, level and time and nothing else; at a
 // level, three cards; and at the end, how it went, and another run.

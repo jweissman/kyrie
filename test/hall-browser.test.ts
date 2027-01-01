@@ -124,6 +124,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await things.waitFor({ state: 'hidden' });
     await page.close();
   }, 30000);
+  test('their things open over a card, which waits, and no number of Escapes leaves the run', async () => {
+    await opened('k94');
+    const things = page.locator('.hall-things'), cards = page.locator('.hall-told[data-laid="cards"]');
+    await cards.waitFor({ timeout: 60000 });
+    const at = await page.locator('.hall-line').textContent(), said = await cards.innerText();
+    for (const [opens, shuts] of [['Tab', 'Escape'], ['Escape', 'Escape'], ['KeyI', 'KeyI']] as const) {
+      await page.keyboard.press(opens);
+      await things.waitFor();
+      // No card is taken by its key while it is not seen.
+      await page.keyboard.press('1');
+      await page.keyboard.press(shuts);
+      await things.waitFor({ state: 'hidden' });
+      expect(await cards.innerText()).toBe(said);
+    }
+    expect(await page.locator('.hall-line').textContent()).toBe(at);
+    await page.keyboard.press('1');
+    await cards.waitFor({ state: 'hidden' });
+    await page.close();
+  }, 90000);
   // As the title has them: the arenas in a frame over it, which say to it when they are left (EncyclopediaOverlay).
   test('the hall is among the places of the arenas behind the sword, and the way back leads to the one it was left from',
     async () => {
@@ -135,7 +154,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.goto(`http://localhost:${server.port}/title.html`);
     const frame = page.frameLocator('iframe'), chosen = frame.locator('.arena-choice [aria-pressed="true"]');
     await frame.getByRole('button', { name: 'Arena two' }).click();
-    for (const back of [async () => page.keyboard.press('Escape'), async () => frame.locator('#hall-away').click()]) {
+    // By Escape their things are opened, and the way out is pressed for there.
+    const escapes = async (): Promise<void> => {
+      await page.keyboard.press('Escape');
+      await frame.getByRole('button', { name: 'Leave the hall' }).click();
+    };
+    for (const back of [escapes, async () => frame.locator('#hall-away').click()]) {
       await frame.getByRole('button', { name: 'Rats in the hall' }).click();
       await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
       await back();

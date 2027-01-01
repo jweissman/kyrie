@@ -19,7 +19,8 @@ export class PackPage {
   // Dragged since the press, so that the click which ends it is none.
   private dragged = false;
   private static readonly far = 5;
-  constructor(private readonly root: HTMLElement, private readonly ask: (asked: PackAsked) => void) {
+  // within: all that the arrows go about in, where that is more than the page itself.
+  constructor(private readonly root: HTMLElement, private readonly ask: (asked: PackAsked) => void, within = root) {
     root.addEventListener('pointerdown', this.down.bind(this));
     root.addEventListener('pointerover', this.over.bind(this));
     root.addEventListener('focusin', this.over.bind(this));
@@ -29,7 +30,7 @@ export class PackPage {
     window.addEventListener('pointercancel', this.lets.bind(this));
     window.addEventListener('keydown', e => {
       // Laid over another page, it has the keys only while it is seen.
-      if (this.root.checkVisibility()) { PackKeys.on(e, this.root, this.lets.bind(this)); }
+      if (this.root.checkVisibility()) { PackKeys.on(e, within, this.lets.bind(this)); }
     });
   }
   hears({ told, not }: PackSaid): void {

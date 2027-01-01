@@ -12,9 +12,12 @@ class HallMain {
     const room = HallMain.room(), key = HallMain.asked('key') ?? HallRules.key();
     const rules = new HallRules(HallMain.worker(), key, HallRoom.floor(room));
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
-    const page = new HallPage(document.getElementById('hall')!, { rules, room, others: [HallMain.full] });
-    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !page.things.leaves()) { HallMain.leave(); } },
-      { capture: true });
+    const page = new HallPage(document.getElementById('hall')!, { rules, room, others: [HallMain.full],
+      leaves: HallMain.leave });
+    // Before the things of whoever plays hear of it themselves, and let go of what is in the hand.
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !e.repeat && !page.escapes()) { HallMain.leave(); }
+    }, { capture: true });
     // For whoever measures the page or plays it by script, as the reader's own page has (kyrieMono).
     Object.assign(window, { kyrieHall: page });
     window.focus();

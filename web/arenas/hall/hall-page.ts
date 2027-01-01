@@ -8,6 +8,7 @@ import { ArenaPainters } from '../arena-painters';
 import { ArenaPlain } from '../arena-plain';
 import { ArenaRests } from '../arena-rests';
 import { ArenaSpared } from '../arena-spared';
+import { HallCarried } from './hall-carried';
 import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
 import { HallLights } from './hall-lights';
@@ -15,7 +16,6 @@ import { HallPlay } from './hall-play';
 import type { Room } from './hall-room';
 import { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
-import { HallThings } from './hall-things';
 import { HallWords } from './hall-words';
 
 // The plain hall on the page (OR-13983). In every frame the hand is read first, whoever it walks is moved, and the view
@@ -31,7 +31,7 @@ export class HallPage {
   private readonly painters: ArenaPainters;
   private readonly frames: ArenaFrames;
   private readonly words: HallWords;
-  readonly things: HallThings;
+  readonly things: HallCarried;
   private readonly rests = new ArenaRests();
   private readonly spared = new ArenaSpared();
   private last = 0;
@@ -49,8 +49,9 @@ export class HallPage {
   private readonly lights = new HallLights({ ready: this.readies.bind(this), on: this.isLit.bind(this),
     turns: this.turns.bind(this), why: this.why.bind(this) });
   // others: whoever else can draw it, asked for by X; it begins with the plain painter, always (ArenaPainters).
-  constructor(readonly box: HTMLElement, { rules, room, others = [] }: { rules: HallRules; room: Room;
-    others?: readonly (() => ArenaPainter)[] }) {
+  // leaves: how the page is left.
+  constructor(readonly box: HTMLElement, { rules, room, others = [], leaves }: { rules: HallRules; room: Room;
+    others?: readonly (() => ArenaPainter)[]; leaves(): void }) {
     this.rules = rules;
     this.page = new ArenaCanvas(box, this.sized.bind(this));
     this.frames = new ArenaFrames(box);
@@ -60,7 +61,7 @@ export class HallPage {
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
-    this.things = new HallThings(rules, this.play.stops.bind(this.play));
+    this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves });
     this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this) });
     box.after(this.words.box, this.lights.line);
@@ -96,9 +97,11 @@ export class HallPage {
   }
   private square(view: Point): Point { return this.lens.square(view); }
   private stands(): Point { return this.play.walk.at; }
-  // The things of whoever plays, from the floor alone: not while a card is chosen, nor at the end.
-  private tabs(): boolean { return this.things.open || !this.play.still; }
-  private opens(): void { if (this.things.open || !this.play.still) { this.things.turned(); } }
+  // The things of whoever plays, from the floor and over a card, which waits; not once the run is at its end.
+  private tabs(): boolean { return this.things.open || !this.play.over; }
+  private opens(): boolean { return this.tabs() && this.things.turned(); }
+  // Escape leaves no run: it opens their things, where the way out is, and shuts them. Whether there was a run.
+  escapes(): boolean { return this.things.holds || this.opens(); }
   private other(key: string): void {
     if (key === 'KeyI' || key === 'Tab') { this.opens(); }
     if (this.things.open) { return; }
