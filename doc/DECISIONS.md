@@ -6300,6 +6300,10 @@ So a fourth job runs beside the three (scripts/near-lane.ts): the specs changed,
 ones near it that the push's budget left out, about two minutes of them. A spec that fails is run again alone, one red before the change is
 named and not counted, and what was left out for time is said. Played over batch 71 it catches 27 of the 31.
 
+A changed spec of over a minute is named and not run: one of 447 seconds had been all that six landings' jobs had time for, five to eight
+minutes each (1 January). Whoever changed it runs it, by its name on demand, and the night runs every one. Half the time at least is the
+others'.
+
 What it costs: a push's check is as long as its longest job, and that may now be two minutes and not one. The owner asked for three jobs and
 about a minute (DR-521), so this is the lead's call, reported, and taken back by deleting the job.
 

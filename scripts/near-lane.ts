@@ -1,7 +1,8 @@
 #!/usr/bin/env bun
 // What a landing could have broken, beside what every push runs (OR-14222): in a job of its own, about two minutes, the
-// specs it changed; those that name what its data names (ChangedNames), the cheapest first, in four fifths of the time
-// at most; then the small ones near it that the push's own budget leaves out, the nearest first (SmallLane, TestFor).
+// specs it changed, of a minute each at most; those that name what its data names (ChangedNames), the cheapest first,
+// in four fifths of the time at most; then the small ones near it that the push's own budget leaves out, the nearest
+// first (SmallLane, TestFor).
 // Of thirty-one tests the landings of 31 December broke, the specs nearest by their imports alone, as test:for has
 // them, would have caught none, and these all but four.
 //   bun run test:near                      for what differs from origin/main (or KYRIE_SINCE), as CI runs it
@@ -22,7 +23,12 @@ export class NearLane {
   static readonly budget = 200;
   static readonly processes = 4;
   static readonly timeout = 60_000;
-  // Kind after kind; a changed one whatever it costs. left: what there was no time for.
+  // The most a changed spec may take by its kept time. One of 447 s had held six landings of 1 January for five to
+  // eight minutes each, and left no time for any spec near them: a longer one is its builder's to run, by its name on
+  // demand, and the night's.
+  static readonly longest = 60_000;
+  // Kind after kind; a changed one wherever it is no longer than that, and half the time at least is the others'.
+  // left: what there was no time for.
   static choose(kinds: readonly Kind[], costs: Readonly<Record<string, number>>, budget: number):
     { run: Near[]; left: Near[] } {
     const run: Near[] = [], left: Near[] = [], seen = new Set<string>();
@@ -33,10 +39,11 @@ export class NearLane {
       for (const { near } of these.sort((a, b) => a.at - b.at || a.near.ms - b.near.ms
         || (a.near.spec < b.near.spec ? -1 : 1))) {
         seen.add(near.spec);
-        const taken = why === 'changed' || spent + near.ms <= budget * until;
+        const taken = why === 'changed' ? near.ms <= this.longest : spent + near.ms <= budget * until;
         if (taken) { spent += near.ms; }
         (taken ? run : left).push(near);
       }
+      if (why === 'changed') { spent = Math.min(spent, budget / 2); }
     }
     return { run, left };
   }
@@ -123,7 +130,9 @@ export class NearLane {
     const { run, left } = this.choose(this.kinds(since), SmallLane.costs(), budget);
     if (args.includes('--list')) { for (const { spec, why, ms } of run) { console.log(`${why}\t${ms}\t${spec}`); } }
     const code = args.includes('--list') || !run.length ? 0 : await this.run(run, since);
-    this.say(`test:near: ${run.length} specs: ${this.told(run)}. Left out for time: ${this.told(left)}.`);
+    const long = left.filter(n => n.why === 'changed').map(n => n.spec);
+    this.say(`test:near: ${run.length} specs: ${this.told(run)}. Left out for time: ${this.told(left)}.`
+      + (long.length ? ` Changed, and over a minute, to be run by name: ${long.join(', ')}.` : ''));
     return code;
   }
 }

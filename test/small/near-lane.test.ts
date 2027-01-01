@@ -26,18 +26,25 @@ describe('the specs that name what the data\'s change names', () => {
   });
 });
 describe('a landing\'s own job', () => {
-  const costs = { dear: 9000, named: 40, more: 50, late: 60, far: 1, near: 20 };
+  const costs = { dear: 9000, named: 40, more: 50, late: 60, far: 1, near: 20, long: 447_188 };
   const { run, left } = NearLane.choose([{ why: 'changed', specs: ['dear'], until: 1 },
     { why: 'names what changed', specs: ['late', 'more', 'named', 'dear'], until: 0.5 },
     { why: 'near it', specs: ['far', 'near'], order: s => s === 'near' ? 1 : 2, until: 1 }], costs, 9200);
   const said = (of: readonly Near[]) => of.map(n => n.spec);
-  it('runs what changed whatever it costs, then the cheapest that name it, then the nearest, and says what it leaves', () => {
+  it('runs what changed, then the cheapest that name it, then the nearest, and says what it leaves', () => {
     expect([said(run), said(left)]).toEqual([['dear', 'near', 'far'], ['named', 'more', 'late']]);
     const more = NearLane.choose([{ why: 'names what changed', specs: ['late', 'more', 'named'], until: 0.5 },
       { why: 'near it', specs: ['far', 'near', 'late'], order: s => s === 'near' ? 1 : 2, until: 1 }], costs, 200);
     expect([said(more.run), said(more.left)]).toEqual([['named', 'more', 'near', 'far'], ['late']]);
     expect(NearLane.told(more.run)).toBe('2 names what changed (0 s), 2 near it (0 s)');
     expect(NearLane.told([])).toBe('none');
+  });
+  // the-town-leads-on, 447 s, was all that six landings' jobs of 1 January had time for.
+  it('leaves a changed one of over a minute to who changed it, and half its time at least to the others', () => {
+    const of = (changed: string[]) => NearLane.choose([{ why: 'changed', specs: changed, until: 1 },
+      { why: 'near it', specs: ['near', 'late'], until: 1 }], costs, 160);
+    expect([said(of(['long']).run), said(of(['long']).left)]).toEqual([['near', 'late'], ['long']]);
+    expect([said(of(['dear']).run), said(of(['dear']).left)]).toEqual([['dear', 'near', 'late'], []]);
   });
   it('believes of a report the files that failed, and where there is none, all it was given', () => {
     expect(NearLane.reds('no-such-report.xml', ['a', 'b'])).toEqual(['a', 'b']);
