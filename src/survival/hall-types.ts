@@ -70,16 +70,17 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a
 // wound, and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game. from:
 // of whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the spell there.
-// turned: a pane of force has taken a blow from a place; way: where it stands, as an angle; covers: how far to
-// either side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls on them. shatters: a pane is broken by a
-// blow too heavy for it, which it has taken. gives: as it goes, all that it took goes out at once, all round and so
-// far, so many blows of them. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and
-// comes home as one. shared: a blow has told on another too, who is not whoever plays. lies, finds: a thing of the
-// catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the flames that were to be held for so
-// long are let go now. crouches: a rat is about to spring, or to bite. catches, quenched: a foe has begun to burn, and
-// of whom it caught it, if not of a spell; and burns no more, or is down. harms: a blow has told on somebody
-// (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how many points it took, of how
-// many they had, and at the most have; whether they fell by it; and the bolt that brought it.
+// turned: a pane of force has taken a blow from a place; way: where it stands, as an angle; covers: how far to either
+// side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls on
+// them. shatters: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
+// goes out at once, all round and so far, so many blows of them. steps, joins: a likeness steps out of whoever plays
+// as an image of theirs is struck, and comes home as one. shared: a blow has told on another too, who is not whoever
+// plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
+// flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
+// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down.
+// harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
+// wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
+// that brought it.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }

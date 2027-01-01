@@ -12,7 +12,8 @@ let many = 0;
 const lasts = (foe: Body): Body => ({ ...foe, fighter: { ...foe.fighter, hp: 9000, maxHp: 9000 } });
 // One that goes nowhere, and does nothing but what it is told to do.
 const straw = (at: Place): Body => ({ ...lasts(HallCast.foe(many++, at)), pace: 0, to: 'stays' });
-const begun = (foes: readonly Body[], spells: readonly SpellId[], charms: Charmed = {}, primary?: SpellId): HallFight => {
+const begun = (foes: readonly Body[], spells: readonly SpellId[], charms: Charmed = {},
+  primary?: SpellId): HallFight => {
   const you = HallCast.you([0, 0]);
   Object.assign(you.fighter, { hp: 9000, maxHp: 9000 });
   const fight = new HallFight('builds', open, you, { foes, slots: [] });
