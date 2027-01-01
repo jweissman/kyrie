@@ -8,7 +8,14 @@ import { Tiny } from './support/tiny';
 class Church {
   static readonly coat = "'You left him his coat,' says Sam.";
   static readonly bell = "'The old bell,' says Sam.";
-  static async start(...did: string[]): Promise<Tiny> {
+  // What he says of the coat is of what was done; or it is what he calls the company over to hear (bonds.kyr's
+  // brings_up), once it has done that.
+  static readonly calls = 'Initially Assert bringsUp(sam, tale). Initially Assert leadsTo(tale, yard).';
+  static start(...did: string[]): Promise<Tiny> { return this.world('at(party, church) and owed()', did); }
+  static called(...did: string[]): Promise<Tiny> {
+    return this.world('bringingUp(sam, tale)', did, this.calls, ['bonds', 'conflict', 'inhabitants', 'belongings']);
+  }
+  private static async world(coat: string, did: string[], calls = '', horizon: string[] = []): Promise<Tiny> {
     const t = await Tiny.start(`Place crypt "the crypt" is room. Place church "the church" is room.
   Passage steps "the steps" is path between crypt and church taking 1 minute. Place yard "the yard" is room outdoors.
   Passage gate "the gate" is path between church and yard taking 1 minute.
@@ -22,10 +29,10 @@ class Church {
   Entity tale: fact "Oak is hard.". Entity thanked: fact "You left the coat.".
   Observe oak at crypt as feature when looked(party) "The steps are oak as well." teaches tale.
   Query owed() means left(party) and not knows(party, thanked).
-  Rule coat at church when at(party, church) and owed() once says "${this.coat}" said by sam { }
-  Rule bell at church when at(party, church) and took(party) once says "${this.bell}" said by sam { }`, { horizon: [] });
+  Rule coat at church when ${coat} once says "${this.coat}" said by sam { }
+  Rule bell at church when at(party, church) and took(party) once says "${this.bell}" said by sam { } ${calls}`, { horizon });
     for (const r of t.campaign.module.rules ?? []) {
-      if (/coat|bell/.test(r.id)) { Object.assign(r, { installation: r.id }); }
+      if (/__(coat|bell)$/.test(r.id)) { Object.assign(r, { installation: r.id }); }
     }
     await t.play(...did.length ? did : ['Leave the coat', 'Take the bell'], 'To the church');
     return t;
@@ -61,6 +68,11 @@ describe('one person says one thing unasked as the company comes in', () => {
     expect(Church.told(t)).toEqual([]);
     await t.play('To the church');
     expect(Church.told(t)).toEqual([Church.coat]);
+  });
+  // Called over by a keeper who had thanked it in the same breath, a company had been told nothing more till it left.
+  it('never keeps back what they have called the company over to hear', async () => {
+    const called = await Church.called();
+    expect(Church.told(called)).toEqual(expect.arrayContaining(['Sam Cole calls you over.', Church.coat]));
   });
   it('stops a journey for their word, and not for what they kept back of it the last time', async () => {
     // His question is there to be answered whenever they come, so that whatever he says stops them.
