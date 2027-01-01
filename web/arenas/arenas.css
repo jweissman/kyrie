@@ -4,7 +4,7 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arenas { position: fixed; inset: 0; font: 400 15px/1.45 var(--told); }
 .arena-frame { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
 .arena-frame:active { cursor: grabbing; }
-.arena-frame canvas { display: block; width: 100%; height: 100%; transition: opacity .25s; }
+.arena-frame canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; transition: opacity .25s; }
 .arena-frame[data-away] canvas { opacity: 0; }
 .arena-frame:focus { outline: none; }
 .arenas button { font: 500 15px/1.2 var(--do); color: var(--dim); background: none; border: 0; padding: 0 14px;
