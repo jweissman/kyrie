@@ -24,7 +24,7 @@ describe('the slope of a run', () => {
   test('it is seen where whoever runs will be, straight on or round; and in the first minute nobody looks', () => {
     for (const [way, off] of [[round, 0.3], [(t: number): Place => [t * pace, 0], 0.01]] as const) {
       const going = new HallGoing();
-      for (let i = 0; i < 60; i++) { going.on(way(i), 2400 + i); }
+      for (let i = 0; i < 60; i++) { going.on(way(i), 4500 + i); }
       for (const later of [0.25, 0.6]) {
         expect(HallSpace.far(going.soon(later), way(59 + later * HallClock.ticks))).toBeLessThan(off);
       }
@@ -40,19 +40,19 @@ describe('the slope of a run', () => {
         ? HallSpace.far(r.at, way(r.tick - from * HallClock.ticks - 1)) : 9);
     };
     const wide = 1.25 + HallCast.mage.round / 2;
-    expect(near(round, 100)[0]).toBeLessThan(wide);
+    expect(near(round, 150)[0]).toBeLessThan(wide);
     expect(near(round, 0)[0] ?? 9).toBeGreaterThan(wide);
-    const raised = played(stands(), 100, round, 3).all.find(r => r.kind === 'raises')!.tick - 3000;
+    const raised = played(stands(), 150, round, 3).all.find(r => r.kind === 'raises')!.tick - 4500;
     const turns = (tick: number): Place => round(tick < raised + 2 ? tick : 2 * (raised + 2) - tick);
-    expect(near(turns, 100)[0]).toBeGreaterThan(wide);
+    expect(near(turns, 150)[0]).toBeGreaterThan(wide);
   });
   test('wolves come each from a side of its own, and some rats go to where whoever runs will be', () => {
     const on = (tick: number): Place => [tick * pace, 0], rats = [1, 2, 3].map(n => foe('rat', n, [10, 8]));
-    played(rats, 100, on, 0.5);
+    played(rats, 150, on, 0.5);
     expect(rats.map(r => !!r.heads)).toEqual([false, false, true]);
     expect(rats[2]!.heads![0]).toBeGreaterThan(on(15)[0] + 3);
     const wolves = [1, 2, 3].map(n => foe('wolf', n, [12, 9]));
-    played(wolves, 100, on, 0.5);
+    played(wolves, 150, on, 0.5);
     expect(new Set(wolves.map(w => w.heads!.join())).size).toBe(3);
     const first = [3].map(n => foe('rat', n, [10, 8]));
     played(first, 20, on, 0.5);

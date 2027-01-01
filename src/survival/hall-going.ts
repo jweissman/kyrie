@@ -2,11 +2,13 @@ import { HallClock } from './hall-clock';
 import type { Place } from './hall-types';
 
 // How whoever plays goes about, as anybody can see who watches them for a moment (DR-729): so a foe can tell where they
-// will be, if they go on so. Nobody looks ahead in the first minute, which is a kind one. Whoever turns is not there.
+// will be, if they go on so. Nobody looks ahead in the first minute, which is a kind one, and each further ahead after
+// it than they did, until they look as far as they have to. Whoever turns is not there.
 export class HallGoing {
-  // From when they look ahead, in seconds; and how much of how they go is known by how they went in the last tick; and
-  // how far round one is thought to turn in a second at the most.
+  // From when they look ahead, and for how long they are learning to, in seconds; and how much of how they go is known
+  // by how they went in the last tick; and how far round one is thought to turn in a second at the most.
   static readonly from = 60;
+  private static readonly learns = 90;
   private static readonly lately = 0.15;
   private static readonly most = 2.5;
   private was?: Place;
@@ -24,9 +26,10 @@ export class HallGoing {
     this.by = [x + (dx - x) * lately, y + (dy - y) * lately];
   }
   // Round, if they go round.
-  soon(seconds: number): Place {
-    const { was: [x, y] = [0, 0], by: [dx, dy], turns } = this;
-    if (this.tick < HallGoing.from * HallClock.ticks) { return [x, y]; }
+  soon(ahead: number): Place {
+    const { was: [x, y] = [0, 0], by: [dx, dy], turns } = this, { from, learns } = HallGoing;
+    const seconds = ahead * Math.min(1, (this.tick / HallClock.ticks - from) / learns);
+    if (seconds <= 0) { return [x, y]; }
     // The middle of an arc lies half its turn aside; and the way they went is a little old.
     const round = turns * (seconds / 2 + 1 / HallGoing.lately / HallClock.ticks), half = turns * seconds / 2;
     const long = Math.abs(half) > 0.01 ? seconds * Math.sin(half) / half : seconds;
