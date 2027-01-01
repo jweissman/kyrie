@@ -1,5 +1,5 @@
-import type { ArmPose, FootPose, Pose } from './joints';
-import type { Move } from './moves';
+import type { ArmPose, Pose } from './joints';
+import { Moves, type Move } from './moves';
 import type { V } from './space';
 
 // How somebody stands by what they are; what the legs have about them; and what is in either hand.
@@ -29,10 +29,14 @@ export class Stances {
       feet: [{ ahead: 4, up: 0, wide: 5.5 }, { ahead: -3, up: 0, wide: 5.5 }] },
     still: { down: 0.2, lean: 0, nod: 0.08, breath: 0.35, arms: [{ to: [-2, 13, 63] }, { to: [2, 13.5, 61] }],
       feet: [{ ahead: 1, up: 0, wide: -2.5 }, { ahead: 1, up: 0, wide: -2.5 }] } };
+  // As somebody in a stance is at a moment of a movement.
+  static at(stance: Stance, move: Move, part: number): Pose {
+    return this.of(stance, move, Moves.of(move, part, stance.includes(' skirt ')));
+  }
   static of(stance: Stance, move: Move, pose: Pose): Pose {
     const [manner, legs, right, left] = stance.split(' ') as [Manner, string, Right, Left];
     let own = move === 'stand' ? this.rested(this.rests[manner], pose) : pose;
-    if (legs === 'skirt') { own = this.skirted(own); }
+    if (legs === 'skirt') { own = { ...own, down: (own.down ?? 0) * 0.8 }; }
     if (right !== 'empty') { own = this.holding(right, move, own); }
     return left === 'shield' ? this.shielded(move, own) : left === 'light' ? this.raised(move, own) : own;
   }
@@ -41,31 +45,30 @@ export class Stances {
     return { ...pose, ...rest, lean: rest.lean - 0.012 * full, breath: full,
       arms: [{ ...left, ...arms[0] }, { ...right, ...arms[1] }] };
   }
-  // In a long skirt the heels are kept lower. The step is all but as long, for it goes with the floor.
-  private static skirted(pose: Pose): Pose {
-    return { ...pose, down: (pose.down ?? 0) * 0.8, feet: [this.short(pose.feet[0]), this.short(pose.feet[1])] };
-  }
-  private static short({ ahead, up, toe = 0, wide }: FootPose): FootPose {
-    return { ahead: ahead * 0.92, up: up * 0.75, toe: toe * 0.9, wide };
-  }
   // How far down a staff the hand is that holds it by its middle (ArmsMesh).
   private static readonly foot = 58;
   // Where a thing in the right hand is held, how far the hand keeps to it, and the way the thing stands from it: to the
-  // right, before them, and up. A blade is held low, its point before them, and trails behind a run.
-  private static readonly blade: Readonly<Record<Move, readonly [V, number, V]>> = {
-    stand: [[26, 8, 58], 1, [0.2, 0.72, -0.5]], walk: [[24, 6, 58], 0.6, [0.15, 0.8, -0.4]],
-    run: [[26, 0, 58], 0.5, [0.42, -0.9, -0.1]] };
+  // right, before them, and up. A blade is held low, its point before them.
+  private static readonly blade: Readonly<Record<'stand' | 'walk', readonly [V, number, V]>> = {
+    stand: [[26, 8, 58], 1, [0.2, 0.72, -0.5]], walk: [[24, 6, 58], 0.6, [0.15, 0.8, -0.4]] };
   private static holding(right: 'staff' | 'blade', move: Move, pose: Pose): Pose {
-    const [left, own] = pose.arms, [to, by, way] = right === 'staff' ? this.staff(move, pose) : this.blade[move];
+    const [left, own] = pose.arms, [to, by, way] = move === 'run' ? this.carried(right, pose) : right === 'staff'
+      ? this.staff(move, pose) : this.blade[move];
     return { ...pose, arms: [left, { ...own, to, by }], right: way };
   }
+  // At a run the fore-arm comes half down before them, and what is in the fist stands square to it: aslant, its head
+  // before them and up, and rising and falling a little as the arm goes.
+  private static carried(right: 'staff' | 'blade', { arms: [, { swing }], down = 0 }: Pose): readonly [V, number, V] {
+    const by = (swing + 0.12) / 0.78, [before, far, slant] = right === 'staff' ? [13, 6, 0.74] : [11, 9, 0.6];
+    const over = slant - 0.13 * by;
+    return [[23, before + far * by, 57 + 2.5 * by - down], 1, [right === 'staff' ? -0.2 : 0.45, Math.sin(over),
+      Math.cos(over)]];
+  }
   // A staff is upright beside them at rest, its foot on the floor. At a walk it goes with the left foot: set down
-  // before them as that is, leant on, and left behind. At a run it is at the trail: all but level at the end of a long
-  // arm, its head before them and a little up, and it gives with the arm.
-  private static staff(move: Move, { arms: [, { swing }], feet: [{ ahead, up }] }: Pose): readonly [V, number, V] {
-    if (move === 'stand') { return [[23, 13, 61], 1, [0, 0, 1]]; }
-    if (move === 'run') { return [[23, 3 + swing * 11, 47 + Math.abs(swing) * 3], 1, [-0.05, 1, 0.17 + swing * 0.06]]; }
-    const before = 13 + ahead * 0.3, lean = before - (12 + ahead * 0.85), out = 2, { foot } = this;
+  // before them as that is, leant on, and left behind.
+  private static staff(move: Move, { feet: [{ ahead, up }] }: Pose): readonly [V, number, V] {
+    if (move === 'stand') { return [[23, 17, 62], 1, [0, 0, 1]]; }
+    const before = 13 + ahead * 0.3, lean = before - (12 + ahead), out = 2, { foot } = this;
     const high = Math.sqrt(foot ** 2 - lean ** 2 - out ** 2);
     return [[23, before, high + 2 + up * 0.7], 1, [-out, lean, high]];
   }

@@ -5,6 +5,7 @@ import { ArenaBlows, type Figures } from './arena-blows';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
 import { ArenaFlames } from './arena-flames';
+import { Carriage } from './figure/carriage';
 import { ArenaGround } from './arena-ground';
 import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
@@ -36,6 +37,8 @@ export class ArenaPlay {
   private readonly draws: ArenaDraws;
   private readonly been: ArenaBeen;
   readonly flames: ArenaFlames;
+  // How the weight of whoever walks there comes after them, where they are drawn in the round.
+  private readonly borne = new Carriage();
   private spare = 0;
   private stood = 0;
   private ticks = 0;
@@ -100,6 +103,7 @@ export class ArenaPlay {
   // A blow before them, begun now: not a second before the first is done, and none by somebody lying down.
   strike(): void { if (!this.swing && !this.down) { this.swing = 1; } }
   on(ms: number): void {
+    this.borne.next();
     this.walk.settled(ms);
     this.spare += ms;
     for (const each = 1000 / ArenaWalk.ticks; this.spare >= each; this.spare -= each) { this.tick(); }
@@ -153,7 +157,7 @@ export class ArenaPlay {
   get bearing(): Bearing & { at: Point } {
     const swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
     return { ...this.walk.ahead(this.carried), swing, lies: Math.min(1, this.lain / 8), look: this.person.look,
-      light: this.flames.lit && !this.lain };
+      light: this.flames.lit && !this.lain, borne: this.borne };
   }
   ratAt({ at, was, before, gone }: Rat): { at: Point; gone: number } {
     return { at: this.partly(was, at), gone: before + (gone - before) * this.part };

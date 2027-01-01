@@ -61,7 +61,9 @@ export class Cloths {
             // A foot off the floor carries the cloth over it up, or a knee does.
     const [one, two] = late.map(leg => knee ? leg.knee : leg.ankle)
       .map(at => ({ on: at[0], up: Math.max(0, at[2] - high) * lifts })) as [Lift, Lift];
-    const apart = two.on - one.on, rises = (two.up - one.up) * apart / (apart ** 2 + 200) * 0.9;
+    const apart = two.on - one.on, most = 0.42;
+    // But it is heavy, and is not thrown up behind them like a flag.
+    const rises = Math.max(-most, Math.min(most, (two.up - one.up) * apart / (apart ** 2 + 200) * 0.9));
     // No narrower than the hips above it leave it.
     const part = Math.min(1, high / 53);
     return { ahead: (front - back) / 2, right: (right - left) / 2, deep: Math.max(8.5 * part + 4, (front + back) / 2),
@@ -84,20 +86,23 @@ export class Cloths {
     // A cloak sways as the feet go by turns.
     const sway = (feet[0].ahead - feet[1].ahead) * 0.08;
     for (const [n, ring] of this.skirt.entries()) {
-      const a = this.about(rest, ring), b = this.about(now, ring, moments[ring.late].legs);
+      // Of somebody who sits, it lies as much lower as their hips do.
+      const low = Math.max(0, rest.hips[2] - now.hips[2] - 10) * ring.high / 44;
+      const a = this.about(rest, ring),
+        b = this.about(now, { ...ring, high: ring.high - low }, moments[ring.late].legs);
       const still = ring.clear, ease = wind ? ring.goes : still;
       const [deep, wide] = [(b.deep + ease) / (a.deep + still), (b.wide + ease) / (a.wide + still)];
       const back = Math.max(0, 44 - ring.high) / 19 * wind * -1.5;
       const side = b.right - a.right * wide, { drawn, rises } = b;
       // A long skirt is caught up as they run, and their feet are seen under it.
-      const up = b.up + (ring.knee ? 0 : wind > 0.5 ? (44 - ring.high) * 0.13 : 0);
+      const up = b.up + (ring.knee ? 0 : Math.max(0, wind - 0.25) * (44 - ring.high) * 0.32);
       out.set([deep, drawn * wide, 0, b.ahead + back - a.ahead * deep + drawn * side, 0, wide, 0, side, rises * deep,
-        0, 1, up - rises * a.ahead * deep], n * 12);
+        0, 1, up - low - rises * a.ahead * deep], n * 12);
     }
     for (const [n, high] of this.cloak.entries()) {
       const own = { high, over: true } as const, a = this.about(rest, own), b = this.about(now, own, before.legs),
         far = n + 0.35;
-      const back = (b.ahead - b.deep) - (a.ahead - a.deep), blown = Math.min(0, back) * 0.8 - wind * 13 * far;
+      const back = (b.ahead - b.deep) - (a.ahead - a.deep), blown = Math.min(0, back) * 0.8 - wind * 16 * far;
       out.set([1, 0, 0, blown, 0, 1, 0, sway * far, 0, 0, 1, wind * 6 * far], (n + this.skirt.length) * 12);
     }
     return out;

@@ -6,6 +6,7 @@ import { Beasts } from '../beasts/beasts';
 import { PeopleMesh } from '../beasts/people-mesh';
 import { Peoples } from '../beasts/peoples';
 import { Callings } from './callings';
+import { Carriage } from './carriage';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
 import { Looks, type Look } from './inks';
@@ -24,6 +25,8 @@ interface Worn { n: number; looks: readonly Look[]; played: Played }
 export class FigurePlayed implements Crowd {
   private readonly poses = new Poses();
   private readonly worn = new Map<string, Worn>();
+  // Of whoever is played, where whoever sends them keeps none.
+  private readonly carriage = new Carriage();
   private crowd?: FigureCrowd;
   private making?: Promise<void>;
   // wanted: who there may be there, the first of them whoever plays; and all there are, where it is not told.
@@ -57,7 +60,8 @@ export class FigurePlayed implements Crowd {
     this.worn.set(of, worn);
   }
   private async follow(others: readonly (readonly [string, Worn])[], wait: () => Promise<unknown>): Promise<void> {
-    try { for (const one of others) { await this.wears(one, wait); } } catch (e) { console.error('Not all are drawn', e); }
+    try { for (const one of others) { await this.wears(one, wait); } } catch (e) { console.error('Not all are drawn',
+      e); }
   }
   // Everybody there may be: a person of each calling, a rat, and the beasts.
   private all(mesh: Mesh): (readonly [string, Worn])[] {
@@ -98,10 +102,12 @@ export class FigurePlayed implements Crowd {
   draws({ body }: Pick<Stood, 'body'>): boolean { return !!this.crowd && !!body && this.worn.has(body.of); }
   draw(all: readonly Cast[], [wide, tall]: readonly [number, number], seconds: number): void {
     const { unit } = all[0]!.one;
-    const people = all.map(({ one: { body }, feet: [x, y] }): Somebody => {
-      const { n, looks, played } = this.worn.get(body!.of)!;
-      const look = n + (body!.who ?? 0) % looks.length;
-      return { at: [x / unit, y / unit], facing: body!.facing, pose: played.pose(body!, seconds), look };
+    const people = all.map(({ one: { id, at, body }, feet: [x, y] }): Somebody => {
+      const { n, looks, played } = this.worn.get(body!.of)!, by = id === 'walker' ? body!.borne ?? this.carriage
+        : undefined;
+      by?.on(body!, at, seconds);
+      return { at: [x / unit, y / unit], facing: by?.facing ?? body!.facing, pose: played.pose(body!, seconds, by),
+        look: n + (body!.who ?? 0) % looks.length, leans: by?.leans };
     });
     this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
   }

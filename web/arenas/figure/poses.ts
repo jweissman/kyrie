@@ -21,7 +21,7 @@ export class Poses {
   // The rows that are reckoned, and those of them that the card has been told.
   private made = 0;
   private told = 0;
-  static of(stance: Stance, move: Move, part: number): Pose { return Stances.of(stance, move, Moves.of(move, part)); }
+  static of(stance: Stance, move: Move, part: number): Pose { return Stances.at(stance, move, part); }
   static bones(stance: Stance, move: Move, part: number): Float32Array {
     const [one, two] = this.late;
     return Bones.of(this.of(stance, move, part), [this.of(stance, move, part - one),
@@ -67,6 +67,13 @@ export class Poses {
     const at = Math.max(0, Math.min(1, part)) * (many - 1), i = Math.min(many - 2, Math.floor(at));
     const first = this.kept(name, many, bones, many - 1);
     return [first + i, first + i + 1, at - i];
+  }
+  // The same, but each moment of it is reckoned only as it is come to: of what is done in many ways, in the midst of
+  // play, where all of them at once would hold a picture up.
+  slowly(name: string, [many, part]: readonly [number, number], bones: (part: number) => Float32Array): Between {
+    const at = Math.max(0, Math.min(1, part)) * (many - 1), i = Math.min(many - 2, Math.floor(at));
+    const [from, to] = [i, i + 1].map(k => this.kept(`${name} ${k}`, 1, () => bones(k / (many - 1))));
+    return [from!, to!, at - i];
   }
   // Whoever is hurt: whatever they were at, they go so far from that to how they hold themselves then, quickly, and
   // come slowly back. hurt: how far through it they are; shrinks: by what part of it they are as far gone as they will

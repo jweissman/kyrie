@@ -37,9 +37,11 @@ export class ArenaStanding {
     const { play, lens, lens: { lens: eye } } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
     const [x, y] = eye.view(at), row = play.stairs.on(at)
       && { row: at[1] + ArenaStanding.step, short: 1 - ArenaStanding.steep * play.stairs.off(at) };
-    const out: Stood[] = [{ id: 'walker', at, ...row, put: [eye.put(x) * points, eye.put(y) * points], unit: eye.scale * points, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
+    const out: Stood[] = [{ id: 'walker', at, ...row, put: [eye.put(x) * points, eye.put(y) * points],
+      unit: eye.scale * points, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
       draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
-        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light } }];
+        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light,
+        borne: bearing.borne } }];
     for (const r of play.rats.about) {
       const { at: now, gone } = play.ratAt(r), how = { facing: r.facing, gone, dead: r.doing === 'fallen' };
       if (!this.sees(now, size)) { continue; }
@@ -88,7 +90,8 @@ export class ArenaStanding {
     const picture = letter && this.strips.of(letter.file);
     if (!picture) { return []; }
     const { size: [wide, tall], foot, unit, file } = letter;
-    return errands.filter(e => e.does === 'takes' && !e.within && !person.did(e) && this.sees(e.at, size, 4)).map(({ at }): Thing =>
+    return errands.filter(e => e.does === 'takes' && !e.within && !person.did(e) && this.sees(e.at, size,
+      4)).map(({ at }): Thing =>
       ({ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit, at, up: 0,
         wide: 0.3 }));
   }
