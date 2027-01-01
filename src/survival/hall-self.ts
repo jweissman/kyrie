@@ -69,7 +69,10 @@ export class HallSelf {
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
     this.changes(creature => { Advancement.learn(creature, spell); });
-    const not = this.pack.stands(spell, n);
+    // The charm in that socket may not be for this spell: then it goes back into the pack.
+    const { charm } = this.pack.sockets[n]!, first = this.pack.stands(spell, n);
+    if (first && charm) { this.pack.sets(charm); }
+    const not = first && this.pack.stands(spell, n);
     if (not) { throw new Error(not); }
     this.reads();
   }

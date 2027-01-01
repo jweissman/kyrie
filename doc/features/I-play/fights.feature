@@ -2196,7 +2196,7 @@ Feature: Fights that cost
       In the hall alone, a bite of a single point leaves no wound that bleeds; the rules of the game are as they were
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: most who stand are down in a minute and a quarter, none in a quarter of one, and the run is then over
+    Test: who only stands is down in a minute and a half, not in a quarter of one, and the run is then over
     Status: closed (31 Dec, loop-1231): src/survival/hall-run; the numbers are scripts/survival/hall-runs.ts's, a thousand to a hand.
       Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
       who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.
@@ -2394,13 +2394,22 @@ Feature: Fights that cost
       done: in a fight by turns nobody who burns sets light to another, since nobody there stands at a place to touch from; and whoever plays
       in the hall never catches, neither from a foe alight nor from their own fire
 
-  @OR-14346 @P1 @requirement
+  @OR-14346 @P1
   Scenario: A run in the hall rises from a kind first minute to a frenzy by the sixteenth level
-    Wanted: "more frantic -- way more juice (at least by level 16) … faster enemies, more danger" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
-    How: foes quicken with the run and come from more sides, some faster than whoever plays. Acceptance: by seeded runs, one who stands still at
-      the sixteenth level is down within seconds and one who moves well is not; the frames hold; the first minute is as kind as it was
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/hall-slope.test.ts
+    Test: it is seen where whoever runs will be, straight on or round; and in the first minute nobody looks
+    Sources: OR-14346 (the owner, 1 January): "more frantic -- way more juice (at least by level 16) … faster enemies, more danger" (asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
+    Spec: test/hall-slope.test.ts
+    Test: a club comes down where one who runs round comes to, and not where one is who has turned
+    Spec: test/hall-slope.test.ts
+    Test: wolves come each from a side of its own, and some rats go to where whoever runs will be
+    Spec: test/hall-slope.test.ts
+    Test: all quicken together as the run goes on, and after the first minute a few rats more than the rest
+    Spec: test/hall-slope-runs.test.ts
+    Test: who only runs in a ring is down by the fourth minute, and who looks and turns comes to the sixteenth level
+    Status: closed (1 Jan, hall-thirty-0101): src/survival/hall-going, hall-hunts, hall-bands, hall-tide, hall-levels. Over twenty-one seeds the hand that only
+      circles has its middle run end at the 206th second, at the twelfth level; before, at the 367th, at the twentieth. Of four who came to the sixteenth
+      level and then stood still, three were down in 6 to 13 seconds and one in 32. How the frames hold with so many kinds at once is OR-14344's
 
   @OR-14347 @P1
   Scenario: A blow throws whoever it strikes, and they strike what they are thrown at
@@ -2485,7 +2494,9 @@ Feature: Fights that cost
     Wanted: "It should go at least to 30" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
     How: the books' table ends at twenty and the hall stopped with it; after that the body stays and a mastery comes with each level.
       Acceptance: seeded runs reach thirty and a few are won; no offer past twenty is a bare number; no one thing alone reaches it
-    Status: open (1 Jan)
+    Status: open (1 Jan). In the hall (hall-thirty-0101; test/hall-levels.test.ts, test/small/masteries.test.ts): the thirty levels, foes past the twentieth
+      that answer what is leant on, a last crowd that wins the run, and three masteries. Not done: a mastery for each of the ten levels, which now have a
+      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured
     When: M22-beta, Game
 
   @OR-14367 @P1 @requirement

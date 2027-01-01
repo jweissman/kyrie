@@ -4,7 +4,7 @@ import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallLessons } from '../src/survival/hall-lessons';
-import { HallOffers } from '../src/survival/hall-offers';
+import { HallLevels } from '../src/survival/hall-levels';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt, SpellId, Standing } from '../src/survival/hall-types';
@@ -111,7 +111,7 @@ describe('a level of charms', () => {
     expect(offers).toMatchObject({ spells: [], charm: 'fork' });
     expect(offers.slots!.map(s => s.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
     for (const { says } of told) { expect(says.split(' ').length).toBeLessThanOrEqual(8); }
-    expect(own.next - run.fight.tick).toBe(HallOffers.apart);
+    expect(own.next - run.fight.tick).toBe(HallLevels.wait(run.level));
     run.on(floor.start, { takes: at });
     expect(run.pack.creature.state.charms).toEqual({ slots: { aura: 'fork' }, grafts: {} });
     run.on(floor.start);

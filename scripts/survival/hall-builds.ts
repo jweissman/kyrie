@@ -1,4 +1,5 @@
 import '../../src/boot/preload';
+import { availableParallelism } from 'node:os';
 import { HallClock } from '../../src/survival/hall-clock';
 import { HallDraws } from '../../src/survival/hall-draws';
 import type { Kept } from '../../src/survival/hall-kept';
@@ -15,13 +16,17 @@ import { HallHand, type Plays } from './hall-hand';
 // how a simple hand plays them; and which foes that way is weak to.
 interface Build { spells: Kept['spells']; charms: Kept['charms'] & object; plays: Plays; weak: FoeKind; primary?: SpellId }
 // How a build's run went, a number for each thing that two of them may differ in: seconds it lasted; how far off the
-// nearest foe was; squares gone in a minute; how many fell in one; and what part of the harm each thing did.
-interface Went { lasted: number; near: number; goes: number; fell: number; harm: Record<string, number>;
-  hurts: Record<string, number> }
+// nearest foe was; squares gone in a minute; what part of the time they stood still; how many fell in all; what part of
+// the harm each thing did, and whose the harm was that was done to them.
+interface Went { build: string; by: Plays; lasted: number; near: number; goes: number; still: number; fell: number;
+  harm: Record<string, number>; hurts: Record<string, number> }
 
 // Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
+// Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
+// of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
+// lines say which do.
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
     fire: { spells: ['burning_hands', 'flaming_sphere', 'fireball'], plays: 'minds', weak: 'archer', primary: 'burning_hands',
@@ -39,24 +44,26 @@ export class HallBuilds {
     return { ...kept, level: this.level, got: 0, spells: build.spells, charms: build.charms,
       primary: build.primary };
   }
-  private static plays(key: string, kept: Kept, plays: Plays, seconds: number): Went {
+  private static plays(key: string, kept: Kept, { build, by }: Pick<Went, 'build' | 'by'>, seconds: number): Went {
     const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));
     const ground = HallRoom.ground(room), run = new HallRun(key, ground, room), draws = new HallDraws(`${key}:hand`);
     run.resumes(kept);
-    const hand = new HallHand(plays, run, ground, kept.at), went: Went = { lasted: 0, near: 0, goes: 0, fell: 0,
-      harm: {}, hurts: {} };
+    const hand = new HallHand(by, run, ground, kept.at), went: Went = { build, by, lasted: 0, near: 0, goes: 0,
+      still: 0, fell: 0, harm: {}, hurts: {} };
     hand.home = kept.at;
     let was: Place = kept.at, ticks = 0;
     for (; ticks < seconds * HallClock.ticks && !run.over; ticks++) {
-      const { at, hand: does } = hand.next(() => draws.of('takes', run.level));
+      const { at, hand: does } = hand.next(() => draws.of('takes', run.level)), gone = HallSpace.far(was, at);
       this.tells(went, run.on(at, does));
-      went.goes += HallSpace.far(was, at);
-      went.near += Math.min(20, ...run.fight.foes.map(f => HallSpace.far(f.at, at)));
+      went.goes += gone;
+      went.still += gone < 0.02 ? 1 : 0;
+      let near = 20;
+      for (const f of run.fight.foes) { near = Math.min(near, HallSpace.far(f.at, at)); }
+      went.near += near;
       was = at;
     }
-    const minutes = ticks / HallClock.ticks / 60;
-    return { ...went, lasted: ticks / HallClock.ticks, near: went.near / ticks, goes: went.goes / minutes,
-      fell: run.fell / minutes };
+    return { ...went, lasted: ticks / HallClock.ticks, near: went.near / ticks, still: went.still / ticks,
+      goes: went.goes * 60 * HallClock.ticks / ticks, fell: run.fell };
   }
   private static tells(went: Went, all: readonly Receipt[]): void {
     for (const r of all) {
@@ -72,19 +79,50 @@ export class HallBuilds {
     return Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 4)
       .map(([k, n]) => `${k} ${Math.round(n / whole * 100)}%`).join(', ');
   }
-  static async start([runs = '4', seconds = '60']: readonly string[]): Promise<void> {
+  private static get names(): string[] { return Object.keys(this.all); }
+  // Every hand with every build, over so many runs, of which one of several programs plays its part.
+  private static async part(runs: number, seconds: number, [n, of]: readonly [number, number]): Promise<Went[]> {
     const late = await Bun.file(`${import.meta.dir}/hall-late.json`).json() as Kept;
-    for (const [name, { plays }] of Object.entries(this.all)) {
-      const kept = this.of(name, late);
-      for (const by of new Set<Plays>([plays, 'stands', 'circles'])) {
-        const all = Array.from({ length: Number(runs) }, (_, n) => this.plays(`${name}-${n}`, kept, by, Number(seconds)));
-        const [near, goes, fell] = (['near', 'goes', 'fell'] as const)
-          .map(of => (all.reduce((n, w) => n + w[of], 0) / all.length).toFixed(1));
-        console.log(`${name}, ${by}: lasted ${all.map(w => w.lasted.toFixed(0)).join(' ')}; nearest ${near}, goes ${
-          goes}, fell ${fell} a minute; harm by ${this.parts(all.map(w => w.harm))}; hurt by ${
-          this.parts(all.map(w => w.hurts))}`);
-      }
-    }
+    const all = this.names.flatMap(build => this.names.flatMap(whose => Array.from({ length: runs }, (_, i) =>
+      ({ build, by: this.all[whose as keyof typeof this.all].plays, key: `build-${i}` }))));
+    return all.filter((_, i) => i % of === n).map(({ key, ...one }) =>
+      this.plays(key, this.of(one.build, late), one, seconds));
+  }
+  private static async every(runs: string, seconds: string): Promise<Went[]> {
+    const of = Math.max(1, Math.min(12, availableParallelism() - 3));
+    const parts = Array.from({ length: of }, (_, n) => Bun.spawn(['bun', import.meta.path, runs, seconds, `${n}`, `${of}`],
+      { stdout: 'pipe', stderr: 'inherit' }));
+    return (await Promise.all(parts.map(p => new Response(p.stdout).json() as Promise<Went[]>))).flat();
+  }
+  private static middle(all: readonly Went[], of: 'lasted' | 'near' | 'goes' | 'still' | 'fell'): number {
+    return all.map(w => w[of]).sort((a, b) => a - b)[Math.floor(all.length / 2)]!;
+  }
+  // How much worse a hand has to do with another's things before it is said to: so much of what they do with their own.
+  private static readonly worse = 0.75;
+  // The runs of a build by the hand that is for it, or for another.
+  private static some(all: readonly Went[], build: string, whose: string): Went[] {
+    const { plays } = (this.all as Readonly<Record<string, Build>>)[whose]!;
+    return all.filter(w => w.build === build && w.by === plays);
+  }
+  private static says(those: readonly Went[], whose: string, seconds: string): string {
+    const { build, by } = those[0]!, is = this.middle.bind(this, those);
+    return `${build}, by the hand of ${whose} (${by}): lasted ${is('lasted').toFixed(0)} of ${seconds} s; felled ${
+      is('fell')}; nearest ${is('near').toFixed(1)}; goes ${is('goes').toFixed(0)} a minute; still ${
+      Math.round(is('still') * 100)}%; harm by ${this.parts(those.map(w => w.harm))}; hurt by ${
+      this.parts(those.map(w => w.hurts))}`;
+  }
+  private static tell(all: readonly Went[], seconds: string): string[] {
+    const { names } = this;
+    return [...names.flatMap(build => names.map(whose => this.says(this.some(all, build, whose), whose, seconds))),
+      ...names.flatMap(build => names.filter(whose => whose !== build).map(whose => {
+        const [own, other] = [build, whose].map(w => this.middle(this.some(all, build, w), 'fell')) as [number, number];
+        return `with what ${build} has, its own hand fells ${own} and the hand of ${whose} ${other}: ${
+          other < own * this.worse ? 'clearly worse' : 'NOT clearly worse'}`;
+      }))];
+  }
+  static async start([runs = '20', seconds = '20', n, of]: readonly string[]): Promise<void> {
+    console.log(n && of ? JSON.stringify(await this.part(Number(runs), Number(seconds), [Number(n), Number(of)]))
+      : this.tell(await this.every(runs, seconds), seconds).join('\n'));
   }
 }
 if (import.meta.main) { await HallBuilds.start(process.argv.slice(2)); }
