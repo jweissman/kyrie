@@ -51,8 +51,9 @@ export class TrustCensus {
     for (const r of PlayerFrame.of(session.campaign).rows) {
       const pays = (r.action.success ?? []).some(c => c.kind === 'increase' && c.call?.name === 'quantity'
         && /gold/.test(JSON.stringify(c.call.args)) && ['actor', 'party'].includes(c.call.args[0] ?? ''));
-      // (A sale is a trade of what the company has, never a reward: drawn plain by design.)
-      if (!pays || r.action.movement || /^sell/.test(r.action.schema ?? r.action.id)) { continue; }
+      // (A sale is a trade of what the company has, never a reward: drawn plain by design. So is a day worked for a
+      // day's wage, which whoever has a born crafter along is offered at every shop, every day: OR-14254.)
+      if (!pays || r.action.movement || /^(sell|work_trade)/.test(r.action.schema ?? r.action.id)) { continue; }
       const id = r.choice.id, drawn = this.tone(leaves[id], false);
       if (id in leaves && !drawn) { out.push(`reward: ${(r.choice as { name?: string }).name ?? id} drawn plain`); }
     }
