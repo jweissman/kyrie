@@ -4,7 +4,8 @@ import type { Point } from './effect-types';
 // no other lies within, until there is no more of it (OR-14180). By plain values, once for each outline.
 export class Triangles {
   static of(outline: readonly Point[]): Point[] {
-    const left = outline.filter((p, i) => { const q = outline[(i + 1) % outline.length]!; return p[0] !== q[0] || p[1] !== q[1]; });
+    const next = (i: number) => outline[(i + 1) % outline.length]!;
+    const left = outline.filter((p, i) => p[0] !== next(i)[0] || p[1] !== next(i)[1]);
     const round = Math.sign(left.reduce((n, p, i) => n + Triangles.turn([0, 0], p, left[(i + 1) % left.length]!), 0));
     const out: Point[] = [];
     while (left.length > 2) {

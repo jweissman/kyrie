@@ -7,8 +7,8 @@ import { FireLight } from './fire-light';
 import { GlCard, type Target } from './gl-card';
 import { shine } from './hall-shader';
 
-// Effects alone on a canvas of their own, over a floor of one colour: what the lookbook shows them on, drawn by the same
-// hands as an arena (OR-14142).
+// Effects alone on a canvas of their own, over a floor of one colour: what the lookbook shows them on, drawn by the
+// same hands as an arena (OR-14142).
 export class EffectStage {
   private static readonly sky = [1, 1, 1, 1];
   private readonly card: GlCard;

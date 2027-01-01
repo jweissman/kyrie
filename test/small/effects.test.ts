@@ -9,6 +9,7 @@ import { EffectMoments, moments } from '../../web/effects/moments';
 import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
 import { substances } from '../../web/effects/substances';
+import { Triangles } from '../../web/effects/triangles';
 
 // The language of effects (OR-14142, DR-688) and what stops their light (OR-14148, DR-690), without a canvas: what is
 // to be drawn is worked out as plain values from a key, a time and a view, and those are read here.
@@ -78,6 +79,19 @@ describe('What stands in the way of a light, or of an eye', () => {
     const [great] = EffectPlaces.of([{ name: 'g', kind: 'greatfire', at, wide: 0.98, high: 0.8, bright: 1.25, reach: 13.5 }]);
     expect(great).toMatchObject({ key: 'g', at, size: 0.98, substance: 'fire' });
     expect(EffectPlan.reaches(great!)).toBeGreaterThan(13.5);
+  });
+});
+
+describe('An outline in triangles', () => {
+  const size = (all: readonly Point[]) => all.reduce((n, p, i) => i % 3 ? n : n + Math.abs((all[i + 1]![0] - p[0])
+    * (all[i + 2]![1] - p[1]) - (all[i + 1]![1] - p[1]) * (all[i + 2]![0] - p[0])) / 2, 0);
+  it('is the whole of it and no more, whichever way it goes round and however it is cut into', () => {
+    const notched: Point[] = [[0, 0], [4, 0], [4, 4], [2, 1], [0, 4]];
+    for (const line of [notched, [...notched].reverse()]) {
+      const all = Triangles.of(line);
+      expect(all).toHaveLength(9);
+      expect(size(all)).toBeCloseTo(10);
+    }
   });
 });
 

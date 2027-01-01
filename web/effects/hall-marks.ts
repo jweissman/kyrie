@@ -5,7 +5,9 @@ import { mark } from './hall-shader';
 
 // A mark to be laid: its middle; half its width and its height, in points, and how far past that it is drawn; what its
 // shader is told of it; how far off it is; and whether only its upper half is there.
-interface Mark { at: Point; wide: number; tall: number; more: number; told: readonly number[]; deep: number; half?: boolean }
+interface Mark {
+  at: Point; wide: number; tall: number; more: number; told: readonly number[]; deep: number; half?: boolean;
+}
 // How rings are laid: how many of the canvas's points there are to one of the page's; how plainly; and how far off.
 interface Laid { points: number; faint?: (r: Ring) => number; deep: (y: number) => number }
 
