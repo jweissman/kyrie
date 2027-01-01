@@ -19,7 +19,7 @@ export class HallLedger {
     sky: { is: 'light laid on the floor' },
     built: { is: 'buildings about the floor' },
     people: { is: 'people and their shadows' },
-    net: { is: 'the net of light', gives: 0 },
+    net: { is: 'the net of light' },
     water: { is: 'water' },
     marks: { is: 'rings and blows' },
     things: { is: 'all that stands' },
@@ -30,7 +30,8 @@ export class HallLedger {
     birds: { is: 'birds in the air' },
   };
   // Those that give way where a screen does not keep up, the first to go first: what is missed the least for what it
-  // costs. The hand, the floor and its light, and whoever stands there never do.
+  // costs. The hand, the floor and its light, and whoever stands there never do; nor does the net of light in water,
+  // which went first, and takes a twentieth of a millisecond (the owner, 1 January: "Were the caustics too expensive").
   static readonly gives: readonly string[] = Object.entries(HallLedger.parts)
     .filter(([, p]) => p.gives !== undefined).sort(([, a], [, b]) => a.gives! - b.gives!).map(([name]) => name);
   // Whether a part has given way, so many of them having.
