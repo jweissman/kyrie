@@ -62,6 +62,14 @@ describe('a church lit by its windows', () => {
     }
     expect(wrong).toBe(0); expect(most).toBeGreaterThan(120);
   });
+  // A life waits for it as somebody comes in: what it costs is the glass that is drawn and the rays that are followed,
+  // each once, and no more than these however much is made of them.
+  it('is worked out from few points, at the size a plan is seen and near by', () => {
+    const at = (unit: number): { cuts: number; rays: number } => new PlanRelief(plan, unit).glass!.work;
+    const seen = at(24), near = at(68);
+    expect(seen.cuts).toBeLessThan(110_000); expect(seen.rays).toBeLessThan(40_000);
+    expect(near.cuts).toBeLessThan(700_000); expect(near.rays).toBeLessThan(90_000);
+  });
   it('tells where its light comes in, and lets none in by the walls in shade', () => {
     const windows = plan.shapes!.windows!, falls = PlanGlass.of(plan);
     expect(falls.map(f => [f.at, f.side])).toEqual(windows.filter(w => w.side > 1).map(w => [w.at, w.side]));

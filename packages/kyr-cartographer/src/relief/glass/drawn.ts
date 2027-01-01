@@ -31,17 +31,27 @@ export class Drawn {
     this.lit();
   }
   private lit(): void {
-    const { of, wide, rows, ids, rgb, cuts } = this, lead = Math.max(1, Math.round(0.0054 * wide / of.wide));
+    const { of, wide, rows, ids, rgb, cuts } = this, { lead, by } = this.leads();
     for (let j = 0, s = 0; j < rows; j++) {
       const y = (j + 0.5) / wide;
       for (let i = 0; i < wide; i++, s++) {
-        if (ids[s]! < 0 || Drawn.barred(y * of.wide) || this.edge(i, j, lead)) { continue; }
+        if (ids[s]! < 0 || Drawn.barred(y * of.wide)) { continue; }
+        const on = this.edge(i, j, lead) ? by.on : 1;
+        if (!on) { continue; }
         const cut = cuts.get(ids[s]!)!, x = (i + 0.5) / wide - 0.5;
         // It is darker by its leads, and lighter the nearer to the head of the window.
-        const much = Drawn.through(cut, x, y) * (this.edge(i, j, 3 * lead) ? 0.74 : 1) * (0.68 + 0.56 * j / rows);
+        const beside = this.edge(i, j, 3 * lead) ? by.beside : 1;
+        const much = Drawn.through(cut, x, y) * on * beside * (0.68 + 0.56 * j / rows);
         for (let k = 0; k < 3; k++) { rgb[s * 3 + k] = much * cut.light[k]!; }
       }
     }
+  }
+  // How many points wide a lead is, and how much light is left on it and beside it: none on a lead, unless a point is
+  // so broad that a lead takes only a part of it.
+  private leads(): { lead: number; by: { on: number; beside: number } } {
+    const points = 0.0054 * this.wide / this.of.wide;
+    return points >= 0.67 ? { lead: Math.round(points), by: { on: 0, beside: 0.74 } }
+      : { lead: 1, by: { on: 1 - points, beside: 1 - 0.26 * Math.min(1, points) } };
   }
   // Straight bars of iron hold it.
   private static barred(up: number): boolean { return Math.abs((up + 0.02) % 0.38 - 0.19) < 0.008; }
