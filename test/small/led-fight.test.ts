@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { AimMeanwhile } from '../../src/presentation/aim-meanwhile';
 import { DangerSense } from '../../src/presentation/danger-sense';
 import { Guarded } from '../../src/presentation/guarded';
 import { LedFight } from '../../src/presentation/led-fight';
@@ -89,6 +90,15 @@ describe('the fights the page leads into', () => {
     expect([gold(t), t.glance.continuance?.said]).toEqual([['Out to the green'],
       'What is left of the workings lies past more than the company can take as it stands: more hands, or more seasoning, '
         + 'first. Look for either at Holm.']);
+  }, 60000);
+  // Shut under the mill, Aud was told of a hand at the edge of the woods, and the one act there was had no row.
+  it('are given up for nobody only named, with no row toward them, and are for whatever is led or looked for', async () => {
+    const { t } = await at(adit('bear. Numbers 3', hob)), said = 'More hands first.', step = { choice: 'kell' };
+    const aim = { campaign: t.campaign, screen: t.screen, here: 't__adit' } as never;
+    const gives = (after: string, kind = 'frontier') => AimMeanwhile.elsewhere(aim, { told: { acts: [], continuance: {
+      kind: 'frontier', said } }, instead: { acts: [], continuance: { kind, said: `${said}${after}` } }, step } as never);
+    expect([gives(''), gives(' Hob, at the green, might come along.')]).toEqual([false, false]);
+    expect([gives(' Look for either at Holm.'), gives('', 'gilded')]).toEqual([true, true]);
   }, 60000);
   // "Your aim's way on is to to the last hall — risk the pressure plate — you go first, at a risk."
   it('are led at a risk in a sentence, whether the row is a way or a deed', () => {
