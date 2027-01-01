@@ -18,6 +18,11 @@ export class RefusalReasons {
     const fact = reasons.get(host)?.find(f => world.holds(Facts.key(ModuleWriter.call('knows', actor, f))));
     return fact && EntityIndex.of(world.module.entities).byId.get(fact)?.name;
   }
+  // Whether the one refusing has soured on the like of the company, so that the reason known is only what they have
+  // against it (OR-14240).
+  static soured(world: World, host: string, actor: string): boolean {
+    return world.relates('soured') && world.test(ModuleWriter.call('soured', host, actor));
+  }
   // One change's refusals, each given the facts it teaches.
   private static read(reasons: Map<string, string[]>, changes: readonly Change[], teaches?: string): void {
     const hosts = changes.flatMap(c => c.kind === 'assert' && c.call.name === 'refusesService' ? [c.call.args[0]!] : []);
