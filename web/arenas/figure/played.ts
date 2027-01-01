@@ -1,11 +1,12 @@
-import type { Body } from '../arena-painter';
+import type { Body, Loosing } from '../arena-painter';
 import { ArenaBlows } from '../arena-blows';
 import { ArenaWalk } from '../arena-walk';
+import { Bones } from './bones';
 import type { Carriage } from './carriage';
 import { Deeds } from './deeds';
 import { Halts } from './halts';
 import { Moves, type Move } from './moves';
-import type { Between, Poses } from './poses';
+import { type Between, Poses } from './poses';
 import type { Stance } from './stances';
 
 // How one kind of body holds itself at each moment of what it does (Body).
@@ -60,9 +61,9 @@ export class PersonPlayed implements Played {
   }
   // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so
   // much in the other, by the nearest moment of each.
-  private does({ gone, pace, swing = 0, cast = 0 }: Pick<Body, 'gone' | 'pace' | 'swing' | 'cast'>, stance: Stance,
-    seconds: number): Between {
-    const { poses } = this, { run, walk } = PersonPlayed.paces;
+  private does(body: Body, stance: Stance, seconds: number): Between {
+    const { gone, pace, swing = 0, cast = 0, looses } = body, { poses } = this, { run, walk } = PersonPlayed.paces;
+    if (looses && !swing && !cast && looses.since < Deeds.flung) { return this.flings(body, looses, stance, seconds); }
     const [deed, part] = swing ? ['strike', swing] as const : ['cast', cast] as const;
     if (part) {
       return pace < walk ? poses.once(deed, part, stance)
@@ -74,6 +75,13 @@ export class PersonPlayed implements Played {
     const walks = poses.at('walk', gone, stance);
     return pace < walk ? PersonPlayed.between(stands, walks, pace / walk)
       : PersonPlayed.between(walks, poses.at('run', gone, stance), (pace - walk) / (run - walk));
+  }
+  // An arm flung toward a place, while the rest of them stands or goes as it did.
+  private flings({ facing, gone, pace }: Body, { aim, since, was }: Loosing, stance: Stance, seconds: number): Between {
+    const { paces: { walk } } = PersonPlayed, move = pace < 0.15 ? 'stand' : pace < (walk + 1) / 2 ? 'walk' : 'run';
+    const part = move === 'stand' ? seconds / Moves.lasts.stand : gone, [now, one, two] = [0, 0.05, 0.09].map(late =>
+      Deeds.looses(Poses.of(stance, move, part - (move === 'stand' ? 0 : late)), aim - facing, { since, was }));
+    return this.poses.lives(Bones.of(now!, [one!, two!]));
   }
   private goes([stance, move]: readonly [Stance, Move], how: readonly ['strike' | 'cast', number, number]): Between {
     return this.poses.going(stance, move, how, PersonPlayed.takes[how[0]] / Moves.lasts[move]);

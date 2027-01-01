@@ -3,7 +3,10 @@ import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Happening, Harms, Receipt, SpellId } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
+import type { Loosing } from '../arena-painter';
 import type { ArenaGround } from '../arena-ground';
+import { Deeds } from '../figure/deeds';
+import type { Aloft } from './hall-arc';
 import { HallBalls } from './hall-balls';
 import { HallBlowsSeen } from './hall-blows-seen';
 import { HallBolts, type End } from './hall-bolts';
@@ -18,6 +21,7 @@ import type { HallRules, Heard } from './hall-rules';
 import { HallSparks } from './hall-sparks';
 import { HallSound } from './hall-sound';
 import { HallSpells } from './hall-spells';
+import { HallTaken } from './hall-taken';
 import { HandWalk } from './hand-walk';
 
 // What goes on in the plain hall, with nothing drawn and nothing known of who draws it (OR-13983): a mage whom the hand
@@ -37,7 +41,7 @@ export class HallPlay {
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
     yours: this.feel.gold.bind(this.feel) };
   readonly balls = new HallBalls();
-  readonly bolts = new HallBolts(this.where.bind(this));
+  readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
   done = { met: 0, fell: 0 };
@@ -56,7 +60,7 @@ export class HallPlay {
   // How long they have been striking, in milliseconds; nothing, where they are not.
   private struck = 0;
   // Their arm held out at what a spell goes to: which way, and how long since.
-  private readonly cast = { aim: 0, since: Infinity };
+  private readonly cast = { aim: 0, since: Infinity, was: 0 };
   private sees: Point = [0, 0];
   // For how long it is said what a thing does, once it has been picked up, in milliseconds.
   private static readonly told = 3500;
@@ -125,7 +129,7 @@ export class HallPlay {
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(ms);
     this.balls.on(ms);
-    for (const { ends, way } of bolts.on(ms)) { this.came(ends, way); }
+    for (const { ends, way, met } of bolts.on(ms, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
   }
@@ -134,8 +138,21 @@ export class HallPlay {
     const { cast: { since } } = this, { up, out, down } = HallPlay.arm;
     return Math.max(0, Math.min(1, since / up, (up + out + down - since) / down));
   }
+  // The same arm, by seconds, for whoever draws it in the round.
+  get looses(): Loosing | undefined {
+    const { cast: { aim, since, was } } = this;
+    return since / 1000 < Deeds.flung ? { aim, since: since / 1000, was } : undefined;
+  }
+  // Where the hand is that looses a bolt, over the floor and how high.
+  private get hand(): Aloft {
+    const { walk: { at: [x, y], facing }, cast: { aim, since, was } } = this, { tall } = ArenaFigure;
+    const [right, before, up] = Deeds.flinging(aim - facing, { since: since / 1000, was });
+    const [c, s] = [Math.cos(facing) * tall, Math.sin(facing) * tall];
+    return { at: [x + c * before - s * right, y + s * before + c * right], up: up * tall };
+  }
   // How far they are through a blow.
   get swing(): number { return this.struck / HallPlay.blow.long; }
+  private get given(): number { const { since, was } = this.cast; return Deeds.given({ since: since / 1000, was }); }
   get aim(): number { return this.cast.aim; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
   get warded(): boolean { return !!this.rules.you?.warded; }
@@ -203,24 +220,24 @@ export class HallPlay {
     const [dx, dy] = bolt.toward ?? (to ? [to[0] - at[0], to[1] - at[1]] : [Math.cos(facing), Math.sin(facing)]);
     const from = bolt.from === undefined ? undefined : this.where(bolt.from) ?? bolt.at;
     if (from) { this.bolts.looses(bolt, { at: from, up: 0.2, springs: bolt.to !== undefined }); return; }
-    Object.assign(cast, { aim: Math.atan2(dy, dx), since: 0 });
-    const [x, y] = ArenaFigure.hand(facing, cast.aim), up = 0.95;
-    this.bolts.looses(bolt, { at: [at[0] + x, at[1] + y + up], up });
+    // Those loosed together go off one arm, which is flung toward the first of them.
+    if (cast.since) { Object.assign(cast, { aim: Math.atan2(dy, dx), was: this.given, since: 0 }); }
+    this.bolts.looses(bolt, this.hand);
   }
   // One whom a blow has told on is seen to take it, the way that it went.
-  private met(harm: Harms, last = false): void {
+  private met(harm: Harms, last = false, on?: Aloft): void {
     const { who } = harm, you = who === HallNames.you, at = you ? this.walk.at : this.where(who);
     if (you) { this.hurts.lost(harm.harm, harm.with === HallNames.wound); }
     if (!at) { return; }
-    const dealt = this.blows.add(harm, at, last);
+    const dealt = this.blows.add(harm, at, last, on);
     if (you) { this.feel.hurt(dealt); } else { this.rats.struck(dealt); }
   }
   // What a bolt did is seen as it comes there; one that did no harm is seen to have come.
-  private came({ on, fell, harms = [], last = false }: End, way: Point): void {
+  private came({ on, fell, harms = [], last = false }: End, way: Point, met: Aloft): void {
     if (on !== undefined && !harms.length) {
       this.rats.struck({ who: on, way, hard: 0, share: 0, with: '', kills: false, last });
     }
-    for (const harm of harms) { this.met(harm, last); }
+    for (const harm of harms) { this.met(harm, last, met); }
     for (const id of fell) { this.rats.falls(id); this.done.fell++; }
     if (on !== undefined) { this.done.met++; }
   }
