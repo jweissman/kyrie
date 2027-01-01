@@ -55,6 +55,13 @@ export class Strangers {
     const all = [...known, ...strange ? [`${strange > 1 ? 'people' : this.word} breathing`] : []];
     return all.length > 1 ? [`${all.slice(0, -1).join(', ')} and ${all.at(-1)}`] : all;
   }
+  // Who and what is about, as the page's budget is given it: in the dark one line, of whoever is heard
+  // (Narrator.presence), told whatever the room where somebody not known is among them (SceneBudget.always, OR-14228).
+  static close(lines: readonly string[],
+    of: { dark?: unknown; people: readonly { name: string; companion?: boolean }[] }) {
+    const strange = !!of.dark && of.people.some(p => !p.companion && this.nameless(p.name));
+    return lines.map(text => strange ? { text, heard: true as const } : { text });
+  }
   private static person(race: string): boolean { return !!CharacterFacts.given.ancestries()[race]; }
   private static short(name: string): string { return name.split(', ')[0]!; }
   // The first thing the company knows that names someone, by the first word of what they are called, the article aside

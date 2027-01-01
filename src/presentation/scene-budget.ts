@@ -22,7 +22,8 @@ import { SpeechTurns } from './speech-turns';
 export type BudgetKind = 'lead' | 'standing' | 'life' | 'changed' | 'bearing' | 'over';
 // group: the paragraph a line is told in (several observations of one place run on as one paragraph); lines of one
 // group are told, and held, joined again as the paragraph they came from.
-export interface BudgetLine { text: string; kind: BudgetKind; group?: number }
+// heard: somebody the company does not know breathing close by in the dark (Strangers), told whatever the room is.
+export interface BudgetLine { text: string; kind: BudgetKind; group?: number; heard?: true }
 export interface Budgeted {
   // Told now, as paragraphs in the order the place tells them.
   told: { text: string; kind: BudgetKind }[];
@@ -54,7 +55,7 @@ export class SceneBudget {
     // Line index to how many of its sentences are told, from its start.
     const tally: Tally = { keep: new Map<number, number>(), counted: 0, budget };
     let always = 0;
-    for (const l of split.filter(x => x.kind === 'changed' || x.kind === 'bearing')) {
+    for (const l of split.filter(x => SceneBudget.always(x))) {
       tally.keep.set(l.i, l.sentences.length); always += l.sentences.length;
     }
     const lead = split.find(l => l.kind === 'lead') ?? split.find(l => l.kind === 'standing');
@@ -73,6 +74,10 @@ export class SceneBudget {
     return { told: told.map(({ text, kind }) => ({ text, kind })), held: held.map(h => h.text), counted: tally.counted,
       always };
   }
+  // What is told regardless: a clue, what changed, and somebody heard in the dark. An aim met on a stair in the dark
+  // had taken the page's sentences, and she who stood there was told nowhere; the next page then led back to "whoever
+  // you heard" (OR-14228).
+  private static always(l: BudgetLine): boolean { return l.kind === 'changed' || l.kind === 'bearing' || !!l.heard; }
   // A line joined to the one before it where both are of one paragraph, else a paragraph of its own.
   private static join<T extends { text: string; group?: number }>(list: T[], item: T) {
     const prior = list.at(-1);
@@ -104,14 +109,16 @@ export class SceneBudget {
   // brother's greeting and the dog's).
   static readonly heldable: ReadonlySet<string> = new Set(['telling', 'event', 'speech']);
   static typed(paragraphs: { parts: Part[] }[],
-    presence: string[], gone: string[], arrival: { text: string; kind: string; passed?: true }[] = []): Budgeted {
+    presence: readonly (string | Pick<BudgetLine, 'text' | 'heard'>)[], gone: string[],
+    arrival: { text: string; kind: string; passed?: true }[] = []): Budgeted {
     const lines: BudgetLine[] = [...paragraphs.flatMap((p, group) => p.parts.map((part, j): BudgetLine => ({
       text: part.text, group, kind: part.over ? 'over' : SceneBudget.bears(part) ? 'bearing'
         : group === 0 && j === 0 ? 'lead' : 'standing' }))),
-    ...gone.map((text): BudgetLine => ({ text, kind: 'changed' })), ...presence.map((text): BudgetLine => ({ text, kind: 'life' }))];
+    ...gone.map((text): BudgetLine => ({ text, kind: 'changed' })),
+    ...presence.map((l): BudgetLine => ({ ...typeof l === 'string' ? { text: l } : l, kind: 'life' }))];
     // What is told regardless (a clue, what changed) counts against the three; the place's own first sentence is told
     // whatever (the bell gone from its frame, four sentences, had made the landing seven).
-    const always = lines.filter(l => l.kind === 'bearing' || l.kind === 'changed')
+    const always = lines.filter(l => SceneBudget.always(l))
       .reduce((n, l) => n + SceneBudget.count(l.text), 0);
     const lead = lines.some(l => l.kind === 'lead') ? 1 : 0, told = SceneBudget.arrived(arrival, SceneBudget.sentences - lead - always);
     const spent = arrival.filter(l => !told.unsaid.includes(l.text)).reduce((n, l) => n + SceneBudget.count(l.text), 0);

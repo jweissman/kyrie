@@ -265,3 +265,23 @@ describe('an aim beyond the company in another country', () => {
     expect(t.glance.continuance?.said).toBe(AimAside.unfound);
   }, 30000);
 });
+describe('somebody only heard who might go along', () => {
+  // OR-14228: "Whoever you heard, at the stair under the fallen stones, is looking for work", and no page had said that
+  // anybody was heard: what was told of coming to the stair had taken the page's sentences.
+  it('says of somebody in the dark that they were heard, and leads back to them as no more than that', async () => {
+    const dark = country.replace('path between yard and mouth.', `path between yard and step. Initially Assert unlit(step).
+      Place step "the step under the stones" is room within barrow underground 1 down.
+      Passage foot "the foot of the step" is path between step and mouth.
+      Person nell "Nell" at step { Role "a soldier". Ancestry human. Calling warrior. Peaceable. }
+      Initially Assert willing(nell, party). Initially Set hire(nell) to 4.
+      Relation down(group). Rule under when at(party, step) and not down(party)
+        says "You let go of the last root. The two stones close overhead. The day is gone." { Assert down(party). }
+      Observe step_sound at step as sound when benighted(party) "Your boot stops at the lip of a ledge.".`);
+    const t = (await Tiny.start(dark, { party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }],
+      horizon: ['services', 'needs', 'inhabitants', 'bonds'] })).follow('delve');
+    await t.play('To the step under the stones');
+    expect(t.leaf.glanced!.presence).toEqual(['In the dark you can hear someone breathing close by.']);
+    await t.play('To the barrow\'s mouth');
+    expect(t.glance.continuance?.said).toEndWith(': ask whoever you heard, at the step under the stones, to go with you.');
+  }, 30000);
+});

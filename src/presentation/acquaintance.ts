@@ -15,6 +15,7 @@ import type { PlayerRevision } from './player-revision';
 import { SiteOutsides } from './site-outsides';
 import { SiteRest } from './site-rest';
 import { SiteScale } from './site-scale';
+import { Strangers } from './strangers';
 import { VisitedPlaces } from './visited-places';
 import { WayPast } from './way-past';
 
@@ -28,6 +29,9 @@ export class Acquaintance implements Acquainted {
   slight(band: string): boolean { return (DangerSense.there(this.campaign, band)?.danger ?? 'slight') === 'slight'; }
   where(who: string): string | undefined { return CompanyRecall.found(this.campaign, who); }
   met(who: string): boolean { return !!CompanyRecall.of(this.campaign).sawAt(who); }
+  knows(who: string): boolean {
+    return !Strangers.unmet({ campaign: this.campaign }, { id: who, name: CompanySenses.label(this.campaign, who) });
+  }
   told(who: string): boolean { return !!Knowing.toldAt(this.campaign, who); }
   held(): string | undefined { return AimAside.keeper(this.campaign, { place: { id: this.here } })?.room; }
   // The site the aim goes into, or stands in, gone into already, with nothing more of it open from here (SiteRest). A
