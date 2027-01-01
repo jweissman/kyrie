@@ -65,7 +65,7 @@ export class PointedAt {
   // A great tree, told by its trunk where it stands and by all of its crown where that is not seen through.
   private trees(): Pointed[] {
     const trees = this.plan.shapes?.trees ?? [], { unit } = PointedAt;
-    return Overhead.of(this.plan).map(({ of, crown }, i): Pointed => {
+    return Overhead.trees(this.plan).map(({ of, crown }, i): Pointed => {
       const { at: [x, y], trunk } = trees[i]!, half = trunk * TreeRoots.wide;
       const { on, wide, corner } = TreeRoots.of(trees[i]!).seen(unit);
       return { name: of, what: 'thing', kind: 'greattree', at: [x - half, y - half, 2 * half, 2 * half], high: 4,

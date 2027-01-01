@@ -3239,6 +3239,7 @@
     "test/borrowed-coat.test.ts": 5600,
     "test/figure-cloak.test.ts": 2300,
     "test/hall-hand.test.ts": 900,
-    "test/hall-browser.test.ts": 340
+    "test/hall-browser.test.ts": 340,
+    "test/great-arcade.test.ts": 3400
   }
 }

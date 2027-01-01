@@ -8,6 +8,7 @@ import { Lamplight } from './light';
 import type { Wet } from './marks';
 import type { Land } from './land';
 import type { Sheet } from './sheet';
+import { Turf } from './turf';
 import { Waters } from './waters';
 
 // laid: how it is laid, where not in flags; odd: whether it is the one or the other, of what is laid by turns.
@@ -34,6 +35,7 @@ export class FloorStone {
   static of(sheet: Sheet, lies: Brush, wet?: Readonly<Record<Wet, Field>>, land?: Land): Float32Array {
     const stone = new FloorStone(sheet);
     stone.laid(); land?.bare(stone.rgb);
+    Turf.lay(sheet, stone.rgb);
     if (sheet.plan.floor.includes('water')) { stone.water(); }
     for (const kind of ['water', 'lava', 'ice'] as const) {
       if (wet?.[kind].at.some(v => v > 0)) { Waters.of(sheet, stone.rgb, kind, wet[kind]); }

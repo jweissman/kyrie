@@ -189,7 +189,8 @@ export class Raised {
       if (under && !thing && !high[s]) { continue; }
       const out = sky ? sky.row[x]! : 0;
       for (let i = 0, p = x * 3; i < 3; i++, p++) {
-        wallLit[p] = Raised.eased((air[i]! + (night[i]! - air[i]!) * out) * rooms.wall[x]! + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
+        const about = (air[i]! + (night[i]! - air[i]!) * out) * rooms.wall[x]!;
+        wallLit[p] = Raised.eased(about + c[x]! * lamp[i]! + d[x]! * lantern[i]!);
       }
     }
     if (this.of.glass) { this.glazed(y, this.of.glass); }
@@ -310,7 +311,8 @@ export class Raised {
     // It is seen from without where no floor is before it.
     const without = !walls.pier?.[s] && (walls.before[s] || (!under && (open.at[s + wide] ?? 0) <= 0.5));
     const jewelled = panes?.jewelled(s), glass = panes !== undefined && !jewelled && (panes.side(s) ?? 3) !== 3;
-    const shut = (1 - 0.62 * (this.of.glass?.mask[x] ?? 0)) * (1 - 0.48 * (this.of.sky?.row[x] ?? 0));
+    const shut = (1 - 0.62 * (this.of.glass?.mask[x] ?? 0))
+      * (1 - 0.48 * (this.of.sky?.row[x] ?? 0));
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
     const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
     const rim = walls.pier?.[s] ? walls.rim!.at : undefined;

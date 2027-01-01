@@ -26,9 +26,15 @@ export class Arches {
     this.surface = new Surface(on, [l - half, t - half, Math.abs(u - x) + 2 * half, Math.abs(v - y) + 2 * half],
       this.top + parapet + 0.2);
   }
-  // Every one of them, as so many faces on a brush of their own.
-  static seen(spans: readonly StructureSpan[], on: Brush, stone: Colour): void {
-    for (const span of spans) { new Arches(on, span, stone).built(); }
+  // One of them by itself, as so many faces on a brush of its own; and of all the others what would hide it, which is
+  // what they rest on.
+  static seen(spans: readonly StructureSpan[], one: StructureSpan, on: Brush, stone: Colour): void {
+    for (const span of spans) {
+      const arch = new Arches(on, span, stone);
+      arch.piers();
+      if (span === one) { arch.stones(); }
+      arch.surface.finish();
+    }
   }
   // How much of each point of a floor lies in the shadow of any: eight to a square.
   static shadow({ plan: { shapes }, wide, tall, unit, from: { left, top } }: Sheet): Field | undefined {
@@ -40,7 +46,6 @@ export class Arches {
     }
     return on.canopy?.blurred(1, 1);
   }
-  private built(): void { this.piers(); this.stones(); this.surface.finish(); }
   private point([a, b, z]: At): Vertex {
     const { from: [x, y] } = this.of, [dx, dy] = this.way;
     return this.surface.point(x + a * dx - b * dy, y + a * dy + b * dx, z);
@@ -52,9 +57,23 @@ export class Arches {
   // Both sides of it, the top of it and what is under it, between two places along it, each from so low to so high.
   private length(c: Colour, [a, low, high]: At, [b, under, over]: At): void {
     const half = this.of.wide / 2;
-    for (const s of [-half, half]) { this.face(c, [a, s, low], [b, s, under], [b, s, over], [a, s, high]); }
+    for (const s of [-half, half]) { this.side(c, s, [a, low, high], [b, under, over]); }
     this.face(c, [a, -half, high], [b, -half, over], [b, half, over], [a, half, high]);
     this.face(ThingBrush.of3(c, 0.7), [a, -half, low], [b, -half, under], [b, half, under], [a, half, low]);
+  }
+  // One side of it: where there is much of that, it is seen to be laid in courses.
+  private side(c: Colour, s: number, [a, low, high]: At, [b, under, over]: At): void {
+    const tall = high - Math.max(low, under), rows = tall > 1 ? Math.round(tall / 0.38) : 1, gap = rows > 1 ? 0.02 : 0;
+    // The joints are dark, and nothing is seen through them.
+    if (gap) {
+      const back = s * 0.99;
+      this.face(ThingBrush.of3(c, 0.66), [a, back, low], [b, back, under], [b, back, over], [a, back, high]);
+    }
+    for (let i = 0; i < rows; i++) {
+      const [z, up] = [i / rows, (i + 1) / rows - gap * 1.5], own = gap ? this.tone(a * 5 + i, i, 0.3) : c;
+      this.face(own, [a + gap, s, low + (high - low) * z], [b, s, under + (over - under) * z],
+        [b, s, under + (over - under) * up], [a + gap, s, low + (high - low) * up]);
+    }
   }
   private tone(i: number, j = 0, much = 0.16): Colour {
     const { from: [x, y] } = this.of, own = Math.sin(i * 12.9 + j * 78.2 + x * 3.1 + y * 5.7) * 43758.5;
@@ -74,28 +93,58 @@ export class Arches {
   }
   private stones(): void {
     const { of: { wide, rise }, long, foot, top } = this, half = wide / 2, open = long / 2 - half;
-    for (const at of [0, long]) { this.length(this.tone(at), [at - half, foot, top], [at + half, foot, top]); }
+    const ends = Math.max(1, Math.round(wide / 1.6)), each = wide / ends;
+    for (const at of [0, long]) {
+      for (let i = 0; i < ends; i++) {
+        const from = at - half + i * each;
+        this.length(this.tone(at + i), [from, foot, top], [from + each, foot, top]);
+      }
+    }
     for (const at of [-half, long + half]) {
       this.face(this.stone, [at, -half, foot], [at, half, foot], [at, half, top], [at, -half, top]);
     }
     // Of a round so great that it goes through its foot on either hand and its crown.
     const great = (open * open + rise * rise) / (2 * rise), turn = Math.asin(Math.min(1, open / great));
     const n = Math.max(7, Math.round(great * 2 * turn / 0.55) | 1), deep = Math.min(0.42, top - foot - rise + 0.2);
-    const on = (i: number, far: number): readonly [number, number] => {
-      const t = -turn + 2 * turn * i / n;
-      return [long / 2 + far * Math.sin(t), foot + rise - great + far * Math.cos(t)];
-    };
     for (let i = 0; i < n; i++) {
-      const [a, b] = [on(i, great), on(i + 1, great)], far = great + deep;
-      const [e, f, c, d] = [on(i + 0.05, great), on(i + 0.95, great), on(i + 0.05, far), on(i + 0.95, far)];
-      const key = Math.abs(i - (n - 1) / 2) < 0.5, own = key ? ThingBrush.of3(this.stone, 1.5) : ThingBrush.of3(this.tone(i, 0, 0.2), 1.3);
-      for (const s of [-half - 0.04, half + 0.04]) {
-        this.face(own, [e[0], s, e[1]], [f[0], s, f[1]], [d[0], s, Math.min(top, d[1])], [c[0], s, Math.min(top, c[1])]);
-      }
-      this.length(ThingBrush.of3(this.tone(i, 1), 0.86), [a[0], a[1], top], [b[0], b[1], top]);
+      const at = [0, 1, 0.05, 0.95].map(by => -turn + 2 * turn * (i + by) / n) as [number, number, number, number];
+      this.cut(at, [great, deep], i * 2 + 1 === n ? 1.5 : 0);
     }
+    if (this.of.lit) { this.window(foot + rise + deep + 0.12); }
     this.topped();
     if (!this.of.parapet) { for (const at of [this.of.from, this.of.to]) { this.capped(at); } }
+  }
+  // One stone of the ring, its edges at such turns of it, and what is over that. key: how much paler it is than the
+  // rest, of the one at the crown.
+  private cut(at: readonly [number, number, number, number], [great, deep]: Point, key: number): void {
+    const { of: { wide, foot, rise }, long, top } = this, half = wide / 2 + 0.04;
+    const [[a, b], [c, d], [e, f], [g, h], [k, l], [m, n]] = ([[at[0], 0], [at[1], 0], [at[2], 0], [at[3], 0],
+      [at[3], deep], [at[2], deep]] as const).map(([t, out]): Point => [long / 2 + (great + out) * Math.sin(t),
+      Math.min(top, foot + rise - great + (great + out) * Math.cos(t))]) as [Point, Point, Point, Point, Point, Point];
+    const own = key ? ThingBrush.of3(this.stone, key) : ThingBrush.of3(this.tone(at[0] * 9, 0, 0.2), 1.3);
+    for (const s of [-half, half]) { this.face(own, [e, s, f], [g, s, h], [k, s, l], [m, s, n]); }
+    this.length(ThingBrush.of3(this.tone(at[0] * 9, 1), 0.86), [a, b, top], [c, d, top]);
+  }
+  // Three lights side by side over the crown, somebody being awake behind them: on the side that is seen.
+  private window(low: number): void {
+    const { of: { wide }, long, top, surface } = this, high = Math.max(0.5, top - low - 0.2);
+    const side = this.way[0] >= 0 ? wide / 2 : -wide / 2, out = Math.sign(side) * 0.05;
+    for (const [i, wider] of [-0.62, 0, 0.62].entries()) {
+      const [a, b, c] = [long / 2 + wider - 0.22, long / 2 + wider + 0.22, long / 2 + wider];
+      const up = high * (i === 1 ? 1 : 0.82), near = side + out;
+      this.face(ThingBrush.of3(this.stone, 1.35), [a - 0.09, near, low - 0.08], [b + 0.09, near, low - 0.08],
+        [b + 0.09, near, low + up * 0.72], [a - 0.09, near, low + up * 0.72]);
+      surface.glows = true;
+      const light: Colour = [255, 190 + 14 * (i % 2), 104], lit = near + out;
+      this.face(light, [a, lit, low], [b, lit, low], [b, lit, low + up * 0.66], [a, lit, low + up * 0.66]);
+      surface.triangle(light, this.point([a, lit, low + up * 0.66]), this.point([b, lit, low + up * 0.66]),
+        this.point([c, lit, low + up]));
+      surface.glows = false;
+      for (const z of [0.3, 0.6]) {
+        this.face([70, 48, 34], [a, lit + out, low + up * z], [b, lit + out, low + up * z],
+          [b, lit + out, low + up * z + 0.05], [a, lit + out, low + up * z + 0.05]);
+      }
+    }
   }
   // A square stone on each pier, whichever way the arches go from it.
   private capped([x, y]: Point): void {
@@ -115,7 +164,8 @@ export class Arches {
       const [a, b] = [-half + i * step + 0.03, -half + (i + 1) * step - 0.03];
       const z = top + 0.02, rows = Math.max(1, Math.round(wide / 1.5)), deep = wide / rows;
       for (let j = 0; j < rows; j++) {
-        const [near, off, own] = [-half + j * deep, j % 2 * step / 2, ThingBrush.of3(this.tone(i, 2 + j), parapet ? 0.8 : 1)];
+        const [near, off] = [-half + j * deep, j % 2 * step / 2];
+        const own = ThingBrush.of3(this.tone(i, 2 + j), parapet ? 0.8 : 1);
         const [c, d] = [Math.min(a + off, long + half - 0.1), Math.min(b + off, long + half)];
         this.face(own, [c, near, z], [d, near, z], [d, near + deep - 0.05, z], [c, near + deep - 0.05, z]);
       }
@@ -124,7 +174,9 @@ export class Arches {
       const high = top + parapet * (i % 2 ? 1 : 0.62);
       for (const s of [-1, 1]) {
         const [near, far] = [s * (half - 0.5), s * (half + 0.05)], c = this.tone(i, 3 + s);
-        for (const at of [near, far]) { this.face(c, [a, at, top - 0.2], [b, at, top - 0.2], [b, at, high], [a, at, high]); }
+        for (const at of [near, far]) {
+          this.face(c, [a, at, top - 0.2], [b, at, top - 0.2], [b, at, high], [a, at, high]);
+        }
         this.face(ThingBrush.of3(c, 1.1), [a, near, high], [b, near, high], [b, far, high], [a, far, high]);
         for (const at of [a, b]) { this.face(c, [at, near, top], [at, far, top], [at, far, high], [at, near, high]); }
       }
