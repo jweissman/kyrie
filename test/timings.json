@@ -3281,6 +3281,7 @@
     "test/figure-borne.test.ts": 600,
     "test/slabs.test.ts": 300,
     "test/rat-goes.test.ts": 400,
-    "test/hall-late.test.ts": 1200
+    "test/hall-late.test.ts": 1200,
+    "test/gate-town.test.ts": 2800
   }
 }

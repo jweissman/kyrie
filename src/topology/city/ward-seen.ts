@@ -8,9 +8,13 @@ export class WardSeen {
   // kinds: the arena that each of its floors is. own: the one that it is seen from.
   static of({ size, rooms, ways, storeys = [], masses = [] }: Structure, kinds: ReadonlyMap<number, string>,
     own: number): NonNullable<Laid['storeyed']> {
-    const [low, next] = storeys, under = rooms.filter(r => (r.floor ?? 0) === low!.floor).map(r => r.outline);
-    const ground = this.rects(size, under).map(([x, y, w, h], i) => ({ id: `ground_${i + 1}`, from: low!.up, to: next!.up,
-      outline: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as const, roof: 'flat' as const, stuff: 'stone' as const,
+    const [low, next] = storeys, under = [...rooms.filter(r => (r.floor ?? 0) === low!.floor).map(r => r.outline),
+      // And what stands on the lowest of them is not in the ground.
+      ...masses.filter(m => m.from <= low!.up && m.to > low!.up).map(m => m.outline)];
+    const ground = this.rects(size, under).map(([x, y, w, h], i) => ({ id: `ground_${i + 1}`, from: low!.up,
+      to: next!.up,
+      outline: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]] as const, roof: 'flat' as const,
+        stuff: 'stone' as const,
       ground: true as const }));
     const ups = new Map(storeys.map(s => [s.floor, s.up]));
     return { up: ups.get(own)!, masses: [...ground, ...masses], stairs: this.stairs({ rooms, ways }, ups),

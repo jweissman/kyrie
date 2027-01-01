@@ -66,11 +66,12 @@ export interface StructureSpan { from: Point; to: Point; wide: number; foot: num
 // inside it on any storey that it passes. from, to: how high it begins and where its eaves are, in squares over the
 // ground. along: which way its ridge goes, 0 across the page and 1 down it: by its longer side, where it is not said.
 // stuff: what its walls are made of; cover: and its roof. doors: where each is in its wall, and on which floor.
-// ground: it is the ground itself, cut down to a floor under it, with no window and no roof.
+// ground: it is the ground itself, cut down to a floor under it, with no window and no roof. blind: it is only a wall
+// or a pier, with no window, and its top is of what it is made of.
 export interface StructureMass { id: string; outline: readonly Point[]; from: number; to: number;
   roof: 'gable' | 'hip' | 'flat' | 'spire'; along?: 0 | 1; stuff: 'stone' | 'timber' | 'plaster' | 'brick';
   cover?: 'tile' | 'slate' | 'lead'; doors?: readonly { at: Point; floor: number }[];
-  ground?: true }
+  ground?: true; blind?: true }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
