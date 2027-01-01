@@ -56,7 +56,8 @@ const risen = (level: number): HallRun => {
   while (run.level < level) {
     run.got = run.needs;
     run.on(HallRoom.start, run.offers ? { takes: 0 } : {});
-    fighter.hp = fighter.maxHp;
+    // Nobody is there to fight meanwhile: it is the levels that are asked about.
+    [fighter.hp, run.fight.foes] = [fighter.maxHp, []];
   }
   return run;
 };
