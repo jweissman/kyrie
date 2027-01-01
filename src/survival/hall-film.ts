@@ -88,8 +88,8 @@ export class HallFilm {
       spell && !joined ? { [spell]: slot } : {});
   }
   // One of the things that are offered, as a film of itself. start: a place in the hall with nothing near.
-  static of({ spells, charm, slots = [], masteries, works, goes }: Offered, { level, grafts = {}, start }: { level: number;
-    grafts?: Record<string, CharmName[]>; start: Place },
+  static of({ spells, charm, slots = [], masteries, works, goes }: Offered,
+    { level, grafts = {}, start }: { level: number; grafts?: Record<string, CharmName[]>; start: Place },
     n: number): HallFilm | undefined {
     const subjects: Subject[] = masteries ? masteries.map(m => this.mastered(m))
       : charm ? slots.map(({ slot, spell }) => spell

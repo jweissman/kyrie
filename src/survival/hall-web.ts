@@ -52,7 +52,8 @@ export class HallWeb extends HallRested implements Stands {
     const { around, around: { player: { at: [x, y] }, ground } } = this, [dx, dy] = around.back();
     const { far, off, lasts, every } = HallWeb, out = far + off;
     const at = ground.stood([x + dx * out, y + dy * out], 0.3);
-    if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < this.least(HallWeb.least)) { return; }
+    const free = around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far);
+    if (free.length < this.least(HallWeb.least)) { return; }
     const web = { id: ++this.many, at, until: tick + lasts * HallClock.ticks, held: new Set<string>() };
     this.rests(tick, every);
     this.all.push(web);

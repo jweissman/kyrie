@@ -81,8 +81,8 @@ export class HallFireball extends HallRested implements Stands {
     }
     return best;
   }
-  // As near as it can burst and not reach whoever throws it, toward where that is on the most of them, for one who waits
-  // for no crowd.
+  // As near as it can burst and not reach whoever throws it, toward where that is on the most of them, for one who
+  // waits for no crowd.
   private short(): Place | undefined {
     const { around: { foes, player: { at, round }, ground }, far } = this, off = far + round + 0.1;
     const all = foes().filter(this.seen.bind(this)).map(f => f.at);
