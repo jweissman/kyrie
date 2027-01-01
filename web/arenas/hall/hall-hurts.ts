@@ -17,8 +17,9 @@ export class HallHurts {
   private static readonly speed = { comes: 70, goes: 320 } as const;
   lost(amount: number, wound: boolean): void {
     this.felt = HallHurts.holds;
-    // To one side and the other by turns, so that two at once can both be read.
-    this.all.push({ digits: [...String(amount)].map(Number), wound, since: 0, aside: this.many++ % 2 ? -0.55 : 0.55 });
+    // Over their head, to one side and the other by turns, so that two at once can both be read, and no nearer a wall
+    // beside them than they come themselves.
+    this.all.push({ digits: [...String(amount)].map(Number), wound, since: 0, aside: this.many++ % 2 ? -0.24 : 0.24 });
   }
   // bleeds: a wound keeps a little of it there.
   on(ms: number, bleeds = false): void {
@@ -30,5 +31,5 @@ export class HallHurts {
     this.all = this.all.filter(h => h.since < HallHurts.long);
   }
   // How high it is, soon up and then slower.
-  static up({ since }: Hurt): number { return 1.1 + this.high * (1 - (1 - since / this.long) ** 2); }
+  static up({ since }: Hurt): number { return 1.75 + this.high * (1 - (1 - since / this.long) ** 2); }
 }

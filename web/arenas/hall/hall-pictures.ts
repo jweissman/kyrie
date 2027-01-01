@@ -47,7 +47,7 @@ export class HallPictures {
   }
   // The ten digits in a row, of a blow and under it of a wound, each with a dark edge, and an empty place for the
   // shadow that none has.
-  static readonly digit = { size: [24, 32], unit: 52, foot: [12, 16], none: [240, 0, 24, 32] } as const;
+  static readonly digit = { size: [24, 40], unit: 52, foot: [12, 20], none: [240, 0, 24, 40] } as const;
   static digits(): HTMLCanvasElement {
     const [w, h] = this.digit.size;
     return this.canvas(w * 11, h * 2, on => {

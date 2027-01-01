@@ -47,9 +47,9 @@ export class HallPlay {
   // Another run, by its key.
   opens(key: string): void {
     this.rules.opens(key);
-    for (const those of [this.rats, this.sparks]) { those.clear(); }
+    for (const those of [this.rats, this.sparks, this.bolts]) { those.clear(); }
     this.walk = new HandWalk(this.ground, HallRoom.start);
-    [this.bolts.all, this.hurts.all, this.hurts.edge] = [[], [], 0];
+    [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
     this.sees = [0, 0];
     this.rest.left = 0;
@@ -88,7 +88,7 @@ export class HallPlay {
     rats.on(ms);
     sparks.on(ms, walk.at);
     this.hurts.on(ms, !!rules.you?.bleeds);
-    for (const { ends } of bolts.on(ms)) { this.came(ends); }
+    for (const { ends, way } of bolts.on(ms)) { this.came(ends, way); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
   }
@@ -127,6 +127,7 @@ export class HallPlay {
       if (r.kind === 'lands') { last = this.bolts.ends(r.bolt, { at: r.at, on: r.on, fell: [] }); }
       if (r.kind === 'stopped') { this.bolts.ends(r.bolt, { at: r.at, fell: [] }); }
       if (r.kind === 'swings') { last = undefined; }
+      if (!last && r.kind === 'rules' && r.event.type === 'damage') { this.met(r.event.target); }
       if (r.kind === 'falls' && last) { last.fell.push(r.who); } else { this.told(r); }
     }
     this.rats.told(rats);
@@ -150,7 +151,15 @@ export class HallPlay {
     const [x, y] = ArenaFigure.hand(facing, cast.aim), up = 0.95;
     this.bolts.looses(bolt, { at: [at[0] + x, at[1] + y + up], up });
   }
-  private came({ on, fell }: End): void {
+  // One who was met by a blow of their hand is struck at once, away from them.
+  private met(id: string): void {
+    const at = this.where(id), { at: [x, y] } = this.walk;
+    if (!at) { return; }
+    const [dx, dy] = [at[0] - x, at[1] - y], off = Math.hypot(dx, dy) || 1;
+    this.rats.struck(id, [dx / off, dy / off]);
+  }
+  private came({ on, fell }: End, way: Point): void {
+    if (on !== undefined) { this.rats.struck(on, way); }
     for (const id of fell) { this.rats.falls(id); this.done.fell++; }
     if (on !== undefined) { this.done.met++; }
   }

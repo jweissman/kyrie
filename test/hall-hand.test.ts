@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'bun:test';
 import type { Receipt, Standing } from '../src/survival/hall-types';
+import { HallMarks } from '../web/arenas/hall/hall-marks';
 import { HallPlay } from '../web/arenas/hall/hall-play';
+import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 import { HallRules } from '../web/arenas/hall/hall-rules';
 import type { Said, Told, Trod } from '../web/arenas/hall/hall-told';
@@ -164,5 +166,37 @@ describe('the hand in the plain hall', () => {
     worker.tells([{ kind: 'falls', who: 'rat-7', at: [5.2, 6], tick: 9 }]);
     play.on(frame, { asked: [] });
     expect([play.done.fell, play.rats.all.get(7)!.dead !== undefined]).toEqual([1, true]);
+  });
+});
+describe('a run in the hall as a painter is told of it', () => {
+  test('tells whoever draws it whether a rat runs or stands, and how far down one is that has fallen', () => {
+    const rats = new HallRats();
+    const told = (x: number): void => { rats.told(new Float32Array([7, x, 6])); rats.on(frame * 2); };
+    for (const x of [5, 5.1, 5.2]) { told(x); }
+    const rat = rats.all.get(7)!, seen = [HallRats.runs(rat), HallRats.down(rat)];
+    for (let i = 0; i < 6; i++) { told(5.2); }
+    seen.push(HallRats.runs(rat));
+    rats.falls('rat-7');
+    rats.on(100);
+    const falling = HallRats.down(rat);
+    rats.on(300);
+    expect([...seen, falling > 0 && falling < 1, HallRats.down(rat)]).toEqual([true, 0, false, true, 1]);
+  });
+  test('keeps where a bolt broke and how the rat it met was struck, for whoever draws effects', () => {
+    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')), [x, y] = start;
+    worker.says({ ready: Far.fresh });
+    const loosed = { kind: 'looses', bolt: 1, ability: 'magic missile', by: 'you', to: 'rat-7', at: start, tick: 1 };
+    worker.tells([loosed as Receipt], [7, x + 3, y]);
+    play.on(frame, { asked: [] });
+    const flies = HallMarks.bolt(play.bolts.all[0]!);
+    worker.tells([{ kind: 'lands', bolt: 1, on: 'rat-7', at: [x + 3, y], tick: 9 }], [7, x + 3, y]);
+    for (let i = 0; i < 20 && !play.bolts.broken.length; i++) { play.on(frame, { asked: [] }); }
+    const rat = play.rats.all.get(7)!, [burst, dust] = HallMarks.all(play, false);
+    expect([flies.shape, burst?.shape, dust?.substance]).toEqual(['dart', 'burst', 'dust']);
+    expect(rat.struck!.way[0]).toBeGreaterThan(0.9);
+    play.on(50, { asked: [] });
+    expect(HallMarks.hurt(rat)).toBeWithin(0.1, 0.9);
+    for (let i = 0; i < 40; i++) { play.on(frame, { asked: [] }); }
+    expect([HallMarks.all(play, false).length, HallMarks.hurt(rat)]).toEqual([0, 1]);
   });
 });
