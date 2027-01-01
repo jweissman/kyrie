@@ -32,16 +32,20 @@ stood=set()
 def turn(d):
   print("== turn",d.get("turn"),d.get("moment"),"| at",d.get("at"),"|",d.get("you"),*(["| purse",d["purse"]] if d.get("purse") is not None else []))
   if d.get("did"): print("  (you pressed: %s)"%d["did"])
-  # A row is drawn among the page's words with what stands beside it ("Should be won"): said once, by its number.
+  # What asks before it is done was pressed once, and is not done (OR-14269).
+  if d.get("asks"): print("  (not done yet: %s. The page says below what it would do: press it again to do it, or anything else to leave it)"%d["asks"])
+  # A row is drawn among the page's words with what stands beside it ("Should be won"): said once, by its number. The
+  # longest words first, and each line once: "Joyce Bywater: light a candle" is a row of its own, and no note of the row
+  # "Joyce Bywater" (OR-14269).
   lines=list(d.get("scene",{}).get("lines",[])); beside={}
-  for a in rows(d)[0]:
+  for a in sorted(rows(d)[0],key=lambda a: -len(a["label"])):
     at=next((i for i in reversed(range(len(lines))) if a["label"] and lines[i].startswith(a["label"])),None)
     if at is not None: beside[a["id"]]=lines.pop(at)[len(a["label"]):].strip(" ·")
   for x in lines: print("  =" if x in stood else "  >",x)
   stood.clear(); stood.update(lines)
   for k in d:
     # The runner's instruments (what an act changed, what still holds) are the measures', never the player's (CL-61).
-    if k not in ("turn","moment","scene","offer","purse","you","aim","aims","at","changed","kept","did"): print("  ["+k+"]",json.dumps(d[k],ensure_ascii=False)[:1500])
+    if k not in ("turn","moment","scene","offer","purse","you","aim","aims","at","changed","kept","did","asks"): print("  ["+k+"]",json.dumps(d[k],ensure_ascii=False)[:1500])
   free=[a["id"] for a in followed(d)]
   for a in d.get("aims",[]): print("  aim%s %s%s"%(" a%d"%(free.index(a["id"])+1) if a["id"] in free else "",a["text"]," (followed)" if a.get("followed") else ""))
   primary,rest=rows(d)

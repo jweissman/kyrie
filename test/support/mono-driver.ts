@@ -17,7 +17,8 @@ export interface MonoInspection {
   asked?: ChoiceShape[]; elsewhere?: { id: string; label: string }[];
   // The thing, or the riddle, asked in place of the four, where one is (Focus.asking).
   asking?: string;
-  combat?: { ours: boolean; outcome: string | null; actorName: string; foes: { name: string; hp: number }[] };
+  combat?: { ours: boolean; outcome: string | null; actorName: string;
+    foes: { name: string; hp: number }[]; allies?: MonoInspection['party'] };
   log: { title: string; lines: string[] }[]; party?: { name: string; hp: number }[]; pending: boolean; error: string;
   talk?: { kind: string; text: string }[];
   // At a place: what its glance leads with and rows, and which sheet draws each other choice (see Raised).
@@ -41,7 +42,8 @@ export class MonoDriver {
   presses = 0;
   // Whether this page's company has been given every surface (Rail.earn), once, before a book or the map is opened.
   private earned = false;
-  constructor(readonly page: Page, readonly pointer = false) {}
+  // heeds: a row that asks before it is done is left asking, for a player to read and press again (OR-14269).
+  constructor(readonly page: Page, readonly pointer = false, readonly heeds = false) {}
   inspect(): Promise<MonoInspection> {
     return this.page.evaluate(() =>
       (window as unknown as { kyrieMono: { inspect(): MonoInspection } }).kyrieMono.inspect());
@@ -356,9 +358,10 @@ export class MonoDriver {
     // lens had been put away and opened again at its first page, and More… seemed to do nothing (OR-14178).
     const own = !!state.combat || /^(lens|place|talk|trade):/.test(id);
     const drawn = `.intentions ${own ? '' : '[data-action="choice"]'}[data-choice="${id}"] >> visible=true >> nth=0`;
-    if ((!on || own) && await this.page.locator(drawn).count()) { return this.touched(drawn, id); }
-    // On another page of the place's question, or behind a row of one that asks (OR-14061).
-    const behind = state.elsewhere?.some(r => r.id === id) && await PlacePages.behind(this, id);
+    const here = !!await this.page.locator(drawn).count(); if ((!on || own) && here) { return this.touched(drawn, id); }
+    // On another page of the place's question, or behind a row of one that asks (OR-14061); never where it is drawn
+    // already, which turning the pages back had put away (the discs of a stone box: OR-14269).
+    const behind = !here && state.elsewhere?.some(r => r.id === id) && await PlacePages.behind(this, id);
     if (behind) { return this.touched(behind, id); }
     // Out of a thing asked in place of the four first, for an act it does not hold (OR-8669, OR-8924).
     if (state.asking && !await this.page.locator(`.intentions [data-choice="${id}"]`).count()) { await this.away(); }
@@ -383,9 +386,9 @@ export class MonoDriver {
       return 'fallback';
     }
   }
-  // A row clicked, and again where it asks before it is done (a fight that could be lost: Grave), as pick does.
+  // A row clicked, and again where it asks before it is done (a fight that could be lost: Grave), as pick does (heeds).
   private async touched(row: string, id: string): Promise<'page'> {
-    await this.click(row); if (await this.asks(row, id)) { await this.click(row); } return 'page';
+    await this.click(row); if (!this.heeds && await this.asks(row, id)) { await this.click(row); } return 'page';
   }
   // Whether the map is up: the map's view, or the map raised over the stage (its menu drawn).
   private async mapped(): Promise<boolean> {
@@ -436,7 +439,8 @@ export class MonoDriver {
       } else { await this.key('Escape'); return false; }
     }
     await this.settle();
-    await this.enter();
+    // A journey that asks first has not begun: the map is left up, where it asks.
+    if (!this.heeds || !(await this.inspect()).armed) { await this.enter(); }
     return true;
   }
   // Does a choice on show, found by a predicate; arrows bring the highlight to it, then Enter does it.
@@ -469,12 +473,12 @@ export class MonoDriver {
     const asked = index < 0 ? [...await this.within(), ...state.asked ?? []].find(test) : undefined;
     if (asked) {
       await this.pressAsked(asked.id);
-      if (await this.asks(`.intentions [data-choice="${asked.id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`,
+      if (!this.heeds && await this.asks(`.intentions [data-choice="${asked.id.replace(/["\\]/g, '\\$&')}"] >> visible=true >> nth=0`,
         asked.id)) { await this.pressAsked(asked.id); }
       return;
     }
     if (index < 0) { throw new Error(`No choice ${what}: ${state.choices.map(c => `${c.id} "${c.label}"`).join(' | ')}`); }
-    for (let again = 0; again < 2; again++) {
+    for (let again = 0; again < (this.heeds ? 1 : 2); again++) {
       if (this.pointer || !await this.keyed(state, index)) { await this.tap(index); }
       if ((await this.inspect()).armed !== state.choices[index]!.id) { return; }
     }

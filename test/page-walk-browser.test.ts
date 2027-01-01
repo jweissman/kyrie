@@ -4,10 +4,13 @@ import type { Page } from 'playwright-core';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { World } from 'kyr-lang';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 import { Rail } from './support/rail';
 import { MonoDriver } from './support/mono-driver';
+import { HostedPage } from './support/hosted-page';
+import { Tiny } from './support/tiny';
 import { Chests } from './support/chests';
 import { PageCensus } from './support/page-census';
 import { PageRunner } from '../scripts/cold-play/page-runner';
@@ -15,6 +18,7 @@ import { SetOut } from './support/set-out';
 
 interface Told {
   offer?: { primary: { id: string }[]; rest: { id: string; label: string }[] }; by?: string; error?: string;
+  asks?: string; scene?: { lines: string[] };
 }
 // The page cold play's driver works the controls a player has (GR-24; cold play 9 had stopped measuring the game at
 // T32, its driver pressing rows under a lens or a view it never opened). A short walk in Iscoed as Set out now draws
@@ -56,6 +60,33 @@ const outOfTheAdit = async (d: MonoDriver) => {
   }
   expect((await d.inspect()).place?.id).toBe('region__s1_green');
 };
+// The smallest room with a stone box whose three discs are one row of the things lens ("Turn the disc of the…"), turned
+// to in its turn (LensFocus.alike), and whose breaking asks before it is done (OR-14269).
+const disc = (of: string) => `
+  Action turn_${of} "Turn the disc of the ${of}" at stair {
+    Requires state(order, sealed). Time 1 minute. On success { Assert turned_${of}(). } Result "The disc of the ${of} turns." . }`;
+const stair = `
+  Place stair "the foot of the stair" is room.
+  Place gallery "the pipe gallery" is room.
+  Passage to_gallery "the way" is path between stair and gallery.
+  Place walk "the colonnade" is room.
+  Passage to_walk "the way" is path between stair and walk.
+  Place tank "the cistern" is room.
+  Passage to_tank "the way" is path between stair and tank.
+  Company party "You" of 1 at stair.
+  Person nicol "Nicol Pike" at stair { Role "a warden". Ancestry human. Peaceable. }
+  ${['cup', 'reed', 'shell'].map(d => `Relation turned_${d}().`).join(' ')}
+  Thing order "the stone box" at stair {
+    State sealed "The lid of the box is shut, with three discs on it.".
+    State open "The box is broken open.".
+  }
+  Action listen "Put an ear to the stone box" at stair { Requires state(order, sealed). Time 1 minute. Result "Nothing stirs in it.". }
+  Action break_box "Break the stone box open" at stair {
+    Grave "It breaks what is inside.".
+    Requires state(order, sealed). Time 1 hour.
+    On success { Retract state(order, sealed). Assert state(order, open). } Result "The lid gives.".
+  }${['cup', 'reed', 'shell'].map(disc).join('')}
+  Goal false.`;
 describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>;
   beforeAll(async () => {
@@ -111,6 +142,39 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the page cold play\'s driver', () =
       expect(pressed).toEqual([lid('pine'), lid('elm'), lid('ash')]);
     } finally { await page.close(); }
   }, 30000);
+  // OR-14269, all three: a player was told "No choice" of a disc two rows down, and of the same disc on the page before
+  // them; and told only once the box was broken that breaking it breaks what is inside, which the page says first.
+  const atTheBox = async () => {
+    const t = await Tiny.start(stair, { earned: true }), page = await HostedPage.open(browser, site, t);
+    const runner = new PageRunner(page, PageRunner.driver(page));
+    await runner.said();
+    return { page, move: async (act: string) => await runner.move(JSON.stringify({ act })) as Told,
+      turned: () => ['cup', 'reed', 'shell'].filter(d =>
+        t.world.holds(World.key({ kind: 'call', name: `t__turned_${d}`, args: [] }))),
+      box: () => t.world.one('state', 't__order') };
+  };
+  const discs = (of: string) => `t__order/0:Turn the disc of the ${of}`;
+  it('turns a disc folded in a box a lens away, and one drawn on the page, as a click does', async () => {
+    const { page, move, turned } = await atTheBox();
+    const folded = await move(discs('reed'));
+    expect([folded.error, folded.by, turned()]).toEqual([undefined, undefined, ['reed']]);
+    expect(folded.offer!.primary.map(r => r.id)).toContain(discs('cup'));
+    const drawn = await move(discs('cup'));
+    expect([drawn.error, drawn.by, turned()]).toEqual([undefined, undefined, ['cup', 'reed']]);
+    await page.click(`.intentions [data-choice="${discs('shell')}"]`);
+    await new MonoDriver(page).settle();
+    expect(turned()).toEqual(['cup', 'reed', 'shell']);
+    await page.close();
+  }, 60000);
+  it('breaks the box at the player\'s second press, and says at the first what that breaks', async () => {
+    const { page, move, box } = await atTheBox(), breaks = 't__order/0:Break the stone box open';
+    const asked = await move(breaks);
+    expect([asked.error, asked.asks, box()]).toEqual([undefined, 'Break the stone box open', 't__sealed']);
+    expect(asked.scene!.lines.join(' ')).toContain('It breaks what is inside.');
+    const done = await move(breaks);
+    expect([done.error, done.asks, box()]).toEqual([undefined, undefined, 't__open']);
+    await page.close();
+  }, 60000);
   it('follows an aim, searches and walks the town, by a player\'s controls', async () => {
     const { page, errors, driver: d } = await MonoBrowser.page(browser, { width: 1280, height: 800 },
       { site, pointer: false, query: '?world=iscoed&origin=drove' });

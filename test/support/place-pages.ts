@@ -1,4 +1,5 @@
 import type { Page } from 'playwright-core';
+import { LensFocus } from '../../src/frame/lens-focus';
 import { Rail } from './rail';
 
 // The place at rest is one menu (OR-1490): its four, and with every lens out (OR-8629) nothing turned on from them
@@ -9,7 +10,8 @@ import { Rail } from './rail';
 // lens; true once the selector has something on it, false where none holds it.
 interface Asking {
   page: Page; settle(): Promise<unknown>;
-  inspect(): Promise<{ asked?: { id: string; drawnAs?: string; command?: string }[]; asking?: string }>;
+  inspect(): Promise<{ asked?: { id: string; drawnAs?: string; command?: string }[]; asking?: string;
+    elsewhere?: { id: string; label: string }[] }>;
 }
 export class PlacePages {
   static readonly more = '[data-choice="place:more"]';
@@ -102,19 +104,31 @@ export class PlacePages {
     return PlacePages.inLens(by, id);
   }
   // Where the rest is a lens away, on its pages: the row itself, the one act that stands there for a thing's look, or
-  // what the thing's own row there turns to (its acts, a page at a time).
+  // what the thing's own row there turns to (its acts, a page at a time, and a run of them alike, which is one row of
+  // them that is turned to in its turn: the three discs of a stone box, OR-14269).
   private static async inLens(by: Asking, id: string): Promise<string | undefined> {
     const { page } = by, settle = () => by.settle(), thing = id.replace(/#look$|\/.*$/, '');
     const drawn = id.endsWith('#look') ? `:is([data-choice="${id}"], [data-choice^="${thing}/"])` : `[data-choice="${id}"]`;
     const row = `.intentions ${drawn} >> visible=true`, opener = `.intentions [data-choice$="focus:thing:${thing}"]`;
+    const label = (await by.inspect()).elsewhere?.find(r => r.id === id)?.label ?? '';
     const more = page.locator('[data-action="lens-page"]');
     const has = async (s: string) => await page.locator(s).count() === 1;
     if (!await PlacePages.lensed(page, `.intentions ${drawn}, ${opener}`, settle)) { return undefined; }
     if (!await has(row) && await has(opener)) { await page.click(opener); await settle(); }
-    for (let n = 0; n < PlacePages.most && !await has(row) && await more.count(); n++) {
-      await more.click(); await settle();
+    for (let n = 0; n < PlacePages.most && !await has(row); n++) {
+      const run = await PlacePages.run(page, thing, label);
+      if (run) { await run.click(); } else if (await more.count()) { await more.click(); } else { break; }
+      await settle();
     }
     return await has(row) ? row : undefined;
+  }
+  // The row drawn that turns to a thing's acts alike, where the act of this label is one of them (LensFocus.alike: the
+  // stem after the thing's own key; an act elsewhere is called by its thing first, "The stone box: turn the disc…").
+  private static async run(page: Page, thing: string, label: string) {
+    const rows = page.locator(`.intentions [data-choice*="focus:thing:${thing}|"] >> visible=true`);
+    const stems = await rows.evaluateAll(es => es.map(e => (e as HTMLElement).dataset.choice!.split('|').at(-1)!));
+    const at = stems.findIndex(s => LensFocus.stem(label).toLowerCase().endsWith(s.toLowerCase()));
+    return at < 0 ? undefined : rows.nth(at);
   }
   // Whether a page past the four has a thing's acts as rows and not its look (Gathering: each where there is room,
   // OR-11130), turned to and left up: the fallen prop's, once the turn to the rest had its row's place (OR-13763).

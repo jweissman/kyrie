@@ -3,12 +3,12 @@
 // read the painted page alone, asking for it by its address whatever it was given, so no round had read the default
 // client. Asked for the Spectrum (?client=spec or ?render=spectrum), this reads it as a player meets it: from the
 // title, every page's words as drawn (.zx) and its rows (.zx-row), each by its row's id and words, its bar's colour
-// named as a player sees it; a row taken by a click (held past its hold where the engine says hold; pressed again where
-// it is armed, as the painted runner presses a grave act twice). A page the Spectrum leaves to the painted page (the
-// world map) is read and played by the painted runner's own ways.
+// named as a player sees it; a row taken by a click (held past its hold where the engine says hold), and once: one that
+// asks before it is done says so on the next turn, and is the player's to press again (OR-14269). A page
+// the Spectrum leaves to the painted page (the world map) is read and played by the painted runner's own ways.
 import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
-import { MonoDriver } from '../../test/support/mono-driver';
+import { MonoDriver, type MonoInspection } from '../../test/support/mono-driver';
 import { PageRunner } from './page-runner';
 
 interface ZxRead { text: string; rows: { id: string; label: string; aspects?: string[] }[]; template: string | null }
@@ -44,11 +44,12 @@ export class SpectrumRunner extends PageRunner {
     const r = await this.read();
     const s = await this.page.evaluate(() => (window as unknown as { kyrieMono?: { inspect(): {
       mode?: string; place?: { name?: string; id: string }; aims?: { id: string; text: string; followed?: boolean }[];
-      party?: { name: string; hp: number }[]; combat?: { ours: unknown; foes: unknown; outcome: unknown } } } })
+      party?: { name: string; hp: number }[]; armed?: string;
+      combat?: MonoInspection['combat'] } } })
       .kyrieMono?.inspect()).catch(() => undefined);
     return { turn: this.turn, moment: s?.mode ?? r.template, template: r.template, at: s?.place?.name ?? s?.place?.id,
       scene: { lines: PageRunner.lines(r.text) }, offer: { primary: r.rows, rest: [] },
-      ...s?.party ? { you: s.party.map(m => `${m.name} ${m.hp} HP`).join(', ') } : {},
+      ...PageRunner.you(s), ...PageRunner.asks(s, new Map(r.rows.map(x => [x.id, x.label]))),
       aims: (s?.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {} })) };
   }
   override async move(line: string): Promise<Record<string, unknown>> {
@@ -65,16 +66,13 @@ export class SpectrumRunner extends PageRunner {
     this.turn++;
     return this.said();
   }
-  // A row taken as a pointer takes it: clicked, held past its hold where it is held, and again where it stands armed.
+  // A row taken as a pointer takes it: clicked, held past its hold where it is held.
   private async take(id: string): Promise<boolean> {
     const at = this.page.locator(`.zx-row[data-row="${id.replace(/"/g, '\\"')}"] >> visible=true`).first();
     if (!await at.count()) { return false; }
-    for (let again = 0; again < 2; again++) {
-      const held = await at.getAttribute('data-press').catch(() => null) === 'hold';
-      await at.click(held ? { delay: await MonoDriver.holds(at) } : {});
-      await this.quiet();
-      if (!await at.count() || !await at.evaluate(e => e.classList.contains('armed')).catch(() => false)) { return true; }
-    }
+    const held = await at.getAttribute('data-press').catch(() => null) === 'hold';
+    await at.click(held ? { delay: await MonoDriver.holds(at) } : {});
+    await this.quiet();
     return true;
   }
   private static emit(o: Record<string, unknown>, errors: string[]): void {
@@ -90,7 +88,7 @@ export class SpectrumRunner extends PageRunner {
     await page.goto(`${url}${query}`);
     // The boot's screen, lit and gone by its own time; then the title's rows.
     await page.waitForSelector('.zx .zx-row', { timeout: 180000 });
-    const r = new SpectrumRunner(page, new MonoDriver(page));
+    const r = new SpectrumRunner(page, PageRunner.driver(page));
     SpectrumRunner.emit(await r.said(), errors);
     for await (const line of createInterface({ input: process.stdin })) {
       if (line.trim()) { SpectrumRunner.emit(await r.move(line), errors); }
