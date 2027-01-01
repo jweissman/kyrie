@@ -69,9 +69,9 @@ export class PackPage {
     const does = this.ghost ? 'Let it go' : 'Press it again', would = of.would[off] ?? {};
     const instead = this.thing(off)?.name, now = this.told!.numbers.filter(n => would[n.id]);
     const changes = now.map(n => `${n.label} ${n.value} → ${would[n.id]}`);
-    const into = this.ghost ? ' in the pack' : '';
-    this.say(PackDrawn.says(of, this.worn(of.id) ? `${does}${into} to take it off.`
-      : `${does} to put it on${instead ? ` in place of the ${instead}` : ''}.`, changes));
+    const into = this.ghost ? ' in the pack' : '', [on, out] = of.at ? ['in', 'out'] : ['on', 'off'];
+    this.say(PackDrawn.says(of, this.worn(of.id) ? `${does}${into} to take it ${out}.`
+      : `${does} to put it ${on}${instead ? ` in place of the ${instead}` : ''}.`, changes));
     PackDrawn.would(this.root, would);
   }
   private down(e: PointerEvent): void {
@@ -106,12 +106,16 @@ export class PackPage {
     this.held = id;
     this.root.querySelector(`[data-thing="${id}"]`)?.setAttribute('data-held', '');
     this.root.toggleAttribute('data-holds', true);
-    if (worn) { this.root.querySelector('.pack-kept')?.setAttribute('data-fits', ''); } else if (!of.not) {
-      for (const cell of this.fits(of)) { cell.setAttribute('data-fits', ''); }
-    }
+    if (worn && !of.not) { this.root.querySelector('.pack-kept')?.setAttribute('data-fits', ''); }
+    if (!of.not && (!worn || of.at)) { for (const cell of this.fits(of)) { cell.setAttribute('data-fits', ''); } }
     this.tells(of);
   }
   private fits(of: PackThing): HTMLElement[] {
+    const { at } = of;
+    if (at) {
+      return [...this.root.querySelectorAll<HTMLElement>('[data-cell]')]
+        .filter(el => at[el.dataset.cell!] && !at[el.dataset.cell!]!.not && el.dataset.thing !== of.id);
+    }
     return [...this.root.querySelectorAll<HTMLElement>(`[data-cell][data-slot="${of.slot}"]`)]
       .filter(el => !el.dataset.thing || of.off.includes(el.dataset.thing));
   }
@@ -119,8 +123,11 @@ export class PackPage {
   private aims(cell?: HTMLElement): void {
     const of = this.thing(this.held);
     for (const el of this.root.querySelectorAll('[data-aimed]')) { el.removeAttribute('data-aimed'); }
+    const place = of?.at?.[cell?.dataset.cell ?? ''];
+    if (of && place?.not) { this.say(PackDrawn.says({ ...of, not: place.not }, '', [])); return; }
     if (!of || !cell?.hasAttribute('data-fits')) { return; }
     cell.setAttribute('data-aimed', '');
+    if (place) { this.say(PackDrawn.says(of, place.does!, [])); return; }
     this.tells(of, cell.dataset.thing ?? '');
   }
   private up(e: PointerEvent): void {
@@ -131,9 +138,14 @@ export class PackPage {
   private puts(on: Element | null): void {
     const { held } = this, cell = PackPage.on(on, '[data-cell]'), into = PackPage.on(on, '.pack-kept');
     if (held && cell?.hasAttribute('data-fits')) {
-      const off = cell.dataset.thing;
-      this.asks({ wears: held, ...off && { off } });
-    } else if (held && into?.hasAttribute('data-fits')) { this.asks({ doffs: held }); } else { this.lets(); }
+      const off = cell.dataset.thing, at = this.thing(held)?.at && cell.dataset.cell;
+      this.asks({ wears: held, ...at ? { at } : off && { off } });
+    } else if (held && into?.hasAttribute('data-fits')) { this.asks({ doffs: held }); } else {
+      // Why it cannot go there stays said.
+      const not = this.thing(held)?.at?.[cell?.dataset.cell ?? '']?.not;
+      this.lets();
+      if (not) { this.say([PackDrawn.line(not)]); }
+    }
   }
   // What follows the hand stays where it was let go until the engine has answered.
   private asks(asked: PackAsked): void { this.held = undefined; this.ask(asked); }
@@ -142,6 +154,7 @@ export class PackPage {
     const { held } = this, on = PackPage.on(e, '[data-nav]'), id = on?.dataset.thing;
     if (held && on?.hasAttribute('data-fits')) { this.puts(on); return; }
     if (held && id === held) { this.again(held); return; }
+    if (held && this.thing(held)?.at?.[on?.dataset.cell ?? '']) { this.puts(on!); return; }
     if (!id) { if (held) { this.puts(e.target as Element); } return; }
     this.lifts(id);
     // By a key, the hand goes to where it would be put: an empty place before a full one.
