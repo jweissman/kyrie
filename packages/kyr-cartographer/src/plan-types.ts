@@ -39,9 +39,11 @@ export interface AskedPlace {
 }
 export type Degree = 0 | 1 | 2 | 3;
 export interface AskedWay { id: string; a: string; b: string; kind: WayKind; shut?: Shut; later?: number }
-// A way off the plan: up or down, or out by a passage.
+// A way off the plan: up or down, or out by a passage. side: which wall of its room it goes through, and size: how many
+// squares broad it is and how long, where a stair is the other end of one that is there already.
 export interface AskedLeaving {
   id: string; from: string; goes: 'up' | 'down' | 'out'; by: 'stair' | 'ladder' | 'passage'; later?: number;
+  side?: Side; size?: Point;
 }
 export interface PlanAsked {
   // Whatever stays the same of it for ever: the same seed draws the same plan.
@@ -80,6 +82,8 @@ export interface PlanLeaving {
   // Why nobody can go by it now.
   shut?: Shut;
   dark?: true;
+  // Of a stair down: something burns at its foot, and its last steps are seen by that.
+  lit?: true;
   // Of a building told as a record: where it goes through the wall, and what hangs there.
   door?: PlanDoor['kind']; mouth?: readonly (readonly Point[])[];
 }

@@ -43,7 +43,7 @@ export class WayEnds {
     const { taken } = this;
     return this.asked.leaving.filter(l => (l.later ?? 0) === later).map(l => {
       const number = this.laid.rooms.findIndex(r => r.id === l.from) + 1, room = this.laid.rooms[number - 1]!;
-      const sizes = l.by === 'ladder' ? [] : l.goes === 'out' ? [[1, 3], [1, 2]] : [[2, 3], [2, 2], [1, 3], [1, 2]];
+      const sizes = l.size ? [l.size] : l.by === 'ladder' ? [] : l.goes === 'out' ? [[1, 3], [1, 2]] : [[2, 3], [2, 2], [1, 3], [1, 2]];
       // Beside no other door where that can be had, if it is only by a hole in the floor.
       const mouth = this.mouth(l, number, sizes as [number, number][], true)
         ?? (l.goes === 'out' ? this.mouth(l, number, [[1, 3], [1, 2]], false) : undefined) ?? this.hole(l, room, taken);
@@ -56,8 +56,9 @@ export class WayEnds {
   }
   // Cut into the rock from the room's wall, so many squares wide and deep, where nothing else is.
   private mouth(l: AskedLeaving, number: number, sizes: readonly [number, number][], free: boolean): Mouth | undefined {
+    const sides = l.side === undefined ? Ground.sides : [l.side];
     for (const [wide, deep] of sizes) {
-      const all = this.laid.rooms[number - 1]!.squares.flatMap(square => Ground.sides.flatMap(side => {
+      const all = this.laid.rooms[number - 1]!.squares.flatMap(square => sides.flatMap(side => {
         const mouth = this.cut(square, side, [wide, deep]);
         return mouth && this.clear(mouth, number, free) ? [mouth] : [];
       }));

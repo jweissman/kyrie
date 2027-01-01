@@ -191,7 +191,7 @@ export class ArenaDraft {
   // before it, with their back to it.
   stair([x, y, w, h]: Box, side: Side, room = this.rooms[0]!.id): this {
     const [dx, dy] = ArenaDraft.toward[side], [cx, cy] = [x + w / 2, y + h / 2];
-    this.ways.push({ id: 'stair', name: 'the stair down', a: room, kind: 'steps', down: side,
+    this.ways.push({ id: 'stair', name: 'the stair down', a: room, kind: 'steps', down: side, lit: true,
       mouth: [ArenaDraft.box(x, y, w, h)] });
     this.spawns.push({ id: 'stair', at: [cx - dx * (w / 2 + 1.2), cy - dy * (h / 2 + 1.2)],
       facing: (side + 2) % 4 as Side,

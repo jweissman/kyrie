@@ -1,17 +1,19 @@
-import type { Point, PropPatterns } from 'kyr-cartographer';
+import type { Box, Point, PropPatterns, Side } from 'kyr-cartographer';
 import { ArenaDraft } from './arena-draft';
 import type { Arena } from './arena-types';
 import { ArenaWings } from './arena-wings';
 import { KingsChapel } from './kings-chapel';
 import { Walling, type Recess } from './walling';
 
-type Box = readonly [x: number, y: number, w: number, h: number];
-
 // Three great floors side by side in one ring of pillars, open to one another down the middle, so that whoever stands
 // at the one end sees to the other, past the tree. It has come up through the middle floor and out at the roof, before
 // the high seat. The star of the kings is laid in the floor to the
 // west of it, and the moon in that to the east.
 export class HallOfTheTree {
+  static readonly kind = 'hall-of-the-tree';
+  // The stair down, told from the hall's own corner, and the side that it goes down to. What is under the hall hangs by
+  // it (UnderTheHall).
+  static readonly stair: { at: Box; side: Side } = { at: [264, 83, 5, 2], side: 0 };
   private static readonly size: Point = [296, 100];
   private static readonly middles = [62, 148, 234] as const;
   private static readonly deep = 50;
@@ -200,6 +202,6 @@ export class HallOfTheTree {
     for (const x of [22, 48, 76, 101, 195, 220, 248, 274]) { d.gate([x, 88], 1); d.gate([x, 12], 3); }
     for (const y of [26, 74]) { d.gate([12, y], 2); d.gate([284, y], 0); }
     // In the corner that is farthest from the high seat, a stair goes down to what is under the hall.
-    d.stair([264, 83, 5, 2], 0);
+    d.stair(this.stair.at, this.stair.side);
   }
 }

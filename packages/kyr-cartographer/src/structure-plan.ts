@@ -178,10 +178,10 @@ export class StructurePlan {
         : { goes: level > this.floor ? 'up' : 'down', by: 'stair' } }];
   }
   // A stair in the floor of a room, down out of it or up into it.
-  private stairs({ id, mouth, state }: StructureWay, room: string, up: boolean, down: Side): PlanLeaving {
+  private stairs({ id, mouth, state, lit }: StructureWay, room: string, up: boolean, down: Side): PlanLeaving {
     const line = mouth[up ? mouth.length - 1 : 0]!, [x, y, r, f] = StructurePlan.reach(line);
     return { id: this.known(id), room, at: [x, y, r - x, f - y], side: up ? Ground.back(down) : down, inside: true,
-      goes: up ? 'up' : 'down', by: 'stair', mouth: [line],
+      goes: up ? 'up' : 'down', by: 'stair', mouth: [line], ...lit && !up && { lit },
       ...state && state !== 'hidden' && { shut: state === 'locked' ? state : 'barred' } };
   }
   private fixture({ id, kind, room, at, facing, cut, prop }: StructureFixture): PlanFixture[] {

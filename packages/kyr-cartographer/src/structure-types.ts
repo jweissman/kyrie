@@ -74,6 +74,8 @@ export interface StructureWay {
   // Of a stair in the floor of a room, and not in its wall: the side it goes down to. Its mouth is where it is on each
   // floor, the upper first.
   down?: Side;
+  // Of that: something burns at its foot, and its last steps are seen by it.
+  lit?: true;
   // Of an open way out of the building: it is seen going off into the dark.
   dark?: true;
 }

@@ -89,14 +89,20 @@ export class DoorsAndStairs {
     return [l!, t!, r! - l!, f! - t!];
   }
   // A stair told by where it goes through the wall: steps from its room on, all the way of it.
-  private static flight({ mouth, side, goes }: PlanLeaving, on: Brush, floor: Colour): void {
+  private static flight({ mouth, side, goes, lit }: PlanLeaving, on: Brush, floor: Colour): void {
     const [x, y, w, h] = this.bounds(mouth![0]!), n = Math.max(3, Math.round((side % 2 ? h : w) * 3));
     for (let i = 0; i < n; i++) {
       const far = (i + 0.5) / n, light = goes === 'up' ? 0.82 + 0.42 * far : 1 - 0.84 * far, long = side % 2 ? h : w;
-      on.box(this.step([x, y, w, h], side, [i * long / n, long / n]), { colour: this.toned(floor, light) }, 0);
+      const colour = lit ? this.footlit(floor, light, far) : this.toned(floor, light);
+      on.box(this.step([x, y, w, h], side, [i * long / n, long / n]), { colour }, 0);
       on.box(this.step([x, y, w, h], side, [goes === 'up' ? i * long / n : (i + 1) * long / n - 0.07, 0.07]),
-        { colour: this.toned(floor, light * 0.5) }, 0);
+        { colour: lit ? this.toned(colour, 0.5) : this.toned(floor, light * 0.5) }, 0);
     }
+  }
+  // A step down that is so light, so far down a stair with a fire at its foot: the last of them are warm with that.
+  private static footlit(floor: Colour, light: number, far: number): Colour {
+    const near = Math.max(0, (far - 0.45) / 0.55) ** 1.5, [r, g, b] = this.toned(floor, light);
+    return [r + 92 * near, g + 56 * near, b + 24 * near];
   }
   // A stair in a floor: a rim of dressed stone about three sides of it, and none where one goes on to it.
   private static well(l: PlanLeaving, on: Brush, floor: Colour): void {
@@ -107,15 +113,17 @@ export class DoorsAndStairs {
     this.flight(l, on, floor);
   }
   // Three steps to a square, going up into the light or down out of it; or a floor that runs on into the dark.
-  private static stair({ at, side, goes }: Pick<PlanLeaving, 'at' | 'side' | 'goes'>, on: Brush, floor: Colour): void {
+  private static stair({ at, side, goes, lit }: PlanLeaving, on: Brush, floor: Colour): void {
     const long = side % 2 ? at[3] : at[2], n = Math.max(3, Math.round(long * 3));
     for (let i = 0; i < n; i++) {
       const [far, a, b] = [(i + 0.5) / n, i * long / n, long / n];
       const light = goes === 'up' ? 0.82 + 0.42 * far : goes === 'down' ? 1 - 0.84 * far : 0.95 - 0.88 * far;
-      on.box(this.step(at, side, [a, b]), { colour: this.toned(floor, light) }, 0);
+      const colour = lit ? this.footlit(floor, light, far) : this.toned(floor, light);
+      on.box(this.step(at, side, [a, b]), { colour }, 0);
       if (goes === 'out') { continue; }
       const edge = goes === 'up' ? a : a + b - 0.07;
-      on.box(this.step(at, side, [edge, 0.07]), { colour: this.toned(floor, light * 0.5) }, 0);
+      on.box(this.step(at, side, [edge, 0.07]),
+        { colour: lit ? this.toned(colour, 0.5) : this.toned(floor, light * 0.5) }, 0);
     }
   }
   // So much of a stair, so far up it.
