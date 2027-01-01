@@ -32,16 +32,17 @@ export class HallRun {
     this.draws = new HallDraws(key);
     this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
-    this.kit = { slot, signature, you, sparks: this.sparks };
+    this.kit = { signature, you, sparks: this.sparks, slots: this.fight.slots };
   }
   // How many sparks make the next level, by a table of our own.
   static needs(level: number): number { return Math.round(4 + 2 * (level - 1) + 0.3 * (level - 1) ** 2); }
   get needs(): number { return HallRun.needs(this.level); }
   get over(): boolean { return this.fight.over; }
   get standing(): Standing {
-    const { level, got, needs, fight: { tick, player: { fighter, pace, wards = 0 } } } = this;
-    return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace, wards,
-      bleeds: HallRules.bleeds(fighter) };
+    const { level, got, needs, fight: { tick, slots: { ball }, player } } = this;
+    const { fighter, pace, slow = 1, wards = 0 } = player;
+    return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow, wards,
+      bleeds: HallRules.bleeds(fighter), ...ball && { ball } };
   }
   // The next tick, as a fight has it. While cards are offered nothing goes on but the taking of one.
   on(at: Place, hand: Hand = {}): readonly Receipt[] {
@@ -77,7 +78,7 @@ export class HallRun {
   private rises(): void {
     const { kit, kit: { you: { fighter } } } = this;
     this.got -= this.needs;
-    this.level++;
+    this.fight.level = ++this.level;
     const more = HallCast.hp(this.level) - fighter.maxHp;
     fighter.maxHp += more;
     fighter.hp += more;

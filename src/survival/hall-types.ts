@@ -16,20 +16,23 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // Somebody in the hall: what the rules know of them; where they stand, and how wide they are, from their middle; and
 // how far they go in a second. lane: how far to a side of the common way it keeps, across and down, so that many do not
 // go in file. wards: how many blows yet do nothing to it. reach:
-// how far off its own blow lands, past the width of both, where that is less than most have (HallSpace.blow).
+// how far off its own blow lands, past the width of both, where that is less than most have (HallSpace.blow). slow: how
+// much of its pace is left it, from 0, where something has a hold on it.
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
-  wards?: number; reach?: number }
+  wards?: number; reach?: number; slow?: number }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number }
 // A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn.
 export interface Signature extends Slot { many: number; spread: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
-// the next and how many it needs; how fast they go; how many blows yet do nothing to them; and whether they bleed.
+// the next and how many it needs; how fast they go; how many blows yet do nothing to them; whether they bleed; and
+// where the ball of fire is that rolls about them, from where they are.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; wards: number; bleeds: boolean }
-// What a level is a choice of (HallCards).
-export type CardId = 'missile' | 'wait' | 'reach' | 'shield' | 'legs' | 'fan' | 'rest' | 'whole';
+  pace: number; wards: number; bleeds: boolean; ball?: Place }
+// A spell that stands in a slot (HallSlots); and what a level is a choice of (HallCards).
+export type SpellId = 'hands' | 'sphere' | 'web';
+export type CardId = SpellId | 'reach' | 'shield' | 'legs' | 'fan' | 'whole';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
 // takes: which of the cards that are offered.
@@ -37,14 +40,20 @@ export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: num
 // A bolt goes after somebody (to), or straight on (toward).
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number }
-// What happened in a tick, for whoever draws it. signs: the signature let go, and how many seconds until the next.
-// ends: by a blow or a wound, and whose. rules: what the rules say of it, as in any fight of the game.
+// What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
+// the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. signs: the
+// signature let go, and how many seconds until the next. ends: by a blow or a wound, and whose. rules: what the rules
+// say of it, as in any fight of the game.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place }
   | { kind: 'signs'; rests: number }
   | { kind: 'lands'; bolt: number; on: string; at: Place }
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
   | { kind: 'swings'; who: string }
+  | { kind: 'touches'; ability: string; who: string }
+  | { kind: 'fans'; at: Place; way: Place; far: number }
+  | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
+  | { kind: 'frays'; web: number; burnt: boolean }
   | { kind: 'falls'; who: string; at: Place }
   | { kind: 'wards'; who: string; left: number }
   | { kind: 'leaves'; spark: number; at: Place }
