@@ -22,6 +22,9 @@ export interface LooseKind extends Strip { broken?: readonly Piece[] }
 // goes. Still water: its edge; what of it the near side of its rim does not hide; and how deep it is.
 export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number; reach: number }
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; deep: number }
+// What hangs over the floor: the floor that is beneath it, by its line; and its layers, the lowest first, each in the tiles
+// that have anything on them.
+export interface Overhead { of: string; beneath: readonly Point[]; layers: readonly { path: string; tiles: readonly string[] }[] }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
 // kept at, the fewest first, each half the next; how many points of it a tile is, each way, and how many more it has
 // on every side, by which it lies over the next; and all that can be pointed at in it, the nearest first.
@@ -31,6 +34,7 @@ export interface Arena {
   box: [number, number, number, number]; picture: { units: number[]; tile: number; over: number }; pointed?: Standing[];
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
+  overhead?: readonly Overhead[];
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
   start: { at: Point }; wide: number; tall: number; fine: number; step: number[];
