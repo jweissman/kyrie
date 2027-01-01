@@ -38,8 +38,9 @@ export class ArenaOver {
   get bytes(): number { return this.layers.reduce((n, { tiles }) => n + tiles.bytes, 0); }
   async ready(): Promise<void> { await Promise.all(this.layers.map(async l => l.tiles.ready())); }
   drop(): void { for (const { tiles } of this.layers) { tiles.drop(); } }
-  // Whether a place is beneath any of it.
-  hides(at: Point): boolean { return this.all.some(hung => ArenaOver.within(hung, at)); }
+  // Whether a place is beneath any of it, so that whoever is there is not seen: beneath what is thinned, they are.
+  hides(at: Point): boolean { return this.all.some(hung => hung.part > ArenaOver.thin && ArenaOver.within(hung, at)); }
+  private static readonly thin = 0.5;
   // Its tiles as they are seen, so many milliseconds on. by: whoever is under it, and where it is pointed beneath.
   laid({ lens, size, points }: Seen, by: readonly Point[], ms: number): { tiles: Tile[]; more: boolean } {
     const out: Tile[] = [];
@@ -68,12 +69,13 @@ export class ArenaOver {
     return [[l, t], [r, b]];
   }
   // Asked of every rat in each frame, so that whoever is nowhere near is told by the box, and nothing is made for it.
-  private static within({ beneath: line, box: [[l, t], [r, b]] }: Hung, [x, y]: Point): boolean {
-    if (x < l || x > r || y < t || y > b) { return false; }
+  private static within({ beneath: line, box: [least, most] }: Hung, at: Point): boolean {
+    const x = at[0], y = at[1];
+    if (x < least[0] || x > most[0] || y < least[1] || y > most[1]) { return false; }
     let inside = false;
     for (let i = 0, j = line.length - 1; i < line.length; j = i++) {
-      const [ax, ay] = line[i]!, [bx, by] = line[j]!;
-      if (ay > y !== by > y && x < (bx - ax) * (y - ay) / (by - ay) + ax) { inside = !inside; }
+      const a = line[i]!, b = line[j]!;
+      if (a[1] > y !== b[1] > y && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) { inside = !inside; }
     }
     return inside;
   }

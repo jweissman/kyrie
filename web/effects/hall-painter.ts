@@ -203,13 +203,14 @@ export class HallPainter implements ArenaPainter {
   private of(arena: Arena): Known {
     const known = this.known.get(arena);
     if (known) { return known; }
-    const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
+    const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this,
+      light = new FireLight(blocks);
     const pools = new PoolView(arena.water ?? [], blocks, fires);
     const shown = this.shown.bind(this), made = { fires, pools,
       wants: HallMaking.wants(arena, pools.beyond), mists: EffectPlaces.mists(arena.pointed),
       floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }),
-      things: new HallThings(card, this.sheet, new LitFigure(blocks), shown),
-      effects: new EffectPainter(card, new FireLight(blocks)),
+      things: new HallThings(card, this.sheet, new LitFigure(blocks, light), shown),
+      effects: new EffectPainter(card, light),
       thrown: new ThrownLight(card, { water: arena.water ?? [], overhead: arena.overhead ?? [], blocks,
         deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }) };
     this.known.set(arena, made);

@@ -19,6 +19,7 @@ export class FireLight {
   // How many ways round it is known, and how many fires there may be that are cut.
   static readonly ways = 512;
   static readonly most = 64;
+  private static readonly kept = 1000;
   private readonly rounds = new Map<string, { at: Point; far: number; round: Float32Array | undefined }>();
   constructor(readonly blocks?: Blocks) {}
   // How far one sees each way from it, to a part of its light's reach; none where nothing stands so near.
@@ -27,10 +28,15 @@ export class FireLight {
     if (!this.blocks?.all.length || !far) { return undefined; }
     // Of what goes, as a bolt does, only the last place is kept.
     const known = rounds.get(key);
-    if (known && known.at[0] === at[0] && known.at[1] === at[1] && known.far === far) { return known.round; }
-    // The one that came first is let go, and is worked out again if it is there still.
-    if (rounds.size > FireLight.most * 4) { rounds.delete(rounds.keys().next().value!); }
+    if (known && known.at[0] === at[0] && known.at[1] === at[1] && known.far === far) {
+      // Asked for of late, it is the last to be let go: a hall has more lights that lie still, as gold, than are kept.
+      rounds.delete(key);
+      rounds.set(key, known);
+      return known.round;
+    }
+    if (rounds.size > FireLight.kept) { rounds.delete(rounds.keys().next().value!); }
     const round = this.blocks.around(at, FireLight.ways, far), cut = FireLight.parts(round, far) ? round : undefined;
+    rounds.delete(key);
     rounds.set(key, { at, far, round: cut });
     return cut;
   }
@@ -48,9 +54,9 @@ export class FireLight {
     const out: Lit[] = [];
     // Asked of every fire in a hall for everybody in view, and nearly all of them are too far.
     for (const one of this.burning(fires, seconds)) {
-      const { of, reach, lean: [lx, ly], strong: whole, colour, round } = one;
-      const dx = (x - one.x) / reach, dy = (y - one.y) / reach, far2 = dx * dx + dy * dy;
+      const { reach } = one, dx = (x - one.x) / reach, dy = (y - one.y) / reach, far2 = dx * dx + dy * dy;
       if (far2 >= 1) { continue; }
+      const { of, strong: whole, colour, round, lean: [lx, ly] } = one;
       const fall = (1 - far2) ** 2 / (1 + 4 * far2) * whole;
       const strong = fall <= 0.02 ? 0 : fall * FireLight.past(round, dx - lx * 0.5, dy - ly * 0.5);
       if (strong <= 0.02) { continue; }

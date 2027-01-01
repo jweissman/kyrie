@@ -19,8 +19,8 @@ export class LitFigure {
   private static readonly dark = 0.42;
   // How far a fire's shadow goes from somebody as tall as a man, by how far the fire is, in squares.
   private static readonly fall = { least: 1.3, each: 0.42, most: 3.8, tall: 1.42 } as const;
-  private readonly light: FireLight;
-  constructor(private readonly blocks: Blocks) { this.light = new FireLight(blocks); }
+  // light: the same that the floor is lit by, so that what stands about a fire is looked for once.
+  constructor(private readonly blocks: Blocks, private readonly light = new FireLight(blocks)) {}
   // How far they are in the shade of something between them and the sun, from 0 to 1, by a few points about their feet.
   // Asked for their shadow and again for themselves, of the same place.
   shaded(at: Point): number {

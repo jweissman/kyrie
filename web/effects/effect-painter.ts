@@ -14,7 +14,7 @@ export class EffectPainter {
   // How far each light goes every way about it, a row to each; the first is no light's.
   private readonly rows = new Map<string, number>();
   private holes: number[] = [];
-  private readonly written: Float32Array[] = [];
+  private readonly written = new Map<Float32Array, number>();
   private readonly row = new Uint8Array(FireLight.ways);
   private round?: WebGLTexture;
   private readonly quads: Quads;
@@ -32,19 +32,27 @@ export class EffectPainter {
     this.holes = EffectPainter.parted(walkers);
     this.drawn(cells, deep);
   }
-  // Only the row of a light that has come or moved is written again; and one that nothing stands near has none.
+  // Only the row of a light that has come or moved is written again, and each keeps its own whatever others come before
+  // it; and one that nothing stands near has none.
   private cut(lights: readonly Cell[]): void {
     const { ways, most } = FireLight, { card, written } = this;
     this.rows.clear();
     this.round ??= this.uncut();
-    for (const [i, { of }] of lights.slice(0, most - 1).entries()) {
-      const round = this.light.round(of);
+    const all = lights.slice(0, most - 1).map(({ of }) => [of.key, this.light.round(of)] as const);
+    const now = new Set(all.map(([, round]) => round));
+    const free = new Set(Array.from({ length: most - 1 }, (_, i) => i + 1));
+    for (const [round, row] of written) { if (now.has(round)) { free.delete(row); } else { written.delete(round); } }
+    for (const [key, round] of all) {
       if (!round) { continue; }
-      this.rows.set(of.key, (i + 1.5) / most);
-      if (written[i] === round) { continue; }
-      for (let n = 0; n < ways; n++) { this.row[n] = round[n]! * 255; }
-      card.row(this.round, i + 1, this.row);
-      written[i] = round;
+      let row = written.get(round);
+      if (row === undefined) {
+        row = free.values().next().value!;
+        free.delete(row);
+        written.set(round, row);
+        for (let n = 0; n < ways; n++) { this.row[n] = round[n]! * 255; }
+        card.row(this.round, row, this.row);
+      }
+      this.rows.set(key, (row + 0.5) / most);
     }
   }
   private uncut(): WebGLTexture {
