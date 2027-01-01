@@ -63,7 +63,9 @@ ${given}  }
     expect(rows.find(r => r.aspects.includes('payoff'))?.command).toContain(id('purse'));
     expect(rows.find(r => r.aspects.includes('knowledge'))?.command).toContain(id('numbers'));
     expect(rows.find(r => r.aspects.includes('wonder'))?.command).toContain(id('wheel'));
-    expect(t.glance.acts.find(a => a.choice.startsWith('follow:'))?.choice).toBe(`follow:${id('fallen_out')}`);
+    // The way out is led with as the act it waits on, which takes the aim up as it is done (OR-14233).
+    const out = t.glance.acts.find(a => a.aim === id('fallen_out'));
+    expect(['talk_to(t__mab)', 'search(t__floor)']).toContain(out!.command!);
   }, 10000);
   // The cave spider fells a lone company about one fight in twenty (31 of 600 on the dice keyed by who draws them),
   // under the one in eight the reckoning calls a fight that could end you (ReckonSample, OR-6803): mortal whenever its
