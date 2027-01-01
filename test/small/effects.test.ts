@@ -10,6 +10,7 @@ import { EffectMoments, moments } from '../../web/effects/moments';
 import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
 import { lights } from '../../web/effects/hall-shader';
+import { SpellFields } from '../../web/effects/spell-fields';
 import { SpellMarks } from '../../web/effects/spell-marks';
 import { substances } from '../../web/effects/substances';
 import { Triangles } from '../../web/effects/triangles';
@@ -84,6 +85,43 @@ describe('A bolt of a spell', () => {
   it('lights nobody where it is told to reach none, whoever stands at the very place', () => {
     const [x, y] = bolt(3).at;
     expect(new FireLight().at([x, y], [{ ...bolt(3), reach: 0 }], 0)).toEqual([]);
+  });
+});
+
+describe('A spell over more than one place', () => {
+  const cast = { key: 'one', of: 'fire', lasts: 1, up: 0.8 }, from = [10, 10] as const, to = [14, 13] as const;
+  const all: Record<string, (since: number) => readonly Effect[]> = {
+    ray: since => SpellFields.ray({ ...cast, since, from, to }),
+    chain: since => SpellFields.chain({ ...cast, since, by: [from, to, [12, 16]] }),
+    wall: since => SpellFields.wall({ ...cast, since, from, to }),
+    cone: since => SpellFields.cone({ ...cast, since, at: from, way: [1, 0], far: 3 }),
+    burst: since => SpellFields.burst({ ...cast, since, at: from, far: 4 }),
+    aura: since => SpellFields.aura({ ...cast, since, at: from, far: 3 }),
+  };
+  it('is nothing before it begins and once it is over, and nothing of it flashes between', () => {
+    for (const at of Object.values(all)) {
+      expect([at(-0.1), at(1.4)]).toEqual([[], []]);
+      let last = new Map<string, number>();
+      for (let n = 0; n <= 84; n++) {
+        const now = new Map(at(n / 60).map(e => [e.key, e.strong!]));
+        for (const key of new Set([...last.keys(), ...now.keys()])) {
+          expect(Math.abs((now.get(key) ?? 0) - (last.get(key) ?? 0))).toBeLessThan(0.1);
+        }
+        last = now;
+      }
+    }
+  });
+  it('goes as far as it is told to, and is hidden by whoever stands before it', () => {
+    const [ray] = all.ray!(0.5), legs = all.chain!(0.5).filter(e => e.shape === 'beam');
+    const ends = (e: Effect): Point => [e.at[0] + Math.cos(e.toward!) * e.long! * e.size,
+      e.at[1] - Math.sin(e.toward!) * e.long! * e.size];
+    for (const [n, want] of [...ends(ray!), ...ends(legs.at(-1)!)].map((n, i) => [n, [...to, 12, 16][i]!] as const)) {
+      expect(n).toBeCloseTo(want);
+    }
+    expect(all.burst!(0.5).every(({ at: [x, y] }) => Math.hypot(x - 10, y - 10) <= 4)).toBe(true);
+    // A ring is as far off as its own far side, and its middle is where they stand.
+    const [ring] = all.aura!(0.5);
+    expect([ring!.at[1], ring!.at[1] - ring!.high!, ring!.long! * ring!.size]).toEqual([7, 10, 3]);
   });
 });
 

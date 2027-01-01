@@ -17,7 +17,7 @@ export class EffectPlan {
   // the rest of it, in one. clear: with nothing behind it.
   static cells(effects: readonly Effect[], view: View, seconds: number, clear = false): Cell[] {
     return effects.flatMap(of => {
-      if (!EffectPlan.sees(view, of.at, EffectPlan.far(of))) { return []; }
+      if (of.shape === 'none' || !EffectPlan.sees(view, of.at, EffectPlan.far(of))) { return []; }
       const layers = EffectPlan.layers(of, seconds).filter(l => of.size * view.scale >= (l.what.least ?? 0));
       return (clear ? [false] : [true, false]).flatMap(soft => {
         const those = layers.filter(l => EffectPlan.soft(l.what) === soft);
@@ -32,7 +32,7 @@ export class EffectPlan {
       const lit = EffectPlan.layers(of, seconds).filter(l => l.what.light);
       return lit.flatMap(l => {
         const r = EffectPlan.reaches(of) / of.size, within: Box = [-r, -r, r, r];
-        const layers = [{ ...l, broad: r }], cell = { of, shape: shapes[of.shape]!, layers, within };
+        const layers = [{ ...l, broad: r }], cell = { of, shape: EffectPlan.shape(of), layers, within };
         return EffectPlan.placed({ ...cell, lights: true }, view) ?? [];
       });
     });
@@ -93,7 +93,7 @@ export class EffectPlan {
   static soft({ hides, grain }: Substance): boolean { return hides === 1 && !grain.sharp; }
   private static cell(of: Effect, layers: Layer[], view: View): Cell | undefined {
     const within = EffectPlan.about(of, layers);
-    return EffectPlan.placed({ of, shape: shapes[of.shape]!, layers, within }, view);
+    return EffectPlan.placed({ of, shape: EffectPlan.shape(of), layers, within }, view);
   }
   // Where a picture falls on the canvas, if any of it does.
   private static placed(cell: Omit<Cell, 'on'>, view: View): Cell | undefined {
@@ -102,9 +102,14 @@ export class EffectPlan {
     const on: Box = [x + l * points, y - u * points, x + r * points, y - d * points];
     return on[2] > 0 && on[3] > 0 && on[0] < view.wide && on[1] < view.tall ? { ...cell, on } : undefined;
   }
+  private static shape({ shape, long }: Effect): Shape {
+    const own = shapes[shape]!;
+    return long === undefined ? own : own.hollow ? { ...own, hollow: long } : { ...own, long };
+  }
   // How far so many layers go about the effect's middle, in its sizes.
-  private static about({ shape, toward = 0 }: Effect, layers: readonly Layer[]): Box {
-    const all = layers.map(({ what, broad }) => EffectPlan.within(what, shapes[shape]!, toward).map(n => n * broad));
+  private static about(of: Effect, layers: readonly Layer[]): Box {
+    const shape = EffectPlan.shape(of), { toward = 0 } = of;
+    const all = layers.map(({ what, broad }) => EffectPlan.within(what, shape, toward).map(n => n * broad));
     const far = ([0, 1, 2, 3] as const).map(i => Math[i < 2 ? 'min' : 'max'](...all.map(b => b[i]!)));
     return far as unknown as Box;
   }
