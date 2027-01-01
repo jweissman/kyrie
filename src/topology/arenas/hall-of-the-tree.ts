@@ -4,6 +4,7 @@ import type { Arena } from './arena-types';
 import { ArenaWings } from './arena-wings';
 import { GreatArcade } from './great-arcade';
 import { KingsChapel } from './kings-chapel';
+import { KingsLibrary } from './kings-library';
 import { Walling, type Recess } from './walling';
 
 // Three great floors side by side in one ring of pillars, open to one another down the middle, so that whoever stands
@@ -21,7 +22,7 @@ export class HallOfTheTree {
   // The hall with all that is built on to it, one ground.
   static of(key: string, props: PropPatterns): Arena {
     return ArenaWings.joined(this.alone(key, props), [KingsChapel.behind([148, 1.5], 'hall'),
-      GreatArcade.south([148, 95], 'hall')]);
+      GreatArcade.south([148, 95], 'hall'), KingsLibrary.east([284, 26], 'hall')]);
   }
   static alone(key: string, props: PropPatterns): Arena {
     const d = new ArenaDraft(key, this.size), { round, cut } = ArenaDraft, { deep } = this;
@@ -202,7 +203,8 @@ export class HallOfTheTree {
   }
   private static gates(d: ArenaDraft): void {
     for (const x of [22, 48, 76, 101, 195, 220, 248, 274]) { d.gate([x, 88], 1); d.gate([x, 12], 3); }
-    for (const y of [26, 74]) { d.gate([12, y], 2); d.gate([284, y], 0); }
+    // The eighteenth is the way to the library (KingsLibrary).
+    d.gate([12, 26], 2).gate([12, 74], 2, { id: 'gate_19' }).gate([284, 74], 0, { id: 'gate_20' });
     // In the corner that is farthest from the high seat, a stair goes down to what is under the hall.
     d.stair(this.stair.at, this.stair.side);
   }

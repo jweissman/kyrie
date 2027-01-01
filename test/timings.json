@@ -3251,6 +3251,7 @@
     "test/kings-letter.test.ts": 9000,
     "test/arena-birds.test.ts": 1200,
     "test/hall-slots.test.ts": 1100,
-    "test/silent-door.test.ts": 3000
+    "test/silent-door.test.ts": 3000,
+    "test/kings-library.test.ts": 5000
   }
 }

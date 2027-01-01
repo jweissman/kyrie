@@ -11,9 +11,9 @@ export class ArenaWords {
   }
   // The plain word for a kind whose own name is not one.
   private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
-    guard: 'guardroom', work: 'workroom',
+    guard: 'guardroom', work: 'workroom', books: 'library', scrollrack: 'rack of scrolls', highaltar: 'high altar',
     greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne',
-    greattree: 'great tree', greatbed: 'great bed', highaltar: 'high altar',
+    greattree: 'great tree', greatbed: 'great bed',
     oldtree: 'old tree', iceform: 'ice', gem: 'crystal',
     fallen: 'fallen pillar' };
   // Those of which a hall has one, and which are called so.

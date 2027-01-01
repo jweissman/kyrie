@@ -1735,6 +1735,14 @@ Feature: Dungeons and sites
     In: the king's letter
     Test: is followed by one that was never sent, which opens the road down the hill and is left on the captain's table
 
+  Scenario: The library is the first wing behind the hall, and every shelf of it is walked to and holds books
+    Spec: test/kings-library.test.ts
+    In: the library behind the hall
+    Test: is walked to from the throne, every shelf of it, with no page between
+    Test: has books on every shelf, told by their spines
+    Test: is gone through by naming a far place alone, round its bookcases and tables
+    Test: moves nothing of the hall that it is built on to
+
   Scenario: Birds asleep in the forecourt shift for one who walks by, and go up over the arches before one who runs
     Spec: test/arena-birds.test.ts
     In: the birds of an arena
