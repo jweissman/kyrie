@@ -17,12 +17,16 @@ interface Tint { hue: Rgb; heart: Rgb; shines: number; light?: string }
 export class Force {
   // What flies off somebody by what they were struck with: its colour, and that of its heart; whether it shines; and
   // the name of its light, where it gives any.
-  private static readonly tints: Readonly<Record<'magic' | 'fire' | 'dust', Tint>> = {
+  private static readonly tints: Readonly<Record<'magic' | 'fire' | 'cold' | 'acid' | 'dust', Tint>> = {
     magic: { hue: [0.5, 0.24, 1], heart: [1, 0.93, 0.86], shines: 1, light: 'light of magic' },
     fire: { hue: [1, 0.36, 0.06], heart: [1, 0.86, 0.5], shines: 1, light: 'light of fire' },
+    cold: { hue: [0.5, 0.68, 0.9], heart: [0.97, 1, 1.05], shines: 0 },
+    acid: { hue: [0.24, 0.48, 0.05], heart: [0.8, 1, 0.35], shines: 0 },
     dust: { hue: [0.3, 0.27, 0.25], heart: [0.46, 0.43, 0.4], shines: 0 } };
   private static readonly of: Readonly<Record<string, keyof typeof Force.tints>> = { magic_missile: 'magic',
-    burning_hands: 'fire', flaming_sphere: 'fire', fireball: 'fire', burning: 'fire' };
+    burning_hands: 'fire', flaming_sphere: 'fire', fireball: 'fire', burning: 'fire',
+    scorching_ray: 'fire', ray_of_frost: 'cold', cone_of_cold: 'cold', ice_storm: 'cold', shatter: 'cold',
+    acid_arrow: 'acid', acid_clinging: 'acid' };
   static tint(what: string): Tint { return this.tints[this.of[what] ?? 'dust']; }
   // How strong it is, from 0.15 to 1.
   static strong({ hard, share, kills, last, large }: Pick<Struck, 'hard' | 'share' | 'kills' | 'last' | 'large'>):
