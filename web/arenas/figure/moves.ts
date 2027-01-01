@@ -1,9 +1,7 @@
 import type { ArmPose, FootPose, Pose } from './joints';
-import { Lofts } from './lofts';
+import { Treads, type Step, type Tread } from './treads';
 
 export type Move = 'stand' | 'walk' | 'run';
-// A moment of a step: when, of the whole double step; how far the foot is before the hips, how high, and its toe.
-type Step = readonly [when: number, ahead: number, up: number, toe: number];
 
 // The movements of a body, each told by its moments as angles and as where the feet are, and smooth between them.
 export class Moves {
@@ -11,18 +9,19 @@ export class Moves {
   // How many moments of each are drawn and kept; how long one goes about, in seconds; and how far over the floor it
   // goes meanwhile, in squares, which is as whoever walks an arena does (ArenaGait).
   static readonly moments: Readonly<Record<Move, number>> = { stand: 8, walk: 24, run: 24 };
-  static readonly lasts: Readonly<Record<Move, number>> = { stand: 4.2, walk: 0.57, run: 0.5 };
-  static readonly goes: Readonly<Record<Move, number>> = { stand: 0, walk: 1.15, run: 3.4 };
-  // A foot through a double step, from when it comes down. A run is so fast that it is on the floor for a sixth of it.
-  private static readonly walks: readonly Step[] = [[0, 19, 0, 0.3], [0.07, 16, 0, 0], [0.3, 0, 0, 0],
-    [0.5, -16, 0.5, -0.2],
-    [0.6, -22, 4, -0.7], [0.72, -14, 9, -0.7], [0.84, 4, 7, -0.1], [0.94, 18, 3, 0.25]];
-  // Both are off it between, and then the lower of them is never far from it: this is a run, and no leap.
-  private static readonly runs: readonly Step[] = [[0, 21, 0, 0.12], [0.07, -2, 0, 0], [0.14, -26, 2, -0.5],
-    [0.2, -38, 9, -1.1], [0.3, -38, 24, -1.3], [0.43, -20, 29, -1.1], [0.55, 6, 21, -0.4], [0.65, 23, 12, 0],
-    [0.75, 29, 4.5, 0.15], [0.88, 28, 1.5, 0.2]];
-  static of(move: Move, part: number): Pose {
-    return move === 'stand' ? this.stands(part) : this.going(part, move === 'run');
+  static readonly lasts: Readonly<Record<Move, number>> = { stand: 4.2, walk: 0.57, run: 0.548 };
+  static readonly goes: Readonly<Record<Move, number>> = { stand: 0, walk: 1.15, run: 3.7 };
+  // A walk in haste, one foot down as the other leaves the floor; and a run, each foot down for an eighth of it and
+  // both off it between. The foot comes down all but under them and goes off far behind, the heel thrown up; then the
+  // knee is brought through, high and bent, and the foot drawn back again before it is set down.
+  private static readonly walks: Tread = { goes: 115, down: 22, lands: 0.28, on: 0.48, heel: 0.26, lifts: 0.95 };
+  private static readonly walked: readonly Step[] = [[0.6, -21, 9, -0.85], [0.74, 2, 8, -0.3], [0.88, 22, 4.5, 0.15]];
+  private static readonly runs: Tread = { goes: 370, down: 13, lands: 0.1, on: 0.125, heel: 0.05, lifts: 0.95 };
+  private static readonly ran: readonly Step[] = [[0.22, -37, 20, -1.2], [0.33, -30, 32, -1.25], [0.45, -7, 28, -0.8],
+    [0.56, 14, 19, -0.3], [0.67, 26, 12, 0.05], [0.78, 29, 8, 0.1], [0.9, 23, 4, 0.12]];
+  // skirt: whether they have a long one about their legs.
+  static of(move: Move, part: number, skirt = false): Pose {
+    return move === 'stand' ? this.stands(part) : this.going(part, move === 'run', skirt);
   }
   // At rest: the chest up, the arms at the sides, one foot a little before the other, and a breath.
   private static stands(part: number): Pose {
@@ -32,29 +31,28 @@ export class Moves {
       arms: [arm, { ...arm, swing: 0.07, bend: 0.18 }],
       feet: [{ ahead: -1, up: 0 }, { ahead: 3, up: 0 }] };
   }
-  private static going(part: number, runs: boolean): Pose {
-    const feet = [0, 0.5].map(off => this.foot(runs ? this.runs : this.walks, part + off)) as [FootPose, FootPose];
-    // The arms go against the feet, and the shoulders against the hips: in a run, as far as a robe's sleeve has room
-    // to under a cloak.
-    const apart = (feet[1].ahead - feet[0].ahead) / (runs ? 54 : 40),
-      bob = Math.cos((part - (runs ? 0.09 : 0.02)) * 4 * Math.PI);
-    
-    return { down: runs ? 5.6 + 1.8 * bob : 2 + bob, lean: runs ? 0.33 : 0.03, twist: -apart * (runs ? 0.3 : 0.16),
-      nod: runs ? -0.06 : 0.02, breath: 0.5, wind: runs ? 1 : 0.25,
-        arms: [this.arm(apart, runs), this.arm(-apart, runs)],
-      feet };
+  private static going(part: number, runs: boolean, skirt: boolean): Pose {
+    const { cos, PI } = Math, feet = [0, 0.5].map(off => this.foot(part + off, runs, skirt)) as [FootPose, FootPose];
+    // The hips are lowest as a foot takes the weight and highest between; the shoulders go against them, and the arms
+    // with the shoulders. The left foot is furthest before them at the time that is told.
+    const time = runs ? 0.77 : 0, bob = cos((part - (runs ? 0.045 : 0.05)) * 4 * PI);
+    const apart = -cos((part - time) * 2 * PI), left = (part - (runs ? 0.06 : 0.25)) * 2 * PI;
+    return runs ? { down: 5 + 2.5 * bob, lean: 0.34 + 0.02 * bob, sway: -1.2 * cos(left), twist: 0.34 * apart,
+      nod: -0.1 - 0.02 * bob, breath: 0.6, wind: 1, arms: [this.arm(apart, runs), this.arm(-apart, runs)], feet }
+      : { down: 2.4 + 1.2 * bob, lean: 0.08, sway: -2 * cos(left), twist: 0.16 * apart, nod: 0.01, breath: 0.5,
+        wind: 0.25, arms: [this.arm(apart, runs), this.arm(-apart, runs)], feet };
   }
-    private static arm(by: number, runs: boolean): ArmPose {
-    return runs ? { swing: by * 0.72 - 0.16, out: 0.18, bend: 1.3 + 0.3 * by }
-      : { swing: by * 0.42 - 0.02, out: 0.12, bend: 0.22 + 0.22 * Math.max(0, by) };
+  // by: how far the arm is swung, from -1, behind them, to 1.
+  private static arm(by: number, runs: boolean): ArmPose {
+    return runs ? { swing: by * 0.78 - 0.12, out: 0.2, bend: 1.42 + 0.26 * by }
+      : { swing: by * 0.46, out: 0.12, bend: 0.3 + 0.24 * by };
   }
-  private static foot(steps: readonly Step[], part: number): FootPose {
-    const at = (part % 1 + 1) % 1, n = steps.length, i = steps.findLastIndex(s => s[0] <= at);
-    const four = [-1, 0, 1, 2].map((k): Step => {
-      const [when, ...own] = steps[(i + k + n) % n]!;
-      return [when + Math.floor((i + k) / n), ...own];
-    }), t = (at - four[1]![0]) / (four[2]![0] - four[1]![0]);
-    const [ahead, up, toe] = [1, 2, 3].map(k => Lofts.curve(four.map(s => s[k]!), t));
-    return { ahead: ahead!, up: Math.max(0, up!), toe };
+  // In a long skirt the feet are kept lower and the step is a little shorter before and behind, but the foot that is
+  // down goes with the floor all the same.
+  private static foot(part: number, runs: boolean, skirt: boolean): FootPose {
+    const tread = runs ? this.runs : this.walks, steps = runs ? this.ran : this.walked;
+    if (!skirt) { return Treads.foot(tread, steps, part); }
+    return Treads.foot({ ...tread, down: tread.down - 2, on: runs ? 0.115 : 0.45 },
+      steps.map(([when, ahead, up, toe]): Step => [when, ahead * 0.9, up * 0.78, toe * 0.9]), part);
   }
 }

@@ -7,7 +7,7 @@ export interface Gait { whole: number; down: number; carried: number; jog: numbe
 // it, and not by longer legs; and at a walk a foot slips a little on its spot, which shows less than a split.
 export class ArenaGait {
   private static readonly walk = { whole: 1.15, down: 0.5, carried: 0.42 } as const;
-  private static readonly run = { whole: 3.4, down: 0.13, carried: 0.44 } as const;
+  private static readonly run = { whole: 3.7, down: 0.12, carried: 0.44 } as const;
   // Where a foot is, before the hip or behind it, and how high, from the time it lifts until it is set down again: the
   // heel lifted well behind at a jog, the knee brought through bent, and the foot in front kept low.
   private static readonly swings = { walk: [[-0.21, 0], [-0.2, 0.07], [0, 0.06], [0.2, 0.03], [0.21, 0]],

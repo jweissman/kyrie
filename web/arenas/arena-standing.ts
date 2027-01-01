@@ -32,9 +32,11 @@ export class ArenaStanding {
   // points: the canvas's to one of the page's.
   who(points: number, size: Both): Stood[] {
     const { play, lens } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
-    const out: Stood[] = [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
+    const out: Stood[] = [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall,
+      wide: ArenaFigure.wide,
       draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
-        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light } }];
+        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light,
+          borne: bearing.borne } }];
     for (const r of play.rats.about) {
       const { at: now, gone } = play.ratAt(r), how = { facing: r.facing, gone, dead: r.doing === 'fallen' };
       if (!this.sees(now, size)) { continue; }
@@ -83,7 +85,8 @@ export class ArenaStanding {
     const picture = letter && this.strips.of(letter.file);
     if (!picture) { return []; }
     const { size: [wide, tall], foot, unit, file } = letter;
-    return errands.filter(e => e.does === 'takes' && !e.within && !person.did(e) && this.sees(e.at, size, 4)).map(({ at }): Thing =>
+    return errands.filter(e => e.does === 'takes' && !e.within && !person.did(e) && this.sees(e.at, size,
+      4)).map(({ at }): Thing =>
       ({ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit, at, up: 0,
         wide: 0.3 }));
   }

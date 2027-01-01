@@ -565,6 +565,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   edge and at which level. No ward is made from it by rule yet.
 - **Birds, bats and serpents in the round** (OR-14320), with a pigeon and a gull for a town, and a page where every beast and people can be
   looked at and turned about. The hall has yet to use them.
+- **Whoever is played runs as a person does** (DR-720, OR-14327): a foot that is down stays on its place, the knee comes through bent, the body
+  leans into a start and a turn and is brought up by a foot, and staff and sword are held in the fist. A key is answered as soon as it was.
 
 ## Next to land
 

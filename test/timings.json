@@ -3238,6 +3238,7 @@
     "test/floors-furnished.test.ts": 3200,
     "test/stairs-hung.test.ts": 3600,
     "test/borrowed-coat.test.ts": 5600,
+    "test/figure-borne.test.ts": 600,
     "test/figure-cloak.test.ts": 2300,
     "test/hall-hand.test.ts": 900,
     "test/hall-browser.test.ts": 340,
