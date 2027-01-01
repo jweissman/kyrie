@@ -35,7 +35,7 @@ export class Sheet {
   readonly broken?: Field;
   constructor(readonly plan: FloorPlan, readonly unit: number,
     readonly from: { left: number; top: number; across: number; down: number },
-    readonly how: { corner: Point; close?: boolean } = { corner: [from.left, from.top] }) {
+    readonly how: { corner: Point; close?: boolean; cold?: boolean } = { corner: [from.left, from.top] }) {
     const { corner } = how;
     this.off = [Math.round((from.left - corner[0]) * unit), Math.round((from.top - corner[1]) * unit)];
     this.wide = Math.round(from.across * unit); this.tall = Math.round(from.down * unit);

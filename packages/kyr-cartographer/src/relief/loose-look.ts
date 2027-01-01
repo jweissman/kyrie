@@ -12,12 +12,13 @@ export interface Look { strip: Strip; light?: { bright: number; reach: number };
   broken: readonly { strip: Strip; lies: Point; high: number; weight: number }[] }
 
 export class LooseLook {
-  static of(plan: FloorPlan, look: PlanFixture, unit = 48): Look {
+  // cold: as in the painting of its floor (Asked).
+  static of(plan: FloorPlan, look: PlanFixture, { unit = 48, cold = false }: { unit?: number; cold?: boolean } = {}): Look {
     const [, , w, h] = look.at, [x, y, a, b] = PlanSolids.foot(look), turns = PlanSolids.is(look.kind) ? 1 : LooseThings.turns;
     // Told from the middle of its foot, which is not always that of the squares it takes.
     const at = [-x - a / 2, -y - b / 2, w, h] as const, lamps: { bright: number; reach: number }[] = [];
     const strip = Turned.strip({ unit, turns, reach: this.reach(at), high: PointedAt.high(plan, look), paint: (on, lies) => {
-      lamps.push(...Things.one({ ...plan, from: [0, 0] }, { ...look, at }, on, lies).map(({ bright, reach }) => ({ bright, reach })));
+      lamps.push(...Things.one({ ...plan, from: [0, 0] }, { ...look, at }, { on, lies, cold }).map(({ bright, reach }) => ({ bright, reach })));
     } });
     const pieces = Broken.of(look.kind), all = pieces.reduce((n, p) => n + p.foot[0] * p.foot[1] * p.high, 0);
     const heavy = LooseThings.made[look.kind]![1] * w * h * 0.4;

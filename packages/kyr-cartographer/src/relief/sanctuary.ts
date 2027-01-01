@@ -23,7 +23,7 @@ export class Sanctuary extends Solid {
     if (kind === 'fireBowl' || kind === 'lights' || kind === 'censer') {
       const fire = kind === 'fireBowl';
       this.by.lamps.push({ x: placed.cx, y: placed.cy, bright: fire ? 1.15 : kind === 'censer' ? 0.25 : 0.52, reach: fire ? 7 : 3,
-        ...fire && { fire: { wide: 0.0047 * width * 50, high: lift + 0.66 * this.scale } } });
+        ...fire && { bare: true, fire: { wide: 0.0047 * width * 50, high: lift + 0.66 * this.scale } } });
     }
   }
   private tripod(): void {

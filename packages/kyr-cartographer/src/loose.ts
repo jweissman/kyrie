@@ -20,17 +20,20 @@ export class LooseThings {
   static readonly made: Partial<Record<StructureThing, readonly [Stuff, number]>> = { stool: ['wood', 8],
     crate: ['wood', 40], barrel: ['wood', 70], urn: ['clay', 15], candles: ['iron', 6], bench: ['wood', 25],
     shelf: ['wood', 110], bier: ['stone', 500], chest: ['wood', 60], table: ['wood', 40], books: ['cloth', 9] };
-  // The floor with none of it there, and all that was. The names are those it has with everything in its place.
-  static apart(plan: FloorPlan): { floor: FloorPlan; loose: Loose[]; looks: Map<string, PlanFixture> } {
-    const kept: PlanFixture[] = [], loose: Loose[] = [], looks = new Map<string, PlanFixture>();
+  // The floor with none of it there, and all that was; and the gems, which are fast in their places and are pictured by
+  // themselves because each is dark or lit. The names are those it has with everything in its place.
+  static apart(plan: FloorPlan): { floor: FloorPlan; loose: Loose[]; looks: Map<string, PlanFixture>;
+    gems: PlanFixture[] } {
+    const kept: PlanFixture[] = [], gems: PlanFixture[] = [], loose: Loose[] = [], looks = new Map<string, PlanFixture>();
     const high = new Map<string, number>();
     for (const f of plan.fixtures) {
+      if (f.kind === 'gem') { gems.push(f); continue; }
       if (!this.made[f.kind]) { kept.push(f); continue; }
       const kind = this.kind(f), look = this.first(f);
       if (!looks.has(kind)) { looks.set(kind, look); high.set(kind, PointedAt.high(plan, look)); }
       loose.push(this.one(plan, f, high.get(kind)!));
     }
-    return { floor: { ...plan, fixtures: kept }, loose, looks };
+    return { floor: { ...plan, fixtures: kept }, loose, looks, gems };
   }
   private static one(plan: FloorPlan, f: PlanFixture, high: number): Loose {
     const [x, y, w, h] = PlanSolids.foot(f), [, , a, b] = PlanSolids.foot(this.first(f)), round = PlanSolids.is(f.kind);

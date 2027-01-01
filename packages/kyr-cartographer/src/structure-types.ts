@@ -68,6 +68,8 @@ export interface StructureWay {
   // Of a stair in the floor of a room, and not in its wall: the side it goes down to. Its mouth is where it is on each
   // floor, the upper first.
   down?: Side;
+  // Of an open way out of the building: it is seen going off into the dark.
+  dark?: true;
 }
 // What lies on the ground: what it is, and not its colour. Each lies over those told before it. tone: which of its
 // kind; of steps, the side they go up to. ground: the land the building stands in, with no floor laid on it; slabs,
@@ -75,7 +77,7 @@ export interface StructureWay {
 // how wide a line, in squares.
 export interface StructureMark {
   at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks' | 'steps'
-    | 'path' | 'earth' | 'ground' | 'slabs' | 'setts';
+    | 'path' | 'earth' | 'ground' | 'slabs' | 'setts' | 'bed';
   // through: how much of the floor under it is seen, of one, where that is more than a little.
   tone?: number; line?: true; wide?: number; through?: number;
 }
@@ -91,7 +93,10 @@ export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'c
   | 'skep' | 'herbbed' | 'dryingrack' | 'alembic' | 'phials' | 'lectern' | 'writingdesk' | 'scrollrack'
   | 'printingpress' | 'telescope' | 'sundial' | 'font' | 'vestments'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
-  | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire';
+  | 'greatthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire' | 'gem' | 'basin';
+// How a great stone set up on a foot is cut (Cuts).
+export type StructureCut = 'spire' | 'block' | 'blades' | 'lozenge' | 'fan' | 'thicket' | 'round' | 'hourglass';
 // room: none, where it stands outside on the land.
+// cut: of a gem.
 export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side;
-  prop?: Prop }
+  cut?: StructureCut; prop?: Prop }

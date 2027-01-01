@@ -2,8 +2,13 @@ import type { Brush, Colour } from './brush';
 import type { Dice } from './dice';
 
 // A flame: where it is, how bright, and how far it reaches, in squares. fire: of one that burns on coals, how far
-// those go from its middle, and how high they are.
-export interface Lamp { x: number; y: number; bright: number; reach: number; fire?: { wide: number; high: number } }
+// those go from its middle, and how high they are. bare: nothing of its flame is painted with those.
+export interface Lamp { x: number; y: number; bright: number; reach: number; fire?: { wide: number; high: number };
+  bare?: true }
+// Where things are painted: what stands, and what is flat on the floor. cold: every fire is down to its coals, and no
+// flame is painted.
+export interface ThingPaint { on: Brush; lies: Brush; cold?: boolean | undefined }
+
 type Box = readonly [x: number, y: number, w: number, h: number];
 // Where a thing stands, its middle, whether it lies across the page, the side its back is to, and chance for it alone;
 // and the stone of the building it is in.
@@ -15,8 +20,12 @@ export class ThingBrush {
   readonly lamps: Lamp[] = [];
   // How much is to be seen of what is made of many small parts, on a picture so small: fewer are drawn, and larger.
   readonly fine: number;
-  // on: what stands; lies: what is flat on the floor.
-  constructor(readonly on: Brush, readonly lies: Brush) { this.fine = Math.min(1, Math.max(0.4, on.unit / 16)); }
+  readonly on: Brush;
+  readonly lies: Brush;
+  readonly cold: boolean;
+  constructor({ on, lies, cold = false }: ThingPaint) {
+    this.on = on; this.lies = lies; this.cold = cold; this.fine = Math.min(1, Math.max(0.4, on.unit / 16));
+  }
   static of3([r, g, b]: Colour, by: number): Colour { return [r * by, g * by, b * by]; }
   // A colour so far from one to another.
   static between(a: Colour, b: Colour, t: number): Colour {
@@ -39,6 +48,10 @@ export class ThingBrush {
     this.on.round(cx, cy, r, { colour, high, glow: true });
   }
   light(x: number, y: number, bright: number, reach: number): void { this.lamps.push({ x, y, bright, reach }); }
+  // A fire, whose flame may be another's to draw.
+  burns([x, y]: readonly [number, number], [bright, reach]: readonly [number, number], fire: Lamp['fire'] & object): void {
+    this.lamps.push({ x, y, bright, reach, fire });
+  }
   candle(x: number, y: number, on: number): void {
     this.round(x, y, 0.07, [206, 194, 164], on + 0.24);
     this.glow(x, y, 0.04, [255, 214, 140], on + 0.32);

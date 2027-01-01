@@ -45,7 +45,7 @@ export class PointedAt {
   private thing(f: PlanFixture): Pointed {
     const { kind, room, at, of, why } = f, [x, y, w, h] = at, own = room === undefined ? {} : { room };
     const { outline, high } = this.painted([x - 2, y - 3, w + 4, h + 5],
-      (on, lies) => { Things.one(this.plan, f, on, lies); });
+      (on, lies) => { Things.one(this.plan, f, { on, lies }); });
     return { name: this.called(f),
       what: 'thing', kind, ...own, ...of !== undefined && { of }, at,
       outline: outline.length > 2 ? outline : PlanWalls.box([x, y], [x + w, y + h]), ...high && { high },
