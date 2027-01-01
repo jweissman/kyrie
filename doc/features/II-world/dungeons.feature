@@ -2352,7 +2352,8 @@ Feature: Dungeons and sites
     Wanted: "Deepen architectural composition and verticality" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-738)
     How: water stair and salt cellars, quay, gallery, and Playhouse Row above, in a life.
       Acceptance: somebody is met on each; the draper's is come to from the gallery; the way up and the way down differ; seen as film
-    Status: open (1 Jan)
+    Status: open (1 Jan). Written, and had on the pages: a raker in the salt cellars, the Wives at their tally, a page of the Rotunda at the rope (test/gosses-company-leads).
+      Left: the storeys drawn and walked, and the draper's door moved on to the gallery
     When: M22-beta, World
 
   @OR-14374 @P2 @requirement

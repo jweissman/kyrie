@@ -105,6 +105,7 @@ PERSON oriel: Oriel Marchant, at rot_wings
 Role "a page of the Rotunda, small and sharp-faced". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
 Known as "Orrin, a page of the Rotunda" when not knows(party, oriel_unmasked).
 *A slight page in the Rotunda's blue, with soot on one cheek and a prompt-copy under his arm, looks at you with sharp interest. 'You're players,' he says, and the word is a different word in his mouth than in anyone else's. 'True ones. Not Master Fallow's.'*
+Greets "A slight page in the Rotunda's blue has one foot on the rail and both hands on the crane's rope, and a prompt-copy held under his chin. 'Mind the basket,' he says through it. 'It is somebody's supper.'" when not royalCall(pentrice).
 ---
 PERSON cyprian: Cyprian Marchant, at marchant_hall
 Role "the Chancellor's son, a lieutenant of the Watch". Ancestry human. Peaceable. Pronouns he.

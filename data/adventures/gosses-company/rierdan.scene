@@ -13,7 +13,7 @@ SITUATION concourse-scene at concourse
 *The Concourse of the Seven is a paved ring with a tower on each side of it and a fountain that is not working in the middle. Every tower has its own sound: bells from one, from another the click of a hundred abacuses, from a third a low murmur. A carter, a nun, a notary and a boy with a pie cross the ring without once looking at each other.*
 ---
 SITUATION row-scene2 at playhouse_row
-*Playhouse Row is a street of hanging signs and shuttered fronts. At one end stands the Rotunda, a round house with a lead roof and a flag, and at the other, a lower building with its doors chained and its glass painted black: the Wick. Between them, a pie stall, a pawnbroker and a poster-paster asleep under a ladder.*
+*Playhouse Row is a street of hanging signs and shuttered fronts. At one end stands the Rotunda, a round house with a lead roof and a flag, and at the other, a lower building with its doors chained and its glass painted black: the Wick. Between them, a pie stall, a pawnbroker and a poster-paster asleep under a ladder. Where the street ends at a rail over the harbour, a crane leans out with one long rope.*
 ---
 SITUATION print-scene at print_row
 *Quill Alley smells of lampblack and boiled size. Presses thump behind every door. Quartos hang on lines from window to window like washing: sermons, scandals, ballads, and one entire play, pirated, in four pages, with the author's name misspelled.*
@@ -43,7 +43,7 @@ SITUATION king-court-scene at king_court
 *The King's Court is a flagged yard under the King's Tower, where petitioners wait on benches painted with their trades. A halberdier in a tabard stands at each end of the yard. Between them a small dog, belonging to no-one, has made the sunniest spot its own.*
 ---
 SITUATION salt-quay-scene at salt_quay
-[when hour(clock) >= 6 and hour(clock) < 18] *The Salt Quay has a smell you could stand a spoon in. Wives in blue aprons gut herring on slabs and call the weather to each other from stall to stall. A boy runs between the stalls with a bucket, and a wife says without looking up: 'Rain by Thursday, and the Warden's wig in the gutter.'*
+[id salt_quay_scene] [when hour(clock) >= 6 and hour(clock) < 18] *The Salt Quay has a smell you could stand a spoon in. Wives in blue aprons gut herring on slabs and call the weather to each other from stall to stall. A boy runs between the stalls with a bucket, and a wife says without looking up: 'Rain by Thursday, and the Warden's wig in the gutter.'*
 [when hour(clock) >= 18 or hour(clock) < 6] *The Salt Quay is empty of its wives. The slabs are washed down and shining, and the boats knock together in the dark. One window is lit in the Tower of Salt, where they have all gone in.*
 ---
 SITUATION draper-scene at draper
@@ -104,7 +104,8 @@ SITUATION sexton-hall-scene at sexton_hall
 *The Sextons' hall is bare grey stone with a long table, a ledger and a lamp that burns without oil. A roll of names hangs on the wall, in three colours: the buried, the exposed and the owed.*
 ---
 SITUATION salt-hall-scene at salt_hall
-*The Salt-Wives' hall smells of herring brine and wet wool. Three women in grey sit by the fire with their hands in their laps, their eyes on the door. A kettle sings. A scale stands on the table, with a single grain of salt on one pan.*
+[id salt_hall_scene] [when at(salt_wives, salt_hall)] *The Salt-Wives' hall smells of herring brine and wet wool. Three women in grey sit by the fire with their hands in their laps, their eyes on the door. A kettle sings. A scale stands on the table, with a single grain of salt on one pan.*
+[when not at(salt_wives, salt_hall)] *The Salt-Wives' hall smells of herring brine and wet wool. Three chairs stand by a banked fire, each with a shawl over its back. A scale stands on the table, with a single grain of salt on one pan.*
 ---
 SITUATION marchant-hall-scene at marchant_hall
 *The Marchants' hall is a narrow tiled hall with a staircase going up out of sight, and a smell of beeswax and boiled mutton. Portraits of Marchant men hang in a row. Several have had their faces gone over with fresh paint, as though a likeness had been altered to suit.*

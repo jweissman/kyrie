@@ -8,6 +8,8 @@ import type { Frame, Request } from '../src/creation/protocol';
 import type { Choice } from '../src/presentation/choice-list';
 import { Walked } from '../web/reader/walked';
 import { TalkQuestion } from '../src/frame/talk-question';
+import { AdventureHeads } from '../src/world/adventure-heads';
+import { Countries } from '../src/world/countries';
 import { Explored, type Came, type Met } from '../src/frame/explored';
 
 // Gosse and Hepzibah lead somewhere after their first lines (US-06): the week's first step is the book, in a parcel
@@ -93,7 +95,7 @@ describe('a life walked at the Salt Quay', () => {
     expect([came.page, came.here.place.name, came.here.arena]).toEqual([false, 'the Salt Quay', 'harbour-bay']);
     expect([ebba.stand, ebba.talk?.label, ebba.note]).toEqual(['at_the_slab', 'Talk to Ebba Garrow',
       'a herring-wife of the guild of Salt, gutting the morning\'s catch']);
-    expect(came.here.ways.map(w => w.way).sort()).toEqual(['quay_draper', 'row_quay', 'salt_in']);
+    expect(came.here.ways.map(w => w.way).sort()).toEqual(['quay_draper', 'row_quay', 'sack_ladder', 'salt_in', 'water_stair']);
   }, 60_000);
   it('asks nothing of the life until a press, and then has the very rows of the page, and ends where it began', async () => {
     const life = await Ashore.start(), before = JSON.stringify(life.page);
@@ -101,8 +103,8 @@ describe('a life walked at the Salt Quay', () => {
     expect(JSON.stringify(life.page)).toBe(before);
     const { talk } = await life.press(life.ebba.talk);
     expect(talk?.rows).toEqual(TalkQuestion.menu(life.page)!.choices);
-    expect([talk?.name, labels(talk?.rows), talk?.portrait]).toEqual(['Ebba Garrow', ['Ask Ebba about her work',
-      'Ask Ebba what a stranger should see of the city', 'Ask Ebba why she looks at the water',
+    expect([talk?.name, labels(talk?.rows), talk?.portrait]).toEqual(['Ebba Garrow', ['Ask Ebba what a stranger should see of the city',
+      'Ask Ebba about her work', 'Ask Ebba why she looks at the water',
       'To Mistress Pardew\'s draper\'s'], life.ebba.portrait]);
     const left = await life.press(talk!.leave);
     expect([left.talk, left.page, left.here.arena]).toEqual([undefined, false, 'harbour-bay']);
@@ -144,4 +146,68 @@ describe('a life walked at the Salt Quay', () => {
     await j.play('=day 2 06:30');
     expect(ebba()).toBe('pentrice__salt_quay');
   }, 60_000);
+});
+
+// The quay's four storeys (OR-14373), had on the pages: one is heard of from another, and nobody is told twice.
+describe('the four storeys of the Salt Quay', () => {
+  const quay = () => Journey.start('data/campaigns/dun-rierdan.campaign.json', 'quay');
+  const is = (j: Journey, fact: string) => j.holds(`pentrice__${fact}`, 'party');
+  it('leads to whoever is met on each, before the ways on, with four things to press', async () => {
+    const life = await Ashore.start(), first = () => labels(life.page.question?.place?.rows)!;
+    expect([first()[0], first().length]).toEqual(['Talk to Ebba Garrow', 4]);
+    for (const [way, who] of [['water_stair', 'Digory Garrow'], ['water_stair', 'Ebba Garrow'],
+      ['sack_ladder', 'the Salt-Wives'], ['winding_stair', 'Orrin, a page of the Rotunda']] as const) {
+      await life.go(way);
+      expect([way, first()[0]!.replaceAll('\u00a0', ' '), first().length]).toEqual([way, `Talk to ${who}`, 4]);
+    }
+    // He goes on by the name that he is known by, for his own is the King's Players' to tell.
+    await life.go('row_quay', 'row_quay');
+    await life.press(life.came.here.people.find(p => p.talk)!.talk);
+    await life.press(life.came.talk!.rows.find(r => r.label.includes('goes down in the basket')));
+    expect(labels(life.came.talk!.rows)).toContain('Ask Orrin to go on');
+  }, 60_000);
+  it('has its ways in the adventure\'s head, with the flag that one of them is open by', async () => {
+    const country = Countries.provinces.find(c => c.bundle.includes('gosses'))!;
+    const { files } = await AdventureHeads.files(NodeBundleSource.shared, country);
+    const head = Object.entries(files).find(([f]) => f.endsWith('quay.scene.kyr'))![1];
+    expect([/Passage boat_plank/.test(head), /Relation lapwingHome/.test(head)]).toEqual([true, true]);
+  }, 60_000);
+  it('has somebody on each by day, and each of them elsewhere after dark but the raker', async () => {
+    const j = await quay(), at = (who: string) => j.at(`pentrice__${who}`)!.replace('pentrice__', '');
+    const all = () => ['salt_raker', 'herring_wife', 'salt_wives', 'oriel'].map(at);
+    await j.play('To the gallery', 'To Playhouse Row');
+    expect(all()).toEqual(['salt_cellars', 'salt_quay', 'salt_gallery', 'playhouse_row']);
+    await j.play('=18:30');
+    expect(all()).toEqual(['salt_cellars', 'salt_hall', 'salt_hall', 'rot_wings']);
+  }, 60_000);
+  it('burns a lamp for a boat that is late, which the gallery knows of and the cellars do not know that it does', async () => {
+    const j = await quay();
+    await j.play('To the salt cellars');
+    expect([j.seen().includes('no rope on it'), j.takes('To the Lapwing')]).toEqual([true, false]);
+    await j.play('Ask Digory about the lamp', 'To the Salt Quay', 'To the gallery');
+    expect(j.seen()).toContain('one line has none');
+    await j.play('about the line with no stroke', 'To the Salt Quay', 'To the salt cellars');
+    expect(await j.play('Tell Digory the Salt-Wives know')).toContain('four of us waiting');
+  }, 60_000);
+  it('sends word down the rope, and the boat is seen from the rail before she is come to from below', async () => {
+    const j = await quay(), count = 'why the Lapwing still has no stroke';
+    await j.play('Ask Ebba why she looks', 'go up and look', 'To Playhouse Row', 'To the Concourse', 'To Lamp Hill',
+      'To the roof', 'Look out past', 'To Lamp Hill', 'To the Concourse', 'To Playhouse Row', 'Send Ebba word');
+    expect([is(j, 'sailTold'), is(j, 'sentByRope')]).toEqual([true, true]);
+    await j.play('To the Salt Quay');
+    expect([j.offers('Tell Ebba'), j.offers('Ask Ebba about the scrap of sacking')]).toEqual([false, true]);
+    await j.play('=day 2 07:00');
+    expect([j.seen().includes('Lapwing'), j.offers('how her son does')]).toEqual([false, true]);
+    await j.play('To the gallery');
+    expect([j.seen().includes('brown sail'), j.offers(count)]).toEqual([true, true]);
+    await j.play('To the Salt Quay', 'To the salt cellars', 'To the Lapwing', 'what he steered by', 'what he brought home',
+      'To the salt cellars');
+    expect(await j.play('Tell Digory what the Lapwing steered by')).toContain('It smokes');
+    // His mother was told nothing by whoever plays: he has said it himself, and works beside her.
+    await j.play('To the Salt Quay');
+    expect([j.at('pentrice__lapwing_son'), j.offers('how her son does')]).toEqual(['pentrice__salt_quay', false]);
+    expect(await j.play('about the second knife')).toContain('I have not told him');
+    await j.play('To the gallery');
+    expect([j.seen().includes('a new one, small'), j.offers(count)]).toEqual([true, false]);
+  }, 90_000);
 });

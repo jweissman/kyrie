@@ -16,7 +16,7 @@ import { QuietPeople } from './quiet-people'; import { Spent } from './spent';
 import { Narration } from './narration';
 import { ScreenEconomy } from './screen-economy';
 import type { Typed } from './line-moments'; import { ToldConsequences } from './told-consequences'; import { AimMet } from './aim-met';
-import { Spoken } from './spoken'; import { Hand } from './hand'; import { Acting } from '../narrative/acting'; import { PlayerView } from './player-view'; import { CampaignReading } from './campaign-reading'; import { SpeechOwed } from './speech-owed'; import type { Owed } from './speech-turns';
+import { Spoken } from './spoken'; import { Hand } from './hand'; import { Acting } from '../narrative/acting'; import { PlayerView } from './player-view'; import { CampaignReading } from './campaign-reading'; import { SpeechOwed } from './speech-owed'; import { Masked } from './masked'; import type { Owed } from './speech-turns';
 import { Prologue, type Opening, type Told as Opened } from './prologue';
 import { Strangers } from './strangers'; import { Readings } from './readings'; import { WentBy } from './went-by';
 import { Noted, type Note } from './noted';
@@ -569,7 +569,7 @@ export class Narrator {
     // (Given the event whole, for its speaker.)
     const id = at.speaker ?? at.informant;
     const told = SpeechOwed.told(lines,
-      id ? { id, name: this.nameOf(campaign, id) } : undefined, at.fight);
+      id ? { id, name: this.nameOf(campaign, id), called: Masked.called(campaign, id) } : undefined, at.fight);
     // Each engine update marked as one (ExchangeLine.update), for the flow to leave to the log, a sentence at a time.
     return { ...told, lines: told.lines.flatMap(l => ScreenEconomy.parted(l)) };
   }

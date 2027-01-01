@@ -12,7 +12,9 @@ interface Span { quoted: boolean; from: number; to: number }
 // else has been asked in the same talk since; then: what they had left to say before that, still to be asked for
 // (OR-12162).
 export interface Owed { with: string; by: string; turns: string[]; said: string; turn?: number; about?: string;
-  past?: true; then?: Owed }
+  past?: true; then?: Owed;
+  // What the company calls them, where that is not their name (Masked): the row that asks them to go on says it.
+  called?: string }
 // A speech line put in turns: the first, and the rest, if there is any.
 export interface Cut { said: string; rest?: string }
 

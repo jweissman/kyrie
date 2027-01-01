@@ -50,18 +50,7 @@ Module pentrice "Gosse's Company" {
     On success { Decrease quantity(actor, gold) by 12. Assert printerBought(rierdan). }
     Result "Twelve crowns and Gadsby carries them out on his back, in four trips, and stacks them in the Wick's wardrobe. Jem Pudding uses the first for kindling and has to be told what they are.".
   }
-  // 3. The herring procession: the Salt-Wives want a King.
-  Topic salt_procession with salt_wives "Ask the Salt-Wives about the procession on the quay" when royalCall(pentrice) and not herringKing(party) and not herringSkipped(party) once {
-    Says "The eldest looks at you and her face is without expression. 'The Herring King,' she says. 'On the feast of the Shoal. Every year a man is dressed in nets and silver paper and carried the length of the Quay on a hurdle and thrown in the dock. It has always been a fishmonger. We would like it this year to be a player.' The second wife says, 'It's a great honour.' The third holds her tongue and is already smiling.".
-  }
-  Topic herring_yes with salt_wives "I'll be your Herring King" answering salt_procession when true {
-    Says "'Splendid,' says the eldest, with a warmth that is a little too prompt. 'The net is in the back.' You are dressed in silver paper. You are carried down the Quay by eight fishwives, singing, and thrown in the dock to cheers, and come up with a herring in your coat that you never discover the source of. Nothing in the city is ever so friendly as it is that afternoon.".
-    On discuss { Assert herringKing(actor). Give herring_kind to actor. }
-  }
-  Topic herring_no with salt_wives "I'll send a better man, in my place" answering salt_procession when true {
-    Says "'Ah,' says the eldest. 'A man in his place.' She considers. 'We should like to meet him.' It is a threat. It is also a courtesy. In the afternoon Jem Pudding, who has never been asked to do anything with such evident delight, is dressed in paper and carried off.".
-    On discuss { Assert herringSkipped(actor). Assert puddingFool(actor). }
-  }
+  // 3. The herring procession: the Salt-Wives want a King. It is asked of them in quay.scene.
   Kind herring_kind "a silver herring from the Quay" is gear described "A herring cut from tin-leaf, on a ribbon. It is the Herring King's badge, and it admits you to every fishwife's kitchen on the Quay.".
   // 4. The mummers: a street company without a licence, and the sergeant who has to arrest them.
   Topic peverell_mummers with tallis "Ask Sergeant Peverell about the troupe he is not arresting" when royalCall(pentrice) and not mummersLicensed(rierdan) and not mummersTold(party) once {
