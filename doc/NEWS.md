@@ -473,6 +473,11 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   comes through the leaves in spots that the wind moves (OR-14215).
 - **Whoever gives an aim warns any company that its fight is beyond them** (OR-14049, DR-707), and once; it had been said only to one who came alone.
 - **A prince's purse is never said as a number** (OR-14232), where coin is paid, got or traded.
+- **X pressed in the first seconds shows the hall at once** (OR-14214), with its floor and its light, and the rest comes in as it is made. A pillar's
+  reflection has a soft edge, and the roots of the great tree lie in the light and the mist of the floor.
+- **Nobody is told of who is not there** (OR-14227, OR-14228): only somebody present who has met the company says that they will stay behind, and a
+  stranger heard in the dark is told as heard, and never as looking for work. Both were found by blind plays.
+- **Of several with a trouble to tell, whoever has told the fewest speaks first** (OR-14164), and then the nearest.
 
 ## Next to land
 
