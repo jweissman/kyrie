@@ -61,28 +61,50 @@ export class ArenaView {
   // once: at once, with no drawing in from the whole of it, for one who came by a way.
   async show(play: ArenaPlay, once = false): Promise<void> {
     const { arena } = play;
-    await this.set(play);
+    await this.inTurn(async () => this.set(play));
     [this.at, this.units] = [undefined, arena.picture.units];
     this.page.fit();
     this.sharpened();
     this.lens.of(arena.box, this.page.size);
     this.lens.glide(play.walk.at, this.near, once ? 1 : ArenaView.coming);
     this.wake();
+    const { painters, page } = this;
+    setTimeout(() => void painters.ready({ arena, canvas: page.dots }, this.resting.bind(this)), ArenaView.coming);
   }
   // How evenly it is drawn told of, or no longer.
   measured(): void { this.frames.turned(); this.wake(); }
-  // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters).
-  turned(): void {
-    if (this.painters.turned() && this.shown) { void this.set(this.shown.standing.play); }
+  // Until the page has nothing to draw, or has gone on drawing for a second: there is always a rat about somewhere.
+  private async resting(): Promise<void> {
+    for (let i = 0; i < 20 && (this.last || !i); i++) { await new Promise(done => { setTimeout(done, 50); }); }
+  }
+  // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters), once all that it needs
+  // is ready. Until then the picture goes on as it was.
+  turned(): void { void this.inTurn(this.turn.bind(this)); }
+  private async turn(): Promise<void> {
+    const { painters, shown } = this;
+    const by = painters.other(), next = by && shown && await this.made(shown.standing.play, by);
+    painters.turned(by);
+    if (next) { this.put(next); }
     this.wake();
   }
+  // One arena made ready at a time, and by one painter.
+  private turns: Promise<unknown> = Promise.resolve();
+  private async inTurn(work: () => Promise<void>): Promise<void> {
+    const done = this.turns.then(work);
+    this.turns = done.catch(() => undefined);
+    return done;
+  }
   // Made ready for the painter there is, and then put in the place of what was shown.
-  private async set(play: ArenaPlay): Promise<void> {
-    const { painters: { now: painter }, lens } = this;
-    const how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
+  private async set(play: ArenaPlay): Promise<void> { this.put(await this.made(play, this.painters.now)); }
+  private async made(play: ArenaPlay, painter: ArenaPainter): Promise<Shown> {
+    const { lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
     const next = { tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
-    await Promise.all([next.tiles.ready(), next.over.ready()]);
+    await Promise.all([next.tiles.ready(), next.over.ready(), painter.ahead?.({ arena: play.arena,
+      canvas: this.page.dots }, async () => new Promise(done => { setTimeout(done, 4); }))]);
+    return next;
+  }
+  private put(next: Shown): void {
     for (const part of [this.shown?.tiles, this.shown?.over, this.shown?.standing]) { part?.drop(); }
     this.shown = next;
     this.wake();
@@ -137,7 +159,7 @@ export class ArenaView {
     const { painters } = this, wants = painters.paint(frame);
     this.outline.drawn(painters.now.outlines ? undefined : frame.outlined, frame.canvas, frame.points);
     if (wants !== undefined) { return wants || more; }
-    void this.set(shown.standing.play);
+    void this.inTurn(async () => this.set(shown.standing.play));
     return true;
   }
   private told(now: number, ms: number, { tiles, over, standing }: Shown): { frame: Frame; more: boolean } {

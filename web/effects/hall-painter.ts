@@ -5,20 +5,22 @@ import { Blocks } from './blocks';
 import { EffectPainter } from './effect-painter';
 import { type Cell, EffectPlan } from './effect-plan';
 import { EffectPlaces } from './effect-places';
-import { corners } from './effect-shader';
+import { corners, effect, light } from './effect-shader';
 import type { Effect, View } from './effect-types';
 import { FireLight } from './fire-light';
 import { GlCard, type Target } from './gl-card';
 import { HallFloor } from './hall-floor';
 import { HallMarks } from './hall-marks';
+import { figure, mark, mirror, picture, pictures, shade, shine, standing } from './hall-shader';
 import { HallStanding } from './hall-standing';
 import { HallThings } from './hall-things';
 import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
+import { water } from './water-shader';
 
 // All that is worked out once for an arena.
-interface Known { arena: Arena; fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
+interface Known { fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
   things: HallThings; effects: EffectPainter }
 
 // An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the
@@ -35,16 +37,27 @@ export class HallPainter implements ArenaPainter {
   private readonly card = new GlCard(this.canvas, corners, ['place', 'shape', 'turn', 'own', 'stands']);
   private readonly standing = new HallStanding(this.card, new HallMarks(this.card), new PoolPainter(this.card));
   private readonly pictures = new Map<string, WebGLTexture>();
-  private known?: Known;
+  private readonly known = new Map<Arena, Known>();
   private field?: Target;
   private low?: Target;
+  // All that it ever draws by, the floor's first.
+  private static readonly shaders = [{ source: picture }, { source: shine }, { source: shine, corners: standing },
+    ...[light, effect, water, pictures, figure, shade, mirror, mark].map(source => ({ source }))];
+  // The canvas is sized too: a card stands an eighth of a second over that, if it was another size before.
+  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
+    await wait();
+    if (!this.canvas.isConnected) { ArenaCanvas.sized(this.canvas, canvas); }
+    await wait();
+    this.of(arena);
+    await this.card.ahead(HallPainter.shaders, wait);
+  }
   drop(): void { this.card.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   dropped(key: string): void {
     const was = this.pictures.get(key);
     if (was) { this.card.gl.deleteTexture(was); this.pictures.delete(key); }
   }
   paint(frame: Frame): boolean {
-    const { card, card: { gl } } = this, view = this.ready(frame), { seconds } = frame;
+    const { card, card: { gl } } = this, view = this.seen(frame), { seconds } = frame;
     const { fires, mists, floor, pools, things, effects } = this.of(frame.arena), { sky } = HallPainter;
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
@@ -68,7 +81,7 @@ export class HallPainter implements ArenaPainter {
     return 0.8 - 1.6 * Math.min(1, Math.max(0, (y - top) / high));
   }
   // The canvas and every picture of the frame made ready; and how the arena is seen on it.
-  private ready(frame: Frame): View {
+  private seen(frame: Frame): View {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
     ArenaCanvas.sized(canvas, [wide, tall]);
@@ -89,23 +102,24 @@ export class HallPainter implements ArenaPainter {
     return to;
   }
   // Mist has no edge to lose, and is drawn small.
-  private misted(cells: readonly Cell[], { who }: Frame, view: View): Target | undefined {
+  private misted(cells: readonly Cell[], { who, arena }: Frame, view: View): Target | undefined {
     if (!cells.length) { return undefined; }
     this.low = this.coarse(this.low, view, [0, 0, 0, 0]);
-    this.known!.effects.cells(cells, () => 0, who.map(w => w.at));
+    this.of(arena).effects.cells(cells, () => 0, who.map(w => w.at));
     return this.low;
   }
   private shown(key: string): WebGLTexture { return this.pictures.get(key)!; }
+  // Worked out the first time it is come to, and kept: the page stands some 30 ms over it.
   private of(arena: Arena): Known {
-    if (this.known?.arena !== arena) {
-      const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
-      const shown = this.shown.bind(this);
-      this.known = { arena, fires, mists: EffectPlaces.mists(arena.pointed),
-        pools: new PoolView(arena.water ?? [], blocks, fires), 
-        floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena) }),
-        things: new HallThings(card, new LitFigure(blocks), shown),
-        effects: new EffectPainter(card, new FireLight(blocks)) };
-    }
-    return this.known!;
+    const known = this.known.get(arena);
+    if (known) { return known; }
+    const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
+    const shown = this.shown.bind(this), made = { fires, mists: EffectPlaces.mists(arena.pointed),
+      pools: new PoolView(arena.water ?? [], blocks, fires),
+      floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena) }),
+      things: new HallThings(card, new LitFigure(blocks), shown),
+      effects: new EffectPainter(card, new FireLight(blocks)) };
+    this.known.set(arena, made);
+    return made;
   }
 }
