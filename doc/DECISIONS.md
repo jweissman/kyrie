@@ -5729,6 +5729,10 @@ In the [gardens](architecture/mission-22/beta/asks/2026-12-31-vegetation.md), th
 The ground shows between the limbs. A crown casts its own shadow along the same ray as the walls. The finer
 sprays cost more faces at close range, so they fall away on a small map while the limbs keep their places.
 
+The [review of the fittings](architecture/mission-22/beta/asks/2026-12-31-prop-review.md) starts with their
+outlines in a furnished room. The vessels of a shrine stand on their own feet or hang from a support.
+A loose object keeps its form on a worktable. A carving may flatten the same device into an inlay.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different

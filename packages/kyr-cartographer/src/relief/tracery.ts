@@ -129,13 +129,16 @@ export class Tracery {
   }
   private wash(glass: Pattern, lit: Float32Array, i: number, [u, v]: [number, number]): void {
     let r = 0, g = 0, b = 0, n = 0;
-    for (let j = 0; j < 4; j++) {
-      const k = Tracery.pane(glass, u + (j % 2 ? 0.021 : -0.021), v + (j < 2 ? 0.015 : -0.015));
+    // Edges soften with distance from the lead. Keep the centre sample through the narrow petals.
+    const blur = 0.006 + v * 0.009;
+    for (let j = 0; j < 5; j++) {
+      const k = j === 4 ? Tracery.pane(glass, u, v)
+        : Tracery.pane(glass, u + (j % 2 ? blur : -blur), v + (j < 2 ? blur : -blur));
       if (k <= 0) { continue; }
       const colour = Tracery.colours[k]!;
       r += colour[0]; g += colour[1]; b += colour[2]; n++;
     }
-    const f = (1 - 0.5 * v) * 0.16, left = 1 - f * n;
+    const f = (1 - 0.5 * v) * 0.15, left = 1 - f * n;
     lit[i] = lit[i]! * left + r * f / 145;
     lit[i + 1] = lit[i + 1]! * left + g * f / 145;
     lit[i + 2] = lit[i + 2]! * left + b * f / 145;

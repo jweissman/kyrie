@@ -1,6 +1,8 @@
 import type { Point } from '../plan-types';
 import type { Layer, Prop } from '../prop-patterns';
+import { Craft } from './craft';
 import { Instrument } from './instrument';
+import { Sanctuary } from './sanctuary';
 import { Statues } from './statues';
 import { StillLife } from './still-life';
 import { Trees } from './trees';
@@ -11,9 +13,13 @@ interface Frame { origin: Point; right: Point; down: Point; lift: number }
 
 // An oriented rectangle. Turning a part also turns its contents, keeping their heights and round profiles.
 export class PropPainter {
+  private craft?: Craft;
   private instrument?: Instrument;
+  private sanctuary?: Sanctuary;
   constructor(private readonly by: ThingBrush, private readonly it: Placed) {}
-  paint(prop: Prop, wide: boolean): void {
+  paint(prop: Prop, kind: string): void {
+    const wide = kind === 'inlay' || kind === 'worktable';
+    if (wide || kind === 'find') { this.craft = new Craft(this.it, this.by); }
     const { box: [x, y, w, h], facing } = this.it;
     const across = Math.max(w, h), depth = Math.min(w, h);
     const size = Math.min(depth, across / (wide ? 2 : 1)), length = wide ? size * 2 : size;
@@ -21,7 +27,9 @@ export class PropPainter {
     const origin: Point = [x + (w - a) / 2, y + (h - b) / 2];
     const frame = this.turn({ origin, right: [a, 0], down: [0, b], lift: 0 }, wide ? (facing + 3) % 4 : 0);
     for (const part of prop.parts) { this.part(frame, part); }
+    this.craft?.finish();
     this.instrument?.finish();
+    this.sanctuary?.finish();
   }
   private at({ origin: [x, y], right: [a, b], down: [c, d] }: Frame, u: number, v: number): Point {
     return [x + a * u + c * v, y + b * u + d * v];
@@ -41,12 +49,18 @@ export class PropPainter {
     }
     const unit = Math.min(Math.hypot(...own.right), Math.hypot(...own.down)) / 10;
     const design = motifs[draw];
-    if (!Array.isArray(design)) {
+    if (this.craft || !Array.isArray(design)) {
       const [cx, cy] = this.at(own, 0.5, 0.5), half = unit * 5;
       const placed: Placed = { ...this.it, cx, cy, box: [cx - half, cy - half, 2 * half, 2 * half] };
       const angle = Math.atan2(own.right[1], own.right[0]);
-      if (typeof design !== 'string') {
-        new Trees(placed, this.by).paint(design.tree, own.lift, angle);
+      if (Array.isArray(design)) {
+        this.craft!.part(draw, design, placed, [own.lift, angle, Math.hypot(...own.right)]);
+      } else if (typeof design !== 'string') {
+        if ('tree' in design) { new Trees(placed, this.by).paint(design.tree, own.lift, angle); }
+        else {
+          this.sanctuary ??= new Sanctuary(this.it, this.by);
+          this.sanctuary.part(design.shrine, placed, own.lift, angle);
+        }
       } else if (design === 'bound' || design === 'spread' || design === 'fountain') {
         new StillLife(placed, this.by).paint(design, own.lift, angle);
       } else if (design === 'guard' || design === 'bust' || design === 'victory' || design === 'enthroned') {

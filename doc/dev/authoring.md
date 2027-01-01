@@ -1107,7 +1107,7 @@ Write a named pattern in `data/generation/prop-patterns.json`. A part is a motif
 then the forms that cover it. For example, a small shrine can be made from a tripod and a furnace.
 
 ```json
-"votive-brazier": [["tripod", 2, 24, 96, 76, 21], ["furnace", 10, 0, 80, 75, 17]]
+"votive-brazier": [["feet"], ["furnace"]]
 ```
 
 A name alone fills the parent. The next four numbers are left, back, width and depth in hundredths of the

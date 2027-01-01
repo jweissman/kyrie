@@ -49,10 +49,8 @@ export class Trees extends Foliage {
     const fork: Vertex = [spreading ? -10 : 2, 33, spreading ? 39 : 46];
     this.roots(0, wide);
     this.rod(bark, wide * 1.08, [0, 33, 14], fork, wide * 0.83);
-    const ends: Tip[] = spreading
-      ? [[-68, 27, 78, 31], [-39, 13, 116, 39], [13, 8, 125, 41], [54, 18, 109, 36],
-        [71, 40, 79, 26], [32, 54, 113, 36], [-29, 56, 107, 35], [-4, 35, 129, 40]]
-      : kind === 'pear' || kind === 'beech'
+    if (spreading) { this.oak(kind, fork); return; }
+    const ends: Tip[] = kind === 'pear' || kind === 'beech'
         ? [[-32, 20, 114, 38], [39, 22, 103, 34], [-48, 39, 89, 30], [17, 12, 142, 35],
           [44, 48, 120, 29], [0, 54, 108, 37], [-11, 32, 151, 35]]
         : kind === 'thorn' || kind === 'blossom'
@@ -63,8 +61,24 @@ export class Trees extends Foliage {
     for (const [x, y, z, r] of ends) {
       const tip: Vertex = [x + this.it.dice.either(5), y, z + this.it.dice.either(6)];
       this.limb(fork, tip, wide * 0.51);
-      this.tuft(tip, r, leaf[kind], spreading ? 0.56 : 0.84, 0.91 - x / 520);
+      this.tuft(tip, r, leaf[kind], 0.84, 0.91 - x / 520);
       if (kind === 'pear' || kind === 'thorn' || kind === 'blossom') { this.bloom(kind, tip, r); }
+    }
+  }
+  private oak(kind: 'oak' | 'oldtree', fork: Vertex): void {
+    // Three knees carry the crown. Leave a window on either side of the upright limb.
+    const boughs: [Vertex, Tip[]][] = [
+      [[-42, 30, 53], [[-75, 30, 78, 26], [-45, 12, 107, 36], [-38, 49, 99, 30]]],
+      [[21, 39, 55], [[72, 33, 90, 29], [44, 19, 117, 39], [32, 61, 109, 30]]],
+      [[-13, 24, 81], [[-14, 14, 135, 40], [17, 20, 126, 32], [-9, 51, 117, 30]]],
+    ];
+    for (const [joint, tips] of boughs) {
+      this.rod(bark, 10, fork, joint, 7);
+      for (const [x, y, z, r] of tips) {
+        const tip: Vertex = [x + this.it.dice.either(4), y, z + this.it.dice.either(6)];
+        this.limb(joint, tip, 5);
+        this.tuft(tip, r, leaf[kind], 0.64, 0.68 + (z - 75) / 175 - x / 490);
+      }
     }
   }
   private limb(base: Vertex, tip: Vertex, r: number): void {
@@ -98,14 +112,15 @@ export class Trees extends Foliage {
       this.rod(cedar ? bark : [169, 119, 74], 13 - 3 * i, joints[i - 1]!, joints[i]!, 11 - 3 * i);
     }
     const ends: Tip[] = cedar
-      ? [[-60, 22, 74, 37], [52, 20, 76, 43], [-12, 38, 75, 33], [-41, 28, 115, 39],
-        [50, 39, 112, 36], [4, 28, 116, 42], [0, 27, 161, 48]]
+      ? [[-65, 27, 71, 32], [-27, 27, 74, 26], [59, 35, 86, 38], [19, 33, 83, 25],
+        [-49, 35, 120, 36], [-12, 36, 117, 24], [49, 25, 129, 28], [16, 29, 126, 22],
+        [-13, 33, 161, 35], [22, 32, 160, 27]]
       : [[-62, 34, 67, 28], [-36, 22, 92, 26], [54, 39, 79, 32], [8, 52, 88, 20], [26, 20, 113, 34]];
     for (const [u, y, z, r] of ends) {
-      const base: Vertex = cedar ? [0, 32, z - 20] : joints[z > 80 ? 2 : 1]!;
+      const base: Vertex = cedar ? [0, 32, z - 16] : joints[z > 80 ? 2 : 1]!;
       const tip: Vertex = [u, y, z];
       this.limb(base, tip, 4.6);
-      this.tuft(tip, r, leaf[kind], cedar ? 0.25 : 0.44, z / 340 + 0.53);
+      this.tuft(tip, r, leaf[kind], cedar ? 0.22 : 0.44, z / 280 + 0.4);
       if (!cedar) {
         for (let i = 0; i < 3; i++) { this.orb([95, 146, 219], u + 5 * i, y + r * 0.72, z + i % 2 * 4, 3); }
       }
