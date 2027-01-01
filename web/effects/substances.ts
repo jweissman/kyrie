@@ -6,6 +6,10 @@ export const substances: Readonly<Record<string, Substance>> = {
     rises: 3.1, widens: 0.35, sways: 0.4, grain: { size: 0.6, long: 2.6, ragged: 1.05, speed: 1.05 },
     light: { colour: [255, 160, 34], reach: 12, bright: 1.25, wavers: 0.7 },
     behind: ['smoke', 'coals'], before: ['embers'] },
+  // Fire that is thrown, and does not stand and burn: it goes up less than it goes out.
+  flare: { colours: [[110, 20, 8], [214, 70, 16], [250, 150, 50], [255, 232, 170]], strong: 1, hides: 0.75,
+    rises: 0.8, widens: 0.8, sways: 0.2, grain: { size: 0.55, long: 1.3, ragged: 1.1, speed: 1.2 },
+    light: { colour: [255, 160, 34], reach: 12, bright: 0.9, wavers: 0.3 } },
   coals: { colours: [[44, 12, 8], [120, 26, 8], [214, 82, 22], [250, 156, 66]], strong: 0.9, hides: 0.9, broad: 1.22,
     least: 12, rises: 0.05, widens: 1, sways: 0, grain: { size: 0.5, long: 1, ragged: 0.6, speed: 0.16 } },
   smoke: { colours: [[52, 48, 52], [64, 60, 64], [80, 75, 78], [98, 92, 94]], strong: 0.26, hides: 1,
@@ -22,10 +26,27 @@ export const substances: Readonly<Record<string, Substance>> = {
   frost: { colours: [[70, 110, 160], [126, 176, 214], [190, 224, 240], [244, 252, 255]], strong: 0.85, hides: 0.7,
     rises: 0.25, widens: 1.1, sways: 0.05, grain: { size: 0.42, long: 1, ragged: 0.7, speed: 0.06, sharp: 1 },
     light: { colour: [150, 200, 255], reach: 5, bright: 0.4, wavers: 0.15 } },
+  // The same in the air, blown: a white breath and no edges.
+  cold: { colours: [[84, 124, 172], [140, 184, 218], [196, 226, 242], [244, 252, 255]], strong: 0.8, hides: 0.55,
+    rises: 0.3, widens: 1.3, sways: 0.1, grain: { size: 0.5, long: 0.6, ragged: 1.3, speed: 0.5, gaps: 0.35 },
+    light: { colour: [150, 200, 255], reach: 5, bright: 0.4, wavers: 0 } },
   // Force is light made hard: nearly white at its heart, with a clean edge and little grain.
   force: { colours: [[46, 62, 168], [104, 130, 255], [182, 202, 255], [250, 252, 255]], strong: 1, hides: 0.35,
     rises: 0.05, widens: 1, sways: 0, grain: { size: 0.9, long: 1, ragged: 0.3, speed: 1.3 },
     light: { colour: [126, 154, 255], reach: 9, bright: 0.45, wavers: 0 } },
+  // The same stood on its edge, as a wall of it is: a thin light that goes up.
+  veil: { colours: [[46, 62, 168], [92, 116, 236], [150, 174, 250], [214, 224, 255]], strong: 0.5, hides: 0.3,
+    rises: 6, widens: 1, sways: 0, grain: { size: 1.4, long: 3, ragged: 0.25, speed: 0.35 },
+    light: { colour: [126, 154, 255], reach: 9, bright: 0.45, wavers: 0 } },
+  lightning: { colours: [[70, 48, 170], [146, 124, 255], [212, 204, 255], [255, 253, 255]], strong: 1, hides: 0.2,
+    rises: 0.05, widens: 1, sways: 0, grain: { size: 0.8, long: 1, ragged: 0.5, speed: 1.6 },
+    light: { colour: [168, 146, 255], reach: 9, bright: 0.5, wavers: 0 } },
+  radiance: { colours: [[150, 96, 30], [232, 176, 78], [255, 224, 150], [255, 250, 232]], strong: 0.65, hides: 0.2,
+    rises: 2.4, widens: 0.8, sways: 0.1, grain: { size: 0.9, long: 3, ragged: 0.5, speed: 0.5 },
+    light: { colour: [255, 214, 130], reach: 9, bright: 0.5, wavers: 0.1 } },
+  // A foul air, and no fire: it gives no light.
+  poison: { colours: [[38, 52, 20], [70, 94, 34], [110, 140, 54], [150, 176, 84]], strong: 0.55, hides: 1,
+    rises: 0.8, widens: 1.5, sways: 0.3, grain: { size: 1, long: 1, ragged: 1.2, speed: 0.12, gaps: 0.5 } },
   water: { colours: [[9, 13, 27], [52, 53, 66], [112, 108, 112], [196, 214, 236]], strong: 1, hides: 0.6,
     rises: 0.1, widens: 1.05, sways: 0.1, grain: { size: 0.7, long: 1, ragged: 0.3, speed: 1 } },
 };

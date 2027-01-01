@@ -2063,6 +2063,17 @@ Feature: Fights that cost
     Status: closed (1 Jan): how far through it a body is (Body.hurt, arena-painter.ts), and web/effects/blow-marks.ts for
       the dust, which gives no light. Nobody but a rat shrinks from a blow as yet
 
+  @OR-14153 @P2
+  Scenario: A ray, a burst, a cone, an aura, a wall and a chain are each seen for what they are
+    Spec: test/small/effects.test.ts
+    In: A spell over more than one place
+    Test: goes as far as it is told to, and is hidden by whoever stands before it
+    Sources: OR-14153 (the marks of OR-14113 after the bolt): a page tells of each by plain values, from where, to where, of
+      what, how long since and for how long
+    Status: closed (1 Jan): web/effects/spell-fields.ts, of fire, flare, cold, frost, force, veil, lightning, radiance and
+      poison (substances.ts). With a hundred rats in view none costs the card more than .4 ms, but a fireball 1.6 and foul
+      air .8. The double of somebody is not drawn yet, and nobody who did not make them has been asked to tell them apart
+
   @OR-14114 @P1 @requirement
   Scenario: Ten fights of a first evening are watched press by press, and what a fight asks of a player is said
     Wanted: "normal combat really needs a rethink"; "The normal condition of combat should be forward progression" | the
