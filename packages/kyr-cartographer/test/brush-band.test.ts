@@ -24,9 +24,9 @@ describe('a band painted half clear', () => {
   it('is one ring and no string of strips: as thick at its joints as between them, on both its edges', () => {
     const ring = Band.round(4, 16), on = Band.of([...ring, ring[0]!], 1);
     for (const far of [3.6, 4, 4.3]) {
-      const seen = Array.from({ length: 360 }, (_, i) => Band.at(on, Band.on(far, i / 360)));
-      expect(Math.max(...seen)).toBeCloseTo(0.6, 5);
-      expect(Math.min(...seen)).toBeCloseTo(0.6, 5);
+      const uneven = Array.from({ length: 360 }, (_, i) => Band.at(on, Band.on(far, i / 360)))
+        .filter(cover => Math.abs(cover - 0.6) > 1e-5);
+      expect(uneven).toEqual([]);
     }
     expect(Band.at(on, [6, 6])).toBe(0);
   });

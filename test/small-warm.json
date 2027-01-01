@@ -1,6 +1,7 @@
 {
   "about": "The time each small spec takes in a process already warm, in milliseconds (scripts/small-lane.ts --keep): the order test:small spends its budget in.",
   "files": {
+    "packages/kyr-cartographer/test/brush-band.test.ts": 60,
     "packages/kyr-cartographer/test/ink-names.test.ts": 234,
     "packages/kyr-cartographer/test/plan-built.test.ts": 29,
     "packages/kyr-cartographer/test/plan-holds.test.ts": 61,
