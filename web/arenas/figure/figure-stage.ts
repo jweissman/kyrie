@@ -30,7 +30,7 @@ export class FigureStage {
     this.gl = gl;
     this.worn = Array.from({ length: FigureStage.looks }, (_, n) => n ? FigureStage.look(n)
       : Callings.dressed('commoner', Callings.drawn['commoner']!.wears));
-    this.crowd = new FigureCrowd(gl, this.made, this.poses, this.worn.map(w => w.look));
+    this.crowd = new FigureCrowd(gl, { mesh: this.made }, this.poses, this.worn.map(w => w.look));
     this.ground = new FigureGround(gl);
   }
   // One of a crowd: of each calling by turns, in a coat of cloth that people can dye, with a skin and a face of their

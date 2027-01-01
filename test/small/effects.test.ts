@@ -59,6 +59,9 @@ describe('What stands in the way of a light, or of an eye', () => {
     expect(blocks.all[0]).toMatchObject({ high: 2, box: [13, 9, 15, 11] });
     expect(blocks.clear([10, 10], [18, 10])).toBe(false);
     expect(blocks.clear([10, 10], [18, 16])).toBe(true);
+    // A short line is held against what stands near it alone.
+    expect([[12.5, 13.5, 10], [12.5, 13.5, 8], [15.5, 16.5, 10], [11, 16, 10]].map(([from, to, y]) =>
+      blocks.clear([from!, y!], [to!, y!]))).toEqual([false, true, true, false]);
     const round = blocks.around([10, 10], 8, 20);
     expect([...round].map(n => Math.round(n * 10) / 10)).toEqual([3, 20, 20, 20, 20, 20, 20, 20]);
   });

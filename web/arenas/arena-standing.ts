@@ -31,7 +31,8 @@ export class ArenaStanding {
   who(points: number, size: Both): Stood[] {
     const { play, lens } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
     const out: Stood[] = [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
-      draw: ArenaFigure.as.bind(ArenaFigure, bearing) }];
+      draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
+        gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies } }];
     for (const r of play.rats.about) {
       const { at: now, gone } = play.ratAt(r), how = { facing: r.facing, gone, dead: r.doing === 'fallen' };
       if (!this.sees(now, size)) { continue; }

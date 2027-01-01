@@ -10,7 +10,11 @@ export interface Tile { key: string; picture: Picture; at: Box; part: number }
 // many of its points there are to a square; and their own drawing, for any canvas. tall, wide: how high they stand, and
 // how far to either side, in squares.
 export interface Stood { id: string; at: Point; put: [number, number]; unit: number; tall: number; wide: number;
+  body?: Body;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
+// A body in the round, for a painter that can have it drawn so: who it is, by the name its clothes go by; which way it
+// faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or down.
+export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; lies?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];

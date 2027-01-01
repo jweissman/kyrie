@@ -12,6 +12,9 @@ interface Pointed { what?: string; at: readonly number[]; outline: readonly (rea
 export class Blocks {
   // Lower than this and it is looked and lit over.
   static readonly least = 1.2;
+  // Squares to a side of each part of the floor that it is known for what stands there.
+  private static readonly part = 4;
+  private readonly parts = new Map<number, readonly Block[]>();
   constructor(readonly all: readonly Block[]) {}
   // From what can be pointed at in an arena, whose outline is of the thing as it is drawn: its foot below, and its top
   // the same again so much higher up the picture as it is high.
@@ -71,11 +74,24 @@ export class Blocks {
   clear(a: Point, b: Point): boolean {
     const [left, right] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
     const [top, under] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
-    for (const { foot, box } of this.all) {
+    for (const { foot, box } of this.along(left, top, right, under)) {
       if (right < box[0] || left > box[2] || under < box[1] || top > box[3]) { continue; }
       if (foot.some((p, i) => Blocks.cross([a, b], [p, foot[(i + 1) % foot.length]!]))) { return false; }
     }
     return true;
+  }
+  // Whatever stands in the parts of the floor that a line goes through, if it is a short one; else all there is. There
+  // may be hundreds of such lines to a frame, and dozens of pillars.
+  private along(left: number, top: number, right: number, under: number): readonly Block[] {
+    const { part } = Blocks, x = Math.floor(left / part), y = Math.floor(top / part);
+    const wide = Math.floor(right / part) - x, tall = Math.floor(under / part) - y;
+    if (wide > 1 || tall > 1) { return this.all; }
+    const key = ((x + 4096) * 8192 + y + 4096) * 4 + wide * 2 + tall, had = this.parts.get(key);
+    if (had) { return had; }
+    const [l, t, r, d] = [x * part, y * part, (x + wide + 1) * part, (y + tall + 1) * part];
+    const made = this.all.filter(({ box }) => box[0] <= r && box[2] >= l && box[1] <= d && box[3] >= t);
+    this.parts.set(key, made);
+    return made;
   }
   private static cross([a, b]: readonly [Point, Point], [c, d]: readonly [Point, Point]): boolean {
     return Blocks.side(a, b, c) * Blocks.side(a, b, d) < 0 && Blocks.side(c, d, a) * Blocks.side(c, d, b) < 0;

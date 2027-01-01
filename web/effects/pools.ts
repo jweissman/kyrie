@@ -15,7 +15,9 @@ export class Pools {
   static readonly rings = { seconds: 5, most: 8 };
   // How far from its edge it has its whole depth, in squares.
   private static readonly shelves = 0.6;
-  constructor(readonly all: readonly Pool[]) {}
+  // The box of each one's edge: nearly everybody is out of all of them.
+  private readonly boxes: readonly Box[];
+  constructor(readonly all: readonly Pool[]) { this.boxes = all.map(p => Spans.box(p.at)); }
   private static readonly boxes = new WeakMap<Pool, Box>();
   static box(pool: Pool): Box {
     const box = Pools.boxes.get(pool) ?? Spans.box(pool.seen);
@@ -25,7 +27,9 @@ export class Pools {
   // How far somebody at a place is down in the water, in squares: none on the floor, and the whole depth a step in.
   sunk(at: Point): number {
     let sunk = 0;
-    for (const { at: edge, deep } of this.all) {
+    for (const [i, { at: edge, deep }] of this.all.entries()) {
+      const [left, top, right, under] = this.boxes[i]!;
+      if (at[0] < left || at[0] > right || at[1] < top || at[1] > under) { continue; }
       const part = Math.min(1, Pools.inward(at, edge) / Pools.shelves);
       sunk = Math.max(sunk, deep * part * part * (3 - 2 * part));
     }

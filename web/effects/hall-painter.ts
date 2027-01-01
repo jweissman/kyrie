@@ -7,6 +7,7 @@ import { type Cell, EffectPlan } from './effect-plan';
 import { EffectPlaces } from './effect-places';
 import { corners, effect, light } from './effect-shader';
 import type { Effect, View } from './effect-types';
+import { type Crowd, FigureSheet } from './figure-sheet';
 import { FireLight } from './fire-light';
 import { GlCard, type Target } from './gl-card';
 import { HallFloor } from './hall-floor';
@@ -38,12 +39,17 @@ export class HallPainter implements ArenaPainter {
   private readonly standing = new HallStanding(this.card, new HallMarks(this.card), new PoolPainter(this.card));
   private readonly pictures = new Map<string, WebGLTexture>();
   private readonly known = new Map<Arena, Known>();
+  private readonly sheet: FigureSheet;
   private field?: Target;
   private low?: Target;
   // All that it ever draws by, the floor's first.
   private static readonly shaders = [{ source: pictures }, { source: shine }, { source: shine, corners: standing },
     { source: water, corners: lying },
     ...[light, effect, picture, figure, shade, mirror, mark].map(source => ({ source }))];
+  // crowd: whoever draws bodies in the round with the card, where anybody does.
+  constructor(crowd?: (gl: WebGL2RenderingContext) => Crowd) {
+    this.sheet = new FigureSheet(this.card, crowd?.(this.card.gl));
+  }
   // The canvas is sized too: a card stands an eighth of a second over that, if it was another size before.
   async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
     await wait();
@@ -51,6 +57,7 @@ export class HallPainter implements ArenaPainter {
     await wait();
     this.of(arena);
     await this.card.ahead(HallPainter.shaders, wait);
+    await this.sheet.ahead(wait);
   }
   drop(): void { this.card.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
   dropped(key: string): void {
@@ -118,7 +125,7 @@ export class HallPainter implements ArenaPainter {
     const shown = this.shown.bind(this), made = { fires, mists: EffectPlaces.mists(arena.pointed),
       pools: new PoolView(arena.water ?? [], blocks, fires),
       floor: new HallFloor(card, blocks, { shown, deep: HallPainter.deep(arena), far: HallStanding.deeps.floor }),
-      things: new HallThings(card, new LitFigure(blocks), shown),
+      things: new HallThings(card, this.sheet, new LitFigure(blocks), shown),
       effects: new EffectPainter(card, new FireLight(blocks)) };
     this.known.set(arena, made);
     return made;

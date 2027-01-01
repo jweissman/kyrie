@@ -46,7 +46,13 @@ export class LitFigure {
     const near = this.near(there, fires), whole = Math.min(1, near.reduce((n, l) => n + l.strong, 0));
     return { dim: Math.max(0, 0.2 + 0.24 * this.shaded(there.at) - 0.34 * whole), warm: near.slice(0, 2) };
   }
-  private near({ at, seconds }: There, fires: readonly Effect[]): Lit[] {
-    return this.light.at(at, fires, seconds).sort((a, b) => b.strong - a.strong);
+  // The fires at a place, the strongest first: asked twice in a frame as the shade is, and kept for that frame.
+  private near({ at, seconds }: There, fires: readonly Effect[]): readonly Lit[] {
+    const known = this.lights.get(at);
+    if (known?.seconds === seconds && known.fires === fires) { return known.all; }
+    const all = this.light.at(at, fires, seconds).sort((a, b) => b.strong - a.strong);
+    this.lights.set(at, { seconds, fires, all });
+    return all;
   }
+  private readonly lights = new WeakMap<Point, { seconds: number; fires: readonly Effect[]; all: readonly Lit[] }>();
 }

@@ -88,4 +88,29 @@ describe('the joints as they go', () => {
       expect(foot[2]).toBeWithin(-3, 6);
     }
   });
+  test('a blow goes round before whoever strikes, from their right to their left, and ends where it began', () => {
+    const poses = new Poses(), { hand } = new Joints(0, Bones.rest).arms[1];
+    const at = [0, 0.25, 0.5, 0.7, 1].map(part => {
+      const [a, b, t] = poses.once('strike', part, Stances.plain);
+      const [from, to] = [a, b].map(n => Bones.moved(poses.rows.subarray(n * Bones.wide, (n + 1) * Bones.wide),
+        Bone.right, [hand[0], hand[1], hand[2]]));
+      return from!.map((n, i) => n + (to![i]! - n) * t);
+    });
+    for (const p of at) { expect(p[2]).toBeWithin(20, 110); }
+    expect(at[1]![1]).toBeGreaterThan(at[2]![1]!);
+    expect(at[2]![1]).toBeGreaterThan(at[3]![1]!);
+    expect(at[2]![0]).toBeGreaterThan(at[0]![0]! + 10);
+    expect(Math.hypot(...at[0]!.map((n, i) => n - at[4]![i]!))).toBeLessThan(6);
+  });
+  test('whoever falls lies on the floor at the end, and not in it', () => {
+    const poses = new Poses(), { chest, hips } = new Joints(0, Bones.rest);
+    const high = [0, 1].map(part => {
+      const [a, b, t] = poses.once('fall', part, Stances.plain), n = t < 0.5 ? a : b;
+      const rows = poses.rows.subarray(n * Bones.wide, (n + 1) * Bones.wide);
+      return [[Bone.chest, chest], [Bone.hips, hips]].map(([bone, at]) => Bones.moved(rows, bone as number,
+        [...at as readonly [number, number, number]])[2]);
+    });
+    for (const n of high[0]!) { expect(n).toBeGreaterThan(40); }
+    for (const n of high[1]!) { expect(n).toBeWithin(2, 20); }
+  });
 });

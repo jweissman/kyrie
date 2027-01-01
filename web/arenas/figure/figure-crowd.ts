@@ -6,9 +6,10 @@ import { Poses } from './poses';
 
 // What of the floor is seen: the place at the canvas's upper left, in squares; its points to a square, and its size;
 // and the first and last rows of the floor there are, by which depth is told; and the seconds gone, by which what goes
-// round somebody does.
+// round somebody does. over: with the first row at the foot, as in a picture that is drawn from.
 export interface Sight { left: number; top: number; unit: number; canvas: readonly [number, number];
-    rows: readonly [number, number]; time?: number }
+    rows: readonly [number, number]; time?: number;
+    over?: boolean }
 // Somebody: where they stand, how high off the floor, and which way they face; the two poses they are between and how
 // far (Poses.at); and how they look, by number.
 export interface Somebody { at: readonly [number, number]; up?: number; facing: number;
@@ -33,10 +34,10 @@ export class FigureCrowd {
   // Where the card takes somebody's place and pose.
   private readonly own: readonly number[];
     private readonly named: Record<string, WebGLUniformLocation | null> = {};
-  constructor(private readonly gl: WebGL2RenderingContext, mesh: Made, private readonly kept: Poses,
-    private readonly looked: Look[]) {
-    this.program = this.linked();
-    
+  constructor(private readonly gl: WebGL2RenderingContext, { mesh, program = FigureCrowd.asked(gl) }:
+    { mesh: Made; program?: WebGLProgram }, private readonly kept: Poses, private readonly looked: Look[]) {
+    this.program = this.linked(program);
+    this.plainly();
     this.people = gl.createBuffer();
     this.own = ['place', 'pose'].map(name => gl.getAttribLocation(this.program, name));
     this.given = this.laid(mesh);
@@ -48,10 +49,14 @@ export class FigureCrowd {
         Uint8Array.from(looked.flatMap(l => Looks.row(l))));
     });
   }
-    // Has the card told of the poses that were reckoned since it last was.
+  // Its tables are numbers, and not pictures to be multiplied by how clear they are, which whoever else draws with the
+  // card may have asked for.
+  private plainly(): void { this.gl.pixelStorei(this.gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); }
+  // Has the card told of the poses that were reckoned since it last was.
   private posed(): void {
     const { gl, kept } = this, [from, many] = kept.fresh(), wide = Bones.wide / 4;
     if (!many) { return; }
+    this.plainly();
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, from, wide, many, gl.RGBA, gl.FLOAT,
       kept.rows.subarray(from * Bones.wide, (from + many) * Bones.wide));
   }
@@ -59,6 +64,7 @@ export class FigureCrowd {
   dress(n: number, look: Look): void {
     const { gl } = this;
     this.looked[n] = look;
+    this.plainly();
     gl.bindTexture(gl.TEXTURE_2D, this.looks);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, n, Looks.wide, 1, gl.RGBA, gl.UNSIGNED_BYTE,
       Uint8Array.from(Looks.row(look)));
@@ -67,20 +73,29 @@ export class FigureCrowd {
     private where(name: string): WebGLUniformLocation | null {
     return this.named[name] ??= this.gl.getUniformLocation(this.program, name);
   }
-  private linked(): WebGLProgram {
-    const { gl } = this, program = gl.createProgram();
+  // The program everybody is drawn by, asked of the card and not waited for: whoever can wait has it begun some while
+  // before the crowd is made, and asks with made.
+  static asked(gl: WebGL2RenderingContext): WebGLProgram {
+    const program = gl.createProgram();
     for (const [kind, words] of [[gl.VERTEX_SHADER, moved], [gl.FRAGMENT_SHADER, lit]] as const) {
       const shader = gl.createShader(kind)!;
       gl.shaderSource(shader, words);
       gl.compileShader(shader);
-      if (!gl.getShaderParameter(shader,
-        gl.COMPILE_STATUS)) { throw new Error(gl.getShaderInfoLog(shader) ?? 'No figure can be drawn'); }
       gl.attachShader(program, shader);
     }
     gl.linkProgram(program);
-    if (!gl.getProgramParameter(program,
-      gl.LINK_STATUS)) { throw new Error(gl.getProgramInfoLog(program) ?? 'No figure can be drawn'); }
     return program;
+  }
+  // Whether the page would not stand still for it now, as far as the card can tell.
+  static made(gl: WebGL2RenderingContext, program: WebGLProgram): boolean {
+    const asked = gl.getExtension('KHR_parallel_shader_compile') as { COMPLETION_STATUS_KHR: number } | null;
+    return !asked || gl.isContextLost() || !!gl.getProgramParameter(program, asked.COMPLETION_STATUS_KHR);
+  }
+  private linked(program: WebGLProgram): WebGLProgram {
+    const { gl } = this;
+    if (gl.getProgramParameter(program, gl.LINK_STATUS)) { return program; }
+    const said = gl.getAttachedShaders(program)?.map(s => gl.getShaderInfoLog(s)) ?? [];
+    throw new Error(`No figure can be drawn: ${[...said, gl.getProgramInfoLog(program)].join(' ')}`);
   }
   private table(fill: () => void): WebGLTexture {
     const { gl } = this, out = gl.createTexture();
@@ -151,7 +166,7 @@ export class FigureCrowd {
       else { gl.drawElementsInstanced(gl.TRIANGLES, faces * 3, gl.UNSIGNED_SHORT, first * 6, many); }
     }
   }
-  private begun({ left, top, unit, canvas, rows, time = 0 }: Sight, people: readonly Somebody[]): void {
+  private begun({ left, top, unit, canvas, rows, time = 0, over = false }: Sight, people: readonly Somebody[]): void {
     const { gl } = this, { each } = FigureCrowd;
     const many = this.grouped(people);
     gl.useProgram(this.program);
@@ -165,7 +180,8 @@ export class FigureCrowd {
       gl.uniform1i(this.where(n ? 'looks' : 'poses'), n);
     }
         gl.uniform1f(this.where('time'), time);
-    gl.uniform4f(this.where('lens'), left, top, unit, 0);
+    gl.uniform4f(this.where('lens'), left, top, unit, over ? 1 : -1);
+    gl.frontFace(over ? gl.CW : gl.CCW);
     gl.uniform2f(this.where('canvas'), ...canvas);
     gl.uniform2f(this.where('rows'), rows[0], rows[1] - rows[0]);
     gl.enable(gl.DEPTH_TEST);
@@ -175,6 +191,7 @@ export class FigureCrowd {
     const { gl } = this;
     gl.depthFunc(gl.LEQUAL);
     gl.depthMask(false);
+    gl.frontFace(gl.CCW);
     gl.bindVertexArray(null);
   }
   // wires: with the edges of every face over it; black: their outline alone.

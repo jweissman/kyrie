@@ -58,6 +58,11 @@ export class GlCard {
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     for (const i of each.keys()) { gl.vertexAttribPointer(i, 4, gl.FLOAT, false, each.length * 16, i * 16); }
   }
+  // Its own corners taken up again, after somebody else has drawn with the card.
+  back(): void {
+    this.gl.bindBuffer(this.gl.ARRAY_BUFFER, this.told);
+    this.gl.pixelStorei(this.gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  }
   keep(corners: readonly number[]): Kept {
     const { gl, each, told } = this, buffer = gl.createBuffer()!;
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -106,6 +111,8 @@ export class GlCard {
     this.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
     gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, picture, 0);
+    // Else whatever is drawn next, before it is said where, would fall on it.
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     return { picture, frame, wide, tall };
   }
   // What is drawn next goes onto that, wiped first to a colour; or onto the canvas.
