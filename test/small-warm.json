@@ -1445,7 +1445,7 @@
     "test/small/suggest.test.ts": 1338,
     "test/small/surfaces-earned.test.ts": 595,
     "test/small/talk-again.test.ts": 1140,
-    "test/small/talk-answers-turned.test.ts": 77,
+    "test/small/talk-answers-turned.test.ts": 286,
     "test/small/talk-digit-settle.test.ts": 9,
     "test/small/talk-forms.test.ts": 25,
     "test/small/talk-how.test.ts": 2,
