@@ -6372,3 +6372,18 @@ interact with combat behavior". The lead's calls, which can be taken back:
   by a hidden way (DR-234), and a virtue still has no colour (DR-592).
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-party-goes-down.md). Adds to: DR-438, DR-592, DR-710. Rows: OR-14300.
+
+### DR-712 · A level adds a hundredth to one's speed, things worn add the rest, and spells are plugged into one another · 2027-01-01 · active
+The owner, 1 January, of the hall's card that made one a tenth faster: "this is an _insane_ bump, that should be gradual -- ie just flat 1% per
+level and possibly improved by certain items". The lead's calls, which can be taken back:
+
+- **Pace is the creature's,** read in one place, a hundredth more a level, added and not multiplied. What is worn adds to it by the catalogue.
+- **The ladder of speed:** Boots of Speed 5 in the hundred, beside the haste they have by the books; the Greater 10; the Cloak of Swiftness 20,
+  and its wearer harder to hit, as armour class counts down here.
+- **It is for the hall and the Explorer first.** A fight by turns reads nothing of it until it has a movement for it to change.
+- **A version of a thing differs in kind and not only in number:** a greater one has something besides.
+- **What changes a spell, and what sets it off, are both put in sockets** on the page of things (DR-710). A contingency is a slot whose
+  socket takes a spell; no joining has code of its own.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-one-in-a-hundred-and-spells-plugged-together.md). Adds to: DR-699, DR-709, DR-710. Rows: OR-14301
+to OR-14303.
