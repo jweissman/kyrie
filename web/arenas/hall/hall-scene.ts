@@ -29,6 +29,7 @@ export class HallScene {
   private readonly bolt = HallPictures.bolts();
   private readonly spark = HallPictures.sparks();
   private readonly digits = HallPictures.digits();
+  private readonly hold = HallPictures.holds();
   private readonly fires = new HallFires();
   private made?: Made;
   constructor(private readonly play: HallPlay, private readonly lens: ArenaLens) {
@@ -96,8 +97,14 @@ export class HallScene {
         foot: [one / 2, one / 2], unit, at, up: 0, wide: 0.5, body: { of: 'rat', facing: rat.facing,
           gone: rat.gone, pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
           ...!still && { hurt: HallMarks.hurt(rat) }, tall: 0.25 } });
+      if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
     }
     return out;
+  }
+  private holds([x, y]: Point): Thing {
+    const { size: [w, h], unit, foot, none } = HallPictures.hold;
+    return { key: 'hall/hold', picture: this.hold, cut: [0, 0, w, h], shade: [...none], foot, unit, at: [x, y + 0.01],
+      up: 0.08, wide: 0.4 };
   }
   frame({ size, canvas, points, seconds, still, spared }: Page): Frame {
     const { at } = this.play.walk, ms = (seconds - this.last) * 1000;
@@ -111,7 +118,7 @@ export class HallScene {
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas,
-      tiles: [...floor.tiles, ...this.fires.tiles(play.spells)],
+      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)])],
       things, marks: [...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
       rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },

@@ -3,9 +3,8 @@ import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
 
-// One web: its number; where the middle of it is; until which tick it stays; and whoever is in it, and whether it has a
-// hold on them.
-interface Spun { id: number; at: Place; until: number; held: Map<string, boolean> }
+// One web: its number; where the middle of it is; until which tick it stays; and whoever is in it.
+interface Spun { id: number; at: Place; until: number; held: Set<string> }
 
 // Web in a slot: spun behind whoever plays as they go, or toward the nearest while they stand, and it stays there. It
 // holds whoever fails to spring clear of it, and slows all others, whoever plays among them; and fire burns it, and
@@ -39,14 +38,13 @@ export class HallWeb implements Stands {
   private holds(web: Spun): void {
     const { around } = this, { id, held } = web;
     for (const foe of around.foes()) {
-      const { fighter: { id: who, statuses } } = foe, inside = this.in(web, foe);
+      const { fighter: { id: who } } = foe, inside = this.in(web, foe);
       if (!inside) { if (held.delete(who)) { HallWeb.free(foe); } continue; }
       if (!held.has(who)) {
-        const had = statuses.some(s => s.id === 'entangled');
+        held.add(who);
         around.falls(this.ability, foe, String(id));
-        held.set(who, had || foe.fighter.statuses.some(s => s.id === 'entangled'));
       }
-      foe.slow = held.get(who) ? 0 : foe.slow ?? HallWeb.slow;
+      foe.slow = HallWeb.has(foe) ? 0 : HallWeb.slow;
     }
   }
   private spins(tick: number): void {
@@ -54,7 +52,7 @@ export class HallWeb implements Stands {
     const { far, off, least, lasts, every } = HallWeb, out = far + off;
     const at = ground.stood([x + dx * out, y + dy * out], 0.3);
     if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < least) { return; }
-    const web = { id: ++this.many, at, until: tick + lasts * HallClock.ticks, held: new Map<string, boolean>() };
+    const web = { id: ++this.many, at, until: tick + lasts * HallClock.ticks, held: new Set<string>() };
     this.ready = tick + every * HallClock.ticks;
     this.all.push(web);
     around.say({ kind: 'spins', web: web.id, at, far, lasts });
@@ -64,6 +62,8 @@ export class HallWeb implements Stands {
     this.all = this.all.filter(w => w !== web);
     this.around.say({ kind: 'frays', web: web.id, burnt });
   }
+  // Whether a web has a hold on one.
+  static has({ fighter: { statuses } }: Body): boolean { return statuses.some(s => s.id === 'entangled'); }
   private static free(foe: Body): void {
     foe.slow = undefined;
     foe.fighter.statuses = foe.fighter.statuses.filter(s => s.id !== 'entangled');

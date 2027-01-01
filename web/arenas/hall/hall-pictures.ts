@@ -74,6 +74,42 @@ export class HallPictures {
       }
     });
   }
+  // The threads that a web has wound about one it holds, pale enough to be told from the rest at once; and an empty
+  // place for the shadow.
+  static readonly hold = { size: [64, 64], unit: 56, foot: [32, 32], none: [64, 0, 64, 64] } as const;
+  static holds(): HTMLCanvasElement {
+    return this.canvas(128, 64, on => {
+      on.translate(32, 32);
+      Object.assign(on, { strokeStyle: '#f6f8ff', fillStyle: 'rgba(232, 236, 248, .3)', lineCap: 'round' });
+      on.beginPath();
+      on.ellipse(0, 0, 17, 13, 0.5, 0, 7);
+      on.fill();
+      // Bands over it, closely one way and a few the other; and four threads out to what it hangs by.
+      for (const [turn, far, wide, all] of [[2.07, 12, 2.2, [-11, -5.5, 0, 5.5, 11]],
+        [0.5, 15, 1.7, [-6, 6]]] as const) {
+        for (const aside of all) { this.band(on, turn, [aside, far * (1 - Math.abs(aside) / 22)], wide); }
+      }
+      for (const turn of [0.9, 2.3, 4, 5.5]) { this.line(on, [turn, 13, 29]); }
+    });
+  }
+  private static band(on: CanvasRenderingContext2D, turn: number, [aside, far]: readonly [number, number],
+    wide: number): void {
+    on.save();
+    on.rotate(turn);
+    on.lineWidth = wide;
+    on.beginPath();
+    on.moveTo(-far, aside);
+    on.quadraticCurveTo(0, aside * 1.3 + 3, far, aside);
+    on.stroke();
+    on.restore();
+  }
+  private static line(on: CanvasRenderingContext2D, [turn, from, to]: readonly [number, number, number]): void {
+    on.lineWidth = 1.2;
+    on.beginPath();
+    on.moveTo(Math.cos(turn) * from, Math.sin(turn) * from);
+    on.lineTo(Math.cos(turn) * to, Math.sin(turn) * to);
+    on.stroke();
+  }
   // A spark and its shadow.
   static readonly spark = { size: [16, 16], unit: 48, foot: [8, 8] } satisfies Partial<Strip>;
   static sparks(): HTMLCanvasElement {

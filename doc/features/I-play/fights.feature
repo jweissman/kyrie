@@ -2216,3 +2216,24 @@ Feature: Fights that cost
       with none, the hands, the sphere and the web: 145, 152, 150 and 164 s for whoever keeps a distance; 114, 148, 120 and 123 s for one
       who goes in a circle; and 79, 108, 84 and 124 s for one who stands. Of forty by a hand that walks for the spell it has: 145, 148, 199
       and 176 s. None is down before 20 s. With the three as they are offered whoever keeps a distance lasts 182 s
+
+  @OR-14261 @P1
+  Scenario: Whoever sees a spell of a run knows at once whom it burns or holds
+    Spec: test/hall-slots.test.ts
+    In: the spells on the page
+    Test: flames are over in a third of a second, and go with whoever they go out from
+    Sources: OR-14261 (the lead, 1 January): "Burning Hands does not read"; "a fan in front, bright at the hands and ragged at the edge, as
+      wide as what it burns, so that somebody sees at once who will be caught; over in a third of a second"; of the ball, "does it throw
+      light on the floor?", and of the web, "can one tell which rats are held?"
+    Calls: each can be taken back. The flames go along with the mage, who had run through them and out before they were over. Rats stand
+      dark before them. The ball lights the floor about it, and a rat that a web holds is wound in white threads, and is free once the
+      rules have it so
+    Spec: test/hall-slots.test.ts
+    In: the spells on the page
+    Test: the page is told which of them a web holds
+    Spec: test/hall-slots.test.ts
+    In: the spells on the page
+    Test: whoever lets flames go straight across or down the floor is lit by them, and never black
+    Status: closed (1 Jan, hall-flare-0101): web/arenas/hall/hall-flare draws each fan for the very way it goes, once, in 1 to 4 ms; looked at
+      over the pale floor, the dark star and beneath the tree, each of four ways, with the effects off and on. With them on, the mage had
+      been black for as long as flames went straight across or down: a light that reaches nowhere was divided by nought

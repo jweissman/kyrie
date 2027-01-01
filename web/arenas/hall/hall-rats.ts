@@ -1,11 +1,14 @@
 import type { Point } from 'kyr-cartographer';
 import { HallClock } from '../../../src/survival/hall-clock';
+import type { Body } from '../../../src/survival/hall-types';
+import { HallWeb } from '../../../src/survival/hall-web';
 
 // A rat as it is shown: where it was and is, by the last ticks the rules told of; how long since; which way it faces
 // and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
 // struck, and which way the blow went; all in milliseconds.
+// held: whether a web has a hold on it.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
-  dead?: number; struck?: { since: number; way: Point } }
+  held?: boolean; dead?: number; struck?: { since: number; way: Point } }
 
 // The rats that the rules tell of, carried by the frame from each place they are told to be at to the next.
 export class HallRats {
@@ -18,12 +21,16 @@ export class HallRats {
   private static readonly takes = { falling: 260, standing: 130 } as const;
   static is(id: string): boolean { return id.startsWith('rat-'); }
   clear(): void { this.all.clear(); }
-  // Where each is now: its number, across and down.
+  // What is told of one to the page: its number, across and down, and whether a web holds it.
+  static telling(foe: Body): number[] {
+    return [Number(foe.fighter.id.slice(4)), foe.at[0], foe.at[1], HallWeb.has(foe) ? 1 : 0];
+  }
   told(rats: Float32Array): void {
-    for (let i = 0; i < rats.length; i += 3) {
+    for (let i = 0; i < rats.length; i += 4) {
       const at: Point = [rats[i + 1]!, rats[i + 2]!], rat = this.all.get(rats[i]!);
-      if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0 }); continue; }
-      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0 });
+      const held = !!rats[i + 3];
+      if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0, held }); continue; }
+      this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held });
     }
   }
   where(id: string): Point | undefined {

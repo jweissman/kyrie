@@ -2,6 +2,7 @@
 import { Kyrie } from '../../../src/Kyrie';
 import { HallRun } from '../../../src/survival/hall-run';
 import { WorkerAbilities } from '../../engine/worker-abilities';
+import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
 import type { Said, Told } from './hall-told';
 
@@ -25,7 +26,7 @@ class HallWorker {
     HallWorker.say({ receipts, you: run.standing, rats }, [rats.buffer]);
   }
   private static rats({ fight: { foes } }: HallRun): Float32Array<ArrayBuffer> {
-    return Float32Array.from(foes.flatMap(({ fighter: { id }, at: [x, y] }) => [Number(id.slice(4)), x, y]));
+    return Float32Array.from(foes.flatMap(foe => HallRats.telling(foe)));
   }
   // Another is begun first for a few seconds and thrown away, so that the first bolt of this one is not the slowest.
   private static open(key: string, floor?: Floor): void {

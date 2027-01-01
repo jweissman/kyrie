@@ -10,7 +10,7 @@ export interface Spun { at: Point; far: number; since: number; gone?: number; bu
 // The spells that stand in the slots, as the page shows them, carried by the frame from what the rules last told.
 export class HallSpells {
   // How long flames are seen, how long a web takes to come and to go, in milliseconds.
-  static readonly lasts = { fan: 480, comes: 350, goes: 600 } as const;
+  static readonly lasts = { fan: 330, comes: 350, goes: 600 } as const;
   // How far the ball is round whoever plays in a second, in radians, as the rules have it (HallSphere).
   private static readonly pace = 2;
   fans: Fan[] = [];
