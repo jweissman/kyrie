@@ -45,7 +45,8 @@ export class HallStanding {
     gl.depthFunc(gl.LEQUAL);
   }
   private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things }: With): void {
-    const { card: { gl } } = this, { view, field } = hall, deep = HallStanding.deeps.water, all = pools.see(frame, view);
+    const { card: { gl } } = this, { view, field } = hall, deep = HallStanding.deeps.water;
+    const all = pools.see(frame, view);
     if (!all.length) { return; }
     gl.depthMask(true);
     for (const s of all) { this.water.draw(s, field, { view, deep }); }

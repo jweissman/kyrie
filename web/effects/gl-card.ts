@@ -10,12 +10,12 @@ type Shown = HTMLCanvasElement | ImageBitmap;
 // The graphics card, as all that is drawn on a canvas speaks to it: its programs, each made once when it is first asked
 // for; its pictures; and what is told of each corner, four numbers to a name. Without such a card it cannot be made.
 export class GlCard {
-  readonly gl: WebGLRenderingContext;
+  readonly gl: WebGL2RenderingContext;
   private readonly programs = new Map<string, Program>();
   private readonly told: WebGLBuffer;
   constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string,
     private readonly each: readonly string[]) {
-    const gl = canvas.getContext('webgl', { alpha: false, antialias: false, depth: true,
+    const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: true,
       powerPreference: 'high-performance' });
     if (!gl) { throw new Error('There is no WebGL here.'); }
     this.gl = gl;
