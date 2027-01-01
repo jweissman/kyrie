@@ -1,7 +1,7 @@
 import { useEffect, useState, type CSSProperties } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { ZxGrids } from '../../reader/spectrum/zx-grid';
-import type { Asked, Ended, Row, Stands } from './dive-told';
+import type { Asked, Ended, Row, Stands } from '../../../src/dive/dive-told';
 
 // What there is to say just now: the room, the four, what was done of late, and what is asked, or how it ended.
 export interface Saying { title: string; stands: readonly Stands[]; lines: readonly string[]; asked?: Asked;
@@ -28,11 +28,12 @@ export class DiveWords {
     return `${'█'.repeat(n)}${'░'.repeat(8 - n)}`;
   }
   private static rows({ asked, ended }: Saying, does: Does): Act[] {
+    const told = (ended ?? asked)?.rows.map(({ id, label, aside }) => ({ id, label, aside, go: () => { does.takes(id); } }));
     if (ended) {
-      return [{ id: 'again', label: 'Go down again', go: does.again },
+      return [...told!, { id: 'again', label: 'Go down again', go: does.again },
         { id: 'back', label: 'Back to the arenas', go: does.leaves }];
     }
-    return (asked?.rows ?? []).map(({ id, label, aside }) => ({ id, label, aside, go: () => { does.takes(id); } }));
+    return told ?? [];
   }
   private static readonly Page = ({ how, does }: { how: Saying; does: Does }) => {
     const grid = ZxGrids.use(), rows = DiveWords.rows(how, does), [lit, light] = useState(0);
@@ -72,8 +73,17 @@ export class DiveWords {
   };
   // The last of what was done while it goes on; or what is asked, whole.
   private static readonly Said = ({ how: { asked, ended, lines, none } }: { how: Saying }) => {
+    if (ended?.twice) { return <DiveWords.Twice twice={ended.twice} />; }
     const says = none ? ['The rules are not to be had here.'] : ended?.says ?? asked?.says ?? lines.slice(-4);
     return <div className="zx-text dive-lines" data-asked={!!(asked ?? ended) || undefined}>
       {says.map((line, i) => <p key={`${i}:${line}`} className="zx-line">{line}</p>)}</div>;
   };
+  // Two dives told together: each room's two lines, one under the other.
+  private static readonly Twice = ({ twice: { was, now, rooms, ends } }: { twice: NonNullable<Ended['twice']> }) => (
+    <div className="zx-text dive-lines dive-twice" data-asked>{rooms.map(({ name, ...told }) => <section key={name}>
+      <h2 className="zx-line">{name}</h2>
+      {told.was === told.now ? <p className="zx-line">{told.was}</p>
+        : ([[was, told.was], [now, told.now]] as const).map(([who, line]) => <p key={who} className="zx-line">
+          <b>{who}</b> {line}</p>)}</section>)}
+    {ends.map(line => <p key={line} className="zx-line">{line}</p>)}</div>);
 }

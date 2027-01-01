@@ -1,8 +1,8 @@
-import { Battle } from '../../../src/battle';
-import type { Creature } from '../../../src/creature';
-import { CreatureStore } from '../../../src/creature-store';
-import { ItemCatalog } from '../../../src/item-catalog';
-import type { Command } from '../../../src/model';
+import { Battle } from '../battle';
+import type { Creature } from '../creature';
+import { CreatureStore } from '../creature-store';
+import { ItemCatalog } from '../item-catalog';
+import type { Command } from '../model';
 import { DiveMuster } from './dive-muster';
 
 // Who fights in a room, what the four bear, and the seed of its dice.

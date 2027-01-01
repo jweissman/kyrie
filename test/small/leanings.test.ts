@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { Laboratory } from '../../scripts/balance/laboratory';
+import { Laboratory } from '../../src/virtues/laboratory';
 import { AbilityUse } from '../../src/ability-use';
 import { Battle } from '../../src/arena';
 import { Content } from '../../src/content';

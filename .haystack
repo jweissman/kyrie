@@ -115,5 +115,5 @@ allow = { lang = [], runtime = ["lang"], player = ["lang", "runtime"], setting =
 client = ["src/Kyrie.ts", "src/campaign/node-bundle-source.ts", "src/{boot,handbook,composition,cli,autoplay}/**", "web/**"]
 lang = "packages/kyr-lang/src/**"
 setting = ["src/{world,canon,paintings,registry}/**", "data/**"]
-player = "src/{session,presentation,ui,frame,narrative,creation}/**"
-runtime = ["src/*", "src/{campaign,process,record,time,rules,blows,ports,kept,topology,survival}/**"]
+player = "src/{session,presentation,ui,frame,narrative,creation,dive}/**"
+runtime = ["src/*", "src/{campaign,process,record,time,rules,blows,ports,kept,topology,survival,virtues}/**"]

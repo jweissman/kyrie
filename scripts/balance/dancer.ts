@@ -7,7 +7,7 @@ import { ItemCatalog } from '../../src/item-catalog';
 import type { Command, Fighter } from '../../src/model';
 import { Installed, type InstalledDomain } from '../../src/ports/installed';
 import { Tactics } from '../../src/tactics';
-import { Laboratory } from './laboratory';
+import { Laboratory } from '../../src/virtues/laboratory';
 
 // The laboratory's dancer (DR-538, OR-13402; asks/2026-12-28-dancing-and-prestige.md): a bard who holds the
 // sword-dancer's dance (data/catalog/conditions.json) from any level, fought by hands of these kinds:

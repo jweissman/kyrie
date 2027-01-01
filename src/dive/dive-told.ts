@@ -6,16 +6,22 @@ export interface Stands { id: string; name: string; of: string; ours: boolean; h
 export interface Came { id: string; lost?: number; mended?: number; missed?: true; falls?: true }
 // One turn of a fight: whose, at whom, how, what came of it, and how everybody stands after it. meant: whom a blow was
 // meant for, where another stood before them and took it.
-export interface Turn { by: string; at?: string; meant?: string; how: 'strikes' | 'casts' | 'guards'; came: readonly Came[];
-  says: string; stands: readonly Stands[] }
+export interface Turn { by: string; at?: string; meant?: string; how: 'strikes' | 'casts' | 'guards';
+  came: readonly Came[]; says: string; stands: readonly Stands[] }
 // What is asked of whoever plays: in a fight, where one of the four could fall; and of a thing that is found. At most
-// four answers.
+// four answers; and none where it is only said what is being done meanwhile.
 export interface Row { id: string; label: string; aside: string }
-export interface Asked { of: 'danger' | 'find'; title: string; says: readonly string[]; rows: readonly Row[];
+export interface Asked { of: 'danger' | 'find' | 'again'; title: string; says: readonly string[]; rows: readonly Row[];
   // How they stand as it is asked, where that is not how the last turn left them: their wounds have been bound since.
   stands?: readonly Stands[] }
-// How a dive ended, as it was lived: a line for each of the four, and whether any came to the stair.
-export interface Ended { down: boolean; title: string; says: readonly string[] }
+// One dive told beside the same dive with one stone otherwise: the rooms that come after it is found, each as it went
+// and as it goes now, by whoever bears the stone; where each ended; and of how many other throws of the dice each came
+// to the stair.
+export interface Twice { was: string; now: string; rooms: readonly { name: string; was: string; now: string }[];
+  ends: readonly string[] }
+// How a dive ended, as it was lived: a line for each of the four, and whether any came to the stair; or two of them
+// told together. rows: what can be asked of it, beside another dive.
+export interface Ended { down: boolean; title: string; says: readonly string[]; twice?: Twice; rows: readonly Row[] }
 // What the worker tells, a piece at a time and in order: a room come to and who is in it; a turn; a question; the end.
 export type Said = { room: { n: number; name: string; says: string; stands: readonly Stands[] } } | { turn: Turn }
   | { asked: Asked } | { ended: Ended } | { ready: true };

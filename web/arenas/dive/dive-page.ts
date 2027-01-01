@@ -9,7 +9,7 @@ import { HallLights } from '../hall/hall-lights';
 import { HallRoom, type Room } from '../hall/hall-room';
 import { DivePlay } from './dive-play';
 import { DiveScene } from './dive-scene';
-import type { Said, Told } from './dive-told';
+import type { Said, Told } from '../../../src/dive/dive-told';
 import { DiveWords } from './dive-words';
 
 export interface DiveFar { postMessage(told: Told): void; onmessage: ((e: MessageEvent<Said>) => void) | null }
@@ -60,14 +60,19 @@ export class DivePage {
     if ('ready' in data) { this.begins(); } else { this.play.hears(data); }
   }
   private begins(): void {
+    this.clears();
+    this.how.far?.postMessage({ key: this.how.key() });
+  }
+  private clears(): void {
     this.play.clear();
     for (const name of this.names.values()) { name.remove(); }
     this.names.clear();
-    this.how.far?.postMessage({ key: this.how.key() });
   }
   private takes(id: string): void {
-    if (!this.play.asked) { return; }
-    this.play.asked = undefined;
+    if (!this.play.asked && !this.play.ended) { return; }
+    // A dive that is seen again is seen from its first room on, by people who are up.
+    if (this.play.ended && id === 'see') { this.clears(); }
+    [this.play.asked, this.play.ended] = [undefined, undefined];
     this.how.far?.postMessage({ takes: id });
   }
   private floor(by: ArenaPainter): HallFloor {

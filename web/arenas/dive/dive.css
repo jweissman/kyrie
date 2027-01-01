@@ -14,3 +14,8 @@
 .dive-name { position: absolute; left: 0; top: 0; font: 400 16px/1 'Unscii', monospace; color: #D7D7D7; background: #000;
   padding: 1px 3px; pointer-events: none; -webkit-font-smoothing: none; }
 .arenas #dive-away { left: max(16px, env(safe-area-inset-left)); right: auto; }
+/* Two dives told together: a room, and under it how it went with each. */
+.dive-twice section + section { margin-top: .6em; }
+.dive-twice h2 { margin: 0; font: inherit; }
+.dive-twice .zx-line b { font-weight: inherit; text-decoration: underline; text-underline-offset: 2px; }
+.dive-lines.dive-twice h2.zx-line { color: var(--zx-dim); }

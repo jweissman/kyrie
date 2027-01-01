@@ -1,6 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaGait } from '../arena-gait';
-import type { Stands } from './dive-told';
+import type { Stands } from '../../../src/dive/dive-told';
 
 // Somebody in the dive as they are seen: where they stand and where they go, at an even pace along a way; what they
 // face; and how far they are through a blow, a spell, being hurt, or falling, in milliseconds.

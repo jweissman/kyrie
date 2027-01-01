@@ -4420,7 +4420,7 @@ Source: asks/2026-12-29-srd-hands.md. Adds to DR-604. Capability: III-simulation
 
 "Demonstrate that these influence actual combat decisions, not just passive numerical bonuses." The lead's calls, which can be taken back:
 
-- **One form for all of it:** a gift names the virtues it is of, and is had by whoever bears each as often as it is named. One virtue, the same twice and two together are three gifts of one shape (`scripts/balance/virtues.json`), and nothing in the engine knows a virtue's name or a pair's.
+- **One form for all of it:** a gift names the virtues it is of, and is had by whoever bears each as often as it is named. One virtue, the same twice and two together are three gifts of one shape (`src/virtues/virtues.json`), and nothing in the engine knows a virtue's name or a pair's.
 - **What a virtue makes one do is a leaning** (`Condition.leans`): so many of the tactics' points toward harm, mending, standing between, bracing or hindering, by whom the act is aimed at. It is added to the choice the tactics make already. It never forbids an act and never replaces the tactics.
 - **An advantage is of time and technique.** Force spent early, a veil some rounds in rising, a foe who once struck mends badly: no colour, no bonus against a named virtue, no table of winners (DR-438 stands).
 - **No virtue has a colour yet,** and the five names are for trying.

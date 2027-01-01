@@ -1,4 +1,4 @@
-import type { HallDraws } from '../../../src/survival/hall-draws';
+import type { HallDraws } from '../survival/hall-draws';
 
 // Who waits in a room, by the catalogue's names, and what they are called here. wants: whom such foes go for
 // (Quarry), as somebody who knows them would say it before the door is opened.

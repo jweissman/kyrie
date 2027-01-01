@@ -41,13 +41,13 @@ export class Layers {
     // And its processes as values (src/process), the named contract the player reads them by (OR-10374); and beneath
     // the campaign, the record of each command and the time it keeps (src/record, src/time, OR-10487). And the graph of
     // places and ways a hex or a deep is drawn as (src/topology, DR-380): the setting draws one, the player reads it.
-    if (/^src\/(campaign|process|record|time|rules|blows|ports|kept|topology|survival)\//.test(path)
+    if (/^src\/(campaign|process|record|time|rules|blows|ports|kept|topology|survival|virtues)\//.test(path)
       || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
     // The frame's menu and its marks, worked out once a frame for every client (src/frame, OR-1071), are the player's.
     // Creation is the player's (MT-16, S5): the making of a life as a flow of questions (CreationFlow and its entries,
     // spells, defaults, rules and cards, the first choice) and the protocol the engine and the page speak, moved out
     // of web/engine so that the terminal (src/cli) and the page import one model, which imports no client.
-    if (/^src\/(session|presentation|ui|frame|narrative|creation)\//.test(path)) { return 'player'; }
+    if (/^src\/(session|presentation|ui|frame|narrative|creation|dive)\//.test(path)) { return 'player'; }
     // Autoplay is a client: a robot that drives the player as someone at the page would, over a world it draws,
     // imported only by the clients (src/cli/reach-tool.ts), and no player imports it (MT-16). And web/engine is the
     // browser's composition root (MT-16, S5): the worker and its host, which wire a campaign or a drawn country, the

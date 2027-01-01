@@ -5,7 +5,7 @@ import { Content } from '../../src/content';
 import { HeavyBlow } from '../../src/heavy-blow';
 import { ItemCatalog } from '../../src/item-catalog';
 import type { CombatEvent, Command, Fighter, Team } from '../../src/model';
-import { Virtues } from './virtues';
+import { Virtues } from '../../src/virtues/virtues';
 
 // Virtues borne in a fight (the closing experiment of 29 December, DR-592): the same people met on the same seeds, and
 // only what one side bears changed. Both sides fight by the game's own tactics, each on either side of the field as

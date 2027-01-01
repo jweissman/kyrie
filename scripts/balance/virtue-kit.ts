@@ -4,7 +4,7 @@ import type { ConditionInstance } from '../../src/creature';
 import type { Fighter } from '../../src/model';
 import { Installed, type InstalledDomain } from '../../src/ports/installed';
 import type { Condition } from '../../src/rules/catalog-schema';
-import { Laboratory } from './laboratory';
+import { Laboratory } from '../../src/virtues/laboratory';
 
 // The laboratory of virtues' own things (the owner, 26 December: asks/2026-12-26-virtue-tournament.md; DR-438): five
 // ways to deal the same harm and five ways to guard, one of each a colour, written as the catalogs write an ability and

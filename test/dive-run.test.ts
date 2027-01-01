@@ -1,8 +1,9 @@
 import '../src/boot/preload';
 import { describe, expect, test } from 'bun:test';
-import { Virtues } from '../scripts/balance/virtues';
-import { DiveRun } from '../web/arenas/dive/dive-run';
-import type { Asked, Said, Turn } from '../web/arenas/dive/dive-told';
+import { Virtues } from '../src/virtues/virtues';
+import { DiveRun } from '../src/dive/dive-run';
+import { DiveTale } from '../src/dive/dive-tale';
+import type { Asked, Said, Turn } from '../src/dive/dive-told';
 
 // The dive of four people (OR-14300), played with no page: what its worker would tell of it, and what is asked.
 class Dives {
@@ -17,6 +18,15 @@ class Dives {
       }
       return said;
     });
+  }
+  // A tale of a dive, told to its end: whatever is found is borne by whoever is first asked of.
+  static told(key: string): { tale: DiveTale; last: () => Said; said: Said[] } {
+    const said: Said[] = [], tale = new DiveTale(key, s => { said.push(s); }), last = (): Said => said.at(-1)!;
+    Virtues.within(() => {
+      tale.begins();
+      for (let now = last(); 'asked' in now; now = last()) { tale.takes(now.asked.rows[0]!.id); }
+    });
+    return { tale, last, said };
   }
   static turns(said: readonly Said[]): Turn[] { return said.flatMap(s => 'turn' in s ? [s.turn] : []); }
   static asked(said: readonly Said[]): Asked[] { return said.flatMap(s => 'asked' in s ? [s.asked] : []); }
@@ -46,4 +56,29 @@ describe('the dive of four people', () => {
     expect(took.length).toBeGreaterThan(0);
     for (const t of took) { expect(t.at).not.toBe(t.meant); expect(t.says).toContain('stands before them'); }
   });
+  test('the same dive over again, with the stone borne by the same one, goes blow for blow as it went', () => {
+    const was: Said[] = [], now: Said[] = [], run = new DiveRun('d', s => { was.push(s); });
+    Virtues.within(() => {
+      run.begins();
+      for (let last = was.at(-1)!; 'asked' in last; last = was.at(-1)!) { run.takes(last.asked.rows[0]!.id); }
+      new DiveRun('d', s => { now.push(s); }, { asks: false, after: { run, find: 0, to: run.found[0]!.to! } }).begins();
+    });
+    expect(Dives.turns(now).length).toBeGreaterThan(10);
+    expect(Dives.turns(now)).toEqual(Dives.turns(was).slice(-Dives.turns(now).length));
+  }, long);
+  test('at its end one stone is borne by another, and the two dives are told side by side, by what was done', () => {
+    const { tale, last } = Dives.told('c');
+    Virtues.within(() => {
+      for (const id of ['otherwise', 'stone-0']) { tale.takes(id); }
+      const asked = last();
+      expect('asked' in asked && asked.asked.rows.map(r => r.id)).toContain('nobody');
+      expect('asked' in asked && asked.asked.rows.length).toBeLessThanOrEqual(4);
+      tale.takes('nobody');
+      const ended = last(), twice = 'ended' in ended ? ended.ended.twice! : undefined;
+      expect(twice?.now).toBe('Left lying');
+      expect(twice?.rooms.length).toBeGreaterThan(0);
+      for (const { was, now } of twice!.rooms) { expect(was).toEndWith('.'); expect(now).toEndWith('.'); }
+      expect(tale.tried()).toBe(true);
+    });
+  }, long);
 });

@@ -6,6 +6,7 @@ import { HallRoom, type Room } from '../hall/hall-room';
 import { HallRules } from '../hall/hall-rules';
 import { DivePage, type DiveFar } from './dive-page';
 import { DivePlaces } from './dive-places';
+import { DiveScene } from './dive-scene';
 
 // The dive's own script (OR-14300): a page of the arenas', where four people go down by themselves and are told who
 // bears what.
@@ -31,7 +32,7 @@ class DiveMain {
   private static worker(): DiveFar | undefined {
     try { return new Worker('dive/dive-rules.js'); } catch { return undefined; }
   }
-  private static full(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl)); }
+  private static full(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl, DiveScene.who)); }
   private static asked(what: string): string | null { return new URLSearchParams(location.search).get(what); }
   private static leave(this: void): void { location.href = `index.html#${DiveMain.asked('from') ?? ''}`; }
 }

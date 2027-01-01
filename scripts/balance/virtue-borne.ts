@@ -9,7 +9,7 @@ import type { CombatEvent, Fighter } from '../../src/model';
 import { Installed, type InstalledDomain } from '../../src/ports/installed';
 import { Pools } from '../../src/rules/pools';
 import type { Condition } from '../../src/rules/catalog-schema';
-import { Laboratory } from './laboratory';
+import { Laboratory } from '../../src/virtues/laboratory';
 
 // One virtue on real characters (OR-11941's first instance; asks/2026-12-26-virtue-tournament.md): a calling at a level
 // against its own twin, by the game's own tactics, and then the same fights again with the virtue borne by the one of

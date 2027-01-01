@@ -8,7 +8,7 @@ whether they stand before a friend and when they mend. The three-way ring holds 
 for each at level 5, and does not hold at level 1. But what a virtue makes one *choose* wins nothing by itself: that is
 the thing to work on.
 
-**What was made.** The virtues are data (`scripts/balance/virtues.json`): one, the same twice, and two together are one
+**What was made.** The virtues are data (`src/virtues/virtues.json`): one, the same twice, and two together are one
 form, a condition held through the fight and sometimes an act. A role names a virtue where nobody has chosen. Two general
 forms were missing and were added: a *leaning* (`Condition.leans`), a weight on a kind of act by whom it is aimed at; and
 the moment of *harm done with no blow* (`Hooks.onHarm`), so that a spell marks its foe as a sword does. No content of the

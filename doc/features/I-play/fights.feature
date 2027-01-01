@@ -1469,7 +1469,7 @@ Feature: Fights that cost
       ways through each of the five guards comes, through the ordinary resolution, to the figures reckoned by hand, all
       twenty-five: red beats blue and gold, green red and gold, blue green and violet, gold blue and violet, violet red
       and green; red, green and blue are a ring by themselves. No colour has a bonus, no table names a winner, and the
-      laboratory's conditions and acts are installed for its own fights alone (scripts/balance/laboratory.ts). The nine
+      laboratory's conditions and acts are installed for its own fights alone (src/virtues/laboratory.ts). The nine
       things asked of the rules are answered one by one in scripts/balance/virtue-kit.ts. One general form was added, to
       a reduction laid on its holder (LaidReduction): the least it leaves of a blow (a cap, or never the whole of it), a
       count of the harms it answers, and the kinds it answers; no content says any of them, and ordinary fights are as
@@ -1504,7 +1504,7 @@ Feature: Fights that cost
     In: the same character, and a warrior and a cleric alike, fights otherwise by what is borne
     Test: by Tree and Tree, stands before others for a great part of the fight, and takes their blows
     Status: closed (29 Dec, virtues-1229): bun scripts/balance/virtue-company.ts; every virtue is written in
-      scripts/balance/virtues.json and none is named in the engine. The figures, and the virtues that did little, are in
+      src/virtues/virtues.json and none is named in the engine. The figures, and the virtues that did little, are in
       doc/design/2026-12-29-virtues-in-combat.md
     When: M22-gamma, Instruments
 
@@ -1626,7 +1626,7 @@ Feature: Fights that cost
       seed with one virtue changed, and the page tells what was done otherwise: who stood between, who mended and when, who
       struck first and at whom, and how deep each company came | the owner, 1 January
       (asks/2027-01-01-a-party-goes-down.md; DR-711)
-    How: the forms in scripts/balance/virtues.json and the leanings of OR-13630; the fight that goes on by itself (OR-14114)
+    How: the forms in src/virtues/virtues.json and the leanings of OR-13630; the fight that goes on by itself (OR-14114)
     Status: open (1 Jan)
     When: M22-gamma, Game
 

@@ -3,7 +3,7 @@ import type { ArenaGround } from '../arena-ground';
 import { HallBolts } from '../hall/hall-bolts';
 import { DiveMover } from './dive-mover';
 import { DivePlaces } from './dive-places';
-import type { Asked, Came, Ended, Said, Stands, Turn } from './dive-told';
+import type { Asked, Came, Ended, Said, Stands, Turn } from '../../../src/dive/dive-told';
 
 // A number over somebody, of what a blow took.
 export interface Lost { at: Point; digits: readonly number[]; since: number }
@@ -34,7 +34,13 @@ export class DivePlay {
   private static readonly lands = 260;
   constructor(private readonly ground: ArenaGround) { this.places = new DivePlaces(ground); }
   private where(id: string): Point | undefined { return this.people.get(id)?.at; }
-  hears(said: Said): void { this.told.push(said); }
+  // An end that is told again, with more known of it, is told in the place of itself.
+  hears(said: Said): void {
+    const last = this.told.at(-1);
+    if ('ended' in said && last && 'ended' in last) { this.told.pop(); }
+    if ('ended' in said && !this.told.length && this.ended) { this.ended = said.ended; return; }
+    this.told.push(said);
+  }
   clear(): void {
     this.people.clear();
     this.bolts.clear();
@@ -59,7 +65,8 @@ export class DivePlay {
     const now = this.due.filter(d => d.after <= 0);
     this.due = this.due.filter(d => d.after > 0);
     for (const due of now) { this.does(due); }
-    if (walks || (this.wait -= ms) > 0 || this.asked || this.ended) { return; }
+    if (walks || (this.wait -= ms) > 0 || this.asked?.rows.length || this.ended || !this.told.length) { return; }
+    this.asked = undefined;
     this.next(this.told.shift());
   }
   private walks = false;
@@ -83,11 +90,14 @@ export class DivePlay {
     this.own = this.places.all(n, stands);
     [this.room, this.stands, this.lines, this.walks] = [{ n, name }, stands, [says], true];
     for (const [id, p] of this.people) { if (!p.ours) { this.people.delete(id); } }
+    const before = this.places.all(Math.max(0, n - 1), stands);
     for (const [i, s] of stands.entries()) {
       const at = this.own.get(s.id);
       if (!at) { continue; }
       const [x, y] = DivePlaces.starts, had = this.people.get(s.id);
-      const from = s.ours ? this.ground.stood([x + 1 + i % 2, y - 0.4 + Math.floor(i / 2)]) : at;
+      // Nobody is there yet where a dive begins, or is seen again from a room in the midst of it.
+      const from = !s.ours ? at : n ? before.get(s.id) ?? at
+        : this.ground.stood([x + 1 + i % 2, y - 0.4 + Math.floor(i / 2)]);
       const p = had ?? new DiveMover(from, s);
       this.people.set(s.id, p);
       if (s.ours) { p.goes(this.ground.way(p.at, at)); } else { p.faces(DivePlaces.rooms[n]!.at); }

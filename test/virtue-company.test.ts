@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { VirtueCompany, type Told } from '../scripts/balance/virtue-company';
-import { Virtues } from '../scripts/balance/virtues';
+import { Virtues } from '../src/virtues/virtues';
 import { Canon } from '../src/canon/canon';
 import { Content } from '../src/content';
 import { Effects } from '../src/effects';

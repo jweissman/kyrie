@@ -1,8 +1,8 @@
-import type { Battle } from '../../../src/battle';
-import { Content } from '../../../src/content';
-import { Effects } from '../../../src/effects';
-import type { CombatEvent, Command, Fighter } from '../../../src/model';
-import { Positions } from '../../../src/rules/positions';
+import type { Battle } from '../battle';
+import { Content } from '../content';
+import { Effects } from '../effects';
+import type { CombatEvent, Command, Fighter } from '../model';
+import { Positions } from '../rules/positions';
 import type { Came, Stands, Turn } from './dive-told';
 
 // A fight of the dive, told to the page a turn at a time: who stands how, and what each turn did, in one line.
@@ -18,6 +18,10 @@ export class DiveTelling {
       return { id: f.id, name: f.name, of: ours ? f.classId! : this.one, ours, hp: Math.max(0, f.hp), most: f.maxHp,
         front: Positions.zone(f, all) === 'press', bears: this.bears.get(f.id) ?? [], ...before ? { before } : {} };
     });
+  }
+  // Some names, as they are said one after another.
+  static list(all: readonly string[]): string {
+    return all.length < 2 ? all.join('') : `${all.slice(0, -1).join(', ')} and ${all.at(-1)!}`;
   }
   // events: what the turn told of itself; nothing where it did nothing that is seen.
   turn(battle: Battle, { actor, ability, target }: Command, events: readonly CombatEvent[]): Turn | undefined {
@@ -68,7 +72,7 @@ export class DiveTelling {
     const does = ability === 'melee' || ability === 'ranged' ? `strikes ${at}`
       : self ? `${ability === 'defend' ? 'stands on guard' : `: ${said}`}` : `: ${said}, ${at}`;
     const line = `${who}${does.startsWith(':') ? '' : ' '}${does}`;
-    return `${line.charAt(0).toUpperCase()}${line.slice(1)}${DiveTelling.end(first)}.`;
+    return `${line.charAt(0).toUpperCase()}${line.slice(1)}${does.startsWith('strikes') && !first ? ', to no harm' : DiveTelling.end(first)}.`;
   }
   private static end(came?: Came): string {
     if (!came) { return ''; }

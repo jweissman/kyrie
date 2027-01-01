@@ -1,10 +1,10 @@
 import type { ArenaAbility } from 'kyr-lang';
-import { CompanyTactics } from '../../src/company-tactics';
-import { BattleAbilities } from '../../src/battle-abilities';
-import { Content } from '../../src/content';
-import type { CombatRole, Fighter } from '../../src/model';
-import { Installed, type InstalledDomain } from '../../src/ports/installed';
-import type { Condition } from '../../src/rules/catalog-schema';
+import { CompanyTactics } from '../company-tactics';
+import { BattleAbilities } from '../battle-abilities';
+import { Content } from '../content';
+import type { CombatRole, Fighter } from '../model';
+import { Installed, type InstalledDomain } from '../ports/installed';
+import type { Condition } from '../rules/catalog-schema';
 import { Laboratory } from './laboratory';
 import written from './virtues.json';
 

@@ -14,23 +14,22 @@ import { DiveMover } from './dive-mover';
 import type { DivePlay } from './dive-play';
 
 type Marked = Parameters<typeof HallMarks.all>[0];
-// How one of the four is dressed: their colours by the plain hand, and whose clothes they have where a painter has
-// figures in the round, as not every calling has its own there yet (OR-14191).
-interface Dress { look: Look; body: string }
 // The dive as it is told to a painter of arenas: the same values as the hall's, by the same pictures of rats, kobolds
 // and the dead ogre, so that whoever draws the one draws the other.
 export class DiveScene {
   floor?: HallFloor;
   private static readonly dusk = 0.72;
-  private static readonly four: Readonly<Record<string, Dress>> = {
-    warrior: { body: 'warrior', look: { cloth: '#7b8088', shade: '#575c64', dim: '#3d4148', belt: '#5a2620',
-      hose: '#3f3a38', holds: 'sword' } },
-    cleric: { body: 'mystic', look: { cloth: '#cfc6ae', shade: '#9d9580', dim: '#6d6758', belt: '#8c6a35',
-      hose: '#8a8270', far: '#5c5749', holds: 'cudgel' } },
-    thief: { body: 'commoner', look: { cloth: '#4a5a45', shade: '#354132', dim: '#252e24', belt: '#2a211a',
-      hose: '#2f2b28', far: '#1f1c1a', hair: '#1f1712', holds: 'cudgel' } },
-    mage: { body: 'mage', look: { cloth: '#3f4f86', shade: '#2c3862', dim: '#1f2847', belt: '#b08a3e', hose: '#2c3862',
-      far: '#1f2847', holds: 'staff' } } };
+  // The four by the plain hand; a painter that has figures in the round has each in the clothes of their calling.
+  private static readonly four: Readonly<Record<string, Look>> = {
+    warrior: { cloth: '#7b8088', shade: '#575c64', dim: '#3d4148', belt: '#5a2620', hose: '#3f3a38', holds: 'sword' },
+    cleric: { cloth: '#cfc6ae', shade: '#9d9580', dim: '#6d6758', belt: '#702f28', hose: '#8a8270', far: '#5c5749',
+      holds: 'cudgel' },
+    thief: { cloth: '#4a5a45', shade: '#354132', dim: '#252e24', belt: '#2a211a', hose: '#2f2b28', far: '#1f1c1a',
+      hair: '#1f1712', holds: 'sword' },
+    mage: { cloth: '#3f4f86', shade: '#2c3862', dim: '#1f2847', belt: '#b08a3e', hose: '#2c3862', far: '#1f2847',
+      holds: 'staff' } };
+  // Everybody there is a body for, whoever is drawn first told first (FigurePlayed).
+  static readonly who: readonly string[] = [...Object.keys(DiveScene.four), 'rat', 'kobold', 'ogre'];
   private readonly digits = HallPictures.digits();
   private readonly glows = new HallGlows();
   private rats?: { unit: number; picture: HTMLCanvasElement };
@@ -56,11 +55,11 @@ export class DiveScene {
     return [this.lens.put(x) * points, this.lens.put(y) * points];
   }
   private person(p: DiveMover, points: number): Stood {
-    const { at, facing, gone, pace, swing, down, casts } = p, { look, body } = DiveScene.four[p.of]!;
+    const { at, facing, gone, pace, swing, down, casts } = p, look = DiveScene.four[p.of]!;
     const how = { facing, gone, pace, ...swing && { swing }, ...down && { lies: down } };
     const up = casts && Math.sin(Math.min(1, casts.since / DiveMover.lasts.cast) * Math.PI);
     return { id: p.id, at, put: this.put(at, points), unit: this.lens.scale * points, tall: ArenaFigure.tall,
-      wide: down ? 1.3 : ArenaFigure.wide, body: { of: body, ...how, ...up && { swing: Math.max(0.01, up / 2) } },
+      wide: down ? 1.3 : ArenaFigure.wide, body: { of: p.of, ...how, ...up && { swing: Math.max(0.01, up / 2) } },
       draw: ArenaFigure.as.bind(ArenaFigure, { ...how, look, ...up && { casts: { aim: casts.aim, up } } }) };
   }
   private foe(p: DiveMover, points: number, still: boolean): Stood | Thing {
@@ -73,7 +72,9 @@ export class DiveScene {
       ...ogre && pace && !swings ? { raised: { at: ahead, wide: 1, since: 320 } } : {},
       ...ogre && swings !== undefined ? swings < lands ? { raised: { at: ahead, wide: 1, since: 320 } }
         : { smote: { at: ahead, wide: 1, since: swings - lands } } : {} };
-    return HallFoes.stood(rat, p.id, [this.put(at, points), this.lens.scale * points]);
+    return { ...HallFoes.stood(rat, { id: p.id, at, put: this.put(at, points), unit: this.lens.scale * points }),
+      body: { of: ogre ? 'ogre' : 'kobold', facing, gone: gone * 2, pace, lies: p.down, ...swings !== undefined && { swing: p.swing },
+        ...!still && p.struck && { hurt: Math.min(1, p.struck.since / 300) } } };
   }
   private rat(p: DiveMover, points: number, still: boolean): Thing {
     const unit = Math.round(this.lens.scale * points), { ways, steps, whole } = HallPictures.rat, large = 1.6;

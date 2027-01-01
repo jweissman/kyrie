@@ -1,7 +1,7 @@
 import type { ArenaAbility } from 'kyr-lang';
-import type { ConditionDomain } from '../../src/ports/conditions';
-import { Installed, type InstalledDomain } from '../../src/ports/installed';
-import type { Condition } from '../../src/rules/catalog-schema';
+import type { ConditionDomain } from '../ports/conditions';
+import { Installed, type InstalledDomain } from '../ports/installed';
+import type { Condition } from '../rules/catalog-schema';
 
 // The game's own installation with a laboratory's conditions and abilities beside its own, for whatever is run within
 // it (Installed.within) and nothing else: they are in no catalog, and no play can meet them (DR-234, DR-438).

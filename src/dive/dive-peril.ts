@@ -1,13 +1,15 @@
-import type { Battle } from '../../../src/battle';
-import { Content } from '../../../src/content';
-import type { Command, Fighter } from '../../../src/model';
-import { Peril } from '../../../src/peril';
-import { Odds } from '../../../src/presentation/odds';
-import { Expressions } from '../../../src/rules/expressions';
-import { Tactics } from '../../../src/tactics';
+import type { Battle } from '../battle';
+import { Content } from '../content';
+import type { Command, Fighter } from '../model';
+import { Peril } from '../peril';
+import { Odds } from '../presentation/odds';
+import { Expressions } from '../rules/expressions';
+import { Tactics } from '../tactics';
 import type { Asked, Row } from './dive-told';
 
 interface Tried { command: Command; falls: number }
+// of: who could fall; acts: what each answer does.
+interface Stop { of: string; asked: Asked; acts: readonly Command[] }
 // Where a fight of the dive stops (DR-684): on a turn of one of the four, where one of them could fall before the next
 // (Peril) and what is done now would change it by a tenth at the least. Each act is tried from that moment, over the
 // same few dice, until whoever is in danger has had the round out.
@@ -18,7 +20,7 @@ export class DivePeril {
   // No fight is left, and nothing said to end one, from here.
   private static readonly never = new Set(['flee', 'parley', 'yield', 'wait']);
   // again: the same fight as it stands now, made anew, to be tried in.
-  static asked(battle: Battle, again: () => Battle): { asked: Asked; acts: readonly Command[] } | undefined {
+  static asked(battle: Battle, again: () => Battle): Stop | undefined {
     const who = this.threatened(battle);
     if (!who) { return undefined; }
     const tried = this.offered(battle).map(command => ({ command, falls: this.falls(again, command, who.id) }))
@@ -27,7 +29,7 @@ export class DivePeril {
       && (!some.length || t.falls - some.at(-1)!.falls >= this.apart) ? [...some, t] : some, []);
     if (kept.length < 2 || kept[0]!.falls > 0.9) { return undefined; }
     const actor = battle.view.combatants.find(f => f.id === battle.view.actor)!;
-    return { acts: kept.map(t => t.command), asked: { of: 'danger', title: `${who.name} could fall.`,
+    return { of: who.id, acts: kept.map(t => t.command), asked: { of: 'danger', title: `${who.name} could fall.`,
       says: [`${who.name} has ${who.hp} of ${who.maxHp}. It is ${actor.name}'s turn.`],
       rows: kept.map((t, i) => this.row(battle, t, [who, i])) } };
   }
