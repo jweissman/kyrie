@@ -119,7 +119,7 @@ export class ArenaView {
   }
   // Whether the effects are asked for, as they are from the first but on a phone: whoever walks in the hall is the same
   // lit person who fights under it (OR-14349). A town is drawn by the card with them or without, and is as still as a
-  // picture without: five floors and all that stands between them are too much for a plain canvas, and cost a card little.
+  // picture without: five floors and all between them are too much for a plain canvas, and cost a card little.
   private effects = !this.small;
   private static town({ storeyed }: Arena): boolean { return !!storeyed?.masses?.length; }
   // One that is come into, made ready for whoever is to draw it: the card, where there is one and effects are asked for

@@ -6,6 +6,7 @@ import { ArenaTellings } from '../scripts/arenas/arena-told';
 import { ArenaLinks } from '../src/topology/arenas/arena-links';
 import { Arenas } from '../src/topology/arenas/arenas';
 import { HallOfTheTree } from '../src/topology/arenas/hall-of-the-tree';
+import { TheUndercroft } from '../src/topology/arenas/the-undercroft';
 
 // The places the survival game is fought in (OR-14116): nothing is painted here, and all that whoever plays in one is
 // told is asked of the grids it is told by.
@@ -132,6 +133,26 @@ describe('the hall of the tree', () => {
       expect([x, Buffer.compare(was!, is!)]).toEqual([x, 0]);
     }
   }, 20000);
+});
+describe('the undercroft', () => {
+  it('is one great floor to fight on, with foes from every side in rows, whatever its key', () => {
+    for (const key of ['one', 'two', 'three']) {
+      const arena = TheUndercroft.of(key), sheet = ArenaSheets.of(arena);
+      expect([key, ArenaSheets.wrong(arena)]).toEqual([key, []]);
+      // Eight mouths, three abreast out of each, and nobody gone out by one.
+      const mouths = sheet.spawns.filter(s => s.id.startsWith('mouth'));
+      expect([mouths.length, mouths.filter(s => s.through ?? s.to ?? s.shut)]).toEqual([24, []]);
+      expect(sheet.spawns.find(s => s.id === 'up')).toMatchObject({ up: true, to: { way: 'near_stair' } });
+    }
+  });
+  it('is gone down to by a stair some ten squares from where a calling is taken', () => {
+    const { crystals = [], spawns, plan } = ArenaBook.all.laid('hall-of-the-tree', 'one');
+    const { stand } = crystals.find(c => c.of === 'mage')!, { at, to } = spawns.find(s => s.id === 'near_stair')!;
+    const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 1);
+    expect(to).toEqual({ arena: 'the-undercroft', way: 'up' });
+    expect(Math.hypot(at[0] - stand[0], at[1] - stand[1])).toBeWithin(8, 15);
+    expect(reach.from(stand)[reach.point(at)]! >= 0).toBe(true);
+  });
 });
 describe('a floor under the hall', () => {
   it('is another at every depth, goes down from each, and has no room that cannot be come to', () => {
