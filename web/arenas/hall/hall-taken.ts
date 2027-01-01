@@ -17,6 +17,7 @@ export class HallTaken {
   // How large each kind is, a man being one; how high a missile meets it; and how far it is to its side, in squares.
   static readonly of: Readonly<Record<FoeKind, { large: number; up: number; round: number }>> = {
     rat: { large: 0.45, up: 0.16, round: 0.25 }, slinger: { large: 0.74, up: 0.62, round: 0.24 },
+    trapper: { large: 0.74, up: 0.62, round: 0.24 }, archer: { large: 0.72, up: 0.62, round: 0.24 },
     goblin: { large: 0.72, up: 0.62, round: 0.24 }, wolf: { large: 0.8, up: 0.46, round: 0.36 },
     zombie: { large: 1, up: 0.86, round: 0.3 }, gnoll: { large: 1.15, up: 0.98, round: 0.34 },
     ogre: { large: 1.95, up: 1.5, round: 0.62 } };

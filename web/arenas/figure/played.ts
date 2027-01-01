@@ -40,8 +40,12 @@ export class PersonPlayed implements Played {
     const now = lies ? this.poses.once('fall', lies, stance)
       : this.shrunk(stance, by ? this.borne(by, stance, [body, seconds]) : this.does(body, stance, seconds),
         hurt);
-    if (by) { by.row = PersonPlayed.nearest(now); }
+    // An arm that is flung or held out is made anew for each frame, and is nothing to go on from.
+    if (by && !PersonPlayed.reaches(body)) { by.row = PersonPlayed.nearest(now); }
     return now;
+  }
+  private static reaches({ looses, spreads }: Body): boolean {
+    return !!spreads || !!looses && looses.since < Deeds.flung;
   }
   private static nearest([a, b, t]: Between): number { return t < 0.5 ? a : b; }
   // With a weight of their own: as they stop, as they turn about, or as they go, and so far into it from what they were
@@ -49,9 +53,11 @@ export class PersonPlayed implements Played {
   private borne(by: Carriage, stance: Stance, [body, seconds]: readonly [Body, number]): Between {
     const { poses } = this, { stops, turns, mixes, from, gone, pace } = by, { nearest } = PersonPlayed;
     // A blow, or a casting, goes on over the same steps.
-    if (body.swing || body.cast) { return this.does({ ...body, gone, pace }, stance, seconds); }
+    if (body.swing || body.cast || PersonPlayed.reaches(body)) {
+      return this.does({ ...body, gone, pace }, stance, seconds);
+    }
     const now = stops ? poses.slowly(`${stance} stops ${stops.from}`, [Halts.moments, stops.part],
-      Halts.bones.bind(Halts, stance, stops.from / Halts.steps)) : this.does({ gone, pace }, stance, seconds);
+      Halts.bones.bind(Halts, stance, stops.from / Halts.steps)) : this.does({ ...body, gone, pace }, stance, seconds);
     if (from !== undefined && mixes < 1) { return [from, nearest(now), Halts.eased(mixes)]; }
     if (turns < 0.02) { return now; }
     return [nearest(now), poses.round(`${stance} turns`, [1, 0], () => Halts.turns(stance))[0], turns];
@@ -62,10 +68,8 @@ export class PersonPlayed implements Played {
   // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so
   // much in the other, by the nearest moment of each.
   private does(body: Body, stance: Stance, seconds: number): Between {
-    const { gone, pace, swing = 0, cast = 0, looses, spreads } = body, { poses } = this,
-      { run, walk } = PersonPlayed.paces;
-    if (!swing && !cast && (spreads || looses && looses.since < Deeds.flung)) {
-      return this.lives(body, stance, seconds); }
+    const { gone, pace, swing = 0, cast = 0 } = body, { poses } = this, { run, walk } = PersonPlayed.paces;
+    if (!swing && !cast && PersonPlayed.reaches(body)) { return this.lives(body, stance, seconds); }
     const [deed, part] = swing ? ['strike', swing] as const : ['cast', cast] as const;
     if (part) {
       return pace < walk ? poses.once(deed, part, stance)
