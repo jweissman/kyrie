@@ -2108,7 +2108,8 @@ Feature: Architecture and layers
       each imports a package alone, and yet: 14 read Kyrie's own rules and adventures from data/, or its register, and are
       about those, which a package that stands alone may not (packages/kyr-lang/test/language-alone); two walk every
       chance of a floor for five to eight seconds and are the night's (plan-built and walked are their quick halves in
-      the package); and discovery-scale measures a time, outside every gating lane. Left: the cartographer's page, and
+      the package); and discovery-scale measures a time, outside every gating lane. The cartographer
+      has its page (1 January, packages/kyr-cartographer/README.md, its example run by the package's readme spec). Left:
       the runtime read for what looks back
     When: M22-beta, Instruments
 
