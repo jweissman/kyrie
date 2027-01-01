@@ -1837,6 +1837,21 @@ Feature: Dungeons and sites
     In: the fittings of a great place
     Test: tells the work of each room by the tools drawn in it
 
+  Scenario: The window belongs to the room as it turns and as it becomes known
+    Spec: test/church-light.test.ts
+    In: windows in working rooms
+    Test: keeps a particular glazing with each room through a turn and out of an unknown room
+
+  Scenario: The light on the floor takes its colour from the panes
+    Spec: test/church-light.test.ts
+    In: windows in working rooms
+    Test: casts amber, leaf and moonlight through the same opening onto the same floor
+
+  Scenario: The wood of a shutter or screen cuts the sunlight
+    Spec: test/church-light.test.ts
+    In: windows in working rooms
+    Test: lets light between the slats and through the stars of the pierced screen
+
   Scenario: Books stand inside the shelves of long and short cases
     Spec: test/structures-drawn.test.ts
     In: the fittings of a great place

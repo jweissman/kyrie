@@ -1,4 +1,6 @@
+import type { Colour } from '../brush';
 import type { PlanWindow } from '../../plan-types';
+import { Casement } from './casement';
 import type { Cartoon } from './glass';
 import { Lancet } from './lancet';
 import { Rose } from './rose';
@@ -8,7 +10,8 @@ import { Told } from './told';
 
 // One opening of a window: where the middle of its sill is, in squares from the middle of the window and up from the
 // floor; how wide it is; and what is in it.
-export interface Opening { at: number; sill: number; wide: number; round?: true; shape?: Lancet; shows: Cartoon }
+export interface Opening { at: number; sill: number; wide: number; round?: true;
+  shape?: Pick<Lancet, 'within' | 'high'>; shows: Cartoon }
 
 // A window of coloured glass as it is built: three tall lights, one telling a story between two of rounds; a rose; or,
 // in a low wall, two small lights.
@@ -18,7 +21,8 @@ export class Bay {
   static readonly splay = 0.09;
   private constructor(readonly openings: readonly Opening[]) {}
   // nth: which it is among those of its kind, so that none is the same as another.
-  static of({ tracery, shows: story }: PlanWindow, nth: number): Bay {
+  static of({ glazing, repeat, tracery, shows: story }: PlanWindow, nth: number): Bay {
+    if (glazing) { return new Bay(Casement.openings(glazing, repeat ?? 0)); }
     if (tracery === 'rose') {
       const r = 1.12;
       return new Bay([{ at: 0, sill: 1.52 - r, wide: 2 * r, round: true, shows: new Rose() }]);
@@ -36,6 +40,12 @@ export class Bay {
   by(a: number): Opening {
     return this.openings.reduce((near, o) =>
       Math.abs(a - o.at) - o.wide / 2 < Math.abs(a - near.at) - near.wide / 2 ? o : near);
+  }
+  reveal(a: number, z: number, near: number): { foot: boolean; right: boolean; cut: number; rim: Colour | undefined } {
+    const { at, wide, sill, shows } = this.by(a), right = a > at;
+    const foot = z < sill && Math.abs(a - at) < wide / 2 + Bay.splay;
+    const depth = Math.max(0, -near), cut = Math.max(0, 1 - depth / Bay.splay / (foot ? 1.5 : 1));
+    return { foot, right, cut, rim: shows instanceof Casement ? shows.rim(depth, right) : undefined };
   }
   // The same wall from without, where no more of it is seen than its foot: a low light in place of each, and how far
   // within it a point is. high: how high that foot is.

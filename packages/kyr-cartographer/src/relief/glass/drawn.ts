@@ -15,7 +15,7 @@ export class Drawn {
   private readonly ids: Int32Array;
   private readonly cuts = new Map<number, Melted>();
   // wide: how many points across.
-  constructor(readonly of: Opening, readonly wide: number) {
+  constructor(readonly of: Opening, readonly wide: number, private readonly barred = true) {
     this.rows = Math.round(wide * (of.shape?.high ?? 1));
     const { rows, cuts } = this, size = wide * rows;
     this.ids = new Int32Array(size).fill(-1); this.rgb = new Float32Array(size * 3); this.glass = new Uint8Array(size);
@@ -35,7 +35,7 @@ export class Drawn {
     for (let j = 0, s = 0; j < rows; j++) {
       const y = (j + 0.5) / wide;
       for (let i = 0; i < wide; i++, s++) {
-        if (ids[s]! < 0 || Drawn.barred(y * of.wide)) { continue; }
+        if (ids[s]! < 0 || this.barred && Drawn.barred(y * of.wide)) { continue; }
         const on = this.edge(i, j, lead) ? by.on : 1;
         if (!on) { continue; }
         const cut = cuts.get(ids[s]!)!, x = (i + 0.5) / wide - 0.5;

@@ -5999,6 +5999,11 @@ Trade-off: a dark room hides what stands in it. What can be used is found by can
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-the-church-and-its-glass.md). Adds to: DR-663, DR-690, DR-692. Rows: OR-14188.
 
+In [the other rooms](architecture/mission-22/beta/asks/2027-01-01-window-treatments.md), a glazing belongs
+to the use of the room. Its openings, bars and colours give the light on the floor its shape. Let more of
+the ordinary light remain over a writing desk than in the nave. When the ranks of shelves would cover
+every regular opening, try a single window between them.
+
 ### DR-695 · There is one wind in a place, and all that is light enough goes with it · 2026-12-31 · active
 
 The owner, 31 December: "brush the leaves and cause them to flutter around as you run"; "even simple wind system could prove really

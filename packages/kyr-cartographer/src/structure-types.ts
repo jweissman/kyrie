@@ -78,7 +78,9 @@ export interface Hanging {
   colour: readonly [number, number, number];
   devices: readonly [Motif, Motif];
 }
+export type Glazing = 'quarries' | 'arbour' | 'astrolabe' | 'lattice' | 'shutters';
 export interface StructureRoom {
+  glazing?: Glazing;
   hanging?: Hanging;
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
   id: string; name: string;

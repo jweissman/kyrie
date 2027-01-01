@@ -44,7 +44,7 @@ export class GlassLight {
   private constructor(private readonly sheet: Sheet, things: Brush, windows: readonly PlanWindow[]) {
     const { unit, wide, from: { across, down } } = sheet;
     // Its light on the floor is worked out at a quarter of the points, or fewer, and read smoothly between them.
-    const fine = Math.min(16, Math.max(8, unit / 2.4));
+    const fine = Math.min(16, Math.max(8, Math.floor(unit / 2.4)));
     this.hang(windows); this.air = sheet.stone.air.map((a, k) => Power.up.of(a) * GlassLight.dim[k]!);
     this.over = this.passed(things);
     const own = this.rooms(windows), pool = [0, 1, 2].map(() => new Field(across * fine, down * fine));
@@ -59,20 +59,25 @@ export class GlassLight {
   }
   // Each window of coloured glass, drawn once: as it is seen, and as its light goes.
   private hang(windows: readonly PlanWindow[]): void {
-    const { sheet: { unit, from: { left, top } } } = this, counts = { great: 0, rose: 0, low: 0 };
+    const { sheet: { unit, from: { left, top, across, down } } } = this, counts = { great: 0, rose: 0, low: 0 };
     for (const [i, window] of windows.entries()) {
       const { stained, tracery, side, wide, at } = window;
       if (!stained) { continue; }
       // A window that the sun does not come by is not drawn, but counted: none is the same as another.
-      const bay = Bay.of(window, counts[tracery === 'rose' ? 'rose' : tracery ? 'great' : 'low']++);
+      const bay = Bay.of(window, window.glazing ? 0 : counts[tracery === 'rose' ? 'rose' : tracery ? 'great' : 'low']++);
       if (side < 2) { continue; }
+      // Include the full reach of a beam entering this tile from a window just off it.
+      if (at[0] < left - 9 || at[0] > left + across + 3 || at[1] < top - 12 || at[1] > top + down + 3) { continue; }
       // As finely as it is seen, and no more; and what only lights the floor, and is not seen, but roughly.
       const fine = Math.min(236, Math.max(48, side === 3 ? 2.6 * unit : 0));
-      const drawn = bay.openings.map(o => new Drawn(o, Math.round(fine * o.wide)));
+      const drawn = bay.openings.map(o => new Drawn(o, Math.round(fine * o.wide), !window.glazing));
       this.work.cuts += drawn.reduce((sum, d) => sum + d.rows * d.wide, 0);
-      const size = [wide / 2, tracery ? 2.7 : 1.1] as const;
+      const size = [wide / 2, tracery || window.glazing ? 2.7 : 1.1] as const;
       if (side === 3) { this.seen.set(i, { bay, panel: new Panel(drawn, size, unit, [0.014, 0.16]) }); }
-      this.lit.push({ panel: new Panel(drawn, size, 20, GlassLight.reach), window, x: at[0] - left, y: at[1] - top });
+      const sharp = window.glazing === 'shutters' || window.glazing === 'lattice';
+      const reach = sharp ? [0.01, 0.026, 0.034, 0.046, 0.08] : GlassLight.reach;
+      const panel = new Panel(drawn, size, sharp ? 40 : 20, reach);
+      this.lit.push({ panel, window, x: at[0] - left, y: at[1] - top });
     }
   }
   static of(sheet: Sheet, things: Brush): GlassLight | undefined {
@@ -83,13 +88,23 @@ export class GlassLight {
   private rooms(windows: readonly PlanWindow[]): Field {
     const { plan: { rooms, width }, from: { left, top, across, down } } = this.sheet;
     const out = new Field(across * 4, down * 4);
-    const ids = new Set(windows.filter(w => w.stained).map(w => w.room));
-    for (const s of rooms.filter(r => ids.has(r.id)).flatMap(r => r.squares)) {
-      const x = (s % width - left) * 4, y = (Math.floor(s / width) - top) * 4;
-      // Nothing of a room that is off to the left: a row filled up to less than nothing is filled from its other end.
-      if (x + 8 <= 0) { continue; }
-      for (let j = Math.max(0, y - 3); j < Math.min(out.tall, y + 7); j++) {
-        out.at.fill(1, j * out.wide + Math.max(0, x - 4), j * out.wide + Math.min(out.wide, x + 8));
+    // A workroom keeps more of its ordinary light than a chapel. The darkest room wins in shared stone.
+    const shade = new Map<string, number>();
+    for (const { stained, room, glazing } of windows) {
+      if (!stained) { continue; }
+      shade.set(room, !glazing ? 1 : glazing === 'astrolabe' ? 0.82 : glazing === 'lattice' ? 0.75 : 0.64);
+    }
+    for (const { id, squares } of rooms) {
+      const dim = shade.get(id);
+      if (!dim) { continue; }
+      for (const s of squares) {
+        const x = (s % width - left) * 4, y = (Math.floor(s / width) - top) * 4;
+        for (let j = Math.max(0, y - 3); j < Math.min(out.tall, y + 7); j++) {
+          for (let i = Math.max(0, x - 4); i < Math.min(out.wide, x + 8); i++) {
+            const p = j * out.wide + i;
+            out.at[p] = Math.max(dim, out.at[p]!);
+          }
+        }
       }
     }
     return out.blurred(1.2);

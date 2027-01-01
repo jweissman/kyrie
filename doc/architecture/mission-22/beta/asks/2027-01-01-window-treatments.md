@@ -1,0 +1,1 @@
+You could explore a cycle of window treatments if you like -- the chapel with stained-glass is probably the nicest space we have so far, maybe you could think of a few other window treatments or environments that might have interesting/different aura

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanGlass, PlanRelief, StructurePlan, StructureStood, type FloorPlan, type Picture } from 'kyr-cartographer';
+import { PlanGlass, PlanKnown, PlanRelief, PlanTurn, StructurePlan, StructureStood,
+  type FloorPlan, type Picture } from 'kyr-cartographer';
 import table from '../data/generation/prop-patterns.json';
 import stands from '../data/generation/stands.json';
 import { PropBook, type PropTable } from '../src/topology/prop-book';
@@ -99,5 +100,66 @@ describe('a church lit by its windows', () => {
     }));
     expect(shown.length).toBeGreaterThan(6);
     expect(new Set(shown).size).toBe(shown.length);
+  });
+});
+
+describe('windows in working rooms', () => {
+  const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+  const book = new PropBook(table as unknown as PropTable);
+  const room = (role: string) => {
+    const as = { id: 'courts', kind: 'abbey', principle: 'one', land: 'forest', theme: 'dusk', seed: 4 } as const;
+    const asked = StoodPlaces.asked({ entry: 'one', places: [{ id: 'one', depth: 0, role }], ways: [] }, roles, as, book);
+    return StructurePlan.of(StructureStood.of(asked)!);
+  };
+  it('keeps a particular glazing with each room through a turn and out of an unknown room', () => {
+    const none = new Set<string>();
+    for (const [role, kind] of [['scriptorium', 'quarries'], ['infirmary', 'arbour'], ['observatory', 'astrolabe'],
+      ['guesthall', 'lattice'], ['press', 'shutters']] as const) {
+      const plan = room(role), windows = plan.shapes!.windows!;
+      expect(windows.some(w => w.side === 3 && w.glazing === kind)).toBe(true);
+      expect(PlanTurn.of(plan).shapes!.windows!.map(w => [w.glazing, w.repeat]))
+        .toEqual(windows.map(w => [kind, w.repeat]));
+      expect(PlanGlass.of(PlanKnown.of(plan, { rooms: none, ways: none, leaving: none }))).toEqual([]);
+      expect(PlanGlass.of(plan).every(w => w.openings.length === (kind === 'quarries' ? 2 : 1))).toBe(true);
+    }
+  });
+  it('lets light between the slats and through the stars of the pierced screen', () => {
+    const plan = room('scriptorium'), shapes = plan.shapes!, bay = shapes.windows!.find(w => w.side === 3)!;
+    for (const glazing of ['shutters', 'lattice'] as const) {
+      const windows = [{ ...bay, glazing }], fixtures: FloorPlan['fixtures'] = [];
+      const bare = { ...plan, fixtures, shapes: { ...shapes, windows } };
+      const { glass, sheet: { from } } = new PlanRelief(bare, 12);
+      const { openings, way, falls } = PlanGlass.of(bare)[0]!, { from: sill, wide } = openings[0]!;
+      const light = (u: number, v: number) => {
+        const far = (sill + v * wide) / falls, rgb: [number, number, number] = [0, 0, 0];
+        glass!.fallen([bay.at[0] - from.left + far * way[0] + u * wide, bay.at[1] - from.top + far], 0, rgb);
+        return rgb[0] + rgb[1] + rgb[2];
+      };
+      if (glazing === 'shutters') {
+        expect(light(0.19, 1.75 / 8)).toBeGreaterThan(2 * light(0.19, 1.25 / 8));
+      } else {
+        expect(light(0, 0.525 - 1 / 3.23)).toBeGreaterThan(2 * light(0.147, 0.525 - 1 / 3.23));
+      }
+    }
+  });
+  it('casts amber, leaf and moonlight through the same opening onto the same floor', () => {
+    const plan = room('scriptorium'), shapes = plan.shapes!, unit = 28;
+    const bay = shapes.windows!.find(w => w.side === 3)!;
+    for (const [glazing, brightest] of [['quarries', 0], ['arbour', 1], ['astrolabe', 2]] as const) {
+      const windows = [{ ...bay, glazing }], fixtures: FloorPlan['fixtures'] = [];
+      const of = new PlanRelief({ ...plan, fixtures, shapes: { ...shapes, windows } }, unit);
+      const { sun } = of.sunlight(), sum = [0, 0, 0];
+      for (const s of plan.rooms[0]!.squares) {
+        const x = s % plan.width - sun.box[0], y = Math.floor(s / plan.width) - sun.box[1];
+        for (let j = 0; j < unit; j++) {
+          const p = ((y * unit + j) * sun.wide + x * unit) * 4;
+          for (let i = 0; i < unit * 4; i += 4) {
+            for (let k = 0; k < 3; k++) { sum[k]! += sun.rgba[p + i + k]!; }
+          }
+        }
+      }
+      expect(sum[brightest], glazing).toBeGreaterThan(10000);
+      expect(sum.every(channel => channel <= sum[brightest]!), glazing).toBe(true);
+    }
   });
 });

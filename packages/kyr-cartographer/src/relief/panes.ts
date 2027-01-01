@@ -56,6 +56,7 @@ export class Panes {
   // face is in such a window, and its colour; z: how high up that face, of so many squares.
   dark(s: number, x: number, [z, high]: readonly [number, number]): boolean {
     const { on, along } = this.place(s, x), { unit } = this.sheet, bay = this.bay(on);
+    if (this.windows[on]!.glazing) { return this.casement(bay, along, z / high); }
     const into = bay.openings.reduce((most, o) => Math.max(most, Bay.low(o, along, [z, high])), -9);
     if (into < -0.07) { return false; }
     if (into < 0) { this.set(Panes.pale, 0.2 + 0.16 * Math.min(1, Math.max(0, z / high))); return true; }
@@ -63,6 +64,16 @@ export class Panes {
     const lead = into < line || [along + z, along - z].some(d => Math.abs(((d + 9) * 5) % 1 - 0.5) / 5 < line / 2);
     const sky = Math.max(0, 0.25 + 0.75 * z / high - 0.5 * Math.abs(along - bay.by(along).at + 0.1));
     this.set(lead ? Panes.came : Panes.still, 0.4 + 0.9 * sky);
+    return true;
+  }
+  // From the outer foot of the wall the opening is foreshortened. Reverse the panel to see its back.
+  private casement(bay: Bay, along: number, up: number): boolean {
+    const o = bay.by(-along), y = (up - 0.13) / 0.74 * (o.shape?.high ?? 1);
+    const edge = Bay.within(o, -along, o.sill + y * o.wide);
+    if (edge < -0.085) { return false; }
+    if (edge <= 0) { this.set(Panes.pale, 0.25 + 0.18 * up); return true; }
+    const { light: [r, g, b] } = o.shows.at((-along - o.at) / o.wide, y);
+    this.set([35 + r * 45, 45 + g * 56, 59 + b * 68], 0.38 + 0.72 * up);
     return true;
   }
   private bay(on: number): Bay { return this.bays[on] ??= Bay.of(this.windows[on]!, on); }

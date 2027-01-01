@@ -5,7 +5,6 @@ import type { Colour } from './brush';
 import { Coarse } from './coarse';
 import { Field } from './field';
 import { FloorStone } from './floor';
-import { Bay } from './glass/bay';
 import { GlassLight } from './glass/glass-light';
 import type { Rgb } from './glass/drawn';
 import { Grain } from './grain';
@@ -378,16 +377,15 @@ export class Raised {
   private glass(q: number, [s, x, z]: readonly [number, number, number], tone: number, face: Colour): void {
     const { wallLit, of: { glass, panes, sheet: { unit } } } = this, { on, along } = panes!.place(s, x);
     const { bay, panel } = glass!.seen.get(on)!, up = (z - 0.5) / unit, clear = panel.clear(along, up), day = this.sun;
-    const rgb: Rgb = [0, 0, 0], spill: Rgb = [0, 0, 0], by = bay.by(along), right = along > by.at;
+    const rgb: Rgb = [0, 0, 0], spill: Rgb = [0, 0, 0];
     const seen = GlassLight.still + (1 - GlassLight.still) * day;
     panel.read([along, up], -1, rgb, seen); panel.read([along, up], 0, rgb, 0.34 * seen);
-    const foot = up < by.sill && Math.abs(along - by.at) < by.wide / 2 + Bay.splay;
-    const cut = Math.max(0, 1 + Math.min(0, panel.near(along, up)) / Bay.splay / (foot ? 1.5 : 1));
+    const { foot, right, cut, rim } = bay.reveal(along, up, panel.near(along, up));
     for (let k = 1; clear < 1 && k < 3; k++) { panel.read([along, up + 0.24 * k - 0.14], 1, spill, day / k); }
     for (let k = 0; k < 3; k++) {
       // The stone is cut slanting: dark on the left, where no light comes to it, and light on the right and
       // at its foot.
-      const stone = (face[k]! / 255 * tone * (1 - (right ? 0.3 : 0.62) * cut) * wallLit[x * 3 + k]!) ** 2.2
+      const stone = ((rim ?? face)[k]! / 255 * tone * (1 - (right ? 0.3 : 0.62) * cut) * wallLit[x * 3 + k]!) ** 2.2
         + spill[k]! * (0.2 + (foot ? 2.6 : right ? 1.9 : 0.5) * cut ** 1.5);
       this.rgba[q + k] = 255 * GlassLight.screen(rgb[k]! * 1.25 * clear + stone * (1 - clear));
     }

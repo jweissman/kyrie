@@ -1,7 +1,7 @@
 import type { StoryName } from './relief/glass/story';
 import type { Why } from './pointing';
 import type { Prop } from './prop-patterns';
-import type { Hanging, Structure, StructureCut, StructureFinish, StructureLaid, StructureThing } from './structure-types';
+import type { Glazing, Hanging, Structure, StructureCut, StructureFinish, StructureLaid, StructureThing } from './structure-types';
 
 // What a plan is asked for by, and what comes back. Plain values, both ways: whoever asks says what rooms there are,
 // what each is for and what joins them; the plan says where every wall, corridor, door and stair of them lies, by the
@@ -98,7 +98,7 @@ export interface PlanFixture { kind: StructureThing; room?: string; at: Box; fac
 // stained: of many colours.
 export interface PlanHanging { room: string; at: Point; side: Side; wide: number; high: number; cloth: Hanging }
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true;
-  tracery?: 'rose' | 'lancets'; shows?: StoryName }
+  glazing?: Glazing; repeat?: number; tracery?: 'rose' | 'lancets'; shows?: StoryName }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
 export type PlanShapes = Pick<Structure,

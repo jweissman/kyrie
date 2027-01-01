@@ -1,6 +1,6 @@
 import type { Box, Point, Side } from '../plan-types';
 import type { Piece } from '../use-book';
-import type { Hanging, StructureFinish, StructureLand, StructureTheme, StructureUse, StructureWay } from '../structure-types';
+import type { Glazing, Hanging, StructureFinish, StructureLand, StructureTheme, StructureUse, StructureWay } from '../structure-types';
 import type { StandRoom, StandWay } from './stand-types';
 
 // What lies on the floor of a room, in it as it stands: paths that cross in the middle of a garden; those that are
@@ -8,7 +8,7 @@ import type { StandRoom, StandWay } from './stand-types';
 // altar of a church, its own tiles.
 export type Laid = 'cross' | 'trodden' | 'pool' | 'carpet' | 'chancel';
 export interface AskedStandRoom extends StandRoom {
-  hanging?: Hanging; name: string; alike?: string; was: StructureUse; finish?: StructureFinish;
+  glazing?: Glazing; hanging?: Hanging; name: string; alike?: string; was: StructureUse; finish?: StructureFinish;
   // Which floor it is on: 0 is the ground, -1 is under it.
   floor?: number;
   // What open ground is; whether its ways to what is like it have no doors in them; and what stands in it.

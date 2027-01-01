@@ -82,9 +82,10 @@ export class Walls {
   // beside the glass into the ordinary wall, within the clear space checked by StructureWindows.
   private clerestory({ plan, from, unit, wide, tall: rows, wall }: Sheet): void {
     for (const w of plan.shapes?.windows ?? []) {
-      if (!w.tracery || w.side !== 3) { continue; }
+      if ((!w.tracery && !w.glazing) || w.side !== 3) { continue; }
       const x = (w.at[0] - from.left) * unit, y = (w.at[1] - from.top) * unit, half = w.wide * unit / 2;
-      const reach = half + unit * 1.48, tall = unit * (w.tracery === 'rose' ? 2.86 : 2.65);
+      const reach = half + unit * 1.48;
+      const tall = unit * (w.glazing === 'shutters' ? 2.04 : w.tracery === 'rose' ? 2.86 : 2.65);
       const left = Math.max(0, Math.floor(x - reach)), right = Math.min(x + reach, wide - 1);
       for (let j = Math.max(0, Math.floor(y - unit * wall.thick - 1)); j < Math.min(y, rows); j++) {
         for (let i = left; i <= right; i++) {
