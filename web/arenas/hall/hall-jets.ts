@@ -32,6 +32,7 @@ export class HallJets {
     if (r.kind === 'sweeps') {
       for (const one of this.all) { one.to = Math.atan2(r.way[1], r.way[0]) + one.turned; }
     }
+    if (r.kind === 'ebbs') { for (const one of this.all) { one.lasts = Math.min(one.lasts, one.since); } }
     if (r.kind === 'fans') {
       const aim = Math.atan2(r.way[1], r.way[0]), { turned = 0 } = r;
       this.all.push({ id: ++this.many, aim, to: aim, turned, ...HallSpells.others(r.at, you) && { from: r.at },

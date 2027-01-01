@@ -33,6 +33,7 @@ export class HallSpells {
       this.fans.push({ id: ++this.many, at: r.at, way: r.way, far: r.far, since: 0, held: (r.lasts ?? 0) * 1000,
         ...HallSpells.others(r.at, you) && { other: true } });
     }
+    if (r.kind === 'ebbs') { for (const fan of this.fans) { fan.held = Math.min(fan.held, fan.since); } }
     if (r.kind === 'spins') { this.webs.set(r.web, { at: r.at, far: r.far, since: 0 }); }
     const web = r.kind === 'frays' && this.webs.get(r.web);
     if (web) { Object.assign(web, { gone: 0, burnt: r.burnt }); }
