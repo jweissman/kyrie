@@ -1,7 +1,8 @@
 import type { Box, Point } from '../effect-types';
 
 export type Drawn = 'fireBody' | 'fireFloor' | 'fireSpark' | 'forceDart' | 'forceTrail' | 'forceSplash' | 'bit'
-  | 'fireJet' | 'fireClings' | 'webSilk' | 'webShade' | 'wardBody' | 'wardFleck';
+  | 'fireJet' | 'fireClings' | 'webSilk' | 'webShade' | 'wardBody' | 'wardFleck' | 'globeBody' | 'globePane'
+  | 'globeFleck';
 // One thing that is drawn of a spell, by plain values (DR-717). of: which program draws it. at: where on the floor it
 // is, and up: how far over that. box: what it covers about there, in squares, up being more. way: turns the box that
 // way on the screen, for what flies. row: the row of the floor by which it is before or behind others, where not its

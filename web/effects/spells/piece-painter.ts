@@ -5,6 +5,7 @@ import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail } from './force-body';
 import { webSilk, webShade } from './web-body';
+import { globeBody, globeFleck, globePane } from './globe-body';
 import { wardBody, wardFleck } from './ward-body';
 import type { Air, Four, Piece, Pieces } from './piece';
 
@@ -14,7 +15,7 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
-    bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck } as const;
+    bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, globeBody, globePane, globeFleck } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];
@@ -34,9 +35,11 @@ export class PiecePainter {
       this.quads.sent();
     }
   }
+  // Those whose lines are as fine as the canvas has points.
+  private static readonly finely: ReadonlySet<Piece['of']> = new Set(['wardBody', 'globeBody', 'globePane']);
   // What a program is told besides the pieces themselves.
   private values(of: Piece['of'], view: View, thins?: Pieces['thins']): Record<string, Four> {
-    if (of === 'wardBody') { return { fine: [0.75 * view.wide / view.scale / this.card.canvas.width, 0, 0, 0] }; }
+    if (PiecePainter.finely.has(of)) { return { fine: [0.75 * view.wide / view.scale / this.card.canvas.width, 0, 0, 0] }; }
     return of === 'fireBody' ? { thins: this.thin(view, thins) } : {};
   }
   // Where on the canvas that is, and how far about it, in its points, up the canvas being more.
