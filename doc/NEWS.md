@@ -563,6 +563,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   made with it was walked by the owner and found wanting (DR-718).
 - **A whole city, or a stately house with its land, is one large grid** (OR-14312), made from a key: what each cell is, and what crosses every
   edge and at which level. No ward is made from it by rule yet.
+- **Birds, bats and serpents in the round** (OR-14320), with a pigeon and a gull for a town, and a page where every beast and people can be
+  looked at and turned about. The hall has yet to use them.
 
 ## Next to land
 
