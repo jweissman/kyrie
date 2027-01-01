@@ -224,11 +224,17 @@ describe('the ways of a place of more rows than two pages hold', () => {
     const folk = ['ann', 'bea', 'cob'].map(n => `Person ${n} "${n}" at green { Role "a carter". Ancestry human.
       Calling warrior. Peaceable. } Initially Assert willing(${n}, party). Initially Set hire(${n}) to 0.`).join('\n');
     const errand = 'Objective errand when not been(party, lane0) toward lane0 "Take the word to {lane0}.".';
-    const first = async (ways: number, things: number) => new Pages(await Tiny.start(green(ways, things)
-      .replace('Company party', `${folk} ${errand} Company party`), { horizon: ['probing', 'inhabitants'] })).rows[0]!;
+    const pages = async (ways: number, things: number) => new Pages(await Tiny.start(green(ways, things)
+      .replace('Company party', `${folk} ${errand} Company party`), { horizon: ['probing', 'inhabitants'] }));
+    const first = async (ways: number, things: number) => (await pages(ways, things)).rows[0]!;
     const led = ['Set out to take the word to Wain Row', 'Talk to ann', 'Talk to bea'];
-    // Two pages, which the turn's place would make three: it is a fifth row there (OR-13766).
-    expect(await first(2, 2)).toEqual([...led, 'Pry the chest open']);
+    // Each of the three is led for, and the chest, which is not, gives the turn its place: a fifth row before, for the
+    // place would have been three pages, were two of the rest not behind one row (OR-13766).
+    const four = await pages(2, 2), [page, rest] = four.all;
+    expect(page!.rows.map(r => r.label)).toEqual(led);
+    expect(page!.controls.map(c => c.id)).toEqual([PlaceQuestion.more]);
+    expect([four.all.length, rest!.rows.length]).toEqual([2, 4]);
+    expect(rest!.rows.map(r => r.label)).toContain('Pry the chest open');
     expect(await first(4, 1)).toEqual([...led, 'More ways…']);
   });
   it('stay rows of their own where one page holds them', async () => {
@@ -326,7 +332,8 @@ describe('what a page leads with first', () => {
     };
     const small = (await pages(6, 1, [])).rows, whole = await pages(8, 5, ['Finn', 'Gwen', 'Hob', 'Ilse', 'Jory', 'Kit']);
     const large = whole.rows;
-    expect([small.length, small[0]]).toEqual([2, ['To Wain Row', 'To the Wharf', 'Talk to Cyril', 'More ways…']]);
+    // Cyril, whom the company has no need of, is a page on, and the turn has the fourth place (OR-13766).
+    expect([small.length, small[0], small[1]![0]]).toEqual([2, ['To Wain Row', 'To the Wharf', 'More ways…'], 'Talk to Cyril']);
     expect(large.length).toBeGreaterThan(2);
     // Its fourth is the turn to them (OR-13763), and so is the fourth of each page it turns to but the last: beside
     // four acts there it had been a fifth (test/one-menu-census, batch 44).

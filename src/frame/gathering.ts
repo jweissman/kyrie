@@ -10,6 +10,7 @@ import { PlaceMarks } from './place-marks';
 import { PlaceRest } from './place-rest';
 import { QuestionPages } from './question-pages';
 import type { RestingPage } from './resting-page';
+import { StandingRow } from './standing-row';
 import { ThingAsked } from './thing-asked';
 import { TimeRow } from './time-row';
 import { WaysElse } from './ways-else';
@@ -52,12 +53,18 @@ export class Gathering {
     }
     return to;
   }
+  // A place for the turn to the rest among the four, given by a row that nothing keeps there, else by the one that
+  // loses the least (OR-13766).
+  static turned(page: RestingPage, seats: Seats): Seats {
+    const at = this.turnedTo(page, seats), by = new Gathering(page, at, 'off');
+    return by.fifth ? by.four ?? at : at;
+  }
   // A place of two pages has four rows and the turn to the second, a fifth (DR-267, OR-13760). Where none of the four
   // asks for more, and two of them are ways, those behind More ways… make it a place there (WaysElse). The aim's way
   // keeps its row, and so does whatever stays. Where only one may be put off, or there is nothing but ways (a
   // crossroads, a passage), it goes to the rest: three rows, the turn being the fourth. Where no way may, or it is the
   // only one, the last act that nothing holds does (OR-13763): Tethys's first page had five.
-  static turned(page: RestingPage, seats: Seats): Seats {
+  private static turnedTo(page: RestingPage, seats: Seats): Seats {
     const { frame: { screen }, came, room } = page, { pages, chain } = PlaceRest.pages(page, seats);
     if ((screen.engaged && !screen.warned) || chain < 2) { return seats; }
     // With whom the page has just told of in the places the four leave empty, as its first page has them.
@@ -86,10 +93,70 @@ export class Gathering {
   private yielded(may: readonly Choice[]): Seats | undefined {
     const { at } = this, way = may.findLast(c => !this.onward([c]).length);
     const last = way ?? at.four.findLast(c => this.gives(c, at) && !this.goes([c]).length);
-    const to: Seats | undefined = last && { ...at, four: at.four.filter(c => c !== last), bumped: [last, ...at.bumped],
-      turn: true, promoted: Math.min(at.promoted, at.four.indexOf(last)) };
+    const to = last && this.put(last);
     const longer = !!to && !way && Gathering.pages(this.page, to) > Math.max(2, Gathering.pages(this.page, at));
     return longer ? undefined : to;
+  }
+  // Whether the turn to the rest is a fifth row still: the page is full, it has more behind it, and no row of it has
+  // the turn among its own (WaysElse).
+  private get fifth(): boolean {
+    const { page, at } = this, { engaged, warned } = page.frame.screen, behind = at.asks[WaysRow.id]?.length ?? 0;
+    return !page.reserved && (!engaged || !!warned) && !at.turn && at.four.length >= page.room
+      && !at.four.some(c => c.id === StandingRow.turn)
+      && !(at.four.some(c => c.id === WaysRow.id) && behind > 0 && behind < QuestionPages.acts)
+      && PlaceRest.pages(page, at).chain > 1;
+  }
+  // Where every row of the four is held or led for (OR-13766), the one that loses the least by it is a press further,
+  // and the turn has its place: first of those that the company is not about and has no need of, then of the others.
+  // Never the aim's way, a danger's blow, whoever has something new, nor the way back, which is the last of the four
+  // (DR-231); and none where the place would be a third page for it.
+  private get four(): Seats | undefined {
+    const { page, at } = this, most = Math.max(2, Gathering.pages(page, at)), folds = this.folds(at);
+    for (const c of this.givers) {
+      for (const to of this.places(c)) {
+        for (const by of [to, this.things(to, folds, at.four)]) {
+          if (by && Gathering.pages(page, by) <= most) { return by; }
+        }
+      }
+    }
+    return undefined;
+  }
+  // A way already taken first, then what is done or said here, then what was held, and a way not yet taken last; never
+  // the one prize a room's first page has (OR-13261).
+  private get givers(): Choice[] {
+    const { page, at: { four } } = this, prizes = four.filter(c => page.prize(c));
+    const stays = [page.led[0]?.[0], ...prizes.length === 1 ? prizes : []];
+    return four.filter(c => !page.stays(c) && !stays.includes(c) && c.does !== 'attack' && !c.command?.startsWith('focus:'))
+      .toReversed().sort((a, b) => this.worth(a) - this.worth(b));
+  }
+  private worth(c: Choice): number {
+    const about = this.page.ledFor(2).includes(c) ? 4 : 0;
+    if (this.at.held.includes(c)) { return about + 2; }
+    return about + (!this.goes([c]).length ? 1 : this.onward([c]).length ? 3 : 0);
+  }
+  // What this row's place could be: a way goes behind More ways… with the others, as many as leave the turn room there,
+  // or beside them where it has pages of its own already; any row could go to the rest.
+  private *places(c: Choice): Generator<Seats> {
+    const { page, at } = this, had = at.asks[WaysRow.id];
+    if (this.goes([c]).length && had) { yield this.more(c, had); }
+    if (this.goes([c]).length && !at.four.some(x => x.id === WaysRow.id)) {
+      const all = WaysRow.once([c, ...this.goes(PlaceRest.past(page, at))]), on = this.onward(all);
+      const of = [...on, ...all.filter(x => !on.includes(x))].slice(0, QuestionPages.acts - 1);
+      if (of.length >= WaysRow.fewest && of.includes(c)) { yield this.seated(at, [c], of); }
+    }
+    if (!this.onward([c]).length) { yield this.put(c); }
+  }
+  // One more of the four's behind More ways…, where it has pages of its own already: its place is the turn's.
+  private more(c: Choice, had: readonly Choice[]): Seats {
+    const { at } = this, of = [c, ...had], row = WaysRow.row(of), to = this.put(c);
+    return { ...to, bumped: at.bumped, four: to.four.map(x => (x.id === WaysRow.id ? row : x)),
+      asks: { ...at.asks, [WaysRow.id]: of } };
+  }
+  // One of the four put off to the rest, its place the turn's.
+  private put(c: Choice): Seats {
+    const { at } = this;
+    return { ...at, four: at.four.filter(x => x !== c), bumped: [c, ...at.bumped], turn: true,
+      promoted: Math.min(at.promoted, at.four.indexOf(c)) };
   }
   // Whether any row that the page leads with for a reason may give its place, where all of them are put off: where none
   // may, the place would be tried over again as it was with them kept (OR-13486: the green of a village, of thirty-five
@@ -294,19 +361,25 @@ export class Gathering {
   // More to do here… has a place that the four leave empty, else the page after's: what the first page leads with, and
   // each way on it, is worth more than what is behind this. As little as makes it two pages is behind it, or all that
   // may be, and two rows at least; what was folded has its acts there themselves, so that no fold is in another.
-  private things(at: Seats | undefined, folds: Folded[]): Seats | undefined {
+  // not: what was among the four, which is never two presses further. Where that row is there already, the next of the
+  // rest go behind it with what is there.
+  private things(at: Seats | undefined, folds: Folded[], not: readonly Choice[] = []): Seats | undefined {
     if (!at) { return undefined; }
-    const { page } = this, rest = PlaceRest.past(page, at), free = at.four.length < page.room;
-    const over = Math.max(2, rest.length + (free ? 0 : 1) - QuestionPages.acts);
-    const off = new Set(this.last(rest, folds).slice(0, over));
-    if (off.size < 2) { return undefined; }
+    const { page } = this, rest = PlaceRest.past(page, at), free = at.four.length < page.room && !at.turn;
+    const had = at.asks[GatheredRow.things] ?? [], fewest = had.length ? 1 : 2;
+    const over = Math.max(fewest, rest.length + (free || had.length ? 0 : 1) - QuestionPages.acts);
+    const may = this.last(rest, folds).filter(c => c.id !== GatheredRow.things && !not.includes(c));
+    const off = new Set(may.slice(0, over));
+    if (off.size < fewest) { return undefined; }
     const waits = at.kept.filter(c => TimeRow.is(c) && rest.some(r => off.has(r) && TimeRow.is(r)));
     const things = rest.filter(c => off.has(c) && !TimeRow.is(c))
-      .flatMap(c => folds.find(f => f.row === c)?.of ?? [c]).concat(TimeRow.asked(waits));
-    const row = GatheredRow.row(GatheredRow.things, things);
-    const kept = at.kept.filter(c => !off.has(c) && !waits.includes(c));
-    return { ...at, bumped: at.bumped.filter(c => !off.has(c)), kept: free ? kept : [...kept, row],
-      four: free ? [...at.four, row] : at.four, asks: { ...at.asks, [GatheredRow.things]: things } };
+      .flatMap(c => folds.find(f => f.row === c)?.of ?? (GatheredRow.is(c.id) ? at.asks[c.id] : undefined) ?? [c])
+      .concat(had, TimeRow.asked(waits));
+    const row = GatheredRow.row(GatheredRow.things, things), asks = { ...at.asks, [GatheredRow.things]: things };
+    const [four, bumped, kept] = [at.four, at.bumped, at.kept].map(rows => rows
+      .filter(c => !off.has(c) && !waits.includes(c)).map(c => (c.id === row.id ? row : c)));
+    return { ...at, asks, bumped: bumped!, kept: free || had.length ? kept! : [...kept!, row],
+      four: free && !had.length ? [...four!, row] : four! };
   }
   // The four without the last thing done there that may give its place, for that row to have it.
   private spared(at: Seats | undefined): Seats | undefined {
