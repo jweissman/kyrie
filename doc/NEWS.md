@@ -451,6 +451,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The great hall's floors are drawn in a third of the memory** (OR-14119): 1 GB by one hand where it was 2.9, the pictures the same to the last point.
 - **Beside what will not let the company by**, the page leads first the way back, then to what would send it off, and only then to what would rouse it
   (OR-11709, OR-14120); and what three blind plays of 31 December found is mended, a fight's opening words and the rope's among it.
+- **A run of the survival game** (OR-14055), at arenas/hall/ on the site: a few rats and then more, a spark from each that falls, a level and a choice of
+  three cards, and an end that says what killed. Of a thousand runs by a hand that keeps its distance half last over three and a half minutes;
+  of a thousand that stand still, seven in ten are dead inside one.
+- **A bolt is seen to fly, and lights what it goes by** (OR-14151), and a struck rat shrinks back and comes on (OR-14152), in the great hall as yet.
 
 ## Next to land
 

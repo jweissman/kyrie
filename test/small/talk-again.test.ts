@@ -31,7 +31,7 @@ class Talk {
 }
 describe('counted conversation', () => {
   it('greets a company come back by the first return greeting that holds', async () => {
-    const t = await Tiny.start(world, { party });
+    const t = await Tiny.start(world, { party, horizon: ['people', 'inhabitants'] });
     expect(await Talk.said(t, /^Talk to Raistrick/)).toContain('The book stays shut');
     await Talk.said(t, /^Take your leave/);
     expect(await Talk.said(t, /^Talk to Raistrick/)).toContain('Still no ash');
@@ -40,7 +40,7 @@ describe('counted conversation', () => {
     expect(await Talk.said(t, /^Talk to Raistrick/)).toContain('so I have opened the book');
   });
   it('answers a question asked again in its own words for it, and goes on answering so', async () => {
-    const t = await Tiny.start(world, { party });
+    const t = await Tiny.start(world, { party, horizon: ['people', 'inhabitants'] });
     await Talk.said(t, /^Talk to Raistrick/);
     expect(await Talk.said(t, /^Ask Raistrick about the book/)).toContain('Births, banns, burials');
     expect(t.campaign.offered().some(a => /^Ask Raistrick about the book/.test(a.name))).toBe(false);
