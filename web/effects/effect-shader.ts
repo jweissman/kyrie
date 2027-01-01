@@ -1,4 +1,5 @@
 import { pick } from './grain';
+import { laid } from './summed-light';
 
 // The one picture of every effect, for the graphics card: how much of a substance there is at a point of its shape at a
 // time, and its colour there. A substance and a shape are the values handed to it; nothing in it knows their names.
@@ -79,9 +80,9 @@ void main() {
   gl_FragColor = vec4(colour * much, much * more.w);
 }`;
 
-// The light on the floor: how many times brighter it makes each colour there, as a part that the canvas's dodge turns
-// into that many times (one, less one over it). form: how strong it is, and how much of it comes and goes.
-export const light = `${noise}
+// The light on the floor: how many times brighter it makes each colour there, laid so that many are added together
+// (summed-light.ts). form: how strong it is, and how much of it comes and goes.
+export const light = `${noise}${laid}
 uniform vec4 light; uniform sampler2D rounds;
 // How much of it goes past whatever stands about: how far it goes each way is a row of its own (own's last). First how
 // near what stands there is, and then how soft its edge: sharp by the thing itself, and softer the further off.
@@ -111,6 +112,5 @@ void main() {
   float fall = pow(max(0.0, 1.0 - from * from), 2.0) / (1.0 + 4.0 * from * from) * smoothstep(1.0, 0.8, far);
   float much = form.x * turned.w * fall * waver;
   if (self.w > 0.0) { much *= past(at - 0.5 * lean); }
-  vec3 more = max(0.0, much) * light.rgb;
-  gl_FragColor = vec4(more / (1.0 + more), 1.0);
+  gl_FragColor = vec4(laid(much * light.rgb), 1.0);
 }`;

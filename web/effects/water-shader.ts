@@ -1,4 +1,5 @@
 import { noise } from './effect-shader';
+import { summed } from './summed-light';
 
 // What still water is for whatever is seen in it or through it: how much light lies at a place, as the light's own
 // shader wrote it; and how it stirs there, which is how far it leans aside, each way, and how high it stands. It leans
@@ -6,11 +7,9 @@ import { noise } from './effect-shader';
 // as they go. A sheet of heights, where there is one, is read in place of those rings, and here alone (OR-14198).
 // rings: where, how old and how strong. field: the light on all the floor in view, whatever throws it; seen: how a
 // square of the floor is found there.
-const still = `${noise}
+const still = `${noise}${summed}
 uniform vec4 rings[8], seen; uniform sampler2D field;
-vec3 lying(vec2 p) {
-  vec3 s = min(texture2D(field, p * seen.xy + seen.zw).rgb, 0.8); return s / (1.0 - s);
-}
+vec3 lying(vec2 p) { return held(summed(texture2D(field, p * seen.xy + seen.zw).rgb), 2.0, 4.0); }
 float leans(vec2 p, float t) {
   return noise(vec2(p.x * 0.7 + t * 0.11, p.y * 1.7 - t * 0.16))
     + 0.45 * noise(vec2(p.x * 2.3 - t * 0.13, p.y * 4.1 + t * 0.25));

@@ -1,11 +1,12 @@
 import { noise } from './effect-shader';
+import { summed } from './summed-light';
 
 // The net of light where it is thrown off the floor of the water (DR-705): up over what stands beside it, and, larger
 // and softer, down through the leaves of a tree. It is a part more of the light that is there already: the canvas has
 // what is there taken so many times as this, and added.
 // at: where the light on the floor is read for it. form: how strong it is here; where in the net it is, in squares; and
 // whether it comes through leaves. how: seconds. sky: the light's own colour, and how much of the fires' it has.
-export const thrown = `${noise}
+export const thrown = `${noise}${summed}
 uniform sampler2D net, field; uniform vec4 how, sky;
 float read(vec2 p, float soft) { return texture2D(net, p, soft).r; }
 // Two readings, slow, going two ways, and the darker kept; here and there, and now and then, there is none.
@@ -22,6 +23,5 @@ float leaves(vec2 p, float t) {
 }
 void main() {
   float lit = form.w > 0.5 ? leaves(form.yz, how.x) : water(form.yz, how.x);
-  vec3 s = min(texture2D(field, at).rgb, 0.8);
-  gl_FragColor = vec4(form.x * lit * (sky.rgb + sky.a * s / (1.0 - s)), 0.0);
+  gl_FragColor = vec4(form.x * lit * (sky.rgb + sky.a * held(summed(texture2D(field, at).rgb), 2.0, 4.0)), 0.0);
 }`;
