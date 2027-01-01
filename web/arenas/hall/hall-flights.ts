@@ -4,11 +4,13 @@ import type { FoeKind, Happening, Missile } from '../../../src/survival/hall-typ
 
 type Breaks = Extract<Happening, { kind: 'breaks' }>;
 // A stone or an arrow in the air: where, which way it goes, how far it has come, and how far it goes if nothing stops
-// it; how far that is in a second; and where it ends, once the rules have said so.
-export interface Flying { what: Missile; at: Point; way: Point; gone: number; far: number; pace: number;
-  ends?: Breaks }
-// What has come down: where it is, over the floor and so high, and for how many milliseconds. turned: of what is in
-// whoever plays, which way it went, as they face: it goes about with them.
+// it; how far that is in a second; and where it ends, once the rules have said so. off: which way it goes from there,
+// turned aside by a shield.
+export interface Flying { by: string; what: Missile; at: Point; way: Point; gone: number; far: number; pace: number;
+  ends?: Breaks; off?: Point }
+// What has come down: where it is, over the floor and so high, and for how many milliseconds, which is less than
+// nothing until it is there. turned: of what is in whoever plays, which way it went, as they face: it goes about with
+// them.
 export interface Down { what: Missile; at: Point; way: Point; up: number; in: Breaks['in']; since: number;
   turned?: number }
 
@@ -28,12 +30,28 @@ export class HallFlights {
   told(r: Happening, facing = 0): void {
     if (r.kind === 'throws') {
       const kind = r.who.split('-')[0] as FoeKind, { pace = 13 } = HallShooters.shoots(kind) ?? {};
-      this.all.set(r.stone, { what: r.what, at: r.at, way: r.way, gone: 0, far: r.far, pace });
+      this.all.set(r.stone, { by: r.who, what: r.what, at: r.at, way: r.way, gone: 0, far: r.far, pace });
     }
     const shot = r.kind === 'breaks' ? this.all.get(r.stone) : undefined;
-    if (shot && r.kind === 'breaks') { shot.ends = r; }
+    if (shot && r.kind === 'breaks') {
+      shot.ends = r;
+      if (shot.by === this.turned) { HallFlights.glances(shot, r); }
+    }
+    this.turned = r.kind === 'turned' ? r.who : undefined;
     this.facing = facing;
   }
+  // One that would have met whoever plays goes off to a side instead, and lies on the floor there. Each goes to the
+  // other side from the last.
+  private static glances(shot: Flying, ends: Breaks): void {
+    const { way: [x, y] } = shot, { at: [ex, ey], stone } = ends, { off } = HallFlights.glanced;
+    const side = stone % 2 ? 0.9 : -0.9;
+    shot.off = [-x * 0.44 - y * side, -y * 0.44 + x * side];
+    shot.ends = { ...ends, in: 'floor', at: [ex - x * off, ey - y * off] };
+  }
+  // Whose blow a shield has just taken: what the rules say next is how that ended.
+  private turned?: string | undefined;
+  // How far before whoever plays that is, and how far off it comes down, in squares; and how long that takes.
+  private static readonly glanced = { off: 0.56, far: 1.1, long: 380 } as const;
   // Which way whoever plays faces, as they are hit.
   private facing = 0;
   // How high one is, and how steeply it goes up there, in squares to a square.
@@ -57,7 +75,12 @@ export class HallFlights {
     }
   }
   private comes(shot: Flying, { at: [x, y], in: where }: Breaks): void {
-    const { what, way, far } = shot, gone = where === 'floor' ? far : shot.gone, deep = where === 'wall' ? 0.3 : 0;
+    const { off, what, way, far } = shot, { far: goes, long } = HallFlights.glanced;
+    if (off) {
+      this.down.push({ what, way: off, in: 'floor', since: -long, at: [x + off[0] * goes, y + off[1] * goes], up: 0 });
+      return;
+    }
+    const gone = where === 'floor' ? far : shot.gone, deep = where === 'wall' ? 0.3 : 0;
     this.down.push({ what, way, in: where, since: 0, at: [x + way[0] * deep, y + way[1] * deep],
       up: where === 'floor' ? 0 : Math.max(0.35, HallFlights.arc({ gone, far }).up),
       ...where === 'body' && { turned: Math.atan2(way[1], way[0]) - this.facing } });

@@ -52,7 +52,7 @@ export class HallStones {
     const flies = [...all.values()].map(shot => shot.what === 'arrow' ? this.shafts.flies(shot)
       : this.stone(shot.at, HallFlights.arc(shot).up));
     return [...lit ? flies.map(t => ({ ...t, glows: true as const })) : flies,
-      ...down.map(d => d.what === 'arrow' ? this.shafts.left(d, you) : this.stone(...HallStones.rolls(d)))];
+      ...down.filter(d => d.since >= 0).map(d => d.what === 'arrow' ? this.shafts.left(d, you) : this.stone(...HallStones.rolls(d)))];
   }
   // A stone hops once from where it fell, and rolls to rest; one that met somebody drops at their feet.
   private static rolls({ at: [x, y], way, up, in: where, since }: Down): [Point, number] {

@@ -21,6 +21,7 @@ import { HallRats } from './hall-rats';
 import { HallRoom, type Room } from './hall-room';
 import type { Heard, Runs } from './hall-rules';
 import { HallSelves } from './hall-selves';
+import { HallShield } from './hall-shield';
 import { HallSparks } from './hall-sparks';
 import { HallSound } from './hall-sound';
 import { HallSpells } from './hall-spells';
@@ -50,6 +51,7 @@ export class HallPlay {
   readonly jets = new HallJets(this);
   webs: HallWebs;
   readonly scorched = new HallScorched();
+  readonly shield = new HallShield();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -88,7 +90,7 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls, this.selves, this.jets, this.scorched]) {
+      this.feel, this.balls, this.shield, this.selves, this.jets, this.scorched]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
@@ -145,6 +147,7 @@ export class HallPlay {
     this.jets.on(ms, walk.at);
     this.webs.on(ms, rats.all);
     this.scorched.on(ms, rats.all);
+    this.shield.on(ms, rules.you?.panes);
     for (const { ends, way, met } of bolts.on(ms, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
@@ -225,6 +228,7 @@ export class HallPlay {
     this.balls.told(r);
     this.jets.told(r, this.rules.you?.level, this.walk.at);
     this.webs.told(r);
+    if (r.kind === 'turned') { this.shield.told(r, this.walk.at, this.rats.throws(r.who)); }
     this.spells.told(r, this.walk.at);
     this.selves.told(r);
     this.stones.told(r, this.walk.facing);
