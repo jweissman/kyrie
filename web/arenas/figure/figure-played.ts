@@ -1,10 +1,14 @@
 import type { Cast, Crowd } from '../../effects/figure-sheet';
 import type { Stood } from '../arena-painter';
+import { BeastMade } from '../beasts/beast-made';
+import { BeastPlayed } from '../beasts/beast-played';
+import { Beasts } from '../beasts/beasts';
 import { Callings } from './callings';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
 import { Looks, type Look } from './inks';
 import { PersonPlayed, type Played } from './played';
+import type { Mesh } from './mesh';
 import { Poses } from './poses';
 import { RatMesh } from './rat-mesh';
 import { RatPoses } from './rat-poses';
@@ -28,7 +32,11 @@ export class FigurePlayed implements Crowd {
   private async made(wait: () => Promise<unknown>, onto: (drawn: () => void) => void): Promise<void> {
     const { gl } = this, program = FigureCrowd.asked(gl);
     await wait();
-    const made = FigureMesh.made(), all = this.all(), [first, ...others] = all;
+    const mesh = FigureMesh.mesh();
+    await wait();
+    const all = this.all(mesh), [first, ...others] = all;
+    await wait();
+    const made = mesh.made();
     await this.wears(first!, wait);
     do { await wait(); } while (!FigureCrowd.made(gl, program));
     if (gl.isContextLost()) { return; }
@@ -47,15 +55,23 @@ export class FigurePlayed implements Crowd {
   private async follow(others: readonly (readonly [string, Worn])[], wait: () => Promise<unknown>): Promise<void> {
     try { for (const one of others) { await this.wears(one, wait); } } catch (e) { console.error('Not all are drawn', e); }
   }
-  // Everybody there may be: a person of each calling, and a rat.
-  private all(): (readonly [string, Worn])[] {
+  // Everybody there may be: a person of each calling, a rat, and the beasts.
+  private all(mesh: Mesh): (readonly [string, Worn])[] {
     const { poses } = this, people = Object.entries(Callings.drawn).map(([calling, { wears }]) => {
       const { look, stance } = Callings.dressed(calling, wears);
       return [calling, { look, played: new PersonPlayed(poses, stance) }] as const;
     });
     const all: Record<string, Omit<Worn, 'n'>> = { ...Object.fromEntries(people),
-      rat: { look: FigurePlayed.rat, played: new RatPoses(poses) } };
+      rat: { look: FigurePlayed.rat, played: new RatPoses(poses) }, ...this.beasts(mesh) };
     return (this.wanted ?? Object.keys(all)).map((of, n) => [of, { n, ...all[of]! }] as const);
+  }
+  // The beasts of the hall, each made in the same mesh as everybody else, and told of by its own name (Body.of).
+  private static readonly foes = ['ogre', 'kobold', 'slinger', 'goblin', 'skeleton', 'wolf'] as const;
+  private beasts(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
+    return Object.fromEntries(FigurePlayed.foes.filter(name => this.wanted?.includes(name) ?? true).map(name => {
+      const beast = Beasts.all[name], played = new BeastPlayed(this.poses, name, BeastMade.into(mesh, name, beast));
+      return [name, { look: BeastMade.look(name, beast.colours), played }];
+    }));
   }
   private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
     skin: [150, 116, 104], eye: [13, 10, 9] } };
@@ -68,7 +84,8 @@ export class FigurePlayed implements Crowd {
     });
     this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
   }
+  // Its rows go past the sheet's: a beast is as near as its floor and its height together (crowd-words).
   private static sight(unit: number, [wide, tall]: readonly [number, number], time: number): Sight {
-    return { left: 0, top: 0, unit, canvas: [wide, tall], rows: [0, tall / unit], time, over: true };
+    return { left: 0, top: 0, unit, canvas: [wide, tall], rows: [-1, tall / unit + 3], time, over: true };
   }
 }

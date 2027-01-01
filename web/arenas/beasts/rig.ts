@@ -8,7 +8,8 @@ export interface Turn { lift?: number; aside?: number; over?: number }
 // A limb of three lengths in the plane it goes in, as it is at rest: where it begins, its two bends, and its end; and
 // which way the first of them bends, 1 being forward.
 export interface Limb { first: number; places: readonly [V, V, V, V]; bend: 1 | -1 }
-// Where the end of a limb is to be, over the floor; how far its last length is tipped, its end forward; how far the whole
+// Where the end of a limb is to be, over the floor; how far its last length is tipped, its end forward; how far the
+// whole
 // of it is held out to the side; and where to the side its end is, where that is not as at rest.
 export interface Step { at: readonly [ahead: number, up: number]; tip?: number; out?: number; side?: number }
 
@@ -30,7 +31,8 @@ export class Rig {
     return this.set(bone, Rig.then(typeof on === 'number' ? this.moved[on]! : on, Rig.turned(at, turn)));
   }
   // A limb whose end is brought to a place: its three bones one after another, from first on.
-  reach({ first, places: [root, knee, heel, end], bend }: Limb, on: Moved, { at: [ahead, up], tip = 0, out = 0, side = end[1] }: Step): void {
+  reach({ first, places: [root, knee, heel, end], bend }: Limb, on: Moved,
+    { at: [ahead, up], tip = 0, out = 0, side = end[1] }: Step): void {
     const body = out ? Rig.then(on, Rig.turned(root, { over: out })) : on, pitch = Math.atan2(on[8]!, on[0]!);
     const aim = Rig.back(body, [ahead, side, up]), last = tip - pitch;
     // The heel is wherever the last length leaves it.
@@ -62,6 +64,11 @@ export class Rig {
       const row = Math.floor(n / 4) * 4, k = n % 4;
       return a[row]! * b[k]! + a[row + 1]! * b[k + 4]! + a[row + 2]! * b[k + 8]! + (k === 3 ? a[row + 3]! : 0);
     });
+  }
+  // How far it has come from one moment to another, from 0 to 1, slowly at both ends.
+  static eased(at: number, from: number, to: number): number {
+    const u = Math.max(0, Math.min(1, (at - from) / (to - from)));
+    return u * u * (3 - 2 * u);
   }
   static put(m: Moved, p: V): V {
     return [0, 4, 8].map(i => m[i]! * p[0] + m[i + 1]! * p[1] + m[i + 2]! * p[2] + m[i + 3]!) as unknown as V;

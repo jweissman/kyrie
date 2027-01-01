@@ -2120,6 +2120,18 @@ Feature: Fights that cost
     Status: closed (1 Jan): how far through it a body is (Body.hurt, arena-painter.ts), and web/effects/blow-marks.ts for
       the dust, which gives no light. Nobody but a rat shrinks from a blow as yet
 
+  @OR-14320 @P2 @requirement
+  Scenario: A beast is a kind of body with its measures, and is known by its outline alone
+    Wanted: "we really need to think about the models for the enemies (ideally this is a good exercise and gives us simple 3-space models
+      for most beasts and enemy types!)" | the owner, 1 January (asks/2027-01-01-a-grammar-of-effects-and-beasts-in-the-round.md;
+      DR-714)
+    How: `web/arenas/beasts`: a kind of body, its bones and its gaits, and a dozen measures, by a line of data (beasts.json); which a
+      creature is made as is read from its name, type, size and blows (rule.ts, kin.json), and it is drawn well only if it has what it
+      is known by. Bodies on four legs and on two are made (test/beasts.test.ts). Acceptance: every kind of body that the game's own
+      creatures want; each under five hundred faces; a page where each is turned about, with how many the rule draws; the hall's foes
+      drawn so
+    When: M22-gamma, Game
+
   @OR-14153 @P2
   Scenario: A ray, a burst, a cone, an aura, a wall and a chain are each seen for what they are
     Spec: test/small/effects.test.ts

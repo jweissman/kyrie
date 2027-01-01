@@ -11,8 +11,8 @@ export type Inks = Readonly<Record<keyof typeof Ink, V>>;
 // full the cheeks; and the ears, round at 0 and pointed at 1.
 export const Trait = { brow: 0, slope: 1, jaw: 2, nose: 3, chin: 4, eyes: 5, cheeks: 6, ears: 7 } as const;
 export type Face = Readonly<Partial<Record<keyof typeof Trait, number>>>;
-// parts: the meshes that are drawn of them, by name. beast: whether they are seen as a beast is, whose length lies along
-// the floor (crowd-words).
+// parts: the meshes that are drawn of them, by name. beast: whether they are seen as a beast is, whose length lies
+// along the floor (crowd-words).
 export interface Look { inks: Inks; face?: Face; parts: readonly string[]; beast?: boolean }
 
 // How each of many people looks, as a row of bytes: their colours, and then the numbers of their face.
