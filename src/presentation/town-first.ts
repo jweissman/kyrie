@@ -85,7 +85,8 @@ export class TownFirst {
     const leaves = !gold || bed || this.leaving(page);
     const rows = this.rows(page, gold, bed).filter(a => !LedUnchosen.stood(page.campaign, page.here, a)
       && (leaves || (a.why === 'owed' && !this.goes(a))));
-    if (!rows.length) { return acts; }
+    // (With none of these, setting out, the page is four acts still.)
+    if (!rows.length && !leaves) { return acts; }
     const had = new Set(rows.flatMap(a => [a.choice, a.command]));
     // The aim's gold among the four still, whatever else gives way.
     const rest = acts.filter(a => !had.has(a.choice) && !had.has(a.command)), room = Promotion.all - rows.length;
