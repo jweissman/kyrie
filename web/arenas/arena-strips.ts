@@ -7,11 +7,11 @@ import type { ArenaPlay } from './arena-play';
 export class ArenaStrips {
   private readonly held = new Map<string, Picture>();
   private over = false;
-  constructor({ arena: { kinds = {}, loose = [] } }: ArenaPlay, private readonly painter: ArenaPainter,
+  constructor({ arena: { kinds = {}, loose = [], crystals = [] } }: ArenaPlay, private readonly painter: ArenaPainter,
     private readonly wake: () => void) {
-    const used = [...new Set(loose.map(l => l.kind))].flatMap(k => kinds[k] ? [kinds[k]] : []);
+    const used = [...new Set([...loose.map(l => l.kind), ...crystals.map(c => `gem-${c.cut}`)])].flatMap(k => kinds[k] ? [kinds[k]] : []);
     // The whole things first, and their pieces after.
-    void this.fetched([...used, ...used.flatMap(k => k.broken ?? [])].map(k => k.file));
+    void this.fetched([...used, ...used.flatMap(k => [...k.broken ?? [], ...k.lit ? [k.lit] : []])].map(k => k.file));
   }
   private async fetched(files: readonly string[]): Promise<void> {
     for (const file of files) {
