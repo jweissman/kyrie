@@ -4,6 +4,7 @@ import { ArenaFigure, type Look } from '../arena-figure';
 import type { Stood } from '../arena-painter';
 import { ArenaRatFigure } from '../arena-rat-figure';
 import { HallBeasts } from './hall-beasts';
+import { HallKept } from './hall-kept';
 import { HallPoses } from './hall-poses';
 import { HallRats, type Rat } from './hall-rats';
 
@@ -32,15 +33,17 @@ export class HallFoes {
   private static readonly looks: Partial<Record<Rat['kind'], Look>> = { zombie: this.dead,
     goblin: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
     gnoll: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' } };
+  private static readonly kept = new HallKept();
   // How many times a sling goes round in a second.
   private static readonly round = 2.6;
   static stood(rat: Rat, { id, at, put, unit, pale, burnt }: Pick<Stood,
     'id' | 'at' | 'put' | 'unit' | 'pale' | 'burnt'>, still = false): Stood {
     const { tall, wide, up, down, lies } = HallFoes.room[rat.kind === 'rat' ? 'wolf' : rat.kind];
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
-    const by = HallFoes.by(rat.kind), near = HallPoses.nearest(rat);
+    const near = HallPoses.nearest(rat), draws = HallFoes.by(rat.kind).bind(HallFoes, near.rat);
     return { id, at, put, unit, tall, wide: now, pale, burnt, body: HallBeasts.body(rat, still),
-      draw: by.bind(HallFoes, rat), pose: { key: near.key, draw: by.bind(HallFoes, near.rat) } };
+      draw: HallFoes.kept.lays({ key: near.key, tall: tall * 1.6, wide: Math.max(now, 1.2), draws }),
+      pose: { key: near.key, draw: draws } };
   }
   private static by(kind: Rat['kind']): typeof HallFoes.person {
     return kind === 'ogre' ? this.ogre : kind === 'slinger' ? this.slinger : kind === 'wolf' ? this.wolf : this.person;
