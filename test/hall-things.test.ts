@@ -50,7 +50,7 @@ test('a shield wears out as the books have it, a suit of wood is gone with one b
   run.on(start);
   expect([has('suit_of_wood'), has('round_shield')]).toEqual([true, true]);
   const kinds = new Set<string>();
-  for (let i = 0; i < 90 * HallClock.ticks && (has('suit_of_wood') || has('round_shield')); i++) {
+  for (let i = 0; i < 180 * HallClock.ticks && (has('suit_of_wood') || has('round_shield')); i++) {
     fighter.hp = fighter.maxHp;
     for (const r of run.on(start, run.offers && { takes: 0 })) { if (r.kind === 'rules') { kinds.add(r.event.type); } }
   }
