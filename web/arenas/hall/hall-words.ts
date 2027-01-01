@@ -9,8 +9,9 @@ import type { Happening, SpellId, Standing } from '../../../src/survival/hall-ty
 export interface Saying { you?: Standing; offers?: readonly SpellId[]; taken: readonly SpellId[]; fell: number;
   had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean };
   over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
-// What can be asked of the run by its words: one of the spells, another run, and what whoever plays wears and carries.
-interface Asks { takes(which: number): void; begins(): void; opens(): unknown }
+// What can be asked of the run by its words: one of the spells, another run, what whoever plays wears and carries, and
+// the way out, where there is somewhere that it leads.
+interface Asks { takes(which: number): void; begins(): void; opens(): unknown; leaves?(): void }
 
 // The words over the hall (OR-14055). While it is played they are hit points, level and time and nothing else; at a
 // level at which one is learned, the spells to choose from; what a thing does, for a moment, once it has been picked
@@ -51,6 +52,11 @@ export class HallWords {
   static time(tick: number): string {
     const all = Math.floor(tick / HallClock.ticks);
     return `${Math.floor(all / 60)}:${String(all % 60).padStart(2, '0')}`;
+  }
+  // What a run came to, in a line, for wherever one has come up to from it.
+  static came({ tick, level }: Standing, fell: number, over: boolean): string {
+    const came = over ? 'You were brought up' : 'You came up';
+    return `${came} at level ${level}, after ${this.time(tick)}. ${fell || 'None'} of them fell.`;
   }
   says(how: Saying): void {
     const { you } = how, line = you ? [`${you.hp} of ${you.of} hit points${you.bleeds ? ', bleeding' : ''}`,
@@ -106,16 +112,23 @@ export class HallWords {
       gnoll: 'The axe of a gnoll killed you' }[who.split('-')[0]!] ?? 'A blow killed you';
     return `${how}${about > 2 ? `, with ${about} of them about you` : ''}.`;
   }
+  private static way(says: string, goes: () => void): HTMLElement {
+    const way = HallWords.made('button', 'hall-again', says);
+    way.addEventListener('click', goes);
+    return way;
+  }
   private end({ you, fell, taken, had, over }: Saying): HTMLElement[] {
     const many = new Map<string, number>(), again = HallWords.made('button', 'hall-again', 'Again');
     for (const name of had) { many.set(name, (many.get(name) ?? 0) + 1); }
     const learned = taken.map(id => HallLessons.all[id].name).join('. ');
     const found = [...many].map(([name, n]) => n > 1 ? `${name}, ${n} times` : name).join('. ');
+    const { leaves } = this.asks;
     again.addEventListener('click', this.begins.bind(this));
     return [HallWords.made('h1', '', 'You are down'), HallWords.made('p', '', HallWords.killed(over!)),
       HallWords.made('p', '', `You lasted ${HallWords.time(you!.tick)}, and came to level ${you!.level}.`),
       HallWords.made('p', '', `${fell} of them fell.`),
       ...learned ? [HallWords.made('p', '', `Learned: ${learned}.`)] : [],
-      ...found ? [HallWords.made('p', '', `Found: ${found}.`)] : [], again];
+      ...found ? [HallWords.made('p', '', `Found: ${found}.`)] : [], again,
+      ...leaves ? [HallWords.way('Up the stair', leaves)] : []];
   }
 }

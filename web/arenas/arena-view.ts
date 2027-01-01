@@ -18,6 +18,7 @@ import { ArenaSpared } from './arena-spared';
 import { ArenaStanding } from './arena-standing';
 import { ArenaStoreys } from './arena-storeys';
 import type { Arena } from './arena-types';
+import { HallStage } from './hall/hall-stage';
 
 // An arena on the page. What is to be seen of it in each frame is told to its painter in plain values. It is drawn only
 // while something of it changes.
@@ -30,7 +31,9 @@ export class ArenaView {
   private readonly outline: ArenaOutline;
   private readonly painters: ArenaPainters;
   readonly frames: ArenaFrames;
-  private shown?: Shown;
+  private shown?: Shown | undefined;
+  // What is played here instead, for as long as the page is lent to that.
+  private lent?: HallStage | undefined;
   private at?: Pointed;
   // Where it is pointed, in squares, beneath whatever hangs over it.
   private peeked?: Point;
@@ -59,7 +62,28 @@ export class ArenaView {
     this.frames = new ArenaFrames(box);
     this.painters = new ArenaPainters(painters, by => { box.prepend(by.canvas); });
   }
+  // Lent to a run, with its canvas and whoever draws on it. What was shown is let go: nothing of it is drawn, ticked or
+  // held until the page is taken back and something is shown again.
+  async lends(): Promise<HallStage> {
+    await this.inTurn(async () => {
+      cancelAnimationFrame(this.frame);
+      if (this.shown) { ArenaAside.let(this.shown); }
+      this.aside.drop();
+      [this.frame, this.last, this.shown, this.at, this.nearing] = [0, 0, undefined, undefined, undefined];
+      this.outline.drawn(undefined, this.page.dots, this.page.points);
+      return Promise.resolve();
+    });
+    const { box, page, painters, frames, spared } = this;
+    return this.lent = new HallStage({ box, page, painters, frames, spared });
+  }
+  // Taken back. Lights that were put out there are out here too.
+  takes(): void {
+    this.lent?.ends();
+    this.lent = undefined;
+    this.effects &&= !!this.painters.now.ahead;
+  }
   private sized(): void {
+    if (this.lent) { this.lent.sized(); return; }
     this.sharpened();
     this.lens.fit(this.page.size);
     // With nothing to show there is no frame to size it in.
@@ -108,7 +132,7 @@ export class ArenaView {
     return next;
   }
   // The storey at the other end of the stair they are on, made ready as they go: whether it is.
-  private nearing?: { play: ArenaPlay; by: ArenaPainter; shown?: Shown };
+  private nearing?: undefined | { play: ArenaPlay; by: ArenaPainter; shown?: Shown };
   nears(play: ArenaPlay): boolean {
     const { nearing, painters: { now: by } } = this;
     if (nearing?.play === play && nearing.by === by) { return !!nearing.shown; }

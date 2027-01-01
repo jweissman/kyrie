@@ -6,8 +6,8 @@ import type { Floor } from './hall-room';
 import type { Said, Told, Trod } from './hall-told';
 
 // The worker as the page needs it: what is told to one, and what is heard of it.
-export interface Far { postMessage(told: Told): void; onmessage: ((e: MessageEvent<Said>) => void) | null;
-  onerror?: ((e: ErrorEvent) => void) | null }
+export interface Far { postMessage(told: Told): void; terminate?(): void;
+  onmessage: ((e: MessageEvent<Said>) => void) | null; onerror?: ((e: ErrorEvent) => void) | null }
 export type Heard = Extract<Said, { receipts: unknown }>;
 
 // The page's end of the rules. It keeps their clock, of even ticks, by the time the frames take; sends where whoever
@@ -34,6 +34,7 @@ export class HallRules {
     [this.you, this.heard, this.hand, this.was] = [undefined, [], {}, undefined];
     this.far?.postMessage({ key, ...floor && { floor }, ...from && { from } });
   }
+  ends(): void { this.far?.terminate?.(); }
   private stopped({ message }: { message: string }): void {
     console.error('The rules of the hall have stopped', message);
     this.none = true;

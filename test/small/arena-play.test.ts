@@ -137,12 +137,19 @@ describe('what goes on in an arena', () => {
     const mage = { hp: 4, ac: 10, hit: -1, die: 6, plus: -1, holds: 'staff', says: 'A staff, and one spell' } as const;
     const person = new ArenaPerson({ ...Hall.rules, mage }), arena = Hall.of({ crystals });
     const [awake, dark] = crystals.map(c => ArenaUses.of({ ...c, what: 'thing', kind: 'gem' } as never, arena, { arenas: [], person }));
-    expect(awake).toMatchObject({ verb: 'Take its light', lines: ['A staff, and one spell'],
+    expect(awake).toMatchObject({ verb: 'Try its light', lines: ['A staff, and one spell'],
       act: { does: 'become', thing: 'a', of: 'mage' } });
-    expect([dark?.verb, dark?.act, dark?.lines]).toEqual([undefined, undefined, ['It is dark yet.']]);
+    expect([dark?.verb, dark?.act, dark?.lines]).toEqual([undefined, undefined, ['It is dark yet. No run is made yet for a thief.']]);
     person.becomes('thief');
     expect(person.of).toBe('commoner');
     person.becomes('mage');
     expect([person.name, person.figures.die, person.look.holds]).toEqual(['A mage', 6, 'staff']);
+    // It is lent, until it is kept; and can be given back before that and after.
+    expect(person.tried).toBe(true);
+    person.keeps();
+    const own = ArenaUses.of({ ...crystals[0], what: 'thing', kind: 'gem' } as never, arena, { arenas: [], person });
+    expect([person.tried, own?.act]).toEqual([false, { does: 'gives back' }]);
+    person.gives();
+    expect([person.of, person.tried, person.left]).toEqual(['commoner', false, person.figures.hp]);
   });
 });

@@ -9,7 +9,7 @@ export class HallLights {
   readonly line = Object.assign(document.createElement('p'), { className: 'hall-lights' });
   private wanted = true;
   private coming = false;
-  private ends = 0;
+  private until = 0;
   // How long a line is left that says how it went, in milliseconds.
   private static readonly told = { off: 2600, never: 12_000 } as const;
   constructor(private readonly lit: Lit) { this.line.setAttribute('role', 'status'); }
@@ -40,13 +40,14 @@ export class HallLights {
   }
   // They went out as they were drawn: the plain drawing has the floor again.
   failed(): void { this.never(); }
+  ends(): void { clearTimeout(this.until); this.line.remove(); }
   private never(): void {
     this.wanted = false;
     this.says(`This browser cannot draw the lights. ${this.lit.why()}`.trim(), HallLights.told.never);
   }
   private says(line: string, lasts = 0): void {
-    clearTimeout(this.ends);
+    clearTimeout(this.until);
     this.line.textContent = line;
-    if (line && lasts) { this.ends = window.setTimeout(() => { this.line.textContent = ''; }, lasts); }
+    if (line && lasts) { this.until = window.setTimeout(() => { this.line.textContent = ''; }, lasts); }
   }
 }

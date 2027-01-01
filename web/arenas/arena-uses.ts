@@ -5,7 +5,8 @@ import type { Arena, Crystal, Errand, Held, Standing, Way, WayTo } from './arena
 // What comes of an act, which the page names and hands out and never does itself (DR-691, DR-693): a way gone through;
 // and somebody waking who had fallen. thing: what was pressed, by its name. to: where that leads.
 export type Act = { does: 'through'; thing: string; to: WayTo } | { does: 'wakes'; to: WayTo }
-  | { does: 'become'; thing: string; of: string } | { does: 'read'; thing: string; held: Held }
+  | { does: 'become'; thing: string; of: string } | { does: 'keeps' } | { does: 'gives back' }
+  | { does: 'read'; thing: string; held: Held }
   | { does: 'errand'; errand: Errand };
 // What can be done with a thing by whoever stands at it: the word for it, what is said of it before, and the act it is.
 // Without an act it can only be looked at.
@@ -46,14 +47,20 @@ export class ArenaUses {
     if (person.did(errand)) { return { title, lines: after }; }
     return { title, lines: [says], ...(does === 'takes' || person.carries(id)) && { verb, act: { does: 'errand', errand } } };
   }
-  // A crystal says whose it is; one asleep, that it is; and one awake, what it brings.
+  // A crystal says whose it is; one asleep, that it is, and why; and one awake, what it brings. Its light can always
+  // be given back.
   private static crystal({ name, of }: Crystal, person: ArenaPerson): Use {
     if (!person.can(of)) {
-      return { title: `The ${of}'s crystal`, lines: [person.woken.has(of) ? 'It has woken.' : 'It is dark yet.'] };
+      const how = person.woken.has(of) ? 'It has woken.' : 'It is dark yet.';
+      return { title: `The ${of}'s crystal`, lines: [`${how} No run is made yet for a ${of}.`] };
     }
     const says = person.rules[of]?.says;
-    if (person.of === of) { return { title: `The ${of}'s crystal`, lines: ['Its light has gone into you.'] }; }
-    return { title: `The ${of}'s crystal`, verb: 'Take its light', lines: says ? [says] : [], act: { does: 'become', thing: name, of } };
+    if (person.of === of && person.tried) {
+      return { title: `Be a ${of}?`, verb: `Be a ${of}`, lines: says ? [says] : [], act: { does: 'keeps' } };
+    }
+    if (person.of === of) { return { title: `The ${of}'s crystal`, lines: ['Its light has gone into you.'],
+      verb: 'Give it back', act: { does: 'gives back' } }; }
+    return { title: `The ${of}'s crystal`, verb: 'Try its light', lines: says ? [says] : [], act: { does: 'become', thing: name, of } };
   }
   private static way({ to, shut, told, up }: Way, { what, name }: Standing, arenas: readonly Arena[]): Use | undefined {
     const title = told && { title: told.title };

@@ -51,9 +51,9 @@ describe('the lamp in the king\'s chapel', () => {
     const { person, play } = Chapel.carried(Chapel.in('chapel')), { crystals = [] } = Chapel.hall;
     const stone = Chapel.hall.pointed!.find(p => p.name === crystals.find(c => c.of === 'cleric')!.name)!;
     const says = (): readonly string[] => ArenaUses.of(stone, Chapel.hall, { arenas: [], person })!.lines;
-    expect([says(), play.flames.marks(play.bearing).map(m => m.key)]).toEqual([['It is dark yet.'], ['flame']]);
+    expect([says(), play.flames.marks(play.bearing).map(m => m.key)]).toEqual([['It is dark yet. No run is made yet for a cleric.'], ['flame']]);
     Chapel.does(person, 'oillamp');
-    expect([says(), person.flame, person.gave('chapel_light')]).toEqual([['It has woken.'], undefined, true]);
+    expect([says(), person.flame, person.gave('chapel_light')]).toEqual([['It has woken. No run is made yet for a cleric.'], undefined, true]);
     expect([Chapel.use(person, 'oillamp').verb, Chapel.use(person, 'candlestand').verb]).toEqual([undefined, undefined]);
   });
   it('is not lit by whoever walks off with the light: it goes out, and the candle is there to take it from again', () => {

@@ -20,19 +20,23 @@ export class PackPage {
   private dragged = false;
   private static readonly far = 5;
   // within: all that the arrows go about in, where that is more than the page itself.
+  private readonly heard = new AbortController();
   constructor(private readonly root: HTMLElement, private readonly ask: (asked: PackAsked) => void, within = root) {
     root.addEventListener('pointerdown', this.down.bind(this));
     root.addEventListener('pointerover', this.over.bind(this));
     root.addEventListener('focusin', this.over.bind(this));
     root.addEventListener('click', this.click.bind(this));
-    window.addEventListener('pointermove', this.move.bind(this));
-    window.addEventListener('pointerup', this.up.bind(this));
-    window.addEventListener('pointercancel', this.lets.bind(this));
+    const { signal } = this.heard;
+    window.addEventListener('pointermove', this.move.bind(this), { signal });
+    window.addEventListener('pointerup', this.up.bind(this), { signal });
+    window.addEventListener('pointercancel', this.lets.bind(this), { signal });
     window.addEventListener('keydown', e => {
       // Laid over another page, it has the keys only while it is seen.
       if (this.root.checkVisibility()) { PackKeys.on(e, within, this.lets.bind(this)); }
-    });
+    }, { signal });
   }
+  // Done with, and nothing of the hand is heard any more.
+  ends(): void { this.lets(); this.heard.abort(); }
   hears({ told, not }: PackSaid): void {
     const at = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-nav]');
     const { cell, thing, number } = at?.dataset ?? {}, { held, press } = this, ghost = held ? this.ghost : undefined;

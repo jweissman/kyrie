@@ -19,6 +19,13 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arena-card { left: max(24px, env(safe-area-inset-left)); bottom: max(24px, env(safe-area-inset-bottom)); width: 320px;
   box-sizing: border-box; padding: 14px 16px; pointer-events: none; }
 .arena-card h1 { margin: 0; font: 500 18px/1.3 var(--told); }
+/* What may be answered, by a press or by its number. */
+.arena-card button { display: block; margin: 8px 0 -8px -14px; pointer-events: auto; counter-increment: way; color: var(--ivory); }
+.arena-card button::before { content: counter(way); display: inline-block; min-width: 20px; margin-right: 8px; text-align: center;
+  border: 1px solid var(--accent-line); border-radius: 3px; }
+/* While a run is played on the page's stage, the words there are its own. */
+.arenas[data-below] :is(.arena-choice, .arena-card) { display: none; }
+.arenas[data-below] .arena-frame { cursor: default; }
 /* Nothing pointed at: a quiet line for whoever walks there. */
 .arena-card[data-quiet] { width: auto; padding: 8px 14px; }
 .arena-card[data-quiet] h1 { font-size: 15px; color: var(--dim); }
