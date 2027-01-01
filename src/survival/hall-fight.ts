@@ -2,6 +2,7 @@ import type { ArenaAbility } from 'kyr-lang';
 import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
 import { HallBurning } from './hall-burning';
+import { HallCold } from './hall-cold';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
@@ -18,7 +19,7 @@ import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing } from './hall-standing';
 import { HallThrown } from './hall-thrown';
-import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot } from './hall-types';
+import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
 // by themselves at whoever is nearest (HallShots), and foes who come on (HallCrowd) and strike. It goes by ticks of one
@@ -45,6 +46,7 @@ export class HallFight {
   readonly burning: HallBurning;
   private readonly thrown: HallThrown;
   private readonly jars: HallJars | undefined;
+  private readonly cold = new HallCold(this.say.bind(this));
   private went: Place = [0, 1];
   private goes = false;
   private readonly going = new HallGoing();
@@ -77,7 +79,8 @@ export class HallFight {
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
-      gives: this.gives.bind(this), alight: this.alight.bind(this) });
+      gives: this.gives.bind(this), alight: this.alight.bind(this), throws: this.throws.bind(this),
+      cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this) });
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
   }
@@ -109,17 +112,20 @@ export class HallFight {
     this.shots.flies();
     this.burning.on(this.tick);
     this.thrown.on(this.tick);
+    this.cold.on(this.tick, this.foes);
     const able = this.standing(), sane = able.filter(f => !this.burning.wild(f));
     for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
     this.slots.leads(sane, this.tick);
-    this.crowd.comes(able, this.player);
+    // Whoever can do nothing is put back all the same.
+    this.crowd.comes(this.foes.filter(f => f.flung !== undefined || able.includes(f)), this.player);
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
   }
   // Those who can do anything now, and are not thrown or down.
-  private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)); }
+  private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)
+    && !this.cold.frozen(f)); }
   // The dead who are on their way yet.
   get corpses(): readonly Body[] { return this.thrown.dead; }
   // One who was thrown has come against another.
@@ -153,6 +159,7 @@ export class HallFight {
     this.rules.falls(this.player.fighter, ability, on.fighter, { when, level: this.level, force });
     const more = this.player.fighter.shots?.[ability]?.back ?? 0;
     this.told({ with: ability, way: HallSpace.way(from, on.at), back: back + more });
+    if (this.rules.burning(ability)) { this.cold.thaws(on); }
   }
   // A foe's own blow, as the rules have that, on whoever it is turned against.
   private gives(by: Body, on: Body, { when, force, from = this.player.at, back }: Falls): void {
@@ -161,6 +168,15 @@ export class HallFight {
     this.told({ with: 'given', way, back });
     // It throws them though it does no harm.
     if (back && HallRules.up(on.fighter) && !this.thrown.has(on)) { this.thrown.throws(on, way, { squares: back }); }
+  }
+  private throws(on: Body, way: Place, squares: number): void { this.thrown.throws(on, way, { squares }); }
+  private chills(on: Body, by: number): void { if (HallRules.up(on.fighter)) { this.cold.chills(on, by, this.tick); } }
+  // One that is frozen is broken, and is frozen no more if they live.
+  private cracks(on: Body, { when, force, from = this.player.at }: Falls): void {
+    this.say({ kind: 'splits', who: on.fighter.id, at: on.at });
+    this.rules.cracks(this.player.fighter, on.fighter, { when, level: this.level, force });
+    this.told({ with: 'shatter', way: HallSpace.way(from, on.at) });
+    this.cold.thaws(on);
   }
   private self(ability: string, when: string): void {
     const { player: { fighter }, level } = this;
@@ -177,10 +193,12 @@ export class HallFight {
     this.rules.kindles(this.player.fighter, on.fighter, when);
     this.told({ with: 'burning' });
   }
-  private ignites(on: Body, when: string): void {
-    this.say({ kind: 'touches', ability: 'web', who: on.fighter.id });
+  // Grease burns as a web does, and it is on them, and so they may burn on.
+  private ignites(on: Body, when: string, of: SpellId = 'web'): void {
+    this.say({ kind: 'touches', ability: of, who: on.fighter.id });
     this.rules.burns(this.player.fighter, 'web', on.fighter, { when, level: this.level });
-    this.told({ with: 'web' });
+    this.told({ with: of });
+    if (of === 'grease') { this.burning.lights(on, when); }
   }
   private say(what: Happening): void {
     this.receipts.push({ ...what, tick: this.tick });
