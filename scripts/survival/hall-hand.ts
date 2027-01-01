@@ -51,8 +51,9 @@ export class HallHand {
     return { at: this.at, hand: this.signs(tick) };
   }
   // One of what is offered, and never a spell that it is told to leave, while there is another.
-  private takes({ spells, slots = [], masteries = [], virtues = [] }: Offered, by: number): number {
-    const all = spells.length ? spells : slots.length ? slots : virtues.length ? virtues : masteries;
+  private takes({ spells, slots = [], masteries = [], virtues = [], signatures = [] }: Offered, by: number): number {
+    const all = spells.length ? spells : slots.length ? slots : virtues.length ? virtues
+      : signatures.length ? signatures : masteries;
     const some = all.filter(c => !this.leaves.some(l => l === c));
     const of = some.length ? some : all;
     return (all as readonly unknown[]).indexOf(of[Math.floor(by * of.length)]);
@@ -66,9 +67,11 @@ export class HallHand {
   private signs(tick: number): Hand {
     if (tick < this.rests) { return {}; }
     const near = this.run.fight.foes.filter(f => HallSpace.far(f.at, this.at) < 6);
-    if (near.length < 8 || this.run.standing.ready < 1) { return {}; }
+    const { ready, great, hp, of } = this.run.standing;
+    // Whoever has a great spell waits for it, while they are not hurt.
+    if (near.length < 8 || ready < (great && hp > of / 2 ? 2 : 1)) { return {}; }
     this.rests = tick + 4 * HallClock.ticks;
-    return { signs: this.nearest(near.map(f => f.at)) };
+    return { signs: this.nearest(near.map(f => f.at)), ...great && ready >= 2 && { great: true } };
   }
   private nearest(all: readonly Place[]): Place {
     return all.reduce((a, b) => HallSpace.far(a, this.at) < HallSpace.far(b, this.at) ? a : b);

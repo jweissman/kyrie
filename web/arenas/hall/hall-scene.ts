@@ -181,8 +181,8 @@ export class HallScene {
   }
   // What the staff, the signature and the dangers throw on the floor.
   private lights({ still }: Page): { marks: Effect[] } {
-    const { play: { walk: { at }, rats, ready, leant } } = this;
-    return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2)] : [],
+    const { play: { walk: { at }, rats, ready, great, leant } } = this;
+    return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2, !!great)] : [],
         ...HallMarks.leant(at, leant),
         ...HallDangers.marks(rats.all, still), ...this.play.feel.marks(at)] };
   }
@@ -259,11 +259,12 @@ export class HallScene {
       rings: [...this.rings(ready, still), ...lit ? [] : [...play.balls.rings(), ...play.casts.rings()]], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
-  // The one about whoever plays is the signature's alone, and fills as it does.
+  // The one about whoever plays is the signature's alone, and fills as it does; and the second, without it, as what comes after that does.
   // It swells a little as gold comes to them.
   private rings(ready: number, still: boolean): Ring[] {
     const { walk: { at, goal }, feel, leant } = this.play, swells = still ? 0 : feel.part('gold');
-    return [{ at, wide: 0.66 + 0.07 * swells, through: 0.6, part: ready, thick: 2.4 + swells },
+    return [{ at, wide: 0.66 + 0.07 * swells, through: 0.6, part: Math.min(1, ready), thick: 2.4 + swells },
+      ...ready > 1 ? [{ at, wide: 0.84 + 0.07 * swells, through: 0.5, part: Math.min(1, ready - 1), thick: 1.8 }] : [],
       ...HallMarks.rings(at, leant), ...feel.rings(at, still), ...goal ? [{ at: goal, wide: 0.3 }] : []];
   }
 }

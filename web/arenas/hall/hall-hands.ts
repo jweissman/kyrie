@@ -1,18 +1,20 @@
 import type { Point } from 'kyr-cartographer';
 
 // What a hand asks for, and never by which button or key (DR-703): to use what is at a place, or what is stood by; to
-// go to a place; the signature toward one, or before them where no pointer is; or a blow.
-export type Asked = { does: 'use' | 'signature'; at?: Point } | { does: 'go'; at: Point } | { does: 'strike' };
+// go to a place; the signature toward one, or before them where no pointer is, or the great spell, by the same held; or
+// a blow.
+export type Asked = { does: 'use'; at?: Point } | { does: 'signature'; at?: Point; great?: true } | { does: 'go'; at: Point } | { does: 'strike' };
 // What the hands ask as a frame begins: each thing asked since the last, in order; and where they are headed, by the
 // keys or toward the pointer that leads them, for as long as either is held.
 export interface Hand { asked: readonly Asked[]; heading?: Point }
 // What the hands are laid on: the element, where a point of it is on the floor, where whoever is walked stands, and
-// whether something at a place can be used; and told of how many times nearer is asked for.
+// whether something at a place can be used; whether there is a great spell to let go now; and told of how many times nearer is asked for.
 interface On { box: HTMLElement; square(view: Point): Point; stands(): Point; uses(at: Point): boolean;
+  great(): boolean;
   nearer(times: number): void; other(key: string): void; tabs(): boolean }
 
 // The mouse alone is enough, and so are the keys: the primary button uses, the secondary goes, or leads while it is
-// held, the tertiary or Q is the signature, and the wheel brings the floor nearer; W, A, S, D or the arrows walk, E
+// held, the tertiary or Q is the signature, or held the great spell, and the wheel brings the floor nearer; W, A, S, D or the arrows walk, E
 // uses what is by them, and the space bar strikes. Nothing is done as an event comes: it is kept, and read at the head
 // of the next frame.
 export class HallHands {
@@ -21,6 +23,9 @@ export class HallHands {
   // Where the pointer is, once there is one; and since when it has led, or may.
   private over?: Point;
   private leads?: { since: number; from: Point; sure: boolean };
+  // Since when what lets the signature go is held, while there is a great spell too: for so long, and it is that one.
+  private calls: number | undefined;
+  private static readonly great = 280;
   // How long the secondary is held, or how far it is drawn, before it leads and is no press.
   private static readonly holds = 160;
   private static readonly slip = 8;
@@ -36,20 +41,31 @@ export class HallHands {
     // By the mouse's own events and not the pointer's, which say nothing of a second button pressed while one is held.
     box.addEventListener('mousedown', this.pressed.bind(this), { signal });
     window.addEventListener('mousemove', e => { this.over = this.at(e); }, { signal });
-    window.addEventListener('mouseup', e => { if (e.button === 2) { this.let(); } }, { signal });
+    window.addEventListener('mouseup', this.raised.bind(this), { signal });
     box.addEventListener('contextmenu', e => { e.preventDefault(); }, { signal });
     box.addEventListener('auxclick', e => { e.preventDefault(); }, { signal });
     box.addEventListener('wheel', this.wheeled.bind(this), { passive: false, signal });
     for (const [name, does] of [['touchstart', this.touched], ['touchmove', this.touched], ['touchend', this.let],
       ['touchcancel', this.let]] as const) { box.addEventListener(name, does.bind(this), { passive: false, signal }); }
     window.addEventListener('keydown', this.keyed.bind(this), { signal });
-    window.addEventListener('keyup', e => { this.held.delete(e.code); }, { signal });
-    window.addEventListener('blur', () => { this.held.clear(); this.leads = undefined; }, { signal });
+    window.addEventListener('keyup', e => { this.held.delete(e.code); if (e.code === 'KeyQ') { this.called(); } }, { signal });
+    window.addEventListener('blur', () => { this.held.clear(); [this.leads, this.calls] = [undefined, undefined]; }, { signal });
   }
   lets(): void { this.ends.abort(); }
   private at({ clientX, clientY }: { clientX: number; clientY: number }): Point {
     const { left, top } = this.on.box.getBoundingClientRect();
     return [clientX - left, clientY - top];
+  }
+  private raised({ button }: MouseEvent): void {
+    if (button === 2) { this.let(); }
+    if (button === 1) { this.called(); }
+  }
+  // The signature goes off as the key goes down; and where there is a great spell too, as it comes up again.
+  private calling(since: number): void { if (this.on.great()) { this.calls = since; } else { this.ask('signature'); } }
+  private called(): void {
+    if (this.calls === undefined) { return; }
+    this.calls = undefined;
+    this.ask('signature');
   }
   private ask(does: 'use' | 'go' | 'signature'): void {
     const at = this.over && this.on.square(this.over);
@@ -60,7 +76,7 @@ export class HallHands {
     if (e.button === 1) { e.preventDefault(); }
     this.over = this.at(e);
     if (e.button === 0) { this.ask('use'); }
-    if (e.button === 1) { this.ask('signature'); }
+    if (e.button === 1) { this.calling(e.timeStamp); }
     if (e.button === 2) { this.goes(e.timeStamp); }
   }
   // Gone to at once; and led from there, if the button stays down.
@@ -96,11 +112,15 @@ export class HallHands {
     if (e.repeat) { return; }
     if (e.code === 'Space' && !button) { this.asked.push({ does: 'strike' }); }
     else if (e.code === 'KeyE') { this.asked.push({ does: 'use' }); }
-    else if (e.code === 'KeyQ') { this.ask('signature'); }
+    else if (e.code === 'KeyQ') { this.calling(e.timeStamp); }
     else { this.on.other(e.code); }
   }
   // All that is asked as a frame begins, and no longer kept.
   read(now: number): Hand {
+    if (this.calls !== undefined && now - this.calls >= HallHands.great) {
+      this.calls = undefined;
+      this.asked.push({ does: 'signature', at: this.over && this.on.square(this.over), great: true });
+    }
     const { asked } = this;
     this.asked = [];
     return { asked, heading: this.walks() ?? this.led(now) };

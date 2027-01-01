@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import type { GreatName } from '../../../src/rules/signatures';
 import { HallLessons } from '../../../src/survival/hall-lessons';
 import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
@@ -65,8 +66,8 @@ export class HallPlay {
   // How many bolts and blows have met anything, and how many rats have fallen.
   done = { met: 0, fell: 0 };
   // What whoever plays has done by hand since the page was opened, so that they need not be told how any more: how far
-  // they have walked, in squares, and whether they have used the fan.
-  readonly learned = { walked: 0, fan: false };
+  // they have walked, in squares, and whether they have used the fan; and the last great spell.
+  readonly learned: { walked: number; fan: boolean; great?: GreatName } = { walked: 0, fan: false };
   // The spells that are offered, those that were learned, and how the run ended, once it is over. While there is a
   // spell to choose, and when it is over, all stands still. had: the names of the things that were found; finds: what
   // the last of them does, in words, or what has just been left, and how long since it was.
@@ -199,6 +200,8 @@ export class HallPlay {
   private get given(): number { const { since, was } = this.cast; return Deeds.given({ since: since / 1000, was }); }
   get aim(): number { return this.cast.aim; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
+  // The great spell that can be let go now, if there is one.
+  get great(): GreatName | undefined { return this.ready >= 2 ? this.rules.you?.great : undefined; }
   // What their virtues have gathered.
   get leant(): readonly Leant[] { return this.rules.you?.leant ?? []; }
   // Nothing in the hall can be used yet.
@@ -208,7 +211,8 @@ export class HallPlay {
     if (one.does === 'strike') { this.strike(); }
     if (one.does === 'go') { walk.to(one.at); }
     if (one.does === 'signature' && this.ready >= 1) {
-      this.rules.does({ signs: one.at ?? [walk.at[0] + Math.cos(walk.facing), walk.at[1] + Math.sin(walk.facing)] });
+      this.rules.does({ signs: one.at ?? [walk.at[0] + Math.cos(walk.facing), walk.at[1] + Math.sin(walk.facing)],
+        ...one.great && { great: one.great } });
     }
   }
   // A blow, seen at once, no more than one in a round. The rules are told, and say whether it met anything.
@@ -237,9 +241,9 @@ export class HallPlay {
   }
   private told(r: Receipt): void {
     if (r.kind === 'looses') { this.looses(r); }
-    if (r.kind === 'signs') { this.learned.fan = true; }
+    if (r.kind === 'signs') { this.learned.fan = true; if (r.what === 'wall_of_fire' || r.what === 'meteor_swarm') { this.learned.great = r.what; } }
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
-    if ((r.kind === 'level' || r.kind === 'masters') && r.offers) { this.offers = r.offers; }
+    if ('offers' in r && r.offers) { this.offers = r.offers; }
     if (r.kind === 'finds') { this.had.push(r.name); }
     // Of a thing that they have seen before, as a potion, no more is said.
     if (r.kind === 'lies' && !this.seen.has(r.name)) {
@@ -251,7 +255,7 @@ export class HallPlay {
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
     this.feel.told(r, this.walk.at);
     this.sound.told(r, this.rats, this.walk.at);
-    if (r.kind === 'hurls') {
+    if (r.kind === 'hurls' && !r.above) {
       Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });
     }
     this.pieces.told(r, this.plain);

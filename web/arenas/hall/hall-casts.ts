@@ -1,7 +1,9 @@
 import type { Point } from 'kyr-cartographer';
+import type { GreatName } from '../../../src/rules/signatures';
 import type { Happening, SpellId } from '../../../src/survival/hall-types';
 import { BlastsSeen } from '../../effects/spells/blasts-seen';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
+import { FiresSeen } from '../../effects/spells/fires-seen';
 import { GroundsSeen } from '../../effects/spells/grounds-seen';
 import type { Went } from '../../effects/spells/many-parts';
 import { RaysSeen } from '../../effects/spells/rays-seen';
@@ -13,13 +15,13 @@ type Casts = Extract<Happening, { kind: 'casts' }>;
 // by: where whoever plays is, if it goes out of their hand.
 type Gone = Casts & { since: number; gone?: number; burnt?: Point; from: Point; by?: Point };
 // How a spell is drawn; for how many seconds it is seen past its own time; the moment of it that is shown whole to
-// whoever asks for less motion.
-interface Way { draws(this: void, one: Went): Shown; after: number; rests: number }
+// whoever asks for less motion. lies: it is there until the rules say that it is gone.
+interface Way { draws(this: void, one: Went): Shown; after: number; rests: number; lies?: true }
 
 // The spells that go off by the way of their families (HallRays and the rest), as the page carries them from when the
 // rules tell of them to when nothing of them is left.
 export class HallCasts {
-  private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
+  private static readonly ways: Readonly<Partial<Record<SpellId | GreatName, Way>>> = {
     scorching_ray: { draws: RaysSeen.scorching.bind(RaysSeen), after: 0.4, rests: 0.12 },
     ray_of_frost: { draws: RaysSeen.frost.bind(RaysSeen), after: 1.1, rests: 0.1 },
     lightning_bolt: { draws: RaysSeen.lightning.bind(RaysSeen), after: 0.3, rests: 0.05 },
@@ -27,8 +29,10 @@ export class HallCasts {
     cone_of_cold: { draws: BlastsSeen.cold.bind(BlastsSeen), after: 4.4, rests: 0.5 },
     gust_of_wind: { draws: BlastsSeen.wind.bind(BlastsSeen), after: 1, rests: 0.35 },
     shatter: { draws: BlastsSeen.shatter.bind(BlastsSeen), after: 2.4, rests: 0.3 },
-    ice_storm: { draws: GroundsSeen.ice.bind(GroundsSeen), after: 1.7, rests: 1 },
-    grease: { draws: GroundsSeen.grease.bind(GroundsSeen), after: 4.2, rests: 1 },
+    ice_storm: { draws: GroundsSeen.ice.bind(GroundsSeen), after: 1.7, rests: 1, lies: true },
+    grease: { draws: GroundsSeen.grease.bind(GroundsSeen), after: 4.2, rests: 1, lies: true },
+    fireball: { draws: FiresSeen.over.bind(FiresSeen), after: 0.8, rests: 1, lies: true },
+    wall_of_fire: { draws: FiresSeen.ring.bind(FiresSeen), after: 0.8, rests: 1, lies: true },
   };
   all: Gone[] = [];
   clear(): void { this.all = []; }
@@ -46,7 +50,7 @@ export class HallCasts {
       if (one.gone !== undefined) { one.gone += ms / 1000; }
     }
     this.all = this.all.filter(({ ability, since, gone, lasts }) => {
-      const { after } = HallCasts.ways[ability]!, lies = ability === 'ice_storm' || ability === 'grease';
+      const { after, lies } = HallCasts.ways[ability]!;
       return lies ? (gone ?? 0) < after : since < lasts + after;
     });
   }

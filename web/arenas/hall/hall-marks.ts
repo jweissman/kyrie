@@ -16,8 +16,8 @@ export class HallMarks {
   }
   // The light about their feet for as long as the signature is held, to be seen from the corner of an eye.
   // twice: it is held twice over, which is further and brighter.
-  static held(at: Point, twice = false): Effect {
-    return { key: 'held', at, substance: 'arcane', shape: 'none', size: 1, reach: twice ? 6.5 : 4.5,
+  static held(at: Point, twice = false, great = false): Effect {
+    return { key: 'held', at, substance: great ? 'fire' : 'arcane', shape: 'none', size: 1, reach: twice ? 6.5 : 4.5,
       bright: twice ? 1.5 : 1.1 };
   }
   // What their virtues have gathered (OR-14370), each a light of its own about their feet, which is the further and the

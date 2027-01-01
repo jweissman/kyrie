@@ -1,4 +1,6 @@
+import type { GreatName } from '../../../src/rules/signatures';
 import { HallClock } from '../../../src/survival/hall-clock';
+import { HallLessons } from '../../../src/survival/hall-lessons';
 import type { Happening, Offered, Standing } from '../../../src/survival/hall-types';
 import type { HallLevel } from './hall-level';
 
@@ -7,7 +9,7 @@ import type { HallLevel } from './hall-level';
 // to be had. edge: how red the edge of the page is, for what they have just lost; asks: what of how to go about they
 // have not done yet, and are told.
 export interface Saying { you?: Standing; offers?: Offered; taken: readonly string[]; fell: number;
-  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean };
+  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean; great?: GreatName };
   over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
 // What can be asked of the run by its words: one of the spells, another run, what whoever plays wears and carries, and
 // the way out, where there is somewhere that it leads.
@@ -77,10 +79,11 @@ export class HallWords {
   }
   static get touch(): boolean { return matchMedia('(pointer: coarse)').matches; }
   // How to go about, said at the start: each part of it until it has been done. By touch there is no fan yet.
-  private static ways({ walk, fan, things }: Saying['asks']): string {
+  private static ways({ walk, fan, things, great }: Saying['asks']): string {
     const { touch } = this, goes = touch ? 'Touch the floor to walk.' : 'WASD or the right button to walk.';
     return [...walk ? [goes, 'Missiles go off by themselves.'] : [],
       ...fan && !touch ? ['The ring is full. Q or the middle button lets it go.'] : [],
+      ...great && !touch ? [`Both rings are full. Q or the middle button, held, lets go ${HallLessons.greats[great]}.`] : [],
       ...things ? [`${touch ? 'Touch here' : 'I'} to put on what you have found.`] : []].join(' ');
   }
   private static part(bar: HTMLElement, part: number): void {

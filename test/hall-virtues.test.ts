@@ -72,7 +72,7 @@ test('the fifth level offers three, and the fifteenth those that one has not; wh
   const run = risen(5), { offers } = run;
   expect([offers!.spells, offers!.virtues!.length]).toEqual([[], 3]);
   const [told] = run.on(start, { takes: 1 }), first = offers!.virtues![1]!;
-  expect([told, run.offers, run.standing.leant]).toMatchObject([{ kind: 'leans', virtue: first }, undefined,
+  expect([told, !!run.offers?.signatures, run.standing.leant]).toMatchObject([{ kind: 'leans', virtue: first }, true,
     [{ virtue: first, part: 0 }]]);
   const later = risen(15).offers!.virtues!;
   expect([later.length, later.includes(offers!.virtues![0]!)]).toEqual([3, false]);
