@@ -14,7 +14,6 @@ import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
 import { MonoDriver, type ChoiceShape, type MonoInspection } from '../../test/support/mono-driver';
 import { SetOut } from '../../test/support/set-out';
-import { FightPace } from '../../src/presentation/fight-pace';
 
 interface Row { id: string; label: string; aspects?: string[] }
 // What the page draws to press: its menu's rows, the mark in its corner where there is one, and whether it is a fight's
@@ -46,7 +45,10 @@ export class PageRunner {
   private async playedOut(): Promise<void> {
     for (let n = 0; n < 60 && PageRunner.showing(await this.drawn()); n++) { await this.page.waitForTimeout(250); }
   }
-  static showing(rows: readonly Row[]): boolean { return rows.length > 0 && rows.every(r => r.id === FightPace.hold); }
+  static showing(rows: readonly Row[]): boolean { return rows.length > 0 && rows.every(r => r.id === PageRunner.hold); }
+  // The row that pauses a fight (FightPace.hold: test/small/cold-page-lines holds them one; imported, it would want the
+  // game booted in the runner, which plays the page and no more).
+  static readonly hold = 'hold_time';
   // The page's words as lines, a line repeated at once said once: never every repeat on the page, which had taken a
   // second foe's gauge (the same bar as the first's) and its "down" from what the blind player read (cold round D1's
   // third zombie "with no gauge").
