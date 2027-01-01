@@ -27,7 +27,7 @@ export class SolidPlaces {
     const of = new Solids();
     new CourtWalls(of).put(); new CourtFloor(of).put(); new CourtStair(of).put();
     const { floats, faces, bodies } = of;
-    return { solids: { floats, ...faces, bodies }, lamp: court.lamp, bright: 9, water: -9, edge: 99, foot: court.wall,
+    return { solids: { floats, ...faces, bodies }, lamp: court.lamp, bright: 9, water: -9, edge: Infinity, foot: court.wall,
       lo: [-2, -1, -1], hi: [21, 16, 7] };
   }
   private static bay(): SolidPlace {
