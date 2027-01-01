@@ -19,7 +19,7 @@ export class WayWords {
     'the-kings-road city_road': { title: 'The road down the hill', 
       says: 'Nobody goes down at night without a letter for the captain over the gate. ' +
         'One was written under the hall, and never sent.' },
-    'gatehouse way_to_the_hall': { title: 'The road up the hill', says: 'To the riders\' stone and the great gate.' },
+    'gatehouse way_to_the_hall': { title: 'The road up the hill', says: 'To the King\'s Court, and the great gate above it.' },
     'gatehouse road_to_the_city': { title: 'The road to the city', says: 'There is a bar across it until dawn.' },
     'gatehouse court_stair': { title: 'The stair in the court', says: 'Up to the walk on the wall.' },
     'gatehouse tower_stair': { title: 'The tower stair', says: 'Up to the captain\'s room.' },
