@@ -59,7 +59,8 @@ export class HallLeaps implements Mind {
       let far = least;
       while (far < most && ground.clear([x, y], [x + way[0] * (far + 1), y + way[1] * (far + 1)])) { far += 0.5; }
       const at: Place = [x + way[0] * far, y + way[1] * far];
-      if (far >= most || !ground.clear([x, y], at) || HallSpace.far(ground.stood(at, foe.round), at) > 0.05) { continue; }
+      if (far >= most || !ground.clear([x, y], at)) { continue; }
+      if (HallSpace.far(ground.stood(at, foe.round), at) > 0.05) { continue; }
       return { at, from: [at[0] + way[0], at[1] + way[1]] };
     }
     return undefined;

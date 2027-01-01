@@ -89,7 +89,8 @@ export class HallRun {
   }
   // How many of their signature they can hold, and whether there is a great spell to come after it.
   private rings(): void {
-    Object.assign(this.signature, { holds: Masteries.signatures(this.self.charms), great: !!Signatures.great(this.level) });
+    Object.assign(this.signature, { holds: Masteries.signatures(this.self.charms),
+      great: !!Signatures.great(this.level) });
   }
   // What is grafted on each of their spells.
   get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
@@ -104,7 +105,8 @@ export class HallRun {
     const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, images }, player } } = this;
     const { fighter, pace, slow = 1 } = player, spell = Signatures.great(level);
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
-      ready: this.signature.part(level), ...spell && { great: { spell, part: this.signature.second(level) } }, bleeds: HallRules.bleeds(fighter),
+      ready: this.signature.part(level), ...spell && { great: { spell, part: this.signature.second(level) } },
+        bleeds: HallRules.bleeds(fighter),
       balls, panes, likenesses, images,
       ...this.self.charms.virtues && { leant: this.fight.virtues.leant },
       ...this.self.found && { things: this.self.found } };
@@ -188,7 +190,8 @@ export class HallRun {
   private signs({ signs, great, ...hand }: Hand): Hand {
     const { level, signature, fight, self: { charms } } = this, full = signature.part(level);
     if (!signs || full < 1) { return hand; }
-    const greatest = great && signature.second(level) >= 1 ? Signatures.great(level) : undefined, what = greatest ?? charms.signature;
+    const greatest = great && signature.second(level) >= 1 ? Signatures.great(level) : undefined,
+      what = greatest ?? charms.signature;
     if (greatest) { signature.empties(); } else { signature.spends(level); }
     this.signed = fight.tick + (what ? HallCalled.lasts(what) * HallClock.ticks : 0);
     return { ...hand, ...what ? { lets: { what, to: signs } } : { signs } };
@@ -282,7 +285,8 @@ export class HallRun {
     }
   }
   private takes(which = -1): void {
-    const { spells, charm, slots, masteries, virtues, signatures } = this.offers!, spell = spells[which], to = slots?.[which];
+    const { spells, charm, slots, masteries, virtues, signatures } = this.offers!, spell = spells[which],
+      to = slots?.[which];
     const mastery = masteries?.[which], virtue = virtues?.[which], signature = signatures?.[which];
     if (mastery) { this.masters(mastery); return; }
     if (virtue) { this.leans(virtue); return; }

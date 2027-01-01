@@ -23,7 +23,8 @@ export class HallSignature {
   static of(slot: Slot): Signature { return { ...slot, ...this.is }; }
   static needs(level: number): number { return this.first + this.more * (level - 1); }
   fills(by: number, level: number): void {
-    this.got = Math.min(HallSignature.needs(level) * (this.holds + (this.great ? HallSignature.greatly : 0)), this.got + by);
+    this.got = Math.min(HallSignature.needs(level) * (this.holds + (this.great ? HallSignature.greatly : 0)),
+      this.got + by);
   }
   // How full it is, from 0 to 1, and to 2 where two can be held; a level has it fill more slowly, and takes nothing
   // from one that is held.

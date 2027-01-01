@@ -5,13 +5,14 @@ import { HallSpace } from './hall-space';
 import type { Around } from './hall-standing';
 import type { Body, Called, Place, SpellId } from './hall-types';
 
-// How one goes. far: how far about it tells, in squares; balls: how many come down, and apart: how many seconds from one
-// to the next; lasts: how many seconds each is in the air; force: how much of the spell each has; back: how far past
-// its edge it throws them. string: each comes down where most of them are so near the last, or beyond it. Each of
-// several comes where most of them are, and not where another did. above: they come out of the sky. stays: for how many seconds
-// fire stands there then, from one telling to the next, and with how much of its force. ring: it stands in a ring so
-// thick, about whoever let it go, and nothing flies.
-interface Way { ability: SpellId | GreatName; far: number; balls: number; apart: number; lasts: number; force: number; back: number;
+// How one goes. far: how far about it tells, in squares; balls: how many come down, and apart: how many seconds from
+// one to the next; lasts: how many seconds each is in the air; force: how much of the spell each has; back: how far
+// past its edge it throws them. string: each comes down where most of them are so near the last, or beyond it. Each of
+// several comes where most of them are, and not where another did. above: they come out of the sky. stays: for how many
+// seconds fire stands there then, from one telling to the next, and with how much of its force. ring: it stands in a
+// ring so thick, about whoever let it go, and nothing flies.
+interface Way { ability: SpellId | GreatName; far: number; balls: number; apart: number; lasts: number; force: number;
+  back: number;
   string?: number; above?: true;
   stays?: { lasts: number; tells: number; force: number }; ring?: number }
 interface Ball { id: number; way: Way; to: Place; at: number }
@@ -41,11 +42,11 @@ export class HallCalled {
   // For how many seconds something of it goes on telling on them.
   static lasts(what: Called['what']): number { return this.ways[what].stays?.lasts ?? 0; }
   lets({ what, to, here, seeks }: Called, tick: number): void {
-    const way = HallCalled.ways[what], { player: { at }, sees } = this.around;
+    const way = HallCalled.ways[what], { player: { at } } = this.around;
     this.around.say({ kind: 'signs', at, what });
     if (way.ring) { this.stands(way, at, tick); return; }
-    const first = here ? at : (seeks && this.aim.thickest(this.aim.seen(Math.min(...sees(), HallCalled.off.most)), way.far)?.at)
-      || this.pointed(to, HallSpace.far(at, to));
+    const crowd = seeks ? this.aim.thickest(this.aim.seen(HallCalled.off.most), way.far) : undefined;
+    const first = here ? at : crowd?.at ?? this.pointed(to, HallSpace.far(at, to));
     for (const [n, one] of this.places(way, first).entries()) {
       const id = ++this.many, sent = tick + Math.round(n * way.apart * HallClock.ticks);
       const from: Place = way.above ? [one[0] + HallCalled.sky[0], one[1] + HallCalled.sky[1]] : at;
@@ -81,7 +82,8 @@ export class HallCalled {
   private next(had: readonly Place[], far: number, near: number): Place {
     const all = this.around.foes().filter(f => this.seen(f) && HallSpace.far(f.at, had.at(-1)!) < near
       && had.every(h => HallSpace.far(h, f.at) > far * 0.9));
-    const best = this.aim.thickest(all, far), [x, y] = had[0]!, turn = had.length * 2.1, off = far * (0.8 + had.length * 0.2);
+    const best = this.aim.thickest(all, far), [x, y] = had[0]!, turn = had.length * 2.1,
+      off = far * (0.8 + had.length * 0.2);
     return best?.at ?? this.around.ground.stood([x + Math.cos(turn) * off, y + Math.sin(turn) * off], 0.3);
   }
   private seen({ at: [x, y] }: Body): boolean {
@@ -109,7 +111,8 @@ export class HallCalled {
     const { around } = this;
     for (const foe of around.foes()) {
       const off = HallSpace.far(foe.at, at);
-      if (off - foe.round > far || (ring && off + foe.round < far - ring) || !around.ground.clear(at, foe.at)) { continue; }
+      if (off - foe.round > far || (ring && off + foe.round < far - ring)) { continue; }
+      if (!around.ground.clear(at, foe.at)) { continue; }
       around.falls(ability, foe, { when: `called:${id}:${tick}`, force: stays!.force, from: at });
     }
     around.fire(at, far, ability);

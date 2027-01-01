@@ -9,13 +9,13 @@ import type { Body, Leant, Signature, SpellId } from './hall-types';
 type Deed = 'still' | 'goes' | 'near' | 'whole';
 // A virtue as it is played (OR-14370), in the same few parts whichever it is (DR-592): what one is rewarded for doing;
 // the conditions of the rules that this lays on one, each in place of the one before it, as it gathers; what comes with
-// it as it is taken, where there is room; what is other about the signature; and whether, when it is full, the next blow is
-// foreseen, and does nothing but to end that.
+// it as it is taken, where there is room; what is other about the signature; and whether, when it is full, the next
+// blow is foreseen, and does nothing but to end that.
 interface Leaning { does: Deed; gives: readonly string[]; begins: { slot: SlotName; spell: SpellId; charm?: CharmName }
   | { slot: SlotName; spell?: undefined; charm: CharmName }; signs: Partial<Signature>;
   foresees?: true }
-// What they ask of the fight: whoever plays, and the foes there are; and to have a condition of the rules stand on whoever
-// plays in place of another, or none.
+// What they ask of the fight: whoever plays, and the foes there are; and to have a condition of the rules stand on
+// whoever plays in place of another, or none.
 interface Fight { player: Body; foes(): readonly Body[]; stands(gives?: string, instead?: string): void }
 
 // The virtues of whoever plays, as the clock goes: each gathers while they do what it rewards, and goes faster than it
@@ -58,7 +58,8 @@ export class HallVirtues {
     this.hp = hp;
     if (struck) { this.foresees = false; }
     for (const [name, one] of this.held) {
-      const { does, gives, foresees } = HallVirtues.all[name], by = this.does(does, { goes, harmed }) / HallVirtues.comes[does];
+      const { does, gives, foresees } = HallVirtues.all[name];
+      const by = this.does(does, { goes, harmed }) / HallVirtues.comes[does];
       const part = one.part + (by || -1 / HallVirtues.lost) / HallClock.ticks;
       // Who has to be whole has little left of it once they are not.
       const most = does === 'whole' && harmed ? HallVirtues.left : 1;
@@ -78,6 +79,7 @@ export class HallVirtues {
     if (deed === 'still' || deed === 'goes') { return goes === (deed === 'goes') ? 1 : 0; }
     if (deed === 'whole') { return harmed ? 0 : 1; }
     const { close } = HallVirtues, { player: { at } } = this.fight;
-    return Math.min(1, this.fight.foes().filter(f => HallSpace.far(f.at, at) - f.round < close.far).length / close.many);
+    const near = this.fight.foes().filter(f => HallSpace.far(f.at, at) - f.round < close.far);
+    return Math.min(1, near.length / close.many);
   }
 }

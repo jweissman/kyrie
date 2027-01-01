@@ -39,7 +39,8 @@ export class HallFilm {
     [-8.4, 1]];
   private static readonly crowds: readonly Place[] = [[7.5, -2.6], [8.3, -3.2], [8.4, -2], [9.2, -2.7], [-7.5, 2.4],
     [-8.2, 1.7], [-8.4, 3], [-9.2, 2.3]];
-  private static readonly lets: Scene = { goes: 0, foes: [...this.ahead, [3.4, 0.6], [10.5, -0.4], [11.2, 0.9], [12.6, 0.1], [7.5, 2.6],
+  private static readonly lets: Scene = { goes: 0, foes: [...this.ahead, [3.4, 0.6], [10.5, -0.4], [11.2, 0.9], 
+    [12.6, 0.1], [7.5, 2.6],
     [7.8, -2.9]], slow: 0.35, signs: 0.3, across: 21, lasts: 2.6 };
   private static readonly scenes: Readonly<Record<string, Scene>> = {
     missile: { goes: 0, foes: [...this.ahead, [9.6, 0.4], [9.9, -0.7], [10.4, 1]], slow: 0.6, lasts: 2 },
@@ -58,7 +59,8 @@ export class HallFilm {
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
     vast: this.lets, string: this.lets, stays: { ...this.lets, slow: 0.8, lasts: 5 },
     // A virtue is seen at what it rewards, until it is full and has been so for a moment.
-    still: { goes: 0, foes: this.sides, slow: 0.5, lasts: 3.6 }, goes: { goes: 5, foes: this.behind, across: 12, lasts: 6.6 },
+    still: { goes: 0, foes: this.sides, slow: 0.5, lasts: 3.6 }, goes: { goes: 5, foes: this.behind, across: 12,
+      lasts: 6.6 },
     near: { goes: 0, foes: [...this.near, ...this.sides, ...this.behind], across: 8, lasts: 4.6 },
     whole: { goes: 1, foes: this.crowds, slow: 0.25, across: 17, lasts: 5.4 },
   };
@@ -98,7 +100,8 @@ export class HallFilm {
     slots.holds(those, { ...spell && { grafts: { [spell]: grafts } }, ...alone && { slots: { [slot]: alone } } });
   }
   // One of the things that are offered, as a film of itself. start: a place in the hall with nothing near.
-  static of({ spells, charm, slots = [], masteries, works, virtues, signatures }: Offered, { level, grafts = {}, start }: { level: number;
+  static of({ spells, charm, slots = [], masteries, works, virtues, signatures }: Offered,
+    { level, grafts = {}, start }: { level: number;
     grafts?: Record<string, CharmName[]>; start: Place },
     n: number): HallFilm | undefined {
     const subjects: Subject[] = virtues ? virtues.map(virtue => ({ slot: 'primary', spell: 'magic_missile', grafts: [], virtue }))

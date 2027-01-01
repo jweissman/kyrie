@@ -36,6 +36,7 @@ export class FiresSeen {
     const under: Piece[] = on < 0.02 ? [] : [{ of: 'fireFloor', at: [x, y], box: [-out, -out, out, out], 
       form: ring ? [1, far - 0.45, 0.8, 0.8] : [0, far, 0.55 * on, 0.75], ...ring && { turned: [1, 0, 0, 0] as const },
       self: [...F.own(key), t, on] }];
-    return { under, among: among.sort(F.rows), over: [], lights: on > 0.02 ? [F.light(key, [x, y], far * 1.3, on)] : [] };
+    return { under, among: among.sort(F.rows), over: [], lights: on > 0.02 ? [F.light(key, [x, y], far * 1.3,
+      on)] : [] };
   }
 }

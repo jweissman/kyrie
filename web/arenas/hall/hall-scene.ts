@@ -259,8 +259,8 @@ export class HallScene {
       rings: [...this.rings(ready, still), ...lit ? [] : [...play.balls.rings(), ...play.casts.rings()]], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
-  // The one about whoever plays is the signature's alone, and fills as it does; and the second, without it, as what comes after that does.
-  // It swells a little as gold comes to them.
+  // The one about whoever plays is the signature's alone, and fills as it does; and the second, without it, as what
+  // comes after that does. It swells a little as gold comes to them.
   private rings(ready: number, still: boolean): Ring[] {
     const { walk: { at, goal }, feel, leant, second } = this.play, swells = still ? 0 : feel.part('gold');
     return [{ at, wide: 0.66 + 0.07 * swells, through: 0.6, part: ready, thick: 2.4 + swells },

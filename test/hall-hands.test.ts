@@ -13,7 +13,8 @@ const key = (what: 'keydown' | 'keyup', at: number): void => {
   view.dispatchEvent(e);
 };
 const hands = (great: boolean): HallHands => new HallHands({ box: new Box() as unknown as HTMLElement, square: at => at,
-  stands: () => [0, 0], uses: () => false, great: () => great, nearer: () => { /* As it is. */ }, other: () => { /* No other. */ },
+  stands: () => [0, 0], uses: () => false, great: () => great, nearer: () => { /* As it is. */ },
+    other: () => { /* No other. */ },
   tabs: () => false });
 const asked = (one: HallHands, at: number): readonly Asked[] => one.read(at).asked;
 test('where there is no great spell the signature goes off as the key goes down', () => {

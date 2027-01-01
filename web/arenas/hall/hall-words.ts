@@ -9,7 +9,8 @@ import type { HallLevel } from './hall-level';
 // to be had. edge: how red the edge of the page is, for what they have just lost; asks: what of how to go about they
 // have not done yet, and are told.
 export interface Saying { you?: Standing; offers?: Offered; taken: readonly string[]; fell: number;
-  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean; great?: GreatName };
+  had: readonly string[]; finds?: string; edge: number; asks: { walk: boolean; fan: boolean; things: boolean;
+    great?: GreatName };
   over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
 // What can be asked of the run by its words: one of the spells, another run, what whoever plays wears and carries, and
 // the way out, where there is somewhere that it leads.

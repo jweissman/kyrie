@@ -54,7 +54,8 @@ export interface Leant { virtue: VirtueName; part: number }
 // there are, and how many mirror images stand about them; how many things they have found and not put on; and what
 // their virtues have gathered.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; ready: number; great?: { spell: GreatName; part: number }; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
+  pace: number; ready: number; great?: { spell: GreatName; part: number }; bleeds: boolean; panes: readonly number[];
+  balls: readonly Rolling[];
   likenesses: readonly Likeness[]; images: number; things?: number; leant?: readonly Leant[] }
 export interface Rolling { id: number; at: Place }
 // One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.
@@ -73,16 +74,17 @@ export interface Works { with: SpellId; of: Substance | 'heap'; makes?: true; ca
 // Which slot a spell would stand in, and instead of which other, if the slot is not free.
 export interface Goes { slot: SlotName; instead?: SpellId }
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
-// stands there, for good, or alone where none does; or one of these virtues, or signatures; or, past the books' last level, one of these
-// masteries. goes: where each of the spells would go; works: with what of one's own each of them works.
+// stands there, for good, or alone where none does; or one of these virtues, or signatures; or, past the books' last
+// level, one of these masteries. goes: where each of the spells would go; works: with what of one's own each of them
+// works.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
   virtues?: readonly VirtueName[]; signatures?: readonly SignatureName[];
   slots?: readonly { slot: SlotName; spell?: SpellId }[]; goes?: readonly Goes[];
   works?: readonly (Works | undefined)[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
-// What is let go by the hand that is not every missile at once (HallCalled): a signature or a great spell; toward where;
-// and what the virtues change of it, as they have it of a Signature.
+// What is let go by the hand that is not every missile at once (HallCalled): a signature or a great spell; toward
+// where; and what the virtues change of it, as they have it of a Signature.
 export interface Called { what: SignatureName | GreatName; to: Place; here?: boolean; seeks?: boolean }
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
@@ -107,25 +109,24 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // either side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls
 // on them. cracks: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
 // goes out at once, all round and so far, so many blows of them. masters: a mastery, and what it gives a choice of at
-// once; leans: a virtue, and what it gives a choice of; keeps: a signature. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home as one.
-// shared: a blow has told on another too, who is not whoever
-// plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
-// flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
-// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down.
-// harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
+// once; leans: a virtue, and what it gives a choice of; keeps: a signature. steps, joins: a likeness steps out of
+// whoever plays as an image of theirs is struck, and comes home as one. shared: a blow has told on another too, who is
+// not whoever plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked
+// up. ebbs: the flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite.
+// catches, quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is
+// down. harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
 // wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
 // that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
-// has come against another, or a wall; drops: it has come to rest; rises: it is up again. leaps: one comes down
-// from a gallery, from over a wall to its foot, in so many seconds (HallLeaps). jars, shatters: where the jars stand
-// (HallJars), and one is broken, by what came so.
-// casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
-// goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
-// and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
-// splits: one that was frozen has been broken.
-// coats: so much of a substance lies on a foe now, which came first of one thing (from), and was laid, worked in or
-// passed on by another (by). lifts: it is gone, and nothing came of it. blasts: it has gone off, with all that was
-// laid, so far about; from: whose it was; by: what set it off. after: of a harm, what had driven or held together
-// whoever it fell on, where that was something else.
+// has come against another, or a wall; drops: it has come to rest; rises: it is up again. leaps: one comes down from a
+// gallery, from over a wall to its foot, in so many seconds (HallLeaps). jars, shatters: where the jars stand
+// (HallJars), and one is broken, by what came so. casts: a spell has gone off by the way of its family, and is seen for
+// so long: from a place, or upon one; the way it goes, or the places that its line goes by; at whom, if at one; and how
+// far about. ceases: one that lay there is gone, and where the fire came from, if it burnt. chills: how deep the cold
+// in somebody is now, three being frozen; and splits: one that was frozen has been broken. coats: so much of a
+// substance lies on a foe now, which came first of one thing (from), and was laid, worked in or passed on by another
+// (by). lifts: it is gone, and nothing came of it. blasts: it has gone off, with all that was laid, so far about; from:
+// whose it was; by: what set it off. after: of a harm, what had driven or held together whoever it fell on, where that
+// was something else.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }

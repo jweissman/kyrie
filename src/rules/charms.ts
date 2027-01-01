@@ -23,8 +23,8 @@ export const charmNames = ['fork', 'echo', 'chain', 'return', 'linger', 'mirror'
 export type CharmName = typeof charmNames[number];
 type Change = (this: void, cast: Cast) => Cast;
 // What a creature has of them: one alone in a slot, and those grafted on each of its spells, which stay there; and the
-// limits that it has outgrown (Masteries), the virtues that it leans by (Virtues), and its signature, once it has chosen one
-// (Signatures).
+// limits that it has outgrown (Masteries), the virtues that it leans by (Virtues), and its signature, once it has
+// chosen one (Signatures).
 export interface Charmed { slots?: Partial<Record<SlotName, CharmName>>; grafts?: Record<string, CharmName[]>;
   masteries?: MasteryName[]; virtues?: VirtueName[]; signature?: SignatureName }
 

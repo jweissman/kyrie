@@ -33,7 +33,8 @@ const told = (all: readonly Receipt[], ability: string): Map<string, number> => 
   return by;
 };
 test('the three Fireballs are three: one is wide, one is a string of small ones, and one tells again and again', () => {
-  const near: Place[] = [[6, 0], [6, 1]], all = (s: SignatureName): Receipt[] => goes(run(9, near, s), { signs: to }, 3);
+  const near: Place[] = [[6, 0], [6, 1]], all = (s: SignatureName): Receipt[] => goes(run(9, near, s), { signs: to },
+    3);
   const [vast, string, stays] = signatureNames.map(all) as [Receipt[], Receipt[], Receipt[]];
   expect([bursts(vast), bursts(string), bursts(stays)].map(b => b.length)).toEqual([1, 9, 1]);
   expect(bursts(vast)[0]!.far).toBeGreaterThan(2 * bursts(string)[0]!.far);
@@ -64,9 +65,11 @@ test('the wall stands in a ring, and burns whoever comes through it and nobody w
 });
 test('the meteors come down upon several crowds, one after another, and throw them', () => {
   const crowd = ([x, y]: Place): Place[] => [[x, y], [x + 0.8, y], [x, y + 0.8]];
-  const all = goes(run(17, [[6, 0], [-6, 0], [0, 7]].flatMap(c => crowd(c as unknown as Place))), { signs: to, great: true }, 3);
+  const all = goes(run(17, [[6, 0], [-6, 0], [0, 7]].flatMap(c => crowd(c as unknown as Place))), { signs: to,
+    great: true }, 3);
   const down = bursts(all);
-  expect([down.length, new Set(down.map(b => b.at.join())).size, new Set(down.map(b => b.tick)).size]).toEqual([4, 4, 4]);
+  expect([down.length, new Set(down.map(b => b.at.join())).size, new Set(down.map(b => b.tick)).size]).toEqual([4, 4,
+    4]);
   expect(all.some(r => r.kind === 'flies')).toBe(true);
 });
 test('a signature is offered as the first virtue has been chosen, and never again', () => {

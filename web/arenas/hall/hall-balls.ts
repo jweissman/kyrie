@@ -26,7 +26,8 @@ export class HallBalls {
     if (r.kind === 'gathers') { this.all.push({ id: ++this.many, since: 0 }); }
     if (r.kind === 'hurls') {
       // The one that was gathered, or another that leaves with it, or goes on from where one burst.
-      const { at, up } = r.above ? { at: r.at, up: 0 } : HallBalls.hand(r.at, Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), HallBalls.leaves);
+      const { at, up } = r.above ? { at: r.at, up: 0 } : HallBalls.hand(r.at, Math.atan2(r.to[1] - r.at[1],
+        r.to[0] - r.at[0]), HallBalls.leaves);
       let one = this.all.find(b => !b.thrown);
       if (!one) { this.all.push(one = { id: ++this.many, since: 0 }); }
       one.since = HallBalls.gathers * 1000;

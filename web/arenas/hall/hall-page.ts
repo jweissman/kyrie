@@ -189,7 +189,8 @@ export class HallPage implements OnStage {
     const { rules: { none, you }, play } = this, { offers, taken, had, finds, over, learned } = play;
     const { done: { fell }, hurts: { edge } } = play;
     this.words.says({ none, you, offers, taken, had, finds: finds?.says, over, fell, edge,
-      asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.ready ?? 0) >= 1, great: learned.great === play.great ? undefined : play.great,
+      asks: { walk: learned.walked < 1, fan: !learned.fan && (you?.ready ?? 0) >= 1,
+        great: learned.great === play.great ? undefined : play.great,
         things: !this.things.known && !!you?.things } });
   }
 }

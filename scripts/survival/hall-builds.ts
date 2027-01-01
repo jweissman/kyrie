@@ -27,8 +27,8 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 //   bun scripts/survival/hall-builds.ts [runs] [seconds] [builds|virtues]  how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
-// lines say which do. Of the virtues, all else alike, they say how a hand does with the one that it plays to and how with
-// each of the others (OR-14370).
+// lines say which do. Of the virtues, all else alike, they say how a hand does with the one that it plays to and how
+// with each of the others (OR-14370).
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
     fire: { spells: ['burning_hands', 'grease', 'fireball'], plays: 'minds', weak: 'archer',

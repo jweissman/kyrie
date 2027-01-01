@@ -8,15 +8,16 @@ export type Asked = { does: 'use'; at?: Point } | { does: 'signature'; at?: Poin
 // keys or toward the pointer that leads them, for as long as either is held.
 export interface Hand { asked: readonly Asked[]; heading?: Point }
 // What the hands are laid on: the element, where a point of it is on the floor, where whoever is walked stands, and
-// whether something at a place can be used; whether there is a great spell to let go now; and told of how many times nearer is asked for.
+// whether something at a place can be used; whether there is a great spell to let go now; and told of how many times
+// nearer is asked for.
 interface On { box: HTMLElement; square(view: Point): Point; stands(): Point; uses(at: Point): boolean;
   great(): boolean;
   nearer(times: number): void; other(key: string): void; tabs(): boolean }
 
 // The mouse alone is enough, and so are the keys: the primary button uses, the secondary goes, or leads while it is
-// held, the tertiary or Q is the signature, or held the great spell, and the wheel brings the floor nearer; W, A, S, D or the arrows walk, E
-// uses what is by them, and the space bar strikes. Nothing is done as an event comes: it is kept, and read at the head
-// of the next frame.
+// held, the tertiary or Q is the signature, or held the great spell, and the wheel brings the floor nearer; W, A, S, D
+// or the arrows walk, E uses what is by them, and the space bar strikes. Nothing is done as an event comes: it is kept,
+// and read at the head of the next frame.
 export class HallHands {
   private asked: Asked[] = [];
   private readonly held = new Set<string>();
