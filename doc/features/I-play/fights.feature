@@ -2602,12 +2602,20 @@ Feature: Fights that cost
     Calls: each can be taken back. A blow at whoever plays is stopped by no image, as the draw has been made already. What comes down, or is
       shot, bursts whichever of them it meets, and not the one alone that it was meant for. Wolves are deceived too
 
-  @OR-14388 @P1 @requirement
+  @OR-14388 @P1
   Scenario: Every missile that follows the nova has somebody to go to
-    Wanted: "they don't seem to hit anyone or do anything" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
-    How: the ring harms and throws as it goes out; then as many missiles rise as there are foes in reach, by level, and each finds one.
-      Acceptance: in seeded runs at least nine in ten of them strike; with nobody near there are none; filmed, and looked at beside the old one
-    Status: open (1 Jan)
+    Spec: test/hall-fight.test.ts
+    In: a fight in a hall with no page
+    Test: its missiles go up together, as many as there are foes in reach and no more, and each comes down on one
+    Spec: test/hall-signature.test.ts
+    Test: of its missiles nine in ten strike somebody at the least, early in a run and late
+    Sources: OR-14388 (the owner, 1 January; DR-743): "they don't seem to hit anyone or do anything"
+    Calls: each can be taken back. The ring does one missile's harm, and throws, as it passes each. Then a missile for each foe within
+      eleven squares goes up, six and one more for each level at the most; they hang a sixth of a second, each turned toward whoever it is
+      for, and come down inside a fifth of a second. Whoever will have the most left has a second one. A missile whose foe is down by then
+      turns to the nearest. With nobody in reach there are none
+    Status: closed (1 Jan, nova-0101): src/survival/hall-nova and web/arenas/hall/hall-volley. In eight seeded runs to the twenty-first level
+      94 to 100 in a hundred struck, where 5 to 12 of 36 had; and as many fell in two seconds as before, 44 at each letting go
     When: M22-beta, Game
 
   @OR-14389 @P1 @requirement
@@ -2716,14 +2724,14 @@ Feature: Fights that cost
       of the eye
     Calls: each can be taken back. It fills by felling and by gold, never by waiting, needs more at each level, and is not filled by what
       it fells itself. Full, the floor about the mage is lit violet. Let go, 36 missiles go out all round, eleven squares far, through
-      whoever is in their way and whoever is near it, and throw them back three squares
+      whoever is in their way and whoever is near it, and throw them back three squares (since OR-14388: a ring, and then a missile for each)
     Spec: test/hall-signature.test.ts
     Test: nothing fills it while nobody falls, and it does not go off before it is full
     Spec: test/hall-signature.test.ts
     Test: let go, it empties, fells what is about, and is not filled by that
     Spec: test/hall-fight.test.ts
     In: a fight in a hall with no page
-    Test: the signature goes off all round, through whoever is in its way, and throws them back
+    Test: the ring of the signature comes to each in their turn, the nearest first, and throws them back
     Spec: test/hall-hand.test.ts
     In: the hand in the plain hall
     Test: asks for the signature once its ring is full, and not before

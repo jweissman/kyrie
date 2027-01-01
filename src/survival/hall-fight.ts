@@ -65,7 +65,7 @@ export class HallFight {
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
     this.shots = new HallShots({ player, able: this.able.bind(this), casters: this.casters.bind(this),
       lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
-      flings: this.flings.bind(this) }, ground, slots, signature);
+      breaks: this.breaks.bind(this) }, ground, slots, signature);
     const nerves = { ground, player, say: this.say.bind(this), whom: this.whom.bind(this),
       those: this.those.bind(this), strikes: this.meets.bind(this),
       casts: this.cast.bind(this), stops: this.stops.bind(this), hangs: this.hangs.bind(this),
@@ -111,7 +111,7 @@ export class HallFight {
     if (this.tick % HallFight.ticks === 0) { this.rules.passes(); this.told(); }
     this.shots.casts(this.tick);
     if (this.able()) { this.slots.on(this.tick); }
-    if (signs && this.shots.signed(signs)) { this.slots.signed(at, this.tick); }
+    if (signs && this.shots.signed()) { this.slots.signed(at, this.tick); }
     if (strikes) { this.struck(); }
     this.shots.flies();
     this.burning.on(this.tick);
@@ -236,7 +236,7 @@ export class HallFight {
       this.told({ with: ability, way, bolt: id, back });
     }
   }
-  // All who are so near to whoever plays are thrown back, by a level as by the signature.
+  // All who are so near to whoever plays are thrown back, by a level.
   flings(near: number, back: number): void {
     const { player: { at } } = this;
     this.breaks(at, near);
