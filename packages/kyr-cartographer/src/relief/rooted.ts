@@ -32,7 +32,7 @@ export class Rooted {
     const [r, f] = [Math.min(wide / unit, left + across - from.left + about),
       Math.min(tall / unit, top + down - from.top + about)];
     for (const tree of shapes?.trees ?? []) {
-      const [x, y] = tree.at, far = Math.ceil(Math.max(0.58 * Math.max(...tree.crown), 3 * tree.trunk));
+      const [x, y] = tree.at, far = Math.ceil(Math.max(0.58 * tree.crown[0], 0.58 * tree.crown[1], 3 * tree.trunk));
       const l = Math.max(l0, Math.floor(x - far - from.left)), t = Math.max(t0, Math.floor(y - far - from.top));
       const w = Math.min(r, x + far - from.left) - l, h = Math.min(f, y + far - from.top) - t;
       if (w <= 0 || h <= 0) { continue; }
