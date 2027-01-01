@@ -2,8 +2,9 @@ import type { Thing } from '../arenas/arena-painter';
 import type { Effect, Point, View } from './effect-types';
 import { FigureSheet, type Placed } from './figure-sheet';
 import { GlCard } from './gl-card';
-import { figure, mirror, picture, shade } from './hall-shader';
+import { figure, mirror, most, pictures, shade } from './hall-shader';
 import type { LitFigure, Shadow } from './lit-figure';
+import { Quads } from './quads';
 import { substances } from './substances';
 
 type Sunk = (at: Point) => number;
@@ -14,9 +15,10 @@ export interface Hall { view: View; field: WebGLTexture; sky: readonly number[];
 // Whoever stands on the floor and whatever lies there, with their shadows, and turned over in the water (OR-14180).
 export class HallThings {
   readonly sheet: FigureSheet;
+  private readonly quads: Quads;
   constructor(private readonly card: GlCard, private readonly light: LitFigure,
     private readonly shown: (key: string) => WebGLTexture) {
-    this.sheet = new FigureSheet(card);
+    [this.sheet, this.quads] = [new FigureSheet(card), new Quads(card)];
   }
   // The shadow of each lies along the floor, from their feet the way it goes.
   shadows(all: readonly Placed[], { fires, seconds }: Hall, deep: number): void {
@@ -62,24 +64,33 @@ export class HallThings {
       from[0] + a * (from[2] - from[0]), from[1] + b * (from[3] - from[1]), ...told,
       (a * (to[2] - to[0]) - feet[0]) / unit / by, (b * (to[3] - to[1]) - feet[1]) / unit / by + 0.75, 0, deep(at[1])]);
   }
-  // Things of one picture that come one after another are drawn together; lies: only their shadows, so far off.
+  // All in one go, or in as few as their pictures allow. lies: only their shadows, so far off.
   things(all: readonly Thing[], hall: Hall, lies?: number): void {
-    const { field, sky } = hall;
-    for (let i = 0; i < all.length;) {
-      const { key } = all[i]!, out: number[] = [];
-      for (; all[i]?.key === key; i++) { out.push(...this.thing(all[i]!, hall, lies)); }
-      this.card.use(picture, { sky }, { shown: this.shown(key), field });
-      this.card.draw(out);
+    const own = new Map<string, number>(), { quads } = this;
+    for (const t of all) {
+      if (!own.has(t.key) && own.size === most) { this.sent(own, hall); }
+      if (!own.has(t.key)) { own.set(t.key, own.size); }
+      this.thing(t, hall, { own: own.get(t.key)!, lies });
     }
+    if (!quads.none) { this.sent(own, hall); }
+  }
+  private sent(own: Map<string, number>, { field, sky }: Hall): void {
+    const keys = [...own.keys()];
+    const shown = Object.fromEntries(Array.from({ length: most }, (_, i) => [`s${i}`, this.shown(keys[i] ?? keys[0]!)]));
+    this.card.use(pictures, { sky }, { field, ...shown });
+    this.quads.sent();
+    own.clear();
   }
   // It, or its shadow, which falls further off the higher it is.
-  private thing(t: Thing, { view: { x, y, scale, wide, tall }, deep }: Hall, lies?: number): number[] {
+  private thing(t: Thing, { view: { x, y, scale, wide, tall }, deep }: Hall,
+    { own, lies }: { own: number; lies?: number }): void {
     const { picture: { width, height }, at, up, foot, unit } = t, by = scale / unit, shadow = lies !== undefined;
     const [l, top, w, h] = shadow ? t.shade : t.cut, [dx, dy] = shadow ? [up * 0.35, up * 0.25] : [0, -up];
     const [left, over] = [x + (at[0] + dx) * scale - foot[0] * by, y + (at[1] + dy) * scale - foot[1] * by];
-    const told = [1, shadow ? 0 : 1, 0.85, 0, 0, 0, 0, 0, 0, 0, 0, 0, (x + at[0] * scale) / wide,
-      1 - (y + (at[1] + 0.2) * scale) / tall, 0, lies ?? deep(at[1])];
-    return this.card.box([left, over, left + w * by, over + h * by], (a, b) =>
-      [(l + a * w) / width, (top + b * h) / height, ...told]);
+    if (left > wide || over > tall || left + w * by < 0 || over + h * by < 0) { return; }
+    this.quads.add([left, over, left + w * by, over + h * by],
+      [l / width, top / height, (l + w) / width, (top + h) / height],
+      [1, shadow ? 0 : 1, 0.85, 0, own, 0, 0, 0, 0, 0, 0, 0, (x + at[0] * scale) / wide,
+        1 - (y + (at[1] + 0.2) * scale) / tall, 0, lies ?? deep(at[1])]);
   }
 }

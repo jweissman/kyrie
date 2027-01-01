@@ -24,7 +24,9 @@ export class FigureSheet {
       x += wide; row = Math.max(row, tall);
       return spot;
     });
-    const long = Math.max(canvas.height, Math.ceil((y + row) / 128) * 128), { wide } = FigureSheet;
+    // All of it is sent to the card on every frame: so it is no larger than it need be.
+    const wide = Math.ceil(at.reduce((n, [l], i) => Math.max(n, l + rooms[i]!.wide), 1) / 64) * 64;
+    const long = Math.ceil((y + row + 1) / 64) * 64;
     if (canvas.width !== wide || canvas.height !== long) { [canvas.width, canvas.height] = [wide, long]; }
     on.clearRect(0, 0, canvas.width, canvas.height);
     const out = who.map((one, i) => this.drawn(one, rooms[i]!, at[i]!));

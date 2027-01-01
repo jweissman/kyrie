@@ -29,6 +29,20 @@ void main() {
   gl_FragColor = c * form.x;
 }`;
 
+// So many things, each of its own picture, in one go. turned: which of the pictures is its own; the rest as above.
+export const most = 12;
+export const pictures = `${lit} uniform sampler2D ${Array.from({ length: most }, (_, i) => `s${i}`).join(', ')};
+uniform vec4 sky;
+vec4 own() {
+${Array.from({ length: most }, (_, i) => `  if (turned.x < ${i}.5) { return texture2D(s${i}, at); }`).join('\n')}
+  return vec4(0.0);
+}
+void main() {
+  vec4 c = own();
+  c.rgb *= mix(vec3(1.0), sky.rgb * (1.0 + form.z * lying(stood.xy)), form.y);
+  gl_FragColor = c * form.x;
+}`;
+
 // Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
 // under it. turned, self: a fire, which way it is, how strong, and nothing. stood: where on them this is, from their
 // breast, in squares.
