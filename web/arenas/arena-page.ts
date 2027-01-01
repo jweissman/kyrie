@@ -71,17 +71,25 @@ export class ArenaPage {
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
     const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
-    if (way !== undefined || play !== this.play) { play.enters(way); }
-    [this.shown, this.play] = [arena, play];
-    for (const [i, a] of this.arenas.entries()) {
-      this.choice.children[i]!.setAttribute('aria-pressed', String(a === arena));
-    }
-    await this.view.show(play, way !== undefined);
+    if (way === undefined) { this.turns(play); }
+    await this.view.show(play, way === undefined ? undefined : this.passes.bind(this, play, way));
     for (const { to } of arena.spawns ?? []) {
       const next = this.arenas.find(a => a.kind === to?.arena);
       if (next) { ArenaTiles.warm(next); }
     }
     this.words();
+  }
+  // It is this one that is walked in from now on.
+  private turns(play: ArenaPlay, way?: string): void {
+    if (way !== undefined || play !== this.play) { play.enters(way); }
+    [this.shown, this.play] = [play.arena, play];
+    for (const [i, a] of this.arenas.entries()) {
+      this.choice.children[i]!.setAttribute('aria-pressed', String(a === play.arena));
+    }
+  }
+  private async passes(play: ArenaPlay, way: string): Promise<void> {
+    await this.dims();
+    this.turns(play, way);
   }
   // What a thing holds, told whole for as long as it is stood by or pointed at.
   private reading?: { thing: string; held: Held };
@@ -93,21 +101,28 @@ export class ArenaPage {
     this.beside();
     this.view.wake();
   }
-  // Gone to a way of another arena: the picture goes dark, and comes up again there.
+  // Gone to a way of another arena: the picture goes dark once that one is ready, and comes up again there.
   private static readonly dark = 150;
+  private async dims(): Promise<void> {
+    this.frame.toggleAttribute('data-away', true);
+    await new Promise(done => { setTimeout(done, ArenaPage.dark); });
+  }
   async comes({ arena, way }: WayTo): Promise<void> {
     const there = this.arenas.find(a => a.kind === arena);
     if (!there || this.passing) { return; }
     this.passing = true;
-    this.frame.toggleAttribute('data-away', true);
-    await new Promise(done => { setTimeout(done, ArenaPage.dark); });
-    if (there === this.shown) { this.play!.enters(way); this.view.stands(); } else { await this.show(there, way); }
+    if (there === this.shown) {
+      await this.dims();
+      this.play!.enters(way);
+      this.view.stands();
+    } else { await this.show(there, way); }
     this.frame.toggleAttribute('data-away', false);
     this.passing = false;
     this.hands.headed();
   }
   // Its name pressed: what it asks said again, and the whole of it seen, or whoever walks there again.
   private named(arena: Arena): void {
+    if (this.passing) { return; }
     if (arena !== this.shown) { void this.show(arena); return; }
     this.words();
     this.view.whole();

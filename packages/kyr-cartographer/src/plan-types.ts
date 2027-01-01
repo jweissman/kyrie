@@ -65,6 +65,8 @@ export interface PlanRoom {
   wells?: readonly (readonly Point[])[];
   // What it is finished in, where that is not as the rest is.
   finish?: StructureFinish;
+  // How high its own walls stand, where that is not as high as the rest: one that is looked over is under 1 (LowWalls).
+  wall?: number;
 }
 // The squares a way goes over, the first in one room and the last in the other; and those where it goes over another.
 // open: which side it goes on to, where what it comes to is not known and it is drawn no farther (PlanKnown).
@@ -110,6 +112,8 @@ export type PlanShapes = Pick<Structure,
   seen?: readonly { at: Point; side: Side }[];
   // And how far about every room that is known: so near that it comes to no other.
   near?: number;
+  // It is a storey over another: where it has neither floor nor wall there is nothing, and not rock.
+  aloft?: true;
   // It is told from a corner of its own, FloorPlan.from, and all its stone with it.
   framed?: true };
 export interface FloorPlan {

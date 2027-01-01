@@ -4,6 +4,7 @@ import type { Arena, Laid } from './arena-types';
 import { DrownedWheel } from './drowned-wheel';
 import { GreatHall } from './great-hall';
 import { HallOfTheTree } from './hall-of-the-tree';
+import { OverTheGate } from './over-the-gate';
 import { StandingStones } from './standing-stones';
 import { UnderTheHall } from './under-the-hall';
 
@@ -23,6 +24,7 @@ export class Arenas {
   // Any of them with its floor laid, and any floor under the hall, by what that is called (UnderTheHall.named).
   laid(kind: string, key: string): Laid {
     const deep = UnderTheHall.deep(kind);
+    if (kind === OverTheGate.kind) { return OverTheGate.laid(key, this.props); }
     return deep ? UnderTheHall.laid(key, deep) : ArenaSheets.laid(this.of(kind, key));
   }
 }

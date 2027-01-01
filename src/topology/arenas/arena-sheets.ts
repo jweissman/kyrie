@@ -19,7 +19,8 @@ export class ArenaSheets {
     const two = new Reach(grid.stand({ fixtures: moved }), 2), far = two.from(start);
     return { ...arena, start: { at: start }, wide, tall, fine, step, bolt,
       fires: Fires.of(floor),
-      spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true } })), loose,
+      spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true },
+        ...plan.leaving.some(l => l.id === s.id && l.goes === 'up') && { up: true } })), loose,
       pointed: PointedAt.all(plan), box: PlanRelief.box(plan) };
   }
   private static stops({ stops }: { stops?: Arena['stops'] | undefined }, plan: FloorPlan): PlanStops {

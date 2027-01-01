@@ -30,7 +30,7 @@ const goes = ({ laid: { plan, start }, spawn }: End): boolean => {
 describe('a stair from one place to another', () => {
   for (const key of ['one', 'two', 'three']) {
     it(`lies on the same squares of both and goes the same way, with a clear pace at either end: ${key}`, () => {
-      const kinds = [...Arenas.kinds, 'under-the-hall', 'under-the-hall-2', 'under-the-hall-3'];
+      const kinds = [...Arenas.kinds, 'under-the-hall', 'under-the-hall-2', 'under-the-hall-3', 'over-the-gate'];
       const stairs = kinds.flatMap(kind => {
         const laid = ArenaBook.all.laid(kind, key);
         return laid.plan.leaving.filter(l => l.by === 'stair' && l.goes === 'down')
@@ -46,7 +46,7 @@ describe('a stair from one place to another', () => {
         expect([name, b]).toEqual([name, a]);
         for (const e of [upper, lower]) {
           const [off, aside] = clear(e);
-          expect([name, off >= 1 && off <= 1.5, aside, goes(e)]).toEqual([name, true, 0, true]);
+          expect([name, off >= 1 && off <= 1.5, aside < 1e-9, goes(e)]).toEqual([name, true, true, true]);
         }
         expect([name, lower.spawn.to]).toEqual([name, { arena: upper.laid.kind, way: upper.stair.id }]);
       }

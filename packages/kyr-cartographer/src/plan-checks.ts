@@ -18,8 +18,10 @@ export class PlanChecks {
     return checks.wrong;
   }
   private say(holds: boolean, otherwise: string): void { if (!holds) { this.wrong.push(otherwise); } }
+  // Every square that any of a box is on.
   private squares([x, y, w, h]: Box): number[] {
-    return Array.from({ length: w * h }, (_, i) => this.ground.square(x + i % w, y + Math.floor(i / w)));
+    const [l, t] = [Math.floor(x), Math.floor(y)];
+    return this.ground.squares([l, t, Math.ceil(x + w) - l, Math.ceil(y + h) - t]);
   }
   private rooms(): void {
     for (const [i, r] of this.plan.rooms.entries()) {
@@ -82,8 +84,7 @@ export class PlanChecks {
       const here = this.plan.fixtures.filter(f => f.room === room.id);
       for (const f of here) {
         // One told of in parts of a square takes all of each that it is on.
-        const [x, y, w, h] = f.at, [l, t] = [Math.floor(x), Math.floor(y)];
-        const at = this.squares([l, t, Math.ceil(x + w) - l, Math.ceil(y + h) - t]);
+        const at = this.squares(f.at);
         this.say(at.every(s => own.has(s) && !full.has(s)), `A ${f.kind} in ${room.id} stands in something`);
         this.say(!!f.of || !PlanChecks.real.includes(f.kind), `A ${f.kind} in ${room.id} is nothing of the world's`);
         for (const s of at) { full.add(s); }

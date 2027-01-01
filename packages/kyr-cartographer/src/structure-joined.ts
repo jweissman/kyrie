@@ -22,6 +22,7 @@ export class StructureJoined {
         ways: [...all.ways, ...wing.ways, ...this.moved({ ...record, ways }, from).ways],
         marks: [...all.marks, ...wing.marks], fixtures: [...all.fixtures, ...wing.fixtures],
         ...(all.spans ?? wing.spans) && { spans: [...all.spans ?? [], ...wing.spans ?? []] },
+        ...(all.storeys ?? wing.storeys) && { storeys: all.storeys ?? wing.storeys! },
         ...(all.views ?? wing.views) && { views: [...all.views ?? [], ...wing.views ?? []] },
         ...(all.trees ?? wing.trees) && { trees: [...all.trees ?? [], ...wing.trees ?? []] } };
     }, { ...whole, from, size: [-right - left, -foot - top] });
@@ -44,7 +45,8 @@ export class StructureJoined {
       marks: marks.map(m => ({ ...m, at: this.line(m.at, by) })),
       fixtures: fixtures.map(f => ({ ...f, at: this.box(f.at, by) })),
       ...trees && { trees: trees.map(t => ({ ...t, at: this.point(t.at, by) })) },
-      ...spans && { spans: spans.map(s => ({ ...s, from: this.point(s.from, by), to: this.point(s.to, by) })) },
+      ...spans && { spans: spans.map(s => ({ ...s, from: this.point(s.from, by), to: this.point(s.to, by),
+        ...s.roof && { roof: { ...s.roof, from: this.point(s.roof.from, by), to: this.point(s.roof.to, by) } } })) },
       ...views && { views: views.map(v => ({ ...v, at: this.point(v.at, by) })) },
       ...tiers && { tiers: tiers.map(t => ({ ...t, outline: this.line(t.outline, by) })) },
       ...breaches && { breaches: this.lines(breaches, by) },

@@ -1,6 +1,7 @@
 import type { FloorPlan, PlanLeaving, Point } from './plan-types';
 import { PlanSolids } from './plan-solids';
 import { Reach } from './reach';
+import { LowWalls } from './relief/low-walls';
 import { Sheet } from './relief/sheet';
 import { Scan } from './scan';
 import type { StructureMark, StructureThing } from './structure-types';
@@ -31,13 +32,14 @@ export class PlanStops {
   readonly bolt: Uint8Array;
   private constructor(plan: FloorPlan, readonly fine: number,
     private readonly stops: NonNullable<StopsAsked['stops']>) {
-    const { open, within, wide, tall } = new Sheet(plan, fine,
-      { left: 0, top: 0, across: plan.width, down: plan.height });
+    const sheet = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
+    const { open, within, wide, tall } = sheet, low = LowWalls.of(sheet);
     this.wide = wide; this.tall = tall;
     this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1);
     if (!plan.shapes && plan.made !== 'built') { this.worn(plan); }
     // With no walls, what is about a floor is lower than it is, and a bolt goes over.
     this.bolt = plan.shapes?.wall === 0 ? new Uint8Array(wide * tall) : this.step.slice();
+    if (low) { this.lowered(low); }
     for (const { square } of plan.doors.filter(d => d.shut)) {
       this.box([square % plan.width, Math.floor(square / plan.width), 1, 1], 'both');
     }
@@ -58,10 +60,18 @@ export class PlanStops {
       const shape = line.map(([x, y]): Point => [x * fine, y * fine]);
       Scan.each(shape, [wide, tall], (from, to) => { this.bolt.fill(1, from, to); });
     }
-    for (const l of plan.leaving.filter(one => one.inside && one.goes === 'down' && one.mouth)) { this.kerbed(l); }
+    for (const l of plan.leaving.filter(one => one.inside && one.by === 'stair' && one.mouth)) { this.kerbed(l); }
     this.lying(plan.shapes?.marks ?? []);
     for (const tree of plan.shapes?.trees ?? []) { this.rooted(TreeRoots.of(tree)); }
     this.stand(plan);
+  }
+  // Over a wall that is looked over a bolt goes too.
+  private lowered(low: LowWalls): void {
+    const { wide, tall, bolt } = this, row = new Float32Array(wide);
+    for (let y = 0, s = 0; y < tall; y++) {
+      low.read(y, row);
+      for (let x = 0; x < wide; x++, s++) { if (row[x]! < LowWalls.over) { bolt[s] = 0; } }
+    }
   }
   // Puts more things on it, each where it stops what it does.
   stand(things: Pick<FloorPlan, 'fixtures'>): this {
@@ -115,7 +125,7 @@ export class PlanStops {
     }
     for (let y = t; y < f; y++) { for (let s = y * wide + l; s < y * wide + r; s++) { if (!keep[s]) { step[s] = 1; } } }
   }
-  // A stair down through a floor is gone on to by its one end, and has a kerb along the rest.
+  // A stair in a floor, down through it or up from it, is gone on to by its one end, and has a kerb along the rest.
   private kerbed({ at: [x, y, w, h], side }: PlanLeaving): void {
     const kerb = PlanStops.kerb, from = (side + 2) % 4;
     const sides = [[x + w, y - kerb, kerb, h + 2 * kerb], [x - kerb, y + h, w + 2 * kerb, kerb],

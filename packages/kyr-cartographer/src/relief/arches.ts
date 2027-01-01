@@ -14,18 +14,21 @@ type At = readonly [along: number, aside: number, high: number];
 // with a low wall along either edge of one that is walked on. It is over whoever goes under it, so that it is painted
 // apart (Overhead); and its shadow is the floor's.
 export class Arches {
+  private static readonly slate: Colour = [84, 92, 112];
   private readonly surface: Surface;
   private readonly long: number;
   private readonly way: Point;
   private readonly foot: number;
   private readonly top: number;
+  // Half of what it rests on, along it.
+  private readonly end: number;
   private constructor(on: Brush, private readonly of: StructureSpan, private readonly stone: Colour) {
-    const { from: [x, y], to: [u, v], wide, foot, rise, over, parapet = 0 } = of;
+    const { from: [x, y], to: [u, v], wide, foot, rise, over, parapet = 0, ends = wide, roof } = of;
     this.long = Math.hypot(u - x, v - y); this.way = [(u - x) / this.long, (v - y) / this.long];
-    this.foot = foot; this.top = foot + rise + over;
+    this.foot = foot; this.top = foot + rise + over; this.end = ends / 2;
     const [l, t, half] = [Math.min(x, u), Math.min(y, v), wide / 2 + 0.3];
     this.surface = new Surface(on, [l - half, t - half, Math.abs(u - x) + 2 * half, Math.abs(v - y) + 2 * half],
-      this.top + parapet + 0.2);
+      this.top + Math.max(parapet, roof ? roof.high + roof.rise : 0) + 0.2);
   }
   // One of them by itself, as so many faces on a brush of its own; and of all the others what would hide it, which is
   // what they rest on.
@@ -88,26 +91,27 @@ export class Arches {
   }
   // What it rests on hides what is behind that, and is the floor's to draw.
   private piers(): void {
-    const { surface, of: { wide }, long, foot } = this, half = wide / 2;
+    const { surface, of: { wide }, long, foot, end } = this, half = wide / 2;
     surface.glows = true;
     for (const at of [0, long]) {
-      for (const s of [-half, half]) {
-        this.face([0, 0, 0], [at - half, s, 0], [at + half, s, 0], [at + half, s, foot], [at - half, s, foot]);
-        this.face([0, 0, 0], [at + s, -half, 0], [at + s, half, 0], [at + s, half, foot], [at + s, -half, foot]);
+      for (const t of [-1, 1]) {
+        const [s, x] = [t * half, at + t * end] as const;
+        this.face([0, 0, 0], [at - end, s, 0], [at + end, s, 0], [at + end, s, foot], [at - end, s, foot]);
+        this.face([0, 0, 0], [x, -half, 0], [x, half, 0], [x, half, foot], [x, -half, foot]);
       }
     }
     surface.glows = false;
   }
   private stones(): void {
-    const { of: { wide, rise }, long, foot, top } = this, half = wide / 2, open = long / 2 - half;
-    const ends = Math.max(1, Math.round(wide / 1.6)), each = wide / ends;
+    const { of: { wide, rise }, long, foot, top, end } = this, half = wide / 2, open = long / 2 - end;
+    const ends = Math.max(1, Math.round(end / 0.8)), each = 2 * end / ends;
     for (const at of [0, long]) {
       for (let i = 0; i < ends; i++) {
-        const from = at - half + i * each;
+        const from = at - end + i * each;
         this.length(this.tone(at + i), [from, foot, top], [from + each, foot, top]);
       }
     }
-    for (const at of [-half, long + half]) {
+    for (const at of [-end, long + end]) {
       this.face(this.stone, [at, -half, foot], [at, half, foot], [at, half, top], [at, -half, top]);
     }
     // Of a round so great that it goes through its foot on either hand and its crown.
@@ -119,6 +123,7 @@ export class Arches {
     }
     if (this.of.lit) { this.window(foot + rise + deep + 0.12); }
     this.topped();
+    if (this.of.roof) { this.roofed(this.of.roof); }
     if (!this.of.parapet) { for (const at of [this.of.from, this.of.to]) { this.capped(at); } }
   }
   // One stone of the ring, its edges at such turns of it, and what is over that. key: how much paler it is than the
@@ -165,15 +170,15 @@ export class Arches {
   }
   // Flat slabs along the top of it, each a hair apart from the next; or a walk, with a low wall at either edge.
   private topped(): void {
-    const { of: { wide, parapet = 0 }, long, top } = this, half = wide / 2;
-    const n = Math.round((long + wide) / 0.95), step = (long + wide) / n;
+    const { of: { wide, parapet = 0 }, long, top, end } = this, half = wide / 2;
+    const n = Math.round((long + 2 * end) / 0.95), step = (long + 2 * end) / n;
     for (let i = 0; i < n; i++) {
-      const [a, b] = [-half + i * step + 0.03, -half + (i + 1) * step - 0.03];
+      const [a, b] = [-end + i * step + 0.03, -end + (i + 1) * step - 0.03];
       const z = top + 0.02, rows = Math.max(1, Math.round(wide / 1.5)), deep = wide / rows;
       for (let j = 0; j < rows; j++) {
         const [near, off] = [-half + j * deep, j % 2 * step / 2];
         const own = ThingBrush.of3(this.tone(i, 2 + j), parapet ? 0.8 : 1);
-        const [c, d] = [Math.min(a + off, long + half - 0.1), Math.min(b + off, long + half)];
+        const [c, d] = [Math.min(a + off, long + end - 0.1), Math.min(b + off, long + end)];
         this.face(own, [c, near, z], [d, near, z], [d, near + deep - 0.05, z], [c, near + deep - 0.05, z]);
       }
       if (!parapet) { continue; }
@@ -186,6 +191,38 @@ export class Arches {
         }
         this.face(ThingBrush.of3(c, 1.1), [a, near, high], [b, near, high], [b, far, high], [a, far, high]);
         for (const at of [a, b]) { this.face(c, [at, near, top], [at, far, top], [at, far, high], [at, near, high]); }
+      }
+    }
+  }
+  // A room on the top of it: its four walls, and two slopes of slates up to a ridge from left to right, each row
+  // of them laid over the joints of that under it.
+  private roofed({ from: [l, t], to: [r, f], high, rise }: NonNullable<StructureSpan['roof']>): void {
+    const { surface, top } = this, eaves = top + high, middle = (t + f) / 2, stone = ThingBrush.of3(this.stone, 1.05);
+    const walls: readonly (readonly [Point, Point])[] = [[[l, t], [r, t]], [[l, f], [r, f]],
+      [[l, t], [l, f]], [[r, t], [r, f]]];
+    for (const [[a, b], [c, d]] of walls) {
+      const at = ([[a, b, top], [c, d, top], [c, d, eaves], [a, b, eaves]] as const).map(p => surface.point(...p));
+      surface.triangle(stone, at[0]!, at[1]!, at[2]!); surface.triangle(stone, at[2]!, at[3]!, at[0]!);
+    }
+    for (const x of [l, r]) {
+      surface.triangle(stone, surface.point(x, t, eaves), surface.point(x, f, eaves),
+        surface.point(x, middle, eaves + rise));
+    }
+    const rows = Math.round(Math.hypot(middle - t, rise) / 0.34), n = Math.round((r - l + 0.6) / 0.46);
+    for (const edge of [t - 0.25, f + 0.25]) {
+      for (let j = 0; j < rows; j++) {
+        // Each row lies a little over the one below it, so that its foot is seen.
+        const [a, b] = [j, j + 1].map((k): Point =>
+          [edge + (middle - edge) * k / rows, eaves + rise * k / rows]) as [Point, Point];
+        for (let i = -1; i < n; i++) {
+          const at = [i, i + 1].map(k =>
+            Math.min(r + 0.3, Math.max(l - 0.3, l - 0.3 + (k + j % 2 / 2) * (r - l + 0.6) / n)));
+          const own = ThingBrush.of3(Arches.slate,
+            1 + 2 * (this.tone(i * 3 + j, j + edge)[0] / this.stone[0] - 1));
+          const [p, q, u, v] = ([[at[0]! + 0.02, a[0], a[1] + 0.05], [at[1]!, a[0], a[1] + 0.05], [at[1]!, b[0], b[1]],
+            [at[0]! + 0.02, b[0], b[1]]] as const).map(c => surface.point(...c)) as [Vertex, Vertex, Vertex, Vertex];
+          surface.triangle(own, p, q, u); surface.triangle(own, u, v, p);
+        }
       }
     }
   }

@@ -36,7 +36,7 @@ describe.each([...Arenas.kinds])('the arena %s', kind => {
 });
 // Each way that leads anywhere, and the one it leads to.
 describe('the ways of the arenas', () => {
-  const laid = [...Arenas.kinds, 'under-the-hall'].map(kind => ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one')));
+  const laid = [...Arenas.kinds, 'under-the-hall', 'over-the-gate'].map(kind => ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one')));
   const by = new Map(laid.map(({ kind, spawns }) => [kind, new Map(spawns.map(s => [s.id, s]))]));
   it('lead to one another and back, and none that is barred leads anywhere', () => {
     for (const { kind, spawns } of laid) {

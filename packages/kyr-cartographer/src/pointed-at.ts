@@ -74,14 +74,19 @@ export class PointedAt {
   }
   private doors(): Pointed[] {
     const { plan, plan: { doors, leaving, width } } = this, stone = Stones.of(plan);
-    return [...doors.map(d => this.door(d.way, d.kind, [d.square % width, Math.floor(d.square / width)],
+    return [...doors.map(d => this.door(d.way, d.kind, [[d.square % width, Math.floor(d.square / width)]],
       on => { DoorsAndStairs.door(plan, d, stone, on); })),
     ...leaving.flatMap(l => l.door && l.mouth
-      ? [this.door(l.id, l.door, [l.at[0], l.at[1]], on => { DoorsAndStairs.leaf(l, stone, on); })] : [])];
+      ? [this.door(l.id, l.door, [[l.at[0], l.at[1]], ...l.mouth.flat()], on => { DoorsAndStairs.leaf(l, stone, on); })] : [])];
   }
-  private door(way: string, kind: string, [x, y]: Point, hang: (on: Brush) => void): Pointed {
+  // at: where it hangs, and of one as wide as a gate all that it is hung in.
+  private door(way: string, kind: string, [[x, y], ...mouth]: readonly [Point, ...Point[]],
+    hang: (on: Brush) => void): Pointed {
+    const [l, t, w, h] = PointedAt.bounds([[x, y], ...mouth]);
+    const left = Math.min(x - 3, Math.floor(l) - 1), top = Math.min(y - 4, Math.floor(t) - 3);
+    const wide = Math.max(x + 4, Math.ceil(l + w) + 1) - left, deep = Math.max(y + 4, Math.ceil(t + h) + 1) - top;
     return { name: `${way}/door`, what: 'door', kind, of: way, at: [x, y, 1, 1],
-      ...this.painted([x - 3, y - 4, 7, 8], hang) };
+      ...this.painted([left, top, wide, deep], hang) };
   }
   // The stairs and the ways, as far as they are not in the rooms they go between.
   private ways(): Pointed[] {

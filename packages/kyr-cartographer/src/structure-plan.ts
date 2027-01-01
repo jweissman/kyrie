@@ -43,6 +43,7 @@ export class StructurePlan {
     const { record, ground: { width, height } } = this,
       { theme, land, wall, thick, foot, piers, monoliths, trees, spans, tiers, worn, marks, breaches, yards,
         views } = record;
+    const aloft = this.floor > 0 && record.storeys !== undefined;
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
@@ -50,7 +51,8 @@ export class StructurePlan {
       leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
       fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways),
       from: record.from ?? [0, 0],
-      shapes: { ...record.from && { framed: true as const }, theme, land: this.floor < 0 ? 'under' : land,
+      shapes: { ...record.from && { framed: true as const }, theme, land: this.floor < 0 || aloft ? 'under' : land,
+        ...aloft && { aloft },
         marks: this.floor ? [] : marks, ...wall !== undefined && { wall }, ...thick !== undefined && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
         ...!this.floor && { ...trees && { trees }, ...spans && { spans }, ...views && { views } }, ...this.skies(),
@@ -65,7 +67,7 @@ export class StructurePlan {
   }
   private called(id: string): string { return this.names.rooms?.get(id) ?? id; }
   private known(id: string): string { return this.names.ways?.get(id) ?? id; }
-  private room({ id, was, use = was, outline, hole, piers, wells, finish }: StructureRoom): PlanRoom {
+  private room({ id, was, use = was, outline, hole, piers, wells, finish, wall }: StructureRoom): PlanRoom {
     const [left, top, right, foot] = StructurePlan.reach(outline), [x, y] = [Math.floor(left), Math.floor(top)];
     const at: Box = [x, y, Math.ceil(right) - x, Math.ceil(foot) - y];
     const cut = { outline, ...hole && { hole }, ...piers && { piers }, ...wells && { wells } };
@@ -75,7 +77,7 @@ export class StructurePlan {
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
       shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole }, ...piers && { piers }, ...wells
         && { wells },
-      ...finish && { finish },
+      ...finish && { finish }, ...wall !== undefined && { wall },
       squares: this.ground.squares(at).map(s => [s, ...this.middle(s)] as const).filter(([, i, j]) =>
         StructurePlan.within(floor, i, j) && !StructurePlan.within(off, i, j)).map(([s]) => s) };
   }

@@ -24,14 +24,28 @@ export class GreatArcade {
     for (const [id, left] of [['west_tower', 11.5], ['east_tower', 40.5]] as const) {
       d.room(id, box(left, 82, 12, 9), { finish: 'rough' });
     }
-    this.ground(d); this.stands(d); this.found(d); this.planted(d); this.lights(d);
+    this.over(d); this.ground(d); this.stands(d); this.found(d); this.planted(d); this.lights(d);
     d.way('west_stair', ['arcade', 'west_tower'], box(23, 88, 3.5, 2)).way('east_stair', ['arcade', 'east_tower'],
       box(37.5, 88, 3.5, 2));
     const part = d.done({ kind: 'great-arcade', of: 'hall-of-the-tree', name: 'The long arcade', start: [mid, 4],
       asks: 'One long line with a pillar every few steps: whoever holds the middle of the road is seen from both ends.' },
-    { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, views: [{ at: [mid, 92], wide: 8 }] });
+    { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, views: [{ at: [mid, 92], wide: 8 }],
+      storeys: [{ floor: 0, up: 0 }, { floor: 1, up: 5 }] });
     return { part, at: [x - mid, y + 2], ways: [{ id: 'great_arch', name: 'the great arch', a: room, b: 'arcade',
       kind: 'passage', mouth: [box(x - 5, y - 0.8, 10, 3.6)] }] };
+  }
+  // The storey over the gate, all of it under the sky and with a wall to look over: the top of either tower, the walk
+  // from the one to the other, and a stair down in each.
+  private static over(d: ArenaDraft): void {
+    const { mid } = this, [near, far] = [84.2, 88.8];
+    d.room('gate_walk', [[11.5, 82], [23.5, 82], [23.5, near], [40.5, near], [40.5, 82], [52.5, 82], [52.5, 91],
+      [40.5, 91], [40.5, far], [23.5, far], [23.5, 91], [11.5, 91]], { floor: 1, sky: true, wall: 0.7 });
+    d.steps('west_steps', ['gate_walk', 'west_tower'], [16.5, 82.6, 4.4, 1.8], 2);
+    d.steps('east_steps', ['gate_walk', 'east_tower'], [43.1, 82.6, 4.4, 1.8], 0);
+    const there = { room: 'gate_walk' } as const;
+    for (const x of [12, 51]) { d.thing('brazier', [x, 90], there); }
+    d.thing('bench', [mid - 1.5, near], { ...there, size: [3, 1] }).thing('bell', [47, 88], there);
+    d.thing('crate', [12, 82], there).thing('barrel', [13, 82], there);
   }
   // The carpet of the hall goes out under the arch, and is the road from there; and the old plain star is in the
   // forecourt.

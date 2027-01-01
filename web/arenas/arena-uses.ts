@@ -35,13 +35,13 @@ export class ArenaUses {
     if (person.of === of) { return { title: `The ${of}'s crystal`, lines: ['Its light has gone into you.'] }; }
     return { title: `The ${of}'s crystal`, verb: 'Take its light', lines: says ? [says] : [], act: { does: 'become', thing: name, of } };
   }
-  private static way({ id, to, shut, told }: Way, { what, name }: Standing, arenas: readonly Arena[]): Use | undefined {
+  private static way({ to, shut, told, up }: Way, { what, name }: Standing, arenas: readonly Arena[]): Use | undefined {
     const title = told && { title: told.title };
     if (shut) { return { ...title, lines: [told?.says ?? 'It is barred.'] }; }
     if (!to) { return undefined; }
     const there = arenas.find(a => a.kind === to.arena);
     if (!there) { return { lines: ['The way beyond has fallen in.'] }; }
-    const verb = what !== 'stair' ? 'Go through' : id === 'up' || to.way === 'down' ? 'Go up' : 'Go down';
+    const verb = what !== 'stair' ? 'Go through' : up ? 'Go up' : 'Go down';
     return { ...title, verb, lines: [told?.says ?? there.name.replace(/^The /, 'To the ')], act: { does: 'through', thing: name, to } };
   }
 }

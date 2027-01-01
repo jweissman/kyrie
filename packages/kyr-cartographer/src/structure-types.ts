@@ -25,6 +25,9 @@ export interface Structure {
   // Where the corner that everything in it was first told from now is, when something is built on to the north or the
   // west of it: its stone lies as it lay.
   from?: Point;
+  // Of one with a storey over another, where each of them has its floor, in squares over the ground. What is under a
+  // storey is no part of its picture, and is seen past its edges.
+  storeys?: readonly { floor: number; up: number }[];
   // How high the piers in its rooms stand, where that is not as high as its walls.
   piers?: number;
   // Each of those is one great stone as it was found, and not built up in courses.
@@ -49,9 +52,12 @@ export interface Structure {
 }
 // An arch between the middles of two piers, as wide as they are, or the walk over a gate. foot: how high it begins;
 // rise: how much higher its crown is; over: the stone on that; parapet: how high a low wall is along either edge of
-// it; lit: there is a window in that stone, with a light behind it.
+// it; lit: there is a window in that stone, with a light behind it; ends: how far along it the stone goes that it rests
+// on, where that is not as far as it is wide; roof: a room that stands on it, from corner to corner, under slates: how
+// high its walls are, and how much higher its ridge.
 export interface StructureSpan { from: Point; to: Point; wide: number; foot: number; rise: number; over: number;
-  parapet?: number; lit?: true }
+  parapet?: number; lit?: true; ends?: number;
+  roof?: { from: Point; to: Point; high: number; rise: number } }
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").
@@ -71,6 +77,8 @@ export interface StructureRoom {
   window?: StoryName;
   // It has no roof, and is lit by the night.
   sky?: true;
+  // How high its own walls stand, where that is not as high as the building's: a walk has a low one on either hand.
+  wall?: number;
 }
 export interface StructureWay {
   id: string; name: string;

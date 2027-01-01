@@ -6,7 +6,9 @@ import type { WayTo } from './arena-links';
 // east, 1 south, 2 west, 3 north. wide: a body of two squares can come in there as well. through: the ground that
 // takes whoever comes onto it to where the way leads. to: where that is. shut: it leads nowhere, and is drawn barred.
 // One with neither is open country, where foes come from and nobody goes.
-export interface Spawn { id: string; at: Point; facing: Side; wide?: true; through?: Box; to?: WayTo; shut?: 'barred' }
+export interface Spawn { id: string; at: Point; facing: Side; wide?: true; through?: Box; to?: WayTo; shut?: 'barred';
+  // It is a stair up.
+  up?: true }
 // A stone set up in it that makes whoever touches it somebody (DR-691). name: as it is pointed at. of: the class it is
 // for, by its id. at: its middle; reach: how far its foot goes from that, which stops a step as a wall does. stand:
 // where whoever would touch it stands, and the side they face there, as near as one of four is.
