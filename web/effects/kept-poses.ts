@@ -59,16 +59,23 @@ export class KeptPoses {
     draw(on);
     return trim ? KeptPoses.trimmed(on.getImageData(0, 0, wide, tall), feet[0]) : [0, 0, wide, tall];
   }
-  private static trimmed({ data, width, height }: ImageData, middle: number): [number, number, number, number] {
-    let [aside, top, under] = [1, height, 0];
-    for (let y = 0; y < height; y++) {
-      for (let x = 0; x < width; x++) {
-        if (!data[(y * width + x) * 4 + 3]) { continue; }
-        aside = Math.max(aside, Math.abs(x + 0.5 - middle)); top = Math.min(top, y); under = y + 1;
-      }
-    }
-    const left = Math.max(0, Math.floor(middle - aside) - 1), right = Math.min(width, Math.ceil(middle + aside) + 1);
-    return under ? [left, top, right - left, under - top] : [0, 0, 1, 1];
+  // From each side inwards until there is something, so that hardly any of its points are asked for.
+  private static trimmed({ data: { buffer }, width, height }: ImageData, middle: number): [number, number, number,
+    number] {
+    const all = new Uint32Array(buffer), has = KeptPoses.has.bind(undefined, all);
+    let [top, under, left, right] = [0, height, 0, width];
+    while (top < height && !has(top * width, width, 1)) { top++; }
+    while (under > top && !has((under - 1) * width, width, 1)) { under--; }
+    if (under === top) { return [0, 0, 1, 1]; }
+    while (!has(top * width + left, under - top, width)) { left++; }
+    while (!has(top * width + right - 1, under - top, width)) { right--; }
+    const aside = Math.max(middle - left, right - middle), from = Math.max(0, Math.floor(middle - aside));
+    return [from, top, Math.min(width, Math.ceil(middle + aside)) - from, under - top];
+  }
+  // Whether any of so many points, each so far from the last, has anything on it.
+  private static has(this: void, all: Uint32Array, at: number, many: number, step: number): boolean {
+    for (let i = 0; i < many; i++) { if (all[at + i * step]) { return true; } }
+    return false;
   }
   // The next place along a shelf, or on the next one. An empty point goes round each, or its neighbour would be seen.
   private placed(wide: number, tall: number): readonly [number, number] | undefined {
