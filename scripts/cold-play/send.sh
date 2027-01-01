@@ -8,6 +8,10 @@ dir="$(cd "$(dirname "$0")" && pwd)"
 if [ "$1" = more ]; then exec python3 "$dir/show.py" "$dir/out.jsonl" more $2; fi
 move="$1"
 if [[ "$move" =~ ^a?[0-9]+$ ]]; then move=$(python3 "$dir/show.py" "$dir/out.jsonl" pick "$move") || exit 0; fi
+# Anything else is no move, and goes no further: a word typed for a row had ended the game it was sent to (OR-14267).
+if ! python3 -c 'import json,sys; sys.exit(not isinstance(json.loads(sys.argv[1]), dict))' "$move" 2>/dev/null; then
+  echo "No such move: $move. A row's number, a1 to follow an aim, more, or a move in braces."; exit 0
+fi
 n=$(wc -l < "$dir/out.jsonl")
 echo "$move" >> "$dir/lines.txt"
 for _ in $(seq 1 900); do

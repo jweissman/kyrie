@@ -1,5 +1,5 @@
 import { expect, it } from 'bun:test';
-import { mkdtempSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -40,4 +40,11 @@ it('marks what stood on the page before the move apart from what is new, after a
     .split('\n').map(l => l.trim()).filter(l => /^[>=] /.test(l));
   expect(lines()).toEqual(['> You take eight coin.', '= You take eight coin.', '> The door will not lift.']);
   expect(lines('after', '1')).toEqual(['= You take eight coin.', '> The door will not lift.']);
+});
+it('sends nothing on that is no move, and says so (OR-14267)', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'cold-'));
+  for (const f of ['send.sh', 'show.py']) { copyFileSync(`scripts/cold-play/${f}`, join(dir, f)); }
+  writeFileSync(join(dir, 'out.jsonl'), `${JSON.stringify(turn)}\n`); writeFileSync(join(dir, 'lines.txt'), '');
+  const said = Bun.spawnSync(['bash', join(dir, 'send.sh'), 'show']).stdout.toString();
+  expect([said.startsWith('No such move: show.'), readFileSync(join(dir, 'lines.txt'), 'utf8')]).toEqual([true, '']);
 });
