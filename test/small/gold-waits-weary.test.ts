@@ -31,6 +31,26 @@ const assert = (t: Tiny, name: string, ...args: string[]) => {
   t.campaign.commitWorld(t.campaign.world.apply([{ kind: 'assert', call: ModuleWriter.call(name, ...args) }]));
   return t.look();
 };
+// With a bed to be had in the same room, "Wait until first light" had passed the night and left the company weary,
+// with no word that waiting is not sleeping (OR-7991).
+describe('a night waited out, weary, where there is a bed', () => {
+  it('says that it was no sleep, and leads with the bed still; rested before it, it says nothing of sleep', async () => {
+    const told = (t: Tiny) => t.leaf.exchange!.lines.map(l => l.text).join(' ');
+    const said = 'You have waited, and not slept, and are weary still.';
+    const wait = (t: Tiny) => t.perform(t.journey.choices().find(c => c.label.startsWith('Wait until first light'))!.command);
+    const t = await living();
+    await t.play('To the inn', '=23:00');
+    assert(t, 'weary', 'party');
+    expect(t.glance.acts.map(a => a.label)).toContainEqual(expect.stringMatching(/pallet by the fire/));
+    await wait(t);
+    expect(told(t)).toContain(said);
+    expect(t.glance.acts.slice(0, 4).map(a => a.label)).toContainEqual(expect.stringMatching(/pallet by the fire/));
+    const fresh = await living();
+    await fresh.play('To the inn', '=23:00');
+    await wait(fresh);
+    expect(told(fresh)).not.toContain('slept');
+  }, 30000);
+});
 describe('an aim whose every act is refused now', () => {
   it('is led to its place while the hire can be had', async () => {
     const t = await living();
