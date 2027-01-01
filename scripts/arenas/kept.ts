@@ -1,6 +1,9 @@
 import { cp, mkdir, readdir, rename, rm } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
+import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
+import { ArenaRules } from './arena-rules';
 import { ArenaTiles } from './arena-tiles';
+import { ArenaTellings } from './arena-told';
 
 // The arenas the site has behind the title's sword (OR-14119), drawn as it is built and never checked in: each is drawn
 // from a kind and a key, so it is kept by a digest of all it is drawn from, and one unchanged since costs nothing.
@@ -8,7 +11,8 @@ export class ArenasKept {
   private static readonly root = resolve(import.meta.dir, '../..');
   static readonly dir = join(this.root, 'node_modules/.cache/kyrie-arenas');
   // Those shown, in the order they are offered.
-  static readonly shown = [{ kind: 'great-hall', key: 'one' }] as const;
+  static readonly shown = [{ kind: 'hall-of-the-tree', key: 'one' }, { kind: 'great-hall', key: 'one' },
+    { kind: 'under-the-hall', key: 'one' }] as const;
   private static readonly from = ['packages/kyr-cartographer/src', 'src/topology/arenas', 'scripts/arenas'];
   static async digest(root = this.root): Promise<string> {
     const hash = new Bun.CryptoHasher('sha256');
@@ -27,9 +31,10 @@ export class ArenasKept {
     for (const { kind, key } of this.shown) {
       const at = await this.drawn(kind, key, digest);
       await cp(join(at, kind), join(made, kind), { recursive: true });
-      sheets.push(await Bun.file(join(at, `${kind}.json`)).text());
+      sheets.push(JSON.stringify(ArenaTellings.of(await Bun.file(join(at, `${kind}.json`)).json() as ArenaSheet)));
     }
-    await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];`);
+    await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];\nself.kyrieRules=${
+      JSON.stringify(await ArenaRules.all())};`);
   }
   // Drawn apart and moved to its place whole, so that a build cut short leaves no half of one; those of older digests
   // go.

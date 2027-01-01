@@ -26,6 +26,6 @@ describe('the arenas kept for the site', () => {
   });
   test('are arenas that there are', () => {
     const { shown } = ArenasKept;
-    expect(shown.map(({ kind, key }) => Arenas.of(kind, key).kind)).toEqual(shown.map(s => s.kind));
+    expect(shown.map(({ kind, key }) => Arenas.laid(kind, key).kind)).toEqual(shown.map(s => s.kind));
   });
 });
