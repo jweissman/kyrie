@@ -7,6 +7,7 @@ export interface Run { escapes(): boolean; ends(): string }
 // What is told to one as it begins: the arena, the way that was come in by and that leads out again, how many points of
 // the page there are to a square, and how it is left.
 export interface Asked { arena: Arena; way: string; near: number; leaves(): void }
-// Whoever begins them, and in which arena, by which way of it one comes down. warms: whatever it needs is got ready, while nobody waits for it.
+// Whoever begins them, and in which arena, by which way of it one comes down. warms: whatever it needs is got ready,
+// while nobody waits for it.
 export interface Runs { readonly within: string; readonly by: string; warms(arena: Arena): void;
   begins(stage: HallStage, asked: Asked): Promise<Run> }

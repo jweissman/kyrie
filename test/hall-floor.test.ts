@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
+import { Runs } from 'kyr-cartographer';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Place } from '../src/survival/hall-types';
+import { HallWays } from '../src/survival/hall-ways';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
 // An arena as a hall to play in (OR-14058): the plain one's walls, with a door in each side and a pool.
@@ -28,6 +30,22 @@ describe('an arena played in as a hall', () => {
       }
     }
     expect(came.size).toBeGreaterThan(20);
+  });
+  // The ways between the cellars' rooms are a square wide, and nobody found them (OR-14349).
+  test('has a way through a door of one square, wherever in the grid of parts that lies', () => {
+    for (const x of [30, 30.25, 30.5]) {
+      const { fine } = HallRoom.arena(), [wide, tall] = [60, 40], grid = new Uint8Array(wide * tall * fine * fine);
+      for (let i = 0; i < wide * fine; i++) {
+        if (i >= x * fine && i < (x + 1) * fine) { continue; }
+        for (let j = 19 * fine; j < 21 * fine; j++) { grid[j * wide * fine + i] = 1; }
+      }
+      const walled = HallRoom.ground({ wide, tall, fine, step: Runs.of(grid), start: [30, 30], doors: [] });
+      const ways = new HallWays(walled, [wide, tall], 1);
+      ways.lead([30, 30]);
+      let at: Place = [10, 5];
+      for (let i = 0; i < 200; i++) { at = walled.stood(HallSpace.toward(at, ways.next(at) ?? at, 0.5), 0.3); }
+      expect(HallSpace.far(at, [30, 30])).toBeLessThan(1.5);
+    }
   });
   test('has one who is left far behind come in again by a door', () => {
     const run = new HallRun('one', ground, floor), at: Place = [2.5, 2.5];
