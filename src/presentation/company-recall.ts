@@ -10,13 +10,14 @@ import type { Screen } from './screen-types';
 import { FictionalTime } from '../time';
 import { Tries, type Try } from './tries';
 
+// Where a company stands, and who and what is in view there: all that is read of a page here; none in view, of a place
+// it is not at (Onward).
+export interface Standing { place: { id: string }; people: readonly { id: string }[];
+  things: readonly { id: string }[] }
 // What the company remembers of its own story, for the glance (see Glance): where it has been, whom it has spoken
 // with, what it has done where, and what it has seen, as of the command before the last (so that what the last one
 // showed is new) and with the last. Read from the event log as VisitedPlaces reads it: kept per log, read on from where
 // the last reading stopped, and from the start again if the log was cut back or its last entry rewritten.
-// Where a company stands, and who and what is in view there: all that is read of a page here; none in view, of a place
-// it is not at (Onward).
-export interface Standing { place: { id: string }; people: readonly { id: string }[]; things: readonly { id: string }[] }
 interface Read {
   actor: string; read: number; last?: CampaignEvent; at: Map<string, string>;
   // Up to the command before the last: the places been to, the observations seen (by id and by their words).

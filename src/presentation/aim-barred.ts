@@ -57,7 +57,7 @@ export class AimBarred {
     const rest = c.acts.filter(a => a !== gold);
     if (rest.length) { return rest; }
     const visited = new Set(c.screen.exits.filter(e => e.visited && !e.blocked && e.id !== exit).map(e => e.id));
-    const home = Homeward.toward(c.campaign, c.cands) ?? c.cands.find(x => !!x.exit && visited.has(x.exit)
+    const home = Homeward.along(c, c.cands) ?? c.cands.find(x => !!x.exit && visited.has(x.exit)
       && ['way', 'travel'].includes(x.kind) && !AimAnswer.risky(x));
     return AimAnswer.plain([home && home.exit !== exit ? Promotion.gild(home) : gold]);
   }

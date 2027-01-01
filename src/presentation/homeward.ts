@@ -67,6 +67,12 @@ export class Homeward {
     const ways = { been: been.has.bind(been), falls: Guarded.fallOn.bind(Guarded, campaign) };
     return AimStride.of(screen, ways, { step, cands, grave: this.risks, on });
   }
+  // The way toward the town (toward), as far along it as one walk goes.
+  static along(at: { campaign: Campaign; screen: Screen }, cands: readonly Candidate[]): Candidate | undefined {
+    const step = this.toward(at.campaign, cands), town = HomeTown.rooms(at.campaign);
+    const on = this.legs(at.campaign, at.screen.place.id, town, { able: true });
+    return step && (this.stride(at, cands, step, on) ?? step);
+  }
   // What mends the hurt, the nearest first: here, a bed, what tends them (a spell of somebody's, a thing carried), a
   // healer, or a rest that rests; else the way to a bed or a healer; or, with none known, somebody here is asked after
   // one. None but the bed or the healer here beside a danger, which will not wait for it, and no rest while somebody
@@ -127,8 +133,7 @@ export class Homeward {
   private static journeyed(campaign: Campaign, screen: Screen, cands: Candidate[]): Candidate | undefined {
     const home = HomeTown.of(campaign), laid = home && (screen.destinations ?? []).find(d => d.id === home);
     return cands.find(c => !c.barred && c.kind === 'travel' && !!home && this.journey(c) === home)
-      ?? (laid ? { choice: `travel:${laid.id}`, command: `travel:${laid.id}`, kind: 'travel', order: 0,
-        label: `Set out for ${laid.name}`, minutes: laid.minutes, marks: [], whys: [] } : undefined);
+      ?? (laid ? AimStride.setting(laid) : undefined);
   }
   // The way toward a healer it knows of by no way it knows, as one told of when it asked after one (services.kyr's
   // toldWhere; DR-528): toward the place one way on from the nearest it has been in (KnownWays.told), as an aim is led

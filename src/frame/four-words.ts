@@ -40,7 +40,9 @@ export class FourWords {
   }
   // The row that takes an aim up as the company goes by its way (HeldWay) says which way in its own words ("Set out to
   // look for your sister, by Streamhold green"): what a row goes to had been beside it alone (OR-13798).
-  private static gone(title: string, { takes, note, exit }: Promoted, screen?: Screen): string {
+  // A walk, where it goes: "Set out to look for the cat's bell, to the old ride".
+  private static gone(title: string, { takes, note, exit, command }: Promoted, screen?: Screen): string {
+    if (takes && note && command?.startsWith('travel:')) { return `${title}, ${note.charAt(0).toLowerCase()}${note.slice(1)}`; }
     const way = takes && note ? screen?.exits.find(e => e.id === exit)?.destination.name : undefined;
     // Never where its words name it already ("Set out to search the fallen stones", to the fallen stones).
     return way && !title.includes(ChoiceList.inline(way)) ? `${title}, by ${ChoiceList.inline(way)}` : title;

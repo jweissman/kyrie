@@ -1,4 +1,4 @@
-import type { Call, Entity, World } from 'kyr-lang';
+import { Spatial, type Call, type Entity, type World } from 'kyr-lang';
 import { HexBoundary } from '../hex-boundary';
 import { RegionIds } from '../region-ids';
 import { OpenQuestion } from './open-question';
@@ -104,6 +104,12 @@ export class SiteOutsides {
     const now = { byId, joins, inner, outside, doors: new Set(joins.map(([a]) => a)) };
     this.joined.set(ways, now);
     return now;
+  }
+  // Indoors or under the ground, or within a building or a site (Itineraries.enclosed).
+  static enclosed(byId: Map<string, Entity>, id: string): boolean {
+    const space = byId.get(id)?.space;
+    return !!space && (['indoors', 'underground'].includes(space.shelter ?? '') || (space.depth ?? 0) > 0
+      || Spatial.ancestry(byId, id).some(e => e.id !== id && ['building', 'site'].includes(e.space?.kind ?? '')));
   }
   static siteOf(byId: Map<string, Entity>, id: string): string | undefined {
     return HexBoundary.siteOf(byId, id);

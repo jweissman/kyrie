@@ -198,13 +198,14 @@ export class MenuModel {
   // The other places of the town further than a step, each walked to directly by the known way: "To the taproom of
   // the Fierce Goblet, by the landing". Its time first, as every row's of over ten minutes is said, and of the places
   // it goes by the last two (as a journey's: by): the walk of an hour and forty minutes to the fallen stones had named
-  // four of them, joined by "and", and no time (OR-11653).
+  // four of them, joined by "and", and no time (OR-11653). The aim's own walk says its time however short it is, since
+  // it is gone in one press over ground with no page of its own (Onward, OR-14182).
   static around(screen: Frame['screen']): Choice[] {
     return (screen.around ?? []).map(d => ({ id: `travel:${d.id}`,
       label: `${WalkRows.towards(d)} ${d.name.replace(/^The /, 'the ')}`,
       tone: 'way' as const, command: `travel:${d.id}`, minutes: d.minutes,
       // A way down the company made sure, by that way ("by the rope in the dead-shaft"), not every room above it.
-      note: [d.minutes > 10 ? ChoiceList.minutes(d.minutes) : '', d.descent ? `by ${d.legs.at(-1)?.way ?? ''}`
+      note: [d.minutes > 10 || d.aim ? ChoiceList.minutes(d.minutes) : '', d.descent ? `by ${d.legs.at(-1)?.way ?? ''}`
         : `by ${d.legs.slice(0, -1).slice(-2).map(l => l.to.replace(/^The /, 'the ')).join(' and ')}`]
         .filter(Boolean).join(' · ') }));
   }

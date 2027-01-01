@@ -85,18 +85,20 @@ export class AimLed {
   }
   private static seen(c: AimCase): Candidate[] { return c.stepping.filter(x => !x.exit || !c.dark(x)); }
   private static unlit(c: AimCase): Said {
-    const home = Homeward.toward(c.campaign, c.cands);
-    return home ? AimAnswer.gold(c.acts.filter(a => !a.continues), home, this.dark)
+    const home = Homeward.along(c, c.cands);
+    return home ? AimAnswer.gold(AimStride.besides(c.screen, home, c.acts.filter(a => !a.continues)), home, this.dark)
       : AimAnswer.stands(c.acts, this.dark, {});
   }
   static safe(c: AimCase): Answer | undefined {
     const step = this.seen(c).find(x => !AimAnswer.risky(x));
     // Never the walk's first step beside the walk: the great hall, on the way to the forecourt, was led plain too.
-    return step && AimAnswer.gold(c.acts, step, undefined, this.walk(c, step));
+    const walk = step && this.walk(c, step);
+    return step && AimAnswer.gold(walk ? AimStride.besides(c.screen, walk, c.acts) : c.acts, step, undefined, walk);
   }
   // As far along as a walk here goes, over ground walked before (AimStride).
   private static walk(c: AimCase, step: Candidate): Candidate | undefined {
-    return AimStride.of(c.screen, c.stand.ways, { step, cands: c.eligible, grave: AimAnswer.grave, on: c.along, past: true });
+    return AimStride.of(c.screen, c.stand.ways,
+      { step, cands: c.eligible, grave: AimAnswer.grave, on: c.along, past: true });
   }
   // At a risk where nothing safe acts on it, or where the act is done to nobody (OR-11083). Never into a fight the
   // page keeps from leading into (AimKept), or only with nothing else worth doing first.

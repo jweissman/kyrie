@@ -61,12 +61,47 @@ describe('ground the company knows', () => {
     const page = (n: number) => MenuTree.question(framed, { kind: 'place', page: n }).place!;
     const pages = Array.from({ length: page(0).page.of }, (_, n) => page(n).rows.map(r => r.label));
     expect((t.screen.around ?? []).filter(d => d.round).map(d => d.name))
-      .toEqual(['the mouth', 'the stair', 'the crypt']);
-    expect(pages[0]).toEqual(['Out to the green', 'To the sump', 'Search here', 'Back to the adit']);
+      .toEqual(['the mouth', 'the stair', 'the crypt', 'the inn', 'the church']);
+    expect(pages[0]).toEqual(['Out to the inn', 'To the sump', 'Search here', 'Back to the adit']);
     expect(pages.flat().filter(r => /mouth|stair|crypt/.test(r))).toEqual([]);
-    expect(await walked(t, 'home', 't__inn')).toEqual([['Out to the green', 't__green'], ['To the inn', 't__inn']]);
-    // Down to the door of the ruin, and then as far within it as it has been: a town's walks go into no site.
-    expect(await walked(t, 'down', 't__sump')).toEqual([['To the mouth', 't__mouth'], ['To the drain', 't__drain'],
-      ['To the sump', 't__sump']]);
+    expect(await walked(t, 'home', 't__inn')).toEqual([['Out to the inn', 't__inn']]);
+    // Down by the door of the ruin, through what it has been in of it, and into the first room it has not (Onward).
+    expect(await walked(t, 'down', 't__sump')).toEqual([['Down to the sump', 't__sump']]);
+  }, 30000);
+  // The aim's own way is one row whatever ground it goes over, streets never seen and a house at its end too, and a
+  // place passed is told in a line (Onward, OR-14182): eight led lives had made 265 presses of a walk's two or more.
+  const street = (more = '') => `
+  Place town "Lakeland" is settlement.
+  Entity town_q_low: quarter "the low town".
+  Place town_shop "the shop" is room within town indoors.
+  Place town_green "the green" is room within town outdoors.
+  Place town_lane "the lane" is room within town outdoors.
+  Place town_inn "the inn" is room within town indoors.
+  Passage door "the shop door" is doorway between town_shop and town_green.
+  Passage out "the lane's end" is path between town_green and town_lane.
+  Passage inndoor "the inn door" is doorway between town_lane and town_inn.
+  Initially Assert heartOf(town_q_low, town_lane).
+  Observe lane_scene at town_lane when true "Ruts run full of rain between the walls. A dog watches them.".
+  Objective home when not been(party, town_inn) toward town_inn "Go to {town_inn}.".
+  ${more}
+  Company party "You" of 1 at town_green.
+  Goal been(party, town_inn).`;
+  const from = async (more?: string) => {
+    const t = await Tiny.start(street(more), { horizon: ['inhabitants', 'probing', 'belongings'] });
+    await t.perform('go(t__door,t__town_shop)');
+    t.follow('home');
+    return t;
+  };
+  it('is gone over in one press by the aim, out of a house and by streets never seen', async () => {
+    const t = await from();
+    expect(await walked(t, 'home', 't__town_inn')).toEqual([['To the inn', 't__town_inn']]);
+    expect((t.leaf.exchange?.lines ?? []).map(l => l.text))
+      .toContain('You pass the lane. Ruts run full of rain between the walls.');
+  }, 30000);
+  it('stops such a walk where somebody never met stands, and says so first', async () => {
+    const t = await from('Person tam "Tam Godsell" at town_lane { Ancestry human. Peaceable. Pronouns he. }');
+    await t.perform(t.gold[0]!.command!);
+    expect(t.where()).toBe('t__town_lane');
+    expect(t.session.journeyed?.stopped).toBe('Tam Godsell is here');
   }, 30000);
 });

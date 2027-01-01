@@ -35,7 +35,7 @@ export class Compass {
     // In the dark nothing is seen, and so nothing is known to be left or not: not exhausted.
     // In an opening held against the company the way out is what it is there to win: no one act walks it out past its
     // rooms, in the place of what is to be done in them (OR-11082).
-    const offer = ContestedOpening.holds(campaign) ? glance.offer
+    const offer = ContestedOpening.holds(campaign) || this.onward(screen, glance.offer, out) ? glance.offer
       : this.offered(glance.offer, out, !Itineraries.house(campaign, here) && !glance.owed,
         HeldActs.risk(glance)?.choice);
     return { enclosed: true, compass: { ...out ? { out } : {}, ...next ? { next } : {},
@@ -47,7 +47,7 @@ export class Compass {
     { offer, ...led }: Pick<Glance, 'offer' | 'acts' | 'continuance'>): Pick<Glance, 'offer'> {
     const home = Engaged.holds(screen) || ContestedOpening.holds(campaign) ? undefined : Homeward.about(campaign);
     const out = home && this.route(campaign, home.to);
-    const said = out && this.offered(offer, { ...out, said: `Back to ${home.town}` }, true, HeldActs.risk(led)?.choice);
+    const said = out && !this.onward(screen, offer, out) && this.offered(offer, { ...out, said: `Back to ${home.town}` }, true, HeldActs.risk(led)?.choice);
     return said ? { offer: said } : {};
   }
   // The offer with the way out the last of the four, where it is open and not among them already: in a site or under
@@ -71,6 +71,11 @@ export class Compass {
     const full = offer.primary.length >= Offers.four, last = full && offer.primary.findLast(o => o.choice !== keep);
     return { primary: [...offer.primary.filter(o => o !== last), row],
       rest: [...last ? [last] : [], ...offer.rest.filter(o => o.choice !== row.choice && !this.is(o, command))] };
+  }
+  // Whether the aim's own walk, led with, goes there and on (Onward): the two are one way out.
+  private static onward(screen: Screen, offer: Glance['offer'], out?: Route): boolean {
+    const by = new Set(out && screen.around?.filter(d => d.aim && d.stops?.includes(out.to)).map(d => `travel:${d.id}`));
+    return !!offer?.primary.some(o => by.has(o.choice));
   }
   private static is(o: Offered, command: string): boolean { return o.choice === command || o.command === command; }
   private static reaches(o: Offered, command: string): boolean {

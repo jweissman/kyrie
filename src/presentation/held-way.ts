@@ -40,15 +40,17 @@ export class HeldWay {
     const { campaign, rows, screen } = page, { acts, continuance } = page.following(aim).leads;
     const gold = continuance?.said ? undefined : acts.find(a => a.aspects.includes('undertaking'));
     const to = gold && !gold.unmet && gold.command?.startsWith('travel:') ? HeldActs.to(gold) : undefined;
-    const first = to && Itineraries.plan(campaign, to)?.legs[0]?.to;
+    // Or the whole of it, where it is one walk of the page's (Onward).
+    const walk = screen.around?.some(d => d.id === to && d.aim && !d.crosses);
+    const first = to && !walk && Itineraries.plan(campaign, to)?.legs[0]?.to;
     const way = rows.led.find(c => c.choice === (first ? `exit:${first}` : gold?.choice));
     // Across the country it is the map's to take (MenuModel.found).
     const over = !way || screen.exits.find(e => e.id === way.exit)?.crosses;
     return over || !this.going(way) || gold!.unmet || way.barred || way.held ? undefined : first ? way : gold;
   }
-  // A step out of here: of a journey only its legs are done, and none of them is the row.
+  // A step out of here, or a walk.
   private static going(a: Pick<Promoted, 'command' | 'choice'>): boolean {
-    return !!a.command && a.choice.startsWith('exit:');
+    return !!a.command && /^(?:exit|travel):/.test(a.choice);
   }
   // The aim a page has a row to take up, and the way it has for it, kept with the page (LedPages): only the row the
   // player saw takes an aim up, never the same way gone by with no page between (a leg of a journey, a line of a
