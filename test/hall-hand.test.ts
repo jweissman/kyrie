@@ -192,8 +192,8 @@ describe('a run in the hall as a painter is told of it', () => {
     const flies = HallMarks.bolt(play.bolts.all[0]!);
     worker.tells([{ kind: 'lands', bolt: 1, on: 'rat-7', at: [x + 3, y], tick: 9 }], [7, x + 3, y]);
     for (let i = 0; i < 20 && !play.bolts.broken.length; i++) { play.on(frame, { asked: [] }); }
-    const rat = play.rats.all.get(7)!, [burst, dust] = HallMarks.all(play, false);
-    expect([flies.shape, burst?.shape, dust?.substance]).toEqual(['dart', 'burst', 'dust']);
+    const rat = play.rats.all.get(7)!, marks = HallMarks.all(play, false);
+    expect([flies.shape, marks[0]?.shape, marks.at(-1)?.substance]).toEqual(['dart', 'burst', 'dust']);
     expect(rat.struck!.way[0]).toBeGreaterThan(0.9);
     play.on(50, { asked: [] });
     expect(HallMarks.hurt(rat)).toBeWithin(0.1, 0.9);

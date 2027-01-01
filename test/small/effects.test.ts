@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { HallArc } from '../../web/arenas/hall/hall-arc';
+import { HallMarks } from '../../web/arenas/hall/hall-marks';
 import { BlowMarks } from '../../web/effects/blow-marks';
 import { Blocks } from '../../web/effects/blocks';
 import { EffectPlan } from '../../web/effects/effect-plan';
@@ -65,6 +67,26 @@ describe('A bolt of a spell', () => {
     expect(bolt(3)).toMatchObject({ at: [13, 10], high: 0.8, substance: 'force', shape: 'dart', strong: 1 });
     expect(Math.cos(bolt(3).toward!)).toBeCloseTo(-1);
     expect(bolt(0).strong).toBeWithin(0.2, 0.6);
+  });
+  // Held on the screen, where what goes up in the air goes up, and not on the floor: told by the floor alone, or with
+  // its tail turned over, it is seen to fly aslant (OR-14296).
+  it('lies along the way that it is seen to go, whichever way that is, and its trail behind it', () => {
+    for (let i = 0; i < 16; i++) {
+      const turn = i / 16 * 2 * Math.PI, arc = { from: [10, 10] as const, leaves: 0.95, meets: 0.2, bend: i % 3 - 1,
+        springs: i % 2, to: [10 + Math.cos(turn) * 4, 10 + Math.sin(turn) * 4] as const };
+      for (const part of [0.1, 0.5, 0.9]) {
+        const way = HallArc.way(arc, part), head = HallArc.place(arc, part), flies = { id: i, arc, flown: part * 4,
+          way, ...head }, [x, y] = HallArc.seen(arc, part), [a, b] = HallArc.seen(arc, part - 0.01);
+        const gone = Math.atan2(y - b, x - a), { toward = 0 } = HallMarks.bolt(flies);
+        // An effect is told its angles with up as more; the tail of a dart is the way that it came.
+        expect(Math.cos(Math.atan2(Math.sin(toward), -Math.cos(toward)) - gone)).toBeGreaterThan(0.995);
+        for (const [n, { at, high = 0, toward: to = 0, long = 0, size }] of HallMarks.trail(flies).entries()) {
+          const [u, v] = HallArc.seen(arc, part - n * 0.06);
+          expect(Math.hypot(at[0] + Math.cos(to) * long * size - u, at[1] - high - Math.sin(to) * long * size - v))
+            .toBeLessThan(0.001);
+        }
+      }
+    }
   });
   // The dust of a blow goes by the same rule as what a bolt breaks into.
   it('breaks where it lands, and is gone in half a second; and nothing of it flashes', () => {
