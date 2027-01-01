@@ -28,8 +28,8 @@ export interface Picture { wide: number; tall: number; rgba: Uint8ClampedArray<A
 
 // part: so much of the whole and no more, in whole squares of the plan; it is the same there as the whole is. close: to
 // be looked at from so near that a square is some fifty points, so that its stone has a finer grain.
-// cold: its fires are down to their coals, and no light of theirs is on it, for whoever lights it themselves
-// (Fires).
+// cold: its fires are down to their coals, and no light of theirs is on it but of those that are steady (Lamp), for
+// whoever lights it themselves (Fires).
 export interface Asked { part?: Box; close?: boolean; cold?: boolean }
 
 // A floor drawn as if it were built small and lit: its stone, what lies on it and stands on it, the walls behind it
@@ -76,7 +76,7 @@ export class PlanRelief {
     const { sheet } = this, lies = sheet.brush();
     this.things = sheet.brush();
     const wet = plan.shapes && this.marked(lies);
-    const lamps = Things.of(plan, { on: this.things, lies, cold }).filter(lamp => !(cold && lamp.fire));
+    const lamps = Things.of(plan, { on: this.things, lies, cold }).filter(lamp => !(cold && lamp.fire && !lamp.steady));
     DoorsAndStairs.of(sheet, this.things, lies);
     this.walls = new Walls(sheet);
     this.outside = new Outside(sheet, this.walls);

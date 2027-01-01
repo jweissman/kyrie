@@ -133,7 +133,7 @@ export class Things {
       if (this.by.cold && high > 0.25) { break; }
       this.by.on.round(cx, cy, r, { colour, high, to: high - 0.08, glow: true });
     }
-    this.by.burns([cx, cy], [1.1, 7], { wide: 0.27, high: 0.22 });
+    this.by.burns([cx, cy], [1.1, 7], { wide: 0.27, high: 0.22, steady: kind === 'hearth' });
     return true;
   }
   // A fireplace open to the room, between its jambs and under the breast of its chimney; one that is told to face along

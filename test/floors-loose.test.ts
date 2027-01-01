@@ -62,6 +62,15 @@ describe('a fire on a floor', () => {
     expect(Cellar.warm(Cellar.painted(true, [6, 4, 4, 4]), near)).toBeCloseTo(Cellar.warm(cold, near), 1);
   });
 });
+describe('a hearth', () => {
+  const plan = StructurePlan.of({ ...Cellar.record, fixtures: [{ kind: 'hearth', room: 'room', at: [4, 2, 3, 1], facing: 1 }] });
+  it('has its light on the floor for good, and the rest of it comes and goes with its flame', () => {
+    const at = (cold: boolean, to: Point) => Cellar.warm(new PlanRelief(plan, Cellar.unit, { cold }).picture(), to);
+    expect(at(true, [5.5, 4.5])).toBeCloseTo(at(false, [5.5, 4.5]), 2);
+    expect(at(true, [5.5, 4.5])).toBeGreaterThan(at(true, [20.5, 11.5]) * 1.2);
+    expect(Fires.of(plan).map(f => [f.kind, f.bright < 0.5])).toEqual([['hearth', true]]);
+  });
+});
 describe('a stone on its foot, and a pool', () => {
   const cuts = ['spire', 'block', 'blades', 'lozenge', 'fan', 'thicket', 'round', 'hourglass'] as const;
   it('has a light of its own, no larger than the stone; and each cut has its own outline', () => {

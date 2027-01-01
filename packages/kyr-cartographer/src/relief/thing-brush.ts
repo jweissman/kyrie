@@ -2,9 +2,10 @@ import type { Brush, Colour } from './brush';
 import type { Dice } from './dice';
 
 // A flame: where it is, how bright, and how far it reaches, in squares. fire: of one that burns on coals, how far
-// those go from its middle, and how high they are. bare: nothing of its flame is painted with those.
+// those go from its middle, and how high they are. bare: nothing of its flame is painted with those. steady: its light
+// is on the floor for good, whoever draws its flame, as that of a hearth which is never let out.
 export interface Lamp { x: number; y: number; bright: number; reach: number; fire?: { wide: number; high: number };
-  bare?: true }
+  bare?: true; steady?: true }
 // Where things are painted: what stands, and what is flat on the floor. cold: every fire is down to its coals, and no
 // flame is painted.
 export interface ThingPaint { on: Brush; lies: Brush; cold?: boolean | undefined }
@@ -50,8 +51,8 @@ export class ThingBrush {
   light(x: number, y: number, bright: number, reach: number): void { this.lamps.push({ x, y, bright, reach }); }
   // A fire, whose flame may be another's to draw.
   burns([x, y]: readonly [number, number], [bright, reach]: readonly [number, number],
-    fire: Lamp['fire'] & object): void {
-    this.lamps.push({ x, y, bright, reach, fire });
+    { steady, ...fire }: Lamp['fire'] & { steady?: boolean }): void {
+    this.lamps.push({ x, y, bright, reach, fire, ...steady && { steady } });
   }
   candle(x: number, y: number, on: number): void {
     this.round(x, y, 0.07, [206, 194, 164], on + 0.24);
