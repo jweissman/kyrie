@@ -22,28 +22,39 @@ ${grain}${inPlace}${sunLit}
 vec4 misted() {
   float far = gone(at.xy), k = gust(at.xy); vec3 p = vec3(at.xy - windy * far * .55, at.z - when.x * .07);
   float thick = noise(p * vec3(.42, .42, .6) + told.w) * .62 + noise(p * vec3(1.1, 1.1, 1.5) - told.w) * .3 + noise(p * 2.7) * .12;
-  float a = smoothstep(.4 + .1 * k, .74, thick) * smoothstep(1., .25, length(q)) * told.y * smoothstep(-.1, .5, at.z);
+  float a = smoothstep(.46 + .1 * k, .78, thick) * smoothstep(1., .25, length(q)) * told.y * smoothstep(-.1, .5, at.z);
   // In the air the light is softer than on the ground.
   float light = 0.; for (int i = 0; i < 5; i++) { light += dappled(at + vec3(.1, .34, 0.) * float(i - 2)) * .2; }
   vec3 c = skyInk * .34 + lampInk * lamp.w * (.035 + .5 * light * light);
   return vec4(c * a, a * .7);
 }
-// It starts as one sheet, parted by a stone at the lip; it breaks where the rock under it stands out, goes wide and
-// narrow, and is torn the more the faster it goes.
+// It goes over the lip as clear as glass, with the rock seen through it; then it comes apart in strings, each with its
+// own pace, which part round what stands out of the rock and go white there; and before the foot it is drops.
 vec4 pouring() {
-  float down = .5 - .5 * q.y, seed = told.w, run = pow(down, .72) * 5. - when.x * told.z;
-  float aside = (noise(vec3(down * 2.6, seed, 1.)) - .5) * .7 * down, x = q.x * 1.5 - aside + .1 * gust(at.xy) * down * down;
-  float broad = .84 + .62 * (noise(vec3(down * 3.4, seed, 5.)) - .5) + .3 * down * down;
-  float way = .3 + .9 * (noise(vec3(down * 2.1, seed, 7.)) - .5) * down;
-  float gap = .15 * smoothstep(.5, .12, down) + .26 * smoothstep(.5, .68, noise(vec3(down * 3.1, seed, 11.))) * smoothstep(.15, .4, down);
-  float wide = noise(vec3(x * 4. + seed, run * .55, told.z)), fine = noise(vec3(x * 16. + seed, run * 1.3, 3.)), lump = noise(vec3(x * 1.7, run * 1.5, seed + 4.));
-  float body = smoothstep(broad, broad - .2 - .25 * fine, abs(x)) * smoothstep(gap * .5, gap + .1 * step(.02, gap) + .001, abs(x - way));
-  float s = wide * .5 + fine * .42 + lump * .2;
-  float a = smoothstep(.32 + .1 * down + .2 * down * down, .72, s) * body;
-  float ledge = smoothstep(.07, 0., abs(down - .42 - .06 * sin(x * 4. + seed))) + smoothstep(.06, 0., abs(down - .7 - .05 * sin(x * 5. + seed * 2.)));
-  a = max(a, ledge * body * smoothstep(.35, .6, noise(vec3(x * 6., when.x * 2.2, seed))) * .8) * told.y * smoothstep(0., .03, down);
-  float light = dappled(at + vec3(0., .3, 0.));
-  vec3 c = vec3(.6, .74, .82) * (skyInk * .75 + lampInk * lamp.w * (.16 + .6 * light) * (.5 + .7 * s + .25 * ledge));
+  float down = .5 - .5 * q.y, seed = told.w, t = when.x, quick = pow(down, .62);
+  float aside = (noise(vec3(down * 2.1, seed, 1.)) - .5) * .6 * down, x = q.x * 1.5 - aside + .16 * gust(at.xy) * down * down;
+  // What stands out of the rock: each parts it from there on, less the further down.
+  float parted = 1., spray = 0.;
+  for (int i = 0; i < 4; i++) {
+    float n = float(i), top = .1 + .21 * n + .08 * (noise(vec3(n * 3.7, seed, 2.)) - .5), mid = 1.5 * (noise(vec3(n * 5.3, seed, 9.)) - .5), to = down - top;
+    float half_ = .17 * smoothstep(-.02, .05, to) * smoothstep(.55, .1, to) * (.6 + .4 * n * .5), off = abs(x - mid);
+    parted *= smoothstep(half_ * .55, half_ + .05, off + step(half_, .001));
+    spray = max(spray, smoothstep(.035, .0, abs(to + .012 - .1 * (off - .1))) * smoothstep(.34, .1, off));
+  }
+  float broad = .62 + .34 * quick + .3 * (noise(vec3(down * 4.1, seed, 5.)) - .5), body = smoothstep(broad, broad - .34, abs(x)) * parted;
+  float bend = x + .12 * (noise(vec3(x * 2.2, quick * 3. - t * .5, seed)) - .5);
+  float cords = noise(vec3(bend * 8. + seed, quick * 2.1 - t * told.z * .55, told.z)), threads = noise(vec3(bend * 27. + seed, quick * 4.2 - t * told.z * 1.15, 3.));
+  float lumps = noise(vec3(bend * 3.1, quick * 7. - t * told.z * 1.7, seed + 4.)), torn = smoothstep(.45, 1., down);
+  float s = cords * .5 + threads * .34 + lumps * .26;
+  float strings = smoothstep(.46 + .1 * torn, .7, s) * (.5 + .5 * smoothstep(.3, .65, threads));
+  float glass = .3 * smoothstep(.34, .02, down) * smoothstep(.0, .02, down);
+  // Drops, each in a little room of its own that falls.
+  vec2 g = vec2(bend * 17., quick * 15. - t * told.z * 3.4), cell = floor(g); float odd = fract(sin(dot(cell, vec2(12.99, 78.23)) + seed) * 43758.5);
+  float drop = smoothstep(.3, .08, length((g - cell - .5) * vec2(1., .45))) * step(.72, odd) * smoothstep(.4, .9, down) * smoothstep(1.25, .8, abs(x));
+  float a = max(max(strings * body * mix(.78, .5, torn), glass * body), max(spray * .5 * smoothstep(.35, .6, threads) * smoothstep(broad + .1, broad - .2, abs(x)), drop * .7));
+  a *= told.y * smoothstep(1., .9, down + .12 * (cords - .5));
+  float light = dappled(at + vec3(0., .3, 0.)), white = smoothstep(.02, .3, down) * (.35 + .8 * s) + .5 * spray + .4 * drop;
+  vec3 c = mix(vec3(.16, .25, .27), vec3(.66, .78, .84), clamp(white, 0., 1.)) * (skyInk * .8 + lampInk * lamp.w * (.1 + .32 * light));
   return vec4(c * a, a);
 }
 // About a stone that stands in a stream: a white edge where the water comes to it, and two lines going away below.

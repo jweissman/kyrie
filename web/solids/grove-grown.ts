@@ -26,9 +26,9 @@ export class GroveGrown {
       || look.kind === 'tuft' && noise(x * 0.55, y * 0.7, 20 + nth) < 0.08);
   }
   private grass(): void {
-    this.strewn(0, 4600, [-4, 15.4, 30, 17], { kind: 'tuft', size: [0.1, 0.24], hue: 0.5, free: 1 });
-    this.strewn(1, 1900, [-4, 7.4, 30, 7.8], { kind: 'tuft', size: [0.08, 0.17], hue: 0.62, free: 1 });
-    this.strewn(2, 1500, [-4, 1, 30, 6], { kind: 'tuft', size: [0.1, 0.22], hue: 0.9, free: 1.2 });
+    this.strewn(0, 7600, [-4, 15.4, 30, 17], { kind: 'tuft', size: [0.08, 0.2], hue: 0.56, free: 1 });
+    this.strewn(1, 3200, [-4, 7.4, 30, 7.8], { kind: 'tuft', size: [0.07, 0.15], hue: 0.68, free: 1 });
+    this.strewn(2, 2400, [-4, 1, 30, 6], { kind: 'tuft', size: [0.09, 0.19], hue: 0.9, free: 1.2 });
   }
   private ferns(): void {
     const { leaves, leaves: { chance: r } } = this;
@@ -51,10 +51,17 @@ export class GroveGrown {
     }
   }
   private loose(): void {
-    const { leaves } = this;
-    leaves.strewn(150, [-2, 19, 24, 9], { kind: 'petal', size: [0.045, 0.075], up: 0.035, hue: 0.12, free: 0 });
+    const { leaves, leaves: { chance: r } } = this;
+    leaves.strewn(90, [-2, 19, 24, 9], { kind: 'petal', size: [0.045, 0.075], up: 0.035, hue: 0.12, free: 0 });
     leaves.strewn(120, [-1, 18.5, 11, 8], { kind: 'leaf', size: [0.06, 0.12], up: 0.03, hue: 1, free: 0 });
     leaves.strewn(150, [-4, 18, 14, 11], { kind: 'petal', size: [0.05, 0.08], hue: 0.14, free: 2 });
+    // On the water (GroveWater.course), from the spring and down all three falls: free below nothing, and
+    // lower yet for its shadow.
+    for (let i = 0; i < 46; i++) {
+      const one = { kind: i % 6 ? 'petal' : 'leaf', at: [13, 9, i / 46], size: r.of(0.05, 0.085), turn: r.of(0, 6.28) } as const;
+      leaves.put({ ...one, hue: i % 6 ? r.of(0, 0.5) : 1, free: -1, shade: r.of(0.9, 1.2) });
+      leaves.put({ ...one, free: -2, shade: 0.01 });
+    }
   }
   // What closes it in on the side of the eye and at its ends: one in blossom, which the wind comes over first, and
   // dark ones.
@@ -100,7 +107,7 @@ export class GroveGrown {
     const air = new AirSheets(sun), { fall: x, water, terraces } = grove;
     for (const [y, top, foot, half, lean] of [[1, 10.2, 6.7, 0.42, 0.5], [7.2, 6.72, 3.26, 0.8, 0.6],
       [15.4, 3.34, water, 1, 0.6]] as const) {
-      for (const [side, wide, fast] of [[0, 1, 1.5], [0.08, 0.72, 1.9]] as const) { air.fall([x + side, y + side],
+      for (const [side, wide, fast] of [[0, 1, 1.5], [0.1, 0.8, 1.9]] as const) { air.fall([x + side, y + side],
         [top, foot], half * 1.5 * wide, [0.95, fast, lean]); }
     }
     for (const { runs, up } of terraces) {
@@ -109,9 +116,10 @@ export class GroveGrown {
     }
     for (const { pool: [a, b], up } of [...terraces].reverse()) {
       const much = up === 0 ? 1 : up < 5 ? 0.7 : 0.45;
-      for (const [dx, dy, z, long, wide, thick] of [[0, -1.8, 1, 2.8, 1.5, 0.5], [0.6, -1.2, 0.7, 2.6, 1.2, 0.5],
-        [-0.8, -0.2, 0.9, 3.4, 1.4, 0.4], [1.2, 0.8, 0.9, 3.8, 1.4, 0.3],
-        [-1.6, 1.8, 1, 4.4, 1.5, 0.22], [1, 3, 1.1, 5, 1.6, 0.16]] as const) {
+      // It stands at the foot of the fall and goes off along the sides, and the middle of the pool is clear.
+      for (const [dx, dy, z, long, wide, thick] of [[0, -1.9, 0.9, 2.4, 1.1, 0.42], [0.8, -1.7, 1.2, 2.2, 1, 0.34],
+        [-3.2, -0.6, 0.9, 2.4, 1.2, 0.08], [3.4, 0.4, 0.9, 2.6, 1.2, 0.07], [-3.6, 2.2, 1, 3.4, 1.4, 0.07],
+        [2.4, 3.8, 1.1, 4.4, 1.5, 0.08]] as const) {
         if (up > 5 && dy < -1) { continue; }
         air.mist([a + dx, b + dy, up + z], [long * (0.6 + 0.4 * much), wide], thick * much);
       }

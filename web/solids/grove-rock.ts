@@ -14,21 +14,25 @@ export class GroveRock {
   this.fallen(); }
   private faces(): void {
     const { rock } = this, { fall, hollow: { from, to } } = grove;
-    for (const across of [[-11, 1.4], [2.6, from], [to, 33]] as const) { rock.crag({ across, high: [-0.5, 3.02],
-      row: 15.2 }); }
-    for (const across of [[-11, 4.4], [6.6, 18.4], [19.6, 33]] as const) { rock.crag({ across, high: [3, 6.42],
-      row: 7.1, cleft: fall, whole: true }); }
+    for (const across of [[-11, 1], [3, from], [to, 33]] as const) {
+      rock.crag({ across, high: [-0.5, 3.02], row: 15.2, gaps: [1, 3] });
+    }
+    for (const across of [[-11, 4], [7, 18], [20, 33]] as const) {
+      rock.crag({ across, high: [3, 6.42], row: 7.1, cleft: fall, whole: true, gaps: [4, 7, 18, 20] });
+    }
     rock.crag({ across: [-11, 33], high: [6.4, 17], row: 0.9, cleft: fall, whole: true });
   }
   // Under the edge of the middle terrace: a low dark way behind the water, with its roof on two pillars of the rock.
   private hollow(): void {
-    const { rock, of, of: { chance: r } } = this, { hollow: { from, to, back, over } } = grove;
+    const { rock, of, of: { chance: r } } = this, { hollow: { from, to, back, over, thick } } = grove;
     rock.crag({ across: [from - 5, 17], high: [-0.4, over + 0.2], row: back + 0.2 });
-    for (const [a, b, c, d] of [[from, to, 13.1, 15.3], [from, 16.8, 10.7, 13.1]] as const) {
-      of.piece({ at: [(a + b) / 2, (c + d) / 2, over + 0.26], half: [(b - a) / 2, (d - c) / 2, 0.26], stuff: 'rock', round: 0 });
+    for (const [a, b, c, d] of [[from, to, 13.1, 14.95], [from, 16.8, 10.7, 13.1]] as const) {
+      of.piece({ at: [(a + b) / 2, (c + d) / 2, over + thick / 2],
+        half: [(b - a) / 2, (d - c) / 2, thick / 2], stuff: 'rock', round: 0, shade: 0.3 });
     }
     for (let x = from - 0.2; x < to + 0.4; x += r.of(0.7, 1.15)) {
-      rock.block([x, 15.05, over + 0.22 + r.of(-0.08, 0.1)], [r.of(0.5, 0.75), 0.42, r.of(0.3, 0.46)]);
+      rock.block([x, 15 + r.of(-0.08, 0.1), over + 0.5 + r.of(-0.2, 0.12)], [r.of(0.5, 0.8), 0.42, r.of(0.36, 0.62)],
+        0.08);
     }
     for (const [x, wide] of [[8, 0.75], [10.3, 0.42], [16.1, 0.5], [18.9, 0.7]] as const) {
       rock.block([x, 14.7, 1.1], [wide, 0.5, 1.75], 0.05);
@@ -46,8 +50,9 @@ export class GroveRock {
     const { of } = this;
     const { hollow: { from, to, back }, rise } = grove;
     // And as it is seen where it is opened about whoever is in it.
-    for (const [t, h, z] of [[5, 5.5, -0.04], [-3, 10.1, 3.3]] as const) {
-      of.hung({ many: [44, Math.ceil(h * 2)], at: GroveRock.slope.bind(undefined, [-11, t, 44, h], [z, z]), out: [0, 0, 1], stuff: 'rock', shade: 0.8 });
+    for (const [t, h, z, shade] of [[5, 7, -0.06, 0.16], [-3, 10.1, 3.3, 0.5]] as const) {
+      of.hung({ many: [44, Math.ceil(h * 2)], at: GroveRock.slope.bind(undefined, [-11, t, 44, h], [z, z]),
+        out: [0, 0, 1], stuff: 'rock', shade });
     }
     of.bodies.push(new SquaredBody([11, -2.4, 12], [18, 2.6, 6], Ways.plain), new SquaredBody([11, 2.6, 1.2],
       [18, 4.2, 1.9], Ways.plain));
@@ -63,30 +68,43 @@ export class GroveRock {
   // Flat, or going down to the south from one height to another.
   private static slope(this: void, [x, y, w, h]: readonly [number, number, number, number], [top, foot]: U, a: number,
     b: number): V { return [x + w * a, y + h * b, top + (foot - top) * b]; }
-  // Broad steps of stone on the west; and on the east, out of the hollow and up, narrow ones, the last of logs.
+  // Broad steps of stone on the west; and on the east, out of the hollow and up, narrow ones, the last of logs. They
+  // are cut into the slope: nothing of it stands out past the wall beside them.
   private stairs(): void {
-    const { of, rock, of: { chance: r } } = this, { stairs, rise } = grove;
+    const { of, of: { chance: r } } = this, { stairs, rise } = grove;
     for (const [i, { at: [x, y, w, h], foot }] of stairs.entries()) {
       const many = 14, deep = h / many, log = i === 3;
       for (let k = 0; k < many; k++) {
-        const high = foot + rise * (many - k) / many, at: V = [x + w / 2 + r.of(-0.05, 0.05),
+        const high = foot + rise * (many - k) / many, at: V = [x + w / 2 + r.of(-0.02, 0.02),
           y + deep * (k + 0.5) + 0.02, high - 0.2];
         if (log) {
-          of.beam([x + 0.1, at[1], high - 0.09], [x + w - 0.1, at[1], high - 0.09], [0.24, 0.2], { stuff: 'wood', round: 0.07, whole: true });
+          of.beam([x - 0.08, at[1], high - 0.09], [x + w + 0.08, at[1], high - 0.09], [0.24, 0.2], { stuff: 'wood',
+            round: 0.07, whole: true });
         } else {
-          of.piece({ at, half: [w / 2 - 0.02 - r.of(0, 0.08), deep / 2 + 0.06, 0.2], stuff: 'paving', round: 0.05, rough: 0.03, fine: 0.7,
-            shade: r.of(0.7, 1), whole: true });
+          of.piece({ at, half: [w / 2 + 0.06, deep / 2 + 0.06, 0.2], stuff: 'paving', round: 0.05, rough: 0.03,
+            fine: 1.1, shade: r.of(0.78, 1.02), whole: true });
         }
       }
-      // The earth that it is laid on.
-      of.hung({ many: [6, 20], at: GroveRock.slope.bind(undefined, [x, y + 0.1, w, h], [foot + rise - 0.28, foot - 0.28]), out: [0, 0.6, 0.8], stuff: 'rock', shade: 0.5 });
-      // What it goes up between.
-      for (const s of [0, 1]) {
-        of.piece({ at: [x + w * s + (s ? 0.12 : -0.12), y + h / 2, foot + rise / 2 - 0.3], half: [0.14, h / 2, rise / 2], stuff: 'rock', round: 0 });
-      }
-      for (let k = 0; k < 4; k++) {
-        const s = k % 2, t = 0.25 + 0.5 * Math.floor(k / 2);
-        rock.block([x + w * s + (s ? 0.3 : -0.3), y + h * t, foot + rise * (1 - t) + 0.05], [0.36, 0.55, 0.42]);
+      // The earth that it is laid on, close under it.
+      of.hung({ many: [4, 14], at: GroveRock.slope.bind(undefined, [x - 0.06, y + 0.1, w + 0.12, h],
+        [foot + rise - (log ? 0.16 : 0.28), foot - (log ? 0.16 : 0.28)]), out: [0, 0.6, 0.8], stuff: log ? 'grass' : 'rock',
+      shade: log ? 0.8 : 0.6, whole: true });
+      this.cheeks([x, y, w, h], foot);
+    }
+  }
+  // What a stair goes up between: as far as it is cut in, the side of the cut, which ends under the turf; and past the
+  // wall's line, where it stands free, a low kerb that goes down with it.
+  private cheeks([x, y, w, h]: readonly [number, number, number, number], foot: number): void {
+    const { of, of: { chance: r } } = this, { rise, terraces } = grove, top = foot + rise;
+    const end = Math.min(y + h, terraces.find(t => t.up === top)!.lip - 0.25), many = Math.round((y + h - end) / 0.62);
+    for (const side of [0, 1]) {
+      const at = x + w * side + (side ? 0.13 : -0.13);
+      of.piece({ at: [at, (y + end) / 2, foot + rise / 2 - 0.1], half: [0.1, (end - y) / 2, rise / 2 - 0.02],
+        stuff: 'rock', round: 0, whole: true });
+      for (let k = 0; k < many; k++) {
+        const row = end + (y + h - end) * (k + 0.5) / many, high = foot + rise * (y + h - row) / h + 0.24;
+        of.piece({ at: [at + r.of(-0.02, 0.02), row, high / 2 - 0.1], half: [0.17, 0.3, high / 2 + 0.02],
+          stuff: 'paving', round: 0.06, rough: 0.03, fine: 2, shade: r.of(0.72, 0.95), whole: true });
       }
     }
   }
@@ -116,7 +134,8 @@ export class GroveRock {
   private fallen(): void {
     for (const [x, y, z, size] of [[9, 20.3, 0.1, 0.4], [18.6, 17.6, 0.3, 0.8], [7.6, 15.9, 0.3, 0.7],
       [20.6, 19.2, 0.2, 0.55], [19.9, 25.6, 0.1, 0.42],
-      [17.4, 25.9, 0.05, 0.36], [9.9, 8, 3.6, 0.6], [16, 7.9, 3.7, 0.7], [20.6, 8, 3.7, 0.8], [0.2, 8.2, 3.7, 0.8],
+      [17.4, 25.9, 0.05, 0.36], [9.9, 8, 3.6, 0.6], [11.3, 7.6, 3.5, 0.42], [14.6, 7.7, 3.5, 0.5], [8.3, 7.5, 3.5,
+        0.34], [16, 7.9, 3.7, 0.7], [20.6, 8, 3.7, 0.8], [0.2, 8.2, 3.7, 0.8],
         [9.6, 1.6, 7.1, 0.9],
       [16.6, 1.5, 7.2, 1], [0.6, 1.8, 7.2, 1.1], [21, 2, 7.1, 0.9]] as const) {
       this.rock.block([x, y, z], [size, size * 0.8, size * 0.75], 0.1);

@@ -9,6 +9,7 @@ import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
 import { lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
+import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
 interface Kept { scene: SolidScene; lit: SolidLit; by: Programs }
@@ -28,6 +29,8 @@ export class SolidPainter {
   private airy?: AiryPainter;
   private readonly programs: Partial<Record<'lamp' | 'sun', Programs>> = {};
   private last?: { kept: Kept; told: Told };
+  private static readonly none = Array<number>(12).fill(-99);
+  private readonly notes = new StoneNotes();
   private glass?: Glass;
   private full?: Glass;
   constructor(private readonly card: GlCard) {}
@@ -41,15 +44,21 @@ export class SolidPainter {
       if (!file.ok) { return; }
       const light = new Uint8Array(await file.arrayBuffer());
       const place = SolidPlaces.of(name)!, made = this.programs[place.day ? 'sun' : 'lamp'] ??= this.made(!!place.day);
+      const net = place.day ? await this.netted() : undefined;
       await wait();
       const [w, h, d] = SoftLight.size(place);
       if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
       if (place.airy) { this.airy ??= new AiryPainter(this.card); }
       while (Object.values(made).some(p => !p.ready) || this.airy?.ready === false) { await wait(); }
       if (place.airy) { this.airy!.ahead(place.airy); }
-      this.kept.set(name, { scene: new SolidScene(this.card, place, light, made.lamp),
+      this.kept.set(name, { scene: new SolidScene(this.card, place, light, { lamp: made.lamp, net }),
         by: made, lit: new SolidLit(place, told.at, light) });
     } catch (e) { console.error('The place is not drawn in solids', e); }
+  }
+  // The net of light, as the site's build made it; without that there is none on any bed.
+  private async netted(): Promise<WebGLTexture | undefined> {
+    const file = await fetch('made/net.webp');
+    return file.ok ? this.card.tile(await createImageBitmap(await file.blob())) : undefined;
   }
   private made(day: boolean): Programs {
     const { card: { gl } } = this;
@@ -69,13 +78,15 @@ export class SolidPainter {
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
     const [far, open] = ArenaWell.through(well, up), { lamp, bright, lo, hi } = place;
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
+    const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
     const told: Told = { eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
       when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
-        falls: place.falls ?? [0, 0, 0, 0] } };
+        falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
+        pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     const wet = Number.isFinite(place.edge);
@@ -125,7 +136,8 @@ export class SolidPainter {
       my + (b + (y - 1.15 * up) * scale - my) * k] as const;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wide, tall);
     gl.depthFunc(gl.ALWAYS);
-    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day ? 0 : 0.55] },
+    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day ? 0 : 0.55], crisp: [day ? 0.55 : 0, 0, 0,
+      0] },
       { shown: [gl.TEXTURE_2D, shown] });
     gl.bindVertexArray(null);
     gl.drawArrays(gl.TRIANGLES, 0, 3);

@@ -5,8 +5,8 @@ import { Ways } from './solid-ways';
 import type { Solids } from './solids';
 
 // Where a face of living rock is: from the west to the east, from its foot to its top, and at which row; cleft: where
-// water has cut it back.
-export interface Crag { across: U; high: U; row: number; cleft?: number; whole?: boolean }
+// water has cut it back; gaps: where something is cut through it, by which it stands out no further than its own row.
+export interface Crag { across: U; high: U; row: number; cleft?: number; whole?: boolean; gaps?: readonly number[] }
 
 // Living rock, and what has broken off it.
 export class Boulders {
@@ -37,7 +37,7 @@ export class Boulders {
     of.bodies.push(new SquaredBody([(a + b) / 2, row - 0.9, (foot + top) / 2], [(b - a) / 2, 0.6, (top - foot) / 2],
       Ways.plain));
   }
-  private static face(this: void, { across: [from, to], high: [foot, top], row, cleft }: Crag, a: number,
+  private static face(this: void, { across: [from, to], high: [foot, top], row, cleft, gaps = [] }: Crag, a: number,
     b: number): V {
     const { noise } = SolidChance, x = from + (to - from) * a, z = top - (top - foot) * b;
     const bed = (z + 0.9 * noise(x * 0.16, 4, 1) + 0.03 * x) / 1.15, part = bed - Math.floor(bed),
@@ -49,6 +49,8 @@ export class Boulders {
     const cut = cleft === undefined ? 0 : -0.5 * Math.max(0, 1 - ((x - cleft) / 1.8) ** 2);
     // It is fixed where the ground over it ends, and freer under that.
     const free = Math.min(1, 0.25 + (top - z) * 0.9);
-    return [x, row + (step + rim + lump + split) * free + fine + cut, z];
+    const by = gaps.reduce((n, gap) => Math.min(n, Math.abs(x - gap) / 1.5), 1), out = (step + rim + lump + split)
+      * free;
+    return [x, row + Math.min(out, out * by * by - 0.1 * (1 - by)) + fine * by + cut, z];
   }
 }

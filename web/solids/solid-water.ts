@@ -43,7 +43,7 @@ out vec2 on; void main() {
   on = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2.; gl_Position = vec4(on * 2. - 1., 0, 1);
 }`;
 export const laid = `#version 300 es
-precision highp float; in vec2 on; out vec4 colour; uniform sampler2D shown; uniform vec4 halo, well; ${wells}
+precision highp float; in vec2 on; out vec4 colour; uniform sampler2D shown; uniform vec4 halo, well, crisp; ${wells}
 void main() {
   vec4 all = texture(shown, on); float low = left(well, vec3(.5, 9., 0.), gl_FragCoord.xy), high = left(well, vec3(9., 9., 0.), gl_FragCoord.xy);
   // What is half open was asked point by point, and is made one again here.
@@ -51,9 +51,16 @@ void main() {
     vec2 one = 1. / vec2(textureSize(shown, 0)); vec3 sum = vec3(0.);
     for (int i = 0; i < 9; i++) { sum += textureLod(shown, on + one * (vec2(i % 3, i / 3) - 1.), 0.).rgb; }
     all.rgb = mix(all.rgb, sum / 9., smoothstep(0., .1, min(low, 1. - high)));
-  } float d = length(gl_FragCoord.xy - halo.xy) / halo.z;
+  }
+  float d = length(gl_FragCoord.xy - halo.xy) / halo.z;
   vec3 c = all.rgb + vec3(1., .5, .18) * halo.w * (.5 * exp(-d * d * 9.) + .06 * exp(-d * 2.6));
   c = pow(1. - exp(-c * 2.3), vec3(1. / 2.2));
+  // By day, each point a little further from those about it than it was: an edge is seen as one.
+  if (crisp.x > 0.) {
+    vec2 one = 1. / vec2(textureSize(shown, 0)); vec3 near = vec3(0.);
+    for (int i = 0; i < 4; i++) { near += min(textureLod(shown, on + one * (i < 2 ? vec2(float(i * 2 - 1), 0.) : vec2(0., float(i * 2 - 5))), 0.).rgb, 4.); }
+    near = pow(1. - exp(-near * .25 * 2.3), vec3(1. / 2.2)); c += clamp((c - near) * crisp.x, -.12, .12);
+  }
   c += (fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5) / 255.;
   colour = vec4(c, 1); gl_FragDepth = (all.a > .86 ? .95 : all.a) * .5 + .5;
 }`;

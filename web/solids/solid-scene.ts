@@ -6,7 +6,7 @@ import type { SolidProgram } from './solid-program';
 import type { SolidPlace, U, V } from './solid-types';
 import { Ways } from './solid-ways';
 
-type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain' | 'spots', readonly [number, WebGLTexture]>>;
+type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain' | 'spots' | 'tile', readonly [number, WebGLTexture]>>;
 
 // All of one place of solids that the card keeps, since nothing of it moves: its faces; its water; its light about
 // corners; and how far off the first thing is that the lamp sees, every way about it.
@@ -16,7 +16,8 @@ export class SolidScene {
   readonly pictures: Pictures;
   private readonly faces: WebGLVertexArrayObject;
   private readonly water: WebGLVertexArrayObject;
-  constructor(private readonly card: GlCard, readonly place: SolidPlace, light: Uint8Array, lamp: SolidProgram) {
+  constructor(private readonly card: GlCard, readonly place: SolidPlace, light: Uint8Array,
+    { lamp, net }: { lamp: SolidProgram; net?: WebGLTexture }) {
     const { gl } = card, { solids, lo, hi, water: z, edge } = place, size = SoftLight.size(place);
     this.faces = this.kept(solids.floats, [3, 3, 3, 4], solids.order);
     const [a, b, c, d] = [lo[0] - 2, edge - 0.35, hi[0] + 2, edge + 10];
@@ -26,7 +27,7 @@ export class SolidScene {
     this.pictures = { open: [gl.TEXTURE_3D, this.box(light.subarray(0, whole), size, [gl.RGBA8, gl.RGBA])],
       back: [gl.TEXTURE_3D, this.box(light.subarray(whole), size, [gl.RG8, gl.RG])],
       grain: [gl.TEXTURE_3D, this.box(SolidGrain.made(), cube, [gl.R8, gl.RED], true)],
-      spots: [gl.TEXTURE_2D, this.spots()],
+      spots: [gl.TEXTURE_2D, this.spots()], tile: [gl.TEXTURE_2D, net ?? this.card.tile(document.createElement('canvas'))],
       dark: place.day ? [gl.TEXTURE_2D, this.sunned(lamp)] : [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     this.back();

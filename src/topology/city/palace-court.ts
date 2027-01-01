@@ -9,11 +9,13 @@ export class PalaceCourt {
   // Where the first square of the solids is in it.
   private static readonly at = [4, 1] as const;
   private static readonly floors: Readonly<Record<string, WardFloor>> = {
-    'palace-court': { floor: 0, name: 'The Basin Court', asks: 'North, the old fortress; south, his front door.',
+    'palace-court': { floor: 0,
+      own: { thing: 'the basin', who: 'a halberdier in a tabard' }, name: 'The Basin Court', asks: 'North, the old fortress; south, his front door.',
       start: [13, 8], theme: 'palace', stands: [{ id: 'north_door', at: [10.2, 7.4], facing: 1 },
         { id: 'by_the_basin', at: [16, 10.4], facing: 2 }, { id: 'south_gate', at: [10, 12.4], facing: 3 },
         { id: 'stair_foot', at: [22.8, 9], facing: 2 }] },
-    'palace-court-terrace': { floor: 1, name: 'The long terrace', asks: 'Over the door, and level with the eaves.',
+    'palace-court-terrace': { floor: 1,
+      own: { thing: 'the parapet over the Concourse', who: 'Prince Lothar' }, name: 'The long terrace', asks: 'Over the door, and level with the eaves.',
       start: [13, 4.6], theme: 'palace', stands: [{ id: 'over_the_door', at: [13, 5.3], facing: 1 }] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;

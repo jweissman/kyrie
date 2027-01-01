@@ -15,7 +15,8 @@ export class SolidProgram {
     const more = this.gl.getExtension('KHR_parallel_shader_compile');
     if (more && !(this.gl.getProgramParameter(this.made, more.COMPLETION_STATUS_KHR) as boolean)) { return false; }
     if (!(this.gl.getProgramParameter(this.made, this.gl.LINK_STATUS) as boolean)) {
-      throw new Error(`The card has not made a program: ${this.gl.getProgramInfoLog(this.made)}`);
+      const told = (this.gl.getAttachedShaders(this.made) ?? []).map(s => this.gl.getShaderInfoLog(s)).join(' ');
+      throw new Error(`The card has not made a program: ${this.gl.getProgramInfoLog(this.made)} ${told}`);
     }
     return true;
   }

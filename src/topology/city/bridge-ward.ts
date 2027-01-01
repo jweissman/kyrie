@@ -15,17 +15,22 @@ interface Floor { floor: number; name: string; asks: string; start: Point }
 export class BridgeWard {
   private static readonly size: Point = [64, 64];
   private static readonly floors: Readonly<Record<string, Floor>> = {
-    'ward-street': { floor: 0, name: 'The street', asks: 'Two streets and a market, under three others.',
+    'ward-street': { floor: 0,
+      own: { thing: 'a ladder', who: 'the poster-paster asleep under it' }, name: 'The street', asks: 'Two streets and a market, under three others.',
       start: [33, 43] },
-    'ward-canal': { floor: -1, name: 'The quays',
+    'ward-canal': { floor: -1,
+      own: { thing: 'three piles of coin by a stool', who: 'the beggar who counts them' }, name: 'The quays',
       asks: 'A narrow quay on either hand of deep water, and arches over it.',
       start: [37, 30] },
-    'ward-walk': { floor: 1, name: 'The raised walk', asks: 'A walk over the street, from house to house.',
+    'ward-walk': { floor: 1,
+      own: { thing: 'a pawnbroker\'s sign', who: 'the pawnbroker' }, name: 'The raised walk', asks: 'A walk over the street, from house to house.',
       start: [46, 35] },
-    'ward-high': { floor: 2, name: 'The high street', asks: 'A street of bridges: what falls from it falls far.',
+    'ward-high': { floor: 2,
+      own: { thing: 'the abacus', who: 'Master Isidore Mauger' }, name: 'The high street', asks: 'A street of bridges: what falls from it falls far.',
      
       start: [33, 15] },
-    'ward-roofs': { floor: 3, name: 'The roofs', asks: 'One way from roof to roof, and the city below it.',
+    'ward-roofs': { floor: 3,
+      own: { thing: 'the bell-ropes', who: 'Brother Ambros' }, name: 'The roofs', asks: 'One way from roof to roof, and the city below it.',
       start: [33, 4.5] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static readonly kindsBy: ReadonlyMap<number, string> =
