@@ -126,6 +126,7 @@ export class HallFight {
   }
   // Struck by one who was thrown, or by the wall they were thrown at.
   private knocked(on: Body, by: string, { way, rest }: { way: Place; rest: number }): void {
+    if (!HallRules.up(on.fighter) || !HallRules.up(this.player.fighter)) { return; }
     this.rules.does(this.player.fighter, HallThrown.harm(rest), on.fighter.id, `${this.tick}:${by}`);
     this.told({ with: 'thrown', way, ...by !== on.fighter.id && { back: rest } });
   }
