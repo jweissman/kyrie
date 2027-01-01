@@ -5,7 +5,7 @@ import { ArenaBook } from '../scripts/arenas/arena-book';
 // The one way out of the hall (DR-702, OR-14201), and the arches over it: nothing of them is painted but the arches
 // themselves, small.
 describe('the long arcade', () => {
-  const { plan, comes } = ArenaBook.all.laid('hall-of-the-tree', 'one'), [ox, oy] = plan.from;
+  const { plan } = ArenaBook.all.laid('hall-of-the-tree', 'one'), [ox, oy] = plan.from;
   // A place on the road, so far from the wall of the hall.
   const road = (down: number, aside = 0): Point => [ox + 148 + aside, oy + 97 + down];
   const over = Overhead.of(plan).filter(o => o.piece);
@@ -20,7 +20,6 @@ describe('the long arcade', () => {
       const reach = new Reach(grid, across), far = reach.from([ox + 148, oy + 9]);
       for (const down of [0, 10, 39.5, 70, 90]) { expect(far[reach.point(road(down))]).toBeGreaterThan(0); }
     }
-    expect(comes?.map(c => c.wakes)).toEqual(['cleric']);
   });
   it('has a walk over its gate from tower to tower, with a wall about it that stops a step and lets a bolt over', () => {
     const { plan: over, spawns } = ArenaBook.all.laid('over-the-gate', 'one'), grid = PlanStops.of(over), { fine } = grid;

@@ -31,12 +31,23 @@ export class ArenaPerson {
     return been;
   }
   // What they have been given to carry, by what it is called: theirs still, or given where it was to go. Nothing is
-  // lost by falling.
+  // lost by falling but a flame.
   private readonly bag = new Map<string, 'carried' | 'given'>();
   carries(id: string): boolean { return this.bag.get(id) === 'carried'; }
   had(id: string): boolean { return this.bag.has(id); }
-  did({ id, does }: Errand): boolean { return does === 'takes' ? this.had(id) : this.bag.get(id) === 'given'; }
-  does({ id, does }: Errand): void { this.bag.set(id, does === 'takes' ? 'carried' : 'given'); }
+  gave(id: string): boolean { return this.bag.get(id) === 'given'; }
+  did({ id, does }: Errand): boolean { return does === 'takes' ? this.had(id) : this.gave(id); }
+  does(errand: Errand): void {
+    const { id, does, wakes } = errand;
+    this.bag.set(id, does === 'takes' ? 'carried' : 'given');
+    if (errand.within) { this.flame = errand; } else if (this.flame?.id === id) { this.flame = undefined; }
+    if (wakes) { this.woken.add(wakes); }
+  }
+  // The flame that is in their hand, by where it was taken; and that gone out, with nothing given for it.
+  flame?: Errand | undefined;
+  out(): void { if (this.flame) { this.bag.delete(this.flame.id); this.flame = undefined; } }
+  // The callings whose crystals have woken at something they did, whether or not those can be played yet.
+  readonly woken = new Set<string>();
   whole(): void { this.left = this.figures.hp; }
   hurt(harm: number): void { this.left = Math.max(0, this.left - harm); }
 }

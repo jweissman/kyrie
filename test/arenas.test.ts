@@ -72,7 +72,7 @@ describe('the ways of the arenas', () => {
 });
 describe('the hall of the tree', () => {
   const laid = ArenaBook.all.laid('hall-of-the-tree', 'one'), { plan } = laid, sheet = ArenaSheets.sheet(laid);
-  const { crystals = [], water = [], comes = [], start, wide, fine, from: [ox, oy] = [0, 0] } = sheet;
+  const { crystals = [], water = [], start, wide, fine, from: [ox, oy] = [0, 0] } = sheet;
   const stopped = Runs.laid(sheet.step, wide * sheet.tall * fine ** 2);
   const at = ([x, y]: Point): number => stopped[Math.floor(y * fine) * wide * fine + Math.floor(x * fine)]!;
   it('has a stone for each class about where one starts, solid, and with room to stand before it', () => {
@@ -113,15 +113,15 @@ describe('the hall of the tree', () => {
     }
   });
   // One ground, and no page between: the altar is walked to from the star.
-  it('has a chapel behind the throne by a low door, whose altar wakes the cleric and lights a lamp', () => {
-    const grid = PlanStops.of(LooseThings.apart(plan).floor), to = comes.map(c => c.at);
+  it('has a chapel behind the throne by a low door, with a vestry at its side, and the hall is not moved by it', () => {
+    const grid = PlanStops.of(LooseThings.apart(plan).floor);
+    // Before the altar, and in the vestry: one comes to either, and nobody twice as broad does.
+    const [left, top] = plan.rooms.find(r => r.id === 'chapel')!.at, to = [[4.5, 3.4], [12, 2]] as const;
     const come = [1, 2].map(across => {
-      const reach = new Reach(grid, across);
-      return reach.from(start.at)[reach.point(to[0]!)]! > 0;
+      const reach = new Reach(grid, across), far = reach.from(start.at);
+      return to.map(([x, y]) => far[reach.point([left + x, top + y])]! > 0);
     });
-    expect(comes.map(c => [c.name, c.wakes, c.fire?.name]))
-      .toEqual([['chapel/highaltar', 'cleric', 'chapel/highaltar/lamp']]);
-    expect(come).toEqual([true, false]);
+    expect(come).toEqual([[true, true], [false, false]]);
     expect(PlanGlass.of(plan).map(w => [w.room, w.side, w.openings.length])).toEqual([['chapel', 3, 3]]);
   });
   it('is the hall that it was before that was built on to it, to the last point of its stone', () => {

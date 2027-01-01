@@ -236,8 +236,10 @@ export class ArenaView {
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: [...floor.tiles, ...open.tiles, ...below.laid()], over: above.tiles,
       things: [...who, ...standing.loose(size), ...standing.crystals(size), ...standing.letters(size),
+        ...standing.flame(),
         ...birds.filter(b => b.up <= high)]
         .sort((a, b) => a.at[1] - b.at[1]), aloft: birds.filter(b => b.up > high),
+      marks: play.flames.marks(play.bearing),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };
   }

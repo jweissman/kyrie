@@ -32,8 +32,9 @@ export class ArenaTellings {
       rats: this.rats[kind] ?? 0, wakes: this.wakes, held: this.held(sheet),
       spawns: kind === this.wakes.arena ? [...told, ...this.throne(pointed)] : told };
   }
-  // The pictures of a letter and of a dove, which any arena may have.
+  // The pictures of a letter, of a flame in a hand and of a dove, which any arena may have.
   static readonly letter = 'letter.webp';
+  static readonly flame = 'flame.webp';
   static readonly dove = 'dove.webp';
   static pictured({ size, unit, foot, turns }: Strip, file = this.letter): object {
     return { file, size, unit, foot, turns };

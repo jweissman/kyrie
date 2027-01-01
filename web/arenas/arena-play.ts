@@ -4,6 +4,7 @@ import { ArenaBirds, type Bird } from './arena-birds';
 import { ArenaBlows, type Figures } from './arena-blows';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
+import { ArenaFlames } from './arena-flames';
 import { ArenaGround } from './arena-ground';
 import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
@@ -32,6 +33,7 @@ export class ArenaPlay {
   private readonly ground: ArenaGround;
   private readonly draws: ArenaDraws;
   private readonly been: ArenaBeen;
+  readonly flames: ArenaFlames;
   private spare = 0;
   private stood = 0;
   private ticks = 0;
@@ -46,6 +48,7 @@ export class ArenaPlay {
     this.ground = new ArenaGround(arena);
     this.ways = new ArenaLeads(arena, person.had.bind(person));
     this.been = new ArenaBeen(arena, person.been(arena.kind));
+    this.flames = new ArenaFlames(arena, person);
     this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
     this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,
       { many: rat ? arena.rats ?? 0 : 0, from: arena.start.at });
@@ -94,6 +97,7 @@ export class ArenaPlay {
     this.ticks++;
     if (this.lain) { this.lies(); } else { walk.tick(); }
     this.been.at(walk.at);
+    this.flames.at(walk.at);
     this.loose.shoved(walk.at, walk.heads);
     this.stood = walk.pace > 0.05 ? 0 : this.stood + 1;
     if (!this.lain) { this.leads ??= this.ways.at(walk.at, this.stood > 2); }

@@ -1743,6 +1743,13 @@ Feature: Dungeons and sites
     Test: is gone through by naming a far place alone, round its bookcases and tables
     Test: moves nothing of the hall that it is built on to
 
+  Scenario: The lamp in the king's chapel is lit by hand, with a light carried to it from the candle by the door
+    Spec: test/kings-chapel.test.ts
+    In: the lamp in the king's chapel
+    Test: is lit with a light from the candle by the door, and wakes the cleric's crystal
+    Test: is not lit by whoever walks off with the light: it goes out, and the candle is there to take it from again
+    Test: is nothing to the letter on the altar, which is taken with the lamp out and leaves a light as it was
+
   Scenario: Birds asleep in the forecourt shift for one who walks by, and go up over the arches before one who runs
     Spec: test/arena-birds.test.ts
     In: the birds of an arena

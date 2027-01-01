@@ -12,7 +12,8 @@ export class ArenaStrips {
     Pick<ArenaPlay, 'arena'>,
     private readonly painter: ArenaPainter,
     private readonly wake: () => void) {
-    const letters = errands.some(e => e.does === 'takes') ? ['letter'] : [];
+    const takes = errands.filter(e => e.does === 'takes');
+    const letters = [...takes.some(e => !e.within) ? ['letter'] : [], ...takes.some(e => e.within) ? ['flame'] : []];
     const birds = roosts.length ? ['dove'] : [];
     const used = [...new Set([...letters, ...birds, ...loose.map(l => l.kind), ...crystals.map(c => `gem-${c.cut}`)])]
       .flatMap(k => kinds[k] ? [kinds[k]] : []);

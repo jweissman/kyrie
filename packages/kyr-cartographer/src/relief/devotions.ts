@@ -5,11 +5,12 @@ import { ThingBrush, type Placed } from './thing-brush';
 
 const stone: Colour = [150, 142, 128], pale: Colour = [188, 180, 164], linen: Colour = [206, 198, 180];
 const oak: Colour = [132, 84, 50], dark: Colour = [92, 60, 40], wine: Colour = [138, 42, 48];
-const brass: Colour = [168, 124, 58], soot: Colour = [44, 38, 36];
+const brass: Colour = [168, 124, 58], soot: Colour = [44, 38, 36], wax: Colour = [214, 202, 172];
+const flame: Colour = [255, 196, 112], heart: Colour = [255, 236, 190], iron: Colour = [88, 84, 82];
 
 // What one prays before, what one kneels at, and the stone over somebody who lies under the floor.
 export class Devotions extends Solid {
-  private static readonly pieces = ['highaltar', 'kneeler', 'graveslab'] as const;
+  private static readonly pieces = ['highaltar', 'kneeler', 'graveslab', 'candlestand', 'oillamp', 'litlamp'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
     const piece = this.pieces.find(p => p === kind);
     if (!piece) { return false; }
@@ -18,7 +19,7 @@ export class Devotions extends Solid {
     of.finish();
     return true;
   }
-  // A table of stone on a step, a cloth let down over its face, and on it a lamp with a broad bowl that has gone out.
+  // A table of stone on a step, a cloth let down over its face, and a candlestick at either end with nothing lit in it.
   private highaltar(): void {
     const { box: [, , w, h] } = this.it, long = w * 100 - 20, deep = h * 100 - 20;
     this.block(stone, 0, 0, 0, long, deep, 9);
@@ -27,8 +28,36 @@ export class Devotions extends Solid {
     this.block(linen, 0, -deep * 0.1, 50, long * 0.5, deep * 0.69, 1.5);
     this.block(linen, 0, deep * 0.25, 20, long * 0.5, 2, 31);
     for (const x of [-0.2, 0.2]) { this.block(wine, long * x, deep * 0.263, 20, 5, 1, 31); }
-    this.turn(brass, 0, -deep * 0.1, 51, 15, 54, 15, 56, 5, 67, 4, 70, 8, 76, 19, 80, 21, 80, 18, 74, 12);
-    this.turn(soot, 0, -deep * 0.1, 76, 15, 77, 0);
+    for (const x of [-0.37, 0.37]) {
+      this.turn(brass, long * x, -deep * 0.14, 50, 9, 53, 9, 55, 3, 66, 3, 68, 7, 70, 7, 70, 0);
+      this.turn(wax, long * x, -deep * 0.14, 70, 3.4, 92, 3.4, 92, 0);
+    }
+  }
+  // A tall iron stand, and on its dish one thick candle that is always burning.
+  private candlestand(): void {
+    this.turn(iron, 0, 0, 0, 20, 3, 20, 6, 5, 62, 3.5, 66, 13, 70, 15, 70, 0);
+    this.turn(wax, 0, 0, 70, 7, 92, 6.5, 92, 0);
+    this.burning(92, 4.5);
+    this.by.light(this.it.cx, this.it.cy, 0.5, 3.6);
+  }
+  // A broad bowl of oil on a pillar of brass. Out, it is dark at the lip, where it burned once.
+  private oillamp(): void {
+    this.turn(stone, 0, 0, 0, 25, 8, 25, 8, 18, 13, 18, 13, 0);
+    this.turn(brass, 0, 0, 13, 11, 17, 7, 40, 5, 44, 9, 48, 5, 74, 5, 80, 11, 88, 25, 94, 28, 94, 24, 88, 18);
+    this.turn(soot, 0, 0, 89, 21, 90, 0);
+  }
+  private litlamp(): void {
+    this.oillamp();
+    this.turn([240, 168, 80], 0, 0, 90.5, 21, 91, 0);
+    this.burning(91, 8);
+    this.by.burns([this.it.cx, this.it.cy], [0.95, 7], { wide: 0.16, high: 0.92, steady: true });
+  }
+  // A flame that stands still, so high and so broad.
+  private burning(z: number, r: number): void {
+    this.surface.glows = true;
+    this.turn(flame, 0, 0, z, r * 0.5, z + r * 0.8, r, z + r * 1.8, r * 0.72, z + r * 3.6, 0);
+    this.orb(heart, 0, r * 0.8, z + r * 0.9, r * 0.5, r * 0.3, r * 0.8);
+    this.surface.glows = false;
   }
   // A low board to kneel on, and before it a sloping desk to lean on.
   private kneeler(): void {
