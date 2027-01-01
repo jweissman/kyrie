@@ -53,7 +53,8 @@ cases and a module's Kyr among them), and `scripts/support show [<file>] <name>`
 
 [scripts/generated-outputs.json](../../scripts/generated-outputs.json) lists them, in two kinds. What the code reads as
 it loads (the generated tables, the encyclopedia's names, the page's copy of `data/`) is made at install, and again by
-`bash scripts/bootstrap-artifacts.sh` or `bun scripts/build-bundles.ts` after an edit to `data/`: a few seconds. The
+`bash scripts/bootstrap-artifacts.sh` or `bun scripts/build-bundles.ts` after an edit to `data/`: a few seconds. A
+spec worker writes the page's copy again itself where a rebase or an edit left it stale (`test/support/fresh-copy`). The
 reports (the feature map's Markdown, the handbooks, the lookbook, the SRD and Orsino readings, the doc inventory) are
 made when you ask: `bun scripts/reports.ts`, or `bun scripts/reports.ts handbook` for one. Generated files are never
 committed; `test/small/doc-links` fails if one is tracked. `bun install` skips the bootstrap when nothing changed
