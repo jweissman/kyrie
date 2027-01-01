@@ -77,8 +77,8 @@ export class Things {
       case 'pillar':
         this.by.box(box, this.hewn([104, 96, 84]), 0.2, 0.14);
         this.by.box(box, this.hewn([118, 109, 95]), 0.3, 0.19, 0.12);
-        this.by.round(cx, cy, 0.27, this.hewn([132, 123, 107]), 0.98);
-        this.by.round(cx, cy, 0.31, this.hewn(stone), 1.06);
+        this.by.on.round(cx, cy, 0.27, { colour: this.hewn([132, 123, 107]), high: 0.98, sheer: true });
+        this.by.on.round(cx, cy, 0.31, { colour: this.hewn(stone), high: 1.06, sheer: true });
         return true;
       case 'tomb': case 'bier':
         this.by.box(box, this.hewn([118, 110, 97]), 0.36); this.by.box(box, this.hewn([148, 139, 123]), 0.46, 0.2);

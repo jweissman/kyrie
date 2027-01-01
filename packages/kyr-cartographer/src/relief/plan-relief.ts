@@ -3,6 +3,7 @@ import { PlanBounds } from '../plan-bounds';
 import type { Brush } from './brush';
 import { FloorStone } from './floor';
 import { Field } from './field';
+import { GlassLight } from './glass/glass-light';
 import { HouseWalls } from './house-walls';
 import { Land } from './land';
 import { Lamplight } from './light';
@@ -14,6 +15,7 @@ import { Raised } from './raised';
 import { Shade } from './shade';
 import { Sheet } from './sheet';
 import { Things } from './things';
+import type { Lamp } from './thing-brush';
 import { Tiers } from './tiers';
 import { Walls } from './walls';
 import { DoorsAndStairs } from './ways';
@@ -38,6 +40,8 @@ export class PlanRelief {
   readonly land?: Land;
   readonly shade: Shade;
   readonly lamps: Field;
+  // Those of them that are fires on their coals.
+  readonly fires: readonly Lamp[];
   // The light of them that comes to a wall.
   readonly wallLamps: Field;
   // How much of the floor is open, four points to a square.
@@ -46,6 +50,8 @@ export class PlanRelief {
   // Of a house that is lived in: how its walls look within, and the night's light through its windows.
   readonly house?: HouseWalls;
   readonly panes?: Panes;
+  // Of a room with coloured glass: how it is lit.
+  readonly glass?: GlassLight;
   readonly moon: readonly Fallen[];
   private readonly part?: Box;
   private share?: Field;
@@ -73,8 +79,11 @@ export class PlanRelief {
     this.shade = new Shade(sheet, this.things, this.small, this.walls);
     if (plan.shapes?.theme === 'manor') { this.house = new HouseWalls(sheet); }
     if (plan.shapes?.windows?.length) { this.panes = new Panes(sheet); }
+    const glass = GlassLight.of(sheet, this.things);
+    if (glass) { this.glass = glass; }
     this.moon = Moonlight.of(sheet, this.small);
     this.lamplight = new Lamplight(sheet, this.small);
+    this.fires = lamps.filter(lamp => lamp.fire);
     this.lamps = this.lamplight.of(lamps);
     if (wet?.lava.at.some(v => v > 0)) { this.lamps.more(wet.lava.blurred(fine * 1.2), 1.1); }
     this.wallLamps = this.beside(this.lamps);

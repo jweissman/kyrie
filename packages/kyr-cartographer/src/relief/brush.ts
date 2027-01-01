@@ -8,7 +8,9 @@ export type ProfileDepth = readonly [base: number, rise: number, depth?: number,
 export type Colour = readonly [r: number, g: number, b: number];
 // How high a point of a shape is, told by how far it is from the middle, 0, to the edge, 1.
 export interface Paint { colour: Colour; high?: number; dark?: number; to?: number; glow?: boolean;
-  clear?: boolean }
+  clear?: boolean;
+  // Its edge goes straight down, and is as high as the rest of it.
+  sheer?: boolean }
 
 // Paint laid on a picture, shape on shape, each with its edge smooth: a colour, how much of the point it covers, and
 // how high it stands over the floor, in points. Shapes are told in squares of the plan.
@@ -91,7 +93,7 @@ export class Brush {
     this.cover.lay(rows, spans, (y, low, most) => { this.put(y, [low, most], paint, round); });
   }
   private put(y: number, [low, most]: readonly [number, number],
-    { colour: [r, g, b], high, dark = 1, to = high, glow, clear }: Paint,
+    { colour: [r, g, b], high, dark = 1, to = high, glow, clear, sheer }: Paint,
     round?: readonly [number, number, number]): void {
     const { cover: { at: cover }, paint, from: { unit } } = this, domed = round && to !== high ? round : undefined;
     // How high the row is, and how much of that it loses for each point it is off the middle.
@@ -116,7 +118,7 @@ export class Brush {
       if (c > 0.5 || !had) { this.glow[s] = glow ? 1 : 0; }
       if (high === undefined) { continue; }
       const z = domed ? Math.max(to! * unit, flat - falls * Math.sqrt((x + 0.5 - domed[0]) ** 2 + off)) : flat;
-      this.high[s] = this.high[s]! * (1 - c) + z * c;
+      this.high[s] = sheer ? c > 0.5 ? z : this.high[s]! : this.high[s]! * (1 - c) + z * c;
     }
   }
 }

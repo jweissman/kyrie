@@ -15,6 +15,8 @@ export class Shade {
   // The horizontal travel of a ray for one square down the page. Glass and shadows share this direction.
   static readonly aside = 0.62;
   static readonly samples = 8;
+  // How far down a ray comes that is let in by a window, for each square it goes down the page.
+  static readonly falls = 0.36;
   constructor(sheet: Sheet, on: Brush, small: Field, walls: Walls) {
     const { unit, wide, tall, open, wall: { tall: high } } = sheet;
     // Where there is no wall nothing keeps the light from the edge of a floor.

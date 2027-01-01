@@ -19,7 +19,7 @@ export class Moonlight {
   static of(sheet: Sheet, small: Field): Fallen[] {
     const windows = sheet.plan.shapes?.windows ?? [];
     const clear = windows.filter(w => !w.stained && w.side > 1);
-    const glass = windows.flatMap((w, n) => w.stained && !w.tracery && w.side > 1 ? [{ w, n }] : []);
+    const glass = windows.flatMap((w, n) => w.stained && false ? [{ w, n }] : []);
     return [...clear.length ? [{ field: this.clear(sheet, small, clear), colour: this.colour }] : [],
       ...glass.length ? Panes.glass.map(([r, g, b], i): Fallen => ({ stained: true,
         colour: [r * this.strong, g * this.strong, b * this.strong], field: this.within(small, sheet.coarse()

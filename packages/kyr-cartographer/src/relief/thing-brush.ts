@@ -1,8 +1,9 @@
 import type { Brush, Colour } from './brush';
 import type { Dice } from './dice';
 
-// A flame: where it is, how bright, and how far it reaches, in squares.
-export interface Lamp { x: number; y: number; bright: number; reach: number }
+// A flame: where it is, how bright, and how far it reaches, in squares. fire: of one that burns on coals, how far
+// those go from its middle, and how high they are.
+export interface Lamp { x: number; y: number; bright: number; reach: number; fire?: { wide: number; high: number } }
 type Box = readonly [x: number, y: number, w: number, h: number];
 // Where a thing stands, its middle, whether it lies across the page, the side its back is to, and chance for it alone;
 // and the stone of the building it is in.

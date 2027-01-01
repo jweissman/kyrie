@@ -21,7 +21,9 @@ export class Sanctuary extends Solid {
     this.lift = lift;
     this[kind]();
     if (kind === 'fireBowl' || kind === 'lights' || kind === 'censer') {
-      this.by.lamps.push({ x: placed.cx, y: placed.cy, bright: kind === 'censer' ? 0.25 : 0.52, reach: 3 });
+      const fire = kind === 'fireBowl';
+      this.by.lamps.push({ x: placed.cx, y: placed.cy, bright: fire ? 1.15 : kind === 'censer' ? 0.25 : 0.52, reach: fire ? 7 : 3,
+        ...fire && { fire: { wide: 0.0047 * width * 50, high: lift + 0.66 * this.scale } } });
     }
   }
   private tripod(): void {
@@ -35,9 +37,11 @@ export class Sanctuary extends Solid {
   }
   private flame(x: number, y: number, z: number, h: number): void {
     const d = h * 0.19;
+    this.surface.glows = true;
     this.orb([235, 67, 18], x, y, z + d, d, d, d * 1.5);
     this.rod([253, 125, 21], d, [x, y, z + d], [x + d * 0.5, y, z + h], 0.4);
     this.rod([255, 234, 108], d * 0.63, [x, y + d, z], [x - d * 0.15, y + d, z + h * 0.6], 0.4);
+    this.surface.glows = false;
   }
   private fireBowl(): void {
     this.turn(iron, 0, 0, 34, 18, 40, 37, 65, 64, 71, 65, 71, 57, 54, 36, 54, 0);
@@ -46,11 +50,15 @@ export class Sanctuary extends Solid {
     for (let i = 0; i < 12; i++) {
       const t = i * tau / 12, x = Math.cos(t), y = Math.sin(t);
       this.rod(bronze, 3.4, [37 * x, 37 * y, 40], [64 * x, 64 * y, 65]);
-      this.orb(i % 2 ? copper : coal, 43 * x, 43 * y, 64, 9, 9, 6);
-      if (!(i % 2)) { this.flame(31 * x, 31 * y, 66, 35 + 16 * Math.sin(t * 2)); }
+      this.orb(i % 2 ? copper : coal, 47 * x, 47 * y, 64, 9, 9, 6);
     }
-    this.flame(-6, -4, 67, 75);
-    this.flame(11, 12, 68, 46);
+    // Coals: the hotter the nearer to the middle.
+    this.surface.glows = true;
+    for (let i = 0; i < 22; i++) {
+      const t = i * 2.4, r = 9.6 * Math.sqrt(i), hot = 1 - r / 60;
+      this.orb([150 + 105 * hot, 40 + 120 * hot, 16 + 50 * hot], r * Math.cos(t), r * Math.sin(t), 64, 8, 8, 6);
+    }
+    this.surface.glows = false;
   }
   private sunPool(): void {
     this.turn(stone, 0, 0, 0, 55, 9, 55, 15, 39, 24, 39, 28, 26, 53, 24, 64, 58, 73, 69, 82, 69);
