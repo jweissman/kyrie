@@ -63,6 +63,8 @@ export interface ProcessWaits {
   // What the acts that would end it want first, act by act back as far as that goes; none where one of them wants
   // nothing first.
   readonly chain?: ProcessChain | undefined;
+  // Every act that would bring any of it about, and all that each asks first, none let go: read by ActSearch alone.
+  readonly every?: ProcessChain;
   // Where what is to be handed to whoever it is toward is said to be had, while the company has none of it.
   readonly fetched: readonly string[];
   // Whether it is short of coin, now or by the day it ends on; and that day, where only a day ends it.

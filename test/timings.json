@@ -3158,6 +3158,7 @@
     "test/foreboding-counted.test.ts": 1200,
     "test/installed-places.test.ts": 2330,
     "test/play-server.test.ts": 8200,
+    "test/act-search.test.ts": 2700,
     "test/aim-put-by.test.ts": 2300,
     "test/one-cast.test.ts": 8700,
     "test/one-cast-led.test.ts": 5000,

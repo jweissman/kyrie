@@ -56,6 +56,10 @@ export class ProcessWaiting implements ProcessWaits {
       ? undefined
       : ProcessLinks.of(this.at, this.calls, ProcessActs.schemas(module, this.calls, false)));
   }
+  get every(): ProcessChain {
+    const { module } = this.at;
+    return this.once('every', () => ProcessLinks.every(this.at, this.calls, ProcessActs.schemas(module, this.calls, false)));
+  }
   get searched(): readonly string[] { return this.once('searched', () => this.hidden().map(c => c.args[1]!)); }
   // A thing it waits on that is hidden until something is found is first searched for where it is found: the
   // dead man's box, under the stone at the keep's door, had left the gold to go on into the keep and be lost there

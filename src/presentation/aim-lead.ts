@@ -496,7 +496,7 @@ export class AimLeading {
     return legs ? [from, ...round || legs.map(l => l.to)] : [];
   }
   // Where each place's ways go, kept while no way is written (WaysInto.onward).
-  private static joins(campaign: CampaignView): ReadonlyMap<string, readonly string[]> {
+  static joins(campaign: CampaignView): ReadonlyMap<string, readonly string[]> {
     return WaysInto.onward(Itineraries.connects(campaign.world));
   }
   static between(campaign: CampaignView, from: string, to: string): Set<string> {

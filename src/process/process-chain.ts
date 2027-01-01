@@ -6,6 +6,8 @@
 export interface ChainLink {
   readonly act?: string; readonly of?: Readonly<Record<string, string>>; readonly at?: string;
   readonly whom?: readonly string[]; readonly thing?: string;
+  // It is done with somebody whom nothing it says names: whoever buys.
+  readonly anyone?: true;
   readonly asks: readonly (readonly string[])[];
 }
 // Whether the company knows where a link is to be done, or its thing had, and can go there: the player's to say.
@@ -21,7 +23,7 @@ export interface ChainNext { readonly steps: readonly ChainLink[]; readonly lack
 // so, as one world stands; which of them the company can take turns on what it knows, and is asked of it (next).
 export class ProcessChain {
   // ends: the ways to the end itself.
-  constructor(readonly ends: readonly ChainLink[], private readonly wants: ReadonlyMap<string, readonly ChainLink[]>) {}
+  constructor(readonly ends: readonly ChainLink[], readonly wants: ReadonlyMap<string, readonly ChainLink[]>) {}
   // None where it leads nowhere and nothing that can be named is lacking.
   next(open: ChainOpen): ChainNext | undefined {
     const far = this.reached(open), steps = new Set<ChainLink>();

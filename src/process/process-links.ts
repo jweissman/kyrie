@@ -34,6 +34,45 @@ export class ProcessLinks {
     for (let w = links.left.shift(); w; w = links.left.shift()) { links.wants.set(w.key, links.ways(w)); }
     return new ProcessChain(ends, links.wants);
   }
+  // The same with no chain let go: every act that would bring any of it about, those that ask nothing first among them,
+  // whoever else may bring it. For a search that weighs where each is done and what the way there costs (ActSearch).
+  static every(from: ProcessSource, waited: readonly Wanted[], acts: ReadonlySet<string>): ProcessChain {
+    const links = new ProcessLinks(from);
+    const open = waited.filter(w => ProcessActs.holds(from.world, w) === (w.way === 'down')
+      && !links.held(w) && links.somebodys(w));
+    const ends = open.flatMap(call => from.module.actions
+      .filter(a => acts.has(a.id) && ProcessActs.could(from.module, a, [call]) && links.does(a, call))
+      .flatMap(a => links.act(a, links.bound(a, { key: World.key(call), call }))).map(l => links.about(l, call)));
+    const seen = open.flatMap(w => links.learned(w));
+    for (let w = links.left.shift(); w; w = links.left.shift()) { links.wants.set(w.key, links.ways(w)); }
+    return new ProcessChain([...ends, ...seen], links.wants);
+  }
+  // Whether what it changes is changed of whoever it is wanted of, the company being who does it: nobody else is moved
+  // by its own going.
+  private does(act: Operator, call: Wanted): boolean {
+    const who = this.doer(act), [of = ''] = call.args;
+    const is = EntityIndex.of(this.from.module.entities).byId.get(of)?.type;
+    // And what stands for a thing stands for nobody.
+    const names = new Set((act.parameters ?? []).filter(p => is !== 'group' || p.type === is).map(p => p.name));
+    const made = Bearing.moved(act.success).flatMap(m => m.call.name === call.name ? [m.call.args[0] ?? ''] : []);
+    return !made.length || of.startsWith('?')
+      || made.some(x => (x === who ? this.who === of : names.has(x) || x === of));
+  }
+  // Of something or somebody, or an author's own: that it is dark, or that anything at all is unlit, no act is led for.
+  private somebodys({ name, args }: Wanted): boolean {
+    return name.includes('__') || args.some(a => a !== this.who && !a.startsWith('?'));
+  }
+  // What is so of the company itself, whom it leads or speaks with, is what an aim stands on: undone, the aim is let go
+  // of and not met (a boy to be taken home, told to make his own way).
+  private held({ name, args, way }: Wanted): boolean {
+    return way === 'down' && !name.includes('__') && args.includes(this.who);
+  }
+  // One whose own names say nobody and nowhere is done to whoever what is wanted is about (a blow struck, for a band to
+  // be gone).
+  private about(link: ChainLink, { args }: Wanted): ChainLink {
+    if (link.at || link.whom?.length || Object.keys(link.of ?? {}).length) { return link; }
+    return { ...link, whom: args.filter(id => id !== this.who && !id.startsWith('?')) };
+  }
   private others(open: readonly Wanted[]): boolean {
     const { module } = this.from;
     // Whom a part names is read off it, and asked first; whether it is so is the world's, solved afresh for each, and
@@ -91,10 +130,12 @@ export class ProcessLinks {
     const names = (act.parameters ?? []).map(p => p.name), as: Record<string, string> = {
       ...Object.fromEntries(names.map(n => [n, `?${n}`])), ...bound, [this.doer(act)]: this.who };
     const asks = this.asks(act.requires, as), { at } = ProcessSteps.written(this.from.module, act);
-    const whom = ProcessNeeds.atoms(this.from.module, act.requires).filter(c => c.name === 'at')
-      .map(c => as[c.args[0]!] ?? c.args[0]!).filter(id => id !== this.who && !id.startsWith('?'));
-    return asks ? [{ act: act.id, of: bound, ...at === undefined ? {} : { at },
-      whom: [...new Set([...act.speaker ? [act.speaker] : [], ...whom])], asks }] : [];
+    const by = ProcessNeeds.atoms(this.from.module, act.requires).filter(c => c.name === 'at')
+      .map(c => as[c.args[0]!] ?? c.args[0]!).filter(id => id !== this.who);
+    const whom = by.filter(id => !id.startsWith('?'));
+    return asks ? [{ act: act.id, of: bound, ...at === undefined ? {} : { at }, asks,
+      whom: [...new Set([...act.speaker ? [act.speaker] : [], ...whom])],
+      ...whom.length < by.length ? { anyone: true as const } : {} }] : [];
   }
 
   // What a condition asks that is not so: all of these, each by any one of its wants; none where it cannot be led for.
