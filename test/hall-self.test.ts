@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { Items } from '../src/campaign/items';
 import { ItemCatalog } from '../src/item-catalog';
 import { HallCast } from '../src/survival/hall-cast';
+import { HallLevels } from '../src/survival/hall-levels';
 import { HallNames } from '../src/survival/hall-names';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSelf } from '../src/survival/hall-self';
@@ -46,10 +47,13 @@ test('a level is the books\' to the creature and to the one who fights, and take
   expect([level, creature.state.inventory!.find(i => i.id === 'boots')!.equipped]).toEqual([1, true]);
   expect(you.pace).toBeCloseTo(HallCast.mage.pace * 1.07, 9);
 });
-test('there is no level past the last of the books, however many sparks come', () => {
-  const levels = Array.from({ length: 40 }, (_, i) => i + 1), last = levels.find(l => HallSelf.last(l))!;
-  expect(last).toBe(20);
-  expect([HallRun.needs(last - 1) < Infinity, HallRun.needs(last)]).toEqual([true, Infinity]);
+test('the body stays at the last level of the books, and a run goes ten levels on, which ask for more each time', () => {
+  const self = new HallSelf(HallCast.you([0, 0])), body = (): number => self.pack.creature.base.level;
+  for (let level = 2; level <= 23; level++) { self.rises(); }
+  expect([body(), HallLevels.body(23), HallLevels.past(23), HallLevels.past(20)]).toEqual([20, 20, 3, 0]);
+  const needs = Array.from({ length: 31 }, (_, i) => HallLevels.needs(i + 1));
+  expect(needs.findIndex(n => n === Infinity)).toBe(29);
+  expect(needs.slice(0, 29).every((n, i, all) => !i || n > all[i - 1]!)).toBe(true);
 });
 test('the pack shows the hit points of the fight, and a spell that is put in a slot goes off in it', () => {
   const run = begun();

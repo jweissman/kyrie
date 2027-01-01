@@ -1,0 +1,51 @@
+import { expect, test } from 'bun:test';
+import { HallAnswers } from '../src/survival/hall-answers';
+import { HallCast } from '../src/survival/hall-cast';
+import { HallClock } from '../src/survival/hall-clock';
+import { HallLevels } from '../src/survival/hall-levels';
+import { HallNames } from '../src/survival/hall-names';
+import { HallRun } from '../src/survival/hall-run';
+import type { Happening, Place, Receipt } from '../src/survival/hall-types';
+import { ArenaGround } from '../web/arenas/arena-ground';
+import { HallRoom } from '../web/arenas/hall/hall-room';
+
+// Past the books' last level the crowd answers how whoever plays fights, and at the thirtieth the run can be won
+// (DR-737, OR-14366).
+const harm = (by: string, what: string): Happening =>
+  ({ kind: 'harms', who: 'rat-1', by, with: what, harm: 3, had: 3, most: 3, kills: true });
+const turned: Happening = { kind: 'turned', who: 'rat-1', from: [0, 0], pane: 0, way: 0, covers: 1, until: 0 };
+// The kinds that come for one who does this in every tick of some seconds.
+const answer = (does: readonly Happening[], level = 24, { goes = 0, many = 0, here = 0 } = {}): readonly string[] => {
+  const answers = new HallAnswers(), you = HallCast.you([0, 0]);
+  for (let tick = 1; tick <= 600; tick++) {
+    you.at = [tick * goes * you.pace / HallClock.ticks, 0] as Place;
+    answers.sees(does.map((d): Receipt => ({ ...d, tick })), you, many);
+  }
+  return Array.from({ length: 7 * HallClock.ticks }, (_, i) => answers.come(600 + i, level, () => here)).flat()
+    .map(a => a.kind);
+};
+test('whoever leans on fire meets bows, on a shield clubs, on likenesses wolves, and who only stands gnolls', () => {
+  const met = [answer([harm(HallNames.you, 'burning')]), answer([turned]), answer([], 24, { many: 2 }),
+    answer([harm(HallNames.you, 'magic_missile')], 24, { goes: 1 }), answer([harm(HallNames.you, 'magic_missile')])];
+  expect(met.map(all => [...new Set(all)])).toEqual([['archer'], ['ogre'], ['wolf'], ['wolf'], ['gnoll']]);
+});
+test('nobody comes so before the books\' last level; more do with each after it; and never more than there is room for', () => {
+  const fire = [harm(HallNames.you, 'fireball')], many = (level: number): number => answer(fire, level).length;
+  expect([many(20), many(21) > 0, many(29) > many(21), answer(fire, 29, { here: 11 }).length]).toEqual([0, true, true, 1]);
+});
+test('at the last level a crowd of every kind comes at once and nobody after it, and the run is won when none is left', () => {
+  const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
+  const run = new HallRun('one', ground, HallRoom);
+  run.level = HallLevels.last - 1;
+  run.got = run.needs;
+  run.on(HallRoom.start);
+  const many = run.fight.foes.length, kinds = new Set(run.fight.foes.map(f => f.kind));
+  expect([run.level, many > 40, kinds.size >= 5, run.over]).toEqual([HallLevels.last, true, true, false]);
+  run.offers = undefined;
+  for (let i = 0; i < 20; i++) { run.on(HallRoom.start); }
+  expect(run.fight.foes.length).toBeLessThanOrEqual(many);
+  run.fight.foes = [];
+  const end = run.on(HallRoom.start).find(r => r.kind === 'ends');
+  expect([end, run.won, run.on(HallRoom.start)]).toEqual([{ kind: 'ends', by: 'won', about: 0, tick: run.fight.tick },
+    true, []]);
+});

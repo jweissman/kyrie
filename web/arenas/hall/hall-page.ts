@@ -159,7 +159,7 @@ export class HallPage implements OnStage {
     hands.lets();
     words.box.remove();
     for (const floor of floors.values()) { floor.drop?.(); }
-    return rules.you ? HallWords.came(rules.you, fell, !!over) : '';
+    return rules.you ? HallWords.came(rules.you, fell, !!over && over.by !== 'won') : '';
   }
   // While a level is chosen: the hall as it was left, and the films of what can be had.
   private films(ms: number, now: number): void {

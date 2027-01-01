@@ -27,6 +27,8 @@ export class HallShooters implements Mind {
       spells: ['scorching_ray', 'acid_arrow', 'ray_of_frost'] } };
   private static readonly round = 0.1;
   private static readonly edge = 0.8;
+  // How far ahead one that shoots looks at the most, in seconds.
+  private static readonly ahead = 0.6;
   private shots: Shot[] = [];
   private many = 0;
   private readonly ready = new WeakMap<Body, { from: number; until?: number }>();
@@ -65,8 +67,11 @@ export class HallShooters implements Mind {
     const { player: { at }, sees } = this.nerves, [wide, tall] = sees(), { edge } = HallShooters;
     return Math.abs(x - at[0]) < wide - edge && Math.abs(y - at[1]) < tall - edge;
   }
-  private shoots(by: Body, { what, past, spells = [] }: Shoots): void {
-    const { at } = this.nerves.player, off = HallSpace.far(by.at, at), id = ++this.many, far = off + past;
+  // Every second one is let go at where they will be.
+  private shoots(by: Body, { what, past, pace, spells = [] }: Shoots): void {
+    const { nerves: { player, soon } } = this, id = ++this.many;
+    const at = soon(id % 2 ? 0 : Math.min(HallShooters.ahead, HallSpace.far(by.at, player.at) / pace));
+    const off = HallSpace.far(by.at, at), far = off + past;
     const way: Place = [(at[0] - by.at[0]) / (off || 1), (at[1] - by.at[1]) / (off || 1)];
     const ability = spells[HallNames.number(by.fighter.id) % spells.length], spell = ability ? { ability } : {};
     this.shots.push({ id, by, at: by.at, way, left: far, ...spell });
