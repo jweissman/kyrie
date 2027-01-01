@@ -44,6 +44,10 @@ export class HallBalls {
     const [c, s] = [Math.cos(facing), Math.sin(facing)];
     return { at: [x + (c * before - s * right) * tall, y + (s * before + c * right) * tall], up: high * tall + 0.12 };
   }
+  // The same as the ball is gathered, so far through that.
+  private static drawing(at: Point, facing: number, part: number): Held {
+    return HallBalls.hand(at, facing, Math.min(HallBalls.drawn, part * HallBalls.gathers / HallBalls.casts));
+  }
   // How far through casting one whoever plays is now, from 0 to 1, and nothing where they are not.
   get casts(): number {
     const last = this.all.at(-1), part = last ? last.since / 1000 / HallBalls.casts : 1;
@@ -54,10 +58,9 @@ export class HallBalls {
   shown(at: Point, facing: number, still: boolean): Shown {
     let out = FireParts.nothing;
     for (const { id, since, thrown } of this.all) {
-      const t = since / 1000, { gathers, casts } = HallBalls, held = (u: number): Held =>
-        HallBalls.hand(at, facing, Math.min(HallBalls.drawn, u * gathers / casts));
+      const t = since / 1000, { gathers } = HallBalls;
       const one: Thrown = thrown ? { key: `ball/${id}`, ...thrown }
-        : { key: `ball/${id}`, from: at, up: 1, to: at, far: 1, held };
+        : { key: `ball/${id}`, from: at, up: 1, to: at, far: 1, held: HallBalls.drawing.bind(HallBalls, at, facing) };
       const now = thrown ? t : Math.min(t, gathers * 0.999);
       out = FireParts.both(out, still ? Fireball.still(one, now) : Fireball.at(one, now));
     }

@@ -50,9 +50,8 @@ export class Deeds {
   // A blow as they go: the step goes on under it, and the trunk is turned by the blow alone.
   static going(stance: Stance, move: Move, [deed, part, step]: readonly ['strike' | 'cast', number, number]):
   Float32Array {
-    const at = (when: number): Pose => deed === 'cast' ? this.casts(stance, part, [move, when])
-      : this.strikes(stance, part, [move, when]);
-    return Bones.of(at(step), [at(step - 0.05), at(step - 0.09)]);
+    const does = (deed === 'cast' ? this.casts : this.strikes).bind(this, stance, part);
+    return Bones.of(does([move, step]), [does([move, step - 0.05]), does([move, step - 0.09])]);
   }
   private static strikes(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
     const { blow } = this, pose = Stances.of(stance, move, Moves.of(move, step)), [left, right] = pose.arms;
