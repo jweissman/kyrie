@@ -18,14 +18,17 @@ export class HallHeld {
   private static readonly places: readonly (readonly [place: number, slot: SlotName])[] = [[0, 'primary'], [1, 'area'],
     [4, 'area'], [2, 'aura'], [3, 'reaction']];
   static of(pack: HallPack): Held[] {
-    const { sockets, creature: { state: { charms: { slots = {} } = {} } } } = pack, { signature } = HallCast.spells();
-    const alone = (slot: SlotName): Pick<Held, 'alone' | 'charms'> =>
-      ({ charms: [], ...slots[slot] && { alone: slots[slot] } });
+    const { sockets } = pack, { signature } = HallCast.spells(), signs = this.alone(pack, 'signature');
     return [...this.places.filter(([n]) => n < sockets.length).map(([place, slot]): Held => {
       const spell = sockets[place]!.spell as SpellId | undefined;
-      return { slot, place, ...spell ? { spell, ...this.cast(pack, spell) } : { ...alone(slot), many: 0, room: 0 } };
-    }), { slot: 'signature', spell: signature.ability as SpellId, many: signature.many, ...alone('signature'),
-      room: slots.signature ? 0 : 1 }];
+      return { slot, place, ...spell ? { spell, ...this.cast(pack, spell) }
+        : { ...this.alone(pack, slot), many: 0, room: 0 } };
+    }), { slot: 'signature', spell: signature.ability as SpellId, many: signature.many, ...signs,
+      room: signs.alone ? 0 : 1 }];
+  }
+  private static alone({ creature: { state: { charms } } }: HallPack, slot: SlotName): Pick<Held, 'alone' | 'charms'> {
+    const alone = charms?.slots?.[slot];
+    return { charms: [], ...alone && { alone } };
   }
   // The missiles are as many as the level has them (HallCast), and each other spell is one; and what is grafted on it
   // has more of them go off.

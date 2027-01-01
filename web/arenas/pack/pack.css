@@ -12,7 +12,8 @@ html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(
   border-radius: var(--radius-control); }
 .pack-number:hover { background: var(--surface); }
 .pack-number .l, .pack-number .n { grid-column: 1 / -1; color: var(--dim); font: 400 14px/1.3 var(--do); }
-.pack-number b { font: 400 26px/1.2 var(--do); font-variant-numeric: tabular-nums; }
+.pack-number { align-content: start; }
+.pack-number b { white-space: nowrap; font: 400 23px/1.2 var(--do); font-variant-numeric: tabular-nums; }
 .pack-number .would { font: 600 22px/1.2 var(--do); font-variant-numeric: tabular-nums; }
 .pack-number[data-would] b { color: var(--faint); }
 .pack-load { margin: 8px 12px; color: var(--dim); font: 400 14px/1.3 var(--do); }

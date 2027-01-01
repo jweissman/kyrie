@@ -48,7 +48,7 @@ export class PackDrawn {
     }), ...empty]);
   }
   // A row for each slot (OR-14389): the spell, how many of it go off at once, and every charm on it. It is two places
-  // for the hand: the spell's, and the socket for a charm that was found.
+  // for the hand: the spell's, and the socket for a charm that was found, which is unseen where no spell stands.
   private static spells({ spells, things }: PackTold): HTMLElement {
     return this.made('section', { class: 'pack-spells', 'aria-label': 'What you cast' }, spells.map(of => {
       const { slot, label, cell, socket, name, thing, charm, charms, room } = of;
@@ -59,8 +59,9 @@ export class PackDrawn {
           'aria-label': `${label}: ${name ?? 'empty'}` }, this.stands(of)) : this.made('div', { class: 'pack-stands' }, this.stands(of)),
         this.made('ul', { class: 'pack-charms' }, [...charms.map(c => this.charm(c)),
           ...room ? [this.made('li', { class: 'pack-room' }, [PackMarks.of('room'), this.room(room)])] : []]),
-        socket && name ? this.made('button', { type: 'button', class: 'pack-socket', 'data-cell': socket, 'data-thing': charm, 'data-nav': '',
-          'aria-label': `The socket of ${name}: ${set?.name ?? 'no charm'}` }, [set && this.picture(set)]) : undefined]);
+        socket ? this.made('button', { type: 'button', class: 'pack-socket', ...name ? { 'data-nav': '' } : { hidden: '' },
+          'data-cell': socket, 'data-thing': charm,
+          'aria-label': `The socket of ${name ?? label}: ${set?.name ?? 'no charm'}` }, [set && this.picture(set)]) : undefined]);
     }));
   }
   private static room(many: number): string { return many > 1 ? `Room for ${many} charms` : 'Room for a charm'; }
