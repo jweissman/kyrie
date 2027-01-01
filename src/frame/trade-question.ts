@@ -78,8 +78,8 @@ export class TradeQuestion {
     return { rows, page: { at: at.page, of: 1 }, hidden: [], asks: true,
       list: { id: this.buying, label: `${Words.upper(w.name)}: for whom?`, rows: rows.map(r => r.id) } };
   }
-  // Whether buying it asks whom it is for: one of several of the company, where any could have it (OR-13999: a counter had a
-  // row for each of them of each thing, and was as many times as long as the company).
+  // Whether buying it asks whom it is for: one of several of the company, where any could have it (OR-13999: a
+  // counter had a row for each of them of each thing, and was as many times as long as the company).
   private static asks(w: Ware): boolean {
     const each = w.buy?.children ?? [];
     return each.length > 1 && each.some(c => c.command);
