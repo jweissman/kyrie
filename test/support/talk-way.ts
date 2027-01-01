@@ -63,12 +63,24 @@ export class TalkWay {
     for (let at: Said = s, n = 0; n < 30; n++) {
       const found = TalkWay.rows(at).find(match);
       if (found) { return { said: at, o: found }; }
+      const asked = await TalkWay.whom(r, at, match);
+      if (asked) { return asked; }
       const next = TalkWay.rows(at).find(o => o.does?.startsWith('focus:page:'));
       const page = next && await r.ask(JSON.stringify({ act: next.does }));
       if (!page || 'error' in page) { return undefined; }
       at = page;
     }
     return undefined;
+  }
+  // A ware that more than one of the company could have is one row ("A club…"), which asks whom it is for (OR-13999):
+  // meant by "Buy a club", it is had for the first of them.
+  private static async whom(r: Runner, s: Said, match: (o: Offered) => boolean):
+    Promise<{ said: Said; o: Offered } | undefined> {
+    const ware = TalkWay.rows(s).find(o => o.does?.startsWith('focus:ask:trade:')
+      && match({ ...o, label: `Buy ${o.label.charAt(0).toLowerCase()}${o.label.slice(1).replace(/…$/, '')}` }));
+    const asked = ware && await r.ask(JSON.stringify({ act: ware.does }));
+    const o = asked && !('error' in asked) ? TalkWay.rows(asked).find(x => x.does?.startsWith('buy_')) : undefined;
+    return o && asked && !('error' in asked) ? { said: asked, o } : undefined;
   }
   // Not at the place: in the talk of someone here, as the page's player turns to
   // them to find what they have (a trader's wares are within their talk).
