@@ -2,21 +2,29 @@ import { Fires, LooseThings, PlanChecks, PlanRelief, PlanStops, PlanWalked, Poin
   StructureWalked, type FloorPlan, type Picture, type Point } from 'kyr-cartographer';
 import type { Arena, ArenaSheet, Laid, Spawn } from './arena-types';
 
+// Where a body fits, and how far it goes to each such place from the start.
+interface Reached { reach: Reach; far: Int32Array }
+
 // An arena as it is played in and painted: its grids and measures, found with nothing drawn; what is wrong with it as a
 // place to fight; and its painting, all at once or a part at a time.
 export class ArenaSheets {
   // So many points to a square, and it is looked at from close by.
   private static readonly near = 30;
-  static plan({ record }: Arena): FloorPlan { return StructurePlan.of(record); }
-  static laid({ record, ...arena }: Arena): Laid { return { ...arena, plan: StructurePlan.of(record) }; }
+  // The floor of the arena last asked of is laid once for it: for how it is played in, and for what is wrong with it.
+  private static last?: Pick<Arena, 'record'> & { plan: FloorPlan };
+  static plan({ record }: Pick<Arena, 'record'>): FloorPlan {
+    const last = this.last?.record === record ? this.last : { record, plan: StructurePlan.of(record) };
+    this.last = last;
+    return last.plan;
+  }
+  static laid({ record, ...arena }: Arena): Laid { return { ...arena, plan: this.plan({ record }) }; }
   static of(arena: Arena): ArenaSheet { return this.sheet(this.laid(arena)); }
   static sheet({ plan, start, stops, spawns, ...arena }: Laid): ArenaSheet {
     const { floor, loose, gems } = LooseThings.apart(plan);
     const grid = this.stops({ stops }, { ...floor, fixtures: [...floor.fixtures, ...gems] });
     const { fine } = grid, step = Runs.of(grid.step), bolt = Runs.of(grid.bolt), { width: wide, height: tall } = plan;
     // Whoever is so broad comes in there with everything in its place.
-    const moved = plan.fixtures.filter(f => LooseThings.made[f.kind]);
-    const two = new Reach(grid.stand({ fixtures: moved }), 2), far = two.from(start);
+    const { reach: two, far } = this.broad({ plan, start, stops });
     // Of a place made of solids nothing is named that cannot be used, and nothing that stands in one can be as yet.
     return { ...arena, start: { at: start }, wide, tall, fine, step, bolt,
       fires: Fires.of(floor),
@@ -24,6 +32,21 @@ export class ArenaSheets {
         ...plan.leaving.some(l => l.id === s.id && l.goes === 'up') && { up: true } })), loose,
       pointed: PointedAt.all(plan).filter(p => p.what !== 'thing' || !arena.storeyed?.solids), box: PlanRelief.box(plan) };
   }
+  // Where a body of two squares fits with everything in its place, and how far it goes to each: of the arena last asked
+  // of, so that it is found once for how that is played in and for what is wrong with it.
+  private static broad({ plan, start, stops }: Pick<Laid, 'plan' | 'start' | 'stops'>): Reached {
+    const { had } = this;
+    if (had?.plan === plan && had.stops === stops && had.start === start) { return had; }
+    const reach = new Reach(this.stops({ stops }, plan), 2), far = reach.from(start);
+    const found = { plan, start, stops, reach, far };
+    this.had = found;
+    return found;
+  }
+  private static narrow(stops: PlanStops, start: Point): Reached {
+    const reach = new Reach(stops, 1);
+    return { reach, far: reach.from(start) };
+  }
+  private static had?: Pick<Laid, 'plan' | 'start' | 'stops'> & Reached;
   private static stops({ stops }: { stops?: Arena['stops'] | undefined }, plan: FloorPlan): PlanStops {
     return PlanStops.of(plan, stops ? { stops } : {});
   }
@@ -33,12 +56,13 @@ export class ArenaSheets {
     const plan = this.plan(arena), stops = this.stops(arena, plan), { start, spawns, record } = arena;
     const wrong = [...StructureWalked.wrong(record), ...PlanChecks.wrong(plan), ...PlanWalked.wrong(plan)];
     for (const across of [1, 2]) {
-      const reach = new Reach(stops, across), far = reach.from(start);
+      const { reach, far } = across > 1 ? this.broad({ plan, start, stops: arena.stops }) : this.narrow(stops, start);
+      const fits = reach.fits.slice();
       // No foe of two squares is looked for behind a door that is too narrow for it.
-      if (across > 1) { this.close(plan, reach.fits, stops); }
-      const lost = Reach.lost(reach.fits, far);
+      if (across > 1) { this.close(plan, fits, stops); }
+      const lost = Reach.lost(fits, far);
       if (lost) {
-        const at = reach.fits.findIndex((fit, s) => fit === 1 && far[s] === -1), { wide, fine } = stops;
+        const at = fits.findIndex((fit, s) => fit === 1 && far[s] === -1), { wide, fine } = stops;
         wrong.push(`A body of ${across} cannot come to ${lost} points where it would stand, as at ${
           Math.floor(at % wide / fine)} ${Math.floor(at / wide / fine)}`);
       }

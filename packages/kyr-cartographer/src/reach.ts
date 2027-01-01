@@ -48,6 +48,8 @@ export class Reach {
   }
   // How many points there are that such a body fits in and cannot come to from anywhere told: pockets, and lost ground.
   static lost(fits: Uint8Array, far: Int32Array): number {
-    return fits.reduce((n, fit, s) => n + (fit && far[s] === -1 ? 1 : 0), 0);
+    let lost = 0;
+    for (let s = 0; s < fits.length; s++) { if (fits[s] && far[s] === -1) { lost++; } }
+    return lost;
   }
 }

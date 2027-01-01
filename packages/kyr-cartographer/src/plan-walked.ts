@@ -14,7 +14,8 @@ export class PlanWalked {
   static wrong(plan: FloorPlan): string[] {
     const { unit } = this, [x, y, w, h] = PlanBounds.of(plan);
     const from = { left: x - 1, top: y - 1, across: w + 2, down: h + 2 };
-    const sheet = new Sheet(plan, unit, from), ground = Uint8Array.from(sheet.open.at, v => v > 0.5 ? 1 : 0);
+    const sheet = new Sheet(plan, unit, from), { at } = sheet.open, ground = new Uint8Array(at.length);
+    for (let s = 0; s < ground.length; s++) { if (at[s]! > 0.5) { ground[s] = 1; } }
     // Nothing goes off the one side of the picture and on to it again at the other.
     for (let s = 0; s < ground.length; s += sheet.wide) { ground[s] = 0; ground[s + sheet.wide - 1] = 0; }
     const over = [...new Set(plan.ways.flatMap(v => v.over))]

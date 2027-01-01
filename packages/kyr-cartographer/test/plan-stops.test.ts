@@ -31,6 +31,16 @@ describe('where one can stand', () => {
     const { step } = PlanStops.of(StructurePlan.of(Cistern.record), { stops: { water: 'nothing' } });
     expect(step[Math.floor(4 * 8) * Cistern.stops.wide + 12 * 8]).toBe(0);
   });
+  // The floor last asked of is kept (PlanStops.of): never for one that is another, nor as whoever asked has changed it.
+  it('is found again for a floor that is not the same, and is nobody else\'s to change', () => {
+    const plan = StructurePlan.of(Cistern.record), { step } = PlanStops.of(plan), was = step.slice();
+    step.fill(1);
+    expect(PlanStops.of(plan).step).toEqual(was);
+    const dry = PlanStops.of({ ...plan, shapes: { ...plan.shapes!, marks: [] } }).step;
+    expect([was, dry].map(at => at[4 * 8 * Cistern.stops.wide + 12 * 8])).toEqual([1, 0]);
+    const bare = PlanStops.of({ ...plan, fixtures: [] }).step, bench = 4.5 * 8 * Cistern.stops.wide + 18 * 8;
+    expect([was[bench], bare[bench]]).toEqual([1, 0]);
+  });
   it('is come to over the planks by a body of two squares, and by none of three', () => {
     for (const [across, comes] of [[1, true], [2, true], [3, false]] as const) {
       const reach = new Reach(Cistern.stops, across), far = reach.from([3.6, 9]);
