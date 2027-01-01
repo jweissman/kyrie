@@ -9,10 +9,10 @@ Feature: Companions and hirelings
     In: Character › A town's merchant got to know, and asked along
     Test: tells where home was, where next and the trade, then comes along for twenty coin, the counter shut
 
-  Scenario: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
+  Scenario: walks the shrine-keeper of s0 from first meeting to companion, and the trader to a coin off
     Spec: test/features/character/a-bond-with-the-keeper.pin.test.ts
     In: Character › A bond with the keeper
-    Test: walks the shrine-keeper of s0 from first meeting to companion, and Levan to a coin off
+    Test: walks the shrine-keeper of s0 from first meeting to companion, and the trader to a coin off
 
   Scenario: offers no companionship before trust, and at six she comes for nothing, who keeps the fire said
     Spec: test/town-standing.test.ts

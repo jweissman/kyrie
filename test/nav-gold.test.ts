@@ -10,6 +10,7 @@ import { Wayfinder, type Way } from '../web/reader/stage/wayfinder';
 import { WorldStage } from '../web/reader/stage/world-stage';
 import type { AppState, ReaderApp } from '../web/reader/reader-app';
 import { Glanced } from './support/glanced';
+import { Called } from './support/called';
 
 // The page where the company stands, as a player sees it: the place at rest, Go… opened over it, and the map's card;
 // what is touched in it is kept (a click goes by a way), and nothing is read from it but what the screen shows.
@@ -38,6 +39,8 @@ class Page {
         .map(m => `${Page.text(m[2])}${/\baimed\b/.test(m[1]!) ? ' ◆' : ''}`)]);
   }
   preview(): string { return Page.text(/<aside class="wf-preview"[\s\S]*?<\/aside>/.exec(this.go())?.[0]); }
+  // A place of a house as the page writes it: Averil's chandlery, whoever keeps it.
+  static house(g: Glanced, id: string): string { return Called.of(g.s).name(id).replace(/'/g, '’'); }
   where(): string { return Page.text(/<h2>(.*?)<\/h2>/.exec(this.go())?.[1]); }
   row(name: string): Way { return Wayfinder.ways(this.app).find(w => GlanceStage.short(w.name) === name)!; }
   // To a place, where the company is not there already.
@@ -81,7 +84,7 @@ describe('Go… and the gold, for a player come home', () => {
     // shops are off the market street, gone to by the market's one way (ways follow topology, OR-8098).
     expect([...list.keys()]).toEqual(['In the bridge-foot', 'About Brookfast', 'Out of Brookfast']);
     expect(list.get('In the bridge-foot')).toEqual(expect.arrayContaining(['Shrine of Boann', 'Taproom of the Merry Sun']));
-    expect(list.get('In the bridge-foot')).not.toEqual(expect.arrayContaining(['Averil’s chandlery']));
+    expect(list.get('In the bridge-foot')).not.toEqual(expect.arrayContaining([Page.house(g, 'region__s2_chandlery')]));
     expect([...list.values()].flat().filter(n => /^(Green|Bridge-foot)/.test(n))).toEqual([]);
     expect(list.get('About Brookfast')).toEqual(['Edge of town', 'Market', 'Waterside']);
     // Nothing is marked as an aim the company follows here, so nothing is said beside the list unasked, and Go… is
@@ -126,7 +129,7 @@ describe('Go… and the gold, for a player come home', () => {
     const card = Page.text(renderToStaticMarkup(createElement(WorldStage.Town, { app: page.app, screen, town })));
     // Where it stands first; then the map's rows, the engine's journeys from here (MapRows, OR-152), a house of the
     // town setting out by its door as the square does (OR-151), and the last row putting the map away.
-    expect(card).toMatch(new RegExp('^You are in Brookfast Averil’s chandlery\\. (?:(?:To|Set out for) [^.]+? )*'
+    expect(card).toMatch(new RegExp(`^You are in Brookfast ${Page.house(g, 'region__s2_chandlery')}\\. ` + '(?:(?:To|Set out for) [^.]+? )*'
       + '(?:More places… \\d+ of \\d+ )?Put away the map$'));
     expect(card).not.toMatch(/\bgate\b/i);
   }, 60000);

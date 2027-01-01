@@ -15,6 +15,7 @@ import { RunnerFight } from '../src/cli/runner-fight';
 import { VisitedPlaces } from '../src/presentation/visited-places';
 import { Played } from './support/played';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The reference start (mission-22/world/orientation.md §4, step 2): Iscoed, the atlas's salt fen, begins a life already
 // in it, one of three, each in its own place with its own people, and from any of them the other two are in the world
@@ -53,7 +54,8 @@ describe('the reference start, Iscoed', () => {
       expect(held).toMatch(/how many head came down/);
       for (const aim of [/fuel boat/, /sea-gate/]) { expect(held).not.toMatch(aim); }
       const leads = (drove.screen().leads ?? []).map(l => `${l.text} (${l.ask.join(', ')})`).join(' | ');
-      for (const lead of [/chimney.*\(Holgar/, /sea-gate.*\(Reeve Annis Talfryn\)/]) { expect(leads).toMatch(lead); }
+      const asked = [Called.town(drove).like(/chimney.*\({merchant}/), /sea-gate.*\(Reeve Annis Talfryn\)/];
+      for (const lead of asked) { expect(leads).toMatch(lead); }
     }, 180000);
   it('frees the drover by what the drove itself shows: the four drowned in the rhyne, against the clerk\'s count',
     async () => {
@@ -65,16 +67,16 @@ describe('the reference start, Iscoed', () => {
       expect(Iscoed.aims(j)).not.toMatch(/Bran/);
     }, 180000);
   it('lights the cold pans by poling the fuel boat down, and then pays a shift\'s wage', async () => {
-    const j = await Iscoed.begin('pans');
+    const j = await Iscoed.begin('pans'), called = Called.town(j);
     j.roll('pass');
     const fuel = /at (\w+): the salt-pans/.exec(Iscoed.aims(j))![1]!;
     await j.play(`map:${fuel}`, `?map:${fuel}`, `?map:${fuel}`, 'To the staithe', 'Ask Ianto about the fuel boat',
       'Pole Ianto\'s fuel boat down the cut');
     // Down the cut by the company's own journey, walked on the map (TR-20), not by the act.
-    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', 'To Holgar\'s salt-house',
-      'Tell Holgar the fuel boat is at the quay');
+    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', called.say('To {merchant}\'s salt-house'),
+      called.say('Tell {merchant} the fuel boat is at the quay'));
     expect(j.latest).toMatch(/The whole load/);
-    await j.play('Ask Holgar for your week\'s wage', 'To the boiling-house', 'Work a shift at the pans');
+    await j.play(called.say('Ask {merchant} for your week\'s wage'), 'To the boiling-house', 'Work a shift at the pans');
     expect(j.latest).toMatch(/three coin into your hand/);
   }, 180000);
   it('shuts the sea-gate with the pawl brought up out of the dark well, and finds it was sawn loose', async () => {

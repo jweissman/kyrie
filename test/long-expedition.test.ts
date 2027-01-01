@@ -8,6 +8,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { WrenRecord } from './support/wren-record';
 import { Played } from './support/played';
 import { FavourAsked } from './support/favour-asked';
+import { Called } from './support/called';
 
 // A whole first expedition, as it was played by the words on the page
 // (doc/history/missions/14/expedition.md (archived: docs-archive-2026-12-28)):
@@ -26,9 +27,9 @@ import { FavourAsked } from './support/favour-asked';
 // and a garnet in the adit, a tally-board and a hidden switch at the crossing, a zircon at the ore pass.)
 class Expedition {
   static readonly steps = [
-    'bailey', 'Wooden.Wolf', '^Ask Fargrim how things are', 'old.workings', 'Ask.Thoradin.whether',
-    'Ask.Thoradin.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "Ulfgar's.door", '^Ask Ulfgar how things are',
-    'what.the.old.workings', 'Buy.a.torch(?! for)', 'Buy.a.crowbar(?! for)', "Ulfgar's.door",
+    'bailey', 'Wooden.Wolf', '^Ask {innkeeper} how things are', 'old.workings', 'Ask.{traveller}.whether',
+    'Ask.{traveller}.to.join', 'Buy.one.ration', 'door.of.the.Wooden', "{merchant}'s.door", '^Ask {merchant} how things are',
+    'what.the.old.workings', 'Buy.a.torch(?! for)', 'Buy.a.crowbar(?! for)', "{merchant}'s.door",
     'path.up.onto.Ironedge.to.the.foot', 'to.the.foot.of.Ironedge$', 'track.to.Goldhold$', 'way.in',
     'passage.to.the.adit$', 'Light.a.torch', "Collect a Delver's pay-token(?! for)",
     'Collect a huge cushion-cut garnet(?! for)', 'gallery to the smithy', 'Gather up the coins',
@@ -41,9 +42,9 @@ class Expedition {
     'Collect a string of star-iron beads(?! for)', 'Collect a rough zircon blue(?! for)',
     'Collect a lump of star-iron(?! for)', 'drift to the shaft head', 'drift to the old stope',
     'gap behind the rubble to the air shaft', 'iron rungs', 'track to the foot',
-    'to the foot of Ironedge by Brookvillage$', 'path up onto Ironedge to the bailey', "Ulfgar's door",
+    'to the foot of Ironedge by Brookvillage$', 'path up onto Ironedge to the bailey', "{merchant}'s door",
     'Sell a lump of star-iron', 'Sell a lump of star-iron', 'Sell a lump of star-iron',
-    'Sell a string of star-iron beads', 'Sell a rough zircon blue', 'Sell a huge cushion-cut garnet', "Ulfgar's door",
+    'Sell a string of star-iron beads', 'Sell a rough zircon blue', 'Sell a huge cushion-cut garnet', "{merchant}'s door",
     'door of the Wooden Wolf', 'Take a bed and supper'];
   static async start() {
     const w = await WorldAssembler.assemble('wren', NodeBundleSource.shared,
@@ -53,8 +54,9 @@ class Expedition {
     return s;
   }
   static async play(s: PlaySession, steps: readonly string[]) {
-    for (const step of steps) {
-      const re = new RegExp(step, 'i'), all = () => PlayerView.choices(s.campaign);
+    for (const words of steps) {
+      // Whoever is meant is said by what they are in the town (Called).
+      const re = Called.town(s).like(new RegExp(words, 'i')), step = re.source, all = () => PlayerView.choices(s.campaign);
       // A door off a quarter's heart, taken from where the way to that heart is (ways follow topology, OR-8098).
       const via = all().some(x => re.test(x.choice.name)) ? undefined
         : KnownWays.quarterWay(s.campaign, step, all().map(x => ({ command: x.choice.id })));
@@ -75,7 +77,8 @@ describe('a first expedition, played through', () => {
   it('comes home with what it carried up, sold, and its companion standing: and replays to the same world', async () => {
     const s = await Expedition.start(), fight = Expedition.steps.indexOf('Attack the goblins') + 1;
     // Thoradin comes through the goblins standing: he can still be asked, there and at home.
-    const asks = () => PlayerView.choices(s.campaign).some(c => /^Ask Thoradin /.test(c.choice.name));
+    const called = Called.town(s), rx = called.like(/^Ask {traveller} /);
+    const asks = () => PlayerView.choices(s.campaign).some(c => rx.test(c.choice.name));
     await Expedition.play(s, Expedition.steps.slice(0, fight));
     expect(asks()).toBe(true);
     await Expedition.play(s, Expedition.steps.slice(fight));
@@ -87,7 +90,7 @@ describe('a first expedition, played through', () => {
     // their number (REV-22), and a quarter of the worth of what she found (the play-structure investigation's PT-02).
     const wenna = s.campaign.readout.creatures.find(c => c.name === 'Wenna')!;
     expect(wenna.state.experience).toBeGreaterThan(100);
-    expect(s.campaign.readout.creatures.find(c => c.name === 'Thoradin')!.state.hp).toBeGreaterThan(0);
+    expect(s.campaign.readout.creatures.find(c => c.name === called.name('traveller'))!.state.hp).toBeGreaterThan(0);
     const again = await Expedition.start();
     await again.replay(s.transcript.steps);
     expect(again.canonical()).toBe(s.canonical());

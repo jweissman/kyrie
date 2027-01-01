@@ -4,9 +4,10 @@ import { Runner, type Said } from '../src/cli/runner';
 import { ScreenModel } from '../src/ui/screen-model';
 import { Wounded } from './support/wounded';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The third cold play of the golden route (mission-22/cold/cold-3-report.md), each finding held where it was met:
-// the question the company came to ask leads where it is asked, though no aim is followed (CL-25: at Holgar's the
+// the question the company came to ask leads where it is asked, though no aim is followed (CL-25: at the salter's the
 // four had asked him about the old kingdom, the rats in the rest).
 const said = (x: Said | { error: string }): Said => { if ('error' in x) { throw new Error(x.error); } return x; };
 describe('the drove road, after the third cold play', () => {
@@ -22,7 +23,7 @@ describe('the drove road, after the third cold play', () => {
     // four, which lead with aims held.
     expect(ScreenModel.build(journey.campaign).weighty).toContain('region__s1_u_rats_job_ask');
     const s = said(await r.ask(JSON.stringify({ act: 'talk:region__s1_merchant' })));
-    expect([...s.offer.primary, ...s.offer.rest].map(o => o.label)).toContain('Holgar: the rats in the corn-store');
+    expect([...s.offer.primary, ...s.offer.rest].map(o => o.label)).toContain(Called.town(journey).say('{merchant}: the rats in the corn-store'));
   }, 180000);
   // CL-25: at the customs-house, with Bran's line to read and Mardle to talk to, no way the company has not taken is
   // led with for being untaken: "To the taproom of the Stone Horn" had led from the third turn on for no reason.
@@ -59,7 +60,7 @@ describe('the first reference-loop cold round', () => {
     j.roll('pass'); await j.play('after the same thing'); j.roll();
     // OR-7532: at the board, the standing bounty on bands put down, said so.
     j.put('party', 'region__s1_taproom');
-    expect(j.choices().map(c => c.label)).toContain('Claim from Finnan the bounty on the beetles');
+    expect(j.choices().map(c => c.label)).toContain(Called.town(j).say('Claim from {innkeeper} the bounty on the beetles'));
     // OR-7531: the captain falls on the company a night later, and the break is told with its cause.
     j.put('party', 'region__s1_shrine');
     // (The priest calls the company over in the first wait.)

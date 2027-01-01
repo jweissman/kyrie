@@ -5,6 +5,7 @@ import { ModuleWriter } from 'kyr-lang';
 import { Companions } from '../src/process';
 import { Pursuit } from '../src/session/pursuit';
 import { Glanced } from './support/glanced';
+import { Called } from './support/called';
 
 // The owner's play of 11 November: "Lay the dead in the crypt under the churchyard, and find out who raised them" led
 // to the crypt, and there the page offered the ossuary close by and the churchyard up, neither as the aim's, and
@@ -58,6 +59,6 @@ describe('the dead under the churchyard, followed', () => {
     expect(g.glance.acts.map(a => a.label).join(' | ')).not.toMatch(/Search here/);
     // Its only gold another aim held, to be taken up meanwhile (OR-11106, AimMeanwhile), and drawn as it (OR-11543).
     expect(g.glance.acts.filter(a => a.continues).map(a => a.why)).toEqual(['held']);
-    expect(Crypt.aims(g)).toEqual(['Resolve to see about Tuck\'s wood-yard']);
+    expect(Crypt.aims(g)).toEqual([Called.town(s).say('Resolve to see about {merchant}\'s wood-yard')]);
   }, 120000);
 });

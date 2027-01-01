@@ -10,6 +10,7 @@ import { Narrator } from '../src/presentation/narrator';
 import { Spoken } from '../src/presentation/spoken';
 import { ModuleParser, ModuleWriter } from 'kyr-lang';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // The narrator chooses what to tell. What someone says when asked is said in their words, where they say it; the sky
 // is told when the company comes out under it, not at every step under the same sky, and never under a roof as if it
@@ -34,14 +35,14 @@ class Telling {
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Harrehes is
 // Brookborough, Oakhurst Oakwood).
 describe('the narrator', () => {
-  it('names someone by a role that says who they are without an article: Gale, who speaks for Brookborough', async () => {
+  it('names someone by a role that says who they are without an article: whoever speaks for Brookborough', async () => {
     const w = await WorldAssembler.assemble('b2', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'b2', w.source);
     GeneratedWorld.put(s, 's4_green');
     await Played.leg(s, 'wait');
     const presence = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign)).presence.join(' ');
-    expect(presence).toContain('Gale, who speaks for Brookborough');
+    expect(presence).toContain(Called.of(s, 'region__s4_').say('{innkeeper}, who speaks for Brookborough'));
     expect(presence).not.toContain('a who');
   }, 60000);
   it('sets an answer as the words of whoever gave it', () => {

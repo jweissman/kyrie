@@ -3,6 +3,7 @@ import { PlayTool } from '../../../src/cli/play-tool';
 import { ModuleWriter } from 'kyr-lang';
 import { GeneratedWorld } from '../../support/generated';
 import { MadeLife } from '../../support/made-life';
+import { Called } from '../../support/called';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each standing's start (the owner, 29
 // November, evening: "increasing difficulty levels, starting with more resources but less room to maneuver and more
@@ -68,16 +69,17 @@ describe('Character › Two lives of one country', () => {
   afterAll(() => { thief = mage = undefined as unknown as MadeLife; });
   it('at the inn: somebody who worked the barges with the one is only glad of the other, and the lock is the thief\'s to see', async () => {
     for (const life of [thief, mage]) { await life.to('taproom'); }
-    expect(await thief.talks('traveller')).toBe('Four years ago, Thea worked the same barges as you. ‘My ring is down the well.’');
-    expect(await mage.talks('traveller')).toBe('‘A new face,’ says Thea, and is plainly glad of one.');
+    const called = Called.town(thief.s);
+    expect(await thief.talks('traveller')).toBe(called.say('Four years ago, {traveller} worked the same barges as you. ‘My ring is down the well.’'));
+    expect(await mage.talks('traveller')).toBe(called.say('‘A new face,’ says {traveller}, and is plainly glad of one.'));
     expect([thief.offers('tie_help'), mage.offers('tie_help')])
-      .toEqual([[expect.stringMatching(/^Fetch Thea's ring · .+ · one try$/)], []]);
+      .toEqual([[expect.stringMatching(called.like(/^Fetch {traveller}'s ring · .+ · one try$/))], []]);
     thief.s.campaign.forced = 'pass';
     await thief.does('tie_help');
     thief.s.campaign.forced = undefined;
     expect(thief.holds('grateful', 'region__s1_traveller', 'party')).toBe(true);
     for (const life of [thief, mage]) { await life.leaves(); }
-    expect([thief.offers('show_wrong('), mage.offers('show_wrong(')]).toEqual([['Tell Finnan the lock has been picked at'], []]);
+    expect([thief.offers('show_wrong('), mage.offers('show_wrong(')]).toEqual([[called.say('Tell {innkeeper} the lock has been picked at')], []]);
     expect(await thief.does('show_wrong(')).toContain('Tonight’s bed is paid for.');
     expect(thief.holds('warmTo', 'region__s1_innkeeper', 'party')).toBe(true);
   }, 120000);
@@ -91,7 +93,7 @@ describe('Character › Two lives of one country', () => {
     expect([thief.sold(), mage.sold()]).toEqual([false, true]);
     await thief.does('carry_water(');
     expect([refuses(thief), thief.sold()]).toEqual([false, true]);
-    expect(mage.offers('show_wrong(')).toEqual(['Tell Levan a jar is marked wrong']);
+    expect(mage.offers('show_wrong(')).toEqual([Called.town(mage.s).say('Tell {merchant} a jar is marked wrong')]);
   }, 120000);
   it('at the shrine: the one who read there once is known, and the other has only his errand', async () => {
     for (const life of [thief, mage]) { await life.to('shrine'); }

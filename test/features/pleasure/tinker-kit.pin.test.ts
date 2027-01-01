@@ -5,6 +5,7 @@ import { GeneratedWorld } from '../../support/generated';
 import { RunnerFind } from '../../support/runner-find';
 import { TalkWay } from '../../support/talk-way';
 import { Kept } from '../../support/kept';
+import { Called } from '../../support/called';
 
 // Fun Friday's tinker kit (data/kits/tinker;
 // doc/history/design/fun-fridays-tinker-kit.md (archived: docs-archive-2026-12-28)): a practitioner of a craft
@@ -85,9 +86,9 @@ describe('the tinker kit, five occasions in Iscoed', () => {
     expect(`${fetched} ${await Occasion.take(r, /^Wait a while/)}`).toContain('does not look up when you pass');
   }, 180000);
   // The resident: the kit binds whoever practises the craft in the town, and the pump is mended with them.
-  it('Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, Hesper Lowe and Elfred alike', async () => {
-    for (const [place, who] of [['s1_green', 'Hesper Lowe'], ['s2_green', 'Elfred']] as const) {
-      const { r, c } = await Occasion.start(place);
+  it('Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, apprentice and tinker alike', async () => {
+    for (const [place, id] of [['s1_green', 's1_hesper'], ['s2_green', 's2_r5']] as const) {
+      const { r, c } = await Occasion.start(place), who = Called.of(r.session, 'region__').name(id);
       expect(Occasion.text(r.said('look'))).toContain(`${who} has the cap off the old pump, both arms down its throat`);
       expect(await Occasion.take(r, new RegExp(`^Help ${who} take the old pump apart`))).toContain(`${who} names each piece`);
       expect(await Occasion.take(r, new RegExp(`^Ask ${who} how a pump knows`))).toContain(`says ${who}, delighted to be asked`);

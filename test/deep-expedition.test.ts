@@ -13,6 +13,7 @@ import { DeepTime } from '../src/world/deep/deep-time';
 import { Played } from './support/played';
 import { Wounded } from './support/wounded';
 import { LooseCoin } from './support/loose-coin';
+import { Called } from './support/called';
 
 // The deep site a Delver country has, played as a player plays it, by the words on the page: heard of at the home
 // inn, walked to by the way that was told, gone into by torchlight; the clock kept to the minute; its dwellers met
@@ -33,7 +34,9 @@ class Delve {
   }
   static names(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.name); }
   // Takes the first choice whose words match, and says what the player would read after it.
-  static async take(s: PlaySession, pattern: RegExp) {
+  // Whoever is meant is said by what they are in the town (Called).
+  static async take(s: PlaySession, words: RegExp) {
+    const pattern = Called.town(s).like(words);
     // A door off a quarter's heart, taken from where the way to that heart is (ways follow topology, OR-8098).
     const all = PlayerView.choices(s.campaign), via = all.some(c => pattern.test(c.choice.name)) ? undefined
       : KnownWays.quarterWay(s.campaign, pattern.source, all.map(c => ({ command: c.choice.id })));
@@ -55,7 +58,7 @@ class Delve {
     return [...(leaf.exchange?.lines ?? []).map(l => l.text), ...leaf.situation, ...leaf.presence].join(' ');
   }
   static readonly inn = [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
-    /^Ask Fargrim how things are/];
+    /^Ask {innkeeper} how things are/];
   static readonly road = [/^Take the door of the Wooden Wolf/, /^Take the path up onto Ironedge to the foot/,
     /^Take .+ to the foot of Ironedge$/, /^Take the track to Goldhold$/,
     /^Take the way in to the adit mouth/, /^Take the passage to the adit$/];
@@ -68,13 +71,13 @@ describe('a deep site, from the inn', () => {
     const rooms = s.campaign.module.entities.filter(e => e.id.startsWith(`region__${deep.id}_`) && e.space?.kind === 'room');
     expect(rooms.length).toBeGreaterThanOrEqual(25);
     await Delve.walk(s, Delve.inn);
-    const told = await Delve.take(s, /^Ask Fargrim about the old workings$/);
+    const told = await Delve.take(s, /^Ask {innkeeper} about the old workings$/);
     expect(told).toContain('Goldhold');
     expect(told).toMatch(/The way to .+: to the foot of Ironedge, where the track to it starts/);
   }, 90000);
   it('is walked to by the way told, gone into by torchlight, a few minutes at a time', async () => {
     const { s } = await Delve.start('warrior');
-    await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, ...Delve.road]);
+    await Delve.walk(s, [...Delve.inn, /^Ask {innkeeper} about the old workings$/, ...Delve.road]);
     expect(Delve.page(s)).toContain('pitch dark');
     const lit = ScreenModel.build(s.campaign).clock;
     await Delve.walk(s, [/^Light a torch$/, /^Take the gallery to the crossing$/]);
@@ -96,7 +99,7 @@ describe('a deep site, from the inn', () => {
   }, 90000);
   it('meets its goblins with words, at the odds the page tells, and a word that goes badly is answered', async () => {
     const { s } = await Delve.start('warrior');
-    await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, ...Delve.road, /^Light a torch$/,
+    await Delve.walk(s, [...Delve.inn, /^Ask {innkeeper} about the old workings$/, ...Delve.road, /^Light a torch$/,
       /^Take the gallery to the crossing$/]);
     // The old wolf that came into the mine with OR-1230 taken out of the crossing (a pair till OR-11142): the goblins'
     // words are the subject.
@@ -118,8 +121,8 @@ describe('a deep site, from the inn', () => {
     // The renewal's case, not the fight's: the crossing's goblins are brought near their end before it.
     const { s } = await Delve.start('warrior', 6);
     // A second torch from the smith, for the second day.
-    await Delve.walk(s, [...Delve.inn, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
-      /^Take Ulfgar's door/, /^Buy a torch/, /^Take Ulfgar's door/, ...Delve.road.slice(1), /^Light a torch$/,
+    await Delve.walk(s, [...Delve.inn, /^Ask {innkeeper} about the old workings$/, /^Take the door of the Wooden Wolf/,
+      /^Take {merchant}'s door/, /^Buy a torch/, /^Take {merchant}'s door/, ...Delve.road.slice(1), /^Light a torch$/,
       /^Take the gallery to the crossing$/]);
     const w = s.campaign.world, here = w.one('at', 'party');
     Wounded.at(s.campaign, w.related('at').find(r => r.args[1] === here && /_dwellers$/.test(r.args[0]!))!.args[0]!);

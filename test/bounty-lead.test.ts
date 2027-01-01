@@ -14,6 +14,7 @@ import type { Choice } from '../src/presentation/choice-list';
 import { GoldFollower } from './support/gold-follower';
 import { Walked } from './support/walked';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // A price on the raiders' chief says where the raiders are: the widow on her town's green looks toward their hold as
 // she offers it, and her word puts it on the company's map, somewhere to set out toward (a fresh play of Mission 17
@@ -120,7 +121,7 @@ describe('the widow\'s price on iscoed', () => {
     f = await act(f.question!.place!.controls[0]!);
     const he = f.question!.place!.rows[0]!;
     expect([he.id, f.question!.place!.depths![he.id]!.title])
-      .toEqual(['region__s1_u_hand#talk', 'Piers Tolley: where his drove went']);
+      .toEqual(['region__s1_u_hand#talk', Called.town(host.played!).say('{u_hand}: where his drove went')]);
     f = await act(he);
     expect(host.played!.transcript.steps.slice(-2).map(x => x.command))
       .toEqual(['talk_to(region__s1_u_hand)', 'region__s1_u_hand_ask']);

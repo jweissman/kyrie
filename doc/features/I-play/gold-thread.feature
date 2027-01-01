@@ -175,10 +175,10 @@ Feature: Aims and the gold thread
     In: the act that matters, among the four and gold (CL-33)
     Test: at the gate-well, the pawl found: taking it (cold play 5's 6)
 
-  Scenario: at the windlass with Gesk hired, the wind gold among the four (its 10); and after a try that did not come off, and a wait, still the step
+  Scenario: at the windlass with a pilgrim hired, the wind gold among the four (its 10); and after a try that did not come off, and a wait, still the step
     Spec: test/cl33-four.test.ts
     In: the act that matters, among the four and gold (CL-33)
-    Test: at the windlass with Gesk hired, the wind gold among the four (its 10); and after a try that did not come
+    Test: at the windlass with a pilgrim hired, the wind gold among the four (its 10); and after a try that did not come
       off, and a wait, still the step
 
   Scenario: turned to Ianto at the staithe: poling his boat among what is had of him, first

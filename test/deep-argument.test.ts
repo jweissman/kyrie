@@ -12,6 +12,7 @@ import { TopicGrounds } from '../src/ui/topic-grounds';
 import { Journey } from '../src/session/journey';
 import { Kept } from './support/kept';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // An argument with consequences (Proof B): Highburgh's priest holds that the Delvers' wall must stay shut, and will not
 // pray for, heal or raise whoever opens it. The company can argue it out, each way once, at odds the page states:
@@ -32,21 +33,23 @@ class Shrine {
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'wren', w.source);
     await this.walk(s, [/^Take the road to the bailey/, /^Take the door of the Wooden Wolf/,
-      /^Ask Fargrim how things are/, /^Ask Fargrim about the old workings$/, /^Take the door of the Wooden Wolf/,
-      /^Take the shrine porch in Brookvillage/]);
+      /^Ask {innkeeper} how things are/, /^Ask {innkeeper} about the old workings$/,
+      /^Take the door of the Wooden Wolf/, /^Take the shrine porch in Brookvillage/]);
     // The wall seen, from the room above it, as asking after it needs (OR-1680: the walled stair is asked of by one
     // who has stood at it, never on the place's name alone).
     const ask = s.campaign.module.actions.find(a => a.topic && /_wall$/.test(a.id))!;
     const above = TopicGrounds.of(ask.requires).find(g => g.kind === 'been')!.on;
     this.set(s, [{ kind: 'assert', call: ModuleWriter.call('been', 'party', above) }]);
-    await this.walk(s, [/^Ask Baern about the walled stair/]);
-    // A company that has not heard the innkeeper's grandmother's saying (S2-4: asked about the workings, Fargrim
-    // tells what the thing below cannot bear): what the priest is argued with is all it knows of the bane.
+    await this.walk(s, [/^Ask {priest} about the walled stair/]);
+    // A company that has not heard the innkeeper's grandmother's saying (S2-4: asked about the workings, the
+    // innkeeper tells what the thing below cannot bear): what the priest is argued with is all it knows of the bane.
     this.set(s, [{ kind: 'retract', call: ModuleWriter.call('knows', 'party', 'region__w9_bane') }]);
     return s;
   }
   static names(s: PlaySession) { return PlayerView.choices(s.campaign).map(c => c.choice.name); }
-  static async take(s: PlaySession, pattern: RegExp) {
+  // Whoever is meant is said by what they are in the town (Called).
+  static async take(s: PlaySession, words: RegExp) {
+    const pattern = Called.town(s).like(words);
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No ${pattern}: ${this.names(s).join(' | ')}`); }
     const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
@@ -69,7 +72,8 @@ class Shrine {
 // Brookvillage).
 describe('the walled stair, argued at the shrine', () => {
   it('tells the dice of a check apart from what came of it, so that a reader may leave them untold', async () => {
-    const s = await Shrine.start(), c = PlayerView.choices(s.campaign).find(x => /^Watch Baern/.test(x.choice.name))!;
+    const s = await Shrine.start(), watch = Called.town(s).like(/^Watch {priest}/);
+    const c = PlayerView.choices(s.campaign).find(x => watch.test(x.choice.name))!;
     const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const lines = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),
@@ -79,20 +83,21 @@ describe('the walled stair, argued at the shrine', () => {
     expect(lines.some(l => l.kind === 'telling' && /down there/.test(l.text))).toBe(true);
   }, 60000);
   it('is the priest\'s to forbid, and is argued at odds the page states', async () => {
-    const s = await Shrine.start();
+    const s = await Shrine.start(), called = Called.town(s);
     expect(Shrine.names(s)).toEqual(expect.arrayContaining([
       // Each way of arguing it is tried once, and says so before it is tried (the audit's SLIP-08).
-      'Argue with Baern for going down, not walling it in · unlikely · one try',
-      'Watch Baern for a grief left unsaid · an even chance · one try',
-      'Tell Baern the stair will be opened whatever is said · an even chance · one try',
-      'Promise Baern to shut the stair again after']));
+      'Argue with {priest} for going down, not walling it in · unlikely · one try',
+      'Watch {priest} for a grief left unsaid · an even chance · one try',
+      'Tell {priest} the stair will be opened whatever is said · an even chance · one try',
+      'Promise {priest} to shut the stair again after'].map(l => called.say(l))));
     // Evidence is offered only to a company that has the makers' words to give.
-    expect(Shrine.names(s).some(n => n.startsWith('Read Baern the words cut in the wall'))).toBe(false);
+    expect(Shrine.names(s).some(n => n.startsWith(called.say('Read {priest} the words cut in the wall')))).toBe(false);
   }, 90000);
   it('is won by seeing the grief behind the doctrine and speaking to it; won, the priest tells what is below', async () => {
     const s = await Shrine.start();
-    expect(await Shrine.take(s, /^Watch Baern for a grief left unsaid/)).toContain('insight check');
-    const c = PlayerView.choices(s.campaign).find(x => /^Speak to Baern of the lost brother/.test(x.choice.name))!;
+    expect(await Shrine.take(s, /^Watch {priest} for a grief left unsaid/)).toContain('insight check');
+    const speak = Called.town(s).like(/^Speak to {priest} of the lost brother/);
+    const c = PlayerView.choices(s.campaign).find(x => speak.test(x.choice.name))!;
     const before = PlayerView.observe(s.campaign), event = await Played.leg(s, c.choice.id);
     const feedback = ActionFeedbackView.read(s.campaign, event, before);
     const told = Narrator.leaf(s.campaign, ScreenModel.build(s.campaign),
@@ -102,14 +107,14 @@ describe('the walled stair, argued at the shrine', () => {
     // Told in the priest's words, it is not noted again under them word for word (OR-30).
     expect(feedback.discoveries.join(' ')).toContain('cannot bear the light of noon');
     expect((told.noted ?? []).filter(n => n.kind === 'learned' && /light of noon/.test(n.text))).toEqual([]);
-    expect(Shrine.names(s)).toContain('Ask Baern again about the walled stair');
+    expect(Shrine.names(s)).toContain(Called.town(s).say('Ask {priest} again about the walled stair'));
   }, 90000);
   it('is lost for good by a threat: the shrine is shut to the company, and shows it', async () => {
-    const s = await Shrine.start();
-    expect(Shrine.names(s).some(n => /^Ask Baern for the shrine's care/.test(n))).toBe(true);
-    await Shrine.take(s, /^Tell Baern the stair will be opened/);
+    const s = await Shrine.start(), care = Called.town(s).like(/^Ask {priest} for the shrine's care/);
+    expect(Shrine.names(s).some(n => care.test(n))).toBe(true);
+    await Shrine.take(s, /^Tell {priest} the stair will be opened/);
     expect(Shrine.test(s, 'refusesService', Shrine.priest, 'party')).toBe(true);
-    expect(Shrine.names(s).some(n => /^Ask Baern for the shrine's care/.test(n))).toBe(false);
+    expect(Shrine.names(s).some(n => care.test(n))).toBe(false);
     expect(await Shrine.take(s, /^Wait a while$/)).toBeDefined();
     expect(PlayerView.observe(s.campaign).observations.map(o => o.text).join(' ')).toContain('The shrine is shut to whoever');
   }, 90000);
@@ -120,7 +125,7 @@ describe('the walled stair, argued at the shrine', () => {
     await Shrine.take(defied, /^Wait a while$/);
     expect(Shrine.test(defied, 'refusesService', Shrine.priest, 'party')).toBe(true);
     const promised = await Shrine.start();
-    await Shrine.take(promised, /^Promise Baern to shut the stair again/);
+    await Shrine.take(promised, /^Promise {priest} to shut the stair again/);
     expect(Shrine.test(promised, 'refusesService', Shrine.priest, 'party')).toBe(false);
     Shrine.set(promised, [{ kind: 'retract', call: ModuleWriter.call('state', Shrine.wall(promised), 'region__standing') },
       { kind: 'assert', call: ModuleWriter.call('state', Shrine.wall(promised), 'region__broken') }]);
@@ -138,7 +143,8 @@ describe('the walled stair, argued at the shrine', () => {
   it('is argued in the ways its public content names', async () => {
     DeepArgument.said.moves.push({ id: 'bell', label: 'Ring the shrine bell for {priest}', check: 'persuasion, dc_easy',
       yes: '{priest} listens to the bell.', no: '{priest} does not listen.' });
-    try { expect(Shrine.names(await Shrine.made())).toContain('Ring the shrine bell for Baern · an even chance · one try'); } finally {
+    try { const s = await Shrine.made();
+      expect(Shrine.names(s)).toContain(Called.town(s).say('Ring the shrine bell for {priest} · an even chance · one try')); } finally {
       DeepArgument.said.moves.pop();
     }
   }, 120000);

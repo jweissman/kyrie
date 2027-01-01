@@ -7,6 +7,7 @@ import { ModuleWriter, ModuleParser } from 'kyr-lang';
 import { ScreenModel } from '../src/ui/screen-model';
 import { GeneratedWorld } from './support/generated';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // Whoever joins a company is somebody. a1's Cyril, a pedlar met at the inn at Lowmouth, comes from another settlement
 // of the country, where someone of theirs holds a post: talked to on the road, Cyril says so, and has news of a place
@@ -21,7 +22,8 @@ class Fellowship {
     return { w, s: await PlaySession.start(w.path, seed, w.source) };
   }
   static ways(s: PlaySession): string[] { return PlayerView.choices(s.campaign).map(c => c.choice.name); }
-  static async take(s: PlaySession, pattern: RegExp) {
+  static async take(s: PlaySession, words: RegExp) {
+    const pattern = Called.town(s).like(words);
     const c = PlayerView.choices(s.campaign).find(x => pattern.test(x.choice.name));
     if (!c) { throw new Error(`No choice like ${pattern}: ${this.ways(s).join(' | ')}`); }
     return Played.leg(s, c.choice.id);
@@ -48,27 +50,28 @@ class Fellowship {
 describe('a fellow traveller', () => {
   it('is talked to anywhere the company is, of home and of what their calling taught them', async () => {
     const { s } = await Fellowship.start();
-    await Fellowship.hire(s, 's1', 'Cyril');
+    await Fellowship.hire(s, 's1', Called.town(s).name('traveller'));
     GeneratedWorld.put(s, 's1_green');
     await Played.leg(s, 'wait');
-    expect(ScreenModel.build(s.campaign).people.find(p => p.companion)?.name).toBe('Cyril, pedlar');
-    const home = await Fellowship.take(s, /^Ask Cyril about home$/);
+    expect(ScreenModel.build(s.campaign).people.find(p => p.companion)?.name).toBe(`${Called.town(s).name('traveller')}, pedlar`);
+    const home = await Fellowship.take(s, /^Ask {traveller} about home$/);
     expect(home.response).toContain(Fellowship.kin(s, 's1_traveller').name);
-    const news = await Fellowship.take(s, /^Ask Cyril for the news$/);
+    const news = await Fellowship.take(s, /^Ask {traveller} for the news$/);
     expect(news.response).toContain('Folk go quiet when it comes up');
     expect(s.campaign.world.related('knows').some(r => r.args[0] === 'party' && /^region__w\d+_named$/.test(r.args[1]!))).toBe(true);
     // Neither is said twice.
-    expect(Fellowship.ways(s).filter(w => /^Ask Cyril (about home|for the news)$/.test(w))).toEqual([]);
+    const again = Called.town(s).like(/^Ask {traveller} (about home|for the news)$/);
+    expect(Fellowship.ways(s).filter(w => again.test(w))).toEqual([]);
   }, 60000);
   it('tells a story of their own on quiet nights, a part a night', async () => {
     const { s } = await Fellowship.start();
-    await Fellowship.hire(s, 's1', 'Cyril');
-    const told: string[] = [];
+    await Fellowship.hire(s, 's1', Called.town(s).name('traveller'));
+    const told: string[] = [], late = Called.town(s).say('Sit up late with {traveller}');
     for (let night = 0; night < 4; night++) {
       await Fellowship.night(s);
-      if (!Fellowship.ways(s).includes('Sit up late with Cyril')) { break; }
-      told.push((await Fellowship.take(s, /^Sit up late with Cyril$/)).response ?? '');
-      expect(Fellowship.ways(s)).not.toContain('Sit up late with Cyril');
+      if (!Fellowship.ways(s).includes(late)) { break; }
+      told.push((await Fellowship.take(s, /^Sit up late with {traveller}$/)).response ?? '');
+      expect(Fellowship.ways(s)).not.toContain(late);
       // Slept out: her own favour, not answered, comes to its hour in the night and breaks the wait (OR-11135).
       for (let n = 0; n < 4 && s.campaign.world.test(ModuleWriter.call('dark')); n++) {
         await Fellowship.take(s, /^Wait until first light$/);
@@ -79,14 +82,15 @@ describe('a fellow traveller', () => {
   }, 120000);
   it('is welcomed home by their own, and the company is fed for the road', async () => {
     const { s } = await Fellowship.start();
-    await Fellowship.hire(s, 's1', 'Cyril');
+    await Fellowship.hire(s, 's1', Called.town(s).name('traveller'));
     const before = s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'));
     // Where they are: behind the counter of an inn, or on the green of a hamlet that has none.
     const kin = Fellowship.kin(s, 's1_traveller');
     GeneratedWorld.put(s, kin.at.replace(/^region__/, ''));
     await Played.leg(s, 'wait');
     expect(s.campaign.world.number(ModuleWriter.call('quantity', 'party', 'rations'))).toBeGreaterThanOrEqual(before + 2);
-    expect((await Fellowship.take(s, new RegExp(`^Ask ${kin.name} about Cyril$`))).response).toContain('Cyril');
+    expect((await Fellowship.take(s, new RegExp(`^Ask ${kin.name} about {traveller}$`))).response)
+      .toContain(Called.town(s).name('traveller'));
   }, 60000);
   it('finds the way through wild country for a company that has lost it', async () => {
     const { w, s } = await Fellowship.start('e5');

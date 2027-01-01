@@ -8,6 +8,7 @@ import { ClientParity } from '../scripts/client-parity';
 import { AsMeant } from './support/as-meant';
 import { BeforeRooms } from './support/before-rooms';
 import { GoldenWalk } from './support/golden-walk';
+import { Called } from './support/called';
 import { MenuTree } from '../src/frame/menu-tree';
 
 // CL-33, the act that matters marked among the four (cold play 5: "the offer is a wall where the act that matters is
@@ -51,7 +52,7 @@ describe('the act that matters, among the four and gold (CL-33)', () => {
   }, 180000);
   // And after a try that did not come off, and a wait, the fresh try the words promise is still the step, gold among
   // the four (OR-241: the first blind cold play of the page, P122 and P136-137: only under Look after an hour's wait).
-  it('at the windlass with Gesk hired, the wind gold among the four (its 10); and after a try that did not come off,'
+  it('at the windlass with a pilgrim hired, the wind gold among the four (its 10); and after a try that did not come off,'
     + ' and a wait, still the step', async () => {
     const failed = await Four.play('elf/mage/Ilse/scholar', weir, 18);
     expect(failed.s.scene.lines.join(' ')).toContain('The drum will not come round');
@@ -64,9 +65,10 @@ describe('the act that matters, among the four and gold (CL-33)', () => {
     const { r, s } = await Four.play('elf/mage/Ilse/scholar', weir, 22);
     const at = Four.read(r, s);
     expect([at.kind, at.gold]).toEqual(['step', true]);
-    // The wind made by Gesk, hired: the row names who of the company makes the check (OR-10272).
+    // The wind made by the pilgrim hired at Gatesend: the row names who of the company makes the check (OR-10272).
     expect(at.runner?.label)
-      .toMatch(/^Set the pawl in its socket and wind the sea-gate shut · Gesk tries it · an even chance/);
+      .toMatch(Called.of(r.session, 'region__s4_')
+        .like(/^Set the pawl in its socket and wind the sea-gate shut · {traveller} tries it · an even chance/));
     expect(at.page?.continues).toBe(true);
   }, 240000);
   it('turned to Ianto at the staithe: poling his boat among what is had of him, first', async () => {

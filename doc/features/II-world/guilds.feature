@@ -24,10 +24,10 @@ Feature: Guilds and crafts
     In: the tinker kit, five occasions in Iscoed
     Test: Reedbridge: or his mistress fetched, who mends it in a breath, and he does not look up after
 
-  Scenario: Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, Hesper Lowe and Elfred alike
+  Scenario: Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, apprentice and tinker alike
     Spec: test/features/pleasure/tinker-kit.pin.test.ts
     In: the tinker kit, five occasions in Iscoed
-    Test: Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, Hesper Lowe and Elfred
+    Test: Porthalen and Wrackham: whoever lives there and mends things has the old pump apart, apprentice and tinker
       alike
 
   Scenario: Gatesend: a master short of a part; a torch spoiled trying, or her salvage searched, and a trade offered
