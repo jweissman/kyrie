@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'bun:test';
+import { describe, expect, it, spyOn } from 'bun:test';
 import { FirstHour } from '../../support/first-hour';
+import { PlaySession } from '../../../src/session/play-session';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each calling's first hour (the owner, 28
 // November, "really dialing things back … make sure the game is interesting and plays on this basis"; register
@@ -49,6 +50,17 @@ const found = (h: Awaited<ReturnType<typeof made>>) => {
   expect([...h.offered].filter(l => /\bthe old dead\b/.test(l))).toEqual([]);
 };
 describe('Character › Each calling\'s first hour', () => {
+  // Walked by the session alone: the host that made the life does nothing more beside it, or the fights it reckons
+  // ahead for a reader, and the countries it draws, are paid for on every move of every walk here (OR-14283).
+  it('is walked with nobody else at work on it', async () => {
+    const beside = spyOn(PlaySession.prototype, 'spend');
+    try {
+      await FirstHour.walk('mage', 0);
+      beside.mockClear();
+      await Bun.sleep(1500);
+      expect(beside.mock.calls.map(([spent]) => spent)).toEqual([]);
+    } finally { beside.mockRestore(); }
+  }, 60000);
   // Eighty moves in four countries, his own aim kept to: since an aim that waits leads on to the rest of its own site
   // (OR-11621), he fights his way through the first level of it and goes down to the second. On s0 the burned men at
   // the back-stone could fell one of the three who stand before them, and he is led off to other work (OR-11676); it
