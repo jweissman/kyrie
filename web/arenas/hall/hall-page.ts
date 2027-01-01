@@ -81,7 +81,7 @@ export class HallPage implements OnStage {
     const { painters, page, play: { room: { arena } } } = this;
     const by = this.small || painters.now.ahead ? painters.now : painters.other();
     await Promise.all([painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false),
-      by && this.floor(by).ready?.()]);
+      this.floor(by ?? painters.now).ready?.()]);
     return !!painters.other();
   }
   private isLit(): boolean { return !!this.painters.now.ahead; }

@@ -8,11 +8,13 @@ export class ArenaMarks {
   private readonly ink = { line: '', glow: '', ground: '' };
   // All but each thing that hides somebody, in the arena's squares.
   private readonly rounds = new WeakMap<Pointed, Path2D>();
-  constructor(private readonly on: CanvasRenderingContext2D, private readonly lens: Pick<ArenaLens, 'scale' | 'view'>) {
+  constructor(private readonly on: CanvasRenderingContext2D, private lens: Pick<ArenaLens, 'scale' | 'view'>) {
     const css = getComputedStyle(document.documentElement);
     const [line, glow, ground] = ['--accent', '--accent-glow', '--ground'].map(name => css.getPropertyValue(name).trim());
     this.ink = { line: line!, glow: glow!, ground: ground! };
   }
+  // Whatever is looked through from now on: a run has another lens than the hall over it (OR-14349).
+  sees(lens: Pick<ArenaLens, 'scale' | 'view'>): void { this.lens = lens; }
   cleared(wide: number, tall: number): void {
     this.on.fillStyle = this.ink.ground;
     this.on.fillRect(0, 0, wide, tall);

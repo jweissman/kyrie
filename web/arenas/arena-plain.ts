@@ -29,7 +29,7 @@ export class ArenaPlain implements ArenaPainter {
   drop(): void { this.canvas.width = 0; }
   private ready({ arena, view, canvas }: Frame): void {
     ArenaCanvas.sized(this.canvas, canvas);
-    this.marks ??= new ArenaMarks(this.on, view);
+    (this.marks ??= new ArenaMarks(this.on, view)).sees(view);
     if (arena === this.arena) { return; }
     const loose = new Set((arena.loose ?? []).map(l => l.name));
     [this.arena, this.fresh] = [arena, true];

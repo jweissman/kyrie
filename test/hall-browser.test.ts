@@ -150,7 +150,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.close();
   }, 30000);
   test('their things open over a card, which waits, and no number of Escapes leaves the run', async () => {
-    await opened('k94');
+    await opened('k53');
     const things = page.locator('.hall-things'), cards = page.locator('.hall-told[data-laid="cards"]');
     await cards.waitFor({ timeout: 60000 });
     const at = await page.locator('.hall-line').textContent(), said = await cards.innerText();
