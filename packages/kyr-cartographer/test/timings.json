@@ -1,6 +1,7 @@
 {
   "version": 1,
   "files": {
+    "test/brush-band.test.ts": 60,
     "test/plan-known.test.ts": 723,
     "test/structure-plan.test.ts": 260,
     "test/plan-holds.test.ts": 220,

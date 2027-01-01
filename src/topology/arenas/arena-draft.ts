@@ -65,7 +65,7 @@ export class ArenaDraft {
   }
   // Rings about a middle, each so far off it, so wide and of a tone of the stone.
   rings(at: Point, through: number, rings: readonly (readonly [far: number, wide: number, tone: number])[],
-    n = 64): this {
+    n = 128): this {
     for (const [far, wide, tone] of rings) {
       const ring = ArenaDraft.round(at, [far, far], n);
       this.mark([...ring, ring[0]!], { lies: 'inlay', tone, line: true, wide, through });

@@ -416,6 +416,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   rightly (OR-14047), and a ring or a coat bought or found is put on from the page (OR-14048). A walk's pages are read for a name left
   unfilled (OR-14045), and the gold goes no more round between a shaft and its chute (OR-14172).
 - **Ruled on:** a calling is tried on three harmless shades before it is taken (DR-691, amended); what stands in water is cut by it (DR-701).
+- **A ring on a floor is one ring:** a wide line is painted once, joined at its corners, where it was a string of strips that gaped at its
+  edge (the owner, of the great hall's sunburst).
+- **The survival game begins bare:** the arena as it stood on main this evening is the measure of how soon a key moves the figure, and an
+  effect is let in only where nobody can feel it (OR-14205). A chapel behind the throne is asked for (OR-14204).
 
 ## Next to land
 

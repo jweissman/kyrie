@@ -88,6 +88,31 @@ export class Brush {
       this.shape([[ax - uy, ay + ux], [bx - uy, by + ux], [bx + uy, by - ux], [ax + uy, ay - ux]], paint);
     }
   }
+  // The same painted at once and joined at its corners, so that a paint half clear lies evenly all the way along it. A
+  // line that ends where it began has no ends.
+  band(points: readonly Point[], width: number, paint: Paint): void {
+    const half = Math.max(width / 2, 0.45 / this.from.unit), [a, z] = [points[0]!, points.at(-1)!];
+    const shut = points.length > 3 && Math.hypot(a[0] - z[0], a[1] - z[1]) < 1e-6;
+    const line = shut ? points.slice(1) : points;
+    const sides = [half, -half].map(off => line.map((at, i): Point => {
+      const was = line[i - 1] ?? (shut ? line.at(-1)! : at), next = line[i + 1] ?? (shut ? line[0]! : at);
+      const [x, y] = Brush.joint(was, at, next);
+      return [at[0] + x * off, at[1] + y * off];
+    }));
+    const [one, other] = sides.map(side => shut ? [...side, side[0]!] : side);
+    this.shape([...one!, ...other!.reverse()], paint);
+  }
+  // Which way the edge of a line lies from a corner of it, and how many times half its width off: no more than three.
+  private static joint(was: Point, at: Point, next: Point): Point {
+    const [a, b] = [Brush.across(was, at), Brush.across(at, next)];
+    const [[ax, ay], [bx, by]] = [a ?? b ?? [0, 0], b ?? a ?? [0, 0]];
+    const [x, y] = [ax + bx, ay + by], far = 2 / Math.max(x * x + y * y, 2 / 3);
+    return [x * far, y * far];
+  }
+  private static across([ax, ay]: Point, [bx, by]: Point): Point | undefined {
+    const long = Math.hypot(bx - ax, by - ay);
+    return long ? [(ay - by) / long, (bx - ax) / long] : undefined;
+  }
   private lay(rows: readonly [number, number], spans: Spans, paint: Paint,
     round?: readonly [number, number, number]): void {
     this.cover.lay(rows, spans, (y, low, most) => { this.put(y, [low, most], paint, round); });

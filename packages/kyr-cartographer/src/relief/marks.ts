@@ -43,7 +43,7 @@ export class Marks {
   private lay(mark: StructureMark): void {
     const { on, sheet: { stone } } = this, { at, lies, tone = 0, through } = mark, dark = 1 - (through ?? 0.06);
     if (mark.line) {
-      on.line(at, mark.wide ?? 0.12, { colour: this.colour(mark), dark: through === undefined ? 0.86 : dark });
+      on.band(at, mark.wide ?? 0.12, { colour: this.colour(mark), dark: through === undefined ? 0.86 : dark });
       return;
     }
     switch (lies) {

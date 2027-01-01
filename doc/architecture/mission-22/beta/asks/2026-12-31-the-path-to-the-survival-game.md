@@ -12,3 +12,11 @@ The path is [survival-game.md](../survival-game.md). Its new rows are OR-14202 a
 > Man, the bare client without effects and the simpler room is _so_ much more perceptually responsive
 
 So the game begins bare, in the plain room, and an effect is let in only if nobody can feel it (survival-game.md, OR-14205).
+
+> It was whatever's on main now
+
+That is 5d41243b40, in Chrome on Windows, a window of 1622 by 1138: the page to beat, named in OR-14205.
+
+> The simple sunburst looks so nice too, although the outermost 'thick' circular edge is too obviously sculpted from rectangles
+
+Mended the same hour: a wide line on a floor is one joined band, painted once, and no more a string of strips. The sunburst stays as it is.
