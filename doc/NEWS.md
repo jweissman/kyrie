@@ -543,6 +543,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   Swiftness. None of it shortens a road yet (OR-14305).
 - **The kitchens** are the second wing behind the hall (OR-14143): an oven lit from a fire that is never out, and a rats' hole to stop.
 - **Whoever runs carries a staff at the trail** (OR-14304), and has feet under the robe.
+- **The gold is always an act that the page draws** (OR-14275), when one act has stood in for another.
+- **A fight that goes on by itself** (OR-14114), a first cut in the lookbook: it stops only where somebody could fall.
 - **Ten fights on one page** (OR-14284), each with its hand; no hand has a page on which nothing can be pressed.
 - **With somebody down, whoever may know of a healer is asked first** (OR-14239); what is said to the company comes before a sound from the
   next place (OR-14271); gold does not go down and up again for each hand hired (OR-14273).
