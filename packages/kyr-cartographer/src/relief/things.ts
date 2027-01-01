@@ -30,7 +30,15 @@ export class Things {
   // on: what stands; lies: what is flat on the floor.
   static of(plan: FloorPlan, on: Brush, lies: Brush): Lamp[] {
     const things = new Things(on, lies, Stones.of(plan).face, !!plan.shapes);
-    for (const f of plan.fixtures) { things.thing(f, plan); }
+    for (const f of plan.fixtures) {
+      if (f.kind === 'canopy' || Grown.isTree(f.kind)) {
+        // A wall-sized tile need not grow the rest of the forest. Include the crown and its shadow.
+        const [x, y, w, h] = f.at, { unit, left, top } = on.from, reach = Math.max(w, h) * 1.6;
+        if (x + w + reach < left || y + h + reach < top || x - reach > left + on.wide / unit
+          || y - reach > top + on.tall / unit) { continue; }
+      }
+      things.thing(f, plan);
+    }
     return things.by.lamps;
   }
   private thing({ kind, at, facing, prop }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {

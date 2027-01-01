@@ -56,17 +56,17 @@ export class Solid {
     }
     this.lathe(c, [x, y, d / r], shape, n * 2);
   }
-  protected rod(c: Colour, r: number, a: Vertex, b: Vertex): void {
+  protected rod(c: Colour, r: number, a: Vertex, ...[b, endRadius = r]: [Vertex, number?]): void {
     const x = b[0] - a[0], y = b[1] - a[1], z = b[2] - a[2], flat = Math.hypot(x, y);
     const u = flat ? x / flat : 1, v = flat ? y / flat : 0, len = Math.hypot(flat, z);
     if (!len) { return; }
     const n = r * this.scale * this.by.on.unit > 420 ? this.count : 8;
-    const start: Vertex[] = [], end: Vertex[] = [];
+    const start: Vertex[] = [], end: Vertex[] = [], f = endRadius / r;
     for (let j = 0; j < n; j++) {
       const t = j * 2 * Math.PI / n, k = r * Math.cos(t), l = r * Math.sin(t) / len;
       const dx = -v * k - u * l * z, dy = u * k - v * l * z;
       start.push(this.point(a[0] + dx, a[1] + dy, a[2] + flat * l));
-      end.push(this.point(b[0] + dx, b[1] + dy, b[2] + flat * l));
+      end.push(this.point(b[0] + dx * f, b[1] + dy * f, b[2] + flat * l * f));
     }
     this.join(c, start, end);
     for (let j = 2; j < n; j++) {

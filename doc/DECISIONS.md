@@ -5725,6 +5725,10 @@ remains visible and throws no light across the room.
 The glass is judged in the room. The twelve petals and the three lights of moon, sun and star are the
 drawing on its wall. Only the fine seams fall away on a small plan.
 
+In the [gardens](architecture/mission-22/beta/asks/2026-12-31-vegetation.md), the forks of a tree carry its leaves.
+The ground shows between the limbs. A crown casts its own shadow along the same ray as the walls. The finer
+sprays cost more faces at close range, so they fall away on a small map while the limbs keep their places.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different

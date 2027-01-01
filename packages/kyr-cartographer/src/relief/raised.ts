@@ -181,7 +181,7 @@ export class Raised {
     const { rgba, lit, of: { stone, shade, outside } } = this, p = s * 4, much = solid[s]! * (1 - open),
       all = open + much;
     if (all <= 0.004) { return; }
-    const dim = 1 - 0.62 * outside.cast.row[x]!, soft = shade.soft.at[s]!;
+    const soft = shade.soft.at[s]!, dim = (1 - 0.62 * outside.cast.row[x]!) * (open ? 1 : soft);
     for (let i = 0; i < 3; i++) {
       rgba[p + i] = (stone[s * 3 + i]! * lit[x * 3 + i]! * soft * open + rgb[s * 3 + i]! * dim * much) / all;
     }

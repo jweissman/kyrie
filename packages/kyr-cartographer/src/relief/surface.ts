@@ -1,3 +1,5 @@
+import { Field } from './field';
+import { Shade } from './shade';
 import type { Box } from '../plan-types';
 import type { Brush, Colour } from './brush';
 
@@ -25,6 +27,16 @@ export class Surface {
     this.near = new Float32Array(this.width * this.height * this.scale ** 2).fill(-1);
     this.rgb = new Uint8ClampedArray(this.near.length * 3);
   }
+  private shadow?: Field;
+  // Project the branches along the light ray. Only the foot of the trunk touches the floor.
+  tree(): void {
+    const { on } = this, by = Shade.samples / on.unit;
+    this.shadow = on.canopy ??= new Field(Math.round(on.wide * by), Math.round(on.tall * by));
+  }
+  private fallen([x, y, z]: Vertex): Vertex {
+    const by = Shade.samples / this.on.unit, far = z * 0.8;
+    return [(this.left + x + Shade.aside * far) * by, (this.top + y + far) * by, z];
+  }
   point(x: number, y: number, z: number): Vertex {
     const { unit, left, top } = this.on.from;
     return [(x - left) * unit - this.left, (y - top) * unit - this.top, z * unit];
@@ -37,7 +49,8 @@ export class Surface {
     if (length < 0.00001) { return; }
     const sign = y * Surface.rise + z >= 0 ? 1 : -1;
     const light = Math.min(1.23, 0.69 + 0.43 * Math.max(-0.53, (0.97 * z - 0.63 * x - 0.1 * y) * sign / length));
-    if (Math.abs(z) > 0.00001) { this.scan(a, b, d); }
+    if (this.shadow) { this.scan(this.fallen(a), this.fallen(b), this.fallen(d)); }
+    else if (Math.abs(z) > 0.00001) { this.scan(a, b, d); }
     this.scan(a, b, d, [c[0] * light, c[1] * light, c[2] * light]);
   }
   private scan(a: Vertex, b: Vertex, c: Vertex, colour?: Colour): void {
@@ -45,15 +58,17 @@ export class Surface {
     const x = a[0], y = a[1] - a[2] * rise, dx = b[0] - x, ex = c[0] - x;
     const dy = b[1] - b[2] * rise - y, ey = c[1] - c[2] * rise - y, det = dx * ey - dy * ex;
     if (Math.abs(det) < 0.00001) { return; }
-    const w = this.width * scale, l = Math.max(0, Math.ceil((x + Math.min(0, dx, ex)) * scale - 0.5));
+    const cast = colour ? undefined : this.shadow;
+    const w = cast?.wide ?? this.width * scale, l = Math.max(0, Math.ceil((x + Math.min(0, dx, ex)) * scale - 0.5));
     const r = Math.min(w - 1, Math.floor((x + Math.max(0, dx, ex)) * scale - 0.5));
     const t = Math.max(0, Math.ceil((y + Math.min(0, dy, ey)) * scale - 0.5));
-    const end = Math.min(this.height * scale - 1, Math.floor((y + Math.max(0, dy, ey)) * scale - 0.5));
+    const end = Math.min((cast?.tall ?? this.height * scale) - 1, Math.floor((y + Math.max(0, dy, ey)) * scale - 0.5));
     for (let j = t; j <= end; j++) {
       const v = (j + 0.5) / scale - y;
       for (let i = l; i <= r; i++) {
         const u = (i + 0.5) / scale - x, p = (u * ey - v * ex) / det, q = (v * dx - u * dy) / det;
         if (p < -1e-6 || q < -1e-6 || p + q > 1.000001) { continue; }
+        if (cast) { cast.at[j * w + i] = 1; continue; }
         const z = a[2] + p * (b[2] - a[2]) + q * (c[2] - a[2]);
         if (!colour) {
           if (this.left + i < 0 || this.left + i >= this.on.wide) { continue; }
@@ -84,6 +99,12 @@ export class Surface {
         }
         if (!count || (count === 1 && scale === 2 && on.unit >= 14)) { continue; }
         const foot = Math.min(height - 1, j + Math.round(z * Surface.rise)) + top;
+        // Give the moving light a surface at the foot of each visible leaf, and only a
+        // little ambient shade on the ground. The trunk itself has a contact shadow.
+        if (this.shadow && foot >= 0 && foot < on.tall) {
+          const s = foot * on.wide + left + i;
+          on.high[s] = Math.max(on.high[s]!, z < on.unit * 0.28 ? z : on.unit * 0.09);
+        }
         const rows = on.surfaces ??= new Map<number, number[]>();
         let row = rows.get(foot);
         if (!row) { row = []; rows.set(foot, row); }

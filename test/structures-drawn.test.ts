@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { PlanKnown, PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan, StructureWalked,
-  StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
+import { PlanWalls, PlanKnown, PlanTurn, PropPatterns, PlanChecks, PlanRelief, PlanWalked, StructurePlan,
+  StructureWalked, StructureStood, type Structure, type StructureThing } from 'kyr-cartographer';
 import { professions } from '../data/catalog/professions.json';
 import { backgrounds } from '../data/catalog/orsino/backgrounds.json';
 import { ancestries } from '../data/catalog/ancestries.json';
@@ -216,6 +216,36 @@ describe('the patterns of a great place', () => {
     expect(() => new PropPatterns({ a: [['b']], b: [['a']] }).of('a')).toThrow('Circular');
     expect(() => new PropPatterns({ a: [['none']] }).of('a')).toThrow('Unknown');
     expect(() => new PropPatterns({ a: [['sun', 50, 0, 75, 10]] }).of('a')).toThrow('Bad placement');
+  });
+  it('roots the willow on the bank and keeps the ground open under each crown', () => {
+    const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+    const as = { id: 'pond', kind: 'abbey', principle: 'one', seed: 4, land: 'forest', theme: 'manor' } as const;
+    const places = [{ id: 'one', depth: 0, role: 'pond' }];
+    const asked = StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, book);
+    const plan = StructurePlan.of(StructureStood.of(asked)!);
+    const willow = plan.fixtures.find(f => f.prop?.name === 'bank-willow')!;
+    const pool = plan.shapes!.marks.find(m => m.lies === 'water')!;
+    const [x, y, w, h] = willow.at;
+    expect(PlanWalls.holds(pool.at, x + w / 2, y + h / 2)).toBe(false);
+    const names = [willow.prop!.name, ...table.cycles.trees!], unit = 16;
+    const silhouettes = names.map(name => {
+      const fixtures = [{ ...willow, prop: book.patterns.of(name) }];
+      const { things, sheet: { from } } = new PlanRelief({ ...plan, fixtures }, unit);
+      const base = (y + h / 2 - from.top) * unit, width = new Map<number, number>();
+      for (const row of things.surfaces!.values()) {
+        for (let i = 0; i < row.length; i += 5) {
+          const j = base - row[i + 1]!;
+          width.set(j, (width.get(j) ?? 0) + 1);
+        }
+      }
+      const spread = Math.max(...width.values()), trunk = width.get(4)!;
+      expect(spread, name).toBeGreaterThan(unit);
+      expect(trunk, name).toBeGreaterThan(0);
+      expect(trunk, name).toBeLessThan(spread / 2);
+      expect(things.canopy!.at.some(v => v > 0)).toBe(true);
+      return [...width.entries()].sort(([a], [b]) => a - b).join();
+    });
+    expect(new Set(silhouettes).size).toBe(names.length);
   });
   it('fits a great instrument into the commons and keeps its parts together when the map turns', () => {
     const roles = StoodPlaces.roles(stands as unknown as StandTable, 'academy');

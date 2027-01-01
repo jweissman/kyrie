@@ -1,15 +1,14 @@
+import type { Species } from './trees';
 import type { Mechanism } from './instrument';
 import type { Colour } from './brush';
 
 // Each point on the ten by ten grid is written xy (27 is two across, seven down). Lines and radii use grid units.
 // Each stroke stands a little higher than the last, like an inlay. Larger forms reuse the same strokes.
-export interface Stroke { colour: Colour; points: number[]; width?: number; radius?: number; rise?: number;
-  foliage?: Colour }
+export interface Stroke { colour: Colour; points: number[]; width?: number; radius?: number; rise?: number }
 class Inlay {
   static polygon(colour: Colour, ...points: number[]): Stroke { return { colour, points }; }
   static line(colour: Colour, ...points: number[]): Stroke { return { colour, points, width: 1.25 }; }
   static wire(colour: Colour, a: number, b: number): Stroke { return { colour, points: [a, b], width: 0.32 }; }
-  static leaves(colour: Colour, foliage: Colour): Stroke { return { colour, foliage, points: [55] }; }
   static disc(colour: Colour, centre: number, radius: number, rise = 0): Stroke {
     return { colour, points: [centre], radius, rise };
   }
@@ -17,7 +16,7 @@ class Inlay {
     return { colour, points: [a, a - a % 10 + b % 10, b, b - b % 10 + a % 10] };
   }
 }
-const { polygon: p, line: l, disc: d, box: b, wire, leaves } = Inlay;
+const { polygon: p, line: l, disc: d, box: b, wire } = Inlay;
 const gold: Colour = [232, 175, 76], light: Colour = [255, 225, 145], bone: Colour = [238, 220, 178];
 const ink: Colour = [37, 29, 33], blue: Colour = [54, 117, 154], green: Colour = [96, 155, 88];
 const red: Colour = [191, 63, 42], steel: Colour = [183, 203, 211], wood: Colour = [166, 97, 47];
@@ -212,12 +211,10 @@ export const motifs = {
     wire(gold, 12, 92), wire(brass, 13, 19), wire(brass, 83, 89)],
   candelabrum: [l(gold, 11, 14, 56, 94, 91), l(brass, 31, 34, 55, 74, 71), pole, l(gold, 39, 79)],
   chain: [wire(brass, 15, 51), wire(brass, 51, 95), d(gold, 51, 1)],
-  bole: [p(dark, 11, 44, 51, 64, 91, 65, 67, 89, 56, 29, 47, 45), wire(wood, 57, 52)],
   bar: [l(wood, 15, 95), wire(light, 14, 94)],
-  bough: [leaves([35, 66, 34], [129, 168, 63])],
-  redBough: [leaves([77, 30, 40], [230, 119, 47])],
-  firBough: [p(pine, 51, 98, 15, 58, 22, 95, 19), leaves([21, 62, 53], [98, 153, 132])],
-  blossomBough: [leaves([122, 53, 63], [250, 206, 179])],
+  weepingWillow: { tree: 'willow' },
+  copperBeech: { tree: 'beech' }, orchardPear: { tree: 'pear' }, spreadingCedar: { tree: 'cedar' },
+  floweringThorn: { tree: 'thorn' }, greatOak: { tree: 'oak' }, twistedJuniper: { tree: 'juniper' },
   pear: [d(light, 35, 1.1), d(gold, 76, 1.4), d(bone, 51, 0.9)],
   coals: [d(ink, 55, 4), d(red, 55, 3.1), ...flame],
   folded: [page, l(brass, 11, 55, 81), d(stone, 55, 2.3, 0.08)],
@@ -228,5 +225,5 @@ export const motifs = {
   sapphire: [p(blue, 51, 95, 59, 15), p(steel, 51, 55, 15)],
   ruby: [p(red, 51, 95, 59, 15), p(bone, 51, 55, 15)],
   chart: [page, l(blue, 11, 35, 78), l(red, 26, 53, 83), l(red, 62, 84)],
-} satisfies Record<string, Stroke[] | Mechanism | 'bound' | 'spread' | 'fountain'
+} satisfies Record<string, Stroke[] | { tree: Species } | Mechanism | 'bound' | 'spread' | 'fountain'
   | 'guard' | 'victory' | 'bust' | 'enthroned'>;

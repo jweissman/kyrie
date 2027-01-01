@@ -1,3 +1,4 @@
+import type { Field } from './field';
 import type { Box, Point } from '../plan-types';
 import { Cover, type Laid, type Spans } from './cover';
 
@@ -17,6 +18,8 @@ export class Brush {
   readonly high: Float32Array;
   // Visible faces grouped by their row on the ground, in runs of x, screen y and colour.
   surfaces?: Map<number, number[]>;
+  // The shadow of an open crown falls clear of the trunk. Eight samples to a square.
+  canopy?: Field;
   readonly glow: Uint8Array;
   private readonly cover: Cover;
   constructor(readonly wide: number, readonly tall: number, readonly from: Laid) {

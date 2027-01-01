@@ -14,6 +14,7 @@ export class Shade {
   readonly feet: Field;
   // The horizontal travel of a ray for one square down the page. Glass and shadows share this direction.
   static readonly aside = 0.62;
+  static readonly samples = 8;
   constructor(sheet: Sheet, on: Brush, small: Field, { high }: Walls) {
     const { unit, wide, tall, open } = sheet;
     const near = small.blurred(1), far = small.blurred(3.2);
@@ -21,6 +22,7 @@ export class Shade {
       near.at[s] = Math.max(0,
         1 - 0.62 * Math.min(1, (1 - near.at[s]!) * 1.25) - 0.38 * Math.min(1, (1 - far.at[s]!) * 1.1));
     }
+    const leaves = on.canopy && new Coarse(on.canopy, unit / Shade.samples, wide);
     const corners = new Coarse(near, unit / 4, wide);
     const foot = new Field(wide, tall);
     for (let s = 0; s < foot.at.length; s++) {
@@ -31,11 +33,12 @@ export class Shade {
     this.feet = feet;
     this.soft = new Field(wide, tall);
     for (let y = 0, s = 0; y < tall; y++) {
-      const light = corners.read(y);
+      const light = corners.read(y), crown = leaves?.read(y);
       for (let x = 0; x < wide; x++, s++) {
-        if (!open.at[s]) { continue; }
+        const sun = crown ? 1 - 0.32 * crown[x]! : 1;
+        if (!open.at[s]) { this.soft.at[s] = sun; continue; }
         const thing = Math.min(1, Math.max(0, feet.at[s]! - on.paint[s * 4 + 3]! * 0.6));
-        this.soft.at[s] = light[x]! * (1 - 0.5 * thing);
+        this.soft.at[s] = light[x]! * (1 - 0.5 * thing) * sun;
       }
     }
     this.cast = this.shadows(sheet, on, high);
@@ -45,8 +48,8 @@ export class Shade {
   private shadows({ unit, wide, tall, open, plan: { shapes }, wall: { tall: high } }: Sheet, on: Brush,
     walls: Uint16Array): Field {
     // Under the ground whatever is no floor is rock; on a land there is nothing past a wall, nor where there is none.
-    const rock = !shapes || shapes.land === 'under', out = new Field(wide, tall), wall = unit * (high - 0.1), edge = 1 / Math.max(1, unit * 0.14),
-      aside = Shade.aside;
+    const rock = !shapes || shapes.land === 'under', out = new Field(wide, tall);
+    const wall = unit * (high - 0.1), edge = 1 / Math.max(1, unit * 0.14), aside = Shade.aside;
     let last = new Float32Array(wide + 1).fill(wall), now = new Float32Array(wide + 1);
     for (let y = 0, s = 0; y < tall; y++) {
       let left = wall, before = 0;

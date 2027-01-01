@@ -1586,6 +1586,11 @@ Feature: Dungeons and sites
     In: the patterns of a great place
     Test: gives every profession a different pair of tools and every ancestry a different carving
 
+  Scenario: The willow stands on the bank and the trees have open space under their branches
+    Spec: test/structures-drawn.test.ts
+    In: the patterns of a great place
+    Test: roots the willow on the bank and keeps the ground open under each crown
+
   Scenario: The parts of the great instrument turn with the floor
     Spec: test/structures-drawn.test.ts
     In: the patterns of a great place

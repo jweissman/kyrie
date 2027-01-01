@@ -1120,6 +1120,11 @@ one entry. Set `after` to the number of ordinary pieces in `stands.json` to try 
 of pairs, `profession/smith` selects the smith's tools, `ancestry/elf` the panel with the moon and leaves.
 An author can also ask for the full `professions` or `ancestries` cycle.
 
+For a tree in a court, give a `canopy` two or three squares each way and pick from `trees`. A `bank-willow`
+belongs at the edge of a pond, with `how` set to `walls`. The trunk stands in the middle of the footprint.
+In `Trees`, a tip gives the end of a branch in three dimensions and the radius of its leaves. The branch
+and the sprays have separate draws so changing the scale leaves each fork in place.
+
 Loose finds have a different source. A treasure or document needs a visible thing in the room. Give it a
 drawing in `FloorFinds` by its catalog kind or its declared form. The floor takes it off again when the
 company carries it away. Never put a find in a furnishing list.
