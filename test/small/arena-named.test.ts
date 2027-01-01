@@ -27,6 +27,10 @@ describe('an arena pointed at', () => {
     // A room with no name of its own says nothing, as the dark about them all does.
     expect([Floor.said([30, 5], 40), Floor.said([60, 5], 40)]).toEqual(['nothing', 'nothing']);
   });
+  test('calls what stands broader than any pillar a wall, and a guard\'s room by its name', () => {
+    const wall = Floor.of('range', 'pier', 'pier', [0, 0, 12, 5]), guard = Floor.of('guard', 'room', 'guard', [0, 0, 9, 9]);
+    expect(ArenaWords.of(wall, guard)).toEqual({ title: 'Wall', lines: ['In the guardroom'] });
+  });
   test('says nothing for a floor that is all one room, which is the arena itself', () => {
     expect(ArenaPicked.at(Floor.all.slice(0, 3), [15, 9], 40)).toBeUndefined();
   });
