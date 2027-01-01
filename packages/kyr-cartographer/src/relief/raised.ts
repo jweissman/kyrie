@@ -261,9 +261,10 @@ export class Raised {
     const { grains: { fine }, pits, of: { sheet: { off: [ox, oy] } } } = this;
     return 0.66 + 0.5 * pits.point(x + ox, y + oy) + 0.16 * fine.point(x + ox, y + oy);
   }
-  // How light a thing is so far down from its top, as high as it is and turned so much to the light: its top, then where
-  // it slopes, and then its side.
-  static toned(down: number, { side, slope, high, rough }: Record<'side' | 'slope' | 'high' | 'rough', number>): number {
+  // How light a thing is so far down from its top, as high as it is and turned so much to the light: its top, then
+  // where it slopes, and then its side.
+  static toned(down: number, { side, slope, high, rough }: Record<'side' | 'slope' | 'high' | 'rough',
+    number>): number {
     return down <= 0 ? rough * (slope > 0.5 ? 1 + 0.3 * side : 1.08)
       : down <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * down / high);
   }

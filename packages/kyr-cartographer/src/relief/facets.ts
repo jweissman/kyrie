@@ -13,13 +13,15 @@ export class Facets {
   readonly faces: readonly Face[];
   readonly low: number;
   readonly high: number;
-  // at: where its middle stands; lean: how far it goes off that for each square up; flat: how deep it is for its breadth.
+  // at: where its middle stands; lean: how far it goes off that for each square up; flat: how deep it is for its
+  // breadth.
   constructor({ rings, low, high, at: [ax, ay] = [0, 0], lean: [lx, ly] = [0, 0], flat = 1 }: { rings: readonly Ring[];
     low: number; high: number; at?: At; lean?: At; flat?: number }) {
     this.low = low; this.high = high;
     const all = [...rings.flatMap(([n, turn, r, z, up]) => Array.from({ length: n }, (_, i): Face => {
       const a = (i + turn) / n * 2 * Math.PI, e = up * Math.PI / 180;
-      return [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e) / flat, Math.sin(e), r * Math.cos(e) + z * Math.sin(e)];
+      return [Math.cos(a) * Math.cos(e), Math.sin(a) * Math.cos(e) / flat, Math.sin(e), r * Math.cos(e) + z
+        * Math.sin(e)];
     })), [0, 0, 1, high] as Face, [0, 0, -1, -low] as Face];
     this.faces = all.map(([x, y, z, off]): Face => {
       const nz = z - x * lx - y * ly, long = Math.hypot(x, y, nz);
@@ -37,8 +39,12 @@ export class Facets {
       if (by < 0) { if (t > from) { from = t; into = i; } } else if (t < to) { to = t; out = i; }
       if (from >= to) { return undefined; }
     }
-    const near = (t: number, own: number): number => this.faces.reduce((least, [x, y, z, off], i) => i === own ? least
-      : Math.min(least, off - (px + dx * t) * x - (py + dy * t) * y - (pz + dz * t) * z), 1);
-    return { from, to, into, out, edge: near(from, into), far: near(to, out) };
+    return { from, to, into, out, edge: this.near([px + dx * from, py + dy * from, pz + dz * from], into),
+      far: this.near([px + dx * to, py + dy * to, pz + dz * to], out) };
+  }
+  // How far a point of one face is from the nearest other.
+  private near([px, py, pz]: Three, own: number): number {
+    return this.faces.reduce((least, [x, y, z, off], i) =>
+      i === own ? least : Math.min(least, off - px * x - py * y - pz * z), 1);
   }
 }

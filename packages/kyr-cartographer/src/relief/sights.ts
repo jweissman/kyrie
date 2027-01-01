@@ -39,6 +39,25 @@ export class Sights {
       default: return false;
     }
   }
+  // The rim of a round pool, of cut blocks on a low step; and of the floor sunk within it, the side that is seen.
+  private static basin({ box: [, , w], cx, cy, face, dice }: Placed, by: ThingBrush): void {
+    const { of3 } = ThingBrush;
+    const r = w / 2 - 0.05, n = Math.max(12, Math.round(r * 4));
+    const sunk = this.ring([cx, cy], [r - 0.8, r - 0.8], [0.5, 1]);
+    by.lies.shape([...sunk, ...sunk.slice().reverse().map(([a, b]) => [a, b + 0.34] as const)],
+      { colour: of3(face, 0.4) });
+    by.on.shape([...this.ring([cx, cy], [r, r], [0, 1]), ...this.ring([cx, cy], [r - 0.5, r - 0.5], [1, 0])],
+      { colour: of3(face, 0.84), high: 0.1 });
+    for (let i = 0; i < n; i++) {
+      const ends = [(i + 0.03) / n, (i + 0.97) / n] as const, back = [ends[1], ends[0]] as const;
+      const tone = dice.between(0.93, 1.1);
+      for (const [far, near, by3, high] of [[0.24, 0.8, 0.9, 0.2], [0.32, 0.72, 1.08, 0.24]] as const) {
+        by.on.shape([...this.ring([cx, cy], [r - far, r - far], ends, 5),
+          ...this.ring([cx, cy], [r - near, r - near], back, 5)],
+          { colour: of3(face, tone * by3), high });
+      }
+    }
+  }
   // Points along a ring, from one part of its whole turn to another.
   private static ring([x, y]: readonly [number, number], [a, b]: readonly [number, number],
     [from, to]: readonly [number, number], n = 72): (readonly [number, number])[] {
@@ -47,8 +66,8 @@ export class Sights {
       return [x + a * Math.cos(t), y + b * Math.sin(t)] as const;
     });
   }
-  private static made(kind: StructureThing, { box, cx, cy, face, dice }: Placed, by: ThingBrush): boolean {
-    const { of3 } = ThingBrush, [x, y, w, h] = box;
+  private static made(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+    const { box, cx, cy, face, dice } = it, { of3 } = ThingBrush, [x, y, w, h] = box;
     switch (kind) {
       // A broad bowl of iron on a step, heaped with coals: what a great room is lit by.
       case 'greatfire': {
@@ -63,22 +82,7 @@ export class Sights {
         by.burns([cx, cy], [1.25, 4.5 + 3 * w], { wide: r - 0.52, high: 0.8 });
         return true;
       }
-      // The rim of a round pool, of cut blocks on a low step; and of the floor sunk within it, the side that is seen.
-      case 'basin': {
-        const r = w / 2 - 0.05, n = Math.max(12, Math.round(r * 4)), sunk = this.ring([cx, cy], [r - 0.8, r - 0.8], [0.5, 1]);
-        by.lies.shape([...sunk, ...sunk.slice().reverse().map(([a, b]) => [a, b + 0.34] as const)],
-          { colour: of3(face, 0.4) });
-        by.on.shape([...this.ring([cx, cy], [r, r], [0, 1]), ...this.ring([cx, cy], [r - 0.5, r - 0.5], [1, 0])],
-          { colour: of3(face, 0.84), high: 0.1 });
-        for (let i = 0; i < n; i++) {
-          const ends = [(i + 0.03) / n, (i + 0.97) / n] as const, back = [ends[1], ends[0]] as const, tone = dice.between(0.93, 1.1);
-          for (const [far, near, by3, high] of [[0.24, 0.8, 0.9, 0.2], [0.32, 0.72, 1.08, 0.24]] as const) {
-            by.on.shape([...this.ring([cx, cy], [r - far, r - far], ends, 5), ...this.ring([cx, cy], [r - near, r - near], back, 5)],
-              { colour: of3(face, tone * by3), high });
-          }
-        }
-        return true;
-      }
+      case 'basin': this.basin(it, by); return true;
       case 'bell':
         by.round(cx, cy, w / 2 - 0.1, [96, 70, 48], 0.3);
         for (let i = 0; i < 6; i++) {

@@ -1,4 +1,5 @@
-import { Chance, type Box, type Point, type Side, type Structure, type StructureFixture, type StructureMark, type StructureCut, type StructureRoom,
+import { Chance, type Box, type Point, type Side, type Structure, type StructureFixture, type StructureMark,
+  type StructureCut, type StructureRoom,
   type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
 import type { Arena, Crystal, Pool, Spawn } from './arena-types';
@@ -83,15 +84,16 @@ export class ArenaDraft {
     this.fixtures.push({ kind, room, at: [x, y, w, h], facing });
     return this;
   }
-  // Goods stood against a wall on that side of them, as many squares along it as are told, and up to three deep out from
-  // it with no gap between.
+  // Goods stood against a wall on that side of them, as many squares along it as are told, and up to three deep out
+  // from it with no gap between.
   heap([x, y]: Point, along: number, side: Side): this {
     const [dx, dy] = [[-1, 0], [0, -1], [1, 0], [0, 1]][side] as [number, number];
     for (let i = 0; i < along; i++) {
       const own = this.chance.of(`heap ${x} ${y} ${i}`), deep = own < 0.3 ? 1 : own < 0.8 ? 2 : 3;
       for (let j = 0; j < deep; j++) {
         const kind = this.chance.of(`goods ${x} ${y} ${i} ${j}`);
-        this.thing(kind < 0.45 ? 'crate' : kind < 0.8 ? 'barrel' : 'urn', [x + (dx ? dx * j : i), y + (dy ? dy * j : i)]);
+        this.thing(kind < 0.45 ? 'crate' : kind < 0.8 ? 'barrel' : 'urn',
+          [x + (dx ? dx * j : i), y + (dy ? dy * j : i)]);
       }
     }
     return this;
@@ -113,7 +115,8 @@ export class ArenaDraft {
   }
   // A stone on its foot for a class, which is come to from a point of the floor.
   crystal(of: string, cut: StructureCut, at: Point, from: Point): this {
-    const room = this.rooms[0]!.id, id = `crystal_${of}`, [x, y] = ArenaDraft.near(at), [dx, dy] = [x - from[0], y - from[1]];
+    const room = this.rooms[0]!.id, id = `crystal_${of}`, [x, y] = ArenaDraft.near(at);
+    const [dx, dy] = [x - from[0], y - from[1]];
     const far = Math.hypot(dx, dy), facing = (Math.abs(dx) >= Math.abs(dy) ? dx > 0 ? 0 : 2 : dy > 0 ? 1 : 3) as Side;
     this.fixtures.push({ kind: 'gem', id, room, at: [x - 0.5, y - 0.5, 1, 1], facing, cut });
     this.crystals.push({ name: `${room}/${id}`, of, cut, at: [x, y], reach: 0.44, facing,
@@ -161,8 +164,10 @@ export class ArenaDraft {
     const [dx, dy] = ArenaDraft.toward[side], [cx, cy] = [x + w / 2, y + h / 2];
     this.ways.push({ id: 'stair', name: 'the stair down', a: room, kind: 'steps', down: side,
       mouth: [ArenaDraft.box(x, y, w, h)] });
-    this.spawns.push({ id: 'stair', at: [cx - dx * (w / 2 + 1.2), cy - dy * (h / 2 + 1.2)], facing: (side + 2) % 4 as Side,
-      through: [x + Math.max(0, dx) * 0.8, y + Math.max(0, dy) * 0.8, w - Math.abs(dx) * 0.8, h - Math.abs(dy) * 0.8] });
+    this.spawns.push({ id: 'stair', at: [cx - dx * (w / 2 + 1.2), cy - dy * (h / 2 + 1.2)],
+      facing: (side + 2) % 4 as Side,
+      through: [x + Math.max(0, dx) * 0.8, y + Math.max(0, dy) * 0.8, w - Math.abs(dx) * 0.8, h - Math.abs(dy)
+        * 0.8] });
     return this;
   }
   // Where foes come up onto it out of what is about it, with no wall there: over its edge, going that way.
@@ -184,7 +189,8 @@ export class ArenaDraft {
     const { key, size, marks, fixtures } = this, spawns = this.spawns.map(s => this.led(kind, s));
     // What leads nowhere has its gate down.
     const barred = new Set(spawns.filter(s => s.shut).map(s => s.id));
-    const ways = this.ways.map((w): StructureWay => barred.has(w.id) ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
+    const ways = this.ways.map((w): StructureWay => barred.has(w.id)
+      ? { ...w, kind: 'gate', state: 'barred', dark: undefined } : w);
     const record = { id: kind, kind, principle: asks, made, size, ...look, rooms, ways, marks, fixtures };
     return { key, kind, name, asks, start, spawns, record, ...this.crystals.length && { crystals: this.crystals },
       ...this.water.length && { water: this.water }, ...stops && { stops } };

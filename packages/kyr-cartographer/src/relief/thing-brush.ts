@@ -1,8 +1,8 @@
 import type { Brush, Colour } from './brush';
 import type { Dice } from './dice';
 
-// A flame: where it is, how bright, and how far it reaches, in squares.
-// fire: of one that burns on coals, how far those go from its middle, and how high they are.
+// A flame: where it is, how bright, and how far it reaches, in squares. fire: of one that burns on coals, how far
+// those go from its middle, and how high they are.
 export interface Lamp { x: number; y: number; bright: number; reach: number; fire?: { wide: number; high: number } }
 // Where things are painted: what stands, and what is flat on the floor. cold: every fire is down to its coals, and no
 // flame is painted.
@@ -47,7 +47,8 @@ export class ThingBrush {
   }
   light(x: number, y: number, bright: number, reach: number): void { this.lamps.push({ x, y, bright, reach }); }
   // A fire, whose flame may be another's to draw.
-  burns([x, y]: readonly [number, number], [bright, reach]: readonly [number, number], fire: Lamp['fire'] & object): void {
+  burns([x, y]: readonly [number, number], [bright, reach]: readonly [number, number],
+    fire: Lamp['fire'] & object): void {
     this.lamps.push({ x, y, bright, reach, fire });
   }
   candle(x: number, y: number, on: number): void {

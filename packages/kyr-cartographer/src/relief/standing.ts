@@ -38,7 +38,8 @@ export class Standing {
   // Marks what is under it, and says how far down the picture that goes.
   private laid(plan: FloorPlan, thing: PlanFixture): number {
     const { under, sheet: { wide, tall, unit, from } } = this, [x, y, w, h] = thing.at;
-    const on = new Brush(w * unit, h * unit, { unit, left: x, top: y }), lies = new Brush(1, 1, { unit, left: 0, top: 0 });
+    const on = new Brush(w * unit, h * unit, { unit, left: x, top: y });
+    const lies = new Brush(1, 1, { unit, left: 0, top: 0 });
     Things.one(plan, thing, { on, lies });
     const [left, top] = [Math.round((x - from.left) * unit), Math.round((y - from.top) * unit)];
     let row = 0;
@@ -60,8 +61,10 @@ export class Standing {
       const lit = light(Math.min(wide - 1, Math.max(0, middle)));
       const about = { ...plan, from: [plan.from[0] - cx, plan.from[1] - cy] as const };
       const { cut } = thing, { rgba, foot, wide: across, size: [, down] } = cut
-        ? CutStone.drawn({ cut, unit, face: Stones.of(plan).face, light: lit }).dark : Turned.one({ unit, reach: Math.hypot(w, h) / 2, high: 2, light: lit,
-        paint: (on, lies) => { Things.one(about, { ...thing, at: own }, { on, lies, cold: sheet.how.cold }); } });
+        ? CutStone.drawn({ cut, unit, face: Stones.of(plan).face, light: lit }).dark
+        : Turned.one({ unit, reach: Math.hypot(w, h) / 2, high: 2, light: lit }, (on, lies) => {
+          Things.one(about, { ...thing, at: own }, { on, lies, cold: sheet.how.cold });
+        });
       const [left, up] = [middle - foot[0], Math.round((cy - from.top) * unit) - foot[1]];
       for (let j = 0, p = 0; j < down; j++) {
         for (let i = 0; i < across; i++, p += 4) {

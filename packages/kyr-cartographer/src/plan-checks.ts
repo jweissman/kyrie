@@ -36,7 +36,8 @@ export class PlanChecks {
     for (const w of this.plan.ways.filter(w => !w.stopped)) {
       const at = w.squares.map(s => this.plan.rooms[this.room.get(s) ?? -1]?.id);
       this.say(at[0] === w.a && at.at(-1) === w.b, `${w.id} does not go from ${w.a} to ${w.b}`);
-      this.say(at.length > (w.mouth ? 1 : 2) && at.slice(1, -1).every(id => id === undefined), `${w.id} goes through a room`);
+      this.say(at.length > (w.mouth ? 1 : 2) && at.slice(1, -1).every(id => id === undefined),
+        `${w.id} goes through a room`);
       this.say(w.squares.every((s, i) => !i || Ground.sides.some(d => this.ground.next(w.squares[i - 1]!, d) === s)),
         `${w.id} is broken off`);
       this.say(new Set(w.squares).size === w.squares.length, `${w.id} goes over itself`);

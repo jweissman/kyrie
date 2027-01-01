@@ -13,11 +13,11 @@ type Names = ReadonlyMap<string, string>;
 // whole: with every way that has fallen as it was before, for whoever knows what has become of each since (PlanKnown).
 export interface StructureAsked { floor?: number; rooms?: Names; ways?: Names; whole?: boolean }
 
+interface Reached { line: readonly Point[]; reach: readonly [left: number, top: number, right: number, foot: number] }
 // A floor of a building kept as a record, as a plan (DR-665): every room, door and way of it where the record has it,
-// and drawn by the record's own lines (PlanShapes). Nothing is laid out here and nothing is worked out but by
-// squares: a
-// room's are those whose middles are within its line, and a way's go from the one room to the other through where the
-// record says it opens.
+// and drawn by the record's own lines (PlanShapes). Nothing is laid out here and nothing is worked out but by squares:
+// a room's are those whose middles are within its line, and a way's go from the one room to the other through where
+// the record says it opens.
 export class StructurePlan {
   private static readonly wear = new Chance('wear');
   private readonly ground: Ground;
@@ -65,11 +65,21 @@ export class StructurePlan {
     const cut = { outline, ...hole && { hole }, ...piers && { piers }, ...wells && { wells } };
     const square = outline.length === 4 && !hole && !piers && !wells
       && outline.every(p => [x, x + at[2]].includes(p[0]) && [y, y + at[3]].includes(p[1]));
+    const floor = StructurePlan.reached([outline]), off = StructurePlan.reached(RoomCut.of(cut));
     return { id: this.called(id), use: use === 'garden' || use === 'rest' ? 'plain' : use, at, head: 3,
       shape: square ? 'square' : 'cut', outline: [...outline], ...hole && { hole }, ...piers && { piers }, ...wells
         && { wells },
       ...finish && { finish },
-      squares: this.ground.squares(at).filter(s => RoomCut.holds(cut, ...this.middle(s))) };
+      squares: this.ground.squares(at).map(s => [s, ...this.middle(s)] as const).filter(([, i, j]) =>
+        StructurePlan.within(floor, i, j) && !StructurePlan.within(off, i, j)).map(([s]) => s) };
+  }
+  // Whether a point is in any of some lines: each is asked no further where the point is past all of it.
+  private static within(lines: readonly Reached[], x: number, y: number): boolean {
+    return lines.some(({ line, reach: [l, t, r, b] }) => x >= l && x <= r && y >= t && y <= b
+      && PlanWalls.holds(line, x, y));
+  }
+  private static reached(lines: readonly (readonly Point[])[]): Reached[] {
+    return lines.map(line => ({ line, reach: this.reach(line) }));
   }
   // How far a line goes: its left, top, right and foot.
   private static reach(line: readonly Point[]): [number, number, number, number] {
@@ -80,11 +90,12 @@ export class StructurePlan {
   // How the floor lies: as whole as the building is, and worn along the ways through it.
   private lying(rooms: readonly PlanRoom[], ways: readonly PlanWay[]): Lying[] {
     const { ground, record: { worn = 0, marks } } = this, out = new Array<Lying>(ground.width * ground.height).fill('');
-    const laid = marks.filter(m => !m.line), { wear } = StructurePlan;
+    const laid = StructurePlan.reached(marks.filter(m => !m.line).map(m => m.at));
+    const { wear } = StructurePlan;
     for (const s of [...rooms, ...ways].flatMap(r => r.squares)) {
       const [x, y] = this.middle(s), low = wear.field(x, y, { across: 3.5, which: 1 }), own = wear.at(x, y, 2);
       // What has been laid over the flags is not seen to be broken with them.
-      const over = laid.some(m => PlanWalls.holds(m.at, x, y));
+      const over = StructurePlan.within(laid, x, y);
       out[s] = !over && low < 0.05 + worn * 0.5 && own < worn * 1.4 ? 'missing' : own > 0.86 ? 'cracked'
         : own < 0.2 ? 'worn' : 'whole';
     }

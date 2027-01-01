@@ -24,7 +24,8 @@ export class LooseThings {
   // themselves because each is dark or lit. The names are those it has with everything in its place.
   static apart(plan: FloorPlan): { floor: FloorPlan; loose: Loose[]; looks: Map<string, PlanFixture>;
     gems: PlanFixture[] } {
-    const kept: PlanFixture[] = [], gems: PlanFixture[] = [], loose: Loose[] = [], looks = new Map<string, PlanFixture>();
+    const kept: PlanFixture[] = [], gems: PlanFixture[] = [], loose: Loose[] = [];
+    const looks = new Map<string, PlanFixture>();
     const high = new Map<string, number>();
     for (const f of plan.fixtures) {
       if (f.kind === 'gem') { gems.push(f); continue; }

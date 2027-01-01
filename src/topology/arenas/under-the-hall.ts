@@ -21,7 +21,8 @@ export class UnderTheHall {
   }
   static laid(key: string, deep = 1): Laid {
     const plan = FloorPlanner.plan(this.asked(key, deep), RoomUses.book);
-    return FloorGround.of(plan, { key, kind: this.named(deep), name: deep > 1 ? `Under the hall, floor ${deep}` : 'Under the hall',
+    return FloorGround.of(plan, { key, kind: this.named(deep), name: deep > 1 ? `Under the hall, floor ${deep}`
+      : 'Under the hall',
       asks: 'Small rooms and narrow ways between: whoever stands in a door has nobody behind them, and nowhere to run.' }, {
       up: deep > 1 ? { arena: this.named(deep - 1), way: 'down' } : { arena: 'hall-of-the-tree', way: 'stair' },
       down: { arena: this.named(deep + 1), way: 'up' } });

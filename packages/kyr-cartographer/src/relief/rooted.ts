@@ -27,7 +27,7 @@ export class Rooted {
   static over(rgba: Uint8ClampedArray, of: PlanRelief): void {
     const { plan: { shapes }, sheet: { wide, tall, unit, from } } = of;
     for (const tree of shapes?.trees ?? []) {
-      const [x, y] = tree.at, far = Math.ceil(0.58 * Math.max(...tree.crown));
+      const [x, y] = tree.at, far = Math.ceil(0.58 * Math.max(tree.crown[0], tree.crown[1]));
       const l = Math.max(0, Math.floor(x - far - from.left)), t = Math.max(0, Math.floor(y - far - from.top));
       const w = Math.min(wide / unit, x + far - from.left) - l, h = Math.min(tall / unit, y + far - from.top) - t;
       if (w <= 0 || h <= 0) { continue; }

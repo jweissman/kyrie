@@ -54,7 +54,8 @@ export class Marks {
         on.line([...inner, inner[0]!], 0.06, { colour: Marks.gold, dark: 0.75 });
         return;
       }
-      case 'tile': this.tiles(at, stone.tiles ?? [Marks.toned(stone.floor, 1.2), Marks.toned(stone.floor, 0.98)]); return;
+      case 'tile': this.tiles(at, stone.tiles
+        ?? [Marks.toned(stone.floor, 1.2), Marks.toned(stone.floor, 0.98)]); return;
       case 'planks': this.boards(at, { colour: [138, 96, 62] }); return;
       case 'steps': this.steps(at, tone); return;
       default: on.shape(at, { colour: this.colour(mark), dark });

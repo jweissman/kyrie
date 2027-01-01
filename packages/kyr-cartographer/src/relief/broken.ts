@@ -23,14 +23,16 @@ export class Broken {
       this.piece('half', [0.5, 0.26], 0.07, [130, 92, 58])],
     urn: [this.piece('shard', [0.36, 0.26], 0.17, this.clay), this.piece('shard', [0.24, 0.2], 0.12, this.clay),
       this.piece('ring', [0.26, 0.26], 0.09, [120, 80, 56])],
-    candles: [this.piece('plank', [0.26, 0.1], 0.1, [206, 194, 164]), this.piece('plank', [0.14, 0.1], 0.1, [206, 194, 164])],
+    candles: [this.piece('plank', [0.26, 0.1], 0.1, [206, 194, 164]),
+      this.piece('plank', [0.14, 0.1], 0.1, [206, 194, 164])],
     bench: [this.piece('plank', [0.95, 0.3], 0.08, this.wood), this.piece('plank', [0.6, 0.26], 0.09, this.wood),
       this.piece('plank', [0.26, 0.1], 0.12, this.dark)],
     shelf: [this.piece('plank', [0.95, 0.26], 0.08, this.dark), this.piece('book', [0.42, 0.3], 0.08, [118, 60, 46]),
       this.piece('plank', [0.5, 0.2], 0.1, this.dark)],
     bier: [this.piece('chunk', [0.62, 0.5], 0.34, this.stone), this.piece('chunk', [0.42, 0.36], 0.24, this.stone),
       this.piece('chunk', [0.24, 0.2], 0.13, this.stone)],
-    chest: [this.piece('plank', [0.76, 0.3], 0.14, [134, 93, 49]), this.piece('plank', [0.44, 0.2], 0.09, [134, 93, 49]),
+    chest: [this.piece('plank', [0.76, 0.3], 0.14, [134, 93, 49]),
+      this.piece('plank', [0.44, 0.2], 0.09, [134, 93, 49]),
       this.piece('ring', [0.2, 0.2], 0.05, [198, 164, 92])],
     table: [this.piece('plank', [1, 0.34], 0.08, this.wood), this.piece('plank', [0.66, 0.3], 0.1, this.wood),
       this.piece('plank', [0.44, 0.12], 0.12, this.dark)],
@@ -47,7 +49,8 @@ export class Broken {
     switch (how) {
       case 'plank': {
         // Sawn at the one end, and split at the other.
-        const torn = [1, 0.4, 0.75, 0.1, 0.55].map((_, i): Point => [r - (i % 2 ? 0.02 : 0.24) * w * dice.between(0.5, 1),
+        const torn = [1, 0.4, 0.75, 0.1, 0.55].map((_, i): Point =>
+          [r - (i % 2 ? 0.02 : 0.24) * w * dice.between(0.5, 1),
           f - i * h / 4]);
         on.shape([[-r, -f], ...torn.reverse(), [-r, f]], { colour, high });
         on.line([[-r + 0.02, dice.either(f * 0.5)], [r * 0.6, dice.either(f * 0.5)]], 0.018, { colour: dim });
@@ -62,7 +65,8 @@ export class Broken {
         return;
       case 'shard': {
         // Bent as the side of a pot is: its back is the highest of it.
-        const outer = this.arc([0, f], [r, h], [-Math.PI * 0.98, -0.1]), inner = this.arc([0, f], [r * 0.62, h * 0.55], [-0.2, -Math.PI * 0.9]);
+        const outer = this.arc([0, f], [r, h], [-Math.PI * 0.98, -0.1]);
+        const inner = this.arc([0, f], [r * 0.62, h * 0.55], [-0.2, -Math.PI * 0.9]);
         on.shape([...outer, [r * 0.7, f * 0.9], ...inner, [-r * 0.8, f * 0.8]], { colour, high });
         on.line(this.arc([0, f], [r * 0.6, h * 0.52], [-Math.PI * 0.9, -0.2]), 0.03, { colour: dim, high: high * 0.4 });
         return;
@@ -76,17 +80,20 @@ export class Broken {
           return [r * out * Math.cos(t), f * out * Math.sin(t)];
         });
         on.shape(line, { colour, high: high * 0.7 });
-        on.shape(line.map(([x, y]): Point => [x * 0.66 - 0.03, y * 0.66 - 0.02]), { colour: this.toned(colour, 1.12), high });
+        on.shape(line.map(([x, y]): Point => [x * 0.66 - 0.03, y * 0.66 - 0.02]),
+          { colour: this.toned(colour, 1.12), high });
         return;
       }
       case 'book':
         // Open, on its face or its back.
         on.box([-r, -f, w, h], { colour, high: high * 0.4 }, 0.02);
         for (const side of [-1, 1]) {
-          on.box([side < 0 ? -r + 0.02 : 0.015, -f + 0.025, r - 0.035, h - 0.05], { colour: [196, 184, 156], high }, 0.02);
+          on.box([side < 0 ? -r + 0.02 : 0.015, -f + 0.025, r - 0.035, h - 0.05], { colour: [196, 184, 156], high },
+            0.02);
           for (let i = 1; i < 5; i++) {
             const y = -f + h * i / 5;
-            on.line([[side * r * 0.2, y], [side * r * (0.75 - 0.2 * dice.next()), y]], 0.012, { colour: [120, 108, 88], dark: 0.7 });
+            on.line([[side * r * 0.2, y], [side * r * (0.75 - 0.2 * dice.next()), y]], 0.012,
+              { colour: [120, 108, 88], dark: 0.7 });
           }
         }
         return;

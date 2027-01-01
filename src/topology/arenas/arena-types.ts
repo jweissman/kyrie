@@ -1,17 +1,19 @@
-import type { Box, Fire, FloorPlan, Loose, Point, Pointed, Side, StructureCut, StopsAsked, Structure } from 'kyr-cartographer';
+import type { Box, Fire, FloorPlan, Loose, Point, Pointed, Side, StructureCut, StopsAsked,
+  Structure } from 'kyr-cartographer';
 import type { WayTo } from './arena-links';
 
 // A way in and out: the middle of whoever comes in by it as they stand there, in squares, and the side they face, 0
-// east, 1 south, 2 west, 3 north. wide: a body of two squares can come in there as well. through: the ground that takes
-// whoever comes onto it to where the way leads. to: where that is. shut: it leads nowhere, and is drawn barred. One with
-// neither is open country, where foes come from and nobody goes.
+// east, 1 south, 2 west, 3 north. wide: a body of two squares can come in there as well. through: the ground that
+// takes whoever comes onto it to where the way leads. to: where that is. shut: it leads nowhere, and is drawn barred.
+// One with neither is open country, where foes come from and nobody goes.
 export interface Spawn { id: string; at: Point; facing: Side; wide?: true; through?: Box; to?: WayTo; shut?: 'barred' }
-// A stone set up in it that makes whoever touches it somebody (DR-691). name: as it is pointed at. of: the class it is for,
-// by its id. at: its middle; reach: how far its foot goes from that, which stops a step as a wall does. stand: where
-// whoever would touch it stands, and the side they face there, as near as one of four is.
-export interface Crystal { name: string; of: string; cut: StructureCut; at: Point; reach: number; stand: Point; facing: Side }
-// Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it is
-// drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
+// A stone set up in it that makes whoever touches it somebody (DR-691). name: as it is pointed at. of: the class it is
+// for, by its id. at: its middle; reach: how far its foot goes from that, which stops a step as a wall does. stand:
+// where whoever would touch it stands, and the side they face there, as near as one of four is.
+export interface Crystal { name: string; of: string; cut: StructureCut; at: Point; reach: number; stand: Point;
+  facing: Side }
+// Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it
+// is drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
