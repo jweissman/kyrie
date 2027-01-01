@@ -267,7 +267,7 @@ export class Travel {
   private static aside(campaign: Campaign, said: { id: string; lines?: readonly EventLine[] }): boolean {
     // Words said by whoever the rule's condition found (?who) are kept by the rule and them: "mill_said@tulan".
     const rule = LineIndex.of(campaign.module.rules).get(said.id.split('@')[0]!);
-    if (rule && (this.bringsUp(rule) || OneVoice.kept(campaign, rule))) { return true; }
+    if (rule && (OneVoice.called(rule) || OneVoice.kept(campaign, rule))) { return true; }
     const by = this.speakers(rule, said.lines), world = campaign.world, company = campaign.playerActor!;
     return by.length > 0 && by.every(who => !!who && ['travelsWith', 'following']
       .some(n => world.relates(n) && world.test(ModuleWriter.call(n, who, company))));
@@ -279,12 +279,6 @@ export class Travel {
     return rule?.anchor === 'near' ? [rule.place]
       : rule?.effects.some(e => e.call.name === PutQuestions.relation) ? [] : lines.map(l => l.by);
   }
-  private static bringsUp(rule: WorldRule): boolean {
-    let reads = false;
-    ModuleWriter.conditionCalls(rule.when, c => { reads ||= this.troubles.has(c.name); return c; });
-    return reads || rule.effects.some(e => this.troubles.has(e.call.name));
-  }
-  private static readonly troubles: ReadonlySet<string> = new Set(['bringingUp', 'remindingOf']);
   // What was said, as the stop says it: the words spoken where it begins with them, else its first sentence.
   private static gist(said: string): string {
     return /^['‘](.+?)[,.!?]?['’](?:\s|$)/.exec(said)?.[1] ?? /^[^.!?]*/.exec(said)![0];
