@@ -34,7 +34,8 @@ export class FloorGround {
   }
   // The rooms that nobody can come to from the first of them.
   private static lost(plan: FloorPlan): string[] {
-    const reach = new Reach(PlanStops.of(plan), 1), by = plan.rooms.map(r => [r.id, this.places(plan, r.id, reach)] as const);
+    const reach = new Reach(PlanStops.of(plan), 1);
+    const by = plan.rooms.map(r => [r.id, this.places(plan, r.id, reach)] as const);
     const from = by.find(([, places]) => places.length)?.[1] ?? [], far = reach.from(...from.slice(0, 1));
     return by.filter(([, places]) => !places.some(at => far[reach.point(at)]! >= 0)).map(([id]) => id);
   }
@@ -45,13 +46,14 @@ export class FloorGround {
   }
   // Where somebody stands who has just come in there: the nearest place in the room to it that is a step away.
   private static nearest(plan: FloorPlan, room: string, reach: Reach, [x, y]: Point): Point {
-    const open = this.places(plan, room, reach), far = ([a, b]: Point): number => Math.hypot(a - x, b - y);
-    const off = open.filter(at => far(at) >= 1.2);
-    return (off.length ? off : open).reduce((a, b) => far(b) < far(a) ? b : a, open[0] ?? [x, y]);
+    const open = this.places(plan, room, reach).map(at => ({ at, far: Math.hypot(at[0] - x, at[1] - y) }));
+    const off = open.filter(({ far }) => far >= 1.2);
+    return (off.length ? off : open).reduce((a, b) => b.far < a.far ? b : a, open[0] ?? { at: [x, y], far: 0 }).at;
   }
   private static places(plan: FloorPlan, room: string, reach: Reach): Point[] {
     return plan.rooms.find(r => r.id === room)!.squares
-      .map((s): Point => [s % plan.width + 0.5, Math.floor(s / plan.width) + 0.5]).filter(at => reach.fits[reach.point(at)]);
+      .map((s): Point => [s % plan.width + 0.5, Math.floor(s / plan.width) + 0.5]).filter(at =>
+        reach.fits[reach.point(at)]);
   }
   private static room(plan: FloorPlan, reach: Reach): Point {
     return plan.rooms.flatMap(r => this.places(plan, r.id, reach))[0] ?? [0, 0];

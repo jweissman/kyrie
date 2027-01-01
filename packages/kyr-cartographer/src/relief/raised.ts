@@ -359,9 +359,10 @@ export class Raised {
     }
     this.rgba[q + 3] = 255;
   }
-  // How light a thing is so far down from its top, as high as it is and turned so much to the light: its top, then where
-  // it slopes, and then its side.
-  static toned(down: number, { side, slope, high, rough }: Record<'side' | 'slope' | 'high' | 'rough', number>): number {
+  // How light a thing is so far down from its top, as high as it is and turned so much to the light: its top, then
+  // where it slopes, and then its side.
+  static toned(down: number, { side, slope, high, rough }: Record<'side' | 'slope' | 'high' | 'rough',
+    number>): number {
     return down <= 0 || (down === 1 && slope === 1) ? rough * (slope > 1 ? 1 + 0.3 * side : 1.08)
       : down <= slope ? rough * (0.92 + 0.42 * side) : (0.8 + 0.36 * side) * (1 - 0.4 * down / high);
   }

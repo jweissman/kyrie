@@ -12,10 +12,12 @@ export class ArenaSheets {
   static of(arena: Arena): ArenaSheet { return this.sheet(this.laid(arena)); }
   static sheet({ plan, start, stops, spawns, ...arena }: Laid): ArenaSheet {
     const { floor, loose, gems } = LooseThings.apart(plan);
-    const { step, bolt, fine } = this.stops({ stops }, { ...floor, fixtures: [...floor.fixtures, ...gems] });
+    const grid = this.stops({ stops }, { ...floor, fixtures: [...floor.fixtures, ...gems] });
+    const { fine } = grid, step = Runs.of(grid.step), bolt = Runs.of(grid.bolt), { width: wide, height: tall } = plan;
     // Whoever is so broad comes in there with everything in its place.
-    const two = new Reach(this.stops({ stops }, plan), 2), far = two.from(start), { width: wide, height: tall } = plan;
-    return { ...arena, start: { at: start }, wide, tall, fine, step: Runs.of(step), bolt: Runs.of(bolt),
+    const moved = plan.fixtures.filter(f => LooseThings.made[f.kind]);
+    const two = new Reach(grid.stand({ fixtures: moved }), 2), far = two.from(start);
+    return { ...arena, start: { at: start }, wide, tall, fine, step, bolt,
       fires: Fires.of(floor),
       spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true } })), loose,
       pointed: PointedAt.all(plan), box: PlanRelief.box(plan) };
@@ -36,7 +38,9 @@ export class ArenaSheets {
           Math.floor(at % wide / fine)} ${Math.floor(at / wide / fine)}`);
       }
       const come = spawns.filter(s => far[reach.point(s.at)]! >= 0).length;
-      if (come < (across === 1 ? spawns.length : spawns.length / 2)) { wrong.push(`A body of ${across} comes in at ${come} of ${spawns.length} ways`); }
+      if (come < (across === 1 ? spawns.length : spawns.length / 2)) {
+        wrong.push(`A body of ${across} comes in at ${come} of ${spawns.length} ways`);
+      }
     }
     if (spawns.length < 8) { wrong.push(`Foes have only ${spawns.length} ways in`); }
     if (new Set(spawns.map(s => s.facing)).size < 4) { wrong.push('Foes do not come from every side'); }

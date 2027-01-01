@@ -77,7 +77,7 @@ export class PlanSolids {
     return thing.kind === 'web' || this.clear(line, this.foot(thing)) >= this.margin;
   }
   // Everything that stands or lies in the rooms, the farther back before the nearer.
-  static of(plan: FloorPlan): Solid[] {
+  static of(plan: Pick<FloorPlan, 'fixtures'>): Solid[] {
     return plan.fixtures.map(f => ({ ...f, foot: this.foot(f), high: this.high[f.kind] ?? 0,
       ...this.is(f.kind) ? { round: true as const } : {} }))
       .sort((a, b) => a.foot[1] + a.foot[3] - b.foot[1] - b.foot[3]);

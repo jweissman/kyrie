@@ -16,7 +16,7 @@ export class DoorsAndStairs {
     for (const w of plan.ways) {
       // On to what is not known it goes off into the dark.
       if (w.open !== undefined && w.mouth && !w.stopped) {
-        this.off(w.mouth.at(-1)!, w.toward ?? [Ground.dx[w.open], Ground.dy[w.open]], sheet, lies);
+        this.off(w.mouth.at(-1)!, w.toward ?? [Ground.dx[w.open], Ground.dy[w.open]], [sheet], lies);
       }
       for (const s of w.over) { this.crossing(sheet, w.squares.includes(s + 1), s, { on, lies }); }
     }
@@ -48,7 +48,7 @@ export class DoorsAndStairs {
     }
     if (!l.mouth) { this.stair(l, lies, floor); }
     else if (l.by !== 'passage') { this.flight(l, lies, floor); }
-    else if (!l.door && l.dark) { this.off(l.mouth[0]!, [Ground.dx[l.side], Ground.dy[l.side]], sheet, lies, 2); }
+    else if (!l.door && l.dark) { this.off(l.mouth[0]!, [Ground.dx[l.side], Ground.dy[l.side]], [sheet, 2], lies); }
     else if (!l.door && plan.shapes?.land === 'under') { this.stair(l, lies, floor); }
     const edge = l.mouth ? Doors.hung(l.mouth, [Ground.dx[l.side], Ground.dy[l.side]], middle) : Doors.before(l);
     if (l.door && l.mouth) { this.leaf(l, sheet.stone, on); }
@@ -75,8 +75,8 @@ export class DoorsAndStairs {
   }
   private static toned([r, g, b]: Colour, by: number): Colour { return [r * by, g * by, b * by]; }
   // What of a way is in the wall, or so much of its end, going on into the dark.
-  private static off(line: readonly Point[], to: Point, { wall: { thick }, stone: { floor } }: Sheet, on: Brush,
-    much = thick): void {
+  private static off(line: readonly Point[], to: Point,
+    [{ wall: { thick }, stone: { floor } }, much = thick]: readonly [sheet: Sheet, much?: number], on: Brush): void {
     const [from, end] = PlanMouths.reach(line, to), long = Math.min(end - from, much), n = much === thick ? 5 : 16;
     for (let i = 0; i < n; i++) {
       const at = end - long * (1 - i / n), part = PlanMouths.between(line, to, [at, at + long / n + 0.02]);

@@ -33,13 +33,14 @@ export class Reach {
   }
   // How many points such a body goes to each from the nearest of some, along rows and columns; -1 where it cannot come.
   from(...places: readonly Point[]): Int32Array {
-    const { fits, grid: { wide } } = this, queue = new Int32Array(fits.length);
+    const { fits, grid: { wide } } = this, by = [1, -1, wide, -wide], queue = new Int32Array(fits.length);
     const far = new Int32Array(fits.length).fill(-1);
     let end = 0;
     for (const s of places.map(p => this.point(p))) { if (fits[s] && far[s] === -1) { far[s] = 0; queue[end++] = s; } }
     for (let i = 0; i < end; i++) {
       const s = queue[i]!;
-      for (const n of [s + 1, s - 1, s + wide, s - wide]) {
+      for (let k = 0; k < 4; k++) {
+        const n = s + by[k]!;
         if (fits[n] && far[n] === -1) { far[n] = far[s]! + 1; queue[end++] = n; }
       }
     }

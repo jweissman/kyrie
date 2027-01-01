@@ -5,7 +5,8 @@ import { Things } from './relief/things';
 
 // A fire on a floor, for whoever draws its flame and its light: where the middle of its coals is, how far they go from
 // that and how high they lie, in squares; and how bright it is and how far it reaches as it would be painted.
-export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number; reach: number }
+export interface Fire { name: string; kind: string; at: Point; wide: number; high: number; bright: number;
+  reach: number }
 
 export class Fires {
   static of(plan: FloorPlan): Fire[] {
