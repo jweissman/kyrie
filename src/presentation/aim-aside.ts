@@ -223,11 +223,14 @@ export class AimAside {
   // (here), to one the aim names. The sister's aim names the king's hall, with more of her barrow still to be seen, and
   // was let go on to it again for a friend who made no odds and for a night slept: s0's warrior went down to its door
   // to be told the same three times over, other work in hand all the while (28 December, DR-510).
+  // Or under a town, in no site, where what is heard past the next way stops the page from leading in by it: the aim
+  // had been let go on at each who joined, and iscoed's warrior went down to the vault's stair and up again for the
+  // next, three times, two of them standing at one counter (OR-14273).
   static held(campaign: CampaignView, lead: AimLead, here?: string): string | undefined {
-    const { byId } = EntityIndex.of(campaign.module.entities), named = lead.source === 'toward' && !!here;
-    const next = named ? AimLeading.along(campaign, lead, here)[0] : undefined;
-    const on = lead.source === 'deeper' ? lead.next[0] : next && SiteOutsides.siteOf(byId, next) ? next : undefined;
-    return on && Guarded.hostile(campaign, on) ? on : undefined;
+    const { byId } = EntityIndex.of(campaign.module.entities), deeper = lead.source === 'deeper';
+    const on = deeper ? lead.next[0] : lead.source === 'toward' && here ? AimLeading.along(campaign, lead, here)[0] : undefined;
+    if (!on || deeper || SiteOutsides.siteOf(byId, on)) { return on && Guarded.hostile(campaign, on) ? on : undefined; }
+    return byId.get(on)?.space?.shelter === 'underground' && Guarded.dreading(campaign, on) ? on : undefined;
   }
   private static deeper(campaign: CampaignView, stand: Stand, lead: AimLead): string {
     const byId = EntityIndex.of(campaign.module.entities).byId, on = this.held(campaign, lead, stand.here);
