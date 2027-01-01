@@ -45,3 +45,6 @@ export type { Structure, StructureCut, StructureFixture, StructureLaid, Structur
   StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';
 export type { City, CityBridge, CityBuilding, CityGround, CityGrown, CityMass, CityOpen, CityQuarter, CityRoof,
   CityStood, CityStuff, CityThing, CityWall, CityWater, CityWay, Line, MadeBy } from './city/city-types';
+export type { CastleGiven, CityBook, GrainPattern, GreatPart, GreatPattern, HousePattern,
+  QuarterPattern } from './city/city-book';
+export { CityPlanner } from './city/city-planner';

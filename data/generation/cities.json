@@ -1,0 +1,972 @@
+{
+  "land": {
+    "size": [2400, 1900],
+    "river": {"at": 0.54, "half": 26, "quay": 8},
+    "walls": {"across": 860, "down": 640, "high": 12, "thick": 5, "tower": 10},
+    "gates": 6
+  },
+  "quarters": {
+    "palace": {
+      "name": "The Palace Quarter",
+      "kind": "palace",
+      "share": 17,
+      "seat": {"castle": 2.4, "hill": 0.6, "market": 0.2},
+      "walled": true,
+      "grain": {
+        "block": [2600, 3800],
+        "lane": 5,
+        "skew": 0.15,
+        "cut": "ring",
+        "plot": {"wide": [12, 20], "deep": [18, 24]},
+        "empty": 0.02
+      },
+      "street": 8.5,
+      "paved": "cobble",
+      "lane": "cobble",
+      "houses": {"great house": 4, "court house": 5},
+      "air": {"leaves": 0.3},
+      "court": {"kind": "garden", "paved": "grass", "grown": "tree", "each": 110},
+      "great": ["embassy", "royal stables"]
+    },
+    "cathedral": {
+      "name": "The Cathedral Close",
+      "kind": "cathedral",
+      "share": 8,
+      "seat": {"close": 3},
+      "walled": true,
+      "grain": {
+        "block": [2000, 3000],
+        "lane": 4,
+        "skew": 0.3,
+        "cut": "ring",
+        "plot": {"wide": [9, 14], "deep": [14, 19]},
+        "empty": 0.04
+      },
+      "street": 6.5,
+      "paved": "cobble",
+      "lane": "cobble",
+      "houses": {"canon house": 1},
+      "air": {"leaves": 0.4, "fog": 0.1},
+      "court": {"kind": "cloister garden", "paved": "grass", "grown": "tree", "each": 150},
+      "great": ["chapter house"]
+    },
+    "scholars": {
+      "name": "The Schools",
+      "kind": "scholars",
+      "share": 10,
+      "seat": {"close": 1, "river": 0.5, "downstream": -0.8, "north": 0.5},
+      "walled": true,
+      "grain": {
+        "block": [3400, 4800],
+        "lane": 4,
+        "skew": 0.2,
+        "cut": "ring",
+        "plot": {"wide": [17, 28], "deep": [20, 26]},
+        "empty": 0.02
+      },
+      "street": 6.5,
+      "paved": "cobble",
+      "lane": "gravel",
+      "houses": {"college": 4, "lodging": 2},
+      "air": {"leaves": 0.5},
+      "court": {"kind": "college court", "paved": "grass"},
+      "great": ["great library", "college hall"]
+    },
+    "market": {
+      "name": "The Market Ward",
+      "kind": "market",
+      "share": 12,
+      "seat": {"market": 3, "bridge": 0.6},
+      "walled": true,
+      "grain": {
+        "block": [1500, 2400],
+        "lane": 3.5,
+        "skew": 0.35,
+        "cut": "ring",
+        "plot": {"wide": [5.5, 8.5], "deep": [13, 17]},
+        "empty": 0.01
+      },
+      "street": 7.5,
+      "paved": "cobble",
+      "lane": "cobble",
+      "houses": {"shop house": 6, "hall house": 1},
+      "air": {"smoke": 0.25},
+      "court": {"kind": "yard", "paved": "cobble"},
+      "great": ["guildhall", "corn hall"]
+    },
+    "quays": {
+      "name": "The Quays",
+      "kind": "quays",
+      "share": 9,
+      "seat": {"river": 2.4, "downstream": 1.2, "bridge": 0.2},
+      "walled": true,
+      "grain": {
+        "block": [1800, 2600],
+        "lane": 4,
+        "skew": 0.2,
+        "cut": "ranks",
+        "plot": {"wide": [8, 12], "deep": [15, 22]},
+        "empty": 0.03
+      },
+      "street": 7,
+      "paved": "cobble",
+      "lane": "boards",
+      "houses": {"warehouse": 4, "chandler": 3},
+      "air": {"fog": 0.6, "smoke": 0.15},
+      "court": {"kind": "yard", "paved": "cobble"},
+      "great": ["custom house", "granary"]
+    },
+    "forges": {
+      "name": "The Forges",
+      "kind": "forges",
+      "share": 9,
+      "seat": {"river": 0.8, "downstream": 1.7, "wall": 0.7},
+      "walled": true,
+      "grain": {
+        "block": [2200, 3200],
+        "lane": 5,
+        "skew": 0.3,
+        "cut": "ring",
+        "plot": {"wide": [10, 17], "deep": [14, 20]},
+        "empty": 0.08
+      },
+      "street": 7,
+      "paved": "cobble",
+      "lane": "earth",
+      "houses": {"forge": 4, "smith house": 3},
+      "air": {"smoke": 1, "ash": 0.7, "sparks": 0.6},
+      "court": {"kind": "yard", "paved": "earth"},
+      "great": ["foundry", "foundry"]
+    },
+    "old": {
+      "name": "The Old Town",
+      "kind": "old",
+      "share": 13,
+      "seat": {"bridge": 1.4, "market": 0.9, "river": 0.5, "castle": 0.2},
+      "walled": true,
+      "grain": {
+        "block": [900, 1500],
+        "lane": 2.6,
+        "skew": 0.9,
+        "cut": "warren",
+        "plot": {"wide": [6, 10], "deep": [9, 13]},
+        "empty": 0.03,
+        "stairs": true
+      },
+      "street": 5,
+      "paved": "cobble",
+      "lane": "cobble",
+      "houses": {"old house": 1},
+      "air": {"smoke": 0.3, "fog": 0.15},
+      "court": {"kind": "yard", "paved": "earth", "grown": "vine", "each": 200},
+      "great": ["old keep"]
+    },
+    "gardens": {
+      "name": "The Gardens",
+      "kind": "gardens",
+      "share": 9,
+      "seat": {"castle": 0.9, "wall": 1.2, "north": 1, "downstream": -0.6},
+      "walled": true,
+      "grain": {
+        "block": [4200, 6000],
+        "lane": 4.5,
+        "skew": 0.15,
+        "cut": "apart",
+        "plot": {"wide": [22, 32], "deep": [22, 30]},
+        "empty": 0.1
+      },
+      "street": 8,
+      "paved": "gravel",
+      "lane": "gravel",
+      "houses": {"villa": 1},
+      "air": {"leaves": 1},
+      "court": {"kind": "garden", "paved": "grass", "grown": "tree", "each": 70},
+      "great": ["glasshouse"]
+    },
+    "poor": {
+      "name": "The Shambles Gate",
+      "kind": "poor",
+      "share": 12,
+      "seat": {"wall": 2, "gate": 1, "castle": -1.5, "close": -0.8},
+      "walled": true,
+      "grain": {
+        "block": [600, 1000],
+        "lane": 2.4,
+        "skew": 1,
+        "cut": "warren",
+        "plot": {"wide": [5, 7], "deep": [6, 10]},
+        "empty": 0.07
+      },
+      "street": 4.5,
+      "paved": "earth",
+      "lane": "earth",
+      "houses": {"hovel": 1},
+      "air": {"smoke": 0.7, "fog": 0.3},
+      "court": {"kind": "yard", "paved": "earth"},
+      "great": ["hospital"],
+      "spots": 2
+    },
+    "without": {
+      "name": "Without the Walls",
+      "kind": "suburb",
+      "share": 6,
+      "seat": {"gate": 3, "wall": -2.5},
+      "walled": false,
+      "grain": {
+        "block": [1600, 2600],
+        "lane": 3,
+        "skew": 0.8,
+        "cut": "ranks",
+        "plot": {"wide": [6, 11], "deep": [12, 18]},
+        "empty": 0.3
+      },
+      "street": 6,
+      "paved": "earth",
+      "lane": "earth",
+      "houses": {"hovel": 4, "chandler": 1, "farm": 1},
+      "air": {"smoke": 0.4},
+      "court": {"kind": "garden", "paved": "grass", "grown": "hedge", "each": 90},
+      "spots": 5
+    },
+    "fields": {
+      "name": "The Fields",
+      "kind": "fields",
+      "share": 90,
+      "seat": {"gate": -0.5},
+      "walled": false,
+      "grain": {
+        "block": [26000, 40000],
+        "lane": 3,
+        "skew": 0.4,
+        "cut": "apart",
+        "plot": {"wide": [60, 95], "deep": [50, 80]},
+        "empty": 0.9
+      },
+      "street": 5,
+      "paved": "earth",
+      "lane": "earth",
+      "houses": {"farm": 1},
+      "air": {"leaves": 0.3, "fog": 0.2},
+      "court": {"kind": "field", "paved": "grass"},
+      "spots": 6
+    }
+  },
+  "houses": {
+    "great house": {
+      "storeys": [3, 4],
+      "storey": 3,
+      "deep": [8, 10],
+      "ranges": ["front", "left", "right", "back"],
+      "walls": {"ashlar": 5, "plaster": 3},
+      "covered": {"slate": 5, "lead": 2},
+      "roof": {"mansard": 5, "hip": 3},
+      "ridge": "street",
+      "rise": [0.7, 0.95],
+      "windows": "tall",
+      "chimneys": [3, 6],
+      "wing": 0.8,
+      "smokes": 0.35
+    },
+    "court house": {
+      "storeys": [3, 3],
+      "storey": 2.8,
+      "deep": [7, 8.5],
+      "ranges": ["front", "left", "right"],
+      "walls": {"ashlar": 4, "plaster": 4},
+      "covered": {"slate": 4, "tile": 1},
+      "roof": {"hip": 3, "mansard": 2},
+      "ridge": "street",
+      "rise": [0.6, 0.9],
+      "windows": "tall",
+      "chimneys": [2, 4],
+      "wing": 0.6,
+      "smokes": 0.35
+    },
+    "canon house": {
+      "storeys": [2, 3],
+      "storey": 2.6,
+      "deep": [7, 9],
+      "ranges": ["front", "left"],
+      "walls": {"ashlar": 4, "rubble": 3},
+      "covered": {"slate": 4, "tile": 1},
+      "roof": {"gable": 4, "hip": 1},
+      "ridge": "street",
+      "rise": [1.1, 1.5],
+      "windows": "tall",
+      "chimneys": [1, 3],
+      "wing": 0.5,
+      "smokes": 0.4
+    },
+    "college": {
+      "storeys": [2, 3],
+      "storey": 2.8,
+      "deep": [7, 8],
+      "ranges": ["front", "left", "right", "back"],
+      "walls": {"brick": 5, "ashlar": 2},
+      "covered": {"slate": 3, "lead": 1},
+      "roof": {"gable": 4, "hip": 1},
+      "ridge": "street",
+      "rise": [0.9, 1.2],
+      "windows": "tall",
+      "chimneys": [2, 5],
+      "wing": 1,
+      "smokes": 0.35,
+      "tower": {
+        "odds": 0.3,
+        "wide": [5, 7],
+        "high": [6, 12],
+        "roof": {"battlement": 3, "spire": 2, "dome": 1},
+        "covered": {"lead": 3, "copper": 2}
+      }
+    },
+    "lodging": {
+      "storeys": [3, 4],
+      "storey": 2.3,
+      "deep": [8, 10],
+      "ranges": ["front"],
+      "walls": {"brick": 4, "plaster": 1},
+      "covered": {"slate": 2, "tile": 2},
+      "roof": {"gable": 1},
+      "ridge": "street",
+      "rise": [0.9, 1.2],
+      "windows": "small",
+      "chimneys": [1, 2],
+      "smokes": 0.4
+    },
+    "shop house": {
+      "storeys": [3, 5],
+      "storey": 2.3,
+      "deep": [10, 13],
+      "ranges": ["front", "left"],
+      "walls": {"timber": 4, "plaster": 4, "brick": 2},
+      "covered": {"tile": 5, "slate": 1},
+      "roof": {"gable": 1},
+      "ridge": "back",
+      "rise": [1.2, 1.7],
+      "windows": "tall",
+      "chimneys": [1, 2],
+      "wing": 0.5,
+      "smokes": 0.4
+    },
+    "hall house": {
+      "storeys": [3, 4],
+      "storey": 2.6,
+      "deep": [11, 14],
+      "ranges": ["front", "left", "right"],
+      "walls": {"ashlar": 2, "brick": 3},
+      "covered": {"tile": 3, "slate": 2},
+      "roof": {"gable": 3, "hip": 1},
+      "ridge": "back",
+      "rise": [1.1, 1.5],
+      "windows": "tall",
+      "chimneys": [1, 3],
+      "wing": 0.6,
+      "smokes": 0.4
+    },
+    "forge": {
+      "storeys": [1, 2],
+      "storey": 3.4,
+      "deep": [9, 13],
+      "ranges": ["front", "left"],
+      "walls": {"brick": 5, "rubble": 2},
+      "covered": {"slate": 3, "tile": 1},
+      "roof": {"gable": 4, "flat": 1},
+      "ridge": "street",
+      "rise": [0.5, 0.8],
+      "windows": "small",
+      "chimneys": [1, 2],
+      "wing": 0.6,
+      "smokes": 0.95,
+      "tower": {"odds": 0.25, "wide": [2.4, 3.4], "high": [10, 20], "roof": {"flat": 1}, "covered": {"lead": 1}}
+    },
+    "smith house": {
+      "storeys": [2, 2],
+      "storey": 2.3,
+      "deep": [8, 9],
+      "ranges": ["front"],
+      "walls": {"brick": 4, "timber": 1},
+      "covered": {"slate": 1, "tile": 2},
+      "roof": {"gable": 1},
+      "ridge": "street",
+      "rise": [0.8, 1.1],
+      "windows": "small",
+      "chimneys": [1, 2],
+      "smokes": 0.8
+    },
+    "warehouse": {
+      "storeys": [3, 5],
+      "storey": 2.7,
+      "deep": [16, 22],
+      "ranges": ["front"],
+      "walls": {"brick": 5, "timber": 2},
+      "covered": {"slate": 2, "tile": 3},
+      "roof": {"gable": 4, "hip": 1},
+      "ridge": "back",
+      "rise": [0.8, 1.1],
+      "windows": "small",
+      "chimneys": [0, 1],
+      "smokes": 0.2
+    },
+    "chandler": {
+      "storeys": [2, 3],
+      "storey": 2.3,
+      "deep": [9, 11],
+      "ranges": ["front"],
+      "walls": {"timber": 4, "brick": 2},
+      "covered": {"tile": 3, "boards": 1},
+      "roof": {"gable": 1},
+      "ridge": "back",
+      "rise": [1, 1.4],
+      "windows": "small",
+      "chimneys": [1, 1],
+      "smokes": 0.4
+    },
+    "old house": {
+      "storeys": [2, 4],
+      "storey": 2.2,
+      "deep": [9, 14],
+      "ranges": ["front"],
+      "walls": {"timber": 5, "rubble": 2, "plaster": 2},
+      "covered": {"tile": 5, "slate": 1},
+      "roof": {"gable": 5, "hip": 1},
+      "ridge": "back",
+      "rise": [1.3, 1.9],
+      "windows": "small",
+      "chimneys": [1, 2],
+      "smokes": 0.5
+    },
+    "villa": {
+      "storeys": [2, 3],
+      "storey": 3,
+      "deep": [9, 11],
+      "ranges": ["front"],
+      "walls": {"plaster": 4, "marble": 1, "ashlar": 2},
+      "covered": {"lead": 1, "tile": 2, "copper": 1},
+      "roof": {"hip": 4, "flat": 1},
+      "ridge": "street",
+      "rise": [0.5, 0.7],
+      "windows": "great",
+      "chimneys": [1, 3],
+      "wide": [14, 22],
+      "set": 3,
+      "smokes": 0.3,
+      "tower": {
+        "odds": 0.25,
+        "wide": [5, 6],
+        "high": [3, 6],
+        "roof": {"dome": 2, "hip": 1},
+        "covered": {"copper": 2, "lead": 1}
+      }
+    },
+    "hovel": {
+      "storeys": [1, 2],
+      "storey": 2,
+      "deep": [6, 9],
+      "ranges": ["front"],
+      "walls": {"timber": 4, "rubble": 2, "plaster": 1},
+      "covered": {"thatch": 4, "boards": 3, "tile": 1},
+      "roof": {"gable": 1},
+      "ridge": "back",
+      "rise": [0.9, 1.3],
+      "windows": "small",
+      "chimneys": [0, 1],
+      "smokes": 0.7
+    },
+    "farm": {
+      "storeys": [1, 2],
+      "storey": 2.4,
+      "deep": [8, 10],
+      "ranges": ["front", "left"],
+      "walls": {"rubble": 3, "plaster": 2},
+      "covered": {"thatch": 4, "tile": 1},
+      "roof": {"gable": 1},
+      "ridge": "street",
+      "rise": [1, 1.4],
+      "windows": "small",
+      "chimneys": [1, 1],
+      "wing": 0.6,
+      "smokes": 0.6,
+      "wide": [14, 24],
+      "set": 3
+    }
+  },
+  "great": {
+    "cathedral": {
+      "name": "The Cathedral",
+      "kind": "cathedral",
+      "size": [62, 120],
+      "parts": [
+        {
+          "at": [-9, -30, 18, 84],
+          "high": 26,
+          "walls": "ashlar",
+          "roof": "gable",
+          "rise": 12,
+          "along": 0.25,
+          "covered": "lead",
+          "windows": "great",
+          "storeys": 2,
+          "buttressed": true
+        },
+        {
+          "at": [9, -30, 8, 80],
+          "high": 12,
+          "walls": "ashlar",
+          "both": true,
+          "roof": "flat",
+          "covered": "lead",
+          "windows": "tall",
+          "buttressed": true
+        },
+        {
+          "at": [-28, -28, 56, 17],
+          "high": 26,
+          "walls": "ashlar",
+          "roof": "gable",
+          "rise": 11,
+          "along": 0,
+          "covered": "lead",
+          "windows": "great",
+          "storeys": 2
+        },
+        {
+          "at": [-9, -58, 18, 30],
+          "high": 24,
+          "walls": "ashlar",
+          "roof": "hip",
+          "rise": 11,
+          "along": 0.25,
+          "covered": "lead",
+          "windows": "great",
+          "round": 8
+        },
+        {
+          "at": [10, 46, 14, 14],
+          "high": 46,
+          "walls": "ashlar",
+          "both": true,
+          "roof": "spire",
+          "rise": 26,
+          "covered": "lead",
+          "windows": "tall",
+          "storeys": 5
+        },
+        {
+          "at": [-8, -27.5, 16, 16],
+          "high": 44,
+          "walls": "ashlar",
+          "roof": "spire",
+          "rise": 46,
+          "covered": "copper",
+          "windows": "tall",
+          "storeys": 5,
+          "round": 8
+        }
+      ]
+    },
+    "chapter house": {
+      "kind": "hall",
+      "size": [24, 24],
+      "parts": [
+        {
+          "at": [-11, -11, 22, 22],
+          "high": 12,
+          "walls": "ashlar",
+          "round": 8,
+          "roof": "cone",
+          "rise": 14,
+          "covered": "lead",
+          "windows": "great",
+          "buttressed": true
+        }
+      ]
+    },
+    "embassy": {
+      "name": "The Envoys' House",
+      "kind": "palace",
+      "size": [44, 34],
+      "parts": [
+        {
+          "at": [-21, -16, 42, 11],
+          "high": 13,
+          "walls": "ashlar",
+          "roof": "mansard",
+          "rise": 5,
+          "covered": "slate",
+          "windows": "tall",
+          "storeys": 4
+        },
+        {
+          "at": [11, -5, 10, 21],
+          "high": 11,
+          "walls": "ashlar",
+          "both": true,
+          "roof": "mansard",
+          "rise": 5,
+          "covered": "slate",
+          "windows": "tall",
+          "storeys": 3
+        },
+        {
+          "at": [-5, -17, 10, 13],
+          "high": 17,
+          "walls": "ashlar",
+          "roof": "dome",
+          "rise": 6,
+          "covered": "copper",
+          "windows": "great",
+          "storeys": 4
+        }
+      ]
+    },
+    "royal stables": {
+      "name": "The King's Stables",
+      "kind": "stables",
+      "size": [44, 32],
+      "parts": [
+        {
+          "at": [-21, -15, 42, 8],
+          "high": 8,
+          "walls": "brick",
+          "roof": "hip",
+          "rise": 5,
+          "covered": "slate",
+          "windows": "small",
+          "storeys": 2
+        },
+        {
+          "at": [-21, 7, 42, 8],
+          "high": 8,
+          "walls": "brick",
+          "roof": "hip",
+          "rise": 5,
+          "covered": "slate",
+          "windows": "small",
+          "storeys": 2
+        },
+        {
+          "at": [13, -7, 8, 14],
+          "high": 8,
+          "walls": "brick",
+          "both": true,
+          "roof": "hip",
+          "rise": 5,
+          "along": 0.25,
+          "covered": "slate",
+          "windows": "small",
+          "storeys": 2
+        },
+        {
+          "at": [-4, 6, 8, 10],
+          "high": 15,
+          "walls": "ashlar",
+          "roof": "spire",
+          "rise": 8,
+          "covered": "lead",
+          "windows": "small",
+          "storeys": 3
+        }
+      ]
+    },
+    "great library": {
+      "name": "The Library",
+      "kind": "library",
+      "size": [42, 36],
+      "parts": [
+        {
+          "at": [-20, -12, 40, 24],
+          "high": 12,
+          "walls": "ashlar",
+          "roof": "hip",
+          "rise": 5,
+          "covered": "lead",
+          "windows": "great",
+          "storeys": 2
+        },
+        {
+          "at": [-11, -11, 22, 22],
+          "high": 20,
+          "walls": "ashlar",
+          "round": 12,
+          "roof": "dome",
+          "rise": 12,
+          "covered": "copper",
+          "windows": "tall",
+          "storeys": 3
+        },
+        {
+          "at": [-7, 10, 14, 7],
+          "high": 11,
+          "walls": "marble",
+          "roof": "gable",
+          "rise": 4,
+          "along": 0.25,
+          "covered": "lead",
+          "windows": "none"
+        }
+      ]
+    },
+    "college hall": {
+      "name": "The Old School",
+      "kind": "college",
+      "size": [40, 30],
+      "parts": [
+        {
+          "at": [-19, -14, 38, 10],
+          "high": 12,
+          "walls": "brick",
+          "roof": "gable",
+          "rise": 7,
+          "covered": "slate",
+          "windows": "great",
+          "buttressed": true
+        },
+        {
+          "at": [12, -4, 7, 18],
+          "high": 8,
+          "walls": "brick",
+          "both": true,
+          "roof": "gable",
+          "rise": 5,
+          "covered": "slate",
+          "windows": "tall",
+          "storeys": 2
+        },
+        {"at": [-4, -15, 8, 8], "high": 24, "walls": "brick", "roof": "battlement", "windows": "tall", "storeys": 5}
+      ]
+    },
+    "guildhall": {
+      "name": "The Guildhall",
+      "kind": "guildhall",
+      "size": [40, 26],
+      "parts": [
+        {
+          "at": [-19, -11, 38, 20],
+          "high": 13,
+          "walls": "ashlar",
+          "roof": "hip",
+          "rise": 11,
+          "covered": "slate",
+          "windows": "great",
+          "storeys": 3
+        },
+        {
+          "at": [-5, 7, 10, 8],
+          "high": 36,
+          "walls": "ashlar",
+          "roof": "spire",
+          "rise": 18,
+          "covered": "copper",
+          "windows": "tall",
+          "storeys": 7
+        }
+      ]
+    },
+    "corn hall": {
+      "name": "The Corn Hall",
+      "kind": "market hall",
+      "size": [38, 22],
+      "parts": [
+        {
+          "at": [-18, -10, 36, 20],
+          "high": 7,
+          "walls": "timber",
+          "roof": "hip",
+          "rise": 10,
+          "covered": "tile",
+          "windows": "none"
+        },
+        {
+          "at": [-3, -3, 6, 6],
+          "high": 20,
+          "walls": "timber",
+          "roof": "cone",
+          "rise": 6,
+          "covered": "lead",
+          "windows": "small"
+        }
+      ]
+    },
+    "custom house": {
+      "name": "The Custom House",
+      "kind": "custom house",
+      "size": [36, 26],
+      "parts": [
+        {
+          "at": [-17, -12, 34, 22],
+          "high": 14,
+          "walls": "ashlar",
+          "roof": "mansard",
+          "rise": 6,
+          "covered": "slate",
+          "windows": "tall",
+          "storeys": 4
+        },
+        {
+          "at": [-4, -4, 8, 8],
+          "high": 24,
+          "walls": "ashlar",
+          "roof": "dome",
+          "rise": 5,
+          "covered": "copper",
+          "windows": "tall",
+          "round": 8
+        }
+      ]
+    },
+    "granary": {
+      "name": "The Granary",
+      "kind": "granary",
+      "size": [44, 18],
+      "parts": [
+        {
+          "at": [-21, -8, 42, 16],
+          "high": 18,
+          "walls": "brick",
+          "roof": "gable",
+          "rise": 8,
+          "covered": "tile",
+          "windows": "small",
+          "storeys": 7
+        }
+      ]
+    },
+    "foundry": {
+      "name": "The Foundry",
+      "kind": "foundry",
+      "size": [40, 30],
+      "chimneys": [[-16, -10], [16, -10]],
+      "parts": [
+        {
+          "at": [-19, -3, 38, 16],
+          "high": 10,
+          "walls": "brick",
+          "roof": "gable",
+          "rise": 6,
+          "covered": "slate",
+          "windows": "tall"
+        },
+        {
+          "at": [-12, -14, 24, 11],
+          "high": 13,
+          "walls": "brick",
+          "roof": "gable",
+          "rise": 5,
+          "covered": "slate",
+          "windows": "small"
+        },
+        {
+          "at": [14, -12, 4, 4],
+          "high": 26,
+          "walls": "brick",
+          "both": true,
+          "round": 8,
+          "roof": "none",
+          "windows": "none"
+        }
+      ]
+    },
+    "old keep": {
+      "name": "The Old Keep",
+      "kind": "keep",
+      "size": [26, 26],
+      "parts": [
+        {
+          "at": [-9, -9, 18, 18],
+          "high": 24,
+          "walls": "rubble",
+          "roof": "battlement",
+          "windows": "slits",
+          "storeys": 5
+        },
+        {
+          "at": [7, -12, 6, 6],
+          "high": 29,
+          "walls": "rubble",
+          "both": true,
+          "round": 8,
+          "roof": "cone",
+          "rise": 6,
+          "covered": "slate",
+          "windows": "slits",
+          "storeys": 6
+        },
+        {
+          "at": [7, 6, 6, 6],
+          "high": 29,
+          "walls": "rubble",
+          "both": true,
+          "round": 8,
+          "roof": "cone",
+          "rise": 6,
+          "covered": "slate",
+          "windows": "slits",
+          "storeys": 6
+        }
+      ]
+    },
+    "glasshouse": {
+      "name": "The Glasshouse",
+      "kind": "glasshouse",
+      "size": [44, 18],
+      "parts": [
+        {
+          "at": [-21, -6, 42, 12],
+          "high": 6,
+          "walls": "marble",
+          "roof": "hip",
+          "rise": 4,
+          "covered": "copper",
+          "windows": "great"
+        },
+        {
+          "at": [-8, -8, 16, 16],
+          "high": 10,
+          "walls": "marble",
+          "round": 12,
+          "roof": "dome",
+          "rise": 8,
+          "covered": "copper",
+          "windows": "great"
+        }
+      ]
+    },
+    "hospital": {
+      "name": "The Almshouse",
+      "kind": "hospital",
+      "size": [34, 30],
+      "parts": [
+        {
+          "at": [-16, -14, 32, 8],
+          "high": 8,
+          "walls": "rubble",
+          "roof": "gable",
+          "rise": 6,
+          "covered": "tile",
+          "windows": "small",
+          "storeys": 2
+        },
+        {
+          "at": [8, -6, 8, 20],
+          "high": 6,
+          "walls": "rubble",
+          "both": true,
+          "roof": "gable",
+          "rise": 5,
+          "covered": "tile",
+          "windows": "small",
+          "storeys": 2
+        },
+        {
+          "at": [-3, -14, 6, 6],
+          "high": 16,
+          "walls": "rubble",
+          "roof": "spire",
+          "rise": 8,
+          "covered": "slate",
+          "windows": "small"
+        }
+      ]
+    }
+  }
+}
