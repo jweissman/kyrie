@@ -6,6 +6,7 @@ import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
 import { ArenaBook } from './arena-book';
 import { LooseTiles } from './loose-tiles';
 import { Mosaic } from './mosaic';
+import { SeenBelow } from './seen-below';
 import { TilePart, type Painted, type PartAsked } from './tile-part';
 
 interface Done extends PartAsked { wide: number; tall: number; rgba: Uint8ClampedArray<ArrayBuffer> }
@@ -14,8 +15,8 @@ interface Done extends PartAsked { wide: number; tall: number; rgba: Uint8Clampe
 // (<kind>/<points to a square>/<column>-<row>.webp), the first of them at the corner that the sheet's box begins at,
 // each of so many points and a few more on every side; so with each layer of what is over the floor
 // (<kind>/<layer>/...), of which only those tiles are written that have anything on them; and what is loose on it
-// (LooseTiles). A building kept as a record can be written so too, by its file; it has no ways in for foes, and
-// nowhere to start.
+// (LooseTiles). One that a stair goes up from has a picture of how it is seen from over it (SeenBelow). A building kept
+// as a record can be written so too, by its file; it has no ways in for foes, and nowhere to start.
 export class ArenaTiles {
   // hands: how many paint at once; each needs near a gigabyte.
   static async write(folder: string, what: string, key: string, hands = 4): Promise<void> {
@@ -26,7 +27,8 @@ export class ArenaTiles {
     await this.painted({ what, key, to }, hands, ['', ...over.length ? Overhead.layers : []]);
     const overhead = over.map(({ layers, ...one }) => ({ ...one,
       layers: layers.map(layer => ({ path: `/${layer}`, tiles: this.written(`${to}/${layer}`) })) }));
-    await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: TilePart.how,
+    const below = await SeenBelow.write(plan, to);
+    await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: TilePart.how, ...below && { below },
       ...await LooseTiles.write(plan, folder, kind), ...overhead.length && { overhead } }));
     console.log(`${to}: ${this.written(to).length} tiles in ${Math.round((performance.now() - from) / 1000)} s`);
   }

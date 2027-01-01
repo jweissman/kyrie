@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'bun:test';
 import { Ground, LooseThings, PlanStops, Reach, type PlanLeaving, type Point } from 'kyr-cartographer';
 import { ArenaBook } from '../scripts/arenas/arena-book';
+import { SeenBelow } from '../scripts/arenas/seen-below';
+import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { Arenas } from '../src/topology/arenas/arenas';
 import type { Laid, Spawn } from '../src/topology/arenas/arena-types';
 
@@ -50,4 +52,14 @@ describe('a stair from one place to another', () => {
       }
     }, 20000);
   }
+  it('has the floor at its foot seen from its head, as large as it is and of less contrast', () => {
+    const { plan } = ArenaBook.all.laid('under-the-hall', 'one'), own = ArenaSheets.painted(plan, 4);
+    const seen = SeenBelow.picture(plan, 4);
+    expect([seen.wide, seen.tall, seen.box]).toEqual([own.wide, own.tall, own.box]);
+    const spread = (rgba: Uint8ClampedArray): number => {
+      const greens = [...rgba].filter((_, i) => i % 4 === 1 && rgba[i + 2] === 255).sort((a, b) => a - b);
+      return greens[Math.floor(greens.length * 0.95)]! - greens[Math.floor(greens.length * 0.05)]!;
+    };
+    expect(spread(seen.rgba) / spread(own.rgba)).toBeWithin(0.3, 0.75);
+  });
 });
