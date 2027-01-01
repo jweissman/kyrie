@@ -1,9 +1,10 @@
 import type { Tile } from '../arenas/arena-painter';
 import type { Block, Blocks } from './blocks';
-import type { View } from './effect-types';
+import type { Point, View } from './effect-types';
 import { GlCard, type Kept } from './gl-card';
 import { picture, shine, standing } from './hall-shader';
 import { Quads } from './quads';
+import { Slabs, type Slab } from './slabs';
 import { Triangles } from './triangles';
 
 // What the floor is seen by: the view, the light that lies on it, and how much there is of the sky's.
@@ -26,18 +27,23 @@ export class HallFloor {
     [this.shown, this.quads] = [shown, new Quads(card)];
     // The nearest first, and of each its top: what is drawn is not drawn on again.
     this.stands = card.keep(blocks.all.filter(b => !b.sprawls).sort((a, b) => b.box[3] - a.box[3])
-      .flatMap(b => HallFloor.side(b, deep(b.box[3]))));
-    this.sprawls = card.keep(blocks.all.filter(b => b.sprawls).flatMap(({ drawn, box: [, , , last] }) =>
-      Triangles.of(drawn).flatMap(([x, y]) => [x, y, y, deep(last), 0, 0, ...HallFloor.nothing])));
+      .flatMap(b => Slabs.of(b.foot).flatMap(slab => HallFloor.side(b, slab, deep(Slabs.row(slab))))));
+    this.sprawls = card.keep(blocks.all.filter(b => b.sprawls).flatMap(({ drawn, high }) =>
+      Slabs.of(drawn).flatMap(({ far: [a, b], near: [c, d] }) => {
+        const by = deep(Slabs.row({ far: [[a[0], a[1] + high], [b[0], b[1] + high]], near: [c, d] }));
+        return Triangles.of([a, b, d, c]).flatMap(([x, y]) => [x, y, y, by, 0, 0, ...HallFloor.nothing]);
+      })));
     this.whole = card.keep(GlCard.six.flatMap(([a, b]) => [a * 2 - 1, b * 2 - 1, a, b, 1, ...HallFloor.nothing, far]));
   }
-  // Its top has no light, and its side that of the floor before it, less the higher.
-  private static side({ foot, high, drawn, box: [, , , last] }: Block, deep: number): number[] {
-    const top = foot.map(([x, y]) => [x, y - high] as const);
-    return ([[top, 0], [drawn, 0.9]] as const).flatMap(([line, most]) => Triangles.of(line).flatMap(([x, y]) => {
-      const up = Math.min(1, Math.max(0, (last - y) / (high + 0.01)));
-      return [x, y, last + 0.15, deep, most * (1 - 0.45 * up), 0, ...HallFloor.nothing];
-    }));
+  // A part of it: its top has no light, and its side that of the floor before it, less the higher.
+  private static side({ high, box: [, , , last] }: Block, { far, near }: Slab, deep: number): number[] {
+    const [[a, b], [left, right]] = [far, near].map(edge => edge.map(([x, y]) => [x, y - high] as const)) as
+      [[Point, Point], [Point, Point]], [one, two] = near;
+    return ([[[a, b, right, left], 0], [[left, right, two, one], 0.9]] as const).flatMap(([line, most]) =>
+      Triangles.of(line).flatMap(([x, y]) => {
+        const over = Math.min(1, Math.max(0, (last - y) / (high + 0.01)));
+        return [x, y, last + 0.15, deep, most * (1 - 0.45 * over), 0, ...HallFloor.nothing];
+      }));
   }
   // lit: how much of the fires' light each has here; where it is not said, the floor is lit afterwards.
   tiles(all: readonly Tile[], { view, field, sky }: Seen, lit?: number): void {
