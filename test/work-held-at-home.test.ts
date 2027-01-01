@@ -26,6 +26,11 @@ class Home {
   static readonly mill = 'Objective far when not been(party, mill) toward mill "Go to {mill}.".';
   static readonly gate = 'Objective ask when not heard(party) toward house "Ask at {house} about the gate.".';
   static readonly hall = 'Objective bones when not been(party, hall) toward hall "Go to {hall}.".';
+  // The barrow's forecourt, of a trouble told of by somebody of the town (bringsUp).
+  static readonly told = `Entity bones_told: fact "Someone has been sleeping in {mouth}.".
+  Initially Assert established(bones_told). Initially Assert knows(party, bones_told). Initially Assert bringsUp(ruth, bones_told).
+  Initially Assert leadsTo(bones_told, mouth).
+  Objective sleeper when not been(party, mouth) toward mouth "Look for the sleeper in {mouth}.".`;
   static async start(...aims: string[]): Promise<Tiny> {
     return Tiny.start(this.world(...aims), { horizon: ['services', 'needs', 'inhabitants', 'bonds'],
       party: [{ name: 'Tam', raceId: 'human', classId: 'warrior' }] });
@@ -63,5 +68,10 @@ describe('a company home in a town', () => {
     const alone = (await Home.start(Home.niche)).follow('deep');
     const out = await (await Home.start(Home.niche, Home.mill)).follow('deep').play('^To the forecourt');
     expect([same, alone, out].map(t => Home.taking(t))).toEqual([[], [], []]);
+  });
+  // OR-14165: every trouble of the wood by the village was taken to go where an errand under the fallen stones went.
+  it('has one for a trouble just told of, though the gold goes into the same site', async () => {
+    const t = (await Home.start(Home.niche, Home.told)).follow('deep');
+    expect(Home.taking(t)).toEqual([expect.stringContaining('look for the sleeper')]);
   });
 });

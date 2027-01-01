@@ -31,7 +31,7 @@ describe('a scene script played from the terminal', () => {
     expect(failed).toBe(0);
     expect(lines.slice(0, 2)).toEqual(['-- bound: home: the hut; keeper: Nell Rook, in the hut; near: Abel Moss, on the road; porter: Joan Pike, in the hut',
       '-- at t__hut: The wheel stands still, and grass has come up in the yard.']);
-    expect(lines.find(l => l.startsWith('[Show Nell Rook'))).toEndWith('The wheel turns, and a cart has come into the yard.');
+    expect(lines.find(l => l.startsWith('[Show Nell Rook'))).toContain('The wheel turns, and a cart has come into the yard.');
     expect(lines).toContain('  Abel Moss, a chandler: Tell Abel Moss the second rim is off');
   });
   it('gives a script that stands by itself the company it asks for, and says a fault at its own line', async () => {

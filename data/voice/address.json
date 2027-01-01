@@ -273,7 +273,7 @@
         "moment": "again",
         "manner": "stoic"
       },
-      "text": "{Actor} inclines {their} head, and waits."
+      "text": "{Actor} inclines {their} head, and waits for you."
     },
     {
       "id": "address.again.stoic.3",
@@ -831,7 +831,7 @@
         "owing": "yes",
         "moment": "again"
       },
-      "text": "{Actor} [look|looks] at your hands, and then at your face, and [wait|waits]."
+      "text": "{Actor} [look|looks] to see what you have brought."
     },
     { "id": "address.word.1", "when": { "owing": "word" }, "text": "{Actor} [wait|waits] to hear it." },
     { "id": "address.word.2", "when": { "owing": "word" }, "text": "{Actor} [pull|pulls] out a stool for you, and [wait|waits]." },
