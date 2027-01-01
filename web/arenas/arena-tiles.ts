@@ -1,10 +1,15 @@
-import type { Arena } from './arena-types';
 import type { ArenaLens } from './arena-lens';
+import type { ArenaPainter, Picture, Tile as Laid } from './arena-painter';
+import type { Arena } from './arena-types';
 
 interface Tile { unit: number; x: number; y: number; at: string; far: number }
-interface Held { picture: HTMLCanvasElement; since: number; used: number }
+interface Held { picture: Picture; since: number; used: number }
 
-// An arena's picture, kept in tiles at a few sizes and drawn through a lens. The smallest size is held whole, so that
+// ceiling: how many bytes of picture may be held, the smallest size and what is in view apart. painter: whoever draws
+// them. path, tiles: of a layer of the picture, where it is kept, and the tiles there are of it.
+interface Tiled { ceiling: number; painter: ArenaPainter; wake(): void; path?: string; tiles?: readonly string[] }
+
+// An arena's picture, kept in tiles at a few sizes and told of as a lens sees them. The smallest size is held whole, so that
 // no part of the floor is ever blank; the size wanted is laid over it, tile by tile as they come, those nearest the
 // middle of the view first. Each comes in softly over the ones before it, which are taken away only when it has.
 export class ArenaTiles {
@@ -16,7 +21,7 @@ export class ArenaTiles {
   private readonly held = new Map<string, Held>();
   private readonly coming = new Set<string>();
   private readonly failed = new Map<string, number>();
-  private readonly come: { at: string; image: HTMLImageElement }[] = [];
+  private readonly come: { at: string; image: HTMLImageElement | ImageBitmap }[] = [];
   // Canvases let go, drawn on again for the next to come. Each tile is held on one: held as pictures of their own, they
   // stopped the page for a tenth or a fifth of a second every few seconds as it was dragged (31 December).
   private readonly spares: HTMLCanvasElement[] = [];
@@ -26,8 +31,13 @@ export class ArenaTiles {
   private ahead: Tile[] = [];
   // When it was last drawn.
   private now = 0;
-  // ceiling: how many bytes of picture may be held, the smallest size and what is in view apart.
-  constructor(private readonly arena: Arena, private readonly ceiling: number, private readonly wake: () => void) {}
+  private readonly path: string;
+  // The tiles there are, where not all of them are written.
+  private readonly only?: ReadonlySet<string>;
+  constructor(private readonly arena: Arena, private readonly how: Tiled) {
+    this.path = `${arena.kind}${how.path ?? ''}`;
+    this.only = how.tiles && new Set(how.tiles);
+  }
   // The smallest size, all of it.
   async ready(): Promise<void> {
     const [least] = this.arena.picture.units, [left, top, wide, tall] = this.arena.box;
@@ -42,12 +52,17 @@ export class ArenaTiles {
   }
   // How many bytes of picture are held.
   get bytes(): number { return [...this.held.values()].reduce((n, { picture }) => n + ArenaTiles.bytes(picture), 0); }
-  private static bytes({ width, height }: HTMLCanvasElement): number { return width * height * 4; }
+  private static bytes({ width, height }: Picture): number { return width * height * 4; }
   drop(): void {
     this.over = true;
     // A canvas's memory goes with its size, and not before.
-    for (const picture of [...[...this.held.values()].map(h => h.picture), ...this.spares]) { picture.width = 0; }
+    for (const [at, { picture }] of this.held) { this.gone(at, picture); }
+    for (const spare of this.spares) { spare.width = 0; }
     this.held.clear();
+  }
+  private gone(at: string, picture: Picture): void {
+    if (picture instanceof HTMLCanvasElement) { this.spares.push(picture); } else { picture.close(); }
+    this.how.painter.dropped?.(`${this.path}/${at}`);
   }
   // The size drawn for so many points of the screen to a square: the first with as many, or the greatest there is.
   private unit(points: number): number {
@@ -62,7 +77,8 @@ export class ArenaTiles {
     const [mx, my] = [((l + r) / 2 - left) / across - 0.5, ((t + b) / 2 - top) / across - 0.5];
     for (let y = Math.max(0, Math.floor((t - top) / across)); y <= lastly; y++) {
       for (let x = Math.max(0, Math.floor((l - left) / across)); x <= last; x++) {
-        out.push({ unit, x, y, at: `${unit}/${x}-${y}`, far: Math.hypot(x - mx, y - my) });
+        const at = `${unit}/${x}-${y}`;
+        if (!this.only || this.only.has(at)) { out.push({ unit, x, y, at, far: Math.hypot(x - mx, y - my) }); }
       }
     }
     return out.sort((a, b) => a.far - b.far);
@@ -71,23 +87,31 @@ export class ArenaTiles {
     this.coming.add(at);
     try {
       const image = new Image();
-      image.src = `made/${this.arena.kind}/${at}.webp`;
+      image.src = `made/${this.path}/${at}.webp`;
       await image.decode();
-      if (!this.over) { this.come.push({ at, image }); }
+      const made = this.how.painter.bitmaps ? await createImageBitmap(image, { premultiplyAlpha: 'premultiply' }) : image;
+      if (!this.over) { this.come.push({ at, image: made }); }
     } catch {
       // One that does not come leaves the size below it in view, and is asked for twice more.
       this.failed.set(at, (this.failed.get(at) ?? 0) + 1);
     }
     this.coming.delete(at);
-    if (!this.over) { this.ask(); this.wake(); }
+    if (!this.over) { this.ask(); this.how.wake(); }
   }
   private took(now: number, most = ArenaTiles.taken): void {
     const { tile, over } = this.arena.picture, long = tile + 2 * over;
     for (const { at, image } of this.come.splice(0, most)) {
-      const picture = this.spares.pop() ?? Object.assign(document.createElement('canvas'), { width: long, height: long });
-      picture.getContext('2d')!.drawImage(image, 0, 0);
+      const picture = image instanceof ImageBitmap ? image : this.drawn(image, long);
       this.held.set(at, { picture, since: now, used: now });
     }
+  }
+  private drawn(image: HTMLImageElement, long: number): HTMLCanvasElement {
+    const spare = this.spares.pop() ?? Object.assign(document.createElement('canvas'), { width: long, height: long });
+    const on = spare.getContext('2d')!;
+    // What was on it is taken off first, as a tile of what hangs over the floor is clear in part.
+    on.clearRect(0, 0, long, long);
+    on.drawImage(image, 0, 0);
+    return spare;
   }
   // What is in view is always asked for; what may be next, only while there is room for it.
   private ask(): void {
@@ -95,25 +119,25 @@ export class ArenaTiles {
     for (const [i, t] of [...this.wanted, ...this.ahead].entries()) {
       const coming = this.coming.size + this.come.length;
       if (this.coming.size >= ArenaTiles.asked) { return; }
-      if (i >= this.wanted.length && this.bytes + (coming + 1) * one > this.ceiling) { return; }
+      if (i >= this.wanted.length && this.bytes + (coming + 1) * one > this.how.ceiling) { return; }
       if (this.held.has(t.at) || this.coming.has(t.at) || (this.failed.get(t.at) ?? 0) > 2) { continue; }
       if (!this.come.some(c => c.at === t.at)) { void this.fetched(t); }
     }
   }
   // Those longest out of use let go, but never of the smallest size.
   private spare(now: number): void {
-    let past = this.bytes - this.ceiling;
+    let past = this.bytes - this.how.ceiling;
     if (past <= 0) { return; }
     const least = `${this.arena.picture.units[0]}/`;
     const idle = [...this.held].filter(([at, h]) => h.used < now && !at.startsWith(least));
     for (const [at, { picture }] of idle.sort(([, a], [, b]) => a.used - b.used)) {
       if (past <= 0) { return; }
-      past -= ArenaTiles.bytes(picture); this.spares.push(picture); this.held.delete(at);
+      past -= ArenaTiles.bytes(picture); this.gone(at, picture); this.held.delete(at);
     }
   }
-  // The picture as the lens sees it, points being the screen's to one of the page's. Whether more of it is on its way
-  // in.
-  draw(on: CanvasRenderingContext2D, lens: ArenaLens, [w, h]: readonly [number, number], points: number): boolean {
+  // The tiles to draw as the lens sees the picture, in their order, points being the screen's to one of the page's; and
+  // whether more of it is on its way in.
+  laid(lens: ArenaLens, [w, h]: readonly [number, number], points: number): { tiles: Laid[]; more: boolean } {
     const now = performance.now(), [l, t] = lens.square([0, 0]), [r, b] = lens.square([w, h]);
     const seen = [l, t, r, b] as const;
     const { units } = this.arena.picture, unit = this.unit(lens.scale * points), going = this.unit(lens.going * points);
@@ -131,9 +155,9 @@ export class ArenaTiles {
       for (const one of tiles) { if (!covered.has(one.at)) { laid.push(one); } }
       for (const at of this.under(tiles, covered, now)) { covered.add(at); }
     }
-    for (const one of laid.reverse()) { this.lay(on, lens, one, points); }
+    const tiles = laid.reverse().flatMap(one => this.told(one));
     this.spare(now);
-    return this.come.length > 0 || laid.some(one => this.held.has(one.at) && !this.full(one, now));
+    return { tiles, more: this.come.length > 0 || laid.some(one => this.held.has(one.at) && !this.full(one, now)) };
   }
   // The tiles of a size that lie so many tiles past the view: those next to be seen by going about it, or further off.
   private about(unit: number, [l, t, r, b]: readonly [number, number, number, number], tiles: number): Tile[] {
@@ -153,14 +177,13 @@ export class ArenaTiles {
     const held = this.held.get(at);
     return !!held && now - held.since >= ArenaTiles.slow;
   }
-  private lay(on: CanvasRenderingContext2D, lens: ArenaLens, { at, unit, x, y }: Tile, points: number): void {
+  private told({ at, unit, x, y }: Tile): Laid[] {
     const held = this.held.get(at), { box: [left, top], picture: { tile, over, units } } = this.arena;
-    if (!held) { return; }
-    const [sx, sy] = lens.view([left + (x * tile - over) / unit, top + (y * tile - over) / unit]);
-    const long = (tile + 2 * over) / unit * lens.scale * points;
+    if (!held) { return []; }
+    const long = (tile + 2 * over) / unit;
     held.used = this.now;
-    on.globalAlpha = unit === units[0] ? 1 : Math.min(1, (this.now - held.since) / ArenaTiles.slow);
-    on.drawImage(held.picture, sx * points, sy * points, long, long);
-    on.globalAlpha = 1;
+    return [{ key: `${this.path}/${at}`, picture: held.picture, at: [left + (x * tile - over) / unit,
+      top + (y * tile - over) / unit, long, long], part: unit === units[0] ? 1
+      : Math.min(1, (this.now - held.since) / ArenaTiles.slow) }];
   }
 }

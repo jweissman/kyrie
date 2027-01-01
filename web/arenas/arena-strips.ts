@@ -1,12 +1,14 @@
+import type { ArenaPainter, Picture } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
 
 // The pictures of what is loose in an arena, every kind and the pieces it breaks to, each held on a canvas of its own
 // from the start: a picture first drawn when a thing breaks is only then made ready by the page, which stands still for a
 // tenth of a second as it is (31 December).
 export class ArenaStrips {
-  private readonly held = new Map<string, HTMLCanvasElement>();
+  private readonly held = new Map<string, Picture>();
   private over = false;
-  constructor({ arena: { kinds = {}, loose = [] } }: ArenaPlay, private readonly wake: () => void) {
+  constructor({ arena: { kinds = {}, loose = [] } }: ArenaPlay, private readonly painter: ArenaPainter,
+    private readonly wake: () => void) {
     const used = [...new Set(loose.map(l => l.kind))].flatMap(k => kinds[k] ? [kinds[k]] : []);
     // The whole things first, and their pieces after.
     void this.fetched([...used, ...used.flatMap(k => k.broken ?? [])].map(k => k.file));
@@ -18,18 +20,26 @@ export class ArenaStrips {
       // One that does not come leaves its things undrawn, and the rest as they are.
       try { await image.decode(); } catch { continue; }
       if (this.over) { return; }
-      const held = Object.assign(document.createElement('canvas'), { width: image.naturalWidth, height: image.naturalHeight });
-      held.getContext('2d')!.drawImage(image, 0, 0);
-      this.held.set(file, held);
+      this.held.set(file, this.painter.bitmaps ? await createImageBitmap(image, { premultiplyAlpha: 'premultiply' })
+        : ArenaStrips.drawn(image));
       this.wake();
     }
   }
-  of(file: string): HTMLCanvasElement | undefined { return this.held.get(file); }
+  private static drawn(image: HTMLImageElement): HTMLCanvasElement {
+    const held = document.createElement('canvas');
+    [held.width, held.height] = [image.naturalWidth, image.naturalHeight];
+    held.getContext('2d')!.drawImage(image, 0, 0);
+    return held;
+  }
+  of(file: string): Picture | undefined { return this.held.get(file); }
   // How many bytes of picture are held.
   get bytes(): number { return [...this.held.values()].reduce((n, { width, height }) => n + width * height * 4, 0); }
   drop(): void {
     this.over = true;
-    for (const held of this.held.values()) { held.width = 0; }
+    for (const [file, held] of this.held) {
+      if (held instanceof HTMLCanvasElement) { held.width = 0; } else { held.close(); }
+      this.painter.dropped?.(file);
+    }
     this.held.clear();
   }
 }
