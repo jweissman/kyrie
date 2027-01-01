@@ -1,6 +1,7 @@
 import { Content } from '../content';
 import type { ItemInstance } from '../creature';
 import { PresentationResources } from '../ports/presentation-resources';
+import { Amounts, type Die } from '../rules/amounts';
 import { HallCast } from '../survival/hall-cast';
 import { HallPack, type Made, type Reading, type Readings } from '../survival/hall-pack';
 import { DrawnEmblems } from './drawn-emblems';
@@ -48,16 +49,18 @@ export class PackTelling {
   }
   private static readonly called: Readonly<Record<Reading, string>> = { hits: 'Hit points', armour: 'Armour class',
     pace: 'Pace', harm: 'Signature' };
-  private static signature(): { name: string; many: number; dice: string; kind: string } {
+  private static signature(): { name: string; many: number; dice: string; thrown: readonly Die[]; kind: string } {
     const { signature: { ability, many } } = HallCast.spells(), spell = Content.abilities.find(a => a.id === ability)!;
     const does = spell.effects.find(e => e.kind === 'damage');
-    return { name: spell.name, many, dice: does?.kind === 'damage' ? MechanicsText.amount(does.amount)
-      .replace(/ \(.*$/, '') : '', kind: does?.kind === 'damage' ? does.damageType ?? '' : '' };
+    if (does?.kind !== 'damage') { throw new Error(`${ability} does no harm`); }
+    return { name: spell.name, many, dice: MechanicsText.amount(does.amount).replace(/ \(.*$/, ''),
+      thrown: Amounts.dice(does.amount), kind: does.damageType ?? '' };
   }
+  // What one bolt throws, and what is added to it: all that its harm comes to past the middle of its dice.
   private bolt(harm: number): string {
-    const { dice } = PackTelling.signature(), [, thrown = dice, plus = '0'] = /^(\S+?)(?: ?\+ ?(\d+))?$/.exec(dice) ?? [];
-    const more = Number(plus) + harm - HallPack.bare;
-    return more ? `${thrown}+${more}` : thrown;
+    const { thrown } = PackTelling.signature(), dice = thrown.map(d => `${d.count}d${d.sides}`).join('+');
+    const more = harm - thrown.reduce((n, d) => n + d.count * (d.sides + 1) / 2, 0);
+    return more ? `${dice}+${more}` : dice;
   }
   private figure(id: Reading, now: Readings): { value: string; note: string } {
     if (id === 'hits') { return { value: `${now.hits}`, note: 'at the most' }; }
