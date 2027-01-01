@@ -27,6 +27,12 @@ export class BandKnown {
   stood(place: string): boolean {
     return place === Knowing.here(this.campaign) || CompanyRecall.of(this.campaign).been(place);
   }
+  // Whether the company knows what is to be done at a place: it has stood there, or something it knows leads there.
+  told(place: string): boolean {
+    const w = this.campaign.world, who = this.campaign.playerActor ?? 'party';
+    return this.stood(place) || (w.relates('leadsTo') && w.related('leadsTo')
+      .some(r => r.args[1] === place && w.test(ModuleWriter.call('knows', who, r.args[0]!))));
+  }
   private read(band: string): BandBy | undefined {
     const { campaign: c } = this, at = c.world.one('at', band);
     if (!at) { return undefined; }

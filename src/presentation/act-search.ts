@@ -184,12 +184,19 @@ export class ActSearch {
     const who = whom?.[0] ?? bound.find(id => byId.has(id) && !byId.get(id)!.space);
     const place = at ?? bound.find(id => byId.get(id)?.space) ?? (who && CompanyRecall.where(this.campaign, who));
     if (!place) { return who ? this.hope(undefined, who) : this.stop({ kind: 'unplaced', act: act ?? '' }, act ?? ''); }
+    // What is done in a place that the aim does not name, and that nobody has told of, is known to nobody.
+    if (act && !who && !this.heard(place)) { return this.stop({ kind: 'unknown', what: act }, act); }
     if (act && !asks.length && this.waits(act, place, bound)) { return this.stop({ kind: 'not now', act }, act); }
     const reach = this.ways.to(place);
     const known: Way | undefined = reach && { step: { at: place, ...act ? { act } : {} }, reach };
     // By a way that could end the company only where no room unseen may hold another.
     return known && !known.reach.price[0] ? known
       : ActPrice.least([known, this.hope(place, place)].flatMap(w => w ?? []), w => w.reach.price);
+  }
+  private heard(place: string): boolean {
+    const { about, places, target: t } = this.process, { byId } = EntityIndex.of(this.campaign.module.entities);
+    return place === this.here || this.ways.known.told(place) || [...about, ...places, ...[t?.actionAt, t?.routeTo].flatMap(id => id ?? [])]
+      .some(id => id === place || AimSought.site(byId, place) === id);
   }
   // An act of the place the company stands in that nothing offers it there: no step, whatever its schema says.
   private waits(act: string, place: string, of: readonly string[]): boolean {
