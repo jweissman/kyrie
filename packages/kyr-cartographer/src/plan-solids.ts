@@ -18,6 +18,7 @@ export class PlanSolids {
     bulrush: 0.99, glowcaps: 0.92, bamboo: 1.42,
     statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4,
     fruitstall: 1.7, silkstall: 1.7, spicestall: 1.7, balance: 1.34, spinningwheel: 1.3, windlass: 0.97,
+    counter: 0.77, pilgrimcot: 0.61, reliquary: 1.33, foldingscreen: 1.52, audiencechair: 1.06,
     settle: 1, daybed: 0.78, foldingbench: 0.44, cedartub: 0.68, laver: 0.96, ewer: 1.28,
     chair: 0.72, armour: 1.35, wayside: 0.6,
     barrel: 0.45, urn: 0.3, fire: 0.05, throne: 0.5, rack: 0.55, anvil: 0.3, hearth: 0.6, chest: 0.35, spike: 0.55,
@@ -34,6 +35,8 @@ export class PlanSolids {
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
     bench: [0.1, 0.33, 0.1, 0.33], pew: [0.06, 0.24, 0.06, 0.24], table: [0.15, 0.1, 0.15, 0.1],
+    counter: [0.06, 0.1, 0.06, 0.1], pilgrimcot: [0.1, 0.13, 0.1, 0.08], reliquary: [0.1, 0.11, 0.1, 0.1],
+    foldingscreen: [0.09, 0.18, 0.09, 0.18], audiencechair: [0.13, 0.18, 0.13, 0.18],
     chair: [0.17, 0.16, 0.17, 0.16], armour: [0.1, 0.19, 0.1, 0.19],
     balance: [0.12, 0.16, 0.12, 0.16], spinningwheel: [0.1, 0.17, 0.1, 0.17], windlass: [0.24, 0.1, 0.1, 0.1],
     settle: [0.14, 0.12, 0.14, 0.14], daybed: [0.1, 0.12, 0.16, 0.1], foldingbench: [0.14, 0.13, 0.14, 0.13],

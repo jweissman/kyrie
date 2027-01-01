@@ -1947,6 +1947,21 @@ Feature: Dungeons and sites
     In: furnishing a room
     Test: keeps a reading table among the shelves with the chairs facing its edges
 
+  Scenario: A market, a household, a sanctuary and a court are known by their furnishings
+    Spec: test/stately-home.test.ts
+    In: fittings in their rooms
+    Test: keeps the wares, guest beds, sacrament and audience in their own rooms
+
+  Scenario: A screen gives cover where a cot lets a shot pass
+    Spec: test/stately-home.test.ts
+    In: fittings in their rooms
+    Test: turns the counter, cot, shrine and audience furniture with their feet and cover
+
+  Scenario: A pilgrim can sleep clear of the water
+    Spec: test/stately-home.test.ts
+    In: fittings in their rooms
+    Test: keeps the pilgrim and the washstand out of the rising tide
+
   Scenario: Each land lends its own objects to a garden
     Spec: test/structures-drawn.test.ts
     In: furnishing a room

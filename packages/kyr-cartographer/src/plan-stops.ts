@@ -25,6 +25,7 @@ export class PlanStops {
     bracken: 'nothing', heather: 'nothing', fireweed: 'nothing', iris: 'nothing', bulrush: 'nothing',
     glowcaps: 'nothing', pricklypear: 'step', bamboo: 'step',
     roots: 'nothing', bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing',
+    foldingscreen: 'both', reliquary: 'both',
     armour: 'both', koi: 'nothing', rathole: 'nothing', pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both',
     tree: 'both', cypress: 'both', fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both',
     obelisk: 'both', idol: 'both', crystal: 'both', gem: 'both', basin: 'nothing', bed: 'nothing', iceform: 'both',

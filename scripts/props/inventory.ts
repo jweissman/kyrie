@@ -16,6 +16,7 @@ export interface Item {
 const settings = { chart: 'study', letter: 'study', volumes: 'study', game: 'leisure', loaves: 'food',
   roots: 'food', cups: 'food', crocks: 'storage' } satisfies Record<StructureLaid, Subject>;
 const sizes: Partial<Record<StructureThing, Point>> = {
+  foldingscreen: [3, 1], counter: [2, 1], pilgrimcot: [2, 1], reliquary: [2, 1],
   sofa: [2, 1], statue: [2, 2], tree: [2, 2], fir: [2, 2], figure: [2, 2], table: [2, 1],
   pipe: [3, 1], greatthrone: [2, 2], sunthrone: [3, 3], greatfire: [3, 3], basin: [2, 2], billiard: [3, 2],
   piano: [2, 2], turbine: [2, 2], machine: [2, 2], cage: [2, 2], idol: [2, 2], bell: [2, 2], coffin: [1, 2],

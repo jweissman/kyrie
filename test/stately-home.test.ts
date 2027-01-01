@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanBuilt, PlanChecks, StructurePlan } from 'kyr-cartographer';
+import { PlanBuilt, PlanChecks, PlanRelief, PlanStops, PlanTurn, StructurePlan, StructureStood } from 'kyr-cartographer';
+import stands from '../data/generation/stands.json';
+import { Inventory } from '../scripts/props/inventory';
+import { StoodPlaces, type StandTable } from '../src/topology/stood-places';
 import { ObservationText } from 'kyr-lang';
 import { ChartModel } from '../src/presentation/chart-model';
 import { FloorSheets, type FloorSheet } from '../src/presentation/floor-sheet';
@@ -123,4 +126,55 @@ describe('the stately home', () => {
     await t.play('To the west passage', 'To the great hall', '==day 2 23:00');
     expect(t.journey.latest).toContain('none of them lit');
   }, 60000);
+});
+
+describe('fittings in their rooms', () => {
+  const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+  const stood = (role: string) => {
+    const as = { id: 'courts', kind: 'abbey', principle: 'one', land: 'forest', theme: 'manor', seed: 4 } as const;
+    const places = [{ id: 'one', depth: 0, role }];
+    return StructureStood.of(StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, Inventory.book))!;
+  };
+  it('keeps the wares, guest beds, sacrament and audience in their own rooms', () => {
+    for (const [role, wanted] of [
+      ['ward', ['balance', 'counter', 'bench', 'handcart', 'sacks']],
+      ['kitchen', ['breadoven', 'kneadingboard', 'crocks']], ['stillroom', ['alembic', 'dryingrack', 'phials']],
+      ['guesthall', ['pilgrimcot', 'washstand']], ['chapel', ['reliquary', 'font']], ['oratory', ['kneeler']],
+      ['solar', ['washstand', 'game']], ['dais', ['audiencechair']], ['moot', ['foldingscreen']],
+    ] as const) {
+      const plan = StructurePlan.of(stood(role));
+      const here = plan.fixtures.filter(f => f.room === 'one').map(f => f.laid ?? f.kind);
+      expect([role, wanted.filter(kind => !here.includes(kind)), PlanChecks.wrong(plan)]).toEqual([role, [], []]);
+    }
+  });
+  it('keeps the pilgrim and the washstand out of the rising tide', () => {
+    const plan = StructurePlan.of(Structures.all().find(s => s.id === 'tide')!);
+    const { wide, fine, step } = PlanStops.of({ ...plan, fixtures: [] });
+    for (const kind of ['washstand', 'pilgrimcot', 'laver']) {
+      const [x, y, w, h] = plan.fixtures.find(f => f.kind === kind)!.at;
+      for (let j = y; j < y + h; j++) {
+        for (let i = x; i < x + w; i++) { expect(step[((j + 0.5) * wide + i + 0.5) * fine]).toBe(0); }
+      }
+    }
+  });
+  it('turns the counter, cot, shrine and audience furniture with their feet and cover', () => {
+    const room = StructurePlan.of(stood('ward')), [x, y] = room.rooms[0]!.at;
+    const items = Inventory.all(), seen = new Set<number | bigint>();
+    for (const kind of ['counter', 'pilgrimcot', 'reliquary', 'audiencechair', 'foldingscreen'] as const) {
+      const [w, h] = items.find(i => i.id === kind)!.size;
+      const at = [x + 3, y + 3, w, h] as const;
+      let plan: typeof room = { ...room, fixtures: [{ at, room: 'one', kind, facing: 1 as const }] };
+      for (let i = 0; i < 4; i++) {
+        const [a, b, u, v] = plan.fixtures[0]!.at;
+        const { step, bolt, wide, fine } = PlanStops.of(plan);
+        const middle = ((b + v / 2) * wide + a + u / 2) * fine;
+        expect([step[middle], bolt[middle]]).toEqual([1, kind === 'foldingscreen' || kind === 'reliquary' ? 1 : 0]);
+        const { things } = new PlanRelief(plan, 10);
+        expect(things.surfaces!.size).toBeGreaterThan(0);
+        if (i === 0) { seen.add(Bun.hash(things.high)); }
+        plan = PlanTurn.of(plan);
+      }
+    }
+    expect(seen.size).toBe(5);
+  });
 });

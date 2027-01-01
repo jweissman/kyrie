@@ -1,5 +1,6 @@
 import type { StructureThing } from '../structure-types';
 import { Bathing } from './bathing';
+import { Household } from './household';
 import { Machinery } from './machinery';
 import { Market } from './market';
 import { Rest } from './rest';
@@ -26,6 +27,10 @@ export class Fittings extends Workshop {
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
     'pew', 'lectern', 'writingdesk', 'sundial', 'font', 'vestments', 'anvil'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
+    if (kind === 'counter' || kind === 'pilgrimcot' || kind === 'reliquary' || kind === 'foldingscreen'
+      || kind === 'audiencechair') {
+      new Household(it, by).paint(kind); return true;
+    }
     if (kind === 'fruitstall' || kind === 'silkstall' || kind === 'spicestall') {
       new Market(it, by).paint(kind); return true;
     }

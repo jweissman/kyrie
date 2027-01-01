@@ -146,6 +146,7 @@ export type StructureThing = FixtureKind | Landform | WildPlant | 'chair' | 'arm
   | 'skep' | 'herbbed' | 'dryingrack' | 'alembic' | 'phials' | 'lectern' | 'writingdesk' | 'scrollrack'
   | 'printingpress' | 'telescope' | 'sundial' | 'font' | 'vestments'
   | 'fruitstall' | 'silkstall' | 'spicestall' | 'balance' | 'spinningwheel' | 'windlass'
+  | 'counter' | 'pilgrimcot' | 'foldingscreen' | 'audiencechair' | 'reliquary'
   | 'settle' | 'daybed' | 'foldingbench' | 'cedartub' | 'laver' | 'ewer'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
   | 'greatthrone' | 'sunthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'jar' | 'orrery' | 'greatfire' | 'gem' | 'basin';

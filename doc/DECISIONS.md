@@ -5800,6 +5800,10 @@ In the [gardens](architecture/mission-22/beta/asks/2026-12-31-vegetation.md), th
 The ground shows between the limbs. A crown casts its own shadow along the same ray as the walls. The finer
 sprays cost more faces at close range, so they fall away on a small map while the limbs keep their places.
 
+The [four places](architecture/mission-22/beta/asks/2027-01-01-four-places.md) are to be known by the use of their
+rooms. The awning leaves the wares in sight and the buyer a place to stand. The household works close to the
+oven. A guest can wash and sleep on dry ground. The seats for an audience leave a way up to the throne.
+
 [On open ground](architecture/mission-22/beta/asks/2027-01-01-landforms.md) the land supplies the rock and the
 plants at its foot. Standing stone breaks a shot, and low planting can be walked through. A brook cuts the floor.
 The boards across it give the way back, and its rails fit the same way the rails of a table do.
