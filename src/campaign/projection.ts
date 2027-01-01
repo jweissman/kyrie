@@ -1,3 +1,4 @@
+import { CountedDown } from './counted-down';
 import { CreatureDeclared } from './creature-declared';
 import { CreatureFacts } from './creature-facts';
 import { Environment } from './environment';
@@ -150,8 +151,8 @@ export class Projection {
     const { joined } = at.records || !kept || at.touched.has(actor.id) ? Projection.joined(at.world, actor, at.store)
       : kept;
     if (keep) { this.inputs.set(actor.id, { actor, members, environment, ...joined ? { joined } : {} }); }
-    if (at.all || !kept || Projection.replaced(kept.members, members)
-      || Projection.replaced(kept.joined ?? [], joined ?? [])
+    if (at.all || !kept || Projection.replaced(kept.members, members, at)
+      || Projection.replaced(kept.joined ?? [], joined ?? [], at)
       || at.touched.has(actor.id) || actor.members.some(id => at.touched.has(at.references.get(id) ?? id))
       || (at.joined && Redeclared.others(at.joined, actor, members,
         { world: at.world, catalog: at.store.catalog, environment }))) {
@@ -205,7 +206,10 @@ export class Projection {
   private static alike(was: readonly Creature[], is: readonly Creature[]): boolean {
     return is.every((c, i) => JSON.stringify(c) === JSON.stringify(was[i]));
   }
-  private static replaced(was: readonly Creature[], is: readonly Creature[]): boolean {
-    return was.length !== is.length || is.some((c, i) => c !== was[i]);
+  // Whether any is another record than it was, in more than the time its conditions have left: a wait from night to
+  // noon with somebody under one had projected their band again at each of its 78 watches, to write nothing (OR-14250).
+  private static replaced(was: readonly Creature[], is: readonly Creature[], { world, store }: Scan): boolean {
+    return was.length !== is.length || is.some((c, i) => c !== was[i] && (QuietWatches.afresh
+      || !CountedDown.alone(was[i]!, c, CreatureDeclared.of(world.module), store.catalog)));
   }
 }
