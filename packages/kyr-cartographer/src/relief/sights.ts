@@ -42,12 +42,17 @@ export class Sights {
       { colour: of3(face, 0.4) });
     by.on.shape([...this.ring([cx, cy], [r, r], [0, 1]), ...this.ring([cx, cy], [r - 0.5, r - 0.5], [1, 0])],
       { colour: of3(face, 0.84), high: 0.1 });
+    // Each stone is a piece of the ring, on a bed of mortar that is seen in the joints alone, and those as thin as one
+    // can lay them.
+    by.on.shape([...this.ring([cx, cy], [r - 0.25, r - 0.25], [0, 1], 144),
+      ...this.ring([cx, cy], [r - 0.79, r - 0.79], [1, 0], 144)], { colour: of3(face, 0.5), high: 0.19 });
+    const joint = 0.022 / (2 * Math.PI * r);
     for (let i = 0; i < n; i++) {
-      const ends = [(i + 0.03) / n, (i + 0.97) / n] as const, back = [ends[1], ends[0]] as const;
+      const ends = [i / n + joint, (i + 1) / n - joint] as const, back = [ends[1], ends[0]] as const;
       const tone = dice.between(0.93, 1.1);
       for (const [far, near, by3, high] of [[0.24, 0.8, 0.9, 0.2], [0.32, 0.72, 1.08, 0.24]] as const) {
-        by.on.shape([...this.ring([cx, cy], [r - far, r - far], ends, 5),
-          ...this.ring([cx, cy], [r - near, r - near], back, 5)],
+        by.on.shape([...this.ring([cx, cy], [r - far, r - far], ends, 12),
+          ...this.ring([cx, cy], [r - near, r - near], back, 12)],
           { colour: of3(face, tone * by3), high });
       }
     }

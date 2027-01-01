@@ -1,3 +1,4 @@
+import type { StoryName } from './relief/glass/story';
 import type { Why } from './pointing';
 import type { Prop } from './prop-patterns';
 import type { Structure, StructureCut, StructureFinish, StructureThing } from './structure-types';
@@ -90,7 +91,7 @@ export interface PlanFixture { kind: StructureThing; room?: string; at: Box; fac
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
 export interface PlanWindow { room: string; at: Point; side: Side; wide: number; stained?: true;
-  tracery?: 'rose' | 'lancets' }
+  tracery?: 'rose' | 'lancets'; shows?: StoryName }
 // What a building is that was not laid in squares but told as a record (StructurePlan): what it is of, what land it
 // stands in, and what lies on its floors.
 export type PlanShapes = Pick<Structure,
@@ -102,7 +103,9 @@ export type PlanShapes = Pick<Structure,
   // more of the building to come to than is known (PlanKnown).
   seen?: readonly { at: Point; side: Side }[];
   // And how far about every room that is known: so near that it comes to no other.
-  near?: number };
+  near?: number;
+  // It is told from a corner of its own, FloorPlan.from, and all its stone with it.
+  framed?: true };
 export interface FloorPlan {
   width: number; height: number; made: Made;
   rooms: PlanRoom[]; ways: PlanWay[]; doors: PlanDoor[]; leaving: PlanLeaving[]; fixtures: PlanFixture[];

@@ -49,14 +49,16 @@ export class Rooted {
   static dappled(sheet: Sheet): Fallen[] {
     const { plan: { shapes }, from: { left, top, across, down } } = sheet, fine = 4;
     return (shapes?.trees ?? []).map(tree => {
-      const { key } = tree, crown = new Crown(tree), chance = new Chance(`day ${key}`);
+      // Each round is told from the foot of the tree, so that it stays when the plan about that grows.
+      const { key, at: [ox, oy] } = tree, crown = new Crown(tree), chance = new Chance(`day ${key}`);
       const dark = new Field(across * fine, down * fine, 1), cell = 0.62;
-      for (let j = Math.floor((top - 1) / cell); j * cell < top + down + 1; j++) {
-        for (let i = Math.floor((left - 1) / cell); i * cell < left + across + 1; i++) {
-          const x = (i + chance.at(i, j, 1)) * cell, y = (j + chance.at(i, j, 2)) * cell, off = crown.far(x, y);
+      for (let j = Math.floor((top - oy - 1) / cell); j * cell < top - oy + down + 1; j++) {
+        for (let i = Math.floor((left - ox - 1) / cell); i * cell < left - ox + across + 1; i++) {
+          const x = (i + chance.at(i, j, 1)) * cell, y = (j + chance.at(i, j, 2)) * cell;
+          const off = crown.far(x + ox, y + oy);
           const open = 1.05 * chance.field(x, y, { across: 5, which: 4 }) ** 1.6 + 0.35 * off ** 3;
           if (off > 1.25 || chance.at(i, j, 3) > open) { continue; }
-          this.round(dark, [(x - left) * fine, (y - top) * fine],
+          this.round(dark, [(x + ox - left) * fine, (y + oy - top) * fine],
             [(0.3 + 0.55 * chance.at(i, j, 5) ** 2) * fine, 0.5 + 0.5 * chance.at(i, j, 6)]);
         }
       }
@@ -86,7 +88,7 @@ export class Rooted {
     const near = on.blurred(unit * 0.42), dark = on.blurred(unit * 0.22, 1), chance = new Chance(roots.tree.key);
     const { rgba, at: [ax, ay], of: { sheet } } = this, { earth } = Rooted, off = Math.round(unit * 0.32);
     const over = new Crown(roots.tree);
-    const lit = [0, 0, 0];
+    const lit = [0, 0, 0], [ox, oy] = roots.tree.at;
     for (let y = 0, s = 0; y < tall; y++) {
       this.read(y + ay);
       for (let x = 0; x < wide; x++, s++) {
@@ -98,10 +100,11 @@ export class Rooted {
         for (let k = 0; k < 3; k++) { rgba[p + k] = rgba[p + k]! * dim; }
         if (soft < 0.02 && !solid && !leaf) { continue; }
         this.lit(x + ax, lit);
-        const bare = Math.min(1, Math.max(0, (soft + 0.34 * (chance.field(u, v, { across: 0.4 }) - 0.5) - 0.26) * 6));
+        const rough = chance.field(u - ox, v - oy, { across: 0.4 }) - 0.5;
+        const bare = Math.min(1, Math.max(0, (soft + 0.34 * rough - 0.26) * 6));
         const shade = 1 - 0.62 * (y >= off && x >= off ? dark.at[s - off * wide - off]! : 0);
         for (let k = 0; k < 3; k++) {
-          const soil = earth[k as 0] * (0.8 + 0.5 * chance.field(u, v, { across: 0.12, which: 4 })) * lit[k]!;
+          const soil = earth[k as 0] * (0.8 + 0.5 * chance.field(u - ox, v - oy, { across: 0.12, which: 4 })) * lit[k]!;
           const ground = rgba[p + k]! * (1 - bare) + soil * bare;
           const floor = (ground * (1 - leaf) + down[s * 4 + k]! * lit[k]! * leaf) * shade;
           rgba[p + k] = floor * (1 - solid) + limbs.rgba[s * 4 + k]! * lit[k]! * (0.4 + 0.6 * dim) * solid;
@@ -142,7 +145,8 @@ export class Rooted {
           for (let x = Math.max(0, l); x < r; x++) {
             const [px, py] = [x + 0.5 - a[0], y + 0.5 - a[1]], t = (px * dx + py * dy) / (long * long);
             if (t < 0 || t >= 1) { continue; }
-            const wave = (chance.field((x / unit + left) * 3, (y / unit + top) * 3, { across: 1 }) - 0.5) * 0.3 * unit;
+            const [u, v] = [(x / unit + left - ox) * 3, (y / unit + top - oy) * 3];
+            const wave = (chance.field(u, v, { across: 1 }) - 0.5) * 0.3 * unit;
             const side = (px * dy - py * dx) / long + wave, off = Math.abs(side) / reach, s = y * wide + x;
             if (off >= 1 || last.at[s]) { continue; }
             last.at[s] = 1;

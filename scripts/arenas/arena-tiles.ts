@@ -3,7 +3,7 @@ import { Worker } from 'node:worker_threads';
 import { Overhead, StructurePlan, type FloorPlan, type Structure } from 'kyr-cartographer';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import type { ArenaSheet } from '../../src/topology/arenas/arena-types';
-import { Arenas } from '../../src/topology/arenas/arenas';
+import { ArenaBook } from './arena-book';
 import { LooseTiles } from './loose-tiles';
 import { Mosaic } from './mosaic';
 import { TilePart, type Painted, type PartAsked } from './tile-part';
@@ -36,7 +36,7 @@ export class ArenaTiles {
       .map(file => `${unit}/${file.replace('.webp', '')}`));
   }
   private static arena(kind: string, key: string): { plan: FloorPlan; sheet: ArenaSheet } {
-    const laid = Arenas.laid(kind, key);
+    const laid = ArenaBook.all.laid(kind, key);
     return { plan: laid.plan, sheet: ArenaSheets.sheet(laid) };
   }
   private static async kept(file: string): Promise<{ plan: FloorPlan; sheet: ArenaSheet }> {

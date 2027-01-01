@@ -1,8 +1,7 @@
-import { Chance, type Box, type Point, type Prop, type Side, type Structure, type StructureFixture, type StructureMark,
-  type StructureCut, type StructureRoom,
-  type StructureThing, type StructureWay } from 'kyr-cartographer';
+import { Chance, type Box, type Fire, type Point, type Prop, type Side, type Structure, type StructureFixture,
+  type StructureMark, type StructureCut, type StructureRoom, type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
-import type { Arena, Crystal, Phase, Pool, Spawn } from './arena-types';
+import type { Arena, ComeTo, Crystal, Phase, Pool, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
@@ -17,6 +16,7 @@ export class ArenaDraft {
   private readonly crystals: Crystal[] = [];
   private readonly phases: Phase[] = [];
   private readonly water: Pool[] = [];
+  private readonly told: ComeTo[] = [];
   private readonly piers = new Map<string, Line[]>();
   private readonly ways: StructureWay[] = [];
   private readonly marks: StructureMark[] = [];
@@ -141,6 +141,12 @@ export class ArenaDraft {
       stand: ArenaDraft.near([x - dx / far * 1.4, y - dy / far * 1.4]) });
     return this;
   }
+  // Something there that answers whoever comes so near: what it does, and the fire that it lights, if it does.
+  comes(id: string, to: Omit<ComeTo, 'name' | 'fire'>, fire?: Omit<Fire, 'name'>): this {
+    const name = `${this.rooms[0]!.id}/${id}`;
+    this.told.push({ name, ...to, ...fire && { fire: { name: `${name}/${fire.kind}`, ...fire } } });
+    return this;
+  }
   // A phase of the moon in its ring, which whoever is about may walk over.
   phase(nth: number, at: Point, reach: number): this {
     this.phases.push({ name: `${this.rooms[0]!.id}/phase_${nth}`, nth, at: ArenaDraft.near(at), reach });
@@ -218,6 +224,7 @@ export class ArenaDraft {
     return { key, kind, name, asks, start, spawns, record,
       ...this.crystals.length && { crystals: this.crystals },
       ...this.phases.length && { phases: this.phases },
-      ...this.water.length && { water: this.water }, ...stops && { stops } };
+      ...this.water.length && { water: this.water },
+      ...this.told.length && { comes: this.told }, ...stops && { stops } };
   }
 }

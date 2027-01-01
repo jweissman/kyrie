@@ -18,13 +18,14 @@ export class Bay {
   static readonly splay = 0.09;
   private constructor(readonly openings: readonly Opening[]) {}
   // nth: which it is among those of its kind, so that none is the same as another.
-  static of({ tracery }: PlanWindow, nth: number): Bay {
+  static of({ tracery, shows: story }: PlanWindow, nth: number): Bay {
     if (tracery === 'rose') {
       const r = 1.12;
       return new Bay([{ at: 0, sill: 1.52 - r, wide: 2 * r, round: true, shows: new Rose() }]);
     }
     if (!tracery) { return new Bay([0, 1].map(i => this.rounds(i * 0.66 - 0.33, [0.16, 0.42, 1.8], nth * 2 + i))); }
-    const shows = new Told(this.stories[nth % 7]!), shape = new Lancet(Told.high), low = [0.17, 0.6, 3] as const;
+    const shows = new Told(story ?? this.stories[nth % 7]!), shape = new Lancet(Told.high);
+    const low = [0.17, 0.6, 3] as const;
     return new Bay([this.rounds(-0.84, low, nth * 2), { at: 0, sill: 0.17, wide: 0.72, shape, shows },
       this.rounds(0.84, low, nth * 2 + 3)]);
   }

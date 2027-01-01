@@ -16,7 +16,7 @@ export interface Story {
   // A moon, so far across where the light is.
   moon?: number;
 }
-export type StoryName = 'ship' | 'ferry' | 'sower' | 'bell' | 'bees' | 'stag' | 'cup';
+export type StoryName = 'ship' | 'ferry' | 'sower' | 'bell' | 'bees' | 'stag' | 'cup' | 'crown';
 
 // The seven that people here would have put there. Nobody in them has a face.
 export class Stories {
@@ -45,6 +45,16 @@ export class Stories {
         ['horn white', 0.66, -0.22, 1.34, -0.04, 1.32, 0.03, 1.5, -0.04, 1.62, -0.18, 1.6], ['horn', 0.6, 0, 1.56, 0.03, 1.46, 0.26, 1.58, 0.25, 1.65],
         ['amber', 1, -0.15, 1.62, -0.05, 1.62, -0.02, 1.76, -0.1, 1.83, -0.17, 1.75], ['ruby', 1, -0.22, 1.74, 0.02, 1.76, -0.04, 1.86, -0.16, 1.87],
         ['ruby', 0.9, -0.28, 1.08, -0.1, 1.05, -0.1, 1.22, -0.26, 1.26], ...this.seeds()] },
+    // A king kneels under a hanging lamp, and has put his crown down before him.
+    crown: { light: [0, 2.3], rings: [['white', 'horn', 'gold'], ['gold', 'amber', 'gold'], ['ruby', 'garnet', 'ruby'],
+      ['cobalt', 'azure', 'cobalt'], ['cobalt', 'deep', 'cobalt'], ['deep', 'cobalt', 'deep', 'night']], ground: 0.5, lies: 'courses',
+      of: ['murrey', 'garnet', 'deep', 'murrey'], cuts: [['horn', 0.5, -0.012, 2.5, 0.012, 2.5, 0.012, 3.1, -0.012, 3.1],
+        ['amber', 1, -0.13, 2.18, 0.13, 2.18, 0.07, 2.02, -0.07, 2.02], ['white', 1.3, -0.06, 2.18, 0.06, 2.18, 0, 2.44],
+        ['garnet', 1.2, -0.46, 0.46, -0.3, 0.46, -0.24, 1.04, -0.34, 0.8], ['ruby', 1.25, -0.3, 0.46, -0.1, 0.46, -0.06, 1, -0.24, 1.04],
+        ['ruby', 1, -0.1, 0.46, 0.04, 0.46, 0.05, 0.84, -0.06, 1], ['murrey', 1.6, 0.04, 0.46, 0.2, 0.46, 0.18, 0.66, 0.05, 0.78],
+        ['ruby garnet', 1.3, -0.24, 1.04, -0.06, 1, -0.02, 1.32, -0.16, 1.4, -0.24, 1.3], ['horn', 0.7, -0.05, 1.18, 0, 1.06, 0.2, 1.3, 0.2, 1.46, 0.14, 1.44],
+        ['horn', 0.6, -0.14, 1.4, -0.03, 1.34, 0.03, 1.46, -0.01, 1.58, -0.12, 1.58], ['garnet', 1.5, -0.2, 1.36, -0.14, 1.4, -0.12, 1.58, -0.01, 1.58, -0.07, 1.68, -0.2, 1.62],
+        ['white horn', 0.5, 0.2, 0.36, 0.48, 0.36, 0.48, 0.68, 0.2, 0.68], ['gold', 1, 0.22, 0.68, 0.46, 0.68, 0.48, 0.96, 0.4, 0.82, 0.34, 1, 0.28, 0.82, 0.2, 0.96]] },
     // A great bell, its rope let down over the roofs of a town.
     bell: { light: [0, 2.1], rings: [['gold', 'amber'], ['sky', 'azure', 'azure'], ['ruby', 'garnet'], ['azure', 'cobalt', 'cobalt'],
       ['cobalt', 'deep', 'cobalt'], ['deep', 'cobalt', 'deep', 'murrey']], ground: 0.42, lies: 'courses', of: ['garnet', 'murrey', 'deep'],

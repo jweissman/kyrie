@@ -3,6 +3,7 @@ import type { StructureThing } from '../structure-types';
 import type { Colour } from './brush';
 import { CutStone } from './cut-stone';
 import { Dice } from './dice';
+import { Devotions } from './devotions';
 import { Fittings } from './fittings';
 import { Grown } from './grown';
 import { Housed } from './housed';
@@ -57,7 +58,7 @@ export class Things {
     if (kind === 'books' || kind === 'fountain' || kind === 'logs') {
       new StillLife(placed, this.by).paint(kind); return;
     }
-    if (Fittings.paint(kind, placed, this.by)) { return; }
+    if (Fittings.paint(kind, placed, this.by) || Devotions.paint(kind, placed, this.by)) { return; }
     if (prop) {
       new PropPainter(this.by, placed).paint(prop, kind);
       this.by.on.profile(at, Fittings.depth(kind));

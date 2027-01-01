@@ -47,8 +47,9 @@ export class StructurePlan {
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
     return { width, height, made: record.made, rooms, ways, doors: joined.flatMap((w, i) => this.door(w, ways[i]!)),
       leaving: record.ways.filter(w => !joined.includes(w)).flatMap(w => this.leaving(w)),
-      fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways), from: [0, 0],
-      shapes: { theme, land: this.floor < 0 ? 'under' : land, marks: this.floor ? [] : marks, ...wall !== undefined
+      fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways),
+      from: record.from ?? [0, 0],
+      shapes: { ...record.from && { framed: true as const }, theme, land: this.floor < 0 ? 'under' : land, marks: this.floor ? [] : marks, ...wall !== undefined
         && { wall }, ...thick !== undefined
         && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },
@@ -89,11 +90,12 @@ export class StructurePlan {
   private middle(s: number): [number, number] { return [this.ground.x(s) + 0.5, this.ground.y(s) + 0.5]; }
   // How the floor lies: as whole as the building is, and worn along the ways through it.
   private lying(rooms: readonly PlanRoom[], ways: readonly PlanWay[]): Lying[] {
-    const { ground, record: { worn = 0, marks } } = this, out = new Array<Lying>(ground.width * ground.height).fill('');
+    const { ground, record: { worn = 0, marks, from: [ox, oy] = [0, 0] } } = this, out = new Array<Lying>(ground.width * ground.height).fill('');
     const laid = StructurePlan.reached(marks.filter(m => !m.line).map(m => m.at));
     const { wear } = StructurePlan;
     for (const s of [...rooms, ...ways].flatMap(r => r.squares)) {
-      const [x, y] = this.middle(s), low = wear.field(x, y, { across: 3.5, which: 1 }), own = wear.at(x, y, 2);
+      const [x, y] = this.middle(s), low = wear.field(x - ox, y - oy, { across: 3.5, which: 1 });
+      const own = wear.at(x - ox, y - oy, 2);
       // What has been laid over the flags is not seen to be broken with them.
       const over = StructurePlan.within(laid, x, y);
       out[s] = !over && low < 0.05 + worn * 0.5 && own < worn * 1.4 ? 'missing' : own > 0.86 ? 'cracked'
