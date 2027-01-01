@@ -3,6 +3,7 @@ import { HallShooters } from '../../../src/survival/hall-shooters';
 import type { Thing } from '../arena-painter';
 import type { Box } from '../arena-types';
 import { HallFlights, type Down, type Flying } from './hall-flights';
+import { HallHung, type Hanging } from './hall-hung';
 import { HallRats, type Rat } from './hall-rats';
 
 // Arrows as they fly and as they are left, and the thin line along the floor that says where one is about to go
@@ -46,13 +47,20 @@ export class HallShafts {
     return this.laid(shot.at, up, { cut: HallShafts.box('whole', turn), long,
       shade: HallShafts.box('shade', Math.atan2(y, x)) });
   }
+  // One that hangs in the air, or falls out of it.
+  hangs(one: Hanging): Thing {
+    const { up, turn } = HallHung.now(one), { long } = HallShafts.seen([Math.cos(turn), Math.sin(turn)], 0);
+    return this.laid(one.at, up, { cut: HallShafts.box('whole', turn), long, shade: HallShafts.box('shade', turn) });
+  }
   // One that is in the floor, a wall or somebody. It shrinks away at the last, as nothing here can fade.
-  left({ way, up, at, in: where, since, turned }: Down, you: { at: Point; facing: number }): Thing {
+  left({ way, up, at, in: where, since, turned, lies }: Down, you: { at: Point; facing: number }): Thing {
+    const small = Math.max(0.05, Math.min(1, (HallFlights.lasts.arrow[where] - since) / 250));
+    if (lies !== undefined) { return this.laid(at, 0.02, { cut: HallShafts.box('whole', lies), long: small }); }
     const now = turned === undefined ? Math.atan2(way[1], way[0]) : you.facing + turned;
-    const go: Point = [Math.cos(now), Math.sin(now)], goes = (HallFlights.lasts.arrow[where] - since) / 250;
+    const go: Point = [Math.cos(now), Math.sin(now)];
     const climbs = where === 'floor' ? go[1] < -0.3 ? -0.6 : -1.1 : -0.15, { turn, long } = HallShafts.seen(go, climbs);
     const on: Point = turned === undefined ? at : [you.at[0] - go[0] * 0.13, you.at[1] - go[1] * 0.13];
-    return this.laid(on, up, { cut: HallShafts.box('in', turn), long: long * Math.max(0.05, Math.min(1, goes)) });
+    return this.laid(on, up, { cut: HallShafts.box('in', turn), long: long * small });
   }
   // From each who is about to let an arrow go to whoever plays, a length of the line to a square.
   aims(foes: ReadonlyMap<number, Rat>, [x, y]: Point): Thing[] {

@@ -6,7 +6,7 @@ import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail } from './force-body';
 import { webSilk, webShade } from './web-body';
 import { globeBody, globeFleck, globePane } from './globe-body';
-import { wardBody, wardFleck, wardThrown } from './ward-body';
+import { wardBody, wardFacet, wardFleck, wardThrown } from './ward-body';
 import type { Air, Four, Piece, Pieces } from './piece';
 
 // Where the picture lies on the card: its left and top, in squares; the points of a square; and the card's own to one.
@@ -16,7 +16,7 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
     bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, wardThrown,
-    globeBody, globePane, globeFleck } as const;
+    wardFacet, globeBody, globePane, globeFleck } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];

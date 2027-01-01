@@ -21,4 +21,12 @@ export class HallSpace {
     const part = long ? Math.max(0, Math.min(1, ((at[0] - x) * dx + (at[1] - y) * dy) / long)) : 0;
     return this.far([x + dx * part, y + dy * part], at);
   }
+  // Where a line from one place to another, which comes within so far of a third, first does; or where it begins, if
+  // that is within it already.
+  static round([x, y]: Place, [tx, ty]: Place, [[ax, ay], far]: readonly [at: Place, far: number]): Place {
+    const [dx, dy, ox, oy] = [tx - x, ty - y, x - ax, y - ay], long = dx * dx + dy * dy, half = ox * dx + oy * dy;
+    const left = half * half - long * (ox * ox + oy * oy - far * far);
+    const part = long && left > 0 ? Math.max(0, Math.min(1, (-half - Math.sqrt(left)) / long)) : 0;
+    return [x + dx * part, y + dy * part];
+  }
 }
