@@ -164,7 +164,7 @@ export class HallOfTheTree {
   }
   // The high seat; kings that lie in the small chapels; and those that stand on either hand of each passage.
   private static kings(d: ArenaDraft): void {
-    d.thing('greatthrone', [146, 3], { size: [4, 3] });
+    d.thing('sunthrone', [146, 3], { size: [4, 3] });
     for (const x of [35, 89, 113, 183, 207, 261]) { d.thing('tomb', [x - 1, 91], { size: [2, 1] }); }
     for (const x of [35, 113, 183, 261]) { d.thing('statue', [x - 1, 8]); d.thing('statue', [x, 8]); }
   }

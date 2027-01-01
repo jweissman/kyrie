@@ -12,6 +12,7 @@ import { Sights } from './sights';
 import { Statues } from './statues';
 import { StillLife } from './still-life';
 import { Stones } from './stones';
+import { Throne } from './throne';
 import { ThingBrush, type Lamp, type Placed, type ThingPaint } from './thing-brush';
 
 type Box = Placed['box'];
@@ -58,6 +59,7 @@ export class Things {
     if (kind === 'books' || kind === 'fountain' || kind === 'logs') {
       new StillLife(placed, this.by).paint(kind); return;
     }
+    if (kind === 'sunthrone') { Throne.paint(placed, this.by); return; }
     if (Fittings.paint(kind, placed, this.by) || Devotions.paint(kind, placed, this.by)) { return; }
     if (prop) {
       new PropPainter(this.by, placed).paint(prop, kind);

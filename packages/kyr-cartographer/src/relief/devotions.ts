@@ -38,7 +38,7 @@ export class Devotions extends Solid {
     this.block(oak, 0, -24, 8, 56, 5, 50);
     this.block(oak, 0, -20, 62, 70, 27, 5); this.block(wine, 0, -20, 67, 54, 20, 2);
   }
-  // Level with the floor, so that one walks over it: a border, a cross, and the lines of a name cut in it.
+  // Level with the floor, so that one walks over it: a border, the sun, and the lines of a name cut in it.
   private graveslab(): void {
     const { by: { lies }, it: { box: [x, y, w, h], face } } = this;
     const cut = { colour: ThingBrush.of3(face, 0.42), dark: 0.8 };
@@ -46,8 +46,13 @@ export class Devotions extends Solid {
       { colour: ThingBrush.of3(face, 1.06) });
     const [l, t, r, b] = [x + 0.16, y + 0.16, x + w - 0.16, y + h - 0.16], cx = x + w / 2, top = y + h * 0.13;
     lies.line([[l, t], [r, t], [r, b], [l, b], [l, t]], 0.035, cut);
-    lies.line([[cx, top + 0.06], [cx, top + h * 0.33]], 0.07, cut);
-    lies.line([[cx - w * 0.17, top + h * 0.1], [cx + w * 0.17, top + h * 0.1]], 0.07, cut);
+    // The sun that is over the altar.
+    const [cy, far] = [top + h * 0.17, w * 0.13];
+    lies.round(cx, cy, far, cut);
+    for (let i = 0; i < 8; i++) {
+      const [u, v] = [Math.cos(i * Math.PI / 4), Math.sin(i * Math.PI / 4)], out = far * (i % 2 ? 1.9 : 2.4);
+      lies.line([[cx + u * far * 1.35, cy + v * far * 1.35], [cx + u * out, cy + v * out]], 0.05, cut);
+    }
     for (const [i, long] of [0.3, 0.22, 0.27, 0.14].entries()) {
       // So many letters, each a stroke, with a gap between words.
       const at = y + h * (0.56 + i * 0.09), n = Math.floor(long * w / 0.045);

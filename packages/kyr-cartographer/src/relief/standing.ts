@@ -15,7 +15,7 @@ interface Stood { thing: PlanFixture; row: number }
 // nearer hides it: so its edge is as smooth as a wall's.
 export class Standing {
   private static readonly kinds: ReadonlySet<StructureThing> = new Set<StructureThing>(['greatfire', 'brazier',
-    'statue', 'idol', 'greatthrone', 'throne', 'fallen', 'obelisk', 'altar', 'anvil', 'tomb', 'pillar', 'stool',
+    'statue', 'idol', 'greatthrone', 'sunthrone', 'throne', 'fallen', 'obelisk', 'altar', 'anvil', 'tomb', 'pillar', 'stool',
     'crate', 'barrel', 'urn', 'candles', 'bench', 'shelf', 'bier', 'chest', 'table', 'books', 'gem', 'basin']);
   // The points of the floor that are under them.
   readonly under: Uint8Array;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanGlass, PlanStops, Reach, Runs, type Box, type FloorPlan, type Point } from 'kyr-cartographer';
+import { LooseThings, PlanGlass, PlanStops, Reach, Runs, type Box, type Point } from 'kyr-cartographer';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { ArenaBook } from '../scripts/arenas/arena-book';
 import { Arenas } from '../src/topology/arenas/arenas';
@@ -111,8 +111,8 @@ describe('the hall of the tree', () => {
   it('is the hall that it was before that was built on to it, to the last point of its stone', () => {
     const alone = ArenaSheets.plan(HallOfTheTree.alone('one', ArenaBook.props));
     for (const [x, y] of [[24, 14], [150, 44]] as const) {
-      const [was, is] = [[alone, [x, y, 9, 8]], [plan, [x + ox, y + oy, 9, 8]]].map(([of, part]) =>
-        ArenaSheets.relief(of as FloorPlan, 12, { part: part as Box }).picture().rgba);
+      const [was, is] = [{ of: alone, part: [x, y, 9, 8] as Box }, { of: plan, part: [x + ox, y + oy, 9, 8] as Box }]
+        .map(({ of, part }) => Buffer.from(ArenaSheets.relief(of, 12, { part }).picture().rgba));
       expect([x, Buffer.compare(was!, is!)]).toEqual([x, 0]);
     }
   }, 20000);

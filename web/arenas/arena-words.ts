@@ -13,7 +13,7 @@ export class ArenaWords {
   }
   // The plain word for a kind whose own name is not one.
   private static readonly words: Readonly<Record<string, string>> = { pier: 'pillar', plain: 'room',
-    greatfire: 'great fire', greatthrone: 'great throne', fallen: 'fallen pillar' };
+    greatfire: 'great fire', greatthrone: 'great throne', sunthrone: 'great throne', fallen: 'fallen pillar' };
   private static plain(kind: string): string { return this.words[kind] ?? kind.replace(/[-_]+/g, ' '); }
   private static named(kind: string): string {
     const words = this.plain(kind);
