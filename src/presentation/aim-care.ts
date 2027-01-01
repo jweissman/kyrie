@@ -40,12 +40,17 @@ export class AimCare {
     if (back) {
       return { step: back.way, said: `${who} ${is} down, with ${back.by} at hand: go back, and bind the wounds there.` };
     }
-    const tend = open.find(c => c.kind === 'tend' && down.some(d => !d.bound && c.choice === `mend:${d.m.id}`));
+    const tends = open.filter(c => c.kind === 'tend' && down.some(d => !d.bound && c.choice === `mend:${d.m.id}`));
+    const tend = tends.find(c => c.does !== 'bind_again'), stay = tends.find(c => c.does === 'bind_again');
     if (tend) { return { step: tend, said: `${who} ${is} down: the wounds bound before anything else.` }; }
     // A rest that rests (CompanyLodging.mends): else the way to a bed or a healer, where a ration is to be had.
     const rest = down.every(d => d.bound) && CompanyLodging.resting(open, screen);
     if (rest) { return { step: rest, said: `${who}: wounds bound. At a rest, ${who} will come round.` }; }
-    // Never carried past a band that would fall on the company (see past): what stands is said.
+    // Never carried past a band that would fall on the company (see past): an hour's care stops the bleeding where the
+    // try did not (care.kyr's bind_again, OR-14239); and with neither, what stands is said.
+    if (stay && (at.past || !at.bed)) {
+      return { step: stay, said: `${who} ${is} down, and no healer is in reach: an hour beside them, and the bleeding stops.` };
+    }
     if (at.past) { return { said: `${who} ${is} down, and the way to a healer lies through ${at.past}.` }; }
     // Help here, with someone the company stands beside (a priestess's dressing, her pallet): said as here, never as a
     // healer to be carried to (impatient-presser-v3-1, P72).

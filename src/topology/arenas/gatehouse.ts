@@ -90,9 +90,15 @@ export class Gatehouse {
     this.room([0, 'gateway'], 'plain', ArenaDraft.box(m - road, s, 2 * road, 2 * r), { finish: 'setts' });
     this.room([0, 'road'], 'plain', ArenaDraft.box(m - road, at + r + 1, 2 * road, foot - at - r - 3),
       { sky: true, wall: 0 });
+    // The king's road goes on through it all, paved as it is above.
+    this.marks.push({ at: ArenaDraft.box(m - 3, y, 6, at + r - y), lies: 'slabs' });
+    for (const side of [-1, 1]) {
+      this.marks.push({ at: [[m + side * 2, y], [m + side * 2, at + r - 1]], lies: 'inlay', tone: 1, line: true, wide: 0.4,
+        through: 0.3 });
+    }
     this.way('inner_mouth', ['court', 'gateway'], 'passage', [m - road, s - wall - 0.5, 2 * road, wall + 1]);
     this.way('great_gate', ['gateway', 'road'], 'passage', [m - road, at + r - 0.5, 2 * road, 2]);
-    this.way('road_to_the_city', ['road'], 'passage', [m - road, foot - 2.5, 2 * road, 2.5]);
+    this.way('road_to_the_city', ['road'], 'gate', [m - road, foot - 2.5, 2 * road, 2.5]);
     this.way('way_to_the_hall', ['court'], 'passage', [m - 3, y - 2.2, 6, 2.7]);
     for (const [hand, id, was, door] of [[-1, 'guard_room', 'guard', 'guard_door'],
       [1, 'porters_lodge', 'cell', 'porters_door']] as const) {
@@ -105,11 +111,11 @@ export class Gatehouse {
       this.room([0, id], was, ArenaDraft.box(...this.side(hand, part)), part || hand > 0 ? {} : { finish: 'rough' });
       this.beside('court', [hand, part], id);
     }
-    this.stair('court_stair', ['wall_walk', 'court'], [m + 6, y + 0.5, 5, 1.6], 0);
+    this.stair('court_stair', ['wall_walk', 'court'], [m + 5.7, y + 0.7, 5, 1.6], 0);
     const [sx, sy, sw] = this.side(1, 0), tx = m + aside;
-    this.stair('tower_stair', ['captains_room', 'guard_room'], [m - aside - 2, at + r - 3.6, 4, 1.5], 0);
-    this.stair('cellar_stair', ['store', 'undercroft'], [sx + sw - 1.9, sy + 1, 1.5, 4], 1);
-    this.stair('lock_up_stair', ['porters_lodge', 'lock_up'], [tx - 1.8, at + r - 4, 3.6, 1.5], 0);
+    this.stair('tower_stair', ['captains_room', 'guard_room'], [m - aside - 2, at + 1.2, 4, 1.5], 0);
+    this.stair('cellar_stair', ['store', 'undercroft'], [sx + sw - 1.9, sy + 2, 1.5, 4], 1);
+    this.stair('lock_up_stair', ['porters_lodge', 'lock_up'], [tx - 1.8, at - 0.4, 3.6, 1.5], 0);
   }
   // The wall about the court, with every gap there is in it: the way in, and the way to the hall with the arch that
   // carries the walk over it; a door into each room of the ranges; and a place for the stair.
@@ -118,7 +124,7 @@ export class Gatehouse {
     const doors = ([0, 1] as const).map(part => this.row(part) + 0.5), half = 0.9;
     this.spans.push({ from: [m - 3, y + walk / 2], to: [m + 3, y + walk / 2], wide: walk, foot: 1, rise: 0.8, over: 0.5,
       parapet: Gatehouse.parapet, ends: 0.9 });
-    const down = [y, ...doors.flatMap(at => [at - half, at + half]), y + h], stair = [m + 5.4, m + 12.6] as const;
+    const down = [y, ...doors.flatMap(at => [at - half, at + half]), y + h], stair = [m + 5.1, m + 12.6] as const;
     const sides = [0, 2, 4].flatMap(i => [x - out, u].map(px =>
       ArenaDraft.box(px, down[i]!, walk + out, down[i + 1]! - down[i]!)));
     const [a, b] = [x + walk, x + w - walk];
@@ -178,6 +184,7 @@ export class Gatehouse {
     this.room([-1, 'undercroft'], 'store', ArenaDraft.box(left, sy, sx + sw - left, sh),
       { piers: px.map(x => ArenaDraft.box(x, row - 0.5, 1, 1)) });
     this.room([-1, 'cistern'], 'pool', ArenaDraft.round([m, row], [4.5, 4.5], 40));
+    this.marks.push({ at: ArenaDraft.bed([m, row], 6), lies: 'bed', through: 0.04, floor: -1 });
     this.way('cistern_way', ['undercroft', 'cistern'], 'passage', [m + 4, row - 0.8, left - m - 3.5, 1.6]);
     this.room([-1, 'lock_up'], 'cell', this.about(1, 1));
     this.way('lock_up_gate', ['undercroft', 'lock_up'], 'gate',

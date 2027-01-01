@@ -10,7 +10,8 @@ export { FullReading } from './full-reading';
 
 // A service someone will not give the company: a bed, a cure, goods. What it is, and who refuses.
 // reason: why, in the world's terms, where whatever set the refusal taught it and the company knows it (OR-9899).
-export interface Refused { choice: PublicChoice; action: Operator; host: string; reason?: string }
+// soured: that reason is what they have against the like of the company, and does not say that they refuse (OR-14240).
+export interface Refused { choice: PublicChoice; action: Operator; host: string; reason?: string; soured?: true }
 
 // What is refused the company here, read as CoinReading reads what it cannot afford: the same legal commands grounded
 // once in a world where no one refuses it, keeping those that open there and not here. A refused service had simply
@@ -55,17 +56,20 @@ export class RefusalReading {
     const refused = PlayerView.offer(campaign, opened).flatMap(row => {
       const host = this.asked(campaign.module, row.action).find(h => refusing.has(h));
       const reason = host && RefusalReasons.known(world, reasons, host, actor);
-      return host ? [{ ...row, host, ...reason ? { reason: ObservationText.render(reason, world) } : {} }] : [];
+      return host ? [{ ...row, host, ...reason ? { reason: ObservationText.render(reason, world),
+        ...RefusalReasons.soured(world, host, actor) ? { soured: true as const } : {} } : {} }] : [];
     });
     return refused;
   }
   // Why it cannot be had, in the world's terms where the company knows them (OR-9899: Myriil's store had said only
   // "Myriil will not serve you" while the journal said why): a fact taught by whatever set the refusal, known; else
-  // "Mother Jago will not serve you."
+  // "Mother Jago will not serve you." Where they have soured on the like of the company, the reason is only what
+  // they have against it, and that they refuse goes first: "Ziven keeps a drawer of unpaid notes, and every one has a
+  // crest on it." had stood alone over a counter shut from end to end, and nobody read it for the reason (OR-14240).
   static why(campaign: CampaignView, r: Refused): string {
-    if (r.reason) { return r.reason; }
+    if (r.reason && !r.soured) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
     const name = CompanySenses.label(campaign, r.host);
-    return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.`;
+    return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.${r.reason ? ` ${r.reason}` : ''}`;
   }
 }

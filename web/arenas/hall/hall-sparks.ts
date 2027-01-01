@@ -19,14 +19,16 @@ export class HallSparks {
     if (lit && what.kind === 'comes') { Object.assign(lit, { comes: true, to: what.to }); }
   }
   static size({ since }: Lit): number { return Math.min(1, since / this.grows); }
-  // So many milliseconds on, for whoever plays at a place. where: where a foe is that one goes to; had: it has it.
+  // So many milliseconds on, for whoever plays at a place. where: where a foe is that one goes to, while it is
+  // up, as one lies again once its foe has fallen; had: it has it.
   on(ms: number, you: Point, { where, had }: { where(id: string): Point | undefined; had(id: string): void }): void {
     for (const [id, lit] of this.all) {
       lit.since += ms;
       if (!lit.comes) { continue; }
-      const [x, y] = lit.to === undefined ? you : where(lit.to) ?? lit.at;
+      const to = lit.to === undefined ? you : where(lit.to);
+      if (!to) { [lit.comes, lit.to] = [undefined, undefined]; continue; }
       const by = (lit.to === undefined ? HallSparks.pace : HallSparks.slow) * ms / 1000;
-      const [dx, dy] = [x - lit.at[0], y - lit.at[1]], far = Math.hypot(dx, dy);
+      const [dx, dy] = [to[0] - lit.at[0], to[1] - lit.at[1]], far = Math.hypot(dx, dy);
       if (far <= by + 0.2) {
         this.all.delete(id);
         if (lit.to !== undefined) { had(lit.to); }

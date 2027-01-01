@@ -455,7 +455,8 @@ export class PlayerView {
     // A state is named by its id ("wound_up"); the page says it as words ("wound up"). One the thing tells in its own
     // words ("The steward wears a big iron key on his belt") is told by them, not again by its id beside the thing's
     // name ("worn", which the M16 free play read under the key: PRE-07).
-    const name = state ? ObservationText.entity(world, state)?.name : undefined;
+    // Nor one no words were given to, by the thing's own id: "… s1 ud porch stair head dwellers holding" (OR-14242).
+    const name = state && !state.startsWith(`${id}_`) ? ObservationText.entity(world, state)?.name : undefined;
     if (name && this.described(world).has(`${id}__${name}`)) { return undefined; }
     return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;
   }

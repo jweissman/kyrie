@@ -1,3 +1,4 @@
+import { ChoiceIds } from '../presentation/choice-ids';
 import type { Lens, LensAct, Promoted } from '../presentation/glance-types';
 import type { Choice, Tone } from '../presentation/choice-list';
 import type { FourAt } from './four-words';
@@ -88,7 +89,10 @@ export class LensQuestion {
     // every page of a lens found a thing focused beside the place's kept rows drawn five).
     const room = LensDrawn.per - (view.leave && back ? 1 : 0);
     const kept = this.fit(at, room, view.rows.length, !!focused.length);
-    const own = this.led(view.rows, Math.max(1, room - 1 - kept.length));
+    // What the first page had no place for of the kept leads the second: a lens puts no act of the scene out of reach.
+    const places = Math.max(1, room - 1 - kept.length);
+    const left = focused.length ? [] : drawn.kept.filter(p => !kept.some(k => k.id === p.choice));
+    const own = this.led(view.rows, places).toSpliced(places, 0, ...left);
     const pages = Paging.of(own, room, 0, { lead: kept.length }).pages;
     const thing = focused[0]?.startsWith('thing:') ? focused[0].slice('thing:'.length) : undefined;
     for (let page = 0; page < pages; page++) {
@@ -120,12 +124,13 @@ export class LensQuestion {
   // fit beside them, else what they leave. What was turned to is shown: a thing focused whole, where there is room
   // for it, and of a lens one row at least beside the turn of its pages, which two or three kept had filled, with
   // nothing of what was pressed for (the stamps of a strong-box, OR-14236). Of those kept the aim's gold stays first
-  // of all, then the way out, the last of them (LensKept).
+  // of all, then the way out.
   private static fit({ kept, drawn }: { kept: Choice[]; drawn: Drawn }, room: number, rows: number, opened: boolean):
     Choice[] {
     const n = kept.length + rows <= room ? kept.length : Math.max(0, opened ? room - rows : room - 2);
     const gold = drawn.kept.findIndex(p => !!p.continues);
-    const first = [...new Set([...gold < 0 ? [] : [gold], kept.length - 1, ...kept.keys()])].slice(0, n);
+    const way = drawn.kept.findIndex(p => p.exit === p.choice || !!ChoiceIds.journey(p.choice));
+    const first = [...new Set([gold, way, ...kept.keys()])].filter(i => i >= 0).slice(0, n);
     return kept.filter((_, i) => first.includes(i));
   }
   // The lens's own rows, the one that bears the aim's gold first where the first page (first: its places) left it off.

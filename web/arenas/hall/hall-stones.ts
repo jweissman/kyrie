@@ -1,17 +1,12 @@
 import type { Point } from 'kyr-cartographer';
-import type { Happening } from '../../../src/survival/hall-types';
 import type { Thing, Tile } from '../arena-painter';
+import type { Flying, HallFlights } from './hall-flights';
 import { HallFoes } from './hall-foes';
 import type { HallRats } from './hall-rats';
 
-// A stone in the air: where, which way it goes, how far it has come, and where it ends, once the rules have said so.
-interface Flying { at: Point; way: Point; gone: number; ends?: Point }
-
-// The stones of the slings, flown by the frame from what the rules say of each (OR-14262); and where a club is about to
-// come down. Both are laid over whatever hangs above the floor too, or nobody could step aside beneath a tree.
+// The pictures of the stones of the slings (OR-14262), and of where a club is about to come down. Both are laid over
+// whatever hangs above the floor too, or nobody could step aside beneath a tree.
 export class HallStones {
-  readonly all = new Map<number, Flying>();
-  private static readonly pace = 10;
   // How high one goes, and how high it is where it comes down.
   private static readonly high = { from: 0.95, to: 0.45 } as const;
   private readonly stone = HallStones.pictured();
@@ -46,26 +41,12 @@ export class HallStones {
       on.stroke();
     });
   }
-  clear(): void { this.all.clear(); }
-  told(r: Happening): void {
-    if (r.kind === 'throws') { this.all.set(r.stone, { at: r.at, way: r.way, gone: 0 }); }
-    const stone = r.kind === 'breaks' ? this.all.get(r.stone) : undefined;
-    if (stone && r.kind === 'breaks') { stone.ends = r.at; }
-  }
-  on(ms: number): void {
-    const by = HallStones.pace * ms / 1000;
-    for (const [id, stone] of this.all) {
-      const { at: [x, y], way, ends } = stone;
-      if (ends && (ends[0] - x) * way[0] + (ends[1] - y) * way[1] <= by) { this.all.delete(id); continue; }
-      [stone.at, stone.gone] = [[x + way[0] * by, y + way[1] * by], stone.gone + by];
-    }
-  }
   private static up({ gone }: Flying): number {
     const { from, to } = HallStones.high;
     return from + (to - from) * Math.min(1, gone / 8);
   }
-  things(): Thing[] {
-    return [...this.all.values()].map(stone => ({ key: 'hall/stone', picture: this.stone, cut: [0, 0, 40, 40],
+  things(stones: HallFlights): Thing[] {
+    return [...stones.all.values()].map(stone => ({ key: 'hall/stone', picture: this.stone, cut: [0, 0, 40, 40],
       shade: [40, 0, 40, 40], foot: [20, 20], unit: 80, at: stone.at, up: HallStones.up(stone), wide: 0.2 }));
   }
   // Where the clubs that are up shall fall, the plainer the sooner.
@@ -79,10 +60,10 @@ export class HallStones {
     });
   }
   // The same again over what hides the floor there.
-  over(foes: HallRats, hides: ((at: Point) => boolean) | undefined): Tile[] {
-    const stones = [...this.all.values()].filter(s => hides?.(s.at)).map((stone): Tile => ({ key: 'hall/stone/over',
+  over(flights: HallFlights, foes: HallRats, hides: (at: Point) => boolean): Tile[] {
+    const stones = [...flights.all.values()].filter(s => hides(s.at)).map((stone): Tile => ({ key: 'hall/stone/over',
       picture: this.alone, part: 1, at: [stone.at[0] - 0.25, stone.at[1] - 0.25 - HallStones.up(stone), 0.5, 0.5] }));
-    return [...this.tiles(foes).filter(({ at: [x, y, wide, tall] }) => hides?.([x + wide / 2, y + tall / 2]))
+    return [...this.tiles(foes).filter(({ at: [x, y, wide, tall] }) => hides([x + wide / 2, y + tall / 2]))
       .map(t => ({ ...t, part: t.part * 0.4 })), ...stones];
   }
   private readonly alone = HallStones.canvas([40, 40], on => { HallFoes.stone(on, [20, 20], 10); });

@@ -4,6 +4,7 @@ import type { CardId, Happening, Receipt } from '../../../src/survival/hall-type
 import { ArenaFigure } from '../arena-figure';
 import type { ArenaGround } from '../arena-ground';
 import { HallBolts, type End } from './hall-bolts';
+import { HallFlights } from './hall-flights';
 import type { Asked, Hand } from './hall-hands';
 import { HallHurts } from './hall-hurts';
 import { HallRats } from './hall-rats';
@@ -11,7 +12,6 @@ import { HallRoom, type Room } from './hall-room';
 import type { HallRules, Heard } from './hall-rules';
 import { HallSparks } from './hall-sparks';
 import { HallSpells } from './hall-spells';
-import { HallStones } from './hall-stones';
 import { HandWalk } from './hand-walk';
 
 // What goes on in the plain hall, with nothing drawn and nothing known of who draws it (OR-13983): a mage whom the hand
@@ -22,8 +22,8 @@ export class HallPlay {
   readonly rats = new HallRats();
   readonly sparks = new HallSparks();
   readonly spells = new HallSpells();
-  readonly stones = new HallStones();
-  private readonly gathers = { where: this.where.bind(this), had: this.rats.has.bind(this.rats) };
+  readonly stones = new HallFlights();
+  private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats) };
   readonly hurts = new HallHurts();
   readonly bolts = new HallBolts(this.where.bind(this));
   readonly ground: ArenaGround;

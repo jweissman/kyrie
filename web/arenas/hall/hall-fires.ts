@@ -15,9 +15,6 @@ export class HallFires {
   private readonly lit = HallFires.lights();
   // The picture of each fan that is seen now, by its number.
   private readonly fans = new Map<number, HTMLCanvasElement>();
-  // How far the light goes of a flame that throws none of its own, beside one that does: not quite 0, by which the
-  // light that falls on somebody is divided.
-  private static readonly dark = 0.01;
   private readonly sphere = HallFires.balls();
   private readonly spun = HallFires.webs('rgba(226, 230, 240, .8)');
   private readonly burnt = HallFires.webs('rgba(255, 150, 50, .95)');
@@ -137,7 +134,7 @@ export class HallFires {
     const part = since / HallSpells.lasts.fan, strong = Math.min(1, 0.3 + part * 5, (1 - part) * 2.5), up = 0.5;
     return { key: `fan/${id}/${aside}`, at: [x + way[0] * 0.3, y + way[1] * 0.3], high: up, substance: 'fire',
       shape: 'cone', toward: -Math.atan2(way[1], way[0]) + aside, strong,
-      size: far / 7 * (0.4 + 0.6 * Math.min(1, part * 3)), ...aside && { reach: HallFires.dark } };
+      size: far / 7 * (0.4 + 0.6 * Math.min(1, part * 3)), ...aside && { reach: 0 } };
   }
   private rolling(at: Point, gone: number): Thing {
     const { steps, unit, across } = HallFires.ball, one = across * unit, { round } = HallFires;
@@ -159,7 +156,7 @@ export class HallFires {
     return Array.from({ length: 12 }, (_, i): Effect => {
       const out = Math.sqrt((i + 0.5) / 12) * far * 0.9, turn = i * 2.39996;
       return { key: `web/${id}/${i}`, at: [x + Math.cos(turn) * out, y + Math.sin(turn) * out], substance: 'fire',
-        shape: 'ball', size: 0.45, strong, ...i % 4 && { reach: HallFires.dark } };
+        shape: 'ball', size: 0.45, strong, ...i % 4 && { reach: 0 } };
     });
   }
 }

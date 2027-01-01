@@ -2,6 +2,7 @@ import type { PropPatterns } from 'kyr-cartographer';
 import { ArenaSheets } from './arena-sheets';
 import type { Arena, Laid } from './arena-types';
 import { DrownedWheel } from './drowned-wheel';
+import { GatehouseFloors } from './gatehouse-floors';
 import { GreatHall } from './great-hall';
 import { HallOfTheTree } from './hall-of-the-tree';
 import { KingsRoad } from './kings-road';
@@ -16,6 +17,9 @@ export class Arenas {
     'drowned-wheel': DrownedWheel, 'standing-stones': StandingStones, 'hall-of-the-tree': HallOfTheTree };
   // Those that are arenas from one end to the other; the floors under the hall are besides (UnderTheHall).
   static readonly kinds: readonly string[] = Object.keys(this.by);
+  // And the places between, or over or under another, which are not such.
+  static readonly others: readonly string[] = [UnderTheHall.kind, OverTheGate.kind, KingsRoad.kind,
+    ...GatehouseFloors.kinds];
   constructor(private readonly props: PropPatterns) {}
   of(kind: string, key: string): Arena {
     const one = Object.hasOwn(Arenas.by, kind) ? Arenas.by[kind] : undefined;
@@ -26,6 +30,7 @@ export class Arenas {
   laid(kind: string, key: string): Laid {
     const deep = UnderTheHall.deep(kind);
     if (kind === OverTheGate.kind) { return OverTheGate.laid(key, this.props); }
+    if (GatehouseFloors.kinds.includes(kind)) { return GatehouseFloors.laid(key, kind); }
     if (kind === KingsRoad.kind) { return ArenaSheets.laid(KingsRoad.of(key)); }
     return deep ? UnderTheHall.laid(key, deep) : ArenaSheets.laid(this.of(kind, key));
   }

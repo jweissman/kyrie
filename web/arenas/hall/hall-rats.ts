@@ -46,6 +46,11 @@ export class HallRats {
     const rat = this.all.get(HallNames.number(id));
     return rat && HallRats.seen(rat);
   }
+  // Where it is while it is up.
+  stands(id: string): Point | undefined {
+    const rat = this.all.get(HallNames.number(id));
+    return rat && rat.dead === undefined ? HallRats.seen(rat) : undefined;
+  }
   // way: which way the blow went, a length of one.
   struck(id: string, way: Point): void {
     const rat = this.all.get(HallNames.number(id));

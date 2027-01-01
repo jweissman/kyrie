@@ -9,6 +9,10 @@ export class ArenaLinks {
     ['hall-of-the-tree west_steps', 'over-the-gate west_steps'],
     ['hall-of-the-tree east_steps', 'over-the-gate east_steps'],
     ['hall-of-the-tree great_gate', 'the-kings-road great_gate'],
+    ['the-kings-road city_road', 'gatehouse way_to_the_hall'],
+    ['gatehouse court_stair', 'gatehouse-over court_stair'], ['gatehouse tower_stair', 'gatehouse-over tower_stair'],
+    ['gatehouse cellar_stair', 'gatehouse-under cellar_stair'],
+    ['gatehouse lock_up_stair', 'gatehouse-under lock_up_stair'],
     ['great-hall gate_8', 'drowned-wheel landing_4'], ['great-hall gate_3', 'standing-stones landing_9'],
   ];
   private static readonly by: Readonly<Record<string, string>> =
@@ -18,11 +22,23 @@ export class ArenaLinks {
   static readonly out: Readonly<Record<string, string>> = {
     'hall-of-the-tree porters_way': 'hall-of-the-tree gate_7' };
   // Those that are barred to everybody but whoever carries a thing, by what that is called (Errands).
-  private static readonly keys: Readonly<Record<string, string>> = { 'hall-of-the-tree great_gate': 'kings_letter' };
+  private static readonly keys: Readonly<Record<string, string>> = { 'hall-of-the-tree great_gate': 'kings_letter',
+    'the-kings-road city_road': 'captains_letter' };
   static key(kind: string, way: string): string | undefined { return this.keys[`${kind} ${way}`]; }
-  // Whether a place is come to only by one of those.
+  // Every place that is come to from the king's throne by no such way.
+  private static readonly open: ReadonlySet<string> = this.reached('hall-of-the-tree');
+  private static reached(from: string): Set<string> {
+    const all = new Set([from]);
+    for (const at of all) {
+      for (const [way, to] of Object.entries(this.by)) {
+        if (way.startsWith(`${at} `) && !this.keys[way]) { all.add(to.split(' ')[0]!); }
+      }
+    }
+    return all;
+  }
+  // Whether a place is come to only past one of those.
   static beyond(kind: string): boolean {
-    return Object.keys(this.keys).some(way => this.by[way]?.split(' ')[0] === kind);
+    return !this.open.has(kind) && Object.keys(this.by).some(way => way.startsWith(`${kind} `));
   }
   static to(kind: string, way: string): WayTo | undefined {
     const at = `${kind} ${way}`, [arena, other] = (this.by[at] ?? this.out[at])?.split(' ') ?? [];

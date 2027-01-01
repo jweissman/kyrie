@@ -12,6 +12,7 @@ import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
 import { HallRats } from './hall-rats';
 import { HallSparks } from './hall-sparks';
+import { HallStones } from './hall-stones';
 import { HallUnder } from './hall-under';
 
 // How the page is just now: its size, its canvas's, and how many points of that there are to one of the page's.
@@ -32,6 +33,7 @@ export class HallScene {
   private readonly digits = HallPictures.digits();
   private readonly hold = HallPictures.holds();
   private readonly fires = new HallFires();
+  private readonly stones = new HallStones();
   private made?: Made;
   constructor(private readonly play: HallPlay, private readonly lens: ArenaLens) {
     const mage = new ArenaPerson({ mage: { ...ArenaPerson.nobody, holds: 'staff' } });
@@ -126,14 +128,14 @@ export class HallScene {
     const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
     const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts(),
-      ...this.foes(points, size), ...play.stones.things(),
+      ...this.foes(points, size), ...this.stones.things(play.stones),
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas,
-      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...play.stones.tiles(rats)],
+      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
-        ...play.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],
+        ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: [...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
       rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
         // The blows that a shield has yet to stop, as so much of a wider ring.

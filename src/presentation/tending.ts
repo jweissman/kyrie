@@ -84,16 +84,19 @@ export class Tending {
   // By whoever would make the check, where that is not the one who plays, who may lie senseless too (OR-12803: "Tend
   // yourself", for a warrior at 0 of 12).
   private static bind(act: Act, screen: Screen): Means | undefined {
-    const recipient = act.does === 'bind_wounds' ? act.binds?.fallen_one : undefined;
+    const recipient = this.bindings.has(act.does ?? '') ? act.binds?.fallen_one : undefined;
     if (!recipient) { return undefined; }
     const by = screen.party.find(m => act.hand ? m.id === act.hand : m.hp > 0);
     return { recipient, ...by ? { by } : {}, what: this.binding, choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
-      command: act.command!, does: 'bind_wounds', ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
+      command: act.command!, does: act.does!,
+      ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }
   private static readonly binding = 'Bind the wounds';
+  // Tried in a minute, and then, where that did not come off, an hour's sitting by them (care.kyr).
+  static readonly bindings: ReadonlySet<string> = new Set(['bind_wounds', 'bind_again']);
   // Whether an act binds a fallen one's wounds: under their name in "Tend …", never loose beside it too.
-  static binds(a: Act): boolean { return !!a.command && a.does === 'bind_wounds'; }
+  static binds(a: Act): boolean { return !!a.command && this.bindings.has(a.does ?? ''); }
   // A lasting ward (see Wards), by its name: a technique whose every effect lays on an ally, unsaved, a condition that
   // lasts beyond a fight (as FieldUse.safe has it) and makes its bearer harder to hit.
   static ward(id: string): string | undefined {
