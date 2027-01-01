@@ -56,7 +56,7 @@ describe('protection from arrows', () => {
     for (let level = 2; level <= 3; level++) { self.rises(); }
     expect(self.lessons).toContain('protection_from_arrows');
     self.learns('protection_from_arrows');
-    expect(self.spells.aura).toBe('protection_from_arrows');
+    expect(self.standing).toContainEqual({ slot: 'aura', spell: 'protection_from_arrows' });
     const film = HallFilm.of({ spells: ['protection_from_arrows'] }, { level: 3, start: [0, 0] }, 0)!;
     const all = Array.from({ length: film.lasts }, () => film.on()).flat();
     expect(all.filter(r => r.kind === 'hangs').length).toBeGreaterThanOrEqual(4);
