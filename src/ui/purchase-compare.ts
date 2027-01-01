@@ -3,7 +3,6 @@ import type { World } from 'kyr-lang';
 import { Creation } from '../rules/creation';
 import type { Names } from '../presentation/known-names';
 import type { GroupingContext } from '../presentation/grouping-types';
-import { PronounWords } from './pronoun-words';
 import { Words } from '../presentation/words';
 import { WeaponMeasure } from '../presentation/weapon-measure';
 import type { Creature } from '../creature';
@@ -39,8 +38,9 @@ export class PurchaseCompare {
       : [this.strength(it), this.strength(had)];
     if (mine === undefined || theirs === undefined) { return ''; }
     const own = this.yours(names.get(worn) ?? had.name.toLowerCase());
-    // "Worse than his battleaxe" of another of the company, as the counter asks whom a thing is for (OR-13999).
-    const yours = at.you && at.you !== recipient ? own.replace(/^your/, PronounWords.of(world, recipient, 'their')) : own;
+    // "Worse than the battleaxe in hand" of another of the company, as the counter asks whom it is for (OR-13999).
+    const yours = at.you && at.you !== recipient ? `the ${own.slice('your '.length)} ${slot === 'body' ? 'worn' : 'in hand'}`
+      : own;
     const near = Math.abs(mine - theirs) <= 0.05 * Math.max(mine, theirs);
     return near ? `as good as ${yours}` : mine > theirs ? `better than ${yours}` : `worse than ${yours}`;
   }

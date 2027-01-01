@@ -42,14 +42,16 @@ describe('the one who plays, told in company', () => {
     expect(await taking('')).toEqual(["Bran takes your sister’s cloak pin."]);
     expect(await taking('Initially Assert keepsake(pin).')).toEqual(["You take your sister’s cloak pin."]);
   });
+  // One company for what passes between the two of them, and for what is only read.
+  const between = company();
   it('gives to a companion, and is given to, each by who stands where in the act', async () => {
-    const t = await company();
+    const t = await between;
     expect((await done(t, `transfer_item(party,t__party_1__torch,${sibyl},${bran})`))[0]).toBe('You hand a torch to Bran.');
     expect((await done(t, `transfer_item(party,t__party_2__candle,${bran},${sibyl})`))[0]).toBe('Bran hands a candle to you.');
   });
   // A weapon handed to empty hands is taken up (OR-13999: it had gone into the pack).
   it('puts a weapon in the hands of whoever has none there, and in the pack of one who has', async () => {
-    const t = await company(), carried = (n: number) => t.campaign.readout.creatures[n]!.state.inventory!;
+    const t = await between, carried = (n: number) => t.campaign.readout.creatures[n]!.state.inventory!;
     const weapon = (n: number) => carried(n).find(i => i.equipped && t.campaign.catalog.get(i.definition).slot === 'weapon')!;
     const [hers, his] = [weapon(0), weapon(1)];
     const give = (id: string, from: string, to: string) => done(t, `transfer_item(party,${id},${from},${to})`);
@@ -72,7 +74,7 @@ describe('the one who plays, told in company', () => {
   });
   it('is held by the telling\'s contract: her name in a line is a breach, in speech or a thing\'s name beside it none',
     async () => {
-      const { campaign } = await company();
+      const { campaign } = await between;
       expect(ToldYou.named(campaign, ['Sibyl takes the pin.', 'You take the pin.', '‘Good day, Sibyl,’ says Ama.',
         'Bran falls.'].map(text => ({ text })))).toEqual(['Sibyl takes the pin.']);
     });
