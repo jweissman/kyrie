@@ -57,8 +57,8 @@ export class HallCast {
     return one;
   }
   // How far whoever plays runs in a second at a level, by the engine's one rule of a pace and what they wear (DR-710).
-  static pace(level: number, fighter: Fighter): number {
-    return this.mage.pace * Pace.of({ level, modifiers: Effects.modifiers(fighter) });
+  static pace(level: number, fighter: Fighter, laden = false): number {
+    return this.mage.pace * Pace.of({ level, modifiers: Effects.modifiers(fighter), laden });
   }
   // How many missiles go off at once at a level, as the books' own spell counts them: one, and then another for every
   // two levels past the first, to five.
