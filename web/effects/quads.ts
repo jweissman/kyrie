@@ -1,4 +1,4 @@
-import type { Box, Point } from './effect-types';
+import type { Box } from './effect-types';
 import { GlCard } from './gl-card';
 
 // Boxes of the canvas told to the card all together: written straight into one long row of numbers, which is kept from
@@ -26,10 +26,10 @@ export class Quads {
   }
   // The same where the numbers after its place on the canvas, eighteen of them, are not alike at its corners.
   box([l, t, r, b]: Box, told: (a: number, b: number) => readonly number[]): void {
-    for (const [a, c] of GlCard.six) { this.corner([l + a * (r - l), t + c * (b - t)], told(a, c)); }
+    for (const [a, c] of GlCard.six) { this.corner(l + a * (r - l), t + c * (b - t), told(a, c)); }
   }
   // One corner by itself: a place on the canvas, in points, and the numbers after it. Three make a face.
-  corner([x, y]: Point, told: readonly number[]): void {
+  corner(x: number, y: number, told: readonly number[]): void {
     this.room();
     const { width, height } = this.card.canvas, { all, long } = this;
     all[long] = x / width * 2 - 1; all[long + 1] = 1 - y / height * 2;

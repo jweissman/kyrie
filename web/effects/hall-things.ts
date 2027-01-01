@@ -40,15 +40,19 @@ export class HallThings {
     this.card.use(by, values, { shown: this.sheet.picture, ...more });
     this.quads.sent();
   }
+  // The eighteen numbers of a corner after its place, written again for each: there are thousands of them to a frame.
+  private readonly told = Array<number>(18).fill(0);
   private shadow({ one: { tall, unit, put: [x, y] }, from, feet, square: [across, down] }: Placed,
     { way: [wx, wy], long, dark }: Shadow, deep: number): void {
     const wide = (from[2] - from[0]) / across, middle = from[0] + feet[0] / unit * across;
-    const line = from[1] + feet[1] / unit * down;
+    const line = from[1] + feet[1] / unit * down, { told } = this;
+    told.fill(0);
+    told[2] = dark; told[3] = across; told[4] = down; told[17] = deep;
+    for (let i = 0; i < 4; i++) { told[10 + i] = from[i]!; }
     for (const [a, b] of GlCard.six) {
       const aside = (a - 0.5) * wide, up = (1 - b) * 1.05;
-      const [px, py] = [wx * up * long - wy * aside, wy * up * long + wx * aside];
-      this.quads.corner([x + px * unit, y + py * unit], [middle + aside * across, line - up * tall * 1.06 * down,
-        dark, across, down, 0, 0, 0, 0, 0, ...from, up, 0, 0, deep]);
+      told[0] = middle + aside * across; told[1] = line - up * tall * 1.06 * down; told[14] = up;
+      this.quads.corner(x + (wx * up * long - wy * aside) * unit, y + (wy * up * long + wx * aside) * unit, told);
     }
   }
   // sunk: how far down in water somebody at a place is, in squares; the line where they meet it is at their place.
@@ -74,13 +78,18 @@ export class HallThings {
     { sunk, near }: { sunk: number; near: number }): void {
     const { dim, warm } = this.light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
-    const fire = [0, 1].flatMap(i => warm[i] ? [...warm[i].from, warm[i].strong,
-      HallThings.colours.indexOf(warm[i].colour)] : [0, 0, 0, 0]);
-    const told = [dim, line, 0.3, near, ...fire];
-    this.quads.box([to[0], to[1] + sunk * unit, to[2], to[3] + sunk * unit], (a, b) => [
-      from[0] + a * (from[2] - from[0]), from[1] + b * (from[3] - from[1]), ...told,
-      (a * (to[2] - to[0]) - feet[0]) / unit / by, (b * (to[3] - to[1]) - feet[1]) / unit / by + 0.75,
-      at[0] * 0.3, deep(at[1])]);
+    const { told } = this, [wide, high] = [to[2] - to[0], to[3] - to[1]];
+    told.fill(0);
+    told[2] = dim; told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(at[1]);
+    for (const [i, { from: [fx, fy], strong, colour }] of warm.entries()) {
+      const n = 6 + i * 4;
+      told[n] = fx; told[n + 1] = fy; told[n + 2] = strong; told[n + 3] = HallThings.colours.indexOf(colour);
+    }
+    for (const [a, b] of GlCard.six) {
+      told[0] = from[0] + a * (from[2] - from[0]); told[1] = from[1] + b * (from[3] - from[1]);
+      told[14] = (a * wide - feet[0]) / unit / by; told[15] = (b * high - feet[1]) / unit / by + 0.75;
+      this.quads.corner(to[0] + a * wide, to[1] + sunk * unit + b * high, told);
+    }
   }
   // lies: only their shadows, so far off.
   things(all: readonly Thing[], hall: Hall, lies?: number): void {
