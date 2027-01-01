@@ -1253,3 +1253,8 @@ Feature: The Spectrum: the player descaled, a rendering option
     Spec: test/features/interface/spectrum-keys-line.pin.test.ts
     In: Interface › The Spectrum's keys said whole
     Test: stands right under the rows, what the lit row is under it
+
+  Scenario: gives the telling of a fight that has ended the room that its rows no longer need, on a phone
+    Spec: test/features/interface/spectrum-fight.pin.test.ts
+    In: Interface › The fight in the Spectrum, broken apart
+    Test: gives the telling of a fight that has ended the room that its rows no longer need, on a phone
