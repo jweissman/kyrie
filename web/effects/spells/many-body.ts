@@ -1,0 +1,96 @@
+import { noise } from '../effect-shader';
+
+// What the many spells of the hall are drawn with besides fire and bits (DR-737): what goes straight, what hangs in
+// the air, and what lies on the floor. Each is of several substances, by a number, so that there are few programs.
+export const kinds = { ray: { fire: 0, cold: 1, lightning: 2, air: 3, acid: 4 },
+  pool: { grease: 0, frost: 1, cracks: 2, acid: 3 } } as const;
+
+// What goes straight, along a ribbon; at.x goes across it, from -1 to 1. form: where this length of it begins and ends,
+// in squares; how strongly it is seen; and how far it has run. turned: its substance; how long the whole of it is; and
+// a number of its own.
+export const ray = `${noise}
+vec4 fires(float s, float x, float own) {
+  float n = noise(vec2(s * 2.6 - form.w * 9.0, x * 1.4 + own)), fine = noise(vec2(s * 7.0 - form.w * 15.0, x * 3.0 + own));
+  float h = 0.92 - abs(x) * (1.2 + 0.7 * n) + 0.36 * fine; h -= 0.9 * (1.0 - min(1.0, form.z * 1.6));
+  vec3 c = mix(vec3(0.8, 0.13, 0.02), vec3(1.0, 0.52, 0.1), smoothstep(0.08, 0.45, h));
+  return vec4(mix(c, vec3(1.25, 1.15, 0.92), smoothstep(0.55, 0.95, h)), smoothstep(0.02, 0.2, h) * 0.95);
+}
+vec4 colds(float s, float x, float own) {
+  float a = 0.62 * sin(s * 5.0 - form.w * 16.0 + own), b = -a, far = 0.17 + 0.05 * noise(vec2(s * 9.0, own));
+  float twine = max(smoothstep(far, 0.03, abs(x - a)), smoothstep(far, 0.03, abs(x - b))) * 0.7;
+  float core = smoothstep(0.24, 0.06, abs(x)), glints = smoothstep(0.62, 0.9, noise(vec2(s * 11.0 - form.w * 9.0, x * 4.0 + own)));
+  float a1 = max(max(core, twine), glints * smoothstep(1.0, 0.3, abs(x))), haze = 0.22 * exp(-x * x * 3.5);
+  return vec4(mix(vec3(0.34, 0.6, 0.92), vec3(0.96, 1.0, 1.05), max(core, glints)) * (a1 + haze) / max(0.01, a1 + haze * 0.5), a1 + haze * 0.5);
+}
+vec4 bolts(float s, float x, float own) {
+  float thick = 0.13 + 0.07 * noise(vec2(s * 1.7, own)) , core = smoothstep(thick + 0.1, thick * 0.5, abs(x)), glow = exp(-x * x * 5.0) * 0.5 * smoothstep(1.0, 0.6, abs(x));
+  return vec4((vec3(1.05, 1.1, 1.2) * core + vec3(0.34, 0.42, 1.0) * glow) / max(0.01, core + glow * 0.55), core + glow * 0.55);
+}
+vec4 airs(float s, float x, float own) {
+  float n = noise(vec2(s * 1.6 - form.w * 5.0, x * 2.2 + own)), a = (1.0 - x * x) * smoothstep(-0.5, 0.5, n) * 0.62;
+  return vec4(mix(vec3(0.5, 0.53, 0.56), vec3(0.8, 0.82, 0.82), n * 0.5 + 0.5), a);
+}
+vec4 acids(float s, float x, float own) {
+  float n = noise(vec2(s * 4.0 - form.w * 5.0, x * 1.3 + own)), d = 0.72 - abs(x) + 0.75 * n - 0.55 * (1.0 - s / turned.y);
+  vec3 c = mix(vec3(0.1, 0.26, 0.02), vec3(0.62, 0.95, 0.16), smoothstep(0.05, 0.6, d));
+  return vec4(mix(c, vec3(0.95, 1.1, 0.7), smoothstep(0.65, 1.0, d + 0.3 * x)), smoothstep(0.0, 0.18, d) * 0.9);
+}
+void main() {
+  float s = mix(form.x, form.y, at.y), x = at.x, k = turned.x, own = turned.z;
+  vec4 c = k < 0.5 ? fires(s, x, own) : k < 1.5 ? colds(s, x, own) : k < 2.5 ? bolts(s, x, own) : k < 3.5 ? airs(s, x, own) : acids(s, x, own);
+  c.a *= min(1.0, form.z) * smoothstep(0.0, 0.16, s) * smoothstep(0.0, 0.16, turned.y - s);
+  gl_FragColor = vec4(c.rgb * c.a, c.a);
+}`;
+
+// A breath of something that hangs in the air, as one of many: cold, dust or fumes. at: from its middle, in squares.
+// form: how large it is; how thick; how old, from 0 to 1, as it thins and is torn; and how much longer than high it is.
+// turned: its colour, and how much it hides. self: two numbers of its own.
+export const mist = `${noise}
+void main() {
+  vec2 p = at / form.x / vec2(form.w, 1.0); float n = cloud(p * vec2(form.w, 1.0) * 1.15 + self.xy + vec2(0.0, -form.z * 0.9));
+  float d = 0.86 - length(p) + 0.42 * n - 0.55 * form.z, a = smoothstep(0.0, 0.75, d) * form.y * smoothstep(1.0, 0.7, length(p));
+  float lit = 0.62 + 0.38 * smoothstep(-0.7, 0.7, p.y + 0.5 * n);
+  gl_FragColor = vec4(turned.rgb * lit * a, a * turned.a);
+}`;
+
+// What lies on the floor. at: from its middle, in squares. form: how far out it goes; how much of that it has come;
+// its substance; and how strongly it is seen. self: two numbers of its own; and how long it has lain there.
+export const pool = `${noise}
+// Rime: each cell of it a star of six feathers, with barbs along every one.
+float rime(vec2 p) {
+  vec2 i = floor(p), f = fract(p), near = vec2(9.0); float own = 0.0;
+  for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
+    vec2 o = vec2(x, y), c = pick(i + o), v = f - o - c; if (dot(v, v) < dot(near, near)) { near = v; own = c.x; }
+  } }
+  float r = length(near), off = abs(fract(atan(near.y, near.x) * 0.9549 + own) - 0.5) * r * 1.047;
+  float barbs = smoothstep(0.3, 0.1, abs(fract((r - off * 1.3) * 6.0) - 0.5)) * smoothstep(0.3, 0.04, off);
+  return max(smoothstep(0.05, 0.01, off), barbs * 0.75) * smoothstep(0.95, 0.25, r);
+}
+// One way a floor is cracked, as a line with corners in it.
+float jag(float n, float j) { return fract(sin(n * 12.9 + j * 78.2 + self.x) * 437.7) - 0.5; }
+vec4 cracks(vec2 at, float r) {
+  float a = atan(at.y, at.x) * 1.5915 + 5.0, n = floor(a), j = r * 4.5, on = mix(jag(n, floor(j)), jag(n, floor(j) + 1.0), fract(j));
+  float off = abs(fract(a) - 0.5 - on * 0.75) * r, ends = 0.72 + 0.56 * jag(n, 40.0), wide = 0.045 * (1.0 - r / ends) + 0.006;
+  float seen = smoothstep(ends, ends - 0.04, r), cut = smoothstep(wide, wide * 0.5, off) * seen, lip = smoothstep(wide * 2.4, wide, off) * seen - cut;
+  float dust = smoothstep(0.55, 0.0, r) * 0.3;
+  return vec4(mix(vec3(0.5, 0.56, 0.66), vec3(0.01, 0.01, 0.02), max(cut, dust)), max(max(cut * 0.92, lip * 0.4), dust));
+}
+void main() {
+  float R = form.x * max(0.02, form.y), k = form.z, r = length(at) / R; vec2 own = self.xy, q = at + own; vec4 c;
+  float edge = r + 0.16 * noise(at * 1.1 + own) + 0.07 * noise(at * 3.1 + own);
+  if (k < 0.5) {
+    edge += 0.1 * noise(at * 0.7 - own); vec2 e = vec2(0.12, 0.0), m = q * 1.3 + vec2(self.z * 0.06, 0.0);
+    float body = smoothstep(1.0, 0.96, edge), lip = smoothstep(0.84, 0.95, edge), h = noise(m);
+    vec2 slope = vec2(noise(m + e.xy) - h, noise(m + e.yx) - h) + 0.14 * lip * normalize(at + 0.001);
+    float shine = smoothstep(0.1, 0.22, dot(slope, vec2(-0.45, -0.85))), back = smoothstep(0.05, 0.3, dot(slope, vec2(0.5, 0.8)));
+    c = vec4(mix(vec3(0.035, 0.028, 0.016), vec3(0.15, 0.11, 0.035), 0.5 + 0.5 * h) + vec3(0.8, 0.72, 0.52) * shine * 0.75 + vec3(0.2, 0.15, 0.06) * back, body * 0.86);
+  } else if (k < 1.5) {
+    q += 0.2 * vec2(noise(q * 1.3), noise(q * 1.3 + 31.0)); float thick = noise(q * 0.9 + 3.0), feathers = max(rime(q * 1.05) * smoothstep(-0.9, 0.5, thick), 0.7 * rime(q * 2.3 + 5.0)), much = smoothstep(1.05, 0.5, edge + 0.18 * noise(q * 2.3));
+    c = vec4(mix(vec3(0.44, 0.58, 0.76), vec3(0.86, 0.94, 1.02), feathers), much * (0.2 + 0.1 * noise(q * 1.7) + 0.5 * feathers));
+  } else if (k < 2.5) { c = cracks(at, r); } else {
+    edge = r + 0.3 * noise(at / form.x * 1.6 + own) + 0.1 * noise(at / form.x * 5.0 + own);
+    float body = smoothstep(1.0, 0.86, edge), deep = smoothstep(1.0, 0.4, edge), bubbles = smoothstep(0.35, 0.7, noise(q * 6.0 + vec2(self.z * 1.1, 0.0)));
+    c = vec4(mix(mix(vec3(0.3, 0.44, 0.06), vec3(0.03, 0.06, 0.01), deep), vec3(0.72, 0.95, 0.24), bubbles * 0.85), body * 0.85);
+  }
+  c.a *= form.w; gl_FragColor = vec4(c.rgb * c.a, c.a);
+}`;

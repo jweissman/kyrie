@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import { HallBurnt } from './hall-burnt';
+import { HallChilled } from './hall-chilled';
 import { HallFalls } from './hall-falls';
 import { HallRats, type Rat } from './hall-rats';
 
@@ -20,7 +21,7 @@ export class HallPale {
   // How pale one is for a blow; or else as black, under 0, as fire has left it, for a painter that has that.
   static struck(rat: Rat, still: boolean, lit: boolean): number {
     const pale = HallFalls.pale(rat, still), soot = lit && !pale ? HallBurnt.sooty(rat) : 0;
-    return soot > 0.05 ? -soot : pale;
+    return soot > 0.05 ? -soot : Math.max(pale, HallChilled.pale(rat));
   }
   // How far one has gathered itself to bite or to spring, from 0 to 1.
   static gathers({ crouches }: Rat): number {

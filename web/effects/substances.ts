@@ -71,4 +71,10 @@ export const substances: Readonly<Record<string, Substance>> = {
   'light of magic': { colours: [[92, 28, 190], [170, 84, 250], [232, 176, 255], [255, 252, 255]], strong: 0, hides: 0,
     rises: 0, widens: 1, sways: 0, grain: { size: 1, long: 1, ragged: 0, speed: 0 },
     light: { colour: [214, 186, 255], reach: 0, bright: 1, wavers: 0 } },
+  'light of cold': { colours: [[30, 60, 120], [90, 140, 200], [170, 210, 250], [245, 252, 255]], strong: 0, hides: 0,
+    rises: 0, widens: 1, sways: 0, grain: { size: 1, long: 1, ragged: 0, speed: 0 },
+    light: { colour: [140, 190, 255], reach: 0, bright: 1, wavers: 0 } },
+  'light of lightning': { colours: [[70, 48, 170], [146, 124, 255], [212, 204, 255], [255, 253, 255]], strong: 0,
+    hides: 0, rises: 0, widens: 1, sways: 0, grain: { size: 1, long: 1, ragged: 0, speed: 0 },
+    light: { colour: [150, 165, 255], reach: 0, bright: 1, wavers: 0 } },
 };
