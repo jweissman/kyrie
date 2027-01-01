@@ -1,11 +1,12 @@
 import { expect, test } from 'bun:test';
 import { HallAnswers } from '../src/survival/hall-answers';
+import { HallBands } from '../src/survival/hall-bands';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallLevels } from '../src/survival/hall-levels';
 import { HallNames } from '../src/survival/hall-names';
 import { HallRun } from '../src/survival/hall-run';
-import type { Happening, Place, Receipt } from '../src/survival/hall-types';
+import type { FoeKind, Happening, Place, Receipt } from '../src/survival/hall-types';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
@@ -34,15 +35,26 @@ test('nobody comes so before the books\' last level; more do with each after it,
   expect([many(20), many(21) > 0, many(29) > many(21),
     answer(fire, 29, { here: 11 }).length]).toEqual([0, true, true, 1]);
 });
-test('at the last level a crowd of every kind comes at once and nobody after it, and it is won when none is left', () => {
+test('those who come are the more, and the more seasoned by the books, the further a run has gone', () => {
+  const none = (): number => 0, many = (kind: FoeKind, seconds: number): number =>
+    HallBands.come(seconds * HallClock.ticks, none).filter(b => b.kind === kind).length;
+  expect([many('goblin', 75), many('goblin', 285) > 12, many('zombie', 195), many('zombie', 315)])
+    .toEqual([6, true, 22, 22]);
+  const hp = (kind: FoeKind, level: number): number =>
+    HallCast.comes(kind, 1, [0, 0], HallLevels.foes(level)).fighter.maxHp;
+  expect([HallLevels.foes(12), hp('goblin', 24) > hp('goblin', 16), hp('goblin', 16) > hp('goblin', 1),
+    hp('ogre', 24) === hp('ogre', 1)]).toEqual([1, true, true, true]);
+});
+test('at the last level a crowd of every kind comes at once, and it is won when none is left', () => {
   const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
   const run = new HallRun('one', ground, HallRoom);
   run.level = HallLevels.last - 1;
   run.got = run.needs;
   run.on(HallRoom.start);
+  run.offers = undefined;
+  run.on(HallRoom.start);
   const many = run.fight.foes.length, kinds = new Set(run.fight.foes.map(f => f.kind));
   expect([run.level, many > 40, kinds.size >= 5, run.over]).toEqual([HallLevels.last, true, true, false]);
-  run.offers = undefined;
   for (let i = 0; i < 20; i++) { run.on(HallRoom.start); }
   expect(run.fight.foes.length).toBeLessThanOrEqual(many);
   run.fight.foes = [];
@@ -54,7 +66,7 @@ const risen = (level: number): HallRun => {
   const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
   const run = new HallRun('one', ground, HallRoom), { fighter } = run.fight.player;
   while (run.level < level) {
-    run.got = run.needs;
+    Object.assign(run, { got: run.needs, next: 0 });
     run.on(HallRoom.start, run.offers ? { takes: 0 } : {});
     // Nobody is there to fight meanwhile: it is the levels that are asked about.
     [fighter.hp, run.fight.foes] = [fighter.maxHp, []];

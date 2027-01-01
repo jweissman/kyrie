@@ -15,9 +15,9 @@ export class HallTide {
   private static readonly more = { at: 22, by: 15, faster: 0.9 } as const;
   static readonly most = 110;
   // How much quicker all of them go than the first did, for each ten seconds gone by; how much more for each ten past
-  // the kind first minute; and the most of it, which is a little more than whoever plays gains by the sixteenth level
-  // (DR-729). And of how many rats one is quicker than the rest from then on, and by how much.
-  private static readonly haste = { by: 0.03, later: 0.035, most: 1.5 } as const;
+  // the kind first minute, until they are as quick as whoever plays, or a little more (soon); how much from then on;
+  // and the most of it (DR-729). And of how many rats one is quicker than the rest from then on, and by how much.
+  private static readonly haste = { by: 0.03, later: 0.035, soon: 1.6, on: 0.02, most: 2.2 } as const;
   private static readonly few = { one: 5, by: 1.15 } as const;
   // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
   // seconds; and the most they are.
@@ -58,8 +58,9 @@ export class HallTide {
   }
   // How quick they are at a tick, as a part of each kind's own pace.
   static quickens(tick: number): number {
-    const { by, later, most } = HallTide.haste, tens = tick / (10 * HallClock.ticks);
-    return Math.min(most, 1 + by * tens + later * Math.max(0, tens - HallGoing.from / 10));
+    const { by, later, soon, on, most } = HallTide.haste, tens = tick / (10 * HallClock.ticks);
+    const kind = HallGoing.from / 10, at = (soon - 1 + later * kind) / (by + later);
+    return tens < at ? 1 + by * tens + later * Math.max(0, tens - kind) : Math.min(most, soon + on * (tens - at));
   }
   // All who are there go by that, whenever they came in. own: the pace that each came with.
   private readonly own = new WeakMap<Fighter, number>();

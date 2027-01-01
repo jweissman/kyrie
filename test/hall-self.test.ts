@@ -47,6 +47,18 @@ test('a level is the books\' to the creature and to the one who fights, and take
   expect([level, creature.state.inventory!.find(i => i.id === 'boots')!.equipped]).toEqual([1, true]);
   expect(you.pace).toBeCloseTo(HallCast.mage.pace * 1.07, 9);
 });
+test('a charm in the socket of a slot goes back into the pack for a spell that it can do nothing for', () => {
+  const self = new HallSelf(HallCast.you([0, 0]));
+  for (let level = 2; level <= 9; level++) { self.rises(); }
+  for (const spell of ['burning_hands', 'web', 'flaming_sphere'] as const) { self.learns(spell); }
+  const at = self.pack.sockets.findIndex(s => s.spell === 'flaming_sphere');
+  Items.take(self.pack.store, HallNames.you, { id: 'glass', definition: 'looking_glass' });
+  expect([at, self.pack.sets('glass', at)]).toEqual([3, undefined]);
+  self.learns('fireball');
+  const { sockets } = self.pack, ball = sockets.find(s => s.spell === 'fireball');
+  expect([sockets.indexOf(ball!), ball?.charm]).toEqual([3, undefined]);
+  expect(self.pack.things.some(i => i.id === 'glass')).toBe(true);
+});
 test('the body stays at the last level of the books, and a run goes ten levels on, which ask for more each time', () => {
   const self = new HallSelf(HallCast.you([0, 0])), body = (): number => self.pack.creature.base.level;
   for (let level = 2; level <= 23; level++) { self.rises(); }

@@ -67,7 +67,7 @@ export class HallAnswers {
     return Array.from({ length: Math.min(band + Math.floor(past / each), Math.max(0, most - here(kind))) },
       () => ({ kind, about: true }));
   }
-  // The last crowd (HallRun.last): some of each, all at once.
-  static readonly last: readonly (readonly [FoeKind, number])[] = [['ogre', 4], ['gnoll', 14], ['wolf', 16],
-    ['archer', 8], ['goblin', 12]];
+  // The last crowd (HallRun.last): so many of each, in the order that they come.
+  static readonly last: readonly (readonly [FoeKind, number])[] = [['wolf', 30], ['archer', 14], ['ogre', 8],
+    ['gnoll', 26], ['goblin', 30]];
 }

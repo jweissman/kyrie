@@ -1,6 +1,5 @@
 import { Charms, slotNames, type CharmName } from '../rules/charms';
 import { Masteries, type MasteryName } from '../rules/masteries';
-import { HallClock } from './hall-clock';
 import type { HallDraws } from './hall-draws';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
@@ -14,8 +13,6 @@ export class HallOffers {
   // spell, while there is one to be had.
   private static readonly charms: readonly number[] = [2, 4, 5, 7, 8, 10];
   private static readonly most = 3;
-  // For how long one plays with what was chosen before the next choice comes, in seconds.
-  static readonly apart = 12 * HallClock.ticks;
   constructor(private readonly draws: HallDraws) {}
   at(level: number, self: HallSelf): Offered | undefined {
     const had = self.charms.masteries ?? [], all = Object.keys(HallLessons.masteries) as MasteryName[];

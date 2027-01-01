@@ -53,16 +53,17 @@ export class HallCast {
   }
   // Any other by its kind, as the books have it; but a kobold with a sling or a short bow of its size for its spear, a
   // goblin with such a bow, and an ogre's body that walks.
-  static comes(kind: FoeKind, n: number, at: Place): Body {
+  // level: how seasoned it is, which the books have a goblin, a wolf or a dead man the hardier for, and no other.
+  static comes(kind: FoeKind, n: number, at: Place, level = 1): Body {
     if (kind === 'rat') { return this.foe(n, at); }
-    const made = this.ones[kind] ?? this.fighter(kind, { raceId: this.books[kind] });
-    const fighter = structuredClone(this.ones[kind] ??= this.shoots(made, HallShooters.shoots(kind)?.what));
+    const key = `${kind}/${level}`, made = this.ones[key] ?? this.fighter(kind, { raceId: this.books[kind], level });
+    const fighter = structuredClone(this.ones[key] ??= this.shoots(made, HallShooters.shoots(kind)?.what));
     return { at, ...this[kind], kind, fighter: { ...fighter, id: `${kind}-${n}` } };
   }
   private static readonly books = { slinger: 'kobold_guard', trapper: 'kobold_guard', archer: 'goblin',
     ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf', zombie: 'zombie', gnoll: 'gnoll_guard',
     adept: 'goblin' } as const;
-  private static readonly ones: Partial<Record<FoeKind, Fighter>> = {};
+  private static readonly ones: Record<string, Fighter | undefined> = {};
   private static shoots(one: Fighter, what?: Missile): Fighter {
     if (!what || what === 'spell') { return one; }
     const [id, name] = what === 'stone' ? ['sling/small', 'small sling'] : ['shortbow/small', 'small shortbow'];
