@@ -8,17 +8,17 @@ import { Solids } from '../web/solids/solids';
 // The places that are made of true solids: a bay of the quay, and the first court south of the great hall (DR-730).
 describe('a place made of solids', () => {
   const floors = [HarbourBay, PalaceCourt].flatMap(p => p.kinds.map(kind => p.laid('one', kind)));
-  it('is gone through on foot from its start to every way and stair of each floor', () => {
-    const lost = floors.flatMap(({ kind, plan, start, spawns }) => {
+  it('is gone through on foot from its start to every way, stair and standing place of each floor', () => {
+    const lost = floors.flatMap(({ kind, plan, start, spawns, stands = [] }) => {
       const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 1), far = reach.from(start);
-      return spawns.filter(s => !(far[reach.point(s.at)]! >= 0)).map(s => `${kind} ${s.id}`);
+      return [...spawns, ...stands].filter(s => !(far[reach.point(s.at)]! >= 0)).map(s => `${kind} ${s.id}`);
     });
     expect(lost).toEqual([]);
   });
-  it('has the arcade come in at the north of the court, and the King\'s Street go out at its south', () => {
-    const ways = floors.find(f => f.kind === 'palace-court')!.spawns;
-    expect(ways.map(({ id, facing }) => [id, facing])).toEqual(expect.arrayContaining([['arcade', 1],
-      ['kings_street', 3]]));
+  it('has the city\'s own passages for its ways', () => {
+    const ways = floors.flatMap(({ kind, spawns }) => spawns.map(({ id, facing }) => `${kind} ${id} ${facing}`));
+    expect(ways).toEqual(expect.arrayContaining(['palace-court court_tower 1', 'palace-court to_court 3',
+      'harbour-bay quay_draper 0', 'harbour-bay-gallery row_quay 2']));
   });
   it('is drawn in fewer than a hundred thousand faces, each of corners that are there', () => {
     for (const name of SolidPlaces.names) {
