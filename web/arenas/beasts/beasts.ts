@@ -1,0 +1,32 @@
+import type { Beast } from './kinds';
+
+const beasts: Record<string, Beast> = {
+  wolf: { kind: 'four', high: 56, long: 46, girth: 18, deep: 25, croup: 0.97, waist: 0.66, limb: 0.95, neck: 17, rise: 0.4, droop: 0.56, head: 25, snout: 0.5, jaw: 0.45, ear: 8, ears: 'up',
+    horn: 0, mane: 4, tail: 34, brush: 4.2, foot: 'paw', stoop: 0, blow: 'bite',
+    colours: { hide: [104, 102, 100], under: [158, 150, 138], bare: [38, 34, 34], mane: [66, 64, 66], eye: [196, 158, 62] } },
+  boar: { kind: 'four', high: 54, long: 48, girth: 24, deep: 34, croup: 0.82, waist: 0.84, limb: 0.85, neck: 9, rise: 0.02, droop: 0.42, head: 32, snout: 0.5, jaw: 0.62, ear: 7, ears: 'up',
+    horn: 8, horns: 'tusks', mane: 6, tail: 14, brush: 1, foot: 'hoof', stoop: 0, blow: 'gore',
+    colours: { hide: [74, 58, 48], under: [92, 74, 62], bare: [58, 44, 42], mane: [40, 32, 30], horn: [214, 204, 180] } },
+  bear: { kind: 'four', high: 82, long: 66, girth: 42, deep: 50, croup: 0.94, waist: 0.94, limb: 1.75, neck: 18, rise: 0.12, droop: 0.34, head: 37, snout: 0.38, jaw: 0.8, ear: 9, ears: 'round',
+    horn: 0, mane: 0, tail: 6, brush: 3, foot: 'paw', stoop: 0, blow: 'claw',
+    colours: { hide: [72, 54, 42], under: [104, 82, 62], bare: [38, 30, 28] } },
+  horse: { kind: 'four', high: 104, long: 72, girth: 32, deep: 46, croup: 1, waist: 0.86, limb: 1.15, neck: 46, rise: 0.88, droop: 1.5, head: 44, snout: 0.58, jaw: 0.72, ear: 9, ears: 'up',
+    horn: 0, mane: 7, tail: 52, brush: 4.5, foot: 'hoof', stoop: 0, blow: 'kick',
+    colours: { hide: [96, 66, 48], under: [90, 64, 48], bare: [44, 36, 34], mane: [38, 30, 28] } },
+  stag: { kind: 'four', high: 84, long: 58, girth: 23, deep: 32, croup: 1, waist: 0.8, limb: 0.72, neck: 36, rise: 1, droop: 1.25, head: 29, snout: 0.58, jaw: 0.42, ear: 11, ears: 'side',
+    horn: 40, horns: 'antlers', mane: 0, tail: 8, brush: 2.6, foot: 'hoof', stoop: 0, blow: 'gore',
+    colours: { hide: [122, 92, 66], under: [176, 154, 126], bare: [46, 38, 36], mane: [204, 186, 158], horn: [176, 150, 114] } },
+  ogre: { kind: 'two', high: 176, girth: 66, deep: 56, wide: 84, hips: 52, belly: 7, arm: 82, leg: 68, limb: 2.7, neck: 9, head: 32, snout: 0.1, jaw: 1, ear: 7, ears: 'side', horn: 0, tail: 0,
+    stoop: 0.4, holds: 'club', wears: 'cloth', blow: 'swing',
+    colours: { hide: [116, 106, 86], under: [108, 98, 78], bare: [110, 94, 72], wear: [84, 62, 44], horn: [212, 200, 172] } },
+  kobold: { kind: 'two', high: 62, girth: 19, deep: 17, wide: 24, hips: 17, belly: 1.5, arm: 29, leg: 27, limb: 0.8, neck: 8, head: 17, snout: 0.62, jaw: 0.5, ear: 0, ears: 'side', horn: 8, tail: 36,
+    stoop: 0.5, holds: 'spear', wears: 'cloth', blow: 'thrust',
+    colours: { hide: [110, 62, 48], under: [150, 110, 80], bare: [84, 50, 42], wear: [92, 76, 54], horn: [206, 190, 160], eye: [226, 168, 52] } },
+  goblin: { kind: 'two', high: 72, girth: 22, deep: 18, wide: 28, hips: 20, belly: 2.5, arm: 36, leg: 30, limb: 0.92, neck: 6, head: 20, snout: 0.22, jaw: 0.95, ear: 15, ears: 'side', horn: 0, tail: 0,
+    stoop: 0.36, holds: 'blade', wears: 'coat', shield: true, blow: 'swing',
+    colours: { hide: [112, 106, 68], under: [104, 98, 62], bare: [92, 84, 54], wear: [88, 58, 40], eye: [206, 62, 34] } },
+  skeleton: { kind: 'two', high: 112, girth: 25, deep: 19, wide: 33, hips: 23, belly: 0, arm: 48, leg: 53, limb: 0.55, neck: 9, head: 20, snout: 0, jaw: 0.5, ear: 0, ears: 'side', horn: 0, tail: 0,
+    stoop: 0.14, bare: true, holds: 'blade', blow: 'swing',
+    colours: { hide: [206, 198, 176], under: [190, 180, 156], bare: [190, 180, 156], eye: [18, 14, 14] } },
+};
+export class Beasts { static readonly all: Readonly<Record<string, Beast>> = beasts; }

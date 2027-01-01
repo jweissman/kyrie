@@ -11,12 +11,15 @@ export type Inks = Readonly<Record<keyof typeof Ink, V>>;
 // full the cheeks; and the ears, round at 0 and pointed at 1.
 export const Trait = { brow: 0, slope: 1, jaw: 2, nose: 3, chin: 4, eyes: 5, cheeks: 6, ears: 7 } as const;
 export type Face = Readonly<Partial<Record<keyof typeof Trait, number>>>;
-// parts: the meshes that are drawn of them, by name.
-export interface Look { inks: Inks; face?: Face; parts: readonly string[] }
+// parts: the meshes that are drawn of them, by name. beast: whether they are seen as a beast is, whose length lies along
+// the floor (crowd-words).
+export interface Look { inks: Inks; face?: Face; parts: readonly string[]; beast?: boolean }
 
 // How each of many people looks, as a row of bytes: their colours, and then the numbers of their face.
 export class Looks {
   static readonly colours = 24;
+  // The place among the colours that says whether they are a beast.
+  static readonly beast = 23;
   static readonly wide = Looks.colours + 2;
   static readonly bare: readonly string[] = ['trunk', 'hands', 'legs', 'feet', 'head', 'hair'];
   static readonly plain: Inks = { skin: [205, 158, 122], hair: [74, 49, 34], eye: [46, 33, 28], white: [206, 190, 168],
@@ -24,11 +27,12 @@ export class Looks {
     cloak: [88, 62, 46], hood: [96, 88, 78], belt: [70, 48, 32], wood: [112, 80, 52], steel: [158, 163, 168],
     gold: [204, 162, 84], mail: [112, 114, 118], leather: [98, 68, 44], helm: [134, 138, 142], shield: [120, 56, 42],
     stone: [150, 168, 196] };
-  static row({ inks, face = {} }: Look): number[] {
+  static row({ inks, face = {}, beast = false }: Look): number[] {
     const out = new Array<number>(this.wide * 4).fill(0);
     for (const [name, n] of Object.entries(Ink)) {
       for (const [i, v] of [...inks[name as keyof Inks], 255].entries()) { out[n * 4 + i] = v; }
     }
+    if (beast) { out[this.beast * 4] = 255; }
     for (const [name, n] of Object.entries(Trait)) {
       out[this.colours * 4 + n] = Math.round(128 + 127 * (face[name as keyof Face] ?? 0));
     }

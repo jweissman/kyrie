@@ -56,6 +56,8 @@ export class Mesh {
   n) => this.owns[n] === part); }
   // Has a corner hang on other bones than it was made with.
   hang(corner: number, bones: Hung['bones']): void { this.corners[corner] = { ...this.corners[corner]!, bones }; }
+  // Has it told as round about another place, by which its outer side is known.
+  about(corner: number, on: V): void { this.corners[corner] = { ...this.corners[corner]!, on }; }
   face(...corners: [number, number, number]): void { this.faces.push(corners); this.owns.push(this.now); }
   // start: how far about the first corner is, of the way from one to the next.
   hoop({ on, r, f, w, d, push = 0, ink, bones, dark = 1, inner = [Space.up, 0] }: Hoop, n: number,
