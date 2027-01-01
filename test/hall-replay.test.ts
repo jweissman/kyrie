@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
@@ -33,7 +34,6 @@ class Near implements Far {
 
 test('a run of uneven frames, some of them late, goes by even ticks, and is the same when it is played back', () => {
   const near = new Near(), play = new HallPlay(new HallRules(near, 'run-5')), frames = [17, 16, 50, 7, 33, 17, 50, 50];
-  const quickest = (): number => near.receipts.some(r => r.kind === 'takes' && r.card === 'legs') ? 1.1 ** 4 : 1;
   for (let i = 0; i < 2400 && !play.over; i++) {
     const turn = i / 40;
     play.on(frames[i % frames.length]!, { asked: i % 200 ? [] : [{ does: 'signature' }],
@@ -42,7 +42,7 @@ test('a run of uneven frames, some of them late, goes by even ticks, and is the 
   }
   const { trod, receipts } = near, steps = trod.slice(1).map(({ at }, i) => HallSpace.far(at, trod[i]!.at));
   expect(receipts.length).toBeGreaterThan(200);
-  expect(steps.reduce((a, b) => Math.max(a, b), 0)).toBeLessThan(6.75 * quickest() / HallClock.ticks + 1e-6);
+  expect(steps.reduce((a, b) => Math.max(a, b), 0)).toBeLessThan(HallCast.pace(near.receipts.filter(r => r.kind === 'level').length + 1) / HallClock.ticks + 1e-6);
   // A rat bites no more than once in a round, however many frames there are to it.
   const bites = new Map<string, number>();
   for (const r of receipts) {

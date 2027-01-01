@@ -13,9 +13,9 @@ export class HallSlingers implements Mind {
   // How near they let anybody come, and how far off they throw from, in squares; how long one whirls, and waits after
   // it, in seconds; and how far a stone goes in a second, and in all.
   private static readonly off = { least: 5, most: 8.5 } as const;
-  static readonly whirls = 0.9;
-  private static readonly waits = 2.4;
-  private static readonly stone = { pace: 10, far: 11, round: 0.1 } as const;
+  static readonly whirls = 0.7;
+  private static readonly waits = 1.8;
+  private static readonly stone = { pace: 13, far: 12, round: 0.1 } as const;
   private static readonly edge = 0.8;
   private stones: Stone[] = [];
   private many = 0;

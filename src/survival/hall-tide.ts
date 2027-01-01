@@ -8,12 +8,12 @@ import type { Body, FoeKind, Ground, Hall, Place } from './hall-types';
 export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
-  private static readonly first = 5;
-  private static readonly more = { at: 8, by: 0.4, faster: 0.01 } as const;
+  private static readonly first = 14;
+  private static readonly more = { at: 30, by: 10, faster: 0.6 } as const;
   static readonly most = 240;
   // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
-  private static readonly besides = { slinger: { from: 25, every: 12, most: 6 },
-    ogre: { from: 50, every: 40, most: 3 } } as const;
+  private static readonly besides = { slinger: { from: 15, every: 6, most: 8 },
+    ogre: { from: 40, every: 25, most: 4 } } as const;
   // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
   // and how many places are tried for it.
   private static readonly past = 1.5;
