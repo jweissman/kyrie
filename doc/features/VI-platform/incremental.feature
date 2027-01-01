@@ -2204,9 +2204,11 @@ Feature: Incremental computation
     Wanted: "massively refactoring whatever is going in these logic centers that change all the time and are defect magnets" | the owner,
       31 December (asks/2026-12-31-logic-centres.md; DR-704)
     How: AimChain's search over the acts the company knows of, each with what it needs, what it makes and its price; run beside AimLeading and
-      leading nobody, every difference kept by page and sorted. Acceptance: the causes of the 324 commits sorted, with how many the search
-      would have had; then on the pages of ninety led lives no difference that is worse; the led lives as good; the aim's files under 2500
-      lines from 5698; and three stories never seen before led to their ends with no change to those files
+      leading nobody, every difference kept by page and sorted. What it costs is an order: deadly, risky, minutes; an unseen room is an act that
+      may give what is wanted; and where it finds no way, it says what stopped it. Acceptance: on the pages of ninety led lives no difference that
+      is worse, and the led lives as good; AimLeading.step's cases are gone and nothing stands in their place; a turn is no slower; three
+      stories never seen before are led to their ends with no change to it; and the share of all commits that touch the aim's files is
+      halved four weeks after
     Status: open (31 Dec)
     When: M22-beta for the sorting and the two side by side; the handing over case by case after
 

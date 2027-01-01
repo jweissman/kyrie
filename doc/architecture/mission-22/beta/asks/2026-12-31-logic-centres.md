@@ -41,3 +41,21 @@ With it came campaign, glance and affordances again, and six more. What was foun
 | src/paintings/sittings.ts | 25 | one more reason why this likeness and not that; 10 of 25 with the list of pictures |
 | scripts/atlas-census.ts | 24 | 16 of 24 were six lines or fewer: the walk knows the game's rows by heart, and the game moves |
 | scripts/continuity-census.ts | 23 | 11 of 23 with the list of what is excused (consequence-policy.ts) |
+
+## What the changes to the aim were for
+
+One in four of the 403 commits, 101 of them, each sorted once by one reader; nothing was run.
+
+| Cause | Of 101 | Would one search have had it |
+|---|---|---|
+| a way's danger: a foe beyond the company, a drop, a snare | 14 | yes: a price on each leg |
+| a need not read: light, coin, a bar, words not learnt | 11 | yes: what an act asks |
+| where a thing is, or how it is come to | 9 | yes, with an unseen room as an act that may give what is wanted |
+| tried, spent or undone | 8 | yes: what has changed since the last try |
+| the page's words: met, ended, why nothing leads | 18 | no; some five, if the search says what stopped it |
+| care and manners: a friend asked first, the hurt rested | 10 | no; perhaps four as prices of danger |
+| attention: which aim, and what leads while one waits | 7 | no |
+| an ending its author forked | 1 | no |
+| upkeep: moves, speed, ratchets | 23 | it changed nothing that a player meets |
+
+So 42 of the 78 that a player meets.

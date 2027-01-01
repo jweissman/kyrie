@@ -6197,6 +6197,12 @@ which can be taken back:
 - **It runs beside the old one first, and leads nobody.** Both answer on every page that the specs and the led lives come to, and every
   difference is read and sorted: the old one right, the new one right, or either would do. A case is handed over when its differences
   are gone or are better, and its old code goes out in the same landing. The specs of the 324 commits are what holds it.
+- **There are two centres in it, and the search is the answer to one** (amended the same night, on a count of what 101 changes were for). Some
+  four in seven of those that a player meets, 42 of 78, a search would have had. The rest are words, care and attention. So the search
+  replaces AimLeading.step and no more, and it says what stopped it, which is most of what the words have to tell.
+- **What a way costs is an order and not a sum:** deadly, then risky, then minutes. Weights would be the next place that always changes.
+- **Attention and care are ruled on after it,** as what is left is seen: a short list of reasons, each a file, where the hurt and the friend come
+  before the aim. It is not begun until the search leads.
 - **Then the page's parts are handed in.** A part says what it reads and what it gives, and Glance goes down the list: a new one is a file and a
   line of the list. The rows that affordances.ts makes come by kinds in the same way.
 - **Campaign last.** It is small and 184 files read it. Each is to ask for the view it needs and not for the whole, as CampaignView begins.
