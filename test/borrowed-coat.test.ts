@@ -48,7 +48,8 @@ describe('somebody hired who will not have the dead robbed', () => {
   it('left what he wears, he stays for nothing and for good, and the priest has a bed for whoever left it', async () => {
     const t = await Coat.down();
     await t.play(leave);
-    expect(t.journey.latest).toContain('Keep your wage. I will see this through with you for nothing.');
+    // It was on the page before, and is on none after: what became of it is said by its name (OR-14380).
+    expect(t.journey.latest).toContain('leaves him the founder\'s iron ring. \'Keep your wage. I will see this');
     await Coat.gather(t);
     expect([Coat.has(t), t.journey.holds('carries', 'party', 't__v_crypt_a')]).toEqual([false, true]);
     await t.play(...Coat.up);
