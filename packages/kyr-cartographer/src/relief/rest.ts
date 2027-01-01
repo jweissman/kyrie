@@ -6,10 +6,11 @@ const gold: Colour = [231, 177, 78], red: Colour = [151, 46, 44], blue: Colour =
 const velvet: Colour = [71, 102, 166], reed: Colour = [215, 165, 98], cream: Colour = [255, 224, 164];
 
 export class Rest extends Solid {
-  paint(kind: 'settle' | 'daybed' | 'foldingbench'): void {
+  paint(kind: 'windowseat' | 'settle' | 'daybed' | 'foldingbench'): void {
     const [w, d] = this.align();
-    this.scale = Math.min(1, w / 200, d / 100);
-    if (kind === 'foldingbench') { this.folding(); }
+    this.scale = Math.min(1, w / (kind === 'windowseat' ? 400 : 200), d / 100);
+    if (kind === 'windowseat') { this.windowseat(); }
+    else if (kind === 'foldingbench') { this.folding(); }
     else {
       for (const x of [-76, 76]) {
         for (const y of [-27, 27]) {
@@ -23,6 +24,30 @@ export class Rest extends Solid {
       else { this.daybed(); }
     }
     this.finish();
+  }
+  // A box seat under the sill. The shelf at the end is low enough to take a book without standing up.
+  private windowseat(): void {
+    this.block(dark, 0, -2, 0, 394, 84, 29);
+    this.block(honey, 0, -2, 29, 396, 87, 4, 2);
+    for (const x of [-146, -48, 48, 146]) {
+      this.block(oak, x, 41, 4, 91, 4, 21, 2);
+      this.block(honey, x, 44, 8, 82, 2, 13);
+      this.orb(gold, x, 46, 16, 3);
+    }
+    for (const x of [-124, -22, 80]) {
+      this.block(blue, x, -1, 33, 101, 82, 10, 5);
+      this.block(cream, x, -1, 40, 102, 83, 3, 1);
+      this.block(velvet, x, -1, 43, 100, 81, 6, 3);
+      for (const u of [-23, 23]) { this.orb(gold, x + u, 0, 49, 2.5, 2.5, 1); }
+    }
+    for (const x of [-176, 130]) {
+      this.rod(red, 13, [x, -36, 52], [x, 33, 52]);
+      for (const y of [-28, 23]) { this.rod(gold, 13.5, [x, y, 52], [x, y + 4, 52]); }
+    }
+    for (const y of [-39, 35]) { this.block(oak, 170, y, 33, 51, 6, 24); }
+    this.block(honey, 170, -2, 57, 53, 82, 4);
+    this.block(red, 170, -5, 61, 37, 51, 5, 2);
+    this.block(gold, 170, -5, 66, 14, 19, 1);
   }
   private settle(): void {
     for (const x of [-80, 80]) {

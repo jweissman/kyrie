@@ -168,6 +168,25 @@ describe('the five town courts', () => {
 
 describe('a builder choosing a group of fittings', () => {
   const items = Inventory.all();
+  it('keeps the recesses open to the hall and a separate way past the cloth counter', () => {
+    for (const id of ['oriel', 'reader', 'inglenook', 'shop']) {
+      const record = Studies.arrangements().find(s => s.id === id)!;
+      const entrance = record.ways.find(w => w.b === record.rooms[1]!.id)!;
+      expect(entrance.a).toBe(id);
+      let plan = StructurePlan.of(record);
+      const windows = plan.shapes!.windows ?? [];
+      if (id === 'reader') { expect(windows.some(w => w.tracery === 'lancets' && w.shows === 'stag')).toBe(true); }
+      if (id === 'oriel') { expect(windows.some(w => w.glazing === 'arbour' && w.side === 3)).toBe(true); }
+      const [left, top] = plan.rooms[0]!.at, x = left + (id === 'shop' ? 8 : 5);
+      let path: Point[] = Array.from({ length: 6 }, (_, i) => [x + i % 2 + 0.5, top + 0.5 - Math.floor(i / 2)]);
+      for (let i = 0; i < 4; i++) {
+        const reach = new Reach(PlanStops.of(plan), 1), far = reach.from(path[0]!);
+        expect([id, Reach.lost(reach.fits, far), path.filter(p => far[reach.point(p)]! < 0)]).toEqual([id, 0, []]);
+        path = path.map(([u, v]) => [plan.height - v, u]);
+        plan = PlanTurn.of(plan);
+      }
+    }
+  });
   it('turns the five frontages with their paving and leaves a clear strip in front', () => {
     const room = Studies.arrangements()[0]!;
     for (const id of ['inn', 'laundry', 'votive', 'service', 'garden'] as const) {

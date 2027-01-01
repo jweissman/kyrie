@@ -124,7 +124,9 @@ function showRoom(id){
  const r=s.record,room=r.rooms[0],ids=roomItems(id);
  el('title').textContent=room.name;el('principle').textContent=r.principle;
  const view=el('roomView');if(view.alt!==room.name){view.src='data:image/png;base64,'+s.picture;view.alt=room.name}
- el('measure').textContent=[room.finish,room.glazing|| (room.sky?'open sky':'stained glass'),r.fixtures.length+' floor placements'].join(' · ');
+ const glass=r.rooms.find(r=>r.glazing||r.window||r.finish==='fair'&&!r.sky);
+ const light=glass?(glass.glazing||'stained glass'):room.sky?'open sky':'';
+ el('measure').textContent=[room.finish,light,r.fixtures.length+' floor placements'].filter(Boolean).join(' · ');
  const first=r.fixtures[0],lead=ids.find(i=>items[i].group===(first.laid?'setting':'fixture')&&items[i].id===(first.laid||first.kind));
  const trace=ids.find(i=>items[i].group==='trace');
  el('line').textContent='First piece · '+label(items[lead]);

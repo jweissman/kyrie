@@ -23,6 +23,7 @@ export const fittings = {
   rosebower: 'seating', topiary: 'garden', birdbath: 'garden', slates: 'study', quadrant: 'instruments',
   carrel: 'study', handpump: 'machinery', washboard: 'bathing', cobbler: 'workshop',
   smithforge: 'workshop', bellframe: 'instruments', wheelbench: 'production', toolrail: 'workshop',
+  windowseat: 'seating', dropcounter: 'trade',
   counter: 'trade', pilgrimcot: 'rest', reliquary: 'ritual', foldingscreen: 'heraldry', audiencechair: 'seating',
   emptybarge: 'transport', ladenbarge: 'transport', mooringpost: 'transport', fishstall: 'trade', fishbasket: 'food',
   bracketlamp: 'light', fishsign: 'trade', anchorsign: 'trade', innsign: 'trade', washingline: 'workshop',

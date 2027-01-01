@@ -1,3 +1,4 @@
+import { Recesses, type Recess } from '../../src/topology/city/recesses';
 import { Frontages } from '../../src/topology/city/frontages';
 import type { Item } from './inventory';
 import { CourtStone } from '../../src/topology/city/court-stone';
@@ -11,6 +12,7 @@ interface Study {
   id: string; name: string; principle: string; terms: string[];
   theme: StructureTheme; finish: StructureFinish; glazing?: Glazing; sky?: true;
   trace: [Trace, number, number];
+  recess?: Recess;
   bay?: ReturnType<typeof Frontages.at>;
   north?: Structure['ways'][number];
   medallion?: [number, number, number, number];
@@ -143,29 +145,64 @@ const studies: Study[] = [
     floor: [['grass', 7, 1, 2, 3], ['grass', 11, 1, 2, 3], ['grass', 10, 7, 3, 2]],
     pieces: [['handcart', 1, 6, 1, 2], ['sacks', 2, 7, 1, 1], ['bench', 10, 7, 2, 1], ['plant', 12, 7, 1, 1]],
   },
+  {
+    id: 'oriel', recess: 'oriel', name: 'A book left on the sill', theme: 'palace', finish: 'boards',
+    trace: ['unravelling', 5.5, 5.4], terms: ['window seat', 'sewing room', 'cushions'],
+    principle: 'The shelf is within reach of the cushions. Sit in the light with a book or wind up the thread that has rolled into the hall.',
+    floor: [['carpet', 4, 5, 6, 3]],
+    pieces: [['spinningwheel', 2, 5, 2, 1], ['stool', 2, 7, 1, 1], ['foldingscreen', 10, 5, 3, 1]],
+  },
+  {
+    id: 'inglenook', recess: 'inglenook', name: 'Two settles by the fire', theme: 'works', finish: 'boards',
+    trace: ['hobnails', 6.7, 5.8], terms: ['inglenook', 'fireplace', 'great hall'],
+    principle: 'Two oak settles face one another across the hearth. The tiles end at the threshold. Boots have carried ash out onto the boards.',
+    floor: [['slabs', 5, 5, 4, 1]],
+    pieces: [['table', 1, 5, 4, 2, 'cups'], ['bench', 2, 7, 2, 1], ['barrel', 12, 5, 1, 1], ['shelf', 10, 5, 2, 1, 'crocks']],
+  },
+  {
+    id: 'reader', recess: 'reader', name: 'The stag in the glass', theme: 'temple', finish: 'lime',
+    trace: ['inkpaws', 7.4, 5.2], terms: ['lancet', 'reading alcove', 'library', 'study'],
+    principle: 'The writing desk faces a single lancet window. The cases turn inwards so the reader can reach a volume without leaving the alcove.',
+    floor: [['carpet', 5, 5, 4, 3]],
+    pieces: [['scrollrack', 1, 5, 2, 1], ['lectern', 3, 6, 1, 1], ['table', 9, 5, 4, 2, 'volumes'], ['stool', 10, 7, 1, 1]],
+  },
+  {
+    id: 'shop', recess: 'shop', name: 'Cloth by the yard', theme: 'manor', finish: 'setts', sky: true,
+    trace: ['pinions', 8.1, 7.2], terms: ['shopfront', 'stockroom', 'draper', 'folding counter'],
+    principle: 'The cloth hangs over a hinged board on the street side. A porter can carry a bale straight into the stockroom without crossing the display.',
+    floor: [['slabs', 3, 5, 8, 2]],
+    pieces: [['balance', 3, 5, 1, 1], ['handcart', 11, 6, 1, 2], ['crate', 12, 6, 1, 1], ['bench', 1, 5, 2, 1]],
+  },
 ];
 
 export class Studies {
-  static arrangements(): Structure[] {
-    return studies.map(({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion,
-      trace, bay, north }) => ({
+  private static readonly records = studies.map(Studies.build);
+  static arrangements(): Structure[] { return structuredClone(this.records); }
+
+  private static build({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion,
+    trace, bay, north, recess }: Study): Structure {
+    const top = recess ? 5 : 1;
+    const wing = recess && Recesses.join(recess, [1, top, 12, 9 - top], id);
+    return {
       id, kind: 'house', principle, theme, land: 'forest', made: 'built', size: [14, 10],
-      rooms: [{ id, name, was: sky ? 'garden' : 'work', finish, sky, glazing, outline: [[1, 1], [13, 1], [13, 9], [1, 9]] }],
+      rooms: [{ id, name, was: sky ? 'garden' : 'work', finish, sky, glazing, outline: [[1, top], [13, top], [13, 9], [1, 9]] },
+        ...wing ? [wing.annex] : []],
       ways: [{ id: 'south', name: 'the entrance', a: id, kind: 'passage', mouth: [[[6, 8], [8, 8], [8, 10], [6, 10]]] },
-        ...north ? [north] : []],
+        ...north ? [north] : [], ...wing ? [wing.way] : []],
       marks: (floor ?? []).map(([lies, x, y, w, h]): StructureMark => ({
         lies, at: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], ...lies === 'carpet' && { tone: 1 },
       })).concat(bay?.marks ?? [], medallion ? CourtStone.medallion(...medallion) : [], Traces.at(...trace)),
-      fixtures: [...bay?.fixtures ?? [], ...pieces.map(([kind, x, y, w, h, laid]): StructureFixture =>
-        ({ room: id, kind, at: [x, y, w, h], facing: 1, ...laid && { laid } }))],
-    }));
+      fixtures: [...wing?.fixtures ?? [], ...bay?.fixtures ?? [],
+        ...pieces.map(([kind, x, y, w, h, laid]): StructureFixture =>
+          ({ room: id, kind, at: [x, y, w, h], facing: 1, ...laid && { laid } }))],
+    };
   }
 
   static forItem({ group, id }: Item): string[] {
     if (group === 'trace') { return studies.filter(s => s.trace[0] === id).map(s => s.id); }
-    return studies.filter(s => group === 'window' ? s.glazing === id :
-      (group === 'fixture' && s.bay?.fixtures.some(f => f.kind === id)) || s.pieces.some(([kind, , , , , laid]) =>
-        laid ? group === 'setting' && id === laid : group === 'fixture' && id === kind)).map(s => s.id);
+    return this.records.filter(s => group === 'window' ? s.rooms.some(r => r.glazing === id) :
+      s.fixtures.some(f => f.laid ? group === 'setting' && id === f.laid : group === 'fixture' && id === f.kind))
+      .map(s => s.id);
   }
 
   static terms(ids: readonly string[]): string[] {

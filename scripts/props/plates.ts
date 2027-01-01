@@ -11,7 +11,9 @@ export class Plates {
   private static readonly side = 196;
   static room(record: Structure): string {
     const plan = StructurePlan.of(record), [x, y, w, h] = plan.rooms[0]!.at;
-    const view = new PlanRelief(plan, 40, { part: [x - 1, y - 3, w + 2, h + 4], close: true });
+    const top = Math.min(...plan.rooms.map(room => room.at[1]));
+    const from = top - (top < y ? 4 : 3);
+    const view = new PlanRelief(plan, 40, { part: [x - 1, from, w + 2, y + h - from + 1], close: true });
     return Pictures.png(view.picture(record.id)).toString('base64');
   }
   static of(items: readonly Item[]): string[] {

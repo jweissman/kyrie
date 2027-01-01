@@ -19,7 +19,7 @@ const roles = {
     'shelf barrel tree fir palm spike nestboxes cedar ladder-back blue-fan folding-seat cane-chair brazier',
   ],
   support: [
-    'noticeboard rainbarrel oakdoor',
+    'noticeboard rainbarrel oakdoor windowseat dropcounter',
     'counter settle foldingbench stool sofa herbbed slates lectern writingdesk scrollrack handpump capstan windlass',
     'console tank washboard cedartub laver washstand cobbler washingline netrack table anvil sawbench dryingrack',
     'crossed-oak round-foot high-board walnut-inlay wheelbench spinningwheel bellows grindstone daybed vestments',
@@ -44,7 +44,7 @@ const roles = {
 const materials = {
   timber: [
     'hitchrail noticeboard wicket shutterbox cellarhatch oakdoor rainbarrel',
-    'counter rope-bollard rosebower settle foldingbench bench stool pew ladder-back folding-seat cane-chair',
+    'dropcounter counter rope-bollard rosebower settle foldingbench bench stool pew ladder-back folding-seat cane-chair',
     'carrel lectern writingdesk scrollrack capstan windlass washboard cedartub washstand cobbler netrack table',
     'sawbench dryingrack crossed-oak round-foot high-board walnut-inlay axe-block wheelbench spinningwheel bellows',
     'printingpress kneeler pilgrim-wheel emptybarge ladenbarge mooringpost handcart wood-sledge kneadingboard',
@@ -53,7 +53,7 @@ const materials = {
   ],
   textile: [
     'bookstall potstall flowerstall cheesestall breadstall fishstall fruitstall silkstall spicestall audiencechair',
-    'sofa blue-fan washingline pilgrimcot daybed bed greatbed vestments foldingscreen sacks',
+    'windowseat sofa blue-fan washingline pilgrimcot daybed bed greatbed vestments foldingscreen sacks',
   ],
   metal: [
     'bootscraper',

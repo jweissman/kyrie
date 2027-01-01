@@ -1952,6 +1952,11 @@ Feature: Dungeons and sites
     In: the five town courts
     Test: keeps a two-square street through each court and all its ground in reach through every turn
 
+  Scenario: A wall recess opens to the room and the shop counter leaves a way to the stock
+    Spec: test/city-ward.test.ts
+    In: a builder choosing a group of fittings
+    Test: keeps the recesses open to the hall and a separate way past the cloth counter
+
   Scenario: Street frontages keep their paving and a clear approach on any side of the street
     Spec: test/city-ward.test.ts
     In: a builder choosing a group of fittings

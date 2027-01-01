@@ -45,8 +45,8 @@ export class Fittings extends Workshop {
       || kind === 'trough' || kind === 'handcart') {
       new Farmstead(it, by).paint(kind); return true;
     }
-    if (kind === 'counter' || kind === 'pilgrimcot' || kind === 'reliquary' || kind === 'foldingscreen'
-      || kind === 'audiencechair') {
+    if (kind === 'dropcounter' || kind === 'counter' || kind === 'pilgrimcot' || kind === 'reliquary'
+      || kind === 'foldingscreen' || kind === 'audiencechair') {
       new Household(it, by).paint(kind); return true;
     }
     if (kind === 'washingline' || kind === 'netrack') { new Drying(it, by).paint(kind); return true; }
@@ -75,7 +75,7 @@ export class Fittings extends Workshop {
     if (kind === 'balance' || kind === 'spinningwheel' || kind === 'windlass') {
       new Machinery(it, by).paint(kind); return true;
     }
-    if (kind === 'settle' || kind === 'daybed' || kind === 'foldingbench') {
+    if (kind === 'windowseat' || kind === 'settle' || kind === 'daybed' || kind === 'foldingbench') {
       new Rest(it, by).paint(kind); return true;
     }
     if (kind === 'cedartub' || kind === 'laver' || kind === 'ewer') {

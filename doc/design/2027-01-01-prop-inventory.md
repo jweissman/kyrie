@@ -2,6 +2,22 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## A room in the thickness of a wall
+
+In the picker try `#oriel`, `#inglenook`, `#reader` and `#shop`. Copy a plan for the whole
+arrangement or use `Recesses.join('reader', [1, 5, 12, 4], 'hall')` from
+`src/topology/city/recesses.ts`. The box is the hall floor. Reserve four squares north of the
+box, three for the new floor and one for the wall. Add `annex` to the rooms, `way` to the ways
+and `fixtures` to the fittings. The optional fourth argument names the new room by id.
+Turn the assembled plan with `PlanTurn.of`.
+
+| Plan | Width along the wall | Leave clear |
+| --- | ---: | --- |
+| A book left on the sill | 4 | The approach to the middle cushions |
+| Two settles by the fire | 6 | The tiles between the settles |
+| The stag in the glass | 6 | The light above the desk |
+| Cloth by the yard | 8 | The two squares on the right, for deliveries |
+
 ## A place to stop along a street
 
 Open `#inn`, `#laundry` or `#votive` in the inventory for the rider’s stop, the wash yard or the
@@ -42,7 +58,7 @@ The printer’s cat has left seven steps in wet ink. Someone at the pump has a p
 A snail in the bee court is still making its first crossing. Try the [floor marks](../dev/authoring.md#leaving-a-trace)
 as a last pass over a room. One unattended detail often tells more about the day than another piece of furniture.
 
-The nine room studies and five courts each show one example. In the generated market, petals blow across
+The room studies and five courts each show one example. In the generated market, petals blow across
 the lane from the flower seller. These drawings share a collection in the picker and stay out of the fixture
 counts below. The trace is static. The story it suggests belongs to the viewer.
 
@@ -57,11 +73,11 @@ surface. The room studies also connect related objects across different uses.
 | Suggested role | Fixture kinds | Absent from nine samples | Newly shown in studies |
 | --- | ---: | ---: | ---: |
 | Focus | 45 | 22 | 6 |
-| Support | 52 | 15 | 5 |
+| Support | 54 | 17 | 7 |
 | Rhythm | 38 | 12 | 9 |
 | Accent | 34 | 14 | 9 |
 | Ground | 19 | 13 | 5 |
-| Total | 188 | 76 | 34 |
+| Total | 190 | 78 | 36 |
 
 The nine samples are the first four places and the five town courts. Count a fixture once across their
 union. Keep the studies separate so a demonstration cannot improve the result for the places being
@@ -78,7 +94,7 @@ table settings put the evidence of a particular task on an existing surface. The
 print, the unfinished stitch and the ground herbs all use the same trestle. In another room a table
 with a setting can support a larger piece. The role is a starting suggestion, never a placement rule.
 
-**Try each in the same bay.** Each study has a twelve by eight floor and a two-square entrance at the
+**Try each in the same bay.** Each study fits a twelve by eight rectangle and a two-square entrance at the
 south. Copy the whole room for the spacing, or use its cards to change the selection.
 
 | Study | Start with | Leave clear |
@@ -93,7 +109,7 @@ south. Copy the whole room for the spacing, or use its cards to change the selec
 | The smith’s reach | Fire, anvil and tools | The swing of a hammer |
 | The carp pool | Fish in the open water | The walk from the deck around the pool |
 
-**Where to look next.** Eleven of the seventeen ground pieces were missing, largely because the samples
+**Where to look next.** Thirteen of the nineteen ground pieces were missing, largely because the samples
 favour interiors and paved courts. The carp pool tries a wet bank. The iris and rushes stand at
 the edge, the lilies lie in the water and the flowers of the tree fall on the deck. Try a dry verge and
 a cave mouth next.

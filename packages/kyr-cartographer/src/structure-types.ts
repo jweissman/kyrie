@@ -152,7 +152,7 @@ export type StructureThing = FixtureKind | StreetPiece | TownPiece | HarbourPiec
   | 'printingpress' | 'telescope' | 'sundial' | 'font' | 'vestments'
   | 'fruitstall' | 'silkstall' | 'spicestall' | 'balance' | 'spinningwheel' | 'windlass'
   | 'counter' | 'pilgrimcot' | 'foldingscreen' | 'audiencechair' | 'reliquary'
-  | 'settle' | 'daybed' | 'foldingbench' | 'cedartub' | 'laver' | 'ewer'
+  | 'windowseat' | 'dropcounter' | 'settle' | 'daybed' | 'foldingbench' | 'cedartub' | 'laver' | 'ewer'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
   | 'greatthrone' | 'sunthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'jar' | 'orrery' | 'greatfire' | 'gem' | 'basin';
 // How a great stone set up on a foot is cut (Cuts).

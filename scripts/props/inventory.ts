@@ -95,6 +95,12 @@ export class Inventory {
       return { ...this.entry(kind, 'fixture', subject), kind, tags: ['pond', 'water', kind === 'koi' ? 'carp' : 'pad'],
         source: 'StructureFixture · place over a water mark', value: { kind, at: [0, 0, 1, 1], facing: 1 } };
     }
+    if (kind === 'windowseat' || kind === 'dropcounter') {
+      const seat = kind === 'windowseat', w = seat ? 4 : 3;
+      return { ...this.entry(kind, 'fixture', subject), kind, size: [w, 1], cycle: 'built in',
+        label: seat ? 'cushioned window seat' : 'folding counter', tags: seat ? ['sill', 'book'] : ['shopfront', 'cloth'],
+        source: 'Recesses · StructureFixture', value: { kind, at: [0, 0, w, 1], facing: 1 } };
+    }
     if (Street.has(kind)) {
       const [w, h, label, ...words] = street[kind];
       return { ...this.entry(kind, 'fixture', subject), kind, label, size: [w, h], cycle: 'street fittings',

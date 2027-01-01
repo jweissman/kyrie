@@ -5816,6 +5816,10 @@ to pass behind a rider or a worshipper. Each fitting can still be placed on its 
 In the [back lane](architecture/mission-22/beta/asks/2027-01-01-street-fabric.md) the wicket on its hinges
 stands clear of a real passage. A rain barrel and its channel meet at the edge of their squares.
 
+Join a [recess](architecture/mission-22/beta/asks/2027-01-01-recesses.md) to a room by a socket.
+The opening goes through the wall and a square into each floor. A shop needs room beside its
+counter to bring stock in. Test the approach in each orientation.
+
 In the [catalogue pass](architecture/mission-22/beta/asks/2027-01-01-catalogue.md) look first for the
 part that gives away the use. Logs show the cut grain. A landing board leads into a hive. The lines
 of a dial meet at the foot of the gnomon. The water sits below the rim of the font. A grander font

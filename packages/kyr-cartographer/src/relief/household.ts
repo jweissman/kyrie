@@ -6,12 +6,13 @@ const brass: Colour = [213, 145, 48], gold: Colour = [253, 211, 115], ivory: Col
 const lake: Colour = [34, 77, 104], green: Colour = [37, 121, 106], red: Colour = [157, 38, 50];
 const plum: Colour = [78, 29, 54], stripe: Colour = [211, 104, 60];
 
-type Piece = 'counter' | 'pilgrimcot' | 'reliquary' | 'foldingscreen' | 'audiencechair';
+type Piece = 'dropcounter' | 'counter' | 'pilgrimcot' | 'reliquary' | 'foldingscreen' | 'audiencechair';
 
 export class Household extends Solid {
   paint(kind: Piece): void {
     const [w, d] = this.align();
-    this.scale = Math.min(1, w / (kind === 'foldingscreen' ? 300 : kind === 'audiencechair' ? 100 : 200), d / 100);
+    const wide = kind === 'dropcounter' || kind === 'foldingscreen' ? 300 : kind === 'audiencechair' ? 100 : 200;
+    this.scale = Math.min(1, w / wide, d / 100);
     this[kind]();
     this.finish();
   }
@@ -21,6 +22,29 @@ export class Household extends Solid {
       this.block(walnut, x, 0, top - 10, 7, deep * 2, 8);
     }
     for (const y of [-deep, deep]) { this.block(walnut, 0, y, top - 10, across * 2, 6, 9); }
+  }
+  // The open leaf bears on two swinging brackets. The hinge pins run along the wall.
+  private dropcounter(): void {
+    for (const x of [-123, 123]) {
+      this.block(walnut, x, -42, 0, 16, 14, 126);
+      this.block(oak, x, -2, 58, 10, 78, 7);
+      this.rod(oak, 5, [x, -38, 9], [x, 31, 59]);
+      for (const z of [12, 49]) { this.turn(brass, x, -33, z, 7, z + 8, 7); }
+    }
+    this.block(walnut, 0, -43, 108, 288, 12, 13);
+    for (const y of [-26, 0, 26]) { this.block(pear, 0, y, 65, 288, 25, 6, 1); }
+    for (const x of [-105, 105]) {
+      this.rod(brass, 4, [x - 15, -39, 70], [x + 15, -39, 70]);
+      this.block(walnut, x, -24, 71, 10, 31, 2);
+      this.orb(gold, x, -14, 73, 2);
+    }
+    for (const [i, colour] of [lake, red, green].entries()) {
+      const x = -66 + i * 42;
+      this.block(colour, x, 0, 71, 38, 78, 7, 2);
+      this.block(colour, x, 40, 36 + i * 6, 38, 4, 40 - i * 6);
+      this.block(ivory, x, 42, 42 + i * 6, 37, 2, 4);
+    }
+    for (const y of [-16, 10]) { this.rod(stripe, 12, [55, y, 83], [121, y, 83]); }
   }
   // The counting board sits at the merchant's right. A ledger and small stacks of coins face the buyer.
   private counter(): void {
