@@ -32,7 +32,8 @@ export class HallFireball implements Stands {
   private static readonly flare = { least: 5, most: 6, far: 1.9 } as const;
   // Who was burning as the last one burst.
   private lit = new Set<string>();
-  private ready = 0;
+  ready = 0;
+  pace = 1;
   private many = 0;
   // From which tick it lies in the hand, gathered; and those that fly.
   private held?: number;
@@ -65,7 +66,7 @@ export class HallFireball implements Stands {
     const all = this.around.foes().filter(this.seen.bind(this)).map(f => this.soon(f));
     const first = this.thickest(all, HallFireball.least, []);
     if (!first) { return; }
-    [this.held, this.ready] = [undefined, tick + Math.round((every - gathers) * HallClock.ticks)];
+    [this.held, this.ready] = [undefined, tick + Math.round((every * this.pace - gathers) * HallClock.ticks)];
     for (const from of casters()) {
       const to: Place[] = [first];
       for (let n = 1; n < many; n++) { to.push(this.thickest(all, 1, to) ?? this.beside(first, n)); }

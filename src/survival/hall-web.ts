@@ -21,7 +21,8 @@ export class HallWeb implements Stands {
   // How much of its pace one keeps who has sprung clear, and is in it still.
   private static readonly slow = 0.5;
   all: Spun[] = [];
-  private ready = 0;
+  ready = 0;
+  pace = 1;
   private many = 0;
   constructor(private readonly around: Around) {}
   private in({ at }: Spun, body: Body): boolean {
@@ -54,7 +55,7 @@ export class HallWeb implements Stands {
     const at = ground.stood([x + dx * out, y + dy * out], 0.3);
     if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < least) { return; }
     const web = { id: ++this.many, at, until: tick + lasts * HallClock.ticks, held: new Set<string>() };
-    this.ready = tick + every * HallClock.ticks;
+    this.ready = tick + Math.round(every * this.pace * HallClock.ticks);
     this.all.push(web);
     around.say({ kind: 'spins', web: web.id, at, far, lasts });
   }

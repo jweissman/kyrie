@@ -11,6 +11,7 @@ import { Amounts } from '../rules/amounts';
 import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Pace } from '../rules/pace';
+import { slotNames } from '../rules/charms';
 import type { Socket } from '../rules/shots';
 import { Sockets } from '../sockets';
 import { HallCast } from './hall-cast';
@@ -78,6 +79,10 @@ export class HallPack {
   stands(spell: string, at?: number): string | undefined {
     const now = this.sockets.findIndex(s => s.spell === spell);
     if (now === 0 || at === 0) { return 'The signature stays where it is'; }
+    const ward = HallLessons.ward(spell);
+    if (ward && at !== undefined && slotNames[at] !== ward) {
+      return `${HallLessons.all[spell as SpellId].name} stands in the ${ward} slot alone`;
+    }
     return this.tries(() => {
       if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
         Sockets.leaves(this.store, HallNames.you, now);
