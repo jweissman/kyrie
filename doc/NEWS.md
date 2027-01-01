@@ -449,6 +449,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   a commoner strikes with a club, and a blow is struck without breaking the step.
 - **A counter says a price once** (OR-13999): to one who goes alone it had said "A dagger — 2 coin for you", with the price again beside it.
 - **The great hall's floors are drawn in a third of the memory** (OR-14119): 1 GB by one hand where it was 2.9, the pictures the same to the last point.
+- **Beside what will not let the company by**, the page leads first the way back, then to what would send it off, and only then to what would rouse it
+  (OR-11709, OR-14120); and what three blind plays of 31 December found is mended, a fight's opening words and the rope's among it.
 
 ## Next to land
 
