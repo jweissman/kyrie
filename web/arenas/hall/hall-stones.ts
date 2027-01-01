@@ -11,9 +11,10 @@ export class HallStones {
   private static readonly high = { from: 0.95, to: 0.45 } as const;
   private readonly stone = HallStones.pictured();
   private readonly blow = HallStones.blows();
+  // In the page's own memory, as the card's sheet is given a copy (HallGlows).
   private static canvas(size: Point, draw: (on: CanvasRenderingContext2D) => void): HTMLCanvasElement {
     const canvas = Object.assign(document.createElement('canvas'), { width: size[0], height: size[1] });
-    draw(canvas.getContext('2d')!);
+    draw(canvas.getContext('2d', { willReadFrequently: true })!);
     return canvas;
   }
   // Pale, with a dark edge, and so seen on any floor; and its shadow.
