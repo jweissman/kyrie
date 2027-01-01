@@ -9,7 +9,9 @@ import { type Pool, Pools } from './pools';
 
 type Burning = Arena & { fires?: readonly Fire[]; water?: readonly Pool[] };
 // What a layer knows of the arena it is over: what burns there, and what stands in the way of its light.
-interface Known { arena: Arena; fires: readonly Effect[]; effects: Effects; figure: LitFigure; pools: Pools }
+interface Known {
+  arena: Arena; fires: readonly Effect[]; mists: readonly Effect[]; effects: Effects; figure: LitFigure; pools: Pools;
+}
 
 // The fires of an arena as a layer of its page (DR-688, DR-690, DR-692): their light upon the floor, the shadows of
 // whoever walks there, the light upon them, and the flames, each behind or before them as it stands.
@@ -22,9 +24,9 @@ export class FireLayer implements ArenaLayer {
   readonly shades = true;
   get moving(): boolean { return !this.still && !!this.known?.effects.moving; }
   see(sight: LayerSight): void {
-    const { effects, fires } = this.of(sight.arena);
+    const { effects, fires, mists } = this.of(sight.arena);
     [this.drawn, this.still] = [-Infinity, sight.still];
-    effects.see(FireLayer.view(sight), sight.seconds, fires, sight.who.map(w => w.at));
+    effects.see(FireLayer.view(sight), sight.seconds, [...mists, ...fires], sight.who.map(w => w.at));
   }
   under(on: CanvasRenderingContext2D, sight: LayerSight): void {
     const { arena, seconds, who } = sight, { effects, figure, fires } = this.of(arena);
@@ -53,8 +55,8 @@ export class FireLayer implements ArenaLayer {
   private of(arena: Arena): Known {
     if (this.known?.arena !== arena) {
       const { fires: burn, water = [], pointed } = arena as Burning, blocks = Blocks.of(pointed ?? []);
-      this.known = { arena, fires: EffectPlaces.of(burn), effects: new Effects({ blocks }),
-        figure: new LitFigure(blocks), pools: new Pools(water) };
+      this.known = { arena, fires: EffectPlaces.of(burn), mists: EffectPlaces.mists(pointed),
+        effects: new Effects({ blocks }), figure: new LitFigure(blocks), pools: new Pools(water) };
     }
     return this.known!;
   }
