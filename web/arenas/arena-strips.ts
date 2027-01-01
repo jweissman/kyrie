@@ -1,5 +1,6 @@
 import type { ArenaPainter, Picture } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
+import { ArenaTiles } from './arena-tiles';
 
 // The pictures of what is loose in an arena, every kind and the pieces it breaks to, each held on a canvas of its own
 // from the start: a picture first drawn when a thing breaks is only then made ready by the page, which stands still for
@@ -15,13 +16,11 @@ export class ArenaStrips {
   }
   private async fetched(files: readonly string[]): Promise<void> {
     for (const file of files) {
-      const image = new Image();
-      image.src = `made/${file}`;
+      let image: HTMLImageElement | ImageBitmap;
       // One that does not come leaves its things undrawn, and the rest as they are.
-      try { await image.decode(); } catch { continue; }
+      try { image = await ArenaTiles.unpacked(`made/${file}`, this.painter); } catch { continue; }
       if (this.over) { return; }
-      this.held.set(file, this.painter.bitmaps ? await createImageBitmap(image, { premultiplyAlpha: 'premultiply' })
-        : ArenaStrips.drawn(image));
+      this.held.set(file, 'decode' in image ? ArenaStrips.drawn(image) : image);
       this.painter.takes?.(file, this.held.get(file)!);
       this.wake();
     }
