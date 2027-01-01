@@ -54,9 +54,12 @@ export class HallJars {
   // All are broken that are so near to a place. way: which way what comes there goes, if it goes one way and not out
   // from there.
   breaks([x, y]: Place, far: number, say: (what: Happening) => void, way?: Place): void {
+    const near = far + HallJars.round;
     for (const [jar, at] of this.standing) {
+      // Most are nowhere near, and this is asked at each step of each who flies.
+      if (Math.abs(at[0] - x) > near || Math.abs(at[1] - y) > near) { continue; }
       const off = HallSpace.far([x, y], at);
-      if (off > far + HallJars.round || !this.ground.clear([x, y], at)) { continue; }
+      if (off > near || !this.ground.clear([x, y], at)) { continue; }
       this.standing.delete(jar);
       say({ kind: 'shatters', jar, at, way: way ?? (off ? [(at[0] - x) / off, (at[1] - y) / off] : [0, 1]) });
     }

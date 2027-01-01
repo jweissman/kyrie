@@ -12,13 +12,18 @@ interface Fight { ground: Ground; foes(): readonly Body[]; say(what: Happening):
   touched(by: Body, on: Body): void;
   passes(at: Place, round: number, way: Place): void;
   strikes(on: Body, by: string, how: { way: Place; rest: number }): void }
+// How far one is thrown; how much of it is the blow's own; and whether it was by somebody thrown.
+interface Thrust { squares: number; back?: number; spent?: boolean }
 // One on its way: how far it goes in a tick; for how many more it is off the floor; whether it is dead; whom it has
-// met; and, once it lies, at which tick it is up again.
-interface Flight { body: Body; by: Place; air: number; dead: boolean; met: Set<string>; until?: number }
+// met; whether it strikes nobody more: it has struck one, or was itself struck by somebody thrown; and, once it lies,
+// at which tick it is up again.
+interface Flight { body: Body; by: Place; air: number; dead: boolean; met: Set<string>; spent: boolean;
+  until?: number }
 
 // Whoever is struck hard goes with the blow (DR-729, OR-14347): off the floor and along it, until they come to rest, or
-// to a wall; whoever they meet is struck by them and goes on in their place, less far. Nothing in it is left to chance,
-// but for the dice of the harm, which are the rules'.
+// to a wall; the first they meet is struck by them and goes on in their place, less far, and strikes nobody: a blow's
+// force is not more for each who hands it on. Nothing in it is left to chance, but for the dice of the harm, which are
+// the rules'.
 export class HallThrown {
   // How many squares one goes for a blow that took all that they have at the most, past what it throws back
   // by itself (Slot.back); and further than far nobody goes.
@@ -54,10 +59,12 @@ export class HallThrown {
   struck(on: Body, { harm, most, way, with: what }: Harms, back = 0): void {
     const { goes } = HallThrown;
     // Who is struck by another who was thrown has no more than that one gives.
-    if (way) { this.throws(on, way, what === 'thrown' ? back : harm / most * goes.all + back, back); }
+    if (!way) { return; }
+    const spent = what === 'thrown';
+    this.throws(on, way, { squares: spent ? back : harm / most * goes.all + back, back, spent });
   }
   // back: how much of it is the blow's own, and puts back one who is not struck hard enough to fly.
-  throws(on: Body, way: Place, squares: number, back = squares): void {
+  throws(on: Body, way: Place, { squares, back = squares, spent = false }: Thrust): void {
     const { least, heavy, air, goes } = HallThrown, dead = !HallRules.up(on.fighter);
     const own = Math.min(goes.far, squares) * (on.round < heavy.round ? 1 : heavy.part);
     if (!dead && own < least.lives) { if (back) { HallCrowd.flings(on, way, back); } return; }
@@ -69,7 +76,7 @@ export class HallThrown {
     this.all = this.all.filter(f => f !== was);
     delete on.flung;
     this.all.push({ body: on, by: [way[0] * pace, way[1] * pace], air: ticks, dead,
-      met: new Set([on.fighter.id]) });
+      spent, met: new Set([on.fighter.id]) });
     this.fight.say({ kind: 'flies', who: on.fighter.id, at: on.at, way, far, lasts });
   }
   on(tick: number): void {
@@ -121,6 +128,7 @@ export class HallThrown {
   // Whoever it meets for the first time is struck, and goes on by some of what it had.
   private meets(flight: Flight): void {
     const { body, met } = flight, { gives } = HallThrown;
+    if (flight.spent) { return; }
     for (const other of this.fight.foes()) {
       const dx = other.at[0] - body.at[0], dy = other.at[1] - body.at[1], near = other.round + body.round;
       if (dx * dx + dy * dy > near * near || met.has(other.fighter.id)) { continue; }
@@ -134,6 +142,8 @@ export class HallThrown {
       flight.by = [flight.by[0] * gives.keeps, flight.by[1] * gives.keeps];
       this.fight.touched(body, other);
       this.fight.strikes(other, body.fighter.id, { way, rest: rest * gives.on });
+      flight.spent = true;
+      return;
     }
   }
 }

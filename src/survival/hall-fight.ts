@@ -169,7 +169,8 @@ export class HallFight {
     const { player: { at } } = this;
     this.breaks(at, near);
     for (const foe of this.foes) {
-      if (HallSpace.far(at, foe.at) - foe.round < near) { this.thrown.throws(foe, HallFight.way(at, foe.at), back); }
+      if (HallSpace.far(at, foe.at) - foe.round >= near) { continue; }
+      this.thrown.throws(foe, HallFight.way(at, foe.at), { squares: back });
     }
   }
   // Whether one has rested a round since its last blow.

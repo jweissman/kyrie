@@ -2402,10 +2402,11 @@ Feature: Fights that cost
     In: the thrown
     Test: strike whoever they come against, who goes on less far; and it comes to an end
     Sources: OR-14347: "more effective use of ragdoll physics" (the owner, 1 January; asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
-    Calls: each can be taken back. Who dies of a blow with a side to it is thrown at least seven tenths of a square, and who lives only by one that
-      took most of what they had, or by its own push; a wide one goes a third as far. They lie half a second. Whoever they knock over takes the
-      books' die of a fall for each two squares left. Fire throws all it reaches out past its edge. Jars by the walls break, and hold
-      nothing. How a body falls is the page's alone (test/loose-body.test.ts), and what breaks is the rules' (test/hall-jars.test.ts)
+    Calls: each can be taken back. Who dies of a blow with a side to it is thrown at least seven tenths of a square, and who lives only by one
+      that took most of what they had, or by its own push; a wide one goes a third as far. They lie half a second. Whoever they knock over takes
+      the books' die of a fall for each two squares left, and knocks nobody over in turn. Fire throws all it reaches out past its edge. Jars by
+      the walls break, and hold nothing. How a body falls is the page's alone (test/loose-body.test.ts), and what breaks is the rules'
+      (test/hall-jars.test.ts)
 
   @OR-14348 @P1 @requirement
   Scenario: What is chosen in the hall makes a path, and there are many of them

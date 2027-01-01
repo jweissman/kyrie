@@ -582,7 +582,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - The hall is smoother late in a run: at the sixteenth level the middle of the page's work in a frame is about half of what it was. Its rats
   bound, draw back to bite and are flung by a blow. Two places of Dun Rierdan are drawn and can be walked, the Salt Quay and a
   court of the king's house, and the city has a plan (doc/design/2027-01-01-the-form-of-the-city.md).
-- **A hard blow in the hall throws whoever it strikes** (OR-14347): they fly the way it went, limbs trailing, strike whoever is in their way, are
+- **A hard blow in the hall throws whoever it strikes** (OR-14347): they fly the way it went, limbs trailing, strike the first in their way, are
   stopped and hurt by walls, slide, and lie as they fell; those who live get up. Fire throws all it reaches out past its edge. Jars stand by the
   walls, and break. **A heavy blow is felt** (OR-14360): time stops for less than a tenth of a second, the view shakes by its weight and side, and
   chips fly; none of it for whoever asks for less motion.

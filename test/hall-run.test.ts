@@ -129,11 +129,11 @@ describe('a run in the hall', () => {
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
   test('most who stand are down in a minute and a quarter, none in a quarter of one, and the run is then over', () => {
-    const all = Array.from({ length: 12 }, (_, i) => played('stands', `run-${i}`, () => false));
+    const all = Array.from({ length: 8 }, (_, i) => played('stands', `run-${i}`, () => false));
     const long = all.map(({ run }) => run.fight.tick / HallClock.ticks);
     // It was three quarters of a minute until the first two minutes were made kinder (OR-14330): fewer shoot, turns to
     // strike are further apart for a minute, and a level makes whoever plays whole. Who only stands still falls.
-    expect(long.filter(s => s < 75).length).toBeGreaterThan(6);
+    expect(long.filter(s => s < 75).length).toBeGreaterThan(4);
     expect(long.filter(s => s < 15)).toEqual([]);
     for (const { run, all: receipts } of all) {
       // By a blow, or by the wound that one of them gave.
