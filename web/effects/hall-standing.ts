@@ -13,7 +13,7 @@ import type { Hall, HallThings } from './hall-things';
 import { Mingled } from './mingled';
 import type { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
-import type { Piece, Pieces } from './spells/piece';
+import type { Pieces } from './spells/piece';
 import { PiecePainter } from './spells/piece-painter';
 
 // What there is besides the frame: who draws things, the water and the flames; the flames in view; and the mist, drawn
@@ -104,33 +104,16 @@ export class HallStanding {
     clock.at('things');
     this.mingled(hall, near, by);
   }
-  // Where there is a spell among them: each piece of it in its turn, by its own row; and all those at once that have
-  // nobody between them, for a card minds many small goes more than all that is in them.
-  private amid(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
+  // Where there is a spell among them: each piece of it after those who are behind it, and before whoever is drawn over
+  // it (Mingled.amid).
+  private amid(hall: Hall, crowd: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
     { among, thins }: Pieces): void {
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    const { row } = HallStanding;
-    const rows = [...loose.map(t => t.at[1]), ...people.map(p => p.one.at[1])].sort((a, b) => a - b);
-    let past = -Infinity, next = 0;
-    for (let i = 0; i < among.length;) {
-      const from = i, to = row(among[i]!);
-      while (next < rows.length && rows[next]! <= to) { next++; }
-      const until = rows[next] ?? Infinity;
-      while (i < among.length && row(among[i]!) < until) { i++; }
-      this.between(hall, { loose, people }, by, [past, to]);
-      this.pieces.draw(among.slice(from, i), hall.view, hall.deep, thins);
-      past = to;
+    for (const go of Mingled.amid(crowd, among, hall.view)) {
+      this.mingled(hall, go, by);
+      this.pieces.draw(go.among, hall.view, hall.deep, thins);
     }
-    this.between(hall, { loose, people }, by, [past, Infinity]);
   }
-  // Whoever stands past one row of the floor, and no further than another.
-  private between(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
-    [past, to]: readonly [number, number]): void {
-    const mine = { loose: loose.filter(t => t.at[1] > past && t.at[1] <= to),
-      people: people.filter(({ one: { at: [, y] } }) => y > past && y <= to) };
-    if (mine.loose.length || mine.people.length) { this.mingled(hall, mine, by); }
-  }
-  private static row(this: void, { row, at }: Piece): number { return row ?? at[1]; }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.
   private static behind(flames: readonly Cell[], at: Point): boolean {
     for (const { of: { at: fire } } of flames) {
