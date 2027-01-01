@@ -3254,6 +3254,7 @@
     "test/hall-slots.test.ts": 1100,
     "test/silent-door.test.ts": 3000,
     "test/kings-library.test.ts": 5000,
-    "test/one-voice.test.ts": 2300
+    "test/one-voice.test.ts": 2300,
+    "test/hall-foes.test.ts": 900
   }
 }

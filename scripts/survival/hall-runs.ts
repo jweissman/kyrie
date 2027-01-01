@@ -1,6 +1,7 @@
 import '../../src/boot/preload';
 import { HallDraws } from '../../src/survival/hall-draws';
 import { HallClock } from '../../src/survival/hall-clock';
+import { HallNames } from '../../src/survival/hall-names';
 import { HallRun } from '../../src/survival/hall-run';
 import type { CardId, SpellId } from '../../src/survival/hall-types';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
@@ -12,7 +13,7 @@ import { HallHand, type Plays } from './hall-hand';
 // level is come to and what each card was worth. bun scripts/survival/hall-runs.ts <stands|circles|keeps> [runs] [from]
 // [kind of arena] [spell]. spell: hands, sphere or web, to begin with that and to take no other; none, to take none.
 interface Ended { seconds: number; fell: number; level: number; most: number; hundred?: number;
-  taken: readonly CardId[] }
+  taken: readonly CardId[]; by?: string; hurts: Readonly<Record<string, number>> }
 export class HallRuns {
   // A run is stopped here, by the clock of the hall, and is counted as one that was not lost.
   static longest = 15 * 60;
@@ -31,15 +32,21 @@ export class HallRuns {
     if (spell) { hand.leaves = this.spells; }
     for (const one of this.spells) { if (one === spell) { run.fight.slots.takes(one); } }
     const draws = new HallDraws(`${key}:hand`);
-    let most = 0, hundred: number | undefined;
+    const hurts: Record<string, number> = {};
+    let most = 0, hundred: number | undefined, by: string | undefined;
     while (!run.over && run.fight.tick < this.longest * HallClock.ticks) {
       const { at, hand: does } = hand.next(() => draws.of('takes', run.level));
-      run.on(at, does);
+      for (const r of run.on(at, does)) {
+        if (r.kind === 'ends') { by = r.who; }
+        if (r.kind !== 'rules' || r.event.type !== 'damage' || r.event.target !== HallNames.you) { continue; }
+        const of = (r.event.actor ?? '').split('-')[0]!;
+        hurts[of] = (hurts[of] ?? 0) + r.event.amount;
+      }
       most = Math.max(most, run.fight.foes.length);
       if (most >= 100) { hundred ??= run.fight.tick / HallClock.ticks; }
     }
     return { seconds: run.fight.tick / HallClock.ticks, fell: run.fell, level: run.level, most, hundred,
-      taken: run.taken };
+      taken: run.taken, by, hurts };
   }
   private static part(of: readonly number[], part: number): number {
     return [...of].sort((a, b) => a - b)[Math.min(of.length - 1, Math.floor(of.length * part))]!;

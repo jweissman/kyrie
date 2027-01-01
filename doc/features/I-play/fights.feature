@@ -2237,3 +2237,33 @@ Feature: Fights that cost
     Status: closed (1 Jan, hall-flare-0101): web/arenas/hall/hall-flare draws each fan for the very way it goes, once, in 1 to 4 ms; looked at
       over the pale floor, the dark star and beneath the tree, each of four ways, with the effects off and on. With them on, the mage had
       been black for as long as flames went straight across or down: a light that reaches nowhere was divided by nought
+
+  @OR-14280 @P1
+  Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
+    Spec: test/hall-foes.test.ts
+    In: a kobold with a sling
+    Test: comes as near as it throws from and no nearer, and goes back from whoever comes at it
+    Sources: OR-14280 (the lead, 1 January; DR-683): "one slow that cannot be walked round, one that keeps off and has to be gone to"; "I
+      would like the second to change how one moves: something slow that holds ground, say, so that keeps away is not always the best
+      hand"; "a stone in the air must be seen in time to step aside, over the pale floor and beneath the tree alike, and the ogre must not
+      be frightening by gore (DR-589)"
+    Calls: each can be taken back. Kobolds come from 25 s on, one in 12 s and six at the most; dead ogres from 50 s on, one in 40 s and three
+      at the most; both have the books' hit points and blows. A kobold keeps five to eight squares off, whirls its sling for nine tenths of a
+      second, and the stone goes straight to where the mage was then. An ogre walks slower than the books have it, and for the mage only
+      within five squares: else it goes to the thickest heap of sparks, has them come to it, and leaves them all again where it falls. Its
+      club is up for a second over a round that is marked on the floor. Fewer rats come to make room for them
+    Spec: test/hall-foes.test.ts
+    In: a kobold with a sling
+    Test: misses whoever steps aside once the stone is in the air
+    Spec: test/hall-foes.test.ts
+    In: a dead ogre
+    Test: goes to where the most sparks lie, and not to whoever keeps away
+    Spec: test/hall-foes.test.ts
+    In: a dead ogre
+    Test: gathers the sparks that lie about it, and leaves them all again where it falls
+    Status: closed (1 Jan, hall-foes-0101): src/survival/hall-slingers and hall-ogres, drawn by web/arenas/hall/hall-foes and hall-stones. Of a
+      thousand runs each in the hall of the tree the middle one lasts 200 s for whoever keeps a distance, 264 s for the same hand if it also
+      goes to the kobolds and near the ogres, 144 s for one who runs in a circle and 70 s for one who stands; none is down before 20 s. With a
+      hundred rats, six kobolds and three ogres the target for a key is met: nine in ten are on the screen in 28 ms, with the effects off and
+      on, where 33 is asked (the middle 25 and 19), at a load under 6. At a load of 13 it was not met, with 42 ms. What the two cost is
+      their pictures, sent to the card anew in each frame: the page's work in a frame is 7.4 ms in the middle with the effects on, and 3.0 off

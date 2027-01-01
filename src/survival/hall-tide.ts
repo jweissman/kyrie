@@ -1,7 +1,7 @@
 import { HallClock } from './hall-clock';
 import type { HallDraws } from './hall-draws';
 import { HallSpace } from './hall-space';
-import type { Ground, Hall, Place } from './hall-types';
+import type { Body, FoeKind, Ground, Hall, Place } from './hall-types';
 
 // How they come (OR-14055): a few at first, and a few more in each ten seconds than in the last, one by one, from just
 // out of sight of whoever plays, or by the doors of a hall that has its own.
@@ -9,8 +9,11 @@ export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
   private static readonly first = 5;
-  private static readonly more = { at: 10, by: 0.6, faster: 0.02 } as const;
+  private static readonly more = { at: 8, by: 0.4, faster: 0.01 } as const;
   static readonly most = 240;
+  // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
+  private static readonly besides = { slinger: { from: 25, every: 12, most: 6 },
+    ogre: { from: 50, every: 40, most: 3 } } as const;
   // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
   // and how many places are tried for it.
   private static readonly past = 1.5;
@@ -61,16 +64,23 @@ export class HallTide {
   }
   // Whoever goes about and has met none for a while meets one: whichever is furthest off comes from just out of sight,
   // on the side they go to. Whoever stands, or only keeps their distance, has somebody near them as it is.
-  meets(tick: number, foes: readonly { at: Place; round: number; slow?: number }[], from: Place, sees: Place): void {
+  meets(tick: number, foes: readonly Pick<Body, 'at' | 'round' | 'slow' | 'kind'>[], from: Place, sees: Place): void {
     const { was = from } = this, ahead: Place = [from[0] - was[0], from[1] - was[1]];
     this.was = from;
     this.alone = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees)) ? 0
       : this.alone + 1;
-    const free = foes.filter(foe => foe.slow !== 0);
+    const free = foes.filter(foe => foe.slow !== 0 && foe.kind !== 'ogre');
     if (!this.hall.indoors || !free.length || this.alone < HallTide.quiet) { return; }
     const last = free.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
     const at = this.beyond(from, sees, { n: tick, round: last.round, ahead });
     if (at) { [last.at, this.alone] = [at, 0]; }
+  }
+  // Who else comes at a tick, besides the rats, with so many of each kind here: kobolds and the dead ogres, each from a
+  // time on, one by one, and no more than a few at once.
+  others(tick: number, here: (kind: FoeKind) => number): FoeKind[] {
+    return Object.entries(HallTide.besides).filter(([kind, { from, every, most }]) => tick >= from * HallClock.ticks
+      && (tick - from * HallClock.ticks) % (every * HallClock.ticks) === 0 && here(kind as FoeKind) < most)
+      .map(([kind]) => kind as FoeKind);
   }
   private static hidden([x, y]: Place, from: Place, [wide, tall]: Place, past = 0): boolean {
     return Math.abs(x - from[0]) > wide + past || Math.abs(y - from[1]) > tall + past;
