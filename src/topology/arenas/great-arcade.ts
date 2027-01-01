@@ -27,7 +27,7 @@ export class GreatArcade {
     this.ground(d); this.stands(d); this.found(d); this.planted(d); this.lights(d);
     d.way('west_stair', ['arcade', 'west_tower'], box(23, 88, 3.5, 2)).way('east_stair', ['arcade', 'east_tower'],
       box(37.5, 88, 3.5, 2));
-    const part = d.done({ kind: 'great-arcade', name: 'The long arcade', start: [mid, 4],
+    const part = d.done({ kind: 'great-arcade', of: 'hall-of-the-tree', name: 'The long arcade', start: [mid, 4],
       asks: 'One long line with a pillar every few steps: whoever holds the middle of the road is seen from both ends.' },
     { theme: 'dusk', land: 'under', wall: 1.9, thick: 0.6, views: [{ at: [mid, 92], wide: 8 }] });
     return { part, at: [x - mid, y + 2], ways: [{ id: 'great_arch', name: 'the great arch', a: room, b: 'arcade',
@@ -130,7 +130,8 @@ export class GreatArcade {
   }
   private static lights(d: ArenaDraft): void {
     const { mid, rows, round: { at } } = this;
-    d.gate([mid, 92], 1, { wide: 8 });
+    d.gate([mid, 92], 1, { wide: 8, id: 'great_gate' });
+    d.gate([11.5, 86.5], 2, { wide: 2, room: 'west_tower', id: 'porters_way' });
     for (const y of rows.flatMap(row => [row[0]!, row[2]!, row[4]!])) {
       for (const x of [mid - 6, mid + 5]) { d.thing('brazier', [x, y - 0.5]); }
     }

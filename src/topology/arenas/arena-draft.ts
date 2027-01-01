@@ -178,13 +178,12 @@ export class ArenaDraft {
     return this;
   }
   // A way in for foes, through the wall at a point of it, on that side of the room: they stand just within it.
-  gate([x, y]: Point, side: Side, { wide = 3, room = this.rooms[0]!.id, deep = 2 }: { wide?: number; room?: string;
-    deep?: number } = {}): this {
+  gate([x, y]: Point, side: Side, { wide = 3, room = this.rooms[0]!.id, deep = 2, id = `gate_${this.spawns.length + 1}` }:
+  { wide?: number; room?: string; deep?: number; id?: string } = {}): this {
     const [dx, dy] = ArenaDraft.toward[side], half = wide / 2;
     const [l, r] = [Math.min(-dx, dx * deep), Math.max(-dx, dx * deep)];
     const [t, b] = [Math.min(-dy, dy * deep), Math.max(-dy, dy * deep)];
     const box = dx ? ArenaDraft.box(x + l, y - half, r - l, wide) : ArenaDraft.box(x - half, y + t, wide, b - t);
-    const id = `gate_${this.spawns.length + 1}`;
     this.ways.push({ id, name: 'a way in', a: room, kind: 'passage', mouth: [box], dark: true });
     this.spawns.push({ id, at: [x - dx * 1.5, y - dy * 1.5], facing: (side + 2) % 4 as Side,
       through: dx ? [Math.min(x, x + dx * deep), y - half, deep, wide]
@@ -215,11 +214,12 @@ export class ArenaDraft {
     const [dx, dy] = ArenaDraft.toward[own.facing], w = dx ? 1 : 3, h = dx ? 3 : 1;
     return { ...own, at: [x, y], through: through ?? [x - dx * 1.6 - w / 2, y - dy * 1.6 - h / 2, w, h], to };
   }
-  done({ kind, name, asks, start, stops }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start' | 'stops'>,
+  // of: the arena whose ways its own are told among, where it is a part of another.
+  done({ kind, name, asks, start, stops, of = kind }: Pick<Arena, 'kind' | 'name' | 'asks' | 'start' | 'stops'> & { of?: string },
     { made = 'built', ...look }: Look): Arena {
     const rooms = this.rooms.map((r): StructureRoom =>
       ({ ...r, ...this.piers.has(r.id) && { piers: this.piers.get(r.id)! } }));
-    const { key, size, marks, fixtures } = this, spawns = this.spawns.map(s => this.led(kind, s));
+    const { key, size, marks, fixtures } = this, spawns = this.spawns.map(s => this.led(of, s));
     // What leads nowhere has its gate down.
     const barred = new Set(spawns.filter(s => s.shut).map(s => s.id));
     const ways = this.ways.map((w): StructureWay => barred.has(w.id)
