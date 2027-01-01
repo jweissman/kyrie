@@ -16,11 +16,11 @@ export class ToastWords {
   static does(who: string, verb: string): string {
     return `${who} ${who === this.you ? verb : /[^aeiou]y$|(s|sh|ch)$/.test(verb) ? `${verb}es` : `${verb}s`}`;
   }
-  // A purse of this order is a prince's, and is not counted: half the world's own (src/world/wealth.ts, which this may not
-  // import; test/features/world/the-purse-by-standing holds the two together).
+  // A purse of this order is a prince's, and is not counted: half the world's own (src/world/wealth.ts, which this may
+  // not import; test/features/world/the-purse-by-standing holds the two together).
   static readonly uncounted = 500_000;
-  // A sum of coin or of goods got (come: how), or gone: "You find 10 coin (24 now)", "You pay 3 coin (7 left)"; and of a
-  // purse that is not counted, nothing of what is left of it (a blind play, 1 January: "999994 left").
+  // A sum of coin or of goods got (come: how), or gone: "You find 10 coin (24 now)", "You pay 3 coin (7 left)"; and of
+  // a purse that is not counted, nothing of what is left of it (a blind play, 1 January: "999994 left").
   static sum({ n, left }: { n: number; left: number }, name: string, verb: Coming | Away): string {
     return `You ${verb} ${Math.abs(n)} ${name}${this.after(left, n > 0 ? 'now' : 'left')}`;
   }
