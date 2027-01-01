@@ -47,3 +47,9 @@ And then, what was wrong with its heights:
 > I guess more generally -- the higher z-levels don't feel like a designed _layer_ but just a vertical extension, there's no interesting structure just repeating black windows without balconies or walkways etc. The idea was to _construct_ the vertical space using layers not just draw big vertical planes and call them tall buildings
 
 Ruled on in DR-723, which names the row.
+
+And of two films of one townsperson, walking and at work (a jar, a cart, two people in a crane's wheel, a clerk):
+
+> The short films of people look "alright" -- hamster wheel for kids is fun but visually broken/jerky; there's some geometry problems with held objects but we can work through that over time. The walking definitely looks stronger in any case
+
+Taken up under DR-720 and DR-721: the wheel is shown only on its crane, and hands meet what they hold.
