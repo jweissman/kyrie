@@ -84,7 +84,7 @@ export class HallLessons {
     tree: { name: 'Tree', says: 'Stand still: you strike harder, and take less.' },
     moon: { name: 'Moon', says: 'Never stop: you quicken, and blows miss.' },
     sword: { name: 'Sword', says: 'Stay among them: you cast ever faster.' },
-    eye: { name: 'Eye', says: 'Take no harm: your spells strike far harder.' },
+    eye: { name: 'Eye', says: 'Go unharmed: strike harder, and foresee a blow.' },
   };
   private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };

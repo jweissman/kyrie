@@ -59,7 +59,7 @@ export class HallWeaver {
     if (this.likes !== 'near' && this.likes !== 'whole') { return 0; }
     const far = this.likes === 'near' ? 2.6 : 1.4;
     const many = foes.filter(({ at: [a, b], round }) => Math.hypot(a - x, b - y) - round < far).length;
-    return this.likes === 'near' ? -0.3 * Math.min(5, many) : 0.4 * many;
+    return this.likes === 'near' ? -0.3 * Math.min(5, many) : 0.25 * many;
   }
   // How many would be at one there by then, each coming on a little.
   private near({ foes }: HallFight, [x, y]: Place, later: number): number {

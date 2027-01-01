@@ -53,7 +53,8 @@ export class HallFilm {
     aura: { goes: 1.2, foes: [...this.sides, ...this.crowds], across: 15, lasts: 3.6 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
     // A virtue is seen at what it rewards, until it is full and has been so for a moment.
-    still: { goes: 0, foes: this.sides, slow: 0.5, lasts: 3.6 }, goes: { goes: 5, foes: this.behind, across: 12, lasts: 6.6 },
+    still: { goes: 0, foes: this.sides, slow: 0.5, lasts: 3.6 }, goes: { goes: 5, foes: this.behind, across: 12,
+      lasts: 6.6 },
     near: { goes: 0, foes: [...this.near, ...this.sides, ...this.behind], across: 8, lasts: 4.6 },
     whole: { goes: 1, foes: this.crowds, slow: 0.25, across: 17, lasts: 5.4 },
   };

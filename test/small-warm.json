@@ -1667,6 +1667,7 @@
     "test/small/shield.test.ts": 29,
     "test/small/globe.test.ts": 30,
     "test/small/hung.test.ts": 25,
-    "test/small/masteries.test.ts": 1
+    "test/small/masteries.test.ts": 1,
+    "test/small/virtues.test.ts": 2
   }
 }

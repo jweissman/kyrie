@@ -719,7 +719,7 @@
   "script-kyr.adventures/wrongboat": {"direction":"min","value":831},
   "script-kyr.goings-on/factors": {"direction":"min","value":350},
   "sheet-census.dead": {"direction":"min","value":1},
-  "sheet-census.hidden": {"direction":"min","value":33},
+  "sheet-census.hidden": {"direction":"min","value":30},
   "sheet-census.unread": {"direction":"min","value":13},
   "small.whole": {"direction":"min","value":510},
   "sound.jingles": {"direction":"min","value":93},

@@ -512,7 +512,7 @@
           "guided_hand", "lent_vitality", "free_movement", "venom_ward", "holy_might",
           "fogged",
           "misted",
-          "unremarked"
+          "unremarked", "veil_rising", "veiled"
         ],
         "worn_silenced": [
           "silence"
@@ -777,7 +777,7 @@
           "second_sight",
           "mind_reading",
           "lettered",
-          "true_strike_focus"
+          "true_strike_focus", "watching", "seeing_through"
         ],
         "spark": [
           "electrostatic_field",
@@ -798,7 +798,7 @@
           "luminous_blade",
           "blade_barrier",
           "swinging_hard",
-          "wildheart"
+          "wildheart", "drawn", "white_hot"
         ],
         "ward": [
           "acidproof",
@@ -860,7 +860,7 @@
           "ward_acid", "ward_cold", "ward_electric", "ward_sonic", "fire_resistant",
           "inertial_armored",
           "forewarned",
-          "fighting_warily"
+          "fighting_warily", "taking_root", "rooted"
         ]
       },
       "paths": {

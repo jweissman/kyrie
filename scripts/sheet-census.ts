@@ -125,7 +125,7 @@ export class SheetCensus {
     return this.bearings[id ?? ''] ?? /^$/;
   }
   private static readonly bearings: Record<string, RegExp> = {
-    'Combat rolls': /^mod:allRolls$/,
+    'Combat rolls': /^mod:allRolls$/, Blows: /^mod:extraAttacksPerTurn$/,
     Restrictions: /^mod:(noActions|noSpellcasting|noMissiles)$/,
     'Unsteady aim': /^mod:missChance$/, 'Missile cover': /^mod:rangedConcealment$/, Sight: /^mod:seeInvisible$/,
     'In the dark': /^mod:darkvision$/, 'A spell at them alone': /^mod:turnOnSave$/,

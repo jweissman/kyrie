@@ -24,8 +24,8 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 //   bun scripts/survival/hall-builds.ts [runs] [seconds] [builds|virtues]  how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
-// lines say which do. Of the virtues, all else alike, they say how a hand does with the one that it plays to and how with
-// each of the others (OR-14370).
+// lines say which do. Of the virtues, all else alike, they say how a hand does with the one that it plays to and how
+// with each of the others (OR-14370).
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
     fire: { spells: ['burning_hands', 'flaming_sphere', 'fireball'], plays: 'minds', weak: 'archer', primary: 'burning_hands',
@@ -118,9 +118,8 @@ export class HallBuilds {
   }
   // How a hand does with the virtue that it plays to, and with each of the others.
   private static leant(all: readonly Went[]): string[] {
-    const fell = (build: string, whose: string): number => this.middle(this.some(all, build, whose), 'fell');
     return this.names.flatMap(own => this.names.filter(other => other !== own).map(other => {
-      const [with_, without] = [fell(own, own), fell(other, own)];
+      const [with_, without] = [own, other].map(b => this.middle(this.some(all, b, own), 'fell')) as [number, number];
       return `the hand of ${own} fells ${with_} with it and ${without} with ${other}: ${
         without < with_ ? 'better' : 'NOT better'} with its own`;
     }));

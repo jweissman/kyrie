@@ -3297,6 +3297,7 @@
     "test/loose-body.test.ts": 300,
     "test/blow-felt.test.ts": 100,
     "test/hall-jars.test.ts": 900,
+    "test/hall-virtues.test.ts": 1500,
     "test/hall-slope.test.ts": 700,
     "test/hall-levels.test.ts": 2500,
     "test/hall-slope-runs.test.ts": 95000,

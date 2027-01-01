@@ -10,10 +10,10 @@ import { HallWeaver, type Likes } from './hall-weaver';
 
 export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds' | 'weaves' | 'plants' | 'mingles' | 'shies';
 // A simple hand that plays a run with no page (OR-14055): one that stands where it began, one that runs in a circle
-// whatever comes, one that weaves through them on that same round, and three like it that would rather stand, be among them, or take no
-// harm, one that keeps its distance and goes for what has
-// fallen when it safely can, and one that shuns them and goes for nothing. None is clever: it looks five times in a
-// second, and lets its signature go when many are near.
+// whatever comes, one that weaves through them on that same round, and three like it that would rather stand, be among
+// them, or take no harm, one that keeps its distance and goes for what has fallen when it safely can, and one that
+// shuns them and goes for nothing. None is clever: it looks five times in a second, and lets its signature go when many
+// are near.
 export class HallHand {
   private static readonly looks = HallClock.ticks / 5;
   private static readonly ways = 16;
@@ -46,7 +46,8 @@ export class HallHand {
       else if (tick % HallHand.looks === 0) { this.aim = this.away(); }
       const by = pace / HallClock.ticks;
       const { aim, at: [x, y] } = this;
-      if (aim !== undefined) { this.at = this.ground.stood([x + Math.cos(aim) * by, y + Math.sin(aim) * by], player.round); }
+      if (aim !== undefined) { this.at = this.ground.stood([x + Math.cos(aim) * by, y + Math.sin(aim) * by],
+        player.round); }
     }
     return { at: this.at, hand: this.signs(tick) };
   }
