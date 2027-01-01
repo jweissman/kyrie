@@ -15,8 +15,8 @@ export class LightHeld {
   // Of somebody whose weight comes after them, it is where that has the hand, as they stop, turn about and lean.
   static by({ facing, gone, pace, swing, lies, borne }: Pick<Body, 'facing' | 'gone' | 'pace' | 'swing' | 'lies'
     | 'borne'>): { off: [number, number]; up: number } {
-    if (!borne?.isDrawn || swing || lies) { return this.seen(this.at(gone, pace), facing); }
-    return this.seen(this.borne(borne), borne.facing, borne.leans);
+    if (!borne?.isDrawn || lies) { return this.seen(this.at(gone, pace), facing); }
+    return this.seen(swing ? this.at(borne.gone, borne.pace) : this.borne(borne), borne.facing, borne.leans);
   }
   private static seen([x, y, z]: V, facing: number, [east, south]: readonly [number, number] = [0, 0]):
     { off: [number, number]; up: number } {
