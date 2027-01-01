@@ -91,7 +91,9 @@ export class KingsLibrary {
     d.thing('table', [x - 2, y - 1], { ...there, size: [4, 2] });
     for (const off of [-2.5, 2]) { d.thing('candles', [x + off, y + 1.2], there); }
     d.thing('tomb', [x + 4.5, y + 2], { ...there, size: [2, 1] }).thing('lectern', [x - 6.5, y - 1.5], there);
-    for (const off of [-5.5, -3.5, -1.5]) { d.thing('scrollrack', [x + off, y - 4.3 - off * 0.14], there); }
+    for (const off of [-6, -3, 0]) { d.thing('scrollrack', [x + off, y - 4.3 - off * 0.14], there); }
+    // Lights stood among them, to read a label by; the rest of the room has only the table's.
+    for (const off of [-4.5, -1.5]) { d.thing('lantern', [x + off, y - 4.3 - off * 0.14], there); }
     d.thing('urn', [x + 6, y - 2.6], there);
   }
 }
