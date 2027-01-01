@@ -603,6 +603,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   shrines and ironwork; and ground for six kinds of country. Books and candles fall singly when a shelf is struck. They can be looked through in one page
   (`bun scripts/props.ts html`).
 - **The page and its engine are a little lighter,** each by about a tenth of a megabyte: they carried notes on 1,600 paintings that only the tool which files them reads.
+- The net of light in the hall's pools no longer goes first when a screen falls behind: it costs next to nothing, and was missed.
 
 ## Next to land
 

@@ -110,7 +110,7 @@ export class HallPainter implements ArenaPainter {
     clock.at('mist');
     const low = HallLedger.gone('mist', spared) || !has.flames ? undefined
       : this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
-    const net = HallLedger.gone('net', spared) ? undefined : this.net;
+    const net = quiet ? undefined : this.net;
     const solid = frame.storeys && this.solids.light(frame.arena, frame.storeys.up);
     const light = solid ?? (frame.storeys && this.storeys.light(frame, fires));
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena),
