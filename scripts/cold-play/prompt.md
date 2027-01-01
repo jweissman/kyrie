@@ -5,8 +5,8 @@ Play as this kind of player, a disposition you start from and are free to depart
 If you are blocked or stop early, say where and why. Never make moves only to reach a count.
 
 You are a blind player: do NOT read any source code, data files, documents, tests, or git history anywhere on this machine. The only things you may use are these, in {DIR}/:
-- `python3 {DIR}/show.py {DIR}/out.jsonl` shows every turn so far (add `full` after it to include routine rows it hides). Start with it to see turn 0.
-- `{DIR}/send.sh '<one JSON line>'` sends one move and prints what came of it (add a second argument `full` to see every row). A move is one of: `{"act":"<id>"}` with an id from the offered rows (lines starting P are what the game leads with, R the rest), `{"look":true}` to look about, `{"follow":"<aim id>"}` to follow one of your aims, `{"key":"Escape"}` where the page says a key does something. One move per call; never run two at once.
+- `python3 {DIR}/show.py {DIR}/out.jsonl` shows every turn so far. Start with it to see turn 0.
+- `{DIR}/send.sh <number>` takes the row of that number on the page as it stands, and prints what came of it. The numbered rows are the page's own, and some of them turn to others (More ways…, Something else…, Back). `{DIR}/send.sh more` lists, by number, whatever else the page has behind those rows and its marks, without making a move; you may take any of them by its number too. An aim with a letter and a number is followed by it: `{DIR}/send.sh a1`. Besides these, `{DIR}/send.sh '{"look":true}'` looks about, and `{DIR}/send.sh '{"key":"Escape"}'` presses a key where the page says one does something. One move per call; never run two at once. The numbers are this tool's and not the game's: say a row by its words in your log.
 The game is already running; do not start or stop anything else.
 
 Keep a log as you play in {DIR}/log.md: one line or two per move: what you saw, what you chose and why, and anything that confused you, quoting the game's words. You score nothing: a judge reads your log and report afterwards (the reference loop's rubric, version 2). When you stop, write {DIR}/report.md in this shape:

@@ -33,12 +33,12 @@ export class AimMet {
     if (next && mine && AimSaid.title(mine) === AimSaid.title(next)) { return {}; }
     // In a clause or two: the whole of it is the Book's, and the party's aside's.
     const on = next && AimSaid.told(FictionalTime.prose(next));
-    if (ended === 'met') { return { met: on ? { on } : {} }; }
     // One that ended by nothing the record can name, and none followed after it, is said to be over all the same: the
     // page had dropped it without a word (OR-13015).
     const over = !kept && !ended && !on && after.running !== false;
     // Which it was is said with it: "Your aim is over." had left the player to remember it.
     const which = mine ? AimSaid.title(FictionalTime.prose(mine)) : '';
+    if (ended === 'met') { return { met: on ? { on, ...which ? { which } : {} } : {} }; }
     return { ...ended === 'lapsed' ? { past: which } : {}, ...ended === 'put-off' ? { waits: which } : {}, ...on ? { turned: { on } } : {}, ...over ? { over: which } : {} };
   }
   // What a word with somebody gave the company to do, another aim followed or none: said to be an aim, for its own
@@ -52,8 +52,10 @@ export class AimMet {
   // One that a story put another in place of is not said to be met, and what is followed now is said all the same: a
   // ladder found behind the wheel had turned "the cut wall goes up to the sky" into a spider to be got past, and the
   // page went on with another aim and no word of it (OR-11664).
-  // Met and led on in one sentence where the next bids something done ("Your aim is met: now bring the crown up out of
-  // the barrow."): the two had been two sentences that each began "Your aim", on eighteen pages of four first hours.
+  // Met and led on, where the next bids something done, with the one that was met named ("Your aim to hang the lamp
+  // over Randal's door is met. Now look for your sister Edith in the founder's vault."). The two had been two sentences
+  // that each began "Your aim", on eighteen pages of four first hours; and then one ("Your aim is met: now look for
+  // your sister Edith …"), which the wanderer of batch 67's plays and the judge read as Edith found (OR-14218).
   // One that lapsed is said to have, before what is followed now: the chance is gone, and nothing was won. One put off
   // waits for what is followed now: the wall the crypt goes on by had been "past doing" for the silver taken up beside
   // it, and stood among the company's aims thirty pages on (returner-v3-3, P49 and P82; OR-13478).
@@ -63,6 +65,7 @@ export class AimMet {
   private static named(aim: string): string {
     return !aim ? '.' : `: ${AimSaid.doing(aim) ? this.led(aim) : aim}.`;
   }
+  private static which(aim = ''): string { return AimSaid.doing(aim) ? `to ${this.led(aim)} ` : ''; }
   private static led(aim: string): string { return `${aim.charAt(0).toLowerCase()}${aim.slice(1)}`; }
   private static followed({ met, turned, past, waits, over }: Pick<ActionFeedback, Followed>):
     ExchangeLine[] {
@@ -72,7 +75,8 @@ export class AimMet {
       : waits !== undefined ? `Your aim waits${this.named(waits)}` : undefined;
     if (gone) { return [{ text: `${gone}${now ? ` Your aim now: ${now}` : ''}`, kind: 'change' }]; }
     const text = !now ? met && 'Your aim is met.' : !met ? `Your aim now: ${now}`
-      : AimSaid.doing(now) ? `Your aim is met: now ${this.led(now)}` : `Your aim is met. Your aim now: ${now}`;
+      : AimSaid.doing(now) ? `Your aim ${this.which(met.which)}is met. Now ${this.led(now)}`
+        : `Your aim is met. Your aim now: ${now}`;
     return text ? [{ text, kind: 'change' }] : [];
   }
 }

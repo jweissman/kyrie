@@ -1637,6 +1637,7 @@
     "test/small/tiny-fewer-pages.test.ts": 100,
     "test/small/review-delta.test.ts": 46,
     "test/small/fight-opens-on-what-was-learnt.test.ts": 137,
-    "test/small/rope-is-no-stealth.test.ts": 244
+    "test/small/rope-is-no-stealth.test.ts": 244,
+    "test/small/cold-rows-by-number.test.ts": 66
   }
 }

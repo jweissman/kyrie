@@ -78,7 +78,7 @@ describe('World › Gold past the errand', () => {
     expect(breaches).toEqual([]);
     expect(f.screen.place.id).toMatch(/_crypt_vault$/);
     expect(followed(f)).toBe('origin__after_her');
-    expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toContain('Your aim is met: now ');
+    expect((f.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toMatch(/Your aim to [^.]+ is met\. Now /);
     // Her next torch was lit before the prize was taken up (OR-12255), so that nothing but the way on is asked for: one
     // row is gold. The search had ended in the dark, a light its first step, until 29 December.
     expect(GoldFollower.rows(f).filter(r => r.tone === 'gold')).toHaveLength(1);

@@ -39,7 +39,8 @@ describe('an aim met', () => {
   it('is said to be met, with the aim it opened, which is followed, its way gold', async () => {
     const t = await taken();
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__bring');
-    expect(told(t)).toEqual(['Your aim is met: now bring the heart of the vein up out of the workings.']);
+    expect(told(t)).toEqual(['Your aim to search the head of the shaft for any sign of her is met. '
+      + 'Now bring the heart of the vein up out of the workings.']);
     expect(t.gold.map(a => a.command)).toEqual(['go(t__rungs,t__foot)']);
   });
   // By its first clause (the first hours' census, 25 December): the crown's aim had said the barrow, the beeches and
@@ -66,7 +67,8 @@ describe('an aim met', () => {
     const said = (next: { id: string; text: string }) => AimMet.of({ followed: 'cart', objectives: [cart] } as never,
       { followed: next.id, objectives: [next] } as never, () => [{ consequences: [{ kind: 'aim', aim: 'cart',
         ended: 'met', by: 'came', handled: 'covered', witness: 'cart' }] }] as never);
-    expect([said(penny), said({ ...penny, text: 'Ask the priest.' })]).toEqual([{}, { met: { on: 'Ask the priest.' } }]);
+    expect([said(penny), said({ ...penny, text: 'Ask the priest.' })]).toEqual([{}, { met: { on: 'Ask the priest.',
+      which: 'Lay the carter to rest' } }]);
   });
   // An aim whose first clause says how things stand is told with what it bids the player do (OR-11695: "Your aim now:
   // The Lull opens one day in seven.", and no word of the inn).
@@ -107,7 +109,7 @@ describe('an aim met', () => {
       if (row) { await t.perform(row.choice.id); }
     }
     expect(Undertakings.followed(t.campaign)?.id).toBe('t__go');
-    expect(told(t)).toEqual(['Your aim is met: now go up to the fallen stones.',
+    expect(told(t)).toEqual(['Your aim to ask Finnan about the woods is met. Now go up to the fallen stones.',
       'An aim to take up: Fetch herbs for Finnan.']);
   });
   it('is said to be met alone where it opened none, and no other is followed for the player', async () => {
@@ -168,11 +170,11 @@ describe('an aim met', () => {
   it('is said to be met by what is found out where it led, and lapses where the same is learned elsewhere', async () => {
     const read = async (toward: string): Promise<unknown[]> => {
       const t = await taken(shaft.replace('not carries(party, pin) toward top', `not knows(party, story) toward ${toward}`));
-      return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t).map(l => l.slice(0, 15))];
+      return [(t.campaign.history.at(-1)!.consequences ?? []).filter(c => c.kind === 'aim'), told(t).map(l => / is met\./.test(l) ? 'met' : l.slice(0, 15))];
     };
     const met = [{ kind: 'aim', aim: 't__gone', ended: 'met', by: 't__story', handled: 'covered', witness: 'note:t__story' }];
-    expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['Your aim is met']],
-      [met, ['Your aim is met']], [[], ['Your aim now: B']]]);
+    expect([await read('top'), await read('pin'), await read('lane')]).toEqual([[met, ['met']],
+      [met, ['met']], [[], ['Your aim now: B']]]);
   });
   // Another put in its place by the story, and nothing seen through: what is followed now is said all the same
   // (OR-11664; the watched reading of 25 December: a ladder found behind a wheel, the aim another with no word of it).

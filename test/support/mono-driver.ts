@@ -352,9 +352,9 @@ export class MonoDriver {
     // A row the menu draws that is not among the choices as listed (a find led with, drawn as its own act: OR-1850) is
     // touched where it is drawn. So is every row of a fight's hand, whatever it does: at a fight's threshold the keys
     // light no choice, and Flee, drawn there, had been given up for the automation below (OR-14104).
-    // So is a row that turns a lens (More…, Leave it for now): sought as an act, the lens had been put away and opened
-    // again at its first page, and More… seemed to do nothing (OR-14178).
-    const own = !!state.combat || id.startsWith('lens:');
+    // So is a row that turns a lens, or a page of the place's question (More…, Leave it for now): sought as an act, the
+    // lens had been put away and opened again at its first page, and More… seemed to do nothing (OR-14178).
+    const own = !!state.combat || /^(lens|place|talk|trade):/.test(id);
     const drawn = `.intentions ${own ? '' : '[data-action="choice"]'}[data-choice="${id}"] >> visible=true >> nth=0`;
     if ((!on || own) && await this.page.locator(drawn).count()) { return this.touched(drawn, id); }
     // On another page of the place's question, or behind a row of one that asks (OR-14061).

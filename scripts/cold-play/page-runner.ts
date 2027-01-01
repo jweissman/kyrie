@@ -22,6 +22,8 @@ interface Shown { rows: Row[]; away?: Row; threshold: boolean }
 type Offered = Pick<MonoInspection, 'choices' | 'glance' | 'asked' | 'elsewhere'>;
 export class PageRunner {
   turn = 0;
+  // Each row last offered by its words, which the next turn says were pressed.
+  private offered = new Map<string, string>();
   constructor(readonly page: Page, readonly d: MonoDriver) {}
   // What the page shows now: its words as drawn, the four it leads with and the rest.
   async said(): Promise<Record<string, unknown>> {
@@ -32,6 +34,7 @@ export class PageRunner {
       (document.querySelector<HTMLElement>('.stage') ?? document.body).innerText);
     const lines = PageRunner.lines(text);
     const offer = PageRunner.offer(s, await this.shown());
+    this.offered = new Map([...offer.rest, ...offer.primary].map(r => [r.id, r.label]));
     return { turn: this.turn, moment: s.mode, at: s.place?.name ?? s.place?.id, scene: { lines },
       offer,
       ...s.combat ? { fight: { yours: s.combat.ours, foes: s.combat.foes, outcome: s.combat.outcome } } : {},
@@ -91,12 +94,13 @@ export class PageRunner {
     return { rows: await this.drawn(), away: await this.away(),
       threshold: !!await this.page.locator('.fight.threshold').count() };
   }
-  // The rows the page's menu draws and shows, whatever each does (in a fight the hand's own too: the blow, the moves
-  // named, the way out beside it, Engage and each kind of move turned to; OR-1971, OR-14104), but the turning of its
-  // pages and a talk's trade, said among the rest.
+  // The rows the page's menu draws and shows, whatever each does: in a fight the hand's own too (the blow, the moves
+  // named, the way out beside it, Engage and each kind of move turned to; OR-1971, OR-14104), and those that turn its
+  // pages (More ways…, Something else…, a talk's trade). They had been said among the rest, so that what was behind
+  // them was listed flat beside the four, and the page's own fold was never met (OR-14220).
   private async drawn(): Promise<Row[]> {
     return PageRunner.named(await this.page.locator('.intentions [data-choice]').evaluateAll(ns => ns
-      .filter(n => (n as HTMLElement).checkVisibility() && !/^(place|talk|trade):/.test(n.getAttribute('data-choice')!))
+      .filter(n => (n as HTMLElement).checkVisibility())
       .map(n => ({ id: n.getAttribute('data-choice')!, aria: n.getAttribute('aria-label') ?? '',
         label: (n.querySelector('.row-label')?.textContent ?? (n as HTMLElement).innerText).trim() }))));
   }
@@ -122,7 +126,7 @@ export class PageRunner {
     // A key pressed, as the page says one is a way (Escape, back).
     if (m.key) { await this.d.key(m.key); this.turn++; return this.said(); }
     // An aim followed is its row on the page (follow:<aim>), taken as any row is.
-    const act = m.follow ? `follow:${m.follow}` : m.act;
+    const act = m.follow ? `follow:${m.follow}` : m.act, did = this.offered.get(act ?? '');
     // How it was done (MonoDriver.act): by the page's controls, the map's, or, where the driver found no control a
     // player has, the page's automation, said so that the gap is counted (GR-24).
     let by: string | undefined;
@@ -131,7 +135,7 @@ export class PageRunner {
       else if (act) { await this.refuse(act); by = act === 'fight:auto' ? void await this.d.key('t') : await this.d.act(act); }
     } catch (e) { return { turn: this.turn, error: String(e).split('\n')[0]!.slice(0, 600) }; }
     this.turn++;
-    return { ...await this.said(), ...by && by !== 'page' ? { by } : {} };
+    return { ...await this.said(), ...did ? { did } : {}, ...by && by !== 'page' ? { by } : {} };
   }
   // Whether what is asked for is the mark in the corner, where the page has one. Looked at again, a page with none had
   // been pressed there all the same, nothing asked for being the same as nothing drawn (the plays of batch 58).

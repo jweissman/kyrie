@@ -22,7 +22,7 @@ it('tells the water at the door by the springs alone', () => {
   expect(doors.filter(d => /\bruns? out\b/.test(d))).toEqual([]);
   expect(JSON.stringify(waterworks).split('Water runs out from under the sill')).toHaveLength(2);
 });
-// An aim's first clause says it whole: "Your aim is met: now bring Sable" (OR-12455).
+// An aim's first clause says it whole: "Your aim is met: now bring Sable", as it then was (OR-12455).
 it('takes word to somebody, by the aim\'s first clause', () => {
   const said = /Objective \{w\}_word .*"([^"]+)"\./.exec(readFileSync('data/generation/works/renewal.kyrt', 'utf8'))![1]!
     .replace('{{w}}', 'Palelake').replace('{{hearer}}', 'Sable, innkeeper at Glenwatch');
