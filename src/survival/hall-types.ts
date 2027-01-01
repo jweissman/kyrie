@@ -21,13 +21,14 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // both, where that is less than most have (HallSpace.blow). slow: how much of its pace is left it, from 0, where
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
-// come after whoever plays. heads: where one goes that would cut them off (HallHunts).
+// come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips: how much of its
+// pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds).
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
   | 'adept';
 export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
-  to?: Place | 'stays'; heads?: Place }
+  to?: Place | 'stays'; heads?: Place; cold?: number | undefined; slips?: number | undefined }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 // through: to how many more each goes on, past the first it meets. back: how many squares whoever it meets is thrown.
@@ -50,7 +51,9 @@ export interface Rolling { id: number; at: Place }
 export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place; faces?: number }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
-  | 'invulnerability' | 'protection_from_arrows';
+  | 'invulnerability' | 'protection_from_arrows'
+  | 'ray_of_frost' | 'scorching_ray' | 'lightning_bolt' | 'cone_of_cold' | 'ice_storm' | 'grease' | 'gust_of_wind'
+  | 'acid_arrow' | 'shatter';
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
 // stands there, for good, or alone where none does; or, past the books' last level, one of these masteries.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
@@ -84,12 +87,16 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // shared: a blow has told on another too, who is not whoever
 // plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
 // flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
-// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down. harms:
-// a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how
-// many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that brought
-// it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it has come
-// against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the jars stand
-// (HallJars), and one is broken, by what came so.
+// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down.
+// harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
+// wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
+// that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
+// has come against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the
+// jars stand (HallJars), and one is broken, by what came so.
+// casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
+// goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
+// and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
+// splits: one that was frozen has been broken.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -104,6 +111,11 @@ export type Happening =
   | { kind: 'ebbs' }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean; from?: Place }
+  | { kind: 'casts'; id: number; ability: SpellId; at: Place; way?: Place; line?: readonly Place[]; to?: string;
+    far: number; lasts: number }
+  | { kind: 'ceases'; id: number; ability: SpellId; burnt?: Place }
+  | { kind: 'chills'; who: string; deep: number }
+  | { kind: 'splits'; who: string; at: Place }
   | { kind: 'gathers'; ability: string; lasts: number }
   | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number }
   | { kind: 'bursts'; ball: number; at: Place; far: number }

@@ -1,14 +1,20 @@
 import { Charms, type Charmed, type SlotName } from '../rules/charms';
 import { HallArrows } from './hall-arrows';
+import { HallArrow } from './hall-arrow';
+import { HallBlast } from './hall-blast';
 import { HallDecoys } from './hall-decoys';
 import { HallDouble } from './hall-double';
 import { HallFireball } from './hall-fireball';
 import { HallFlames } from './hall-flames';
 import { HallGlobe } from './hall-globe';
+import { HallGrounds } from './hall-grounds';
 import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
+import { HallRays } from './hall-rays';
+import { HallShatter } from './hall-shatter';
 import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands } from './hall-standing';
+import { HallStroke } from './hall-stroke';
 import type { Body, Likeness, Place, Rolling, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
@@ -47,7 +53,13 @@ export class HallSlots {
   }
   private spell(id: SpellId): Stands {
     const { around } = this, family = HallLessons.family(id), cast = Charms.cast(family, this.held.grafts?.[id]);
+    if (HallRays.is(id)) { return new HallRays(id, around, cast); }
+    if (HallBlast.is(id)) { return new HallBlast(id, around, cast); }
+    if (HallGrounds.is(id)) { return new HallGrounds(id, around, cast); }
+    if (id === 'shatter') { return new HallShatter(id, around, cast); }
     switch (family) {
+      case 'ray': return new HallStroke(id, around, cast);
+      case 'missile': return new HallArrow(id, around, cast);
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast);
       case 'field': return new HallWeb(around);
