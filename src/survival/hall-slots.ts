@@ -82,7 +82,9 @@ export class HallSlots {
   private feeds(tick: number): void {
     const [images, decoys] = this.feed ?? [];
     if (!images || !decoys) { return; }
-    for (let n = images.lost(); n > 0; n--) { decoys.steps(tick); }
+    const caught = decoys.rings(images.many, tick);
+    for (const at of caught) { images.spends(); decoys.steps(tick, at); }
+    for (let n = images.lost() - caught.length; n > 0; n--) { decoys.steps(tick); }
     for (const at of decoys.homes()) { images.joins(tick); this.around.say({ kind: 'joins', who: images.ability, at }); }
   }
   // The signature has been let go, from a place.
@@ -105,11 +107,13 @@ export class HallSlots {
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }
   // And those who cast a missile at a time and nothing else.
-  get lesser(): readonly Place[] { return (this.feed?.[1].all ?? []).map(l => l.at); }
+  get lesser(): readonly Place[] { return this.feed ? this.feed[1].shown.map(l => l.at) : []; }
   get likenesses(): readonly Likeness[] {
-    return [...this.double.all, ...this.of(HallDecoys)?.all ?? []].map(({ id, as, at }) => ({ id, as, at }));
+    return [...this.double.all, ...this.of(HallDecoys)?.shown ?? []]
+      .map(({ id, as, at, faces }) => ({ id, as, at, ...faces !== undefined && { faces } }));
   }
-  get images(): number { return this.of(HallImages)?.many ?? 0; }
+  // Those that are close about whoever plays, and are not seen to stand by themselves.
+  get images(): number { return this.feed ? 0 : this.of(HallImages)?.many ?? 0; }
   get panes(): readonly number[] { return this.of(HallWard)?.shown ?? []; }
   get balls(): readonly Rolling[] { return (this.of(HallSphere)?.all ?? []).map(({ id, at }) => ({ id, at })); }
   get webs(): readonly Place[] { return this.of(HallWeb)?.all.map(w => w.at) ?? []; }

@@ -155,9 +155,12 @@ export class HallFight {
     this.told({ with: ability, way: HallSpace.way(from, on.at), back: back + more });
   }
   // A foe's own blow, as the rules have that, on whoever it is turned against.
-  private gives(by: Body, on: Body, { when, force, from = this.player.at }: Falls): void {
+  private gives(by: Body, on: Body, { when, force, from = this.player.at, back }: Falls): void {
     this.rules.falls(by.fighter, 'melee', on.fighter, { when, level: 1, force });
-    this.told({ with: 'given', way: HallSpace.way(from, on.at) });
+    const way = HallSpace.way(from, on.at);
+    this.told({ with: 'given', way, back });
+    // It throws them though it does no harm.
+    if (back && HallRules.up(on.fighter) && !this.thrown.has(on)) { this.thrown.throws(on, way, { squares: back }); }
   }
   private self(ability: string, when: string): void {
     const { player: { fighter }, level } = this;
