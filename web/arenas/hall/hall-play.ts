@@ -36,7 +36,7 @@ export class HallPlay {
   readonly learned = { walked: 0, fan: false };
   // The spells that are offered, those that were learned, and how the run ended, once it is over. While there is a
   // spell to choose, and when it is over, all stands still. had: the names of the things that were found; finds: what
-  // the last of them does, in words, and how long since it was.
+  // the last of them does, in words, or what has just been left, and how long since it was.
   offers?: readonly SpellId[];
   taken: SpellId[] = [];
   had: string[] = [];
@@ -158,6 +158,7 @@ export class HallPlay {
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
     if (r.kind === 'level' && r.spells.length) { this.offers = r.spells; }
     if (r.kind === 'finds') { this.had.push(r.name); }
+    if (r.kind === 'lies') { this.finds = { says: `On the floor: ${r.name}.`, since: 0 }; }
     if (r.kind === 'ends') { this.over = r; }
     if (r.kind === 'rules' && r.event.type === 'damage' && r.event.target === HallNames.you) {
       this.hurts.lost(r.event.amount, r.event.damageType === 'bleed');

@@ -1,3 +1,4 @@
+import { ItemCatalog } from '../item-catalog';
 import type { HallDraws } from './hall-draws';
 import { HallSpace } from './hall-space';
 import type { Ground, Happening, Place } from './hall-types';
@@ -22,7 +23,7 @@ export class HallThings {
   // How much has to fall before the first is left, a rat being one; and by how much more each time.
   private static readonly each = { first: 12, more: 30 } as const;
   // From how near one is picked up; and how far aside of whoever left it it lies.
-  private static readonly near = 0.9;
+  private static readonly near = 1.2;
   private static readonly aside = 0.8;
   lying: Lying[] = [];
   private many = 0;
@@ -39,7 +40,8 @@ export class HallThings {
     const id = ++this.many, of = this.which(id, has), turn = id * 2.39996, { aside } = HallThings;
     const lies = this.ground.stood([at[0] + Math.cos(turn) * aside, at[1] + Math.sin(turn) * aside], 0.3);
     this.lying.push({ id, of, at: lies });
-    this.say({ kind: 'lies', thing: id, of, at: lies });
+    const { name, value = 0 } = ItemCatalog.canon.get(of);
+    this.say({ kind: 'lies', thing: id, of, name, value, at: lies });
   }
   private which(id: number, has: (of: string) => boolean): string {
     const { boots, charms, all, great, after, drinks, potion } = HallThings;
