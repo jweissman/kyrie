@@ -99,7 +99,8 @@ export class HallRats {
     }
   }
   static readonly smites = 420;
-  private static readonly crouches = 300;
+  // For how long a rat is seen to gather itself.
+  static readonly crouches = 300;
   // For how long a wolf is at its spring, or its bite.
   static readonly bites = 520;
   private static readonly dire = 1.6;

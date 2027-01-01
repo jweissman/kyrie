@@ -153,6 +153,9 @@ export class HallRun {
     this.say({ kind: 'finds', thing: id, of, name, use: done });
     return true;
   }
+  // How near, and how many squares back, a level throws whoever stands about them, so that one who chose a spell in
+  // the thick of it has a moment to use it (OR-14330).
+  private static readonly clears = [2.5, 2.5] as const;
   // A level: what the books give for it.
   private rises(): void {
     this.got -= this.needs;
@@ -162,6 +165,7 @@ export class HallRun {
     this.storm.times = HallCast.missiles(this.level);
     this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
+    this.fight.flings(...HallRun.clears);
     const { lessons } = this.self;
     if (lessons.length) { this.offers = lessons; }
     this.say({ kind: 'level', level: this.level, spells: lessons });

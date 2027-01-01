@@ -136,7 +136,7 @@ describe('the other foes on the page', () => {
   test('a spark goes to the foe that gathers it, and lies where it is if that falls first', () => {
     const sparks = new HallLit(), had: string[] = [];
     const on = (at?: Place): void => {
-      sparks.on(100, [30, 30], { where: () => at, had: id => { had.push(id); } });
+      sparks.on(100, [30, 30], { where: () => at, had: id => { had.push(id); }, yours: () => undefined });
     };
     for (const spark of [1, 2]) {
       sparks.told({ kind: 'leaves', spark, at: [spark, 0] });

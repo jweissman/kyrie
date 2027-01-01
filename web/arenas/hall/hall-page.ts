@@ -158,7 +158,8 @@ export class HallPage {
     lens.scale = Math.abs(lens.scale / nearer - 1) < 0.002 ? nearer : lens.scale + (nearer - lens.scale) * part;
     lens.resting = lens.scale === nearer;
     const unit = lens.scale * lens.points;
-    const [aside, down] = HallFalls.shakes(this.play.rats.all, at, this.still);
+    const [shakes, pushes] = [HallFalls.shakes(this.play.rats.all, at, this.still), this.play.feel.pushes(this.still)];
+    const [aside, down] = [shakes[0] + pushes[0], shakes[1] + pushes[1]];
     lens.at = [Math.round(at[0] * unit + aside) / unit, Math.round(at[1] * unit + down) / unit];
     // What is seen, told only once the view is at rest, and not on every frame of its coming nearer.
     const [wide, tall] = this.page.size;

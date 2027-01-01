@@ -139,8 +139,8 @@ export class HallFight {
     const far = Math.hypot(a - x, b - y) || 1;
     return [(a - x) / far, (b - y) / far];
   }
-  // All who are so near to whoever plays are thrown back.
-  private flings(near: number, back: number): void {
+  // All who are so near to whoever plays are thrown back, by a level as by the signature.
+  flings(near: number, back: number): void {
     const { player: { at } } = this;
     for (const foe of this.foes) {
       if (HallSpace.far(at, foe.at) - foe.round < near) { HallCrowd.flings(foe, HallFight.way(at, foe.at), back); }

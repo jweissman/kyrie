@@ -51,6 +51,31 @@ export class ArenaRatFigure {
     }
     on.restore();
   }
+  // A light edge about its body, laid before it is drawn over, for one that is alive; and eyes that shine: each so
+  // much, from 0 to 1.
+  static edge(on: CanvasRenderingContext2D, [x, y]: Point, unit: number, { facing, shines }:
+  { facing: number; shines: number }): void {
+    if (!shines) { return; }
+    on.save();
+    on.translate(x, y);
+    on.scale(unit, unit);
+    const long = Math.hypot(Math.cos(facing), Math.sin(facing) * 0.72), more = 0.022 + 0.022 * shines;
+    const lean = Math.atan2(Math.sin(facing) * 0.72, Math.cos(facing)), ink = shines < 1 ? '#bfa98c' : '#ffe9c2';
+    this.round(on, ink, this.at(facing, -0.05, 0, 0.07), [0.21 * long + 0.02 + more, 0.115 + more, lean]);
+    this.round(on, ink, this.at(facing, 0.17, 0, 0.07), [0.1 * long + 0.01 + more, 0.07 + more, lean]);
+    on.restore();
+  }
+  static eyes(on: CanvasRenderingContext2D, [x, y]: Point, unit: number, { facing, shines }:
+  { facing: number; shines: number }): void {
+    if (!shines) { return; }
+    on.save();
+    on.translate(x, y);
+    on.scale(unit, unit);
+    for (const aside of [0.045, -0.045]) {
+      this.round(on, '#ffd98a', this.at(facing, 0.21, aside, 0.1), [0.014 + 0.02 * shines, 0.014 + 0.02 * shines, 0]);
+    }
+    on.restore();
+  }
   // No more than its line, pale with a dark edge, which is seen over anything.
   static line(on: CanvasRenderingContext2D, [x, y]: Point, unit: number, facing: number): void {
     on.save();
