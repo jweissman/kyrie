@@ -13,8 +13,6 @@ export class HallFires {
   // How wide the ball is, from its middle, and how high that is off the floor.
   private static readonly round = 0.42;
   private readonly lit = HallFires.lights();
-  // The picture of each fan that is seen now, by its number.
-  private readonly fans = new Map<number, HTMLCanvasElement>();
   private readonly sphere = HallFires.balls();
   private readonly spun = HallFires.webs('rgba(226, 230, 240, .8)');
   private readonly burnt = HallFires.webs('rgba(255, 150, 50, .95)');
@@ -100,10 +98,10 @@ export class HallFires {
     on.stroke();
   }
   // What lies on the floor of them.
-  tiles(spells: HallSpells, you: Point): Tile[] {
-    const at = spells.seen(you), { lights } = HallFires.ball;
-    const lit: Tile[] = at ? [{ key: 'hall/lit', picture: this.lit, part: 1,
-      at: [at[0] - lights, at[1] - lights, lights * 2, lights * 2] }] : [];
+  tiles(spells: HallSpells): Tile[] {
+    const { lights } = HallFires.ball;
+    const lit = [...spells.balls.values()].map(({ at }): Tile => ({ key: 'hall/lit', picture: this.lit, part: 1,
+      at: [at[0] - lights, at[1] - lights, lights * 2, lights * 2] }));
     return [...lit, ...spells.webs.values().map((web): Tile => ({ key: web.burnt ? 'hall/web/burnt' : 'hall/web',
       picture: web.burnt ? this.burnt : this.spun, part: HallSpells.part(web),
       at: [web.at[0] - web.far, web.at[1] - web.far, web.far * 2, web.far * 2] }))];
@@ -111,23 +109,19 @@ export class HallFires {
   // What stands on it, about whoever plays.
   // lit: for a painter of effects, which has the flames of their hands otherwise (HallJets).
   things(spells: HallSpells, you: Point, lit: boolean): Thing[] {
-    const at = spells.seen(you), { ball } = spells;
-    for (const id of this.fans.keys()) { if (!spells.fans.some(f => f.id === id)) { this.fans.delete(id); } }
-    return [...lit ? [] : spells.fans.map(this.flaming.bind(this, you)),
-      ...at && ball ? [this.rolling(at, ball.gone)] : []];
+    return [...lit ? [] : spells.fans.map(f => this.flaming(HallSpells.from(f, you), f)),
+      ...[...spells.balls.values()].map(b => this.rolling(b.at, b.gone))];
   }
   // They go with whoever they go out from, and rats that they come upon stand before them, dark on the light.
   private flaming([x, y]: Point, fan: Fan): Thing {
-    const { id, way, far } = fan;
-    const { one, is: { steps, unit, wide } } = HallFlare, turn = Math.atan2(way[1], way[0]);
+    const { way, far } = fan, { one, is: { steps, unit, wide } } = HallFlare;
+    const { key, picture, turn } = HallFlare.of(way, far);
     const n = Math.min(steps - 1, Math.floor(HallSpells.fanned(fan) * steps));
     // How far up the floor they come at the most.
     const up = Math.cos(turn + Math.PI / 2) > Math.cos(wide / 2) ? 1
       : Math.max(Math.sin(wide / 2 - turn), Math.sin(-wide / 2 - turn));
     const back = up > 0 ? far * up : -0.03;
-    let picture = this.fans.get(id);
-    if (!picture) { this.fans.set(id, picture = HallFlare.drawn(turn, far)); }
-    return { key: `hall/fan/${id}`, picture, cut: [n * one, 0, one, one], shade: [n * one, one, one, one],
+    return { key, picture, cut: [n * one, 0, one, one], shade: [n * one, one, one, one],
       foot: [one / 2, one / 2 - back * unit], unit, at: [x, y - back], up: 0, wide: 0 };
   }
   private rolling(at: Point, gone: number): Thing {
@@ -137,11 +131,10 @@ export class HallFires {
       foot: [one / 2, one / 2], unit, at, up: round, wide: round };
   }
   // What there is besides for a painter of effects: flames upon the ball, and a web as it burns.
-  static marks(spells: HallSpells, you: Point): Effect[] {
-    const at = spells.seen(you);
+  static marks(spells: HallSpells): Effect[] {
     const out: Effect[] = [];
-    if (at) {
-      out.push({ key: 'sphere', at: [at[0], at[1] - 0.02], high: 0.3, substance: 'fire', shape: 'ball', size: 0.4 });
+    for (const [id, { at }] of spells.balls) {
+      out.push({ key: `sphere/${id}`, at: [at[0], at[1] - 0.02], high: 0.3, substance: 'fire', shape: 'ball', size: 0.4 });
     }
     return [...out, ...[...spells.webs].flatMap(([id, web]) => web.burnt ? HallFires.burning(id, web) : [])];
   }

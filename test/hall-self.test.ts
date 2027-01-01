@@ -69,7 +69,7 @@ test('what is found and not put on is counted for the page, and nothing that the
   run.pack.wears('boots_of_speed');
   expect(things()).toBeUndefined();
 });
-test('a spell that is learned stands in the first place that is free, goes off there, and is over once it is put out', () => {
+test('a spell that is learned stands in the slot its family is for, goes off there, and is over once it is put out', () => {
   const run = begun();
   given(run, 'long_needle');
   run.dressed();
@@ -79,7 +79,7 @@ test('a spell that is learned stands in the first place that is free, goes off t
   for (let i = 0; i < 2; i++) { self.rises(); }
   self.learns('flaming_sphere');
   run.dressed();
-  expect(run.pack.sockets).toEqual([{ spell: 'magic_missile', charm: 'long_needle' }, { spell: 'flaming_sphere' }, {}, {}]);
+  expect(run.pack.sockets).toEqual([{ spell: 'magic_missile', charm: 'long_needle' }, {}, { spell: 'flaming_sphere' }, {}]);
   expect([standing(), run.pack.stands('flaming_sphere', 2)]).toEqual([['flaming_sphere'], undefined]);
   run.dressed();
   expect([standing(), run.pack.stands('flaming_sphere')]).toEqual([['flaming_sphere'], undefined]);

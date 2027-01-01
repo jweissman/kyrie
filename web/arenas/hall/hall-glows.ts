@@ -3,6 +3,7 @@ import type { Box } from '../arena-types';
 import type { Thing } from '../arena-painter';
 import { HallArc } from './hall-arc';
 import type { HallBolts, Shown } from './hall-bolts';
+import { HallSelves } from './hall-selves';
 
 // The mage's missiles as things upon one sheet (OR-14296): a head, a trail of lights that bends as its path does, what
 // it throws on the floor beneath it, and how it breaks. A painter of effects has the same as effects (Thing.mark), and
@@ -26,13 +27,19 @@ export class HallGlows {
   }
   // A light on the floor about whoever holds a signature, where no painter of effects throws one.
   held([x, y]: Point): Thing { return this.thing({ at: [x, y - 0.01], up: 0 }, HallGlows.box(1, 0), 2.6, false); }
-  // The disk of a Shield, a pale hoop about the breast of whoever has one.
-  ward([x, y]: Point): Thing {
-    return { ...this.thing({ at: [x, y + 0.02], up: 0.62 }, HallGlows.box(3, 0), 1, false), glows: true };
-  }
   // Gold, a glint by its own light, which throws none on the floor.
   gold(at: Point, size: number, up: number): Thing {
     return { ...this.thing({ at, up }, HallGlows.box(5, 0), 0.42 * Math.max(0.1, size), false), glows: true };
+  }
+  // A blow that goes on from whoever it was struck at to another: a crooked line of lights, which dies from its first
+  // end.
+  shares([x, y]: Point, { shares }: HallSelves): Thing[] {
+    return shares.flatMap(({ to: [a, b], since }) => Array.from({ length: 9 }, (_, i): Thing => {
+      const along = i / 8, off = Math.sin(i * 2.4) * 0.16 * Math.sin(along * Math.PI);
+      const size = Math.max(0.05, (0.35 + 0.35 * along) * Math.min(1, 1.6 + along - 2.6 * since / HallSelves.shared));
+      return { ...this.thing({ at: [x + (a - x) * along + off, y + (b - y) * along + 0.02], up: 0.55 - 0.3 * along },
+        HallGlows.box(2, 0), size, false), glows: true };
+    }));
   }
   private thing({ at, up }: Pick<Shown, 'at' | 'up'>, cut: Box, size: number, lights = true): Thing {
     const { one, unit } = HallGlows.is;

@@ -1,7 +1,8 @@
 import type { Point } from 'kyr-cartographer';
+import { HallLessons } from '../../../src/survival/hall-lessons';
 import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Happening, Harms, Receipt, SpellId } from '../../../src/survival/hall-types';
+import type { Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
 import type { Loosing } from '../arena-painter';
 import type { ArenaGround } from '../arena-ground';
@@ -18,7 +19,8 @@ import { HallHurts } from './hall-hurts';
 import { HallJets } from './hall-jets';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Room } from './hall-room';
-import type { HallRules, Heard } from './hall-rules';
+import type { Heard, Runs } from './hall-rules';
+import { HallSelves } from './hall-selves';
 import { HallSparks } from './hall-sparks';
 import { HallSound } from './hall-sound';
 import { HallSpells } from './hall-spells';
@@ -35,6 +37,7 @@ export class HallPlay {
   readonly spells = new HallSpells();
   readonly stones = new HallFlights();
   readonly found = new HallFound();
+  readonly selves = new HallSelves();
   readonly hurts = new HallHurts();
   readonly blows = new HallBlowsSeen();
   readonly feel = new HallFeel();
@@ -53,8 +56,8 @@ export class HallPlay {
   // The spells that are offered, those that were learned, and how the run ended, once it is over. While there is a
   // spell to choose, and when it is over, all stands still. had: the names of the things that were found; finds: what
   // the last of them does, in words, or what has just been left, and how long since it was.
-  offers?: readonly SpellId[];
-  taken: SpellId[] = [];
+  offers?: Offered;
+  taken: string[] = [];
   had: string[] = [];
   private readonly seen = new Set<string>();
   finds?: { says: string; since: number };
@@ -70,8 +73,9 @@ export class HallPlay {
   // How long the arm is going up, is held out, and is let down.
   private static readonly arm = { up: 50, out: 170, down: 160 } as const;
   private rested = Infinity;
-  constructor(private readonly rules: HallRules, readonly room: Room = HallRoom.room()) {
-    this.ground = HallRoom.ground(room);
+  // hall: another play in the same room, whose ground is this one's too: it is half a tenth of a second to make.
+  constructor(private readonly rules: Runs, readonly room: Room = HallRoom.room(), hall?: HallPlay) {
+    this.ground = hall?.ground ?? HallRoom.ground(room);
     this.walk = new HandWalk(this.ground, room.start);
   }
   // Another run, by its key; from: taken up where one stood, for whoever looks at the hall late in a run
@@ -79,7 +83,7 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls, this.jets]) {
+      this.feel, this.balls, this.selves, this.jets]) {
       those.clear();
     }
     this.walk = new HandWalk(this.ground, from?.at ?? this.room.start);
@@ -98,9 +102,9 @@ export class HallPlay {
   }
   // One of the spells, by its place among them.
   takes(which: number): void {
-    const spell = this.offers?.[which];
-    if (!spell) { return; }
-    this.taken.push(spell);
+    const one = this.offers && HallLessons.told(this.offers)[which];
+    if (!one) { return; }
+    this.taken.push(one.short);
     this.offers = undefined;
     this.rules.does({ takes: which });
   }
@@ -127,7 +131,8 @@ export class HallPlay {
     this.found.on(ms);
     if (this.finds && (this.finds.since += ms) > HallPlay.told) { this.finds = undefined; }
     sparks.on(ms, walk.at, this.gathers);
-    this.spells.on(ms, rules.you?.ball);
+    this.spells.on(ms, rules.you?.balls);
+    this.selves.on(ms, rules.you);
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(ms);
     this.balls.on(ms);
@@ -158,7 +163,6 @@ export class HallPlay {
   private get given(): number { const { since, was } = this.cast; return Deeds.given({ since: since / 1000, was }); }
   get aim(): number { return this.cast.aim; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
-  get warded(): boolean { return !!this.rules.you?.warded; }
   // Nothing in the hall can be used yet.
   uses(): boolean { return false; }
   private does(one: Asked): void {
@@ -195,7 +199,7 @@ export class HallPlay {
     if (r.kind === 'looses') { this.looses(r); }
     if (r.kind === 'signs') { this.learned.fan = true; }
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
-    if (r.kind === 'level' && r.spells.length) { this.offers = r.spells; }
+    if (r.kind === 'level' && r.offers) { this.offers = r.offers; }
     if (r.kind === 'finds') { this.had.push(r.name); }
     // Of a thing that they have seen before, as a potion, no more is said.
     if (r.kind === 'lies' && !this.seen.has(r.name)) {
@@ -211,8 +215,9 @@ export class HallPlay {
       Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });
     }
     this.balls.told(r);
-    this.jets.told(r, this.rules.you?.level);
-    this.spells.told(r);
+    this.jets.told(r, this.rules.you?.level, this.walk.at);
+    this.spells.told(r, this.walk.at);
+    this.selves.told(r);
     this.stones.told(r, this.walk.facing);
     this.found.told(r);
     this.rats.does(r);

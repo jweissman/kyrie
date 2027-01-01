@@ -1,4 +1,5 @@
 import type { CombatEvent, Fighter } from '../model';
+import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -28,30 +29,39 @@ export interface Body { fighter: Fighter; at: Place; round: number; pace: number
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 // through: to how many more each goes on, past the first it meets. back: how many squares whoever it meets is thrown.
-// times: how often what it does is done to each. wide: how far aside of its way it still meets somebody.
+// times: how often what it does is done to each. wide: how far aside of its way it still meets somebody. cast: how it
+// goes off with what is grafted on it.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number; through?: number;
-  back?: number; times?: number; wide?: number }
+  back?: number; times?: number; wide?: number; cast?: Cast }
 // A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn.
 export interface Signature extends Slot { many: number; spread: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
-// bleed; whether a shield of force is about them; where the ball of fire is that rolls about them, from where they are;
-// and how many things they have found and not put on.
+// bleed; which way from them each pane of force stands that is up; the balls of fire that roll; the likenesses of them
+// there are, and how many mirror images stand about them; and how many things they have found and not put on.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; ready: number; bleeds: boolean; warded: boolean; ball?: Place; things?: number }
-// A spell that stands in a slot (HallSlots), by its name in the rules.
-export type SpellId = 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball';
+  pace: number; ready: number; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
+  likenesses: readonly Likeness[]; images: number; things?: number }
+export interface Rolling { id: number; at: Place }
+// One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.
+export interface Likeness { id: string; as: 'likeness' | 'double'; at: Place }
+// A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
+export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball';
+// What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
+// stands there, for good, or alone where none does.
+export interface Offered { spells: readonly SpellId[]; charm?: CharmName;
+  slots?: readonly { slot: SlotName; spell?: SpellId }[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
-// takes: which of the spells that are offered.
+// takes: which of what is offered.
 export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
-// A bolt goes after somebody (to), or straight on (toward). springs: to how many others it leaps from the first it
-// harms; half: that it does half the harm, having leapt.
+// A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
+// (Charms.next); force: with how much of its spell's.
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number; through?: number; back?: number; times?: number; wide?: number;
-  met?: string[]; springs?: number; half?: true }
+  met?: string[]; on?: readonly Step[]; force?: number }
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. gathers,
 // hurls, bursts: a ball of fire is gathered in the hand, is thrown, for so many seconds, and has come down. whirls,
@@ -59,7 +69,10 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // stops it, and is then in the floor, in what it met, or in whoever it harmed. raises, smites: a club is up, and has
 // come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound,
 // and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game. from: of
-// whom a bolt has gone on, or leapt. learns: a spell.
+// whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the
+// spell there. turned: a pane of force has taken a blow from a place; way: where it
+// stands, as an angle; until: the tick at which it is gone. shared: a blow has told on another too, who is
+// not whoever plays.
 // lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
 // is about to spring, or to bite. harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length
 // of one, and nowhere for a wound; how many points it took, of how many they had, and at the most have; whether they
@@ -73,7 +86,7 @@ export type Happening =
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
   | { kind: 'swings'; who: string }
   | { kind: 'touches'; ability: string; who: string }
-  | { kind: 'fans'; at: Place; way: Place; far: number; lasts?: number }
+  | { kind: 'fans'; at: Place; way: Place; far: number; lasts?: number; turned?: number }
   | { kind: 'sweeps'; way: Place }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean }
@@ -91,10 +104,13 @@ export type Happening =
     kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }
   | { kind: 'wards'; who: string; left: number }
+  | { kind: 'turned'; who: string; from: Place; pane: number; way: number; until: number }
+  | { kind: 'shared'; who: string; at: Place }
   | { kind: 'leaves'; spark: number; at: Place }
   | { kind: 'comes'; spark: number; to?: string }
-  | { kind: 'level'; level: number; spells: readonly SpellId[] }
+  | { kind: 'level'; level: number; offers?: Offered }
   | { kind: 'learns'; spell: SpellId }
+  | { kind: 'charmed'; charm: CharmName; slot: SlotName; spell?: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
   | { kind: 'ends'; by: 'wound' | 'blow'; who?: string; about: number }

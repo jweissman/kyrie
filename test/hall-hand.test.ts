@@ -22,7 +22,7 @@ class Far {
     this.says({ receipts, rats: Float32Array.from(rats), you: { ...Far.fresh, ...how } });
   }
   static readonly fresh: Standing = { tick: 0, hp: 5, of: 5, level: 1, got: 0, needs: 4, pace: HandWalk.full,
-    warded: false, ready: 0, bleeds: false };
+    ready: 0, bleeds: false, panes: [], balls: [], likenesses: [], images: 0 };
   says(said: Said): void { this.onmessage!({ data: said } as MessageEvent<Said>); }
   get trod(): Trod[] { return this.told.flatMap(t => 'trod' in t ? t.trod : []); }
 }
@@ -115,7 +115,7 @@ describe('the hand in the plain hall', () => {
     () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
     worker.says({ ready: Far.fresh });
-    worker.tells([{ kind: 'level', level: 2, spells: ['web', 'flaming_sphere', 'burning_hands'], tick: 1 }]);
+    worker.tells([{ kind: 'level', level: 2, offers: { spells: ['web', 'flaming_sphere', 'burning_hands'] }, tick: 1 }]);
     play.on(frame, { asked: [] });
     const { at } = play.walk, told = worker.trod.length;
     for (let i = 0; i < 30; i++) { play.on(frame, { asked: [{ does: 'strike' }], heading: [1, 0] }); }
@@ -126,7 +126,7 @@ describe('the hand in the plain hall', () => {
     worker.tells([{ kind: 'learns', spell: 'web', tick: 1 }], [], { pace: 9 });
     for (let i = 0; i < 31; i++) { play.on(frame, { asked: [], heading: [1, 0] }); }
     expect(worker.trod.filter(t => t.takes === 0)).toHaveLength(1);
-    expect([play.taken, far(play.walk.at, at) > HandWalk.full / 2 + 0.5]).toEqual([['web'], true]);
+    expect([play.taken, far(play.walk.at, at) > HandWalk.full / 2 + 0.5]).toEqual([['Web'], true]);
   });
   test('ends with the run, and begins another from the same place', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));

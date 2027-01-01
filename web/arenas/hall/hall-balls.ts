@@ -8,8 +8,8 @@ import type { Ring } from '../arena-painter';
 import { Deeds } from '../figure/deeds';
 
 // One ball of fire: how many milliseconds since it was first gathered; and once it is thrown, from where and where to,
-// and when it bursts.
-interface Ball { id: number; since: number; thrown?: Omit<Thrown, 'key' | 'held'> & { lands: number } }
+// and when it bursts. ball: its number, as the rules have it.
+interface Ball { id: number; since: number; ball?: number; thrown?: Omit<Thrown, 'key' | 'held'> & { lands: number } }
 
 // The balls of fire of a run (HallFireball), from the hand to the last ember, as the page carries them by the frame
 // between what the rules say of them.
@@ -24,13 +24,17 @@ export class HallBalls {
   clear(): void { this.all = []; }
   told(r: Happening): void {
     if (r.kind === 'gathers') { this.all.push({ id: ++this.many, since: 0 }); }
-    const last = this.all.at(-1);
-    if (r.kind === 'hurls' && last) {
+    if (r.kind === 'hurls') {
+      // The one that was gathered, or another that leaves with it, or goes on from where one burst.
       const { at, up } = HallBalls.hand(r.at, Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), HallBalls.leaves);
-      last.since = HallBalls.gathers * 1000;
-      last.thrown = { from: at, up, to: r.to, far: r.far, lands: HallBalls.gathers + r.lasts };
+      let one = this.all.find(b => !b.thrown);
+      if (!one) { this.all.push(one = { id: ++this.many, since: 0 }); }
+      one.since = HallBalls.gathers * 1000;
+      one.ball = r.ball;
+      one.thrown = { from: at, up, to: r.to, far: r.far, lands: HallBalls.gathers + r.lasts };
     }
-    if (r.kind === 'bursts' && last?.thrown) { last.since = Math.max(last.since, last.thrown.lands * 1000); }
+    const one = r.kind === 'bursts' ? this.all.find(b => b.ball === r.ball) : undefined;
+    if (one?.thrown) { one.since = Math.max(one.since, one.thrown.lands * 1000); }
   }
   on(ms: number): void {
     const over = FireBurst.times.scorch;

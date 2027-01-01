@@ -42,7 +42,7 @@ export class HallWeb implements Stands {
       if (!inside) { if (held.delete(who)) { HallWeb.free(foe); } continue; }
       if (!held.has(who)) {
         held.add(who);
-        around.falls(this.ability, foe, String(id));
+        around.falls(this.ability, foe, { when: String(id) });
       }
       foe.slow = HallWeb.has(foe) ? 0 : HallWeb.slow;
     }
@@ -77,7 +77,7 @@ export class HallWeb implements Stands {
       if (HallSpace.far(at, web.at) > HallWeb.far + far) { continue; }
       const caught = this.around.foes().filter(this.in.bind(this, web));
       this.goes(web, true);
-      for (const foe of caught) { this.around.fire(foe, String(web.id)); }
+      for (const foe of caught) { this.around.ignites(foe, String(web.id)); }
     }
   }
 }

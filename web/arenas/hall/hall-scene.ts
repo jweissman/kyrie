@@ -16,6 +16,7 @@ import { HallGlows } from './hall-glows';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
 import { HallPale } from './hall-pale';
+import { HallPanes } from './hall-panes';
 import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
 import { HallSparks } from './hall-sparks';
@@ -49,19 +50,25 @@ export class HallScene {
   private readonly hold = HallPictures.holds();
   private readonly fires = new HallFires();
   private readonly stones = new HallStones();
+  private readonly panes = new HallPanes();
   private made?: Made;
-  constructor(private readonly play: HallPlay, private readonly lens: ArenaLens) {
+  private readonly mades = new Map<number, Made>();
+  private static readonly sizes = 6;
+  // play: what goes on in it; it can be given another (HallReels).
+  constructor(private play: HallPlay, private readonly lens: ArenaLens) {
     const mage = new ArenaPerson({ mage: { ...ArenaPerson.nobody, holds: 'staff' } });
     mage.becomes('mage');
     this.look = mage.look;
   }
-  // The pictures for the size that is seen, made again once the view has come to another.
+  // The pictures for the size that is seen, once the view has come to it, and for the last few that were: the films
+  // of a level are each of another (HallReels).
   private pictures(points: number): Made {
-    const { lens } = this, unit = Math.round(lens.scale * points);
-    if (!this.made || (this.made.unit !== unit && lens.resting)) {
-      this.made = { unit, rats: HallPictures.rats(unit), lines: HallPictures.lines(unit) };
-    }
-    return this.made;
+    const { lens, mades } = this, unit = Math.round(lens.scale * points), had = mades.get(unit);
+    if (!had && this.made && !lens.resting) { return this.made; }
+    const made = had ?? { unit, rats: HallPictures.rats(unit), lines: HallPictures.lines(unit) };
+    mades.set(unit, made);
+    if (mades.size > HallScene.sizes) { mades.delete(mades.keys().next().value!); }
+    return this.made = made;
   }
   private put(at: Point, points: number): [number, number] {
     const [x, y] = this.lens.view(at);
@@ -76,6 +83,23 @@ export class HallScene {
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast,
         looses: this.play.flings, spreads: jets.held, aims: jets.aim - walk.facing },
       pale: 0.6 * this.play.feel.part('hurt'), seen: 0.75 }];
+  }
+  // part: how much of them is seen.
+  private static faintly(this: void, { part, ...bearing }: Parameters<typeof ArenaFigure.as>[0] & { part: number },
+    ...[on, put, size]: Parameters<Stood['draw']>): void {
+    on.save();
+    on.globalAlpha = part;
+    ArenaFigure.as(bearing, on, put, size);
+    on.restore();
+  }
+  // All who look like them, paler than they are (HallSelves).
+  private alike(points: number): Stood[] {
+    const { play: { walk, selves }, lens, look } = this, unit = lens.scale * points;
+    return [...selves.all, ...selves.around(walk.at, walk)].map(({ id, at, facing, gone, pace, as }) => {
+      const how = { facing, gone, pace }, part = as === 'double' ? 0.8 : 0.5;
+      return { id, at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
+        draw: HallScene.faintly.bind(undefined, { ...how, look, part }), body: { of: 'mage', ...how }, pale: 0.18 };
+    });
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
     const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
@@ -175,18 +199,19 @@ export class HallScene {
     const things = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
       ...play.found.things(), ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
-      ...play.warded ? [this.glows.ward(at)] : [],
+      ...this.panes.things(play.selves.panes, at), ...this.alike(points),
+      ...this.glows.shares(at, play.selves),
       ...this.fires.things(play.spells, at, lit), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
       arena: play.room.arena, opens: { at, reach: HallScene.open },
-      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
+      tiles: [...floor.tiles, ...this.fires.tiles(play.spells), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: lights && [...play.found.marks(), ...lights.marks,
-        ...HallFires.marks(play.spells, at), ...spells?.lights ?? []],
+        ...HallFires.marks(play.spells), ...spells?.lights ?? []],
       ...spells && { spells: { ...spells, thins: { at, up: 0.6 } } },
       rings: [...this.rings(ready, still), ...lit ? [] : play.balls.rings()], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
