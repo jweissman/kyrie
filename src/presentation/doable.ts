@@ -11,6 +11,7 @@ import { Engaged } from './engaged';
 import { Leaving } from './leaving';
 import { QuestionTitle } from './question-title'; import { Services } from '../record';
 import { ThingTitle } from './thing-title'; import type { CastSaid } from './spell-words';
+import { Wearing } from './wearing';
 
 // One resolution from the engine's offer to rows that can be done (mission-22/doable-design.md, TB-12): what each
 // offered choice is, what taking it does, and what it opens, read once from the scene the page draws its menu from
@@ -265,7 +266,8 @@ export class Doable {
   // torch, never the place's, for every client alike (the page's question keeps it off the place's pages).
   private static inPack(r: Row, o: { type: string }, at: { packed?: Map<string, string>; screen: Screen }): Row {
     const gear = o.type === 'other' && this.packing.test(r.does ?? ''), unlit = ItemUses.unlit(r.does, at.screen);
-    return !r.led && !!r.does && (gear || unlit) && !!at.packed?.has(r.does) ? { ...r, pack: true } : r;
+    return !r.led && !!r.does && (gear || unlit) && !!at.packed?.has(r.does) && !Wearing.has(at.screen, r.does)
+      ? { ...r, pack: true } : r;
   }
   // A row's words: the offer's, but one question standing for those it folds is said by the scene's words for it
   // ("Ask Kynes for news"), never by the one it asks now (CL-67); and a thing for sale with whoever sells it, as their

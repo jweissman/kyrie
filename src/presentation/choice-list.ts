@@ -9,7 +9,7 @@ import type { Mark } from './glance-types';
 import { ChoiceWords } from './choice-words'; import type { CastSaid } from './spell-words';
 import { ChoiceTries } from './choice-tries';
 import { TradeModel } from './trade-model';
-import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards';
+import { WayNames } from './way-names'; import { PackAlight } from './pack-alight'; import { ChoiceIds } from './choice-ids'; import { Wards } from './wards'; import { Wearing } from './wearing';
 import { RowPerson } from './row-person'; import { BlowAsked } from './blow-asked'; import { Hurt } from './hurt';
 
 type Move = CombatScreen['abilities'][number];
@@ -117,8 +117,8 @@ export class ChoiceList {
     const lit = Kindling.choices(screen), tend = Tending.choices(screen);
     // What puts a light out is the pack's, with the light (PackAlight).
     const done = new Set([...[...lit, ...tend].map(c => c.command), ...PackAlight.held(screen)]);
-    const choices = [...lit, ...Wards.choices(screen), ...tend, ...this.flatten([...screen.camp,
-      ...screen.unplaced], 'company', 'company').filter(c => !done.has(c.command)), ...this.preparing(screen)];
+    const choices = [...lit, ...Wards.choices(screen), ...tend, ...Wearing.choices(screen),
+      ...this.flatten([...screen.camp, ...screen.unplaced], 'company', 'company').filter(c => !done.has(c.command)), ...this.preparing(screen)];
     return choices.length ? [{ id: 'company', title: 'The company', tone: 'company', glyph: '○', choices }] : [];
   }
   // Warned off, whatever would take the company past the minutes they will wait says so (see Patience).

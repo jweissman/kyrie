@@ -8,6 +8,7 @@ import { ItemUses } from '../presentation/item-uses';
 import { Spent } from '../presentation/spent';
 import { Surfaces } from '../presentation/surfaces';
 import { TalkFocus } from '../presentation/talk-focus';
+import { Wearing } from '../presentation/wearing';
 import { BoxRow } from './box-row';
 import { DangerRows } from './danger-rows';
 import type { Seats } from './four-seats';
@@ -280,7 +281,7 @@ export class PlaceRest {
   // healer's page had given its two empty places to "Ask Avelina Read to stay here" and the pedlar's (OR-13424).
   private static rank(c: Choice): number {
     if (TalkFocus.orders.has(c.does ?? '')) { return 4; }
-    if (this.ofPlace(c)) { return 2; }
+    if (this.ofPlace(c) || c.does === Wearing.does) { return 2; }
     return c.tone === 'way' ? 0 : ['person', 'creature'].includes(c.tone) ? 1 : c.tone === 'thing' ? 2
       : ChoiceKind.time.has(c.does ?? '') ? 3 : 4;
   }
