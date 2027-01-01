@@ -10,4 +10,8 @@ And a few minutes later:
 
 > Okay, it took a while for it to _update_ after pressing 'x'. But the effects don't seem significantly better, just the main figure. And some of the advancements don't seem to compose well with the abilities -- I got an 'extra fan' (additional projectile?) but it didn't change my ice (?) lance attack, which incidentally needs work beyond just visualization (it doesn't rotate correctly to point where it's flying). Let's see if we can't improve all of this quickly
 
-Ruled on in DR-709, which names the rows.
+And later in the morning:
+
+> I guess more broadly from a design perspective -- we really shouldn't be choosing abstract 'upgrades' but specific things. A "shield" should be an _actual shield you equip_ with specific durability, not a three-hit damage-prevention boon (we can _also_ have something like that but it's mechanically closer to a magic ward or an aura? Or possibly some big wooden suit that absorbs a hit before breaking apart completely etc?) --In any case everything we offer to the player should be _concrete_ and ideally adding value to the entire engine (ie an Ioun stone for the mystic should have the same effect in the normal engine as in the explorer/survivor test; a charm applied to the signature spell slot should have a similar effect etc -- we probably need to start sketching at least a minimal inventory manager and slots we can drag items between; this is potentially an MWE of it's own -- simple stats output + equipment slots + inventory slots)
+
+Ruled on in DR-709 and DR-710, which name the rows.
