@@ -1,5 +1,5 @@
 import '../../src/boot/preload';
-import { availableParallelism } from 'node:os';
+import type { VirtueName } from '../../src/rules/virtues';
 import { HallClock } from '../../src/survival/hall-clock';
 import { HallDraws } from '../../src/survival/hall-draws';
 import type { Kept } from '../../src/survival/hall-kept';
@@ -7,10 +7,8 @@ import { HallNames } from '../../src/survival/hall-names';
 import { HallRun } from '../../src/survival/hall-run';
 import { HallSpace } from '../../src/survival/hall-space';
 import type { FoeKind, Place, Receipt, SpellId } from '../../src/survival/hall-types';
-import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
-import { HallRoom } from '../../web/arenas/hall/hall-room';
-import { ArenaBook } from '../arenas/arena-book';
 import { HallHand, type Plays } from './hall-hand';
+import { HallWorkers } from './hall-workers';
 
 // A mage of the fifteenth level who has gone one way all along (DR-733): what they cast, what was grafted on it, and
 // how a simple hand plays them; and which foes that way is weak to.
@@ -26,10 +24,11 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 // crowd about, and blows given back that throw them and so break it; a wind that draws them in, and one stroke through
 // them all.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
-//   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
+//   bun scripts/survival/hall-builds.ts [runs] [seconds] [builds|virtues]  how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
-// lines say which do.
+// lines say which do. Of the virtues, all else alike, they say how a hand does with the one that it plays to and how with
+// each of the others (OR-14370).
 export class HallBuilds {
   static readonly all: Readonly<Record<'fire' | 'shield' | 'many', Build>> = {
     fire: { spells: ['burning_hands', 'grease', 'fireball'], plays: 'minds', weak: 'archer',
@@ -42,17 +41,26 @@ export class HallBuilds {
       charms: { slots: { aura: 'fork', signature: 'fork' }, grafts: { magic_missile: ['fork'], lightning_bolt: ['fork'],
         gust_of_wind: ['return'] } } },
   };
+  // One mage with one virtue changed, and a hand that plays to each.
+  private static readonly alike = { spells: ['burning_hands', 'force_shield'], weak: 'ogre',
+    charms: { grafts: { magic_missile: ['fork'] } } } as const;
+  private static leans(virtue: VirtueName, plays: Plays): Build {
+    const { spells, weak, charms: { grafts } } = this.alike;
+    return { spells, weak, plays, charms: { grafts: { magic_missile: [...grafts.magic_missile] }, virtues: [virtue] } };
+  }
+  static readonly virtues: Readonly<Record<VirtueName, Build>> = { tree: this.leans('tree', 'plants'),
+    moon: this.leans('moon', 'weaves'), sword: this.leans('sword', 'mingles'), eye: this.leans('eye', 'shies') };
+  private static set: Readonly<Record<string, Build>> = this.all;
   private static readonly level = 15;
   // The run that is kept, taken up by one of them.
   static of(name: string, kept: Kept): Kept {
-    const build = (this.all as Readonly<Record<string, Build>>)[name];
-    if (!build) { throw new Error(`No build ${name}: ${Object.keys(this.all).join(', ')}`); }
+    const all: Readonly<Record<string, Build>> = { ...this.all, ...this.virtues }, build = all[name];
+    if (!build) { throw new Error(`No build ${name}: ${Object.keys(all).join(', ')}`); }
     return { ...kept, level: this.level, got: 0, spells: build.spells, charms: build.charms,
       primary: build.primary };
   }
   private static plays(key: string, kept: Kept, { build, by }: Pick<Went, 'build' | 'by'>, seconds: number): Went {
-    const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));
-    const ground = HallRoom.ground(room), run = new HallRun(key, ground, room), draws = new HallDraws(`${key}:hand`);
+    const { room, ground } = HallWorkers.hall('hall-of-the-tree'), run = new HallRun(key, ground, room), draws = new HallDraws(`${key}:hand`);
     run.resumes(kept);
     const hand = new HallHand(by, run, ground, kept.at), went: Went = { build, by, lasted: 0, near: 0, goes: 0,
       still: 0, fell: 0, harm: {}, hurts: {} };
@@ -85,20 +93,17 @@ export class HallBuilds {
     return Object.entries(sum).sort((a, b) => b[1] - a[1]).slice(0, 4)
       .map(([k, n]) => `${k} ${Math.round(n / whole * 100)}%`).join(', ');
   }
-  private static get names(): string[] { return Object.keys(this.all); }
+  private static get names(): string[] { return Object.keys(this.set); }
   // Every hand with every build, over so many runs, of which one of several programs plays its part.
   private static async part(runs: number, seconds: number, [n, of]: readonly [number, number]): Promise<Went[]> {
     const late = await Bun.file(`${import.meta.dir}/hall-late.json`).json() as Kept;
     const all = this.names.flatMap(build => this.names.flatMap(whose => Array.from({ length: runs }, (_, i) =>
-      ({ build, by: this.all[whose as keyof typeof this.all].plays, key: `build-${i}` }))));
+      ({ build, by: this.set[whose]!.plays, key: `build-${i}` }))));
     return all.filter((_, i) => i % of === n).map(({ key, ...one }) =>
       this.plays(key, this.of(one.build, late), one, seconds));
   }
-  private static async every(runs: string, seconds: string): Promise<Went[]> {
-    const of = Math.max(1, Math.min(5, availableParallelism() - 3));
-    const parts = Array.from({ length: of }, (_, n) => Bun.spawn(['bun', import.meta.path, runs, seconds, `${n}`, `${of}`],
-      { stdout: 'pipe', stderr: 'inherit' }));
-    return (await Promise.all(parts.map(p => new Response(p.stdout).json() as Promise<Went[]>))).flat();
+  private static async every(runs: string, seconds: string, set: string): Promise<Went[]> {
+    return HallWorkers.every<Went>(import.meta.path, [runs, seconds, set]);
   }
   private static middle(all: readonly Went[], of: 'lasted' | 'near' | 'goes' | 'still' | 'fell'): number {
     return all.map(w => w[of]).sort((a, b) => a - b)[Math.floor(all.length / 2)]!;
@@ -107,7 +112,7 @@ export class HallBuilds {
   private static readonly worse = 0.75;
   // The runs of a build by the hand that is for it, or for another.
   private static some(all: readonly Went[], build: string, whose: string): Went[] {
-    const { plays } = (this.all as Readonly<Record<string, Build>>)[whose]!;
+    const { plays } = this.set[whose]!;
     return all.filter(w => w.build === build && w.by === plays);
   }
   private static says(those: readonly Went[], whose: string, seconds: string): string {
@@ -117,8 +122,19 @@ export class HallBuilds {
       Math.round(is('still') * 100)}%; harm by ${this.parts(those.map(w => w.harm))}; hurt by ${
       this.parts(those.map(w => w.hurts))}`;
   }
+  // How a hand does with the virtue that it plays to, and with each of the others.
+  private static leant(all: readonly Went[]): string[] {
+    const fell = (build: string, whose: string): number => this.middle(this.some(all, build, whose), 'fell');
+    return this.names.flatMap(own => this.names.filter(other => other !== own).map(other => {
+      const [with_, without] = [fell(own, own), fell(other, own)];
+      return `the hand of ${own} fells ${with_} with it and ${without} with ${other}: ${
+        without < with_ ? 'better' : 'NOT better'} with its own`;
+    }));
+  }
   private static tell(all: readonly Went[], seconds: string): string[] {
     const { names } = this;
+    if (this.set === this.virtues) { return [...names.flatMap(build => names.map(whose =>
+      this.says(this.some(all, build, whose), whose, seconds))), ...this.leant(all)]; }
     return [...names.flatMap(build => names.map(whose => this.says(this.some(all, build, whose), whose, seconds))),
       ...names.flatMap(build => names.filter(whose => whose !== build).map(whose => {
         const [own, other] = [build, whose].map(w => this.middle(this.some(all, build, w), 'fell')) as [number, number];
@@ -126,9 +142,10 @@ export class HallBuilds {
           other < own * this.worse ? 'clearly worse' : 'NOT clearly worse'}`;
       }))];
   }
-  static async start([runs = '20', seconds = '20', n, of]: readonly string[]): Promise<void> {
+  static async start([runs = '20', seconds = '20', set = 'builds', n, of]: readonly string[]): Promise<void> {
+    this.set = set === 'virtues' ? this.virtues : this.all;
     console.log(n && of ? JSON.stringify(await this.part(Number(runs), Number(seconds), [Number(n), Number(of)]))
-      : this.tell(await this.every(runs, seconds), seconds).join('\n'));
+      : this.tell(await this.every(runs, seconds, set), seconds).join('\n'));
   }
 }
 if (import.meta.main) { await HallBuilds.start(process.argv.slice(2)); }

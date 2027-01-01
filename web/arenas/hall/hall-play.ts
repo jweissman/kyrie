@@ -2,7 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallLessons } from '../../../src/survival/hall-lessons';
 import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
+import type { Happening, Harms, Leant, Offered, Receipt } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
 import type { Loosing } from '../arena-painter';
 import type { ArenaGround } from '../arena-ground';
@@ -199,6 +199,8 @@ export class HallPlay {
   private get given(): number { const { since, was } = this.cast; return Deeds.given({ since: since / 1000, was }); }
   get aim(): number { return this.cast.aim; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
+  // What their virtues have gathered.
+  get leant(): readonly Leant[] { return this.rules.you?.leant ?? []; }
   // Nothing in the hall can be used yet.
   uses(): boolean { return false; }
   private does(one: Asked): void {

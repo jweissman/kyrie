@@ -1,5 +1,6 @@
 import { Masteries, type MasteryName } from './masteries';
 import type { Family } from './spell-family';
+import { Virtues, type VirtueName } from './virtues';
 
 // A slot says when, and nothing else (DR-727): often, by itself; by a timer; all the while; when its condition is met;
 // and when one says so. It holds a spell, a thing's power, or a charm alone.
@@ -21,9 +22,9 @@ export const charmNames = ['fork', 'echo', 'chain', 'return', 'linger', 'mirror'
 export type CharmName = typeof charmNames[number];
 type Change = (this: void, cast: Cast) => Cast;
 // What a creature has of them: one alone in a slot, and those grafted on each of its spells, which stay there; and the
-// limits that it has outgrown (Masteries).
+// limits that it has outgrown (Masteries), and the virtues that it leans by (Virtues).
 export interface Charmed { slots?: Partial<Record<SlotName, CharmName>>; grafts?: Record<string, CharmName[]>;
-  masteries?: MasteryName[] }
+  masteries?: MasteryName[]; virtues?: VirtueName[] }
 
 // What a charm does to a casting (DR-726, DR-727): one change of its parts for every family of spell, and here and
 // there one of its own for a family, which goes before it. So a new charm is good for every spell there is, and a new
@@ -90,7 +91,7 @@ export class Charms {
   // Whether what a creature has of them can be.
   static valid(of: Charmed = {}): boolean {
     const { slots = {}, grafts = {} } = of, places = Masteries.grafts(of, this.places);
-    return Masteries.valid(of)
+    return Masteries.valid(of) && Virtues.valid(of)
       && Object.entries(slots).every(([slot, c]) => (slotNames as readonly string[]).includes(slot) && this.is(c))
       && Object.values(grafts).every(all => all.length <= places && all.every(c => this.is(c)));
   }

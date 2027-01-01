@@ -115,6 +115,12 @@ export class HallRules {
       { expressions: this.dice.keyed(what), ability: 'blast', context: { ...this.context(what, actor),
         areas: undefined } });
   }
+  // A condition that stands on somebody for as long as the hall says, in place of another, or none.
+  stands(on: Fighter, gives?: string, instead?: string): void {
+    on.statuses = on.statuses.filter(s => s.id !== instead);
+    if (gives) { Effects.condition({ kind: 'apply', status: gives, duration: HallRules.long, target: 'self' }, on, this.context(gives, on)); }
+  }
+  private static readonly long = 9999;
   private effect(actor: Fighter, effect: Effect, on: Fighter, { when, level, of }: { when: string; level: number;
     of: ArenaAbility }): void {
     const what = `${actor.id}:${when}:${on.id}`, context = this.context(what, actor);

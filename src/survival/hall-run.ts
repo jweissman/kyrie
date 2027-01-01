@@ -2,6 +2,7 @@ import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
 import { Charms, type Charmed } from '../rules/charms';
+import type { VirtueName } from '../rules/virtues';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
@@ -20,6 +21,7 @@ import { HallSpace } from './hall-space';
 import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
+import { HallVirtues } from './hall-virtues';
 import type { Body, FoeKind, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
   SpellId, Standing, Use } from './hall-types';
 
@@ -76,7 +78,10 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    const { fight, self: { charms: { virtues } } } = this;
+    fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    fight.virtues.holds(virtues);
+    Object.assign(this.storm, HallVirtues.signs(virtues));
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
   // What is grafted on each of their spells.
@@ -94,6 +99,7 @@ export class HallRun {
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
       ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
       balls, panes, likenesses, images,
+      ...this.self.charms.virtues && { leant: this.fight.virtues.leant },
       ...this.self.found && { things: this.self.found } };
   }
   // The next tick, as a fight has it. While spells are offered nothing goes on but the choice of one.
@@ -112,6 +118,7 @@ export class HallRun {
     tide.meets(fight.tick, fight.foes, at, this.sees);
     const here = [...fight.foes];
     for (const said of fight.on(at, does)) { this.receipts.push(said); }
+    if (fight.other) { fight.other = false; this.self.reads(); }
     for (const r of [...this.receipts]) {
       if (r.kind !== 'falls' || r.who === HallNames.you) { continue; }
       this.fell++;
@@ -243,6 +250,13 @@ export class HallRun {
     this.dressed();
     this.say({ kind: 'masters', mastery, ...this.offers && { offers: this.offers } });
   }
+  // Whoever plays leans by a virtue from now on.
+  private leans(virtue: VirtueName): void {
+    this.self.leans(virtue);
+    this.offers = undefined;
+    this.dressed();
+    this.say({ kind: 'leans', virtue });
+  }
   // At the last level all who come yet come at once, from every side, as fast as there is room for them.
   private due: FoeKind[] = [];
   private ends(): void {
@@ -253,9 +267,10 @@ export class HallRun {
     }
   }
   private takes(which = -1): void {
-    const { spells, charm, slots, masteries } = this.offers!, spell = spells[which], to = slots?.[which];
-    const mastery = masteries?.[which];
+    const { spells, charm, slots, masteries, virtues } = this.offers!, spell = spells[which], to = slots?.[which];
+    const mastery = masteries?.[which], virtue = virtues?.[which];
     if (mastery) { this.masters(mastery); return; }
+    if (virtue) { this.leans(virtue); return; }
     if (!spell && !(charm && to)) { return; }
     if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!); }
     this.dressed();

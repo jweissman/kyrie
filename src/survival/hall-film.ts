@@ -1,16 +1,19 @@
 import { Charms, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
+import type { VirtueName } from '../rules/virtues';
 import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
 import { HallLessons } from './hall-lessons';
 import { HallSelf } from './hall-self';
+import { HallVirtues } from './hall-virtues';
 import type { Body, FoeKind, Ground, Hand, Offered, Place, Receipt, SpellId, Standing } from './hall-types';
 
 // What a film is of: a spell with what is grafted on it, and another beside it, or a charm alone in a slot. twice: the
 // signature is let go again. joined: which of the two makes what the other uses (HallJoins), and goes off first.
+// virtue: one that is had, and is played to.
 interface Subject { slot: SlotName; spell?: SpellId; beside?: SpellId; grafts: CharmName[]; alone?: CharmName;
-  twice?: true; joined?: SpellId }
+  twice?: true; joined?: SpellId; virtue?: VirtueName }
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
 // go at; when the signature is let go, in seconds; how many squares are
 // seen across it; how long it lasts; what they are, if they are not rats; and how many hit points each has, where that
@@ -50,6 +53,10 @@ export class HallFilm {
     shatter: { goes: 0, foes: HallFilm.ahead, slow: 0.3, across: 13 },
     ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
+    // A virtue is seen at what it rewards, until it is full and has been so for a moment.
+    still: { goes: 0, foes: this.sides, slow: 0.5, lasts: 3.6 }, goes: { goes: 5, foes: this.behind, across: 12, lasts: 6.6 },
+    near: { goes: 0, foes: [...this.near, ...this.sides, ...this.behind], across: 8, lasts: 4.6 },
+    whole: { goes: 1, foes: this.crowds, slow: 0.25, across: 17, lasts: 5.4 },
   };
   // At which tick the second of two that are joined stands beside the first.
   private static readonly second = 1.4 * HallClock.ticks;
@@ -66,7 +73,8 @@ export class HallFilm {
     const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
     for (let n = 1; n < level; n++) { self.rises(); }
     for (const one of [spell, of.beside]) { if (one && one !== 'magic_missile') { self.learns(one); } }
-    const scene = of.joined ? HallFilm.joined : HallFilm.scenes[spell ?? slot]
+    const shows = of.virtue ? HallVirtues.all[of.virtue].does : spell ?? slot;
+    const scene = of.joined ? HallFilm.joined : HallFilm.scenes[shows]
       ?? HallFilm.scenes[spell ? HallLessons.family(spell) : slot] ?? { goes: 0, foes: HallFilm.sides };
     // What is done to a ward is seen where there are some on either side.
     this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
@@ -78,6 +86,7 @@ export class HallFilm {
     this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature, times: many },
       slots: missile ? [{ ...first.slot, many, cast }] : [] });
     this.fight.level = level;
+    this.fight.virtues.holds(of.virtue && [of.virtue]);
     this.holds(of.joined ? [of.joined] : spell ? [spell, of.beside] : []);
   }
   private holds(those: readonly (SpellId | undefined)[]): void {
@@ -85,10 +94,11 @@ export class HallFilm {
     slots.holds(those, { ...spell && { grafts: { [spell]: grafts } }, ...alone && { slots: { [slot]: alone } } });
   }
   // One of the things that are offered, as a film of itself. start: a place in the hall with nothing near.
-  static of({ spells, charm, slots = [], masteries, works }: Offered, { level, grafts = {}, start }: { level: number;
+  static of({ spells, charm, slots = [], masteries, works, virtues }: Offered, { level, grafts = {}, start }: { level: number;
     grafts?: Record<string, CharmName[]>; start: Place },
     n: number): HallFilm | undefined {
-    const subjects: Subject[] = masteries ? masteries.map(m => this.mastered(m))
+    const subjects: Subject[] = virtues ? virtues.map(virtue => ({ slot: 'primary', spell: 'magic_missile', grafts: [], virtue }))
+      : masteries ? masteries.map(m => this.mastered(m))
       : charm ? slots.map(({ slot, spell }) => spell
       ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
       : spells.map(spell => ({ slot: 'area', spell, grafts: [] }));
@@ -111,7 +121,7 @@ export class HallFilm {
   get standing(): Standing {
     const { fight: { tick, slots: { balls, panes, likenesses, images }, player: { fighter, pace } } } = this;
     return { tick, hp: fighter.hp, of: fighter.maxHp, level: 1, got: 0, needs: 1, pace, ready: 0, bleeds: false,
-      balls, panes, likenesses, images };
+      balls, panes, likenesses, images, leant: this.fight.virtues.leant };
   }
   // The next tick of it.
   on(): readonly Receipt[] {

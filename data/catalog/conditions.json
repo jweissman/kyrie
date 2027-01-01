@@ -1142,6 +1142,131 @@
         "notes": "The effect of Knock: while it lasts its bearer opens what lockwork opens."
       }
     },
+    "taking_root": {
+      "name": "Taking root",
+      "description": "They stand their ground, and grow the firmer for it.",
+      "begins": "{target} stands firm.",
+      "ends": "{target} stands less firm.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "bonusSpellDamage": 1,
+        "reduces": {
+          "amount": 1,
+          "least": 1
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "rooted": {
+      "name": "Rooted",
+      "description": "They have stood so long that little moves them, and each spell of theirs is the heavier.",
+      "begins": "{target} is rooted to the ground.",
+      "ends": "{target} is rooted no longer.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "bonusSpellDamage": 4,
+        "reduces": {
+          "amount": 3,
+          "least": 1
+        }
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "veil_rising": {
+      "name": "Veil rising",
+      "description": "They never stop, and the eye begins to lose them.",
+      "begins": "A veil rises about {target}.",
+      "ends": "The veil about {target} thins.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "pace": 6,
+        "concealment": 20,
+        "rangedConcealment": 20
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "veiled": {
+      "name": "Veiled",
+      "description": "They go so lightly that half of what is struck at them meets nothing.",
+      "begins": "{target} is hard to see.",
+      "ends": "The veil about {target} falls.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "pace": 15,
+        "concealment": 45,
+        "rangedConcealment": 45
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "drawn": {
+      "name": "Drawn",
+      "description": "They stand among their foes, and warm to it.",
+      "begins": "{target} warms to the fight.",
+      "ends": "{target} cools.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "bonusSpellDamage": 1
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "white_hot": {
+      "name": "White-hot",
+      "description": "They are in the thick of it, and do twice what another does in the time.",
+      "begins": "{target} burns white-hot.",
+      "ends": "{target} burns no more.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "bonusSpellDamage": 1,
+        "extraAttacksPerTurn": 1
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "watching": {
+      "name": "Watching",
+      "description": "Nothing has touched them, and they take the time to aim.",
+      "begins": "{target} takes aim.",
+      "ends": "{target} loses their aim.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "bonusSpellDamage": 1
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
+    "seeing_through": {
+      "name": "Seeing through",
+      "description": "They see where each foe is weak, and strike there.",
+      "begins": "{target} sees where each foe is weak.",
+      "ends": "{target} sees it no longer.",
+      "lifetime": "encounter",
+      "modifiers": {
+        "bonusSpellDamage": 4
+      },
+      "source": {
+        "kyr": true,
+        "notes": "What a virtue gathers in the hall (OR-14370), by steps, each in place of the one before."
+      }
+    },
     "guarded": {
       "name": "Guarded",
       "description": "Someone stands in front of them and takes the blows meant for them.",

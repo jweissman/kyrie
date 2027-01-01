@@ -1,3 +1,4 @@
+import { Effects } from '../effects';
 import { Charms } from '../rules/charms';
 import type { Coat } from '../rules/coats';
 import { HallClock } from './hall-clock';
@@ -26,7 +27,7 @@ export class HallShots {
   private static readonly after = 1.25;
   private static readonly round = 0.15;
   constructor(private readonly fight: Fight, private readonly ground: Ground, private readonly slots: readonly Slot[],
-    private readonly signature?: Signature) { this.ready = slots.map(() => 0); }
+    readonly signature?: Signature) { this.ready = slots.map(() => 0); }
   // Each slot that is ready goes off, if there is anybody to go off at. It waits for somebody, and is not wasted.
   casts(tick: number): void {
     if (!this.fight.able()) { return; }
@@ -35,11 +36,15 @@ export class HallShots {
       const all = [...this.fight.casters().map(at => ({ at, foes: this.aimed(at, slot) })),
         ...this.fight.lesser().map(at => ({ at, foes: this.aimed(at, { ...slot, many: 1 }) }))];
       if (!all.some(a => a.foes.length)) { continue; }
-      this.ready[n] = tick + Math.round(slot.every * HallClock.ticks);
+      this.ready[n] = tick + Math.round(slot.every * HallClock.ticks / this.oftener);
       for (const { at, foes } of all) {
         for (const foe of foes) { this.looses(slot, { at, to: foe.fighter.id, left: slot.reach * HallShots.after }); }
       }
     }
+  }
+  // How much oftener than it would a spell goes off for one who has more actions in a round, by the rules.
+  private get oftener(): number {
+    return 1 + Math.max(0, Effects.modifiers(this.fight.player.fighter).extraAttacksPerTurn ?? 0);
   }
   // The nearest, as many as it goes off at; and first those that nothing is on its way to yet.
   private aimed(at: Place, { reach, many = 1 }: Slot): readonly Body[] {
@@ -58,11 +63,14 @@ export class HallShots {
   signed([x, y]: Place): boolean {
     const { signature, fight: { player: { at } } } = this;
     if (!signature || !this.fight.able()) { return false; }
-    const { many, spread, reach, back = 0 } = signature, gaps = spread < 6.28 ? many - 1 : many;
+    const { many, spread, reach, back = 0, seeks } = signature, gaps = spread < 6.28 ? many - 1 : many;
     const aim = Math.atan2(y - at[1], x - at[0]);
     this.fight.say({ kind: 'signs', at });
-    this.fight.flings(HallSignature.near, back);
+    this.fight.flings(signature.near ?? HallSignature.near, back);
+    const foes = seeks ? this.aimed(at, { ...signature, many }) : [];
     for (let i = 0; i < many; i++) {
+      const foe = foes[i];
+      if (foe) { this.looses(signature, { at, to: foe.fighter.id, left: reach * HallShots.after }); continue; }
       const turn = aim + spread * (many > 1 ? i / gaps - 0.5 : 0);
       this.looses(signature, { at, toward: [Math.cos(turn), Math.sin(turn)], left: reach });
     }

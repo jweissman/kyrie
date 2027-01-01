@@ -2,6 +2,7 @@ import type { Family } from '../rules/spell-family';
 import type { Substance } from '../rules/coats';
 import type { CharmName, SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
+import type { VirtueName } from '../rules/virtues';
 import type { Goes, Offered, SpellId, Works } from './hall-types';
 
 // One thing that can be chosen: where it goes, what stands there, what it does; and all of that shortly, for the end.
@@ -97,10 +98,18 @@ export class HallLessons {
     third: { name: 'A Third Charm', says: 'Each spell has room for three charms.' },
     twice: { name: 'Held Twice', says: 'Your signature can be held twice.' },
   };
+  // The virtues, each by what it rewards.
+  static readonly virtues: Readonly<Record<VirtueName, { name: string; says: string }>> = {
+    tree: { name: 'Tree', says: 'Stand still: you strike harder, and take less.' },
+    moon: { name: 'Moon', says: 'Never stop: you quicken, and blows miss.' },
+    sword: { name: 'Sword', says: 'Stay among them: you cast ever faster.' },
+    eye: { name: 'Eye', says: 'Take no harm: your spells strike far harder.' },
+  };
   private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };
   // What is offered, in words, each in the order it is taken by.
-  static told({ spells, charm, slots = [], masteries, goes = [], works = [] }: Offered): Choice[] {
+  static told({ spells, charm, slots = [], masteries, virtues, goes = [], works = [] }: Offered): Choice[] {
+    if (virtues) { return virtues.map(v => ({ ...this.virtues[v], slot: 'Virtue', short: this.virtues[v].name })); }
     if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
     const of = charm && this.charms[charm];
     return of ? slots.map(({ slot, spell }, n) => {

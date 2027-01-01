@@ -2,6 +2,7 @@ import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
 import type { Coat, Substance } from '../rules/coats';
 import type { MasteryName } from '../rules/masteries';
+import type { VirtueName } from '../rules/virtues';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -37,15 +38,20 @@ export interface Body { fighter: Fighter; at: Place; round: number; pace: number
 // goes off with what is grafted on it.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number; through?: number;
   back?: number; times?: number; wide?: number; cast?: Cast }
-// A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn.
-export interface Signature extends Slot { many: number; spread: number }
+// A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn. near: how near one
+// is thrown back who is met by none of them. seeks: each goes after a foe of its own, as far as there are so many, and
+// not straight on. fills: for how many seconds all that whoever plays gathers by their virtues is full.
+export interface Signature extends Slot { many: number; spread: number; near?: number; seeks?: boolean; fills?: number }
+// A virtue of whoever plays, and how far what it gathers has come, from 0 to 1 (HallVirtues).
+export interface Leant { virtue: VirtueName; part: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
 // bleed; which way from them each pane of force stands that is up; the balls of fire that roll; the likenesses of them
-// there are, and how many mirror images stand about them; and how many things they have found and not put on.
+// there are, and how many mirror images stand about them; how many things they have found and not put on; and what
+// their virtues have gathered.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
   pace: number; ready: number; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
-  likenesses: readonly Likeness[]; images: number; things?: number }
+  likenesses: readonly Likeness[]; images: number; things?: number; leant?: readonly Leant[] }
 export interface Rolling { id: number; at: Place }
 // One who looks like whoever plays: a likeness that runs and draws foes off, or a double that casts.
 // faces: which way it looks, as an angle, where that is not the way it goes.
@@ -63,9 +69,10 @@ export interface Works { with: SpellId; of: Substance | 'heap'; makes?: true; ca
 // Which slot a spell would stand in, and instead of which other, if the slot is not free.
 export interface Goes { slot: SlotName; instead?: SpellId }
 // What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
-// stands there, for good, or alone where none does; or, past the books' last level, one of these masteries. goes: where
-// each of the spells would go; works: with what of one's own each of them works.
+// stands there, for good, or alone where none does; or one of these virtues; or, past the books' last level, one of these
+// masteries. goes: where each of the spells would go; works: with what of one's own each of them works.
 export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
+  virtues?: readonly VirtueName[];
   slots?: readonly { slot: SlotName; spell?: SpellId }[]; goes?: readonly Goes[];
   works?: readonly (Works | undefined)[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
@@ -93,7 +100,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // either side of that; until: the tick at which it is gone. returns: the blow goes back to whoever struck it, and falls
 // on them. cracks: a pane is broken by a blow too heavy for it, which it has taken. gives: as it goes, all that it took
 // goes out at once, all round and so far, so many blows of them. masters: a mastery, and what it gives a choice of at
-// once. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home as one.
+// once; leans: a virtue. steps, joins: a likeness steps out of whoever plays as an image of theirs is struck, and comes home as one.
 // shared: a blow has told on another too, who is not whoever
 // plays. lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. ebbs: the
 // flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
@@ -172,6 +179,7 @@ export type Happening =
   | { kind: 'level'; level: number; offers?: Offered }
   | { kind: 'learns'; spell: SpellId }
   | { kind: 'masters'; mastery: MasteryName; offers?: Offered }
+  | { kind: 'leans'; virtue: VirtueName }
   | { kind: 'charmed'; charm: CharmName; slot: SlotName; spell?: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }

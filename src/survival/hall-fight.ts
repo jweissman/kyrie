@@ -22,6 +22,7 @@ import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing } from './hall-standing';
 import { HallThrown } from './hall-thrown';
+import { HallVirtues } from './hall-virtues';
 import { HallWeb } from './hall-web';
 import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
 
@@ -50,6 +51,9 @@ export class HallFight {
   readonly burning: HallBurning;
   readonly coats: HallCoats;
   private readonly thrown: HallThrown;
+  // What whoever plays gathers by how they go; and whether that has changed what they are since it was last asked.
+  readonly virtues: HallVirtues;
+  other = false;
   private readonly jars: HallJars | undefined;
   private readonly cold = new HallCold(this.say.bind(this));
   private went: Place = [0, 1];
@@ -82,6 +86,7 @@ export class HallFight {
       strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
     this.coats = new HallCoats({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       blasts: this.blasts.bind(this), fire: this.burns.bind(this) });
+    this.virtues = new HallVirtues({ player, foes: this.all.bind(this), stands: this.leans.bind(this) });
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.fire.bind(this), casters: this.casters.bind(this),
@@ -126,9 +131,13 @@ export class HallFight {
     this.walked(at);
     if (sees) { this.shots.sees = sees; }
     if (this.tick % HallFight.ticks === 0) { this.rules.passes(); this.told(); }
+    this.virtues.on(this.tick, this.goes);
     this.shots.casts(this.tick);
     if (this.able()) { this.slots.on(this.tick); }
-    if (signs && this.shots.signed(signs)) { this.slots.signed(at, this.tick); }
+    if (signs && this.shots.signed(signs)) {
+      this.slots.signed(at, this.tick);
+      this.virtues.fills(this.shots.signature?.fills ?? 0, this.tick);
+    }
     if (strikes) { this.struck(); }
     this.shots.flies();
     this.burning.on(this.tick);
@@ -231,6 +240,10 @@ export class HallFight {
   drinks(what: ArenaAbility): void {
     this.rules.drinks(this.player.fighter, what, this.tick);
     this.told();
+  }
+  private leans(gives?: string, instead?: string): void {
+    this.rules.stands(this.player.fighter, gives, instead);
+    this.other = true;
   }
   private alight(foe: Body): boolean { return this.burning.has(foe); }
   private kindles(on: Body, when: string): void {

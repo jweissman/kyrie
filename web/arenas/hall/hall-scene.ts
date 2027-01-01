@@ -181,8 +181,9 @@ export class HallScene {
   }
   // What the staff, the signature and the dangers throw on the floor.
   private lights({ still }: Page): { marks: Effect[] } {
-    const { play: { walk: { at }, rats, ready } } = this;
+    const { play: { walk: { at }, rats, ready, leant } } = this;
     return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2)] : [],
+        ...HallMarks.leant(at, leant),
         ...HallDangers.marks(rats.all, still), ...this.play.feel.marks(at)] };
   }
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and
@@ -261,8 +262,8 @@ export class HallScene {
   // The one about whoever plays is the signature's alone, and fills as it does.
   // It swells a little as gold comes to them.
   private rings(ready: number, still: boolean): Ring[] {
-    const { walk: { at, goal }, feel } = this.play, swells = still ? 0 : feel.part('gold');
+    const { walk: { at, goal }, feel, leant } = this.play, swells = still ? 0 : feel.part('gold');
     return [{ at, wide: 0.66 + 0.07 * swells, through: 0.6, part: ready, thick: 2.4 + swells },
-      ...feel.rings(at, still), ...goal ? [{ at: goal, wide: 0.3 }] : []];
+      ...HallMarks.rings(at, leant), ...feel.rings(at, still), ...goal ? [{ at: goal, wide: 0.3 }] : []];
   }
 }

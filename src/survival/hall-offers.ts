@@ -1,5 +1,6 @@
 import { Charms, slotNames, type CharmName } from '../rules/charms';
 import { Masteries, type MasteryName } from '../rules/masteries';
+import { virtueNames, Virtues, type VirtueName } from '../rules/virtues';
 import type { HallDraws } from './hall-draws';
 import { HallJoins } from './hall-joins';
 import { HallLessons } from './hall-lessons';
@@ -7,12 +8,13 @@ import { HallLevels } from './hall-levels';
 import type { HallSelf } from './hall-self';
 import type { Offered, SpellId } from './hall-types';
 
-// What a level is a choice of (DR-726, DR-727): at some a spell, one of three; and at others a charm, and which slot it
-// goes to, on the spell there or alone.
+// What a level is a choice of (DR-726, DR-727): at some a spell, one of three; at others a charm, and which slot it
+// goes to, on the spell there or alone; and at two a virtue (OR-14370).
 export class HallOffers {
   // At which levels a charm is offered, the second among them, as whoever is new to it comes that far; at all others a
   // spell, while there is one to be had.
-  private static readonly charms: readonly number[] = [2, 4, 5, 7, 8, 10];
+  private static readonly charms: readonly number[] = [2, 4, 7, 8, 10];
+  private static readonly virtues: readonly number[] = [5, 15];
   private static readonly most = 3;
   constructor(private readonly draws: HallDraws) {}
   at(level: number, self: HallSelf): Offered | undefined {
@@ -26,6 +28,10 @@ export class HallOffers {
       ...HallJoins.offered(offers, self.standing.map(s => s.spell)) };
   }
   private offers(level: number, self: HallSelf): Offered | undefined {
+    const { virtues: leant = [] } = self.charms;
+    if (HallOffers.virtues.includes(level) && leant.length < Virtues.most) {
+      return { spells: [], virtues: this.some(virtueNames.filter(v => !leant.includes(v)), level) };
+    }
     const had = self.charms.masteries ?? [], all = Object.keys(HallLessons.masteries) as MasteryName[];
     const masteries = HallLevels.past(level) ? this.some(all.filter(m => !had.includes(m)), level) : [];
     return masteries.length ? { spells: [], masteries } : this.lesser(level, self);
@@ -47,7 +53,7 @@ export class HallOffers {
     }
     return undefined;
   }
-  private some<T extends SpellId | MasteryName>(all: readonly T[], level: number): readonly T[] {
+  private some<T extends SpellId | MasteryName | VirtueName>(all: readonly T[], level: number): readonly T[] {
     const by = new Map(all.map(id => [id, this.draws.of('offer', level, id)]));
     return [...all].sort((a, b) => by.get(a)! - by.get(b)!).slice(0, HallOffers.most);
   }
