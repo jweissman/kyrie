@@ -8,6 +8,7 @@ import { Words } from './words';
 import { ToldBodies } from './told-bodies';
 import { ToldRegard } from './told-regard';
 import { ToldSearch } from './told-search';
+import { ToastWords } from './toast-words';
 
 // What an act did to the company, told after the act's own words (OR-8131): its typed consequences (ActConsequences,
 // from its committed writes) that no line of the engine's has told already (a thing a resolution took, told by its
@@ -148,7 +149,7 @@ export class ToldConsequences {
   private static held(held: readonly Held[]): string[] {
     const gained = held.filter(c => c.kind === 'acquired').map(c => this.many(c));
     // What is spent is said with what is left of it ("you give up 6 coin (4 left)"): the price was the row's.
-    const spent = held.filter(c => c.kind === 'spent').map(c => `${this.many(c)} (${c.left} left)`);
+    const spent = held.filter(c => c.kind === 'spent').map(c => `${this.many(c)}${ToastWords.after(c.left, 'left')}`);
     return [...gained.length ? [`you gain ${Words.listed(gained)}`] : [],
       ...spent.length ? [`you give up ${Words.listed(spent)}`] : []];
   }

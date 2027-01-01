@@ -1,5 +1,6 @@
 import type { CampaignView } from '../campaign-view';
 import type { Screen } from '../presentation/screen-types';
+import { ToastWords } from '../presentation/toast-words';
 
 type Resource = { id: string; name: string; amount: number };
 
@@ -8,9 +9,7 @@ type Resource = { id: string; name: string; amount: number };
 // the world holds more than anything costs (Wealth.uncounted), and while the purse is of that order no client says
 // the number.
 export class ScreenPurse {
-  // A purse of this order is a prince's: half the world's uncounted purse (src/world/wealth.ts, Wealth.uncounted, which
-  // the screen may not import; test/features/world/the-purse-by-standing holds the two together).
-  static readonly uncounted = 500_000;
+  static readonly uncounted = ToastWords.uncounted;
   static of(campaign: CampaignView, resources: Resource[] | undefined): Screen['purse'] {
     return { coin: this.amount(resources, 'gold'), rations: this.amount(resources, 'rations'),
       other: (resources ?? []).filter(r => !['gold', 'rations'].includes(r.id) && r.amount > 0)

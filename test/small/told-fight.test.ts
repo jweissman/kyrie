@@ -57,7 +57,7 @@ describe('the fight and the body, told by the record', () => {
     perceptions: [{ id: 'temper_defends@bear,party,lair,words', text: 'The bear comes at you to drive you off.' }],
     } as unknown as CampaignEvent;
     const lines = [{ text: 'The bear comes at you to drive you off.', kind: 'event' },
-      { text: 'You give up 1 ration (0 left).', kind: 'event', update: true,
+      { text: 'You give up 1 ration (none left).', kind: 'event', update: true,
         consequences: [{ kind: 'spent', of: 'rations', quantity: 1, left: 0, name: 'ration', handled: 'told' }] },
     ] as ExchangeLine[];
     expect(ToldFight.breaches(c, fought, lines).map(b => `${b.kind}: ${b.change.split(' ')[0]}`))

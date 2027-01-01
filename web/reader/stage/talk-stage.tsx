@@ -270,10 +270,10 @@ export class TalkStage {
   // Each row is marked as the question marks it (TalkAsked.marks): none had been drawn, so that the green that led to a
   // trader, and to Trade, ended at the thing it was for (the owner, 24 December).
   static Trading({ app, q, draw }: { app: ReaderApp; q: TalkAsked; draw: Draw }) {
-    const coin = app.state.frame!.screen.purse.coin, { buys } = q;
+    const { purse } = app.state.frame!.screen, { buys } = q;
     const rows = q.rows.filter(c => c.id !== TradeQuestion.back.id && c.id !== TradeQuestion.more);
     return <section className="trading" aria-label="Trade">
-      <p className="label">{`You have ${coin} ${app.state.frame!.screen.purse.currency ?? 'coin'}`}</p>
+      {!purse.uncounted && <p className="label">{`You have ${purse.coin} ${purse.currency ?? 'coin'}`}</p>}
       {q.refused && <p className="buys">{Typography.curl(q.refused)}</p>}
       {buys.length > 0 && <p className="buys">{ChoicePrice.buys(buys)}</p>}
       <ol className="replies trade-list" data-list {...q.list ? { 'data-list-hint': q.list.id } : {}}

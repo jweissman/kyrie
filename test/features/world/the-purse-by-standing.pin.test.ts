@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Wealth } from '../../../src/world/wealth';
 import { Standings } from '../../../src/world/standings';
 import { ScreenPurse } from '../../../src/ui/screen-purse';
+import { ToastWords } from '../../../src/presentation/toast-words';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. World › The purse by standing (OR-7451; the owner's
 // play, 4 December: "commoner should start with literally nothing. Hero has maybe 5gp at level 0 ... Aristocrat can
@@ -35,6 +36,11 @@ describe('World › The purse by standing', () => {
     expect(Start.coin('prince')).toBe(Wealth.uncounted);
     expect(Wealth.uncounted).toBeGreaterThanOrEqual(ScreenPurse.uncounted);
     expect(Wealth.coin('aristocrat', 20)).toBeLessThan(ScreenPurse.uncounted);
+  });
+  it('tells a prince what was paid or got, and never what is left of a purse that is not counted', () => {
+    expect(ToastWords.sum({ n: -6, left: Wealth.uncounted - 6 }, 'coin', 'pay')).toBe('You pay 6 coin');
+    expect(ToastWords.sum({ n: 66, left: Wealth.uncounted + 60 }, 'coin', 'gain')).toBe('You gain 66 coin');
+    expect(ToastWords.sum({ n: -6, left: 0 }, 'coin', 'pay')).toBe('You pay 6 coin (none left)');
   });
   it('rises by level as the Dungeon Master\'s Guide\'s starting wealth does', () => {
     for (const s of ['commoner', 'hero', 'aristocrat']) {
