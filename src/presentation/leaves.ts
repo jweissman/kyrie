@@ -150,9 +150,12 @@ export class Leaves {
       && !r.done.has(c.command) && !r.ends?.has(c.command));
   }
   // Offered by the last act where the company stayed (Reading.opened): its command, or one of the acts it opens
-  // (Candidate.opened, kept in sight under any lens: LensKept).
-  static opened(c: Choice, command: string | undefined, r: Reading): Pick<Candidate, 'opened'> {
+  // (Candidate.opened, kept in sight under any lens: LensKept). So too a word with whoever has just spoken up
+  // (TalkingWith.spoke).
+  static opened(c: Choice, command: string | undefined, { r, kind, subject }: { r: Reading; kind: Candidate['kind'];
+    subject?: string }): Pick<Candidate, 'opened'> {
     const by = r.opened;
+    if (kind === 'talk' && r.spoke?.has(subject ?? '')) { return { opened: true }; }
     return by?.size && [command, ...Attending.all(c.children ?? []).map(k => k.command)].some(x => !!x && by.has(x))
       ? { opened: true } : {};
   }

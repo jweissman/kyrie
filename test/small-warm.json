@@ -892,7 +892,7 @@
     "test/small/legal-query-prototype.test.ts": 5,
     "test/small/lens-act-armed.test.ts": 100,
     "test/small/lens-focus.test.ts": 3,
-    "test/small/lens-held.test.ts": 232,
+    "test/small/lens-held.test.ts": 798,
     "test/small/lens-kept.test.ts": 117,
     "test/small/lens-pages-clients.test.ts": 87,
     "test/small/lens-question.test.ts": 10,

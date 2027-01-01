@@ -17,7 +17,8 @@ export class Explorer {
   // thing at hand (the cart heaved out of the ditch) is told on the place at rest, not in an empty pane over it.
   // The lens chosen is still the player's, and is turned on again where it holds something (LensHeld, OR-8539).
   static settle(app: ReaderApp) {
-    if (app.state.exploring === 'look' && !app.state.pending && !AtHand.of(app).length) {
+    if (app.state.exploring === 'look' && !app.state.pending
+      && (!AtHand.of(app).length || LensHeld.empty(app, 'things'))) {
       app.setState({ exploring: undefined, kept: false, hovered: undefined });
     }
     LensHeld.told(app);
