@@ -91,12 +91,12 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how
 // many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that brought
 // it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it has come
-// against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the jars stand
-// (HallJars), and one is broken, by what came so.
-// casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
-// goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
-// and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
-// splits: one that was frozen has been broken.
+// against another, or a wall; drops: it has come to rest; rises: it is up again. leaps: one comes
+// down from a gallery, from over a wall to its foot, in so many seconds (HallLeaps). jars, shatters: where the jars
+// stand (HallJars), and one is broken, by what came so. casts: a spell has gone off by the way of its family, and is
+// seen for so long: from a place, or upon one; the way it goes, or the places that its line goes by; at whom, if at
+// one; and how far about. ceases: one that lay there is gone, and where the fire came from, if it burnt. chills: how
+// deep the cold in somebody is now, three being frozen; and splits: one that was frozen has been broken.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -140,6 +140,7 @@ export type Happening =
   | { kind: 'slams'; who: string; at: Place; way: Place; hard: number }
   | { kind: 'drops'; who: string; at: Place }
   | { kind: 'rises'; who: string }
+  | { kind: 'leaps'; who: string; from: Place; at: Place; lasts: number }
   | { kind: 'jars'; all: readonly { jar: number; at: Place }[] }
   | { kind: 'shatters'; jar: number; at: Place; way: Place }
   | { kind: 'wards'; who: string; left: number }
