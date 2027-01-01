@@ -59,8 +59,9 @@ export class LooseBody {
   }
   // whole: as one length, from its beginning to its end.
   private adds(points: Point3[], { places, bones, round }: Chain, whole = false): number[] {
-    const ends = places.slice(1).map((at, i) => [at, bones[Math.min(i, bones.length - 1)]!] as const);
-    return (whole ? ends.slice(-1) : ends).map(([at, bone]) =>
+    const ends = whole ? [[places.at(-1)!, bones.at(-1)!] as const]
+      : places.slice(1).map((at, i) => [at, bones[i]!] as const);
+    return ends.map(([at, bone]) =>
       points.push({ at: Rig.put(this.was[bone]!, at), round, light: 1 }) - 1);
   }
   private lengths({ places, bones }: Chain): Length[] {
@@ -140,8 +141,7 @@ export class LooseBody {
     const out: V[] = limbs.map(({ places: [top] }, i) => put(i < 2 ? trunk.behind : trunk.before, top!));
     for (const { chain: { places, bones }, points } of hung) {
       for (const [i, n] of points.slice(1).entries()) {
-        const k = points.length === 2 ? places.length - 2 : i;
-        out[n] = put(bones[Math.min(k, bones.length - 1)]!, places[k + 1]!);
+        out[n] = points.length === 2 ? put(bones.at(-1)!, places.at(-1)!) : put(bones[i]!, places[i + 1]!);
       }
     }
     return out;

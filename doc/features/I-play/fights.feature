@@ -2396,13 +2396,16 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14347 @P1 @requirement
+  @OR-14347 @P1
   Scenario: A blow throws whoever it strikes, and they strike what they are thrown at
-    Wanted: "more effective use of ragdoll physics" | the owner, 1 January (asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
-    How: by the strength and side of the blow. Acceptance: a thrown foe hurts the foes and breaks the things it hits, stops at a wall, and lies as
-      it fell; a big blow throws many, each its own way; the frames hold with forty thrown at once
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/hall-thrown.test.ts
+    In: the thrown
+    Test: strike whoever they come against, who goes on less far; and it comes to an end
+    Sources: OR-14347: "more effective use of ragdoll physics" (the owner, 1 January; asks/2027-01-01-more-frantic-and-joined-up.md; DR-729)
+    Calls: each can be taken back. Who dies of a blow with a side to it is thrown at least seven tenths of a square, and who lives only by one that
+      took most of what they had, or by its own push; a wide one goes a third as far. They lie half a second. Whoever they knock over takes the
+      books' die of a fall for each two squares left. Fire throws all it reaches out past its edge. Jars by the walls break, and hold
+      nothing. How a body falls is the page's alone (test/loose-body.test.ts), and what breaks is the rules' (test/hall-jars.test.ts)
 
   @OR-14348 @P1 @requirement
   Scenario: What is chosen in the hall makes a path, and there are many of them
@@ -2452,13 +2455,15 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14360 @P1 @requirement
+  @OR-14360 @P1
   Scenario: A heavy blow in the hall is felt: time stops for a moment, the view shakes by its weight, and pieces fly
-    Wanted: "hit flashes and brief hit-stop … camera shake proportional to impact" | the owner, 1 January (asks/2027-01-01-overdoing-the-juice.md; DR-733)
-    How: from the one record of a blow, so that a fight by turns has it too. Acceptance: a small blow does nothing of it, a crowd struck at once
-      stops time once and not forty times, and who asks for less motion has none
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/blow-felt.test.ts
+    In: how heavy a blow is felt to be
+    Test: a small one is nothing, and forty at once stop time once, for no longer than a tenth of a second
+    Sources: OR-14360: "hit flashes and brief hit-stop … camera shake proportional to impact" (the owner, 1 January;
+      asks/2027-01-01-overdoing-the-juice.md; DR-733)
+    Calls: each can be taken back. Time stops for 40 to 90 ms, and no more than once in a third of a second; whoever plays walks on through it, and
+      so do stones and arrows, which may yet strike them; the rules' clock never stops. Whoever asks for less motion has none of it
 
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks

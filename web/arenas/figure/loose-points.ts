@@ -7,7 +7,7 @@ export interface Tie { a: number; b: number; least: number; most: number; firm: 
 export interface Point3 { at: V; round: number; light: number }
 
 // Points that fall, each tied to others (DR-729): where each is and was a moment ago, and by that how fast it goes. In
-// hundredths of a square, and all steps of one length, so that the same throw falls the same way at any pace of frames.
+// hundredths of a square, and all steps of one length, so that the same throw falls the same way again.
 export class LoosePoints {
   // How long a step is, in seconds; how often all ties are put right in each; and how much of its pace a point keeps
   // along the floor and up from it, as it strikes that, and through the air.
