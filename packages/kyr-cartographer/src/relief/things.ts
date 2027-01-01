@@ -1,6 +1,7 @@
 import type { FloorPlan, PlanFixture, Point } from '../plan-types';
 import type { StructureThing } from '../structure-types';
 import type { Colour } from './brush';
+import { Cellarage } from './cellarage';
 import { CutStone } from './cut-stone';
 import { Dice } from './dice';
 import { Devotions } from './devotions';
@@ -63,7 +64,8 @@ export class Things {
       new StillLife(placed, this.by).paint(kind); return;
     }
     if (kind === 'sunthrone') { Throne.paint(placed, this.by); return; }
-    if (Fittings.paint(kind, placed, this.by) || Devotions.paint(kind, placed, this.by)) { return; }
+    if (Fittings.paint(kind, placed, this.by) || Devotions.paint(kind, placed, this.by)
+      || Cellarage.paint(kind, placed, this.by)) { return; }
     if (prop) {
       new PropPainter(this.by, placed).paint(prop, kind);
       this.by.on.profile(at, Fittings.depth(kind));
@@ -71,6 +73,7 @@ export class Things {
     }
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
       || Sights.paint(kind, placed, this.by)) { return; }
+    if (laid === 'crocks') { this.stocked(placed); return; }
     if (laid) { this.board(placed); new TableLaid(placed, this.by).lay(laid); return; }
     if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.wooden(kind, placed)
       && !this.kept(kind, placed)) { this.left(kind, placed); }
@@ -207,6 +210,20 @@ export class Things {
       const off = 0.15 + (long - 0.3) * i / n, wide = (long - 0.3) / n * 0.82, high = 0.76 + 0.08 * dice.next();
       this.by.box(across ? [x + off, y + 0.2, wide, 0.55] : [x + 0.2, y + off, 0.55, wide],
         backs[Math.floor(dice.next() * 5)]!, high, 0, 0);
+    }
+  }
+  // A shelf of jars, with the plates in piles among them.
+  private stocked({ box: [x, y, w, h], across, dice }: Placed): void {
+    const long = across ? w : h, n = Math.floor(long * 2.7), step = (long - 0.3) / n;
+    const clays: Colour[] = [[150, 92, 60], [128, 112, 84], [96, 104, 96], [168, 140, 98]];
+    this.by.box([x, y, w, h], Things.dark, 0.62, 0.1, 0.02);
+    for (let i = 0; i < n; i++) {
+      const off = 0.15 + step * (i + 0.5), aside = 0.48 + 0.06 * dice.next(), plates = dice.next() < 0.3;
+      const at = across ? [x + off, y + aside] as const : [x + aside, y + off] as const;
+      const clay: Colour = plates ? [186, 176, 152] : clays[Math.floor(dice.next() * 4)]!;
+      const r = step * (plates ? 0.48 : 0.4), high = plates ? 0.7 : 0.8 + 0.08 * dice.next();
+      this.by.round(...at, r, clay, high);
+      this.by.round(...at, r * (plates ? 0.66 : 0.5), ThingBrush.of3(clay, plates ? 0.86 : 0.42), high);
     }
   }
   private rack([x, y, w, h]: Box, across: boolean): void {

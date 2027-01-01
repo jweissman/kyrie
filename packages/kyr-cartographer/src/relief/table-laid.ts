@@ -15,7 +15,7 @@ export class TableLaid {
   private at: Point = [0, 0];
   private angle = 0;
   constructor(private readonly it: Placed, private readonly by: ThingBrush) {}
-  lay(what: StructureLaid): void { this[what](); }
+  lay(what: Exclude<StructureLaid, 'crocks'>): void { this[what](); }
   private put(at: Point, angle = 0): this { this.at = at; this.angle = angle; return this; }
   private point([x, y]: Point): Point {
     const c = Math.cos(this.angle), s = Math.sin(this.angle), { it: { cx, cy }, at: [a, b] } = this;
@@ -117,6 +117,39 @@ export class TableLaid {
       this.man(at, 0, i < 3);
     }
     this.put([-160, 36]).cup(); this.put([156, -40]).cup();
+  }
+  // Bread from yesterday at the one end, and at the other the board and the trough of meal for today's.
+  private loaves(): void {
+    this.put([-170, 0], 0.05).slab([134, 88, 50], 3, [-84, -52, 168, 104]);
+    for (const [i, [x, y]] of ([[-48, -20], [0, -24], [48, -18], [-24, 22], [28, 24]] as const).entries()) {
+      this.disc([150, 92, 44], [4, 23, 16], [x, y]).disc([188, 128, 68], [13, 14, 19], [x - 2, y - 3]);
+      this.line([216, 172, 112], [20, 3], [x - 9, y - 8 + i % 3], [x + 8, y - 1 - i % 2]);
+    }
+    this.put([40, 6], -0.04).slab([206, 190, 152], 1, [-62, -60, 124, 118]).disc([222, 206, 168], [2, 34, 9], [-8, 4]);
+    this.put([176, -8]).disc([122, 76, 44], [14, 42]).disc([214, 198, 158], [15, 35, 22]);
+    this.put([112, 52], 0.5).line(lead, [3, 7], [-30, 0], [16, 0]).line(dark, [5, 8], [16, 0], [34, 0]);
+  }
+  // What is being cut up for the pot, with the knife laid down by it.
+  private roots(): void {
+    this.put([-60, 4], -0.06).slab([158, 110, 64], 4, [-84, -50, 168, 100]);
+    for (const [x, y] of [[-54, -24], [-34, -10], [-56, 4], [-30, 16]] as const) {
+      this.line([196, 104, 42], [8, 11], [x - 16, y], [x + 14, y + 3])
+        .line([74, 112, 52], [9, 6], [x - 30, y - 4], [x - 16, y]);
+    }
+    for (const [x, y] of [[20, -26], [38, -16], [24, -6]] as const) { this.disc([214, 190, 156], [6, 10, 15], [x, y]); }
+    this.line(lead, [6, 8], [18, 26], [58, 20]).line(dark, [8, 9], [58, 20], [78, 17]);
+    this.put([-212, -10]).disc([62, 96, 52], [3, 34, 26]).disc([104, 138, 74], [18, 20, 30], [-4, -5]);
+    this.put([96, -28]).disc([62, 96, 52], [3, 28, 22]).disc([104, 138, 74], [14, 16, 25], [-3, -4]);
+    this.put([196, 10]).disc([176, 94, 48], [26, 46]).disc([64, 40, 30], [27, 39]).cup();
+  }
+  // For those who are to carry them in: a jug, and cups set out in rows, one of them on its side.
+  private cups(): void {
+    this.put([-84, -22]).disc([150, 92, 60], [22, 22, 30]).disc([66, 34, 26], [31, 15]);
+    for (const [i, x] of [-30, 4, 38, 72].entries()) {
+      for (const y of [-34, 2]) { if (i < 3 || y > 0) { this.put([x, y]).cup(); } }
+    }
+    this.put([78, -36], 0.5).line(clay, [8, 18], [-10, 0], [8, 0]).disc(wine, [9, 7], [12, 0]);
+    this.put([-60, 42], 0.1).slab([196, 186, 164], 1, [-34, -14, 68, 28]);
   }
   private man(at: Point, z: number, light: boolean): void {
     const c: Colour = light ? [216, 204, 174] : [40, 26, 28];

@@ -3,6 +3,7 @@ import { ArenaLinks, type WayTo } from '../../src/topology/arenas/arena-links';
 import type { ArenaSheet, Spawn } from '../../src/topology/arenas/arena-types';
 import { Contents, type Held } from '../../src/world/contents';
 import { Errands, type Errand } from '../../src/world/errands';
+import { Holes, type HoleTold } from '../../src/world/holes';
 import { WayWords, type WayTold } from '../../src/world/way-words';
 
 // What the page is told of an arena besides its floor (web/arenas/arena-types.ts): how many rats it has, where one who
@@ -10,11 +11,14 @@ import { WayWords, type WayTold } from '../../src/world/way-words';
 // opens: of a way that opens to whoever carries a thing, what it says to them.
 export interface ArenaTold extends Omit<ArenaSheet, 'bolt' | 'spawns'> { rats: number; wakes: WayTo;
   spawns: readonly (Spawn & { told?: WayTold; opens?: WayTold })[]; held: Record<string, Held>;
-  errands?: readonly ErrandTold[]; kinds?: object;
+  errands?: readonly ErrandTold[]; kinds?: object; holes?: readonly HoleAt[];
   // It is not offered until it has been come to by its gate.
   later?: true }
 // An errand at a thing of it, by that one's name, and where on that what is taken lies.
 export interface ErrandTold extends Errand { thing: string; at: Point }
+
+// A hole of it, by its name, and where its mouth is, which something may stand before.
+export interface HoleAt extends HoleTold { thing: string; at: Point }
 
 export class ArenaTellings {
   // Where whoever falls wakes: before the throne of the last king.
@@ -23,12 +27,13 @@ export class ArenaTellings {
   private static readonly rats: Readonly<Record<string, number>> = { 'under-the-hall': 8, 'great-hall': 6,
     'gatehouse-under': 5 };
   static of({ bolt: _, ...sheet }: ArenaSheet): ArenaTold {
-    const { kind, pointed, spawns } = sheet, errands = this.errands(sheet);
+    const { kind, pointed, spawns } = sheet, errands = this.errands(sheet), holes = this.holes(sheet);
     const told = spawns.map(s => {
       const opens = s.key && Errands.opened(kind, s.id);
       return { ...s, ...WayWords.of(kind, s.id), ...opens && { opens } };
     });
-    return { ...sheet, ...errands.length && { errands }, ...ArenaLinks.beyond(kind) && { later: true as const },
+    return { ...sheet, ...errands.length && { errands }, ...holes.length && { holes },
+      ...ArenaLinks.beyond(kind) && { later: true as const },
       rats: this.rats[kind] ?? 0, wakes: this.wakes, held: this.held(sheet),
       spawns: kind === this.wakes.arena ? [...told, ...this.throne(pointed)] : told };
   }
@@ -47,6 +52,12 @@ export class ArenaTellings {
         : [x + 0.85, y + tall / 2 - (p.high ?? 0)] as const }] : [];
     });
   }
+  private static holes({ kind, pointed }: Pick<ArenaSheet, 'kind' | 'pointed'>): HoleAt[] {
+    return pointed.filter(p => p.what === 'thing').flatMap(p => {
+      const told = Holes.of(kind, p.kind, p.room?.split('/').at(-1)), [x, y, wide] = p.at;
+      return told ? [{ ...told, thing: p.name, at: [x + wide / 2, y] as const }] : [];
+    });
+  }
   private static throne(pointed: readonly Pointed[]): Spawn[] {
     return pointed.filter(p => p.kind === 'greatthrone')
       .map(({ at: [x, y, wide, tall] }) => ({ id: this.wakes.way, at: [x + wide / 2, y + tall + 3], facing: 1 }));
@@ -56,7 +67,7 @@ export class ArenaTellings {
     const rooms = Object.fromEntries(pointed.filter(p => p.what === 'room').map(p => [p.name, p.kind]));
     return Object.fromEntries(pointed.filter(p => p.what === 'thing').flatMap(p => {
       const use = rooms[p.room ?? ''], name = this.named(of, p);
-      const held = Contents.of({ name, kind: p.kind, tombs, ...use && { use } });
+      const held = Contents.of({ name, kind: p.kind, tombs, room: p.room?.split('/').at(-1) ?? '', ...use && { use } });
       return held ? [[p.name, held]] : [];
     }));
   }

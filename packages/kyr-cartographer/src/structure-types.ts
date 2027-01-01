@@ -114,6 +114,7 @@ export interface StructureMark {
 // workshop; and what is a sight in itself.
 export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
   | 'pew' | 'highaltar' | 'kneeler' | 'graveslab' | 'candlestand' | 'oillamp' | 'litlamp'
+  | 'coldoven' | 'rathole' | 'spilt' | 'drain'
   | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
   | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
@@ -125,8 +126,8 @@ export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'c
   | 'greatthrone' | 'sunthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire' | 'gem' | 'basin';
 // How a great stone set up on a foot is cut (Cuts).
 export type StructureCut = 'spire' | 'block' | 'blades' | 'lozenge' | 'fan' | 'thicket' | 'round' | 'hourglass';
-// What a long table is in use for (TableLaid).
-export type StructureLaid = 'chart' | 'letter' | 'volumes' | 'game';
-// room: none, where it stands outside on the land. cut: of a gem. laid: of a table.
+// What a long table is in use for (TableLaid); or a shelf, where it holds crocks and no books.
+export type StructureLaid = 'chart' | 'letter' | 'volumes' | 'game' | 'loaves' | 'roots' | 'cups' | 'crocks';
+// room: none, where it stands outside on the land. cut: of a gem. laid: of a table or a shelf.
 export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side;
   cut?: StructureCut; prop?: Prop; laid?: StructureLaid }

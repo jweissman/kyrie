@@ -197,6 +197,7 @@ export class ArenaPage {
     this.beside();
     this.does(at);
   }
+  stops(at: Point): string | undefined { return this.play?.loose.against(at)?.name; }
   // The act a thing is for is named and handed out, and never done here.
   private does(at: Standing): void {
     const act = ArenaUses.of(at, this.shown!, this)?.act;
