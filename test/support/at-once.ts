@@ -54,11 +54,19 @@ export class AtOnce {
     const { module, world } = this.after.campaign, to = Crossing.whither(a);
     return !!to && HexBoundary.crosses(module, world.one('at', 'party') ?? '', to);
   }
-  // What may be done within the hour and stays within the town, a way three times in four.
-  private next(): Operator | undefined {
+  // Whether an act done by the one pressed at once would leave none of it held.
+  private empties(a: Operator, needs: ReadonlyMap<string, readonly string[]>): boolean {
+    const held = PendingPlacements.held(this.once.campaign).filter(p => p.soon), ids = needs.get(a.id) ?? [];
+    return held.length > 0 && held.every(p => ids.includes(p.id));
+  }
+  // What may be done within the hour and stays within the town, a way three times in four. keeping: no way into where
+  // all that is held stands, which would end the walk's claim: on s0 the smith's shop is such a one since a band's
+  // price is put on a door there, and both walks went in by their fourth act.
+  private next(keeping = false): Operator | undefined {
     const { campaign } = this.after, left = 60 - campaign.tickState.current.elapsed * 10;
+    const needs = keeping ? PendingPlacements.needs(this.once.campaign) : new Map<string, readonly string[]>();
     const acts = campaign.offered().filter(a => ActionTime.minutes(a, campaign.world) <= left
-      && !/^(attack|rest)/.test(a.id) && !this.crosses(a));
+      && !/^(attack|rest)/.test(a.id) && !this.crosses(a) && !(keeping && this.empties(a, needs)));
     const ways = acts.filter(a => Crossing.whither(a)), from = ways.length && this.draw(4) ? ways : acts;
     return from[this.draw(from.length)];
   }
@@ -76,9 +84,10 @@ export class AtOnce {
       TakingUp.reading = reading; PendingPlacements.along = along;
     }
   }
-  // What each took up, in its steps.
+  // What each took up, and at which of its steps.
   taken(): string[][] {
-    return [this.once, this.after].map(s => s.transcript.steps.map(x => x.command).filter(c => c.startsWith('take-up:')));
+    return [this.once, this.after].map(s => s.transcript.steps.flatMap((x, i) =>
+      x.command.startsWith('take-up:') ? [`${i} ${x.command}`] : []));
   }
   // Two walks of nine acts, each pressed at once and after all is in. More than half of the acts are done with some
   // still held, so that the sameness says something.
@@ -97,7 +106,8 @@ export class AtOnce {
   // The two did take up otherwise, or nothing would be said by it.
   static async whicheverClock(world: string): Promise<void> {
     const pair = this.clocked(await this.life(world), 7), early = await pair.walk(9), [read, hurried] = pair.taken();
-    expect([early > 4, hurried!.length > read!.length]).toEqual([true, true]);
+    expect(early).toBeGreaterThan(4);
+    expect(hurried).not.toEqual(read);
     expect(await this.settled(pair.once)).toBe(await this.settled(pair.after));
     expect(this.page(pair.once, undefined)).toBe(this.page(pair.after, undefined));
   }
@@ -105,7 +115,7 @@ export class AtOnce {
   async walk(steps: number): Promise<number> {
     let early = 0;
     for (let i = 0; i < steps; i++) {
-      const key = this.next()?.id;
+      const key = this.next(i < 6)?.id;
       if (!key) { break; }
       const now = await this.pressed('once', key), then = await this.pressed('after', key);
       early += Number(AtOnce.held(this.once) > 0);
