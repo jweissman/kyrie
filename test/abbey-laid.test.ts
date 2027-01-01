@@ -229,7 +229,7 @@ describe('the fourteen letters of the academy', () => {
     expect(t.j.latest).toContain('every one of them leans');
     await t.to('hall');
     expect(t.j.seen()).toContain('A twelfth slate');
-    await t.talk('teacher', 'about the forty As');
+    await t.talk('schoolman', 'about the forty As');
     expect(t.j.latest).toContain('read it with the lamp out');
   }, 120_000);
   it('are read out, all of them, and hang on the wall in their order for whoever comes in', async () => {
@@ -262,12 +262,12 @@ describe('the fourteen letters of the academy', () => {
     const t = await AcademyTold.start('holly');
     await t.up();
     await t.to('hall');
-    await t.talk('teacher', 'the letter on the sill');
+    await t.talk('schoolman', 'the letter on the sill');
     t.below();
     await t.talk('near', 'about the academy', 'the first of the letters');
     await t.up();
     await t.to('hall');
-    await t.talk('teacher', 'what he meant by forty As');
+    await t.talk('schoolman', 'what he meant by forty As');
     expect(t.j.latest).toContain('But there was never an answer');
   }, 120_000);
 });

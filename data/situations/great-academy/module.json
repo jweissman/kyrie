@@ -24,6 +24,6 @@
     "taught_since": { "type": "query" }
   },
   "generation": { "type": "great_academy", "context": { "ancestry": "human" }, "templates": "templates.json" },
-  "exports": { "house": "house", "porter": "porter", "head": "head", "teacher": "teacher" },
+  "exports": { "house": "house", "porter": "porter", "head": "head", "schoolman": "schoolman" },
   "unclocked": "the academy has stood for two hundred years, and teaches whoever comes"
 }

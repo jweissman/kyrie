@@ -14,15 +14,15 @@ Module great_academy "The academy on the mountain" {
   Query read_since() means false.
   Query taught_since() means false.
 
-  Person teacher "Someone" at hall {
+  Person schoolman "Someone" at hall {
     Role "who teaches the beginners, with chalk on both his knees". Peaceable. Pronouns he. Manner compassionate.
-    Greets "'There is room on the bench,' says {teacher}. 'Everybody here is at the beginning. It is a good place to sit.'".
-    Greets again "{teacher} holds a slate up to the window to see whose it is, and gives it back to the wrong child.".
+    Greets "'There is room on the bench,' says {schoolman}. 'Everybody here is at the beginning. It is a good place to sit.'".
+    Greets again "{schoolman} holds a slate up to the window to see whose it is, and gives it back to the wrong child.".
   }
   // For a company that has come up here first.
-  Entity writes_home: fact "{teacher} writes every winter to {near}, and has never had an answer.".
-  Topic on_the_sill with teacher "Ask {teacher} about the letter on the sill" when not knows(actor, forty) and not dealt_with() once {
-    Says "'That is to {near}, who keeps the inn below,' says {teacher}. 'I send one every winter. Nobody has ever answered.' He moves it nearer to the light. 'If you go down that way, you might ask whether they come.'".
+  Entity writes_home: fact "{schoolman} writes every winter to {near}, and has never had an answer.".
+  Topic on_the_sill with schoolman "Ask {schoolman} about the letter on the sill" when not knows(actor, forty) and not dealt_with() once {
+    Says "'That is to {near}, who keeps the inn below,' says {schoolman}. 'I send one every winter. Nobody has ever answered.' He moves it nearer to the light. 'If you go down that way, you might ask whether they come.'".
     On discuss { Assert knows(actor, writes_home). }
   }
   Objective ask_below when knows(party, writes_home) and not knows(party, kept_all) and not dealt_with() and able(near) until knows(party, kept_all) toward near "Ask {near} about the academy, and whether the letters come.".
@@ -30,18 +30,18 @@ Module great_academy "The academy on the mountain" {
   Objective enter when been(party, outside) and knows(party, forty) and not dealt_with() until been(party, gate) toward gate "Go in at the gate of the academy.".
   Objective ask_porter when been(party, gate) and knows(party, forty) and able(porter) and not knows(party, behind_door) and not knows(party, in_order) and not dealt_with() until knows(party, behind_door) toward porter "Ask the porter about {near}'s brother.".
   Topic brother_talk with porter "Ask {porter} about {near}'s brother" when knows(actor, forty) and not knows(actor, behind_door) and not dealt_with() once {
-    Says "'{teacher} came up in the snow to learn to read, and was ashamed to say so,' says {porter}. 'He swept my step for two winters before anybody found it out. Look behind the kitchen door, low down. We have never painted over it.'".
+    Says "'{schoolman} came up in the snow to learn to read, and was ashamed to say so,' says {porter}. 'He swept my step for two winters before anybody found it out. Look behind the kitchen door, low down. We have never painted over it.'".
     On discuss { Assert knows(actor, behind_door). }
   }
-  Entity behind_door: fact "{near}'s brother is {teacher}. He swept the step of the academy for two winters, and something of his is behind the kitchen door, low down.".
-  Initially Assert tellsWhere(behind_door, teacher, hall).
+  Entity behind_door: fact "{near}'s brother is {schoolman}. He swept the step of the academy for two winters, and something of his is behind the kitchen door, low down.".
+  Initially Assert tellsWhere(behind_door, schoolman, hall).
   // The ways differ in every academy, so whoever is asked tells all that can be seen, and the company goes straight there.
   Rule ways_told when knows(party, behind_door) and connects(?w, ?a, ?b) and within(?a, house) and within(?b, house)
     and visibleTo(?w, party) and not leadsVia(behind_door, ?w) { Assert leadsVia(behind_door, ?w). }
 
   // ── The kitchen ────────────────────────────────────────────────────────────────────────────────────────────────
   Observe kitchen_scene at kitchen when true "Bread is coming out, and nobody stops for you. The door stands open against the wall, as it does all day.".
-  Entity scratched: fact "{teacher} cut his first letters in the plaster behind the kitchen door, with a nail. The last thing that he cut there is the word for the library.".
+  Entity scratched: fact "{schoolman} cut his first letters in the plaster behind the kitchen door, with a nail. The last thing that he cut there is the word for the library.".
   Objective look_door when knows(party, behind_door) and not knows(party, scratched) and not knows(party, in_order) and not dealt_with() until knows(party, scratched) toward kitchen "Look behind the kitchen door.".
   Action look_behind "Look behind the kitchen door" once at kitchen {
     Requires knows(actor, behind_door).
@@ -52,25 +52,25 @@ Module great_academy "The academy on the mountain" {
 
   // ── The library ────────────────────────────────────────────────────────────────────────────────────────────────
   Observe library_scene at library when true "The shelves go up out of the light, and there is a ladder to every one. Somewhere a page is turned.".
-  Entity loans: fact "{teacher} signed for his books with a cross for eight winters, and in the ninth with his name. He teaches the beginners now, in the hall.".
-  Objective look_loans when knows(party, scratched) and not knows(party, loans) and not knows(party, in_order) and not dealt_with() until knows(party, loans) toward library "Look for {teacher} in the library's book of loans.".
+  Entity loans: fact "{schoolman} signed for his books with a cross for eight winters, and in the ninth with his name. He teaches the beginners now, in the hall.".
+  Objective look_loans when knows(party, scratched) and not knows(party, loans) and not knows(party, in_order) and not dealt_with() until knows(party, loans) toward library "Look for {schoolman} in the library's book of loans.".
   Action look_loaned "Look through the book of loans" once at library {
     Requires knows(actor, scratched).
     Time 10 minutes.
-    Result "Whoever takes a book away signs for it. One of them signs with a cross, winter after winter, and always for the same book. In the ninth winter there is a name in place of the cross, {teacher}, and it runs off the edge of the page. The last line of all is his: twelve slates, for the beginners, in the hall.".
+    Result "Whoever takes a book away signs for it. One of them signs with a cross, winter after winter, and always for the same book. In the ninth winter there is a name in place of the cross, {schoolman}, and it runs off the edge of the page. The last line of all is his: twelve slates, for the beginners, in the hall.".
     On success { Assert knows(actor, loans). }
   }
 
   // ── The hall ───────────────────────────────────────────────────────────────────────────────────────────────────
   Observe hall_scene at hall when true "The long tables are cleared until supper. Eleven people of all sizes sit along one bench, with slates on their knees. The smallest is showing the oldest how to hold the chalk.".
-  Objective ask_meant when knows(party, loans) and able(teacher) and not knows(party, in_order) and not dealt_with() until knows(party, in_order) toward teacher "Ask {teacher} what he meant by forty As.".
-  Topic meant with teacher "Ask {teacher} what he meant by forty As" when knows(actor, forty) and not knows(actor, in_order) and not dealt_with() once {
-    Says "He unties them, and lays them along the bench in their order. 'That is A,' says {teacher}. 'I had only just got it. I sent it down with the carter the same night.' There is a B after it, and by the ninth there is a name, and the last is a whole page. 'I thought that we should learn it together,' he says. 'But there was never an answer.'".
+  Objective ask_meant when knows(party, loans) and able(schoolman) and not knows(party, in_order) and not dealt_with() until knows(party, in_order) toward schoolman "Ask {schoolman} what he meant by forty As.".
+  Topic meant with schoolman "Ask {schoolman} what he meant by forty As" when knows(actor, forty) and not knows(actor, in_order) and not dealt_with() once {
+    Says "He unties them, and lays them along the bench in their order. 'That is A,' says {schoolman}. 'I had only just got it. I sent it down with the carter the same night.' There is a B after it, and by the ninth there is a name, and the last is a whole page. 'I thought that we should learn it together,' he says. 'But there was never an answer.'".
     On discuss { Assert knows(actor, in_order). }
   }
-  Objective tell_him when knows(party, in_order) and able(teacher) and not knows(party, would_teach) and not dealt_with() until knows(party, would_teach) toward teacher "Tell {teacher} that {near} cannot read.".
-  Topic cannot_read with teacher "Tell {teacher} that {near} cannot read" when knows(actor, in_order) and not knows(actor, would_teach) and not dealt_with() once {
-    Says "'No,' says {teacher}, after a time. 'Of course not. You would need somebody there to tell you which way up it goes.' He finds a new piece of chalk, and puts it into your hand. 'Do not read them out. Begin with the A. There is plenty of time, and I should like to have a letter back.'".
+  Objective tell_him when knows(party, in_order) and able(schoolman) and not knows(party, would_teach) and not dealt_with() until knows(party, would_teach) toward schoolman "Tell {schoolman} that {near} cannot read.".
+  Topic cannot_read with schoolman "Tell {schoolman} that {near} cannot read" when knows(actor, in_order) and not knows(actor, would_teach) and not dealt_with() once {
+    Says "'No,' says {schoolman}, after a time. 'Of course not. You would need somebody there to tell you which way up it goes.' He finds a new piece of chalk, and puts it into your hand. 'Do not read them out. Begin with the A. There is plenty of time, and I should like to have a letter back.'".
     On discuss { Assert knows(actor, would_teach). }
   }
 
@@ -100,11 +100,11 @@ Module great_academy "The academy on the mountain" {
   Topic porter_page with porter "Ask {porter} about the page by the gate" when taught_since() once {
     Says "'He has been down to look at it six times,' says {porter}. 'I offered to carry it up to him. He tells me that he likes the walk.'".
   }
-  Topic teacher_read with teacher "Ask {teacher} about {near}" when read_since() once {
-    Says "'{near} came up with the carter, and read to me,' says {teacher}. 'It was not what I had written. It was a good deal better.' He feels along the wall for his hat. 'I had cleared a nail for the letter that I was to have. It does very well for this.'".
+  Topic teacher_read with schoolman "Ask {schoolman} about {near}" when read_since() once {
+    Says "'{near} came up with the carter, and read to me,' says {schoolman}. 'It was not what I had written. It was a good deal better.' He feels along the wall for his hat. 'I had cleared a nail for the letter that I was to have. It does very well for this.'".
   }
-  Topic teacher_taught with teacher "Ask {teacher} about the forty As" when taught_since() once {
-    Says "'They lean,' says {teacher}. 'Mine leaned.' He shuts his eyes, and goes along the first line of them with his thumb. 'Feel that. It is pressed so hard that I could read it with the lamp out.'".
+  Topic teacher_taught with schoolman "Ask {schoolman} about the forty As" when taught_since() once {
+    Says "'They lean,' says {schoolman}. 'Mine leaned.' He shuts his eyes, and goes along the first line of them with his thumb. 'Feel that. It is pressed so hard that I could read it with the lamp out.'".
   }
   Topic head_read with head "Ask {head} about the two chairs" when read_since() and been(actor, hall) once {
     Says "'They talked for two nights, and I could hear them laughing from here,' says {head}. 'He was waiting for one thing in the world, and I have seen to it that he will not have it. I would do it again. I do not like it any better for that.'".
