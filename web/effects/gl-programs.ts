@@ -24,6 +24,12 @@ export class GlPrograms {
       gl.uniform4fv(at.get(name)!, all);
     }
   }
+  // How the picture last bound is read: between its points, or the nearest; and beyond its sides.
+  held(read: number, [beside, above]: readonly [number, number]): void {
+    const { gl } = this;
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, read], [gl.TEXTURE_MAG_FILTER, read],
+      [gl.TEXTURE_WRAP_S, beside], [gl.TEXTURE_WRAP_T, above]] as const) { gl.texParameteri(gl.TEXTURE_2D, k, v); }
+  }
   draw(corners: readonly number[]): void {
     const { gl, each } = this;
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(corners), gl.STREAM_DRAW);
