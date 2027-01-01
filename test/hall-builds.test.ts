@@ -64,13 +64,17 @@ describe('a shield that gives back', () => {
     const fight = begun(rats, ['force_shield'], { grafts }, 'force_shield'), near = (): number =>
       fight.foes.filter(f => Math.hypot(...f.at) < 3).length;
     let all: readonly Receipt[] = [], most = 0;
-    const threw = new Set<string>();
+    const struck = new Set<string>(), threw = new Set<string>();
     for (let n = 0; !of(all, 'gives').length && n < 12 * HallClock.ticks; n++) {
       all = fight.on([0, 0]);
       most = Math.max(most, near());
-      for (const { who } of of(all, 'returns')) { if (of(all, 'flies').some(f => f.who === who)) { threw.add(who); } }
+      for (const { who } of of(all, 'returns')) {
+        struck.add(who);
+        if (of(all, 'flies').some(f => f.who === who)) { threw.add(who); }
+      }
     }
-    expect([of(all, 'gives').length, threw.size > 3]).toEqual([1, true]);
+    // How many blows fill it goes by what the dice say of each.
+    expect([of(all, 'gives').length, struck.size > 2, threw]).toEqual([1, true, struck]);
     played(fight, 0.4);
     expect(near()).toBeLessThan(most / 2);
   });
