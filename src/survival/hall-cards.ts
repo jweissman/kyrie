@@ -17,7 +17,7 @@ export class HallCards {
     web: { name: 'Web', says: 'A web is spun behind you and stays there. It holds them, slows you, and burns.' },
     reach: { name: 'A longer reach', says: 'Sparks come to you from two squares further.' },
     shield: { name: 'A shield', says: 'The next three bites do nothing.' },
-    fan: { name: 'One more missile', says: 'One more goes off each time, and two more in your fan.' },
+    fan: { name: 'One more missile', says: 'One more goes off each time, and four more when you let all go.' },
     whole: { name: 'A deep breath', says: 'You are whole again.' },
   };
   private static spell(card: CardId): card is SpellId { return card in HallSlots.from; }
@@ -25,7 +25,7 @@ export class HallCards {
   static open(card: CardId, { signature, sparks, slots, you: { fighter: { hp, maxHp } } }: Kit,
     level: number): boolean {
     if (this.spell(card)) { return slots.open(card, level); }
-    return { reach: sparks.reach < 11, shield: true, fan: signature.many < 9,
+    return { reach: sparks.reach < 11, shield: true, fan: signature.many < 44,
       whole: hp < maxHp }[card];
   }
   static takes(card: CardId, { missile, signature, sparks, slots, you, you: { fighter } }: Kit): void {
@@ -33,7 +33,7 @@ export class HallCards {
       case 'hands': case 'sphere': case 'web': slots.takes(card); break;
       case 'reach': sparks.reach += 2; break;
       case 'shield': you.wards = (you.wards ?? 0) + 3; break;
-      case 'fan': missile.many = (missile.many ?? 1) + 1; signature.many += 2; signature.spread += 0.25; break;
+      case 'fan': missile.many = (missile.many ?? 1) + 1; signature.many += 4; break;
       case 'whole': fighter.hp = fighter.maxHp; break;
     }
   }

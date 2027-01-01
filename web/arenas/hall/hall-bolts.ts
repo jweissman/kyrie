@@ -41,6 +41,14 @@ export class HallBolts {
     this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), ...to !== undefined && { to } });
   }
   clear(): void { [this.all, this.broken] = [[], []]; }
+  // One has gone through somebody, and is seen to break there and to go on; of very many at once, only so many.
+  passes(id: number, at: Point): void {
+    const bolt = this.all.find(b => b.id === id);
+    if (!bolt || this.broken.length >= HallBolts.most) { return; }
+    this.broken.push({ id: -++this.passed, at, up: HallBolts.high.meets, way: bolt.way, since: 0 });
+  }
+  private passed = 0;
+  private static readonly most = 28;
   // What the rules say of one; nothing where it is not seen.
   ends(id: number, ends: End): End {
     const bolt = this.all.find(b => b.id === id);

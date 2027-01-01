@@ -7,18 +7,17 @@ import { Expressions } from '../rules/expressions';
 import { Pace } from '../rules/pace';
 import { SpellRange } from '../rules/spell-range';
 import { HallNames } from './hall-names';
+import { HallSignature } from './hall-signature';
 import type { Body, FoeKind, Place, Signature, Slot } from './hall-types';
 
 // Who is in the hall, by the books (OR-13983): a mage with one spell that goes off by itself and a signature; and the
 // rats.
 export class HallCast {
-  // How far a bolt flies in a second, in squares; and the signature: how many bolts, over how much of a turn, and how
-  // many seconds to the next.
+  // How far a bolt flies in a second, in squares.
   private static readonly flies = 18;
   // How many seconds from one missile to the next, and from how near: the hall's own rule, as
   // by the books one flies further than is seen, and nobody would come near at all.
   private static readonly missile = { every: 0.3, reach: 7 } as const;
-  private static readonly fan = { many: 5, spread: 0.7, every: 10 } as const;
   // The books have a human go thirty feet in a round and a rat fifteen. The hall's round is played at a run, and both
   // go further in it than that, the rats by more (OR-14292): nobody walks away from them. A rat has no reach by them,
   // and bites only who it has come up against.
@@ -71,7 +70,7 @@ export class HallCast {
   static hp(level: number): number { return this.fighter(HallNames.you, { ...this.kind, level }).maxHp; }
   static spells(): { slot: Slot; signature: Signature } {
     const slot = { ...this.slot('magic_missile', 1), ...this.missile, many: this.missiles(1) };
-    return { slot, signature: { ...slot, ...this.fan } };
+    return { slot, signature: HallSignature.of(slot) };
   }
   // A spell that goes off once a round as far as the rules let one of a level cast it.
   static slot(ability: string, level: number): Slot {

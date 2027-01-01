@@ -1,11 +1,12 @@
 import { HallClock } from './hall-clock';
+import { HallSignature } from './hall-signature';
 import { HallSpace } from './hall-space';
 import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './hall-types';
 
 // What the shots ask of the fight: whoever plays, and whether they can do anything; the foes there are now; to be told;
 // and to have the rules settle a bolt that has come to somebody.
 interface Fight { player: Body; able(): boolean; foes(): readonly Body[]; say(what: Happening): void;
-  lands(bolt: Bolt, foe: Body): void }
+  lands(bolt: Bolt, foe: Body): void; flings(near: number, back: number): void }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
 // reach; the signature, let go by the hand toward a place; and every bolt of theirs in the air.
@@ -13,9 +14,8 @@ export class HallShots {
   bolts: Bolt[] = [];
   // How far is seen each way from whoever plays, in squares: all there is, until a page says how much it shows.
   sees: Place = [Infinity, Infinity];
-  // The tick at which each slot can go off again, and the signature.
+  // The tick at which each slot can go off again.
   private readonly ready: number[];
-  private signs = 0;
   private many = 0;
   // How much further than its reach a thing will fly after somebody who goes away from it; and how wide a bolt is.
   private static readonly after = 1.25;
@@ -45,21 +45,24 @@ export class HallShots {
     }
     return out;
   }
-  // The signature, toward a place: its bolts spread to either side of that, and each goes straight on.
-  signed(tick: number, [x, y]: Place): void {
+  // The signature, toward a place: its bolts spread to either side of that, or all round, and each goes straight on;
+  // and whoever is at hand is thrown back.
+  signed([x, y]: Place): void {
     const { signature, fight: { player: { at } } } = this;
-    if (!signature || tick < this.signs || !this.fight.able()) { return; }
-    const { many, spread, every, reach } = signature, aim = Math.atan2(y - at[1], x - at[0]);
-    this.signs = tick + Math.round(every * HallClock.ticks);
-    this.fight.say({ kind: 'signs', rests: every });
+    if (!signature || !this.fight.able()) { return; }
+    const { many, spread, reach, back = 0 } = signature, gaps = spread < 6.28 ? many - 1 : many;
+    const aim = Math.atan2(y - at[1], x - at[0]);
+    this.fight.say({ kind: 'signs', at });
+    this.fight.flings(HallSignature.near, back);
     for (let i = 0; i < many; i++) {
-      const turn = aim + spread * (many > 1 ? i / (many - 1) - 0.5 : 0);
+      const turn = aim + spread * (many > 1 ? i / gaps - 0.5 : 0);
       this.looses(signature, { toward: [Math.cos(turn), Math.sin(turn)], left: reach });
     }
   }
-  private looses({ ability, pace }: Slot, where: Pick<Bolt, 'to' | 'toward' | 'left'>): void {
+  private looses({ ability, pace, through, back, times, wide }: Slot,
+    where: Pick<Bolt, 'to' | 'toward' | 'left'>): void {
     const id = ++this.many, { player: { at, fighter } } = this.fight, { left, ...to } = where;
-    this.bolts.push({ id, ability, at, left, pace: pace / HallClock.ticks, ...to });
+    this.bolts.push({ id, ability, at, left, pace: pace / HallClock.ticks, ...to, through, back, times, wide });
     this.fight.say({ kind: 'looses', bolt: id, ability, by: fighter.id, at, ...to });
   }
   private seen([x, y]: Place): boolean {
@@ -91,16 +94,21 @@ export class HallShots {
     if (!this.goes(bolt, HallSpace.toward(bolt.at, foe.at, by), by)) { return; }
     if (far - by <= foe.round) { this.lands(bolt, foe); } else if (bolt.left <= 0) { this.stops(bolt, 'reach'); }
   }
-  // It goes straight on, to the first who is in its way.
+  // It goes straight on, to the first who is in its way, or through as many more as it goes through.
   private straight(bolt: Bolt, [x, y]: Place): void {
     const from = bolt.at, by = Math.min(bolt.pace, bolt.left);
     if (!this.goes(bolt, [from[0] + x * by, from[1] + y * by], by)) { return; }
-    let first: Body | undefined;
-    for (const foe of this.fight.foes()) {
-      if (HallSpace.past(from, bolt.at, foe.at) <= foe.round + HallShots.round
-        && (!first || HallSpace.far(from, foe.at) < HallSpace.far(from, first.at))) { first = foe; }
+    const met = this.fight.foes().filter(foe => !bolt.met?.includes(foe.fighter.id)
+      && HallSpace.past(from, bolt.at, foe.at) <= foe.round + (bolt.wide ?? HallShots.round))
+      .sort((a, b) => HallSpace.far(from, a.at) - HallSpace.far(from, b.at));
+    for (const foe of met) {
+      if (!bolt.through) { this.lands(bolt, foe); return; }
+      bolt.through--;
+      (bolt.met ??= []).push(foe.fighter.id);
+      this.fight.say({ kind: 'passes', bolt: bolt.id, on: foe.fighter.id, at: foe.at });
+      this.fight.lands(bolt, foe);
     }
-    if (first) { this.lands(bolt, first); } else if (bolt.left <= 1e-6) { this.stops(bolt, 'reach'); }
+    if (bolt.left <= 1e-6) { this.stops(bolt, 'reach'); }
   }
   // Whether it got as far as a place, and was stopped by nothing.
   private goes(bolt: Bolt, to: Place, by: number): boolean {

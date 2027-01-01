@@ -67,7 +67,7 @@ export class HallWords {
   private static ways({ walk, fan }: Saying['asks']): string {
     const { touch } = this, goes = touch ? 'Touch the floor to walk.' : 'WASD or the right button to walk.';
     return [...walk ? [goes, 'Missiles go off by themselves.'] : [],
-      ...fan && !touch ? ['Q or the middle button for the fan.'] : []].join(' ');
+      ...fan && !touch ? ['The ring is full. Q or the middle button lets it go.'] : []].join(' ');
   }
   private static part(bar: HTMLElement, part: number): void {
     const by = `scaleX(${Math.min(1, part).toFixed(3)})`;

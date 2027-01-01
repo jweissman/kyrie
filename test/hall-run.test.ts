@@ -41,7 +41,7 @@ describe('a run in the hall', () => {
     for (let i = 1; i < 2700; i += run.offers ? 0 : 1) {
       const were = rats.size;
       run.on(start, run.offers && { takes: 0 });
-      for (const { kind, fighter: { id } } of run.fight.foes) { if (kind === undefined || kind === 'rat') { rats.add(id); } }
+      for (const { kind, fighter: { id } } of run.fight.foes) { if ((kind ?? 'rat') === 'rat') { rats.add(id); } }
       came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + rats.size - were;
     }
     const [first, second, third] = came as [number, number, number];
@@ -51,12 +51,13 @@ describe('a run in the hall', () => {
     const part = HallCast.rat.pace / HallCast.mage.pace, later = HallTide.quickens(180 * HallClock.ticks);
     expect([part > 0.8, part < 1, part * later > 1, HallTide.quickens(0)]).toEqual([true, true, true, 1]);
   });
-  test('whoever stands has a rat at their heels within five seconds, and is down inside three quarters of a minute', () => {
-    const at = HallRoom.start, heels = played('stands', 'one', r => r.fight.foes.some(f => HallSpace.far(f.at, at) < 4));
+  test('whoever stands has a rat at their heels in five seconds, and is down in three quarters of a minute', () => {
+    const at = HallRoom.start;
+    const heels = played('stands', 'one', r => r.fight.foes.some(f => HallSpace.far(f.at, at) < 4));
     expect(heels.run.fight.tick).toBeLessThan(5 * HallClock.ticks);
     expect(played('stands', 'one', () => false).run.fight.tick).toBeLessThan(45 * HallClock.ticks);
   });
-  test('dire rats come only after a while, a missile does not always fell one, and they are more of them by and by', () => {
+  test('dire rats come only after a while, each with five hit points, and are more of them by and by', () => {
     const tide = new HallTide(new HallDraws('one'), ground, HallRoom), part = (second: number): number => {
       let many = 0;
       for (let i = 0; i < 200; i++) {
@@ -69,7 +70,7 @@ describe('a run in the hall', () => {
     expect([soon, then > 0.1, late > then, late < 0.8]).toEqual([0, true, true, true]);
     expect(HallCast.foe(1, [0, 0], true).fighter.hp).toBe(5);
   });
-  test('missiles go off as many at once as the books have them at a level, one at the first and five at the ninth', () => {
+  test('as many missiles go off at once as the books have at a level, one at the first and five at the ninth', () => {
     expect([1, 2, 3, 5, 7, 9, 12].map(l => HallCast.missiles(l))).toEqual([1, 1, 2, 3, 4, 5, 5]);
   });
   test('a spark lies a little aside of where a rat fell, and comes from five squares off and no further', () => {
@@ -112,7 +113,7 @@ describe('a run in the hall', () => {
       expect(HallCards.open(card, kit, 3)).toBe(true);
       HallCards.takes(card, kit);
     }
-    expect([[...slots.standing.keys()], signature.many - first]).toEqual([['hands', 'sphere', 'web'], 2]);
+    expect([[...slots.standing.keys()], signature.many - first]).toEqual([['hands', 'sphere', 'web'], 4]);
     expect([slot.many, you.wards, kit.sparks.reach, you.fighter.hp]).toEqual([2, 3, 7, you.fighter.maxHp]);
     for (const id of ['hands', 'sphere', 'web', 'whole'] as const) { expect(HallCards.open(id, kit, 9)).toBe(false); }
     for (const id of ['reach', 'fan'] as const) {
@@ -136,13 +137,14 @@ describe('a run in the hall', () => {
     expect([single, HallRules.bleeds(light.you), told(light)]).toEqual([true, false, 0]);
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
-  test('most who stand are dead inside three quarters of a minute and none in the first ten seconds; none is made whole, and the run is then over', () => {
+  test('most who stand are down in three quarters of a minute, none in ten seconds, and the run is then over', () => {
     const all = Array.from({ length: 12 }, (_, i) => played('stands', `run-${i}`, () => false));
     const long = all.map(({ run }) => run.fight.tick / HallClock.ticks);
     expect(long.filter(s => s < 45).length).toBeGreaterThan(6);
     expect(long.filter(s => s < 10)).toEqual([]);
     for (const { run, all: receipts } of all) {
-      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow', who: expect.stringMatching(/^(rat|slinger|ogre)-/) }]);
+      expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow',
+        who: expect.stringMatching(/^(rat|slinger|ogre)-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
       expect(run.on([1, 1])).toEqual([]);
     }
