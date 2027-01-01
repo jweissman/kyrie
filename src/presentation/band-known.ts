@@ -3,7 +3,7 @@ import { type Call, type Module, ModuleWriter, type Objective, type Observation,
 import { ModuleMemo } from '../module-memo';
 import type { CampaignView } from '../campaign-view';
 import { Recourses, Ways } from '../process';
-import { CompanyKnowledge } from './company-knowledge';
+import { AimGiver } from './aim-giver';
 import { CompanyRecall } from './company-recall';
 import { Knowing } from './knowing';
 
@@ -79,27 +79,8 @@ export class BandKnown {
   }
   // The bands that whoever gave this aim would warn of: never themselves, nor their own people.
   private static warned(campaign: CampaignView, aim: Objective): string[] {
-    const givers = this.givers(campaign, aim);
+    const givers = AimGiver.of(campaign, aim);
     return !givers.length ? [] : Recourses.bands(campaign, aim).filter(b => givers.some(g => g !== b
       && !campaign.world.test(ModuleWriter.call('allied', g, b))));
-  }
-  // Whoever gave it: by an answer that the company knows from them, or by an act said to them that it is held by.
-  private static givers(campaign: CampaignView, aim: Objective): readonly string[] {
-    const by = ModuleMemo.of(campaign.module, 'givers', () => this.given(campaign.module)), calls = this.calls(aim.when);
-    const facts = new Set(calls.filter(c => c.name === 'knows').map(c => c.args[1]!));
-    return [...CompanyKnowledge.asked(campaign, campaign.playerActor ?? 'party', facts).map(a => a.who),
-      ...calls.flatMap(c => [...by.get(World.format(c)) ?? []])];
-  }
-  // Whom each fact is given by that an act said to somebody makes so.
-  private static given(module: Module): ReadonlyMap<string, ReadonlySet<string>> {
-    const of = new Map<string, Set<string>>();
-    for (const { speaker, success } of module.actions) {
-      for (const e of speaker ? success : []) {
-        if (e.kind !== 'assert') { continue; }
-        const k = World.format(e.call);
-        of.set(k, (of.get(k) ?? new Set()).add(speaker!));
-      }
-    }
-    return of;
   }
 }

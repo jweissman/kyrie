@@ -159,11 +159,11 @@ export class ActSearch {
   // Where its author says that it is done, or where whoever it is of was last known to be.
   private get said(): string | undefined { return CompanyRecall.toward(this.campaign, this.process.target); }
   // Not been to yet; or the one its author says, until it has been left twice with nothing done there and no news
-  // since: but never the way out of the site that the company is in.
+  // since: but never where the company has gone in by it.
   private get untried(): string[] {
-    const recall = CompanyRecall.of(this.campaign), { mine, said } = this;
+    const recall = CompanyRecall.of(this.campaign), { said } = this;
     return this.names.filter(id => id !== this.here && (!recall.been(id)
-      || (id === said && !recall.idle(id) && !(mine && this.leaves(id, mine)))));
+      || (id === said && !recall.idle(id) && !this.come)));
   }
   // The site that the company is in.
   private get mine(): string | undefined {
@@ -174,10 +174,9 @@ export class ActSearch {
     const { byId } = EntityIndex.of(this.campaign.module.entities);
     return [id, ...this.ways.beside(id)].some(at => AimSought.site(byId, at) === site);
   }
-  // Whether a place by a site, or of it, is a way out of it.
-  private leaves(id: string, site: string): boolean {
-    const { byId } = EntityIndex.of(this.campaign.module.entities);
-    return this.of(id, site) && [id, ...this.ways.beside(id)].some(at => AimSought.site(byId, at) !== site);
+  // Whether the company is come to where its author says, or gone in by it.
+  private get come(): boolean {
+    return AimLeading.there(this.campaign, KnownWays.stand(this.campaign, this.here), this.process.target);
   }
   private go(ids: readonly string[]): ChainLink[] { return ids.map(id => ({ act: 'go', whom: [id], asks: [] })); }
   private least(links: readonly ChainLink[], known: ReadonlyMap<string, Plan>): Plan | undefined {

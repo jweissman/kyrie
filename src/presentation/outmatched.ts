@@ -127,10 +127,14 @@ export class Outmatched {
   }
   // The bands that these aims go to, and that no aim held before did which somebody gave, beyond the company.
   private static past(campaign: CampaignView, given: Objective[], had: Objective[]): string[] {
-    const alone = Recourses.alone(campaign);
     const said = new Set(had.filter(o => AimGiver.of(campaign, o).length).flatMap(o => Recourses.bands(campaign, o)));
     return given.flatMap(o => Recourses.bands(campaign, o)).filter(b => !said.has(b)
-      && (DangerSense.beyond(campaign, b) || (alone && DangerSense.fells(campaign, b))));
+      && this.over(campaign, b));
+  }
+  // Whether a fight is so much that whoever gives an aim to it warns of it: beyond the company, or, of one alone, one
+  // that they could fall in.
+  static over(campaign: CampaignView, band: string): boolean {
+    return DangerSense.beyond(campaign, band) || (Recourses.alone(campaign) && DangerSense.fells(campaign, band));
   }
   private static words(campaign: CampaignView, whom: 'here' | 'help' | 'alone'): string {
     const voice = PresentationResources.voice<Warned & { more: Warned & { full: string } }>('outmatched');

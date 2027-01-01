@@ -11,6 +11,7 @@ import { Guarded } from './guarded';
 import { Knowing } from './knowing';
 import { KnownWays } from './known-ways';
 import { Means } from './means';
+import { Outmatched } from './outmatched';
 import { Overland } from './overland';
 import { PriceHeap } from './price-heap';
 import { Stranded } from './stranded';
@@ -85,7 +86,7 @@ export class ActWays {
     const c = this.campaign;
     for (const band of Keepers.bands(c, place)) {
       const by = this.known.of(band);
-      if (by && Guarded.dread(c, place, b => b === band).answer()) { return { band, by }; }
+      if (by && this.dreads(place, band)) { return { band, by }; }
     }
     return undefined;
   }
@@ -95,7 +96,14 @@ export class ActWays {
   private readonly budget = new FightBudget(ActWays.fights, Infinity);
   private weigh(price: () => Price): Price { return FightBudget.within(this.budget, price) ?? ActPrice.risky; }
   private dreaded(place: string): boolean {
-    return Guarded.dread(this.campaign, place, b => !!this.known.of(b)).answer();
+    const given = Keepers.bands(this.campaign, place).filter(b => this.known.of(b) === 'giver');
+    return Guarded.dread(this.campaign, place, b => ![undefined, 'giver'].includes(this.known.of(b))).answer()
+      || given.some(b => Outmatched.over(this.campaign, b));
+  }
+  // What is known only from whoever gave the aim is as they would say it.
+  private dreads(place: string, band: string): boolean {
+    return this.known.of(band) === 'giver' ? Outmatched.over(this.campaign, band)
+      : Guarded.dread(this.campaign, place, b => b === band).answer();
   }
   private static key(from: string, to: string): string { return `${from}\u0000${to}`; }
   // Only by what the company knows of (BandKnown): a giver's warning says of a band that it is beyond one alone, and
