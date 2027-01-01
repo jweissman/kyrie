@@ -59,19 +59,35 @@ export class Surface {
     else if (Math.abs(z) > 0.00001) { this.scan(a, b, d); }
     this.scan(a, b, d, [c[0] * light, c[1] * light, c[2] * light]);
   }
+  // From where to where a face lies along a line over the page, v below its first corner, from that corner on.
+  private static readonly span: [number, number] = [0, 0];
+  private static across(v: number, [dx, dy, ex, ey]: readonly [number, number, number, number], det: number): void {
+    const { span } = this;
+    span[0] = -Infinity; span[1] = Infinity;
+    this.edge(ey / det, 1e-6 - v * ex / det); this.edge(-dy / det, 1e-6 + v * dx / det);
+    this.edge((dy - ey) / det, 1.000001 - v * (dx - ex) / det);
+  }
+  private static edge(by: number, over: number): void {
+    const { span } = this, at = -over / by;
+    if (by > 0) { if (at > span[0]) { span[0] = at; } } else if (by < 0 && at < span[1]) { span[1] = at; }
+  }
   private scan(a: Vertex, b: Vertex, c: Vertex, colour?: Colour): void {
     const rise = colour ? Surface.rise : 0, scale = colour ? this.scale : 1;
     const x = a[0], y = a[1] - a[2] * rise, dx = b[0] - x, ex = c[0] - x;
     const dy = b[1] - b[2] * rise - y, ey = c[1] - c[2] * rise - y, det = dx * ey - dy * ex;
     if (Math.abs(det) < 0.00001) { return; }
-    const cast = colour ? undefined : this.shadow;
+    const cast = colour ? undefined : this.shadow, face = [dx, dy, ex, ey] as const;
     const w = cast?.wide ?? this.width * scale, l = Math.max(0, Math.ceil((x + Math.min(0, dx, ex)) * scale - 0.5));
     const r = Math.min(w - 1, Math.floor((x + Math.max(0, dx, ex)) * scale - 0.5));
     const t = Math.max(0, Math.ceil((y + Math.min(0, dy, ey)) * scale - 0.5));
     const end = Math.min((cast?.tall ?? this.height * scale) - 1, Math.floor((y + Math.max(0, dy, ey)) * scale - 0.5));
     for (let j = t; j <= end; j++) {
-      const v = (j + 0.5) / scale - y;
-      for (let i = l; i <= r; i++) {
+      const v = (j + 0.5) / scale - y, span = Surface.span;
+      Surface.across(v, face, det);
+      // A point more on either hand than is reckoned to lie in it, each of them tried below.
+      const from = Math.max(l, Math.floor((span[0] + x) * scale - 1.5));
+      const to = Math.min(r, Math.ceil((span[1] + x) * scale + 0.5));
+      for (let i = from; i <= to; i++) {
         const u = (i + 0.5) / scale - x, p = (u * ey - v * ex) / det, q = (v * dx - u * dy) / det;
         if (p < -1e-6 || q < -1e-6 || p + q > 1.000001) { continue; }
         if (cast) { cast.at[j * w + i] = 1; continue; }

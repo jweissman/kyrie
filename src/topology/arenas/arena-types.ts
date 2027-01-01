@@ -12,6 +12,8 @@ export interface Spawn { id: string; at: Point; facing: Side; wide?: true; throu
 // where whoever would touch it stands, and the side they face there, as near as one of four is.
 export interface Crystal { name: string; of: string; cut: StructureCut; at: Point; reach: number; stand: Point;
   facing: Side }
+// A phase of the moon laid in its floor: nth of the month from none, its middle, and how far its ring goes from that.
+export interface Phase { name: string; nth: number; at: Point; reach: number }
 // Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it
 // is drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
@@ -19,6 +21,7 @@ export interface Pool { name: string; at: readonly Point[]; seen: readonly Point
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[];
   crystals?: readonly Crystal[];
+  phases?: readonly Phase[];
   water?: readonly Pool[];
   // What a thing in it stops, where that is not as elsewhere (PlanStops).
   stops?: StopsAsked['stops'] }

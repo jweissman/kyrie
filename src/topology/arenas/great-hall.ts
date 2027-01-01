@@ -48,19 +48,14 @@ export class GreatHall {
     return out;
   }
   private static floor(d: ArenaDraft, middle: Point): void {
-    const { box, cut, on } = ArenaDraft, [l, t, w, h] = this.open;
+    const { box, cut } = ArenaDraft, [l, t, w, h] = this.open;
     // Small setts in the aisles and the chapels, plain flags between the ranks, and great slabs in the open middle.
     d.mark(box(0, 0, 124, 19), { lies: 'setts' }).mark(box(0, 81, 124, 19), { lies: 'setts' });
     d.mark(box(0, 19, 22, 62), { lies: 'setts' }).mark(box(102, 19, 22, 62), { lies: 'setts' });
     d.mark(box(l, t, w, h), { lies: 'slabs' });
     d.bands(this.open, 0.35, [[0, 4.6, 1], [-2.6, 0.3, 2], [2.6, 0.3, 2], [-11.5, 0.5, 1], [-12.6, 0.2, 2]]);
     d.mark(cut([l + 5, t + 5, w - 10, h - 10], 6), { lies: 'inlay', tone: 2, through: 0.72 });
-    d.rings(middle, 0.4, [[13.4, 0.9, 1], [12.4, 0.2, 2], [4.6, 0.5, 1]]);
-    for (let i = 0; i < 8; i++) {
-      const [a, b] = [i / 8 * 2 * Math.PI, (i + 0.5) / 8 * 2 * Math.PI];
-      const star = [[11.6, a], [5.4, b], [4.9, a], [5.4, 2 * a - b]] as const;
-      d.mark(star.map(([far, turn]) => on(middle, far, turn)), { lies: 'inlay', tone: 1, through: 0.55 });
-    }
+    d.star(middle, 11.6);
     // The way from the doors at the foot of the hall to the high seat, broken by the open floor.
     d.mark(box(60, 9, 4, 18), { lies: 'carpet', tone: 0 }); d.mark(box(60, 73, 4, 14), { lies: 'carpet', tone: 0 });
   }
