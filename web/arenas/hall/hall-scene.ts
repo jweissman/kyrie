@@ -146,11 +146,10 @@ export class HallScene {
     return { key: 'hall/hold', picture: this.hold, cut: [0, 0, w, h], shade: [...none], foot, unit: unit / size,
       at: [x, y + 0.01], up: 0.08 * size ** 3, wide: 0.4 };
   }
-  // What is seen by its own light in the dusk: what the staff and the nearest gold throw.
-  private lights({ spared, still }: Page): { marks: Effect[] } {
-    const { play: { walk: { at }, rats, sparks, ready } } = this;
-    return {
-      marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at)] : [], ...HallMarks.golds(sparks, at, spared),
+  // What the staff, the signature and the dangers throw on the floor.
+  private lights({ still }: Page): { marks: Effect[] } {
+    const { play: { walk: { at }, rats, ready } } = this;
+    return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at)] : [],
         ...HallDangers.marks(rats.all, still), ...this.play.feel.marks(at)] };
   }
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and

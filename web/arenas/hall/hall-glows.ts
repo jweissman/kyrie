@@ -30,7 +30,7 @@ export class HallGlows {
   ward([x, y]: Point): Thing {
     return { ...this.thing({ at: [x, y + 0.02], up: 0.62 }, HallGlows.box(3, 0), 1, false), glows: true };
   }
-  // Gold, by its own light: what it throws on the floor is told apart from it (HallMarks.golds).
+  // Gold, a glint by its own light, which throws none on the floor.
   gold(at: Point, size: number, up: number): Thing {
     return { ...this.thing({ at, up }, HallGlows.box(5, 0), 0.42 * Math.max(0.1, size), false), glows: true };
   }
