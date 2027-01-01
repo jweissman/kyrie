@@ -56,7 +56,11 @@ export class ArenaPlay {
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
   get down(): boolean { return this.lain > 0; }
-  head(to: Point): void { this.walk.head(this.down ? [0, 0] : to); }
+  // Whoever stands still goes on the next frame, and not at the next tick, for which a hand would wait.
+  head(to: Point): void {
+    if (!this.acting && (to[0] || to[1])) { this.spare = 1000 / ArenaWalk.ticks; }
+    this.walk.head(this.down ? [0, 0] : to);
+  }
   to(place: Point): Point | undefined { return this.down ? undefined : this.walk.to(place); }
   // Turned to face a place.
   turns([x, y]: Point): void {
