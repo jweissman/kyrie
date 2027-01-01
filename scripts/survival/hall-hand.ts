@@ -6,7 +6,7 @@ import { HallSpace } from '../../src/survival/hall-space';
 import type { CardId, Ground, Hand, Place } from '../../src/survival/hall-types';
 import { HallWeb } from '../../src/survival/hall-web';
 
-export type Plays = 'stands' | 'circles' | 'keeps' | 'minds';
+export type Plays = 'stands' | 'circles' | 'keeps' | 'minds' | 'blind' | 'goes';
 // A simple hand that plays a run with no page (OR-14055): one that stands where it began, one that runs in a circle
 // whatever comes, and one that keeps its distance and goes for what has fallen when it safely can. None is clever: it
 // looks five times in a second, and lets its signature go when three are near.
@@ -119,8 +119,8 @@ export class HallHand {
       least = Math.min(least, HallSpace.far(goal, at));
       if (webs.some(w => HallSpace.far(w, at) < HallWeb.far)) { worth -= 1; }
       worth += this.minds(at, aim, { foes, webs, i });
-      worth -= HallEyes.harm(this.run.fight, at, i * step / 6.75);
-      if (this.plays === 'minds') { worth += HallEyes.gone(this.run.fight, at); }
+      if (this.plays !== 'blind') { worth -= HallEyes.harm(this.run.fight, at, i * step / 6.75); }
+      if (['minds', 'goes'].includes(this.plays)) { worth += HallEyes.gone(this.run.fight, at); }
       for (const [n, foe] of foes.entries()) {
         const wide = this.wide[n]!;
         const [dx, dy] = [at[0] - foe[0], at[1] - foe[1]], far = Math.max(0.1, Math.hypot(dx, dy) - wide);
