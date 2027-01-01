@@ -1,5 +1,6 @@
 import { EntityIndex, ModuleWriter, type Change } from 'kyr-lang';
 import type { Frame } from '../../src/creation/protocol';
+import { HeroPage } from '../../src/frame/hero-page';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { PlaceAsked } from '../../src/frame/place-question';
 import { Keepers } from '../../src/process';
@@ -53,8 +54,18 @@ export class SiteRooms {
     const frame = MenuTree.framed({ entries: [], screen, leaf } as unknown as Frame);
     const page = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!, { own, of } = page(0).page;
     const all = Array.from({ length: of }, (_, n) => page(n));
-    return { at: screen.place.id, frame, leaves: all.slice(0, own ?? of), 
-      reached: AskedRows.all(frame, all.flatMap(p => p.rows)) };
+    return { at: screen.place.id, frame, leaves: all.slice(0, own ?? of),
+      reached: this.paged(frame, AskedRows.all(frame, all.flatMap(p => p.rows))) };
+  }
+  // And what is on the own page of each who has come along, which their row opens: told to wait there, or parted with
+  // (OR-14249).
+  private static paged({ screen }: Frame, rows: Choice[], seen = new Set<string>()): Choice[] {
+    return rows.flatMap(c => {
+      const [, member, page] = /^view:hero:([^#]+)(?:#(.+))?$/.exec(c.command ?? '') ?? [];
+      if (!member || seen.has(c.command!)) { return [c]; }
+      seen.add(c.command!);
+      return [c, ...this.paged({ screen } as Frame, HeroPage.of(screen, member, page)?.rows ?? [], seen)];
+    });
   }
   private wrong(of: (r: Room) => string[]): string[] {
     return this.rooms.flatMap(r => of(r).map(x => `${r.at}: ${x}`));
