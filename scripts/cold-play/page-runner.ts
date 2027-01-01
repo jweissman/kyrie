@@ -18,13 +18,14 @@ import { SetOut } from '../../test/support/set-out';
 interface Row { id: string; label: string; aspects?: string[] }
 // What the page draws to press: its menu's rows, the mark in its corner where there is one, and whether it is a fight's
 // threshold, asked before anything of the fight is.
-interface Shown { rows: Row[]; away?: Row; threshold: boolean }
+interface Shown { rows: Row[]; away?: Row; threshold: boolean; ended?: readonly Row[] }
 type Offered = Pick<MonoInspection, 'choices' | 'glance' | 'asked' | 'elsewhere'>;
 export class PageRunner {
   turn = 0;
   // Each row last offered by its words, which the next turn says were pressed.
   private offered = new Map<string, string>();
-  constructor(readonly page: Page, readonly d: MonoDriver) {}
+  // seed: what the life was made by, where it was made through the creation page; a life begun after it is made so too.
+  constructor(readonly page: Page, readonly d: MonoDriver, private readonly seed = 'again') {}
   // What the page shows now: its words as drawn, the four it leads with and the rest.
   async said(): Promise<Record<string, unknown>> {
     await this.d.settle().catch(PageRunner.none);
@@ -64,7 +65,10 @@ export class PageRunner {
   // page, so that every touch of it timed out (OR-1850: rounds A1 and B2). rest: what is a page or a lens away, and the
   // mark in the corner that leaves what the page shows, which is no row (a player had pressed four rows to get out of a
   // talk, and taken a road they did not mean to).
-  static offer(s: Offered, { rows, away, threshold }: Shown): { primary: Row[]; rest: Row[] } {
+  // Over a life that is ended, the ending's own rows and nothing else: two shut doors of the room somebody had died in
+  // were all a blind player was given, with "Begin again in this country" on the page before them (1 January).
+  static offer(s: Offered, { rows, away, threshold, ended }: Shown): { primary: Row[]; rest: Row[] } {
+    if (ended?.length) { return { primary: [...ended], rest: [] }; }
     const { choices } = s, led = new Set((s.glance?.acts ?? []).map(a => a.choice));
     const primary = rows.length ? rows
       : (led.size ? choices.filter(c => led.has(c.id)) : choices.slice(0, 4)).map(PageRunner.row);
@@ -91,8 +95,13 @@ export class PageRunner {
     return { id: c.id, label: c.label, ...c.disabled ? { aspects: [`shut: ${c.disabled}`] } : {} };
   }
   private async shown(): Promise<Shown> {
-    return { rows: await this.drawn(), away: await this.away(),
+    return { rows: await this.drawn(), away: await this.away(), ended: await this.ended(),
       threshold: !!await this.page.locator('.fight.threshold').count() };
+  }
+  private static readonly ending = '.ending-menu [data-action]';
+  private async ended(): Promise<Row[]> {
+    return PageRunner.named(await this.page.locator(PageRunner.ending).evaluateAll(ns => ns.map(n => ({
+      id: n.getAttribute('data-action')!, aria: '', label: (n as HTMLElement).innerText.trim() }))));
   }
   // The rows the page's menu draws and shows, whatever each does: in a fight the hand's own too (the blow, the moves
   // named, the way out beside it, Engage and each kind of move turned to; OR-1971, OR-14104), and those that turn its
@@ -132,10 +141,20 @@ export class PageRunner {
     let by: string | undefined;
     try {
       if (PageRunner.leaves(act, await this.away())) { await this.d.click(PageRunner.corner); }
+      else if ((await this.ended()).some(r => r.id === act)) { await this.begunAgain(act!); }
       else if (act) { await this.refuse(act); by = act === 'fight:auto' ? void await this.d.key('t') : await this.d.act(act); }
     } catch (e) { return { turn: this.turn, error: String(e).split('\n')[0]!.slice(0, 600) }; }
     this.turn++;
     return { ...await this.said(), ...did ? { did } : {}, ...by && by !== 'page' ? { by } : {} };
+  }
+  // Begun again in the same country, or from the title: both come to the creation page, where the next life is made.
+  private async begunAgain(act: string): Promise<void> {
+    const { page } = this;
+    await this.d.click(`.ending-menu [data-action="${act}"]`);
+    await page.waitForSelector('[data-mode="create"], [data-action="begin"]', { timeout: 180000 });
+    if (await page.$('[data-action="begin"]')) { await page.click('[data-action="begin"]'); }
+    await PageRunner.create(page, `${this.seed}:${this.turn}`);
+    await PageRunner.lives(page);
   }
   // Whether what is asked for is the mark in the corner, where the page has one. Looked at again, a page with none had
   // been pressed there all the same, nothing asked for being the same as nothing drawn (the plays of batch 58).
@@ -217,6 +236,12 @@ export class PageRunner {
     return { url, query, ...made >= 0 || named ? { creation: seed } : {} };
   }
 
+  // Attached, not visible: on the deployed page of 29 November (4266b4fb) the play's root is never seen as visible
+  // to Playwright though the scene is drawn, so waiting to see it timed out on every life (cold round D2's start).
+  private static async lives(page: Page): Promise<void> {
+    await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]',
+      { timeout: 180000, state: 'attached' });
+  }
   static async main(url: string, query: string, creation?: string): Promise<void> {
     const path = process.env.KYRIE_CHROMIUM;
     const browser = await chromium.launch(path ? { executablePath: path } : {});
@@ -243,11 +268,8 @@ export class PageRunner {
     if (made) { /* made through creation, row by row */ } else if (await page.$('[data-action="set-out-now"]')) {
       await page.click('[data-action="set-out-now"]');
     } else { await SetOut.now(page); }
-    // Attached, not visible: on the deployed page of 29 November (4266b4fb) the play's root is never seen as visible
-    // to Playwright though the scene is drawn, so waiting to see it timed out on every life (cold round D2's start).
-    await page.waitForSelector('[data-mode="explore"], [data-mode="prologue"]',
-      { timeout: 180000, state: 'attached' });
-    const r = new PageRunner(page, new MonoDriver(page));
+    await PageRunner.lives(page);
+    const r = new PageRunner(page, new MonoDriver(page), creation);
     PageRunner.out({ ...await r.said(), ...made ? { made } : {} }, errors);
     for await (const line of createInterface({ input: process.stdin })) {
       if (line.trim()) { PageRunner.out(await r.move(line), errors); }

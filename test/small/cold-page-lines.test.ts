@@ -25,6 +25,12 @@ describe('the page runner', () => {
     const offer = PageRunner.offer({ choices: [] }, { rows: [{ id: 'topic:ask', label: 'Ask' }], away, threshold: false });
     expect(offer.rest).toEqual([away]);
   });
+  it('offers the ending\'s own rows over a life that is ended, and no door of the room it ended in', () => {
+    const ended = [{ id: 'again', label: 'Begin again in this country' }, { id: 'new', label: 'Back to the title' }];
+    const door = { id: 'exit:crypt', label: 'To the crypt', disabled: 'Not possible from here right now.' };
+    expect(PageRunner.offer({ choices: [door] }, { rows: [], threshold: false, ended }))
+      .toEqual({ primary: ended, rest: [] });
+  });
   it('presses the corner only for the mark drawn there, and for none where it is only looked at', () => {
     const away = { id: 'place:back', label: 'Back (the × in the corner, or Escape)' };
     expect([PageRunner.leaves('place:back', away), PageRunner.leaves('place:back', undefined)]).toEqual([true, false]);
