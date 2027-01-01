@@ -1,13 +1,15 @@
 import { Content } from './content';
 import type { Creature } from './creature';
 import type { CreatureStore } from './creature-store';
+import { Masteries } from './rules/masteries';
 import { Shots, type Socket } from './rules/shots';
 import { Spellcasting } from './rules/spellcasting';
 
 // The places a creature's spells stand in, and the charm in the socket of each (DR-710, OR-14297): what is put there
 // and taken out, as Items has what is worn. What may not be is thrown, in words, and then nothing has changed.
 export class Sockets {
-  static readonly most = Shots.most;
+  // How many there are, which one who has mastered it has one more of.
+  static many({ state: { charms } }: Creature): number { return Masteries.spells(charms, Shots.most); }
   // A spell they know, to a place: out of whichever it stood in, whose charm stays there, and in place of any there.
   static stands(store: CreatureStore, owner: string, spell: string, at: number): void {
     this.changes(store, owner, (of, places) => {
@@ -55,7 +57,7 @@ export class Sockets {
     const lease = store.acquire([owner]);
     try {
       const creature = lease.creatures[0]!;
-      const places = Array.from({ length: this.most }, (_, n) => creature.state.sockets?.[n] ?? {});
+      const places = Array.from({ length: this.many(creature) }, (_, n) => creature.state.sockets?.[n] ?? {});
       how(creature, places);
       creature.state.sockets = places;
       lease.commit(lease.creatures);

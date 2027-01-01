@@ -29,11 +29,12 @@ test('whoever leans on fire meets bows, on a shield clubs, on likenesses wolves,
     answer([harm(HallNames.you, 'magic_missile')], 24, { goes: 1 }), answer([harm(HallNames.you, 'magic_missile')])];
   expect(met.map(all => [...new Set(all)])).toEqual([['archer'], ['ogre'], ['wolf'], ['wolf'], ['gnoll']]);
 });
-test('nobody comes so before the books\' last level; more do with each after it; and never more than there is room for', () => {
+test('nobody comes so before the books\' last level; more do with each after it, while there is room', () => {
   const fire = [harm(HallNames.you, 'fireball')], many = (level: number): number => answer(fire, level).length;
-  expect([many(20), many(21) > 0, many(29) > many(21), answer(fire, 29, { here: 11 }).length]).toEqual([0, true, true, 1]);
+  expect([many(20), many(21) > 0, many(29) > many(21),
+    answer(fire, 29, { here: 11 }).length]).toEqual([0, true, true, 1]);
 });
-test('at the last level a crowd of every kind comes at once and nobody after it, and the run is won when none is left', () => {
+test('at the last level a crowd of every kind comes at once and nobody after it, and it is won when none is left', () => {
   const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
   const run = new HallRun('one', ground, HallRoom);
   run.level = HallLevels.last - 1;
@@ -48,4 +49,28 @@ test('at the last level a crowd of every kind comes at once and nobody after it,
   const end = run.on(HallRoom.start).find(r => r.kind === 'ends');
   expect([end, run.won, run.on(HallRoom.start)]).toEqual([{ kind: 'ends', by: 'won', about: 0, tick: run.fight.tick },
     true, []]);
+});
+const risen = (level: number): HallRun => {
+  const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
+  const run = new HallRun('one', ground, HallRoom), { fighter } = run.fight.player;
+  while (run.level < level) {
+    run.got = run.needs;
+    run.on(HallRoom.start, run.offers ? { takes: 0 } : {});
+    fighter.hp = fighter.maxHp;
+  }
+  return run;
+};
+test('each level past the books\' last offers masteries that one has not, each a limit that is gone', () => {
+  const run = risen(21), { offers } = run;
+  expect([offers!.spells, [...offers!.masteries!].sort()]).toEqual([[], ['second', 'third', 'twice']]);
+  // A second spell in the area's slot is chosen at once, and stands there beside the first.
+  const before = run.pack.sockets.filter(s => s.spell).length;
+  const [told] = run.on(HallRoom.start, { takes: offers!.masteries!.indexOf('second') });
+  expect(told).toMatchObject({ kind: 'masters', mastery: 'second' });
+  expect(run.pack.sockets).toHaveLength(5);
+  expect(run.offers?.spells.length).toBeGreaterThan(0);
+  const spell = run.offers!.spells[0]!;
+  run.on(HallRoom.start, { takes: 0 });
+  expect([run.pack.sockets.filter(s => s.spell).length - before, run.pack.sockets.some(s => s.spell === spell)])
+    .toEqual([1, true]);
 });
