@@ -13,14 +13,18 @@ export interface Substance {
   // How far up it begins to be seen, from 0, at its foot, to 1.
   starts?: number;
   // Its grain: how large, how long to its width, how far it eats into the edge, how fast it goes up; from 0, a cloud,
-  // to 1, loose pieces; and from 0, round, to 1, angular.
-  grain: { size: number; long: number; ragged: number; speed: number; loose?: number; sharp?: number };
+  // to 1, loose pieces; from 0, round, to 1, angular; how far aside it goes for each length up; and how much of its
+  // body is gaps.
+  grain: { size: number; long: number; ragged: number; speed: number; loose?: number; sharp?: number;
+    aside?: number; gaps?: number };
   // The light it casts on the floor: its colour; how far, in squares, from a size of one, and by the root of the size
   // from others, as a small fire lights more than its share; how strongly, and how much of that comes and goes.
   light?: { colour: Rgb; reach: number; bright: number; wavers: number };
   // Its size to that of what it is seen with; and the least size it is drawn at, in the canvas's points, under which
   // nothing of it would be seen but the cost.
   broad?: number; least?: number;
+  // Whether it lies on the floor, under whoever walks there; and how far it gives way about them and about a fire.
+  lies?: true; shy?: number;
   // Other substances seen with it, those behind it and those before it.
   behind?: readonly string[]; before?: readonly string[];
 }
