@@ -130,17 +130,26 @@ export class ActSearch {
   private at(act: string, places: readonly string[]): ChainLink[] { return places.map(at => ({ act, at, asks: [] })); }
   // With no act that brings it: where its author or its words say that it is; and come there, the rooms of its site.
   private named(known: ReadonlyMap<string, Plan>): Plan | undefined {
-    const names = this.names, on = names.filter(id => id !== this.here);
+    // Never back to where it has been in the site it stands in, or came into that by.
+    const { names, mine, campaign } = this, recall = CompanyRecall.of(campaign);
+    const on = names.filter(id => id !== this.here && !(mine && recall.been(id) && this.of(id, mine)));
     return this.least(this.go(this.untried), known) ?? this.hoped() ?? this.least(this.go(on), known)
       ?? this.stood(names);
   }
   // Or, with nothing but hope of what brings it, a place so named and not tried yet, where a way known goes to it.
   private sure(known: ReadonlyMap<string, Plan>): Plan | undefined {
-    const { untried } = this, { byId } = EntityIndex.of(this.campaign.module.entities);
+    // In the dark there, what is there is still to be seen.
+    if (this.said === this.here && CompanyRecall.of(this.campaign).dim(this.here)) { return this.stood([this.here]); }
+    // Where its author says, before any other place that bears on it.
+    const { untried, said } = this;
+    return this.surely(untried.filter(id => id === said), known) ?? this.surely(untried, known);
+  }
+  private surely(ids: readonly string[], known: ReadonlyMap<string, Plan>): Plan | undefined {
+    const { byId } = EntityIndex.of(this.campaign.module.entities);
     // A house or a town so named is come to where the nearest place known in it is.
-    const about = untried.filter(id => !this.ways.to(id)).flatMap(id => this.near(id, !!AimSought.site(byId, id)) ?? [])
+    const near = ids.filter(id => !this.ways.to(id)).flatMap(id => this.near(id, !!AimSought.site(byId, id)) ?? [])
       .map((way): Plan => ({ price: way.reach.price, ways: [way] }));
-    const plan = ActPrice.least([...about, this.least(this.go(untried), known)].flatMap(p => p ?? []), p => p.price);
+    const plan = ActPrice.least([...near, this.least(this.go(ids), known)].flatMap(p => p ?? []), p => p.price);
     return plan && !plan.price[1] ? plan : undefined;
   }
   private get names(): string[] {
@@ -149,15 +158,27 @@ export class ActSearch {
   }
   // Where its author says that it is done, or where whoever it is of was last known to be.
   private get said(): string | undefined { return CompanyRecall.toward(this.campaign, this.process.target); }
-  // Not been to yet; or the one its author says, outside the site that the company is in, until it has been left twice
-  // with nothing done there and no news since.
+  // Not been to yet; or the one its author says, until it has been left twice with nothing done there and no news
+  // since: but never the way out of the site that the company is in.
   private get untried(): string[] {
-    const recall = CompanyRecall.of(this.campaign), { byId } = EntityIndex.of(this.campaign.module.entities);
-    const site = AimSought.site(byId, this.here);
+    const recall = CompanyRecall.of(this.campaign), { mine, said } = this;
     return this.names.filter(id => id !== this.here && (!recall.been(id)
-      || (id === this.said && !recall.idle(id) && !(site && AimSought.site(byId, id) === site))));
+      || (id === said && !recall.idle(id) && !(mine && this.leaves(id, mine)))));
   }
-
+  // The site that the company is in.
+  private get mine(): string | undefined {
+    return AimSought.site(EntityIndex.of(this.campaign.module.entities).byId, this.here);
+  }
+  // Whether a place is of a site, or is where that is gone into from.
+  private of(id: string, site: string): boolean {
+    const { byId } = EntityIndex.of(this.campaign.module.entities);
+    return [id, ...this.ways.beside(id)].some(at => AimSought.site(byId, at) === site);
+  }
+  // Whether a place by a site, or of it, is a way out of it.
+  private leaves(id: string, site: string): boolean {
+    const { byId } = EntityIndex.of(this.campaign.module.entities);
+    return this.of(id, site) && [id, ...this.ways.beside(id)].some(at => AimSought.site(byId, at) !== site);
+  }
   private go(ids: readonly string[]): ChainLink[] { return ids.map(id => ({ act: 'go', whom: [id], asks: [] })); }
   private least(links: readonly ChainLink[], known: ReadonlyMap<string, Plan>): Plan | undefined {
     return ActPrice.least(links.flatMap(l => this.priced(l, known) ?? []), p => p.price);
@@ -210,8 +231,9 @@ export class ActSearch {
     if (act && !asks.length && this.waits(act, place, bound)) { return this.stop({ kind: 'not now', act }, act); }
     const reach = this.ways.to(place);
     const known: Way | undefined = reach && { step: { at: place, ...act ? { act } : {} }, reach };
-    // By a way that could end the company only where no room unseen may hold another.
-    return known && !known.reach.price[0] ? known
+    // By a way that could end the company only where no room unseen may be another way round; and where the fight is in
+    // the very place, none is.
+    return known && (!known.reach.price[0] || this.ways.feared(place)) ? known
       : ActPrice.least([known, this.hope(place, place)].flatMap(w => w ?? []), w => w.reach.price);
   }
   private heard(place: string): boolean {
