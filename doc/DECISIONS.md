@@ -6634,9 +6634,29 @@ meaningful". The lead's calls, which can be taken back:
   bursts. A wooden shield, worn and broken, is another thing (DR-710).
 - **No mark is laid on.** The ring with its ticks goes; a blow is seen on the body it struck.
 - **A spell starts small and plain.** The sphere is one ball that rolls and is gone.
-- **A choice after that changes how one plays, never by how much.** What is taken shuts something else, and a few pairs do together what neither does
-  alone. Players who differ by one choice stand, move and dare differently in the next minute, and no choice is best in most runs.
+- **A choice after that changes how one plays, never by how much.** It is a charm and where it is grafted (DR-726), and a few pairs do together what
+  neither does alone. Players who differ by one choice stand, move and dare differently in the next minute, and no choice is best in most runs.
 
 Trade-off: the harbour's bay goes on with one pair of hands, and the party's dive rests.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-710, DR-712, DR-720. Rows: OR-14334, OR-14335, OR-14336.
+
+### DR-726 · A charm is generic and is grafted on a spell for good, and what it does there goes by the spell's family · 2027-01-01 · active
+The owner, 1 January: steps "shouldn't be customized _per ability_"; charms "can be grafted onto a spell to permanently enhance it"; the effect of one
+"can be designed to be unique/singular per family"; "we want an extensible system, and ideally most wizard spells available soon even if the
+animations are rough". The lead's calls, which can be taken back:
+
+- **Families.** A spell is a missile, ball, ray, cone, field, ward, servant, touch or change, read from its own entry in the books and not written
+  for each. One list serves the rules and the drawing.
+- **Charms.** Fork, echo, chain and mirror first (DR-683), then return, linger, widen and delay; real metamagic by its own name where it is that.
+- **One table, family by charm.** Every cell has a default worked out from what the family is made of: how many, by which path, when, where, and what
+  stays. A cell made by hand goes over the default. So a new charm works on every spell, and a new spell takes every charm.
+- **Where to graft it is the choice.** A level offers a spell or a charm. A spell has few places for charms, and a graft stays; two on one spell
+  compose in order.
+- **Breadth in the rough, and depth by hand.** Most wizard spells come into the hall soon, drawn by their family's rule; the few most used are made
+  well over it, in DR-720's order.
+
+Trade-off: many spells will look alike for a while, and some pairs of charm and family will be dull until their cell is made by hand.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Changes DR-683, where a charm belonged to the slot; DR-717, where
+the rule that draws was held back; and DR-725, where no spell was to come in. Rows: OR-14336, OR-14338, OR-14339.

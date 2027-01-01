@@ -46,7 +46,7 @@ export class HallKept {
     if (now - this.began > apart) { [this.began, this.made] = [now, 0]; }
     return ++this.made > frame;
   }
-  // Left as a picture that never changes, which the card is sent once: a canvas is looked at again each time it is laid.
+  // Left as a picture that never changes, which the card is sent once: a canvas is looked at again whenever it is laid.
   private static drawn(one: Drawn, unit: number): Made {
     const [aside, up] = [Math.ceil(one.wide * unit), Math.ceil(one.tall * unit)];
     const canvas = new OffscreenCanvas(aside * 2, up + Math.ceil(0.9 * unit));

@@ -21,3 +21,9 @@ And at half past twelve, of main as it then stood (commit f421d49f, engine 3985b
 > I just tried playing a bit -- I'm really still pretty disappointed by the combat effects. Everything looks very cheap and rough. Basic enemies shouldn't throw magic-looking projectiles at you -- they need to be mundane arrows? The shield looks miserable (it's just an oval and intersects your character at top and bottom so just looks broken?) and not clear it's actually a shield at all. Anyway maybe a lot of this is already addressed -- this needs to be 10x more engaging and clear and the choices need to be much more meaningful (flaming hands needs to be much better, the rolling fireball needs to start simpler etc)
 
 Ruled on in DR-725, which names the rows.
+
+And of a tree of choices for every spell, which the lead had shown them:
+
+> Okay, but the development "steps" shouldn't be customized _per ability_ -- or rather the interaction between a given _generic_ "build development step", which generally we've been calling "charms" before and the idea is they can be grafted onto a spell to permanently enhance it -- the effect the specific charm has, e.g. "fork" charm, can be designed to be unique/singular per family. Anyway it's hard to describe I guess but we want an extensible system, and ideally most wizard spells available soon even if the animations are rough
+
+Ruled on in DR-726, which names the rows.

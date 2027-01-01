@@ -565,6 +565,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   edge and at which level. No ward is made from it by rule yet.
 - **Birds, bats and serpents in the round** (OR-14320), with a pigeon and a gull for a town, and a page where every beast and people can be
   looked at and turned about. The hall has yet to use them.
+- **A run in the hall goes on giving something new** (OR-14330), about every half minute; bites are seen coming, foes take turns and are in the
+  round, and rats show their eyes in the dark (OR-14332). What one does and takes is felt (OR-14333). A press made while the lights are still
+  being drawn goes where it was made.
 
 ## Next to land
 

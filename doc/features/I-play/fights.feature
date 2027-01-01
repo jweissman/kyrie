@@ -2328,9 +2328,26 @@ Feature: Fights that cost
   @OR-14336 @P1 @requirement
   Scenario: Each choice at a level changes how the next minute is played
     Wanted: "the choices need to be much more meaningful" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-725)
-    How: a spell starts small; two or three ways on are offered, which pull apart and shut each other out; some pairs make a third thing. Acceptance:
+    How: a level offers a spell, or a charm to graft where one will (DR-726); some pairs make a third thing. Acceptance:
       players who differ by one choice differ in where they stand, how near they let foes come and what they do; no choice is best in
       most runs; the owner, after three runs, can tell them apart by what was chosen
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14338 @P1 @requirement
+  Scenario: A charm is grafted on any spell, and does there what suits its family
+    Wanted: "grafted onto a spell to permanently enhance it" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-726)
+    How: one table of families by charms, with a worked-out default in every cell and hand-made cells over it. Acceptance: every charm does
+      something one can see and use on every family; a charm or a spell is added by one entry, with no case written for a pair; two charms on a
+      spell compose; the same graft does the same in a fight by turns
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14339 @P1 @requirement
+  Scenario: Most of the wizard's spells can be learned and cast in the hall
+    Wanted: "most wizard spells available soon even if the animations are rough" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-726)
+    How: families read from the books' entries, 375 of them the wizard's. Acceptance: every one whose entry says enough goes off by its family's
+      rule and drawing, and the rest are listed by name with what is missing; no frame is lost to them
     Status: open (1 Jan)
     When: M22-beta, Game
 
