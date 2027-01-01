@@ -436,6 +436,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   takes half of what the plain hall took, effects on or off, by turns in one browser on one machine.
 - **The hall makes its effects ready before X is pressed** (OR-14214): what the card must make for them is made while the page rests, and a picture
   is sent to the card one to a frame, so that the first press of X is no longer a second's stop.
+- **The hall makes a third of the waste it made at each frame** (OR-14214), and its page's own time by the pool is 2.1 ms in the middle where it was 3.5.
+  The pictures are the same but for the pool: the card now places its corners in its own shorter numbers, so that one point on the rim falls
+  inside the edge and some eighty values round by one.
 
 ## Next to land
 
