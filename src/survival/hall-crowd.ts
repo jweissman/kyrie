@@ -10,7 +10,7 @@ export class HallCrowd {
   private static readonly close = 0.35;
   private static readonly near = 3;
   // How many times in a tick they are put off one another.
-  private static readonly times = 5;
+  private static readonly times = 6;
   // How far apart two may be and still be put into one another by it, in squares.
   private static readonly slack = 0.3;
   // How wide one is, from its middle, that gives way to nobody who is less.
@@ -28,7 +28,9 @@ export class HallCrowd {
     if (size) { this.ways = { near: new HallWays(ground, size, 3), off: new HallWays(ground, size, 15) }; }
   }
   // How far one goes in a tick, with whatever slows it; and whether it goes at all, which one that is held does not.
-  private static pace({ pace, slow = 1 }: Body): number { return pace * slow / HallClock.ticks; }
+  private static pace({ pace, slow = 1, quick = 1 }: Body): number {
+    return pace * slow * quick / HallClock.ticks;
+  }
   private static goes(this: void, { pace, slow = 1 }: Body): boolean { return pace * slow > 0; }
   // A tick of all who can go, toward somebody.
   comes(all: readonly Body[], { at, round }: Body): void {
@@ -42,7 +44,7 @@ export class HallCrowd {
       const far = own ? HallSpace.far(foe.at, own)
         : HallSpace.far(foe.at, at) - round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
       if (far <= 0 || foe.to === 'stays') { continue; }
-      const by = HallCrowd.pace(foe) * (this.free.get(foe) ?? 1);
+      const by = HallCrowd.pace(foe) * (foe.quick ? 1 : this.free.get(foe) ?? 1);
       foe.at = HallSpace.toward(foe.at, own ?? this.next(foe, at), Math.min(by, far));
     }
     this.apart(all, { at, round });
