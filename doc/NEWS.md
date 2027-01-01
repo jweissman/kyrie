@@ -442,6 +442,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A practice hall for the survival game** (OR-14203): a mage walked by the hand about one hall, spells that go off by themselves at what is near,
   a fan of five on Q or the middle button, a man of straw that can't be killed, and thirty rats or a hundred. It is at arenas/hall/ on the site,
   with no door to it from the title yet; a run with an end to it comes next.
+- **Whoever is walked in the great hall is drawn in the round** (OR-14150): a commoner, a mage or a warrior turned to any way, lit by the fires, shaded
+  by the pillars and mirrored in the pool. A hundred of them at once cost the page what one drawn by hand did. With the effects off, and where
+  there is no card to draw with, the figure drawn by hand stays.
 
 ## Next to land
 
