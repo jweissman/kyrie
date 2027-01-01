@@ -14,7 +14,7 @@
     "__no_id": true,
     "porter": "=gen(great_academy_porter)",
     "head": "=gen(great_academy_head)",
-    "teacher": "=gen(great_academy_teacher)"
+    "schoolman": "=gen(great_academy_teacher)"
   },
   "great_academy_porter": {
     "__no_id": true,

@@ -5,12 +5,12 @@ import { Structures } from '../../src/topology/structures';
 import { GeneratedWorld } from './generated';
 import { Laid } from './laid';
 
-type Who = 'near' | 'porter' | 'teacher' | 'head';
+type Who = 'near' | 'porter' | 'schoolman' | 'head';
 // The story of the fourteen letters (data/situations/academy-road/road.kyr and great-academy/letters.kyr; OR-13864),
 // begun at an inn, by somebody who cannot read, and taken up to an academy that is another in every country, by the
 // rooms where the letters were learned. What is done with them is done at the inn, and is seen after in both.
 export class AcademyTold {
-  private static readonly asked = { near: 'letters_kept', porter: 'brother_talk', teacher: 'meant',
+  private static readonly asked = { near: 'letters_kept', porter: 'brother_talk', schoolman: 'meant',
     head: 'lines_ruled' };
   readonly j: Journey;
   readonly gone: string[] = [];

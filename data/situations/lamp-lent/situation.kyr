@@ -28,15 +28,15 @@ Module lamp_lent "The lamp that was lent" {
   Objective bring_lamp when carries(party, lamp) and not knows(party, hung) until knows(party, hung) toward home "Hang the green lamp over {keeper}'s door.".
   // Whoever keeps the house, there to see it lit, comes out and says so; or else once they are.
   Query minding() means at(keeper, home) and able(keeper) and not asleep(keeper) and not hostile(keeper, party).
-  Relation thanked(group) private. Relation unseen(group) private.
+  Relation thanked(group) private. Relation unnoticed(group) private.
   Action hang "Hang the green lamp in the ring over the door" at home {
     Requires carries(actor, lamp) and not knows(actor, hung).
     On success { Spend lamp from actor. Assert knows(actor, hung). }
     Result "The foot of the lamp fits the ring. You light it, and the doorway turns green. {keeper} comes out, and stands under it for a while. 'She said that somebody would bring it back,' says {keeper}, and puts three coins in your hand." when minding().
     Otherwise "The foot of the lamp fits the ring. You light it, and the doorway turns green.".
   }
-  Rule hung_unseen when knows(party, hung) and not thanked(keeper) and not minding() and not unseen(keeper) { Assert unseen(keeper). }
-  Rule seen_late heard near keeper when unseen(keeper) and minding() and together(keeper, party) says "{keeper} has seen the lamp. 'She said that somebody would bring it back,' says {keeper}, and puts three coins in your hand." said by keeper { Retract unseen(keeper). }
+  Rule hung_unseen when knows(party, hung) and not thanked(keeper) and not minding() and not unnoticed(keeper) { Assert unnoticed(keeper). }
+  Rule seen_late heard near keeper when unnoticed(keeper) and minding() and together(keeper, party) says "{keeper} has seen the lamp. 'She said that somebody would bring it back,' says {keeper}, and puts three coins in your hand." said by keeper { Retract unnoticed(keeper). }
   Rule thanks when knows(party, hung) and not thanked(keeper) and minding() and together(keeper, party) {
     Assert thanked(keeper). Increase quantity(party, gold) by 3.
     Assert noised(hung, home, inn_talk). Assert ownWords(near, hung).
