@@ -136,7 +136,7 @@ export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'c
   | 'skep' | 'herbbed' | 'dryingrack' | 'alembic' | 'phials' | 'lectern' | 'writingdesk' | 'scrollrack'
   | 'printingpress' | 'telescope' | 'sundial' | 'font' | 'vestments'
   | 'turbine' | 'machine' | 'pipe' | 'cage' | 'coffin'
-  | 'greatthrone' | 'sunthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'orrery' | 'greatfire' | 'gem' | 'basin';
+  | 'greatthrone' | 'sunthrone' | 'idol' | 'figure' | 'obelisk' | 'crystal' | 'iceform' | 'fallen' | 'bell' | 'jar' | 'orrery' | 'greatfire' | 'gem' | 'basin';
 // How a great stone set up on a foot is cut (Cuts).
 export type StructureCut = 'spire' | 'block' | 'blades' | 'lozenge' | 'fan' | 'thicket' | 'round' | 'hourglass';
 // What a long table is in use for (TableLaid); or a shelf, where it holds crocks and no books.

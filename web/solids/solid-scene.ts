@@ -1,0 +1,102 @@
+import type { GlCard } from '../effects/gl-card';
+import { SoftLight } from './soft-light';
+import { SolidGrain } from './solid-grain';
+import type { SolidProgram } from './solid-program';
+import type { SolidPlace, U, V } from './solid-types';
+import { Ways } from './solid-ways';
+
+type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain', readonly [number, WebGLTexture]>>;
+
+// All of one place of solids that the card keeps, since nothing of it moves: its faces; its water; its light about
+// corners; and how far off the first thing is that the lamp sees, every way about it.
+export class SolidScene {
+  // How many points the lamp sees to each of its six sides.
+  private static readonly sees = 1024;
+  readonly pictures: Pictures;
+  private readonly faces: WebGLVertexArrayObject;
+  private readonly water: WebGLVertexArrayObject;
+  constructor(private readonly card: GlCard, readonly place: SolidPlace, light: Uint8Array, lamp: SolidProgram) {
+    const { gl } = card, { solids, lo, hi, water: z, edge } = place, size = SoftLight.size(place);
+    this.faces = this.kept(solids.floats, [3, 3, 3, 4], solids.order);
+    const [a, b, c, d] = [lo[0] - 2, edge - 0.35, hi[0] + 2, edge + 10];
+    this.water = this.kept(new Float32Array([a, b, z, c, b, z, c, d, z, a, b, z, c, d, z, a, d, z]), [3]);
+    const whole = size[0] * size[1] * size[2] * 4, { wide } = SolidGrain, cube = [wide, wide, wide] as const;
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    this.pictures = { open: [gl.TEXTURE_3D, this.box(light.subarray(0, whole), size, [gl.RGBA8, gl.RGBA])],
+      back: [gl.TEXTURE_3D, this.box(light.subarray(whole), size, [gl.RG8, gl.RG])],
+      grain: [gl.TEXTURE_3D, this.box(SolidGrain.made(), cube, [gl.R8, gl.RED], true)],
+      dark: [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
+    this.back();
+  }
+  private back(): void {
+    const { card, card: { gl } } = this;
+    gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.viewport(0, 0, card.canvas.width, card.canvas.height);
+    card.back();
+  }
+  draw(): void {
+    const { gl } = this.card, { order } = this.place.solids;
+    gl.bindVertexArray(this.faces); gl.drawElements(gl.TRIANGLES, order.length, gl.UNSIGNED_INT, 0);
+  }
+  drawWater(): void { const { gl } = this.card; gl.bindVertexArray(this.water); gl.drawArrays(gl.TRIANGLES, 0, 6); }
+  private kept(corners: Float32Array, each: readonly number[], order?: Uint32Array): WebGLVertexArrayObject {
+    const { gl } = this.card, made = gl.createVertexArray(), wide = each.reduce((a, b) => a + b, 0);
+    gl.bindVertexArray(made);
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, corners, gl.STATIC_DRAW);
+    let from = 0;
+    for (const [i, many] of each.entries()) {
+      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, many, gl.FLOAT, false, wide * 4, from * 4);
+      from += many;
+    }
+    if (order) {
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, order, gl.STATIC_DRAW);
+    }
+    gl.bindVertexArray(null);
+    return made;
+  }
+  private box(of: Uint8Array, [w, h, d]: V, [kept, told]: U, again = false): WebGLTexture {
+    const { gl } = this.card, made = gl.createTexture(), of3 = gl.TEXTURE_3D;
+    gl.bindTexture(of3, made);
+    gl.texImage3D(of3, 0, kept, w, h, d, 0, told, gl.UNSIGNED_BYTE, of);
+    gl.texParameteri(of3, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(of3, gl.TEXTURE_MIN_FILTER, again ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR);
+    if (again) { gl.generateMipmap(of3); return made; }
+    for (const way of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T, gl.TEXTURE_WRAP_R]) {
+      gl.texParameteri(of3, way, gl.CLAMP_TO_EDGE);
+    }
+    return made;
+  }
+  private seen(by: SolidProgram): WebGLTexture {
+    const { gl } = this.card, made = gl.createTexture(), { sees } = SolidScene, { lamp, solids } = this.place;
+    gl.bindTexture(gl.TEXTURE_CUBE_MAP, made);
+    gl.texStorage2D(gl.TEXTURE_CUBE_MAP, 1, gl.DEPTH_COMPONENT24, sees, sees);
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+      [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]] as const) {
+      gl.texParameteri(gl.TEXTURE_CUBE_MAP, k, v);
+    }
+    const frame = gl.createFramebuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.drawBuffers([gl.NONE]);
+    gl.viewport(0, 0, sees, sees);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.bindVertexArray(this.faces);
+    for (const [i, side] of SolidScene.sides.entries()) {
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, made, 0);
+      gl.clear(gl.DEPTH_BUFFER_BIT);
+      by.use({ to: SolidScene.looking(lamp, side), lamp: [...lamp, 0] });
+      gl.drawElements(gl.TRIANGLES, solids.casting, gl.UNSIGNED_INT, 0);
+    }
+    gl.deleteFramebuffer(frame);
+    return made;
+  }
+  // The way each side of it looks, and the way that is up there.
+  private static readonly sides: readonly (readonly [V, V])[] = [[[1, 0, 0], [0, -1, 0]], [[-1, 0, 0], [0, -1, 0]],
+    [[0, 1, 0], [0, 0, 1]], [[0, -1, 0], [0, 0, -1]], [[0, 0, 1], [0, -1, 0]], [[0, 0, -1], [0, -1, 0]]];
+  private static looking(at: V, [way, up]: readonly [V, V]): number[] {
+    const aside = Ways.cross(way, up), near = 0.05, far = 30;
+    const [a, b] = [(far + near) / (near - far), 2 * far * near / (near - far)];
+    return [...[0, 1, 2].flatMap(i => [aside[i]!, up[i]!, -way[i]! * a, way[i]!]),
+      -Ways.dot(aside, at), -Ways.dot(up, at), Ways.dot(way, at) * a + b, -Ways.dot(way, at)];
+  }
+}

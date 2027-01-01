@@ -28,9 +28,10 @@ export interface Roost { at: Point; reach: number; many: number }
 export interface Flight { id: string; at: Box; up: Side; from: number; to: number }
 // The building that it is one storey of, where the others are seen from it, each at its own height (OR-14312): how high
 // its own floor is; every storey, the lowest first, by the kind of arena that it is; what is built there; and the
-// stairs.
+// stairs. solids: what it is drawn as, where that is not its floors (web/solids), and where that begins in it.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
-  masses?: Structure['masses']; stairs?: readonly Flight[] }
+  masses?: Structure['masses']; stairs?: readonly Flight[];
+  solids?: { of: string; at: Point } }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[];

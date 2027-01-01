@@ -1,0 +1,133 @@
+import type { SolidPlace, V } from './solid-types';
+
+type Three = [number, number, number];
+
+// The light that comes about corners, worked out once for a place where nothing moves, as the site is built: for each
+// small box of its air how open it is to the sky, and from which side; how much of the lamp's light comes back to it
+// from whatever that falls on; and how much of that reaches it straight.
+export class SoftLight {
+  // How large the boxes are by which the solids are known, and those that the light is kept for, in squares.
+  private static readonly fine = 0.125;
+  static readonly each = 0.25;
+  private static readonly ways = 42;
+  private readonly solid: Uint8Array;
+  private readonly many: Three;
+  private readonly size: Three;
+  private readonly lit: Float32Array;
+  private readonly within: Uint8Array;
+  constructor(private readonly place: SolidPlace) {
+    [this.many, this.size] = [SoftLight.size(place, SoftLight.fine), SoftLight.size(place)];
+    const [a, b, c] = this.many, whole = this.size[0] * this.size[1] * this.size[2];
+    [this.solid, this.lit, this.within] = [new Uint8Array(a * b * c), new Float32Array(whole), new Uint8Array(whole)];
+    this.filled();
+  }
+  static size({ lo, hi }: Pick<SolidPlace, 'lo' | 'hi'>, each = SoftLight.each): Three {
+    return [0, 1, 2].map(i => Math.round((hi[i]! - lo[i]!) / each)) as Three;
+  }
+  private filled(): void {
+    const { place: { solids: { bodies }, lo }, many, solid } = this, { fine } = SoftLight;
+    for (const body of bodies) {
+      const { lo: low, hi: high } = body;
+      const from = lo.map((v, i) => Math.max(0, Math.floor((low[i]! - v) / fine))) as Three;
+      const to = lo.map((v, i) => Math.min(many[i]! - 1, Math.floor((high[i]! - v) / fine))) as Three;
+      const [wide, deep] = [to[0] - from[0] + 1, to[1] - from[1] + 1];
+      for (let n = 0; n < wide * deep * (to[2] - from[2] + 1); n++) {
+        const [x, y, z] = [from[0] + n % wide, from[1] + Math.floor(n / wide) % deep,
+          from[2] + Math.floor(n / wide / deep)];
+        if (body.has(lo[0] + (x + 0.5) * fine, lo[1] + (y + 0.5) * fine, lo[2] + (z + 0.5) * fine)) {
+          solid[x + many[0] * (y + many[1] * z)] = 1;
+        }
+      }
+    }
+  }
+  // 1 in a solid, 0 in the air, and 2 out of the place.
+  private at(x: number, y: number, z: number): number {
+    const { many, place: { lo }, solid } = this, { fine } = SoftLight;
+    const [i, j, k] = [Math.floor((x - lo[0]) / fine), Math.floor((y - lo[1]) / fine), Math.floor((z - lo[2]) / fine)];
+    return i < 0 || j < 0 || k < 0 || i >= many[0] || j >= many[1] || k >= many[2] ? 2
+      : solid[i + many[0] * (j + many[1] * k)]!;
+  }
+  private straight([x, y, z]: V): number {
+    const [a, b, c] = this.place.lamp, far = Math.hypot(a - x, b - y, c - z), many = Math.ceil(far / 0.12);
+    for (let i = 1; i < many; i++) {
+      const t = i / many;
+      if (this.at(x + (a - x) * t, y + (b - y) * t, z + (c - z) * t) === 1) { return 0; }
+    }
+    return 1 / (0.35 + far * far);
+  }
+  private cell(x: number, y: number, z: number): number {
+    const { size: [w, h, d], place: { lo } } = this, { each } = SoftLight;
+    const [i, j, k] = [Math.floor((x - lo[0]) / each), Math.floor((y - lo[1]) / each), Math.floor((z - lo[2]) / each)];
+    return i < 0 || j < 0 || k < 0 || i >= w || j >= h || k >= d ? -1 : i + w * (j + h * k);
+  }
+  private middle(c: number): V {
+    const { size: [w, h], place: { lo } } = this, { each } = SoftLight;
+    return [lo[0] + (c % w + 0.5) * each, lo[1] + (Math.floor(c / w) % h + 0.5) * each,
+      lo[2] + (Math.floor(c / w / h) + 0.5) * each];
+  }
+  // How open to the sky, and its three ways; and what comes back of the lamp's light.
+  private seen(at: V, ways: readonly V[]): number[] {
+    const sum: [number, number, number, number, number] = [0, 0, 0, 0, 0];
+    for (const [a, b, c] of ways) {
+      const met = this.met(at, [a, b, c]);
+      if (met >= 0) { sum[4] += met; continue; }
+      // The sky is brightest to the south-west, over the water, and there is next to none from below.
+      const sky = c > 0 ? 0.55 + 0.45 * c + 0.35 * Math.max(0, b * 0.8 - a * 0.6) : 0.12 * Math.max(0, b);
+      sum[0] += sky; sum[1] += a * sky; sum[2] += b * sky; sum[3] += c * sky;
+    }
+    return sum.map(n => n / ways.length);
+  }
+  // The lamp's light where a line first meets a solid; less than nothing where it goes out of the place.
+  private met([x, y, z]: V, [a, b, c]: V): number {
+    for (let s = 0, far = 0; s < 44; s++) {
+      far += s < 8 ? 0.14 : 0.24;
+      const at = this.at(x + a * far, y + b * far, z + c * far);
+      if (at === 2) { return -1; }
+      if (at) {
+        const back = far - 0.25, q = this.cell(x + a * back, y + b * back, z + c * back);
+        return q < 0 ? 0 : this.lit[q]!;
+      }
+    }
+    return -1;
+  }
+  // All of it in bytes: the sky's four of each box, then the lamp's two.
+  bytes(): Uint8Array {
+    const { size: [w, h, d], within, lit } = this, whole = w * h * d, raw = new Float32Array(whole * 6);
+    const ways = Array.from({ length: SoftLight.ways }, (_, i): V => {
+      const z = 1 - 2 * (i + 0.5) / SoftLight.ways, r = Math.sqrt(1 - z * z);
+      return [r * Math.cos(i * 2.39996), r * Math.sin(i * 2.39996), z];
+    });
+    for (let c = 0; c < whole; c++) {
+      const at = this.middle(c);
+      within[c] = this.at(...at) === 1 ? 1 : 0;
+      lit[c] = within[c] ? 0 : this.straight(at);
+    }
+    for (let c = 0; c < whole; c++) {
+      if (!within[c]) { raw.set(this.seen(this.middle(c), ways).concat(lit[c]!), c * 6); }
+    }
+    for (let c = 0; c < whole; c++) { if (within[c]) { raw.set(this.beside(raw, c), c * 6); } }
+    return SoftLight.packed(raw, whole);
+  }
+  private static packed(raw: Float32Array, whole: number): Uint8Array {
+    const out = new Uint8ClampedArray(whole * 6);
+    for (let c = 0; c < whole; c++) {
+      const at = c * 6, from = whole * 4 + c * 2;
+      for (let i = 0; i < 3; i++) { out[c * 4 + i] = raw[at + 1 + i]! * 254 + 128; }
+      out[c * 4 + 3] = raw[at]! * 340;
+      out[from] = Math.sqrt(raw[at + 4]!) * 255;
+      out[from + 1] = Math.sqrt(raw[at + 5]!) * 255;
+    }
+    return new Uint8Array(out.buffer);
+  }
+  // What is within a solid has the light of the air by it, so that none of its dark leaks out.
+  private beside(raw: Float32Array, c: number): number[] {
+    const { size: [w, h], within } = this, sum = [0, 0, 0, 0, 0, 0];
+    let many = 0;
+    for (const by of [1, -1, w, -w, w * h, -w * h]) {
+      if (within[c + by] !== 0) { continue; }
+      many++;
+      for (let i = 0; i < 6; i++) { sum[i]! += raw[(c + by) * 6 + i]!; }
+    }
+    return sum.map(n => n / Math.max(1, many));
+  }
+}
