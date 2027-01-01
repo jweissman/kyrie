@@ -2379,14 +2379,18 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14343 @P1 @requirement
+  @OR-14343 @P1
   Scenario: A foe struck by fire may burn, and fire goes from one to another
-    Wanted: "a chance to catch enemies on fire, for fire to spread" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-728)
-    How: a state of whoever burns, by how long they were in the fire. Acceptance: it is seen on them, costs them hit points, and passes to one they
-      touch or a web they cross; it goes out by itself and one spark never clears the hall; stone and wet things do not take; a fight by turns
-      has the same rule
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/hall-burning.test.ts
+    Test: whoever burns is told of it, loses hit points round by round, and it goes out by itself
+    Sources: OR-14343 (the owner, 1 January): "a chance to catch enemies on fire, for fire to spread" (asks/2027-01-01-the-hall-played-on-friday.md; DR-728)
+    Spec: test/hall-burning.test.ts
+    Test: fire goes from one to another in a crowd, and one spark does not clear it
+    Spec: test/hall-burning.test.ts
+    Test: a web is burnt by whoever crosses it alight
+    Spec: test/hall-burning.test.ts
+    Test: whoever fire does nothing to does not burn
+    Status: closed (1 Jan, hall-burning-0101): src/survival/hall-burning; that one burns, and for how long, is the catalogue's own condition, as in a fight by turns
 
   @OR-14346 @P1 @requirement
   Scenario: A run in the hall rises from a kind first minute to a frenzy by the sixteenth level

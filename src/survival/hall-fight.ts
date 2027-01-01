@@ -1,9 +1,11 @@
 import type { ArenaAbility } from 'kyr-lang';
 import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
+import { HallBurning } from './hall-burning';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallDarts } from './hall-darts';
+import { HallDraws } from './hall-draws';
 import { HallHarms, type Struck } from './hall-harms';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
@@ -34,6 +36,7 @@ export class HallFight {
   private readonly ogres: HallOgres;
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
+  readonly burning: HallBurning;
   private went: Place = [0, 1];
   private goes = false;
   // The tick at which each can strike again.
@@ -59,6 +62,8 @@ export class HallFight {
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this) });
+    this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
+      kindles: this.kindles.bind(this), fire: this.slots.fire.bind(this.slots) }, new HallDraws(`${key}:fire`));
   }
   private static none(this: void): readonly Place[] { return []; }
   private seen(): Place { return this.shots.sees; }
@@ -82,12 +87,13 @@ export class HallFight {
     if (signs) { this.shots.signed(signs); }
     if (strikes) { this.struck(); }
     this.shots.flies();
-    const able = this.foes.filter(f => HallRules.able(f.fighter));
+    this.burning.on(this.tick);
+    const able = this.foes.filter(f => HallRules.able(f.fighter)), sane = able.filter(f => !this.burning.wild(f));
     for (const mind of [this.darts, this.shooters, this.blows, this.ogres]) {
-      if (!this.over) { mind.on(able, this.tick); }
+      if (!this.over) { mind.on(sane, this.tick); }
     }
     this.crowd.comes(able, this.player);
-    if (!this.over) { this.bites.on(this.foes.filter(f => HallRules.able(f.fighter)), this.tick); }
+    if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
   }
   private walked(at: Place): void {
@@ -119,6 +125,10 @@ export class HallFight {
   drinks(what: ArenaAbility): void {
     this.rules.drinks(this.player.fighter, what, this.tick);
     this.told();
+  }
+  private kindles(on: Body, when: string): void {
+    this.rules.kindles(this.player.fighter, on.fighter, when);
+    this.told({ with: 'burning' });
   }
   private fire(on: Body, when: string): void {
     this.say({ kind: 'touches', ability: 'web', who: on.fighter.id });

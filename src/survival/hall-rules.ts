@@ -7,6 +7,7 @@ import { Effects } from '../effects';
 import { KindDefenses } from '../kind-defenses';
 import type { CombatEvent, Fighter } from '../model';
 import { Muster } from '../muster';
+import { RuleConstants } from '../ports/rule-constants';
 import { Expressions } from '../rules/expressions';
 import { Nonlethal } from '../rules/nonlethal';
 import { Shots } from '../rules/shots';
@@ -83,6 +84,14 @@ export class HallRules {
     if (!act || !amount) { throw new Error(`${ability} does not burn`); }
     this.effect(actor, { kind: 'damage', target: 'enemy', damageType: 'fire', amount, triggers: false }, on,
       { when: `${ability}:fire:${when}`, level, of: act });
+  }
+  // Fire that has come to somebody from another who burns: they save, as the rules have them do who are harmed by fire,
+  // or burn; and whoever fire does nothing to does not.
+  kindles(actor: Fighter, on: Fighter, when: string): void {
+    if (KindDefenses.told(on).immune.includes('fire')) { return; }
+    const { triggerSave: difficulty, triggerTurns: duration } = RuleConstants.combat, context = this.context(`${when}:${on.id}`, actor);
+    if (Effects.save(on, Effects.status('burning').saveKind!, difficulty, context)) { return; }
+    Effects.condition({ kind: 'apply', status: 'burning', duration, target: 'enemy' }, on, context);
   }
   private effect(actor: Fighter, effect: Effect, on: Fighter, { when, level, of }: { when: string; level: number;
     of: ArenaAbility }): void {

@@ -3266,6 +3266,7 @@
     "test/fight-hand-open.test.ts": 900,
     "test/kings-kitchens.test.ts": 6000,
     "test/fight-goes-on.test.ts": 300,
+    "test/hall-burning.test.ts": 2400,
     "test/hall-darts.test.ts": 300,
     "test/hall-self.test.ts": 1100,
     "test/hall-signature.test.ts": 1300,
