@@ -557,6 +557,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   rings, charms, and a suit of wood that takes one blow whole. The mage learns spells by the books' levels.
 - **A foe is thrown by a blow and burns away as it falls** (OR-14296); stone, sling and club are seen coming, in a red of their own. Many
   lights together make a brighter light of their colour, and no white.
+- **Beasts and peoples in the round** (OR-14320): wolf, bear, horse, ogre, kobold, goblin, skeleton and the rest from two kinds of body and
+  their measures, and twenty-eight peoples and giants from the mage's own. A rule draws 186 of the books' 445 so far; the hall has yet to use them.
 
 ## Next to land
 
