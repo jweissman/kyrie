@@ -17,6 +17,8 @@ export class HallCrowd {
   private static readonly slack = 0.3;
   // How wide one is, from its middle, that gives way to nobody who is less.
   private static readonly heavy = 0.7;
+  // How wide such a one makes itself to go through what is too narrow for it, as it stoops in a doorway.
+  private static readonly stoops = 0.45;
   // The least that one which is held up presses on, as a part of its pace.
   private static readonly least = 0.2;
   // The ways for those who are near, and for those who are further off than so many squares, to whom it is nothing that
@@ -25,6 +27,8 @@ export class HallCrowd {
   private readonly ways?: { near: HallWays; off: HallWays };
   // How freely each goes: one that is held up by those before it presses on less, and so does not climb into them.
   private readonly free = new WeakMap<Body, number>();
+  // Those who stoop now, whom the lighter ones run past.
+  private readonly stoop = new WeakSet<Body>();
   constructor(private readonly ground: Ground) {
     const { size } = ground;
     if (size) { this.ways = { near: new HallWays(ground, size, 3), off: new HallWays(ground, size, 15) }; }
@@ -62,11 +66,20 @@ export class HallCrowd {
     }
     this.apart(all, { at, round });
     for (const [i, foe] of going.entries()) {
-      foe.at = this.ground.stood(foe.at, foe.round);
+      foe.at = this.stands(foe);
       if (foe.to === 'stays' || foe.flung) { continue; }
       const went = HallSpace.far(from[i]!, foe.at) / HallCrowd.pace(foe), was = this.free.get(foe) ?? 1;
       this.free.set(foe, Math.max(HallCrowd.least, Math.min(1, was + (went > was * 0.7 ? 0.15 : -0.15))));
     }
+  }
+  // Where one can stand who would be where it is. One that is heavy stoops where it does not fit, and so goes through a
+  // door and never stands in it for good, with all the others behind it.
+  private stands(foe: Body): Place {
+    const { at, round } = foe, { heavy, stoops } = HallCrowd, to = this.ground.stood(at, round);
+    const fits = round < heavy || HallSpace.far(at, to) < 0.02;
+    if (fits) { this.stoop.delete(foe); return to; }
+    this.stoop.add(foe);
+    return this.ground.stood(at, stoops);
   }
   private next(foe: Body, to: Place): Place {
     const { ways, ground } = this, far = HallSpace.far(foe.at, to);
@@ -96,7 +109,7 @@ export class HallCrowd {
   private apart(all: readonly Body[], him: Pick<Body, 'at' | 'round'>): void {
     const pairs = HallCrowd.pairs(all);
     for (let i = 0; i < HallCrowd.times; i++) {
-      for (const [one, other] of pairs) { HallCrowd.put(one, other); }
+      for (const [one, other] of pairs) { if (!this.past(one, other)) { HallCrowd.put(one, other); } }
       for (const foe of all) {
         const least = him.round + foe.round;
         if (HallCrowd.goes(foe) && foe.round < HallCrowd.heavy && HallSpace.far(foe.at, him.at) < least) {
@@ -104,6 +117,11 @@ export class HallCrowd {
         }
       }
     }
+  }
+  // Whether one of them stoops and the other is small enough to run past it.
+  private past(a: Body, b: Body): boolean {
+    const { heavy } = HallCrowd;
+    return (this.stoop.has(a) && b.round < heavy) || (this.stoop.has(b) && a.round < heavy);
   }
   // One that never goes anywhere is not put out of its place either.
   private static put(a: Body, b: Body): void {

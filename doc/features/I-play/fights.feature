@@ -2496,7 +2496,12 @@ Feature: Fights that cost
       Acceptance: seeded runs reach thirty and a few are won; no offer past twenty is a bare number; no one thing alone reaches it
     Status: open (1 Jan). In the hall (hall-thirty-0101; test/hall-levels.test.ts, test/small/masteries.test.ts): the thirty levels, foes past the twentieth
       that answer what is leant on, a last crowd that wins the run, and three masteries. Not done: a mastery for each of the ten levels, which now have a
-      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured
+      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured.
+      Who aims, with what is offered and no plan (1 January): 7 of 21 won, at 702 to 713 s, with the first last crowd, and 5 of the 12 that were played to the
+      end with that crowd doubled. Who circles falls at 128 to 327 s, the middle at 206, and none wins.
+      A wing was a safe place (20 seeds, who circles, stopped at 420 s): in the chapel 14 stood at the end, in the round hall 5, the middle there 255 s. A dead
+      ogre is wider than the chapel's door, and stood in it with all the others behind. Now it stoops, and the lesser run past it (test/hall-floor.test.ts);
+      the same seeds are to be asked again
     When: M22-beta, Game
 
   @OR-14367 @P1 @requirement
