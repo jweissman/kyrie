@@ -12,7 +12,8 @@ describe('what waits under the church', () => {
   it('is nothing on the first going-down, and one story of the table\'s after a homecoming', async () => {
     const t = await GraveTable.start(KyrTemplates.group(Village.template, 'under',
       { t: 'v', leader: 'v_keeper', below: 'v_keeper', called: 'v_smith', other: 'v_innkeeper', thread: '' }, 'under').join('\n  '));
-    const waits = () => AwaitedStagings.waiting(t.campaign).map(r => [r.id, r.asks!.on]);
+    // Of what the village holds back, those alone that are drawn from a table: a story of its own asks none.
+    const waits = () => AwaitedStagings.waiting(t.campaign).flatMap(r => r.asks ? [[r.id, r.asks.on]] : []);
     await t.play(...GraveTable.down);
     expect([TableDraws.drawn(t.campaign), waits()]).toEqual([[], [['tvunder', 'grave'], ['tvunderagain', 'grave']]]);
     await t.play(...GraveTable.up, 'To the church');
