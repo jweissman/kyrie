@@ -11,19 +11,26 @@ export class HallCrowd {
   private static readonly near = 3;
   // How many times in a tick they are put off one another.
   private static readonly times = 5;
+  // How far apart two may be and still be put into one another by it, in squares.
+  private static readonly slack = 0.3;
   // The least that one which is held up presses on, as a part of its pace.
   private static readonly least = 0.2;
-  private readonly ways?: HallWays;
+  // The ways for those who are near, and for those who are further off than so many squares, to whom it is nothing that
+  // theirs are half a second old: to find them goes over most of a hall.
+  private static readonly off = 14;
+  private readonly ways?: { near: HallWays; off: HallWays };
   // How freely each goes: one that is held up by those before it presses on less, and so does not climb into them.
   private readonly free = new WeakMap<Body, number>();
   constructor(private readonly ground: Ground) {
-    if (ground.size) { this.ways = new HallWays(ground, ground.size); }
+    const { size } = ground;
+    if (size) { this.ways = { near: new HallWays(ground, size, 3), off: new HallWays(ground, size, 15) }; }
   }
   // A tick of all who can go, toward somebody.
   comes(all: readonly Body[], { at, round }: Body): void {
     const going = all.filter(f => f.pace);
     if (!going.length) { return; }
-    this.ways?.lead(at);
+    this.ways?.near.lead(at);
+    this.ways?.off.lead(at);
     const from = going.map(foe => foe.at);
     for (const foe of going) {
       const far = HallSpace.far(foe.at, at) - round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
@@ -31,7 +38,7 @@ export class HallCrowd {
       const by = foe.pace / HallClock.ticks * (this.free.get(foe) ?? 1);
       foe.at = HallSpace.toward(foe.at, this.next(foe, at), Math.min(by, far));
     }
-    for (let i = 0; i < HallCrowd.times; i++) { this.apart(all, { at, round }); }
+    this.apart(all, { at, round });
     for (const [i, foe] of going.entries()) {
       foe.at = this.ground.stood(foe.at, foe.round);
       const went = HallSpace.far(from[i]!, foe.at) / (foe.pace / HallClock.ticks), was = this.free.get(foe) ?? 1;
@@ -39,32 +46,45 @@ export class HallCrowd {
     }
   }
   private next(foe: Body, to: Place): Place {
-    const { ways, ground } = this;
-    if (!ways || (HallSpace.far(foe.at, to) < HallCrowd.near && ground.clear(foe.at, to))) { return to; }
-    const [x, y] = ways.next(foe.at) ?? to, [dx, dy] = foe.lane ?? [0, 0];
+    const { ways, ground } = this, far = HallSpace.far(foe.at, to);
+    if (!ways || (far < HallCrowd.near && ground.clear(foe.at, to))) { return to; }
+    const [x, y] = ways[far > HallCrowd.off ? 'off' : 'near'].next(foe.at) ?? to, [dx, dy] = foe.lane ?? [0, 0];
     // One that is held up leaves its lane, or a wall beside the way would keep it there.
     return (this.free.get(foe) ?? 1) < 0.6 ? [x, y] : [x + dx, y + dy];
   }
-  // Whoever stand in one another are put apart, each by half; and out of whoever plays, who is not moved by them. Only
-  // those in the same square or the next are looked at.
-  private apart(all: readonly Body[], him: Pick<Body, 'at' | 'round'>): void {
-    const squares = new Map<number, Body[]>();
+  // Whoever might stand in one another in this tick, two by two: only those in the same square or the next are looked
+  // at.
+  private static pairs(all: readonly Body[]): [Body, Body][] {
+    const squares = new Map<number, Body[]>(), out: [Body, Body][] = [], { slack } = HallCrowd;
     for (const foe of all) {
       const near = Math.floor(foe.at[0]) * 4096 + Math.floor(foe.at[1]);
       for (const by of [-4097, -4096, -4095, -1, 0, 1, 4095, 4096, 4097]) {
-        for (const other of squares.get(near + by) ?? []) { HallCrowd.put(foe, other); }
+        for (const other of squares.get(near + by) ?? []) {
+          const dx = foe.at[0] - other.at[0], dy = foe.at[1] - other.at[1];
+          if (dx * dx + dy * dy < (foe.round + other.round + slack) ** 2) { out.push([foe, other]); }
+        }
       }
       const here = squares.get(near);
       if (here) { here.push(foe); } else { squares.set(near, [foe]); }
     }
-    for (const foe of all) {
-      const least = him.round + foe.round;
-      if (foe.pace && HallSpace.far(foe.at, him.at) < least) { foe.at = HallSpace.toward(him.at, foe.at, least); }
+    return out;
+  }
+  // Whoever stand in one another are put apart, each by half; and out of whoever plays, who is not moved by them.
+  private apart(all: readonly Body[], him: Pick<Body, 'at' | 'round'>): void {
+    const pairs = HallCrowd.pairs(all);
+    for (let i = 0; i < HallCrowd.times; i++) {
+      for (const [one, other] of pairs) { HallCrowd.put(one, other); }
+      for (const foe of all) {
+        const least = him.round + foe.round;
+        if (foe.pace && HallSpace.far(foe.at, him.at) < least) { foe.at = HallSpace.toward(him.at, foe.at, least); }
+      }
     }
   }
   // One that never goes anywhere is not put out of its place either.
   private static put(a: Body, b: Body): void {
-    const far = HallSpace.far(a.at, b.at), over = a.round + b.round - far;
+    const least = a.round + b.round, dx = a.at[0] - b.at[0], dy = a.at[1] - b.at[1];
+    if (dx * dx + dy * dy > least * least) { return; }
+    const far = HallSpace.far(a.at, b.at), over = least - far;
     if (over <= 0) { return; }
     const off: Place = far > 1e-6 ? [(a.at[0] - b.at[0]) / far, (a.at[1] - b.at[1]) / far] : [1, 0];
     const part = a.pace && b.pace ? over / 2 : over;

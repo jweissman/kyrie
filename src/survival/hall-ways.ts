@@ -1,7 +1,7 @@
 import type { Ground, Parts, Place } from './hall-types';
 
 // The ways about a hall to whoever plays, for all who come after them at once (OR-14203): how far it is to them from
-// every part of the floor, found once whenever they have gone from one part to another, and read by every foe. No foe
+// every part of the floor, found anew whenever they have gone from one part to another, and read by every foe. No foe
 // looks for a way of its own.
 export class HallWays {
   // How many parts there are to a square, each way; and how many of them on somebody looks, so as to go evenly.
@@ -9,8 +9,6 @@ export class HallWays {
   private static readonly ahead = 3;
   // How wide a body the ways are found for, from its middle.
   private static readonly round = 0.4;
-  // How many ticks go by, at the least, before they are found again.
-  private static readonly often = 3;
   private static readonly lost = 0x3fffffff;
   // How far the ways go, in squares: nobody comes from further off.
   private static readonly reach = 100;
@@ -21,9 +19,15 @@ export class HallWays {
   // and nothing (-1) where there is no way.
   private readonly out: Int32Array;
   private to = -1;
+  // The parts that were come to last, by how far off they are, eight rings of them; how far out it has been gone; and
+  // how many rings since had nobody in them.
+  private readonly rings: readonly number[][] = Array.from({ length: 8 }, () => []);
+  private gone = 0;
+  private idle = 0;
   // How many times it has been asked since it was last found again.
   private asked = 0;
-  constructor(ground: Ground, [across, down]: Place) {
+  // often: how many ticks go by, at the least, before they are found again.
+  constructor(ground: Ground, [across, down]: Place, private readonly often: number) {
     const { fine } = HallWays, wide = across * fine, tall = down * fine;
     this.wide = wide;
     this.far = new Int32Array(wide * tall);
@@ -69,23 +73,28 @@ export class HallWays {
   }
   // Found again, if whoever they lead to is in another part of the floor; but not at every tick of somebody who runs.
   lead(at: Place): void {
-    if (this.to >= 0 && ++this.asked < HallWays.often) { return; }
+    if (this.to >= 0 && ++this.asked < this.often) { return; }
     const to = this.open(this.part(at));
     if (to === this.to) { return; }
     [this.to, this.asked] = [to, 0];
-    const { far, out } = this;
-    far.fill(HallWays.lost);
-    far[to] = 0;
-    // By rings: all that are so far off, and then those next further, since no way out of a part is longer than seven.
-    const rings: number[][] = Array.from({ length: 8 }, () => []);
-    rings[0]!.push(to);
-    for (let n = 0, idle = 0; idle < 8 && n < HallWays.reach * HallWays.fine * 5; n++) {
-      const ring = rings[n % 8]!, beside = rings[(n + 5) % 8]!, across = rings[(n + 7) % 8]!;
-      idle = ring.length ? 0 : idle + 1;
-      for (const s of ring) {
-        if (far[s] !== n) { continue; }
+    this.far.fill(HallWays.lost);
+    this.far[to] = 0;
+    for (const ring of this.rings) { ring.length = 0; }
+    this.rings[0]!.push(to);
+    [this.gone, this.idle] = [0, 0];
+  }
+  // How far one part is, found by going out ring by ring: all that are so far off, and then those next further, since
+  // no way out of a part is longer than seven. It goes no further than to the part that is asked about, and on from
+  // there when one further off is: most of a hall has nobody in it.
+  private off(s: number): number {
+    const { far, out, rings } = this, { reach, fine } = HallWays;
+    for (; far[s]! >= this.gone && this.idle < 8 && this.gone < reach * fine * 5; this.gone++) {
+      const n = this.gone, ring = rings[n % 8]!, beside = rings[(n + 5) % 8]!, across = rings[(n + 7) % 8]!;
+      this.idle = ring.length ? 0 : this.idle + 1;
+      for (const from of ring) {
+        if (far[from] !== n) { continue; }
         for (let i = 0; i < 8; i++) {
-          const next = out[s * 8 + i]!, long = n + (i < 4 ? 5 : 7);
+          const next = out[from * 8 + i]!, long = n + (i < 4 ? 5 : 7);
           if (next < 0 || long >= far[next]!) { continue; }
           far[next] = long;
           (i < 4 ? beside : across).push(next);
@@ -93,12 +102,13 @@ export class HallWays {
       }
       ring.length = 0;
     }
+    return far[s]!;
   }
   // Where somebody at a place goes next; nothing where there is no way.
   next(at: Place): Place | undefined {
     const { far, fits, out } = this;
     let s = this.open(this.part(at));
-    if (!fits[s] || far[s] === HallWays.lost) { return undefined; }
+    if (!fits[s] || this.off(s) === HallWays.lost) { return undefined; }
     for (let i = 0; i < HallWays.ahead; i++) {
       let best = s;
       for (let j = s * 8; j < s * 8 + 8; j++) {

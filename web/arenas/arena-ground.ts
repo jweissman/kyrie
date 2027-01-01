@@ -77,6 +77,8 @@ export class ArenaGround {
       for (let i = Math.floor(x - round); i <= x + round; i++) {
         if (!this.stops(i, j)) { continue; }
         const dx = x - Math.max(i, Math.min(i + 1, x)), dy = y - Math.max(j, Math.min(j + 1, y));
+        // Most points about it are too far off to be in it, and need be measured no closer.
+        if (dx * dx + dy * dy >= round * round) { continue; }
         const far = Math.hypot(dx, dy);
         if (far && round - far > deep) { deep = round - far; to = [x + dx / far * deep, y + dy / far * deep]; }
       }
