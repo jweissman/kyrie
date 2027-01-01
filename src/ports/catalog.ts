@@ -19,7 +19,7 @@ export interface RuntimeItem {
   food?: true;
   // A map of the country about whoever carries it (HexView).
   charts?: true;
-  charges?: number; tool?: string[]; aids?: string[]; serves?: string[]; charm?: ItemKind['charm'];
+  charges?: number; tool?: string[]; aids?: string[]; serves?: string[]; charm?: ItemKind['charm']; socket?: ItemKind['socket'];
   // What it is made of (a dagger of ironglass), where its kind says.
   material?: string;
 }

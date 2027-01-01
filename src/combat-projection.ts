@@ -4,6 +4,7 @@ import type { ItemCatalog } from './item-catalog';
 import { PartyCapabilities } from './rules/party-capabilities';
 import { LevelDrain } from './rules/level-drain';
 import type { Creature } from './creature';
+import { Shots } from './rules/shots';
 import { Roles } from './ports/roles';
 import type { BattleState, EncounterParticipant, Fighter, Team } from './model';
 
@@ -60,6 +61,7 @@ export class CombatProjection {
         ...(original?.state.inventory ? { inventory: structuredClone(original.state.inventory
           .flatMap(i => !fighter.spent?.includes(i.id) ? [i] : fighter.charges?.[i.id]
             ? [{ ...i, charges: fighter.charges[i.id]! }] : [])) } : {}),
+        ...original?.state.sockets ? { sockets: structuredClone(original.state.sockets) } : {},
         // Only learned skills persist. Equipment, class and background grants are projected again next fight.
         ...(original?.state.advances ? { advances: structuredClone(original.state.advances) } : {}),
         ...(original?.state.skills ? { skills: [...original.state.skills] } : {}),
@@ -117,6 +119,7 @@ export class CombatProjection {
       ...(Object.keys(sources).length ? { abilitySources: sources } : {}),
       ...(Object.keys(stock).length ? { stock } : {}), ...CombatProjection.charges(catalog, creature, stock),
       statuses: structuredClone(creature.state.conditions), equipment: catalog.equipment(creature),
+      ...Shots.of(catalog, creature),
       ...(creature.traits ? { traits: [...creature.traits] } : {}),
       ...(creature.variations ? { variations: [...creature.variations] } : {}),
       // A creature of a kind with no calling: its kind's powers are its own, spells among them cast without slots.

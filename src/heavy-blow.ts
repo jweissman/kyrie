@@ -80,10 +80,16 @@ export class HeavyBlow {
   static harm(events: readonly CombatEvent[], foe: string): number {
     return events.reduce((n, e) => n + (e.type === 'damage' && e.target === foe && e.actor !== foe ? e.amount : 0), 0);
   }
+  private static thrown(f: Fighter, fighters: readonly Fighter[], events: readonly CombatEvent[]): boolean {
+    return events.some(e => e.type === 'shift' && e.target === f.id && e.detail === 'rear'
+      && fighters.some(x => x.id === e.actor && x.team !== f.team));
+  }
   // The harm of one act's events told against each blow gathered, and whose it broke: what a turn lost breaks is broken
   // as the turn is lost (Battle.startTurn).
+  // One thrown back out of the press by the other side has lost it, however little the harm.
   static broken(fighters: readonly Fighter[], events: readonly CombatEvent[]): Fighter[] {
     return fighters.filter(f => {
+      if (f.windup && f.hp > 0 && HeavyBlow.thrown(f, fighters, events)) { return true; }
       const harm = f.windup && f.hp > 0 ? HeavyBlow.harm(events, f.id) : 0;
       if (harm) { f.windup!.taken = (f.windup!.taken ?? 0) + harm; }
       return harm > 0 && f.windup!.taken! >= Math.ceil(f.maxHp / HeavyBlow.share);
