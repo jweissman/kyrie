@@ -18,6 +18,8 @@ export interface Crystal { name: string; of: string; cut: StructureCut; at: Poin
   facing: Side }
 // A phase of the moon laid in its floor: nth of the month from none, its middle, and how far its ring goes from that.
 export interface Phase { name: string; nth: number; at: Point; reach: number }
+// A place for somebody to stand: what it is called there, its middle, and the side that they face.
+export interface Stand { id: string; at: Point; facing: Side }
 // Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it
 // is drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
@@ -40,6 +42,8 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   water?: readonly Pool[];
   roosts?: readonly Roost[];
   storeyed?: Storeyed;
+  // Where somebody may be given a place to stand, by name.
+  stands?: readonly Stand[];
   // Where the corner that it is all told from is, when something is built on to the north or the west of it: a place
   // less this stays what it was, whatever is built on after.
   from?: Point;

@@ -2,17 +2,19 @@ import type { Laid } from '../arenas/arena-types';
 import { Ward } from './ward';
 import { WardFloors, type WardFloor } from './ward-floors';
 
-// The first court of the palace quarter, where the arcade from the great hall ends, made of solids (web/solids): a
-// basin, a terrace over the way in with a stair to it, and the way out to the King's Street between two piers. Only
-// where one may walk, and what stops a step, is told here.
+// The King's Court of Dun Rierdan (king_court), where the arcade from the great hall ends, made of solids (web/solids):
+// a basin, a terrace over the King's Tower door with a stair to it, and the King's Way out between two piers. Only
+// where one may walk, and what stops a step, is told here. Its ways are called as the city's own passages are.
 export class PalaceCourt {
   // Where the first square of the solids is in it.
   private static readonly at = [4, 1] as const;
   private static readonly floors: Readonly<Record<string, WardFloor>> = {
-    'palace-court': { floor: 0, name: 'The Basin Court', asks: 'The arcade ends here. South is the King\'s Street.',
-      start: [13, 8], theme: 'palace' },
-    'palace-court-terrace': { floor: 1, name: 'The terrace', asks: 'Over the arcade\'s mouth, and level with the eaves.',
-      start: [13, 4.6], theme: 'palace' } };
+    'palace-court': { floor: 0, name: 'The King\'s Court', asks: 'North, the King\'s Tower; south, the King\'s Way.',
+      start: [13, 8], theme: 'palace', stands: [{ id: 'tower_door', at: [10.2, 7.4], facing: 1 },
+        { id: 'by_the_basin', at: [16, 10.4], facing: 2 }, { id: 'kings_way', at: [10, 12.4], facing: 3 },
+        { id: 'stair_foot', at: [22.8, 9], facing: 2 }] },
+    'palace-court-terrace': { floor: 1, name: 'The long terrace', asks: 'Over the door, and level with the eaves.',
+      start: [13, 4.6], theme: 'palace', stands: [{ id: 'over_the_door', at: [13, 5.3], facing: 1 }] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
@@ -20,7 +22,7 @@ export class PalaceCourt {
     ward.level(0, ['court', 'the court'], [[3, 6, 23, 7], [11, 0, 4, 6], [11, 13, 4, 5]])
       .level(1, ['terrace', 'the terrace'], [[3, 3, 23, 3], [16, 6, 6, 2]])
       .stair('terrace_stair', 1, [18, 6, 4, 2], 0);
-    ward.end(0, [11, 1, 4, 1], 'arcade').end(0, [11, 16, 4, 1], 'kings_street');
+    ward.end(0, [11, 1, 4, 1], 'court_tower').end(0, [11, 16, 4, 1], 'to_court');
     ward.thing('basin', 0, [x + 7.2, y + 7.6, 3.6, 3.6]);
     for (const a of [0.6, 3.5, 6.35, 11.65]) { ward.thing('pillar', 0, [x + a - 0.5, y + 5]); }
     for (const [a, b] of [[4.95, 5.75], [4.9, 12.1], [13.1, 12.1]] as const) {
