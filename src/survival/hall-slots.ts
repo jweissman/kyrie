@@ -1,4 +1,5 @@
 import { Charms, type Charmed, type SlotName } from '../rules/charms';
+import { HallArrows } from './hall-arrows';
 import { HallDecoys } from './hall-decoys';
 import { HallDouble } from './hall-double';
 import { HallFireball } from './hall-fireball';
@@ -50,7 +51,8 @@ export class HallSlots {
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast);
       case 'field': return new HallWeb(around);
-      case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around) : new HallWard(id, around, cast);
+      case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around)
+        : id === 'protection_from_arrows' ? new HallArrows(id, around) : new HallWard(id, around, cast);
       case 'ball': return new HallFireball(id, around, cast);
       default: return new HallWard(id, around, cast);
     }
@@ -97,6 +99,8 @@ export class HallSlots {
   }
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.
   stops(spell: Passing): Place | undefined { return this.of(HallGlobe)?.stops(spell); }
+  // Where what is shot stops in the air, if there is a ward that stops it.
+  hangs(from: Place, to: Place): Place | undefined { return this.of(HallArrows)?.hangs(from, to); }
   leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }

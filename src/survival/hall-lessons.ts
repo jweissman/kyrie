@@ -26,6 +26,8 @@ export class HallLessons {
     // It is there the whole while, and so it does not stand where an answer to a blow does.
     invulnerability: { name: 'Globe of Invulnerability', says: 'Spells die on it. People walk through it.',
       family: 'ward', slot: 'aura' },
+    protection_from_arrows: { name: 'Protection from Arrows', says: 'Shafts and stones stop in the air, and drop.',
+      family: 'ward', slot: 'aura' },
   };
   // By how each goes, as the list of the books' spells has it (data/catalog/spell-families.json).
   static family(id: SpellId): Family { return this.all[id].family; }

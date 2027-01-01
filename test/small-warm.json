@@ -1665,6 +1665,7 @@
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-light.test.ts": 98,
     "test/small/shield.test.ts": 29,
-    "test/small/globe.test.ts": 30
+    "test/small/globe.test.ts": 30,
+    "test/small/hung.test.ts": 25
   }
 }

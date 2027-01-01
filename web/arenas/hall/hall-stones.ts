@@ -3,6 +3,7 @@ import type { Thing, Tile } from '../arena-painter';
 import { HallFlights, type Down } from './hall-flights';
 import { HallFoes } from './hall-foes';
 import type { HallRats } from './hall-rats';
+import { HallHung } from './hall-hung';
 import { HallShafts } from './hall-shafts';
 
 // What is shot at whoever plays (OR-14280, OR-14334), and the pictures of where a club is about to come down, which are
@@ -48,14 +49,19 @@ export class HallStones {
   }
   // All that is in the air, and all that has come down. lit: for a painter with lights, by which what flies is seen as
   // it is, however dark the floor is.
-  things({ all, down }: HallFlights, you: { at: Point; facing: number }, lit: boolean): Thing[] {
+  things({ all, down, hung }: HallFlights, you: { at: Point; facing: number }, lit: boolean): Thing[] {
     const flies = [...all.values()].map(shot => shot.what === 'arrow' ? this.shafts.flies(shot)
       : this.stone(shot.at, HallFlights.arc(shot).up));
+    for (const one of hung.all) {
+      flies.push(one.what === 'arrow' ? this.shafts.hangs(one) : this.stone(one.at, HallHung.now(one).up));
+    }
     return [...lit ? flies.map(t => ({ ...t, glows: true as const })) : flies,
       ...down.filter(d => d.since >= 0).map(d => d.what === 'arrow' ? this.shafts.left(d, you) : this.stone(...HallStones.rolls(d)))];
   }
-  // A stone hops once from where it fell, and rolls to rest; one that met somebody drops at their feet.
-  private static rolls({ at: [x, y], way, up, in: where, since }: Down): [Point, number] {
+  // A stone hops once from where it fell, and rolls to rest; one that met somebody drops at their feet, and
+  // one that hung in the air lies where it dropped.
+  private static rolls({ at: [x, y], way, up, in: where, since, lies }: Down): [Point, number] {
+    if (lies !== undefined) { return [[x, y], up]; }
     const part = Math.min(1, since / 420), far = where === 'floor' ? 0.7 * (1 - (1 - part) ** 2) : -0.35 * part;
     const hop = where === 'floor' ? 0.22 * 4 * part * (1 - part) : up * (1 - part * part);
     return [[x + way[0] * far, y + way[1] * far], hop];

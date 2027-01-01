@@ -35,19 +35,8 @@ export class HallGlobe implements Stands {
     const { around: { player: { at } }, lays } = this, { far } = HallGlobe.is;
     const level = Content.abilities.find(a => a.id === ability)?.spell?.level, most = Conditions.of(lays)?.stopsSpell;
     if (!this.stands || level === undefined || typeof most !== 'number' || level > most) { return undefined; }
-    return HallSpace.far(by, at) > far && HallSpace.past(from, to, at) <= far ? HallGlobe.met(from, to, at) : undefined;
-  }
-  // Where it comes to the round of it; or where it is, if they have gone toward it and it is within that already.
-  private static met(from: Place, to: Place, at: Place): Place {
-    let [out, in_] = [0, 1];
-    for (let i = 0; i < 12; i++) {
-      const half = (out + in_) / 2;
-      if (HallSpace.far(this.on(from, to, half), at) > this.is.far) { out = half; } else { in_ = half; }
-    }
-    return this.on(from, to, in_);
-  }
-  private static on(from: Place, to: Place, part: number): Place {
-    return [from[0] + (to[0] - from[0]) * part, from[1] + (to[1] - from[1]) * part];
+    if (HallSpace.far(by, at) <= far || HallSpace.past(from, to, at) > far) { return undefined; }
+    return HallSpace.round(from, to, [at, far]);
   }
   ends(): void {
     const { fighter } = this.around.player;

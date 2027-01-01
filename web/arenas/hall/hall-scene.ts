@@ -3,6 +3,7 @@ import type { Effect } from '../../effects/effect-types';
 import { FireParts, type Shown } from '../../effects/spells/fire-parts';
 import { Globe } from '../../effects/spells/globe';
 import { GlobePlain } from '../../effects/spells/globe-plain';
+import { Facet } from '../../effects/spells/facet';
 import { Ward } from '../../effects/spells/ward';
 import { WardPlain } from '../../effects/spells/ward-plain';
 import { WardThrown } from '../../effects/spells/ward-thrown';
@@ -192,7 +193,7 @@ export class HallScene {
       lights: HallBurnt.lights(rats.all, still) };
     const shown = [jets, seen, burning, play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
-      ...play.shield.given.thrown(still).map(t => WardThrown.at(t))]
+      ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f))]
       .reduce((all, one) => FireParts.both(all, one));
     const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
@@ -210,7 +211,7 @@ export class HallScene {
   // The panes of a shield of force, and what they throw back, for a painter without effects, each in its own place
   // among those who stand there.
   private shields({ points, still }: Page): Stood[] {
-    const { play: { shield, walk }, lens } = this, unit = lens.scale * points;
+    const { play: { shield, walk, stones }, lens } = this, unit = lens.scale * points;
     return [...shield.shown(walk.at, still).map((ward): Stood => {
       const at = Ward.place(ward);
       return { id: ward.key, at, put: this.put(at, points), unit, tall: 1.8, wide: 0.9,
@@ -219,7 +220,8 @@ export class HallScene {
       const at = WardThrown.where(one)?.at;
       return at ? [{ id: one.key, at, put: this.put(at, points), unit, tall: 1.6, wide: 1.6,
         draw: WardThrown.plain.bind(undefined, one) }] : [];
-    })];
+    }), ...stones.hung.facets().map((one): Stood => ({ id: one.key, at: one.at, put: this.put(one.at, points), unit,
+      tall: 1.2, wide: 0.8, draw: Facet.plain.bind(undefined, one) }))];
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;

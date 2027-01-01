@@ -73,7 +73,7 @@ export class HallShooters implements Mind {
     this.nerves.say({ kind: 'throws', stone: id, who: by.fighter.id, at: by.at, way, what, far, ...spell });
   }
   private flies(): void {
-    const { nerves: { player, ground, say, strikes, casts, stops: kept } } = this;
+    const { nerves: { player, ground, say, strikes, casts, stops: kept, hangs } } = this;
     for (const shot of this.shots) {
       const { ability, by: whose } = shot, from = shot.at;
       const by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
@@ -82,6 +82,12 @@ export class HallShooters implements Mind {
       if (dies) {
         shot.left = 0;
         say({ kind: 'dies', stone: shot.id, ability, from: whose.at, at: dies });
+        continue;
+      }
+      const hung = ability ? undefined : hangs(whose, from, at);
+      if (hung) {
+        shot.left = 0;
+        say({ kind: 'hangs', stone: shot.id, at: hung });
         continue;
       }
       const met = HallSpace.past(from, at, player.at) <= player.round + HallShooters.round;
