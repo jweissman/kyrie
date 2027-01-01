@@ -10,7 +10,7 @@ export class Booted {
   // What the boot gives, and where the boot is. The texts parsed are kept on disk by it: unbooted, the census of the
   // exposition says the same and parses every scene afresh, 36 s for 5.
   static readonly asked = ['src/ports/installed.ts', 'src/ports/config.ts', 'src/campaign/head-drafts.ts',
-    'src/campaign/parse-store.ts', 'src/Kyrie.ts', 'packages/kyr-lang/src/parse-cache.ts'];
+    'src/boot/parse-store.ts', 'src/Kyrie.ts', 'packages/kyr-lang/src/parse-cache.ts'];
   // Run by the install before there is a game to boot (scripts/build-bundles.ts), and booted in their own main.
   static readonly madeFirst = ['generation-spells', 'perk-reading', 'srd-manifest'].map(name => `scripts/${name}.ts`);
   // Brought in by scripts that have booted, each to measure a start of a game that is (load-costs, startup-bench).

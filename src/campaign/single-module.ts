@@ -1,5 +1,5 @@
 import type { BundleSource } from './bundle-source';
-import { NodeBundleSource } from './node-bundle-source';
+import { OwnBundles } from './own-bundles';
 import { OverlayBundleSource } from './overlay-bundle-source';
 import type { CreatureGenerationContext } from '../content';
 import type { LandChart } from 'kyr-lang';
@@ -19,7 +19,7 @@ export class SingleModule {
     const files = typeof texts === 'string' ? [texts] : texts, text = files[0] ?? '';
     // Its id is the one it declares (Module yard "…" { … }), else t.
     const id = options.id ?? /^\s*(?:\/\/[^\n]*\n\s*)*Module\s+([a-z][a-z0-9_]*)/.exec(text)?.[1] ?? 't';
-    const base = options.base ?? NodeBundleSource.shared;
+    const base = options.base ?? OwnBundles.need;
     const kyrs = files.map(t => /^\s*(\/\/[^\n]*\n\s*)*Module\s/.test(t) ? t
       : `Module ${id} "A world of one module" {\n${t}\n}`);
     const names = kyrs.map((_, i) => i ? `site-${i + 1}.kyr` : 'site.kyr');

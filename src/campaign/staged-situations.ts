@@ -1,6 +1,7 @@
 import type { BundleRequest, BundleManifest } from './module-bundle';
 import type { InstalledModule } from './definition';
 import type { BundleSource } from './bundle-source';
+import { OwnBundles } from './own-bundles';
 import { Bricks, type Candidate } from './bricks';
 import { BundleManifests } from './bundle-manifests';
 import type { TableRow } from './table-draws';
@@ -162,7 +163,6 @@ export class StagedSituations {
     return message;
   }
   private static short(path: string): string {
-    const root = typeof process !== 'undefined' ? `${process.cwd()}/` : '';
-    return root && path.startsWith(root) ? path.slice(root.length) : path;
+    return OwnBundles.given?.told?.(path) ?? path;
   }
 }

@@ -19,7 +19,7 @@ import { ModuleParser, ModuleCompiler, World, Grammars } from 'kyr-lang';
 ```
 
 The one port a process fills is where parses are kept between runs, `ParseCache.store` (a `ParseStorage`). Left empty,
-parses are kept in memory only. Kyrie's node processes give it a directory of parses (src/campaign/parse-store.ts),
+parses are kept in memory only. Kyrie's node processes give it a directory of parses (src/boot/parse-store.ts),
 and the browser gives it IndexedDB (web/engine/parse-keep.ts). The package itself touches no file system.
 
 ## The contract

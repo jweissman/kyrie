@@ -872,7 +872,7 @@
     "test/small/last-blow-told.test.ts": 257,
     "test/small/last-night.test.ts": 12,
     "test/small/last-of-band.test.ts": 161,
-    "test/small/layers.test.ts": 59,
+    "test/small/layers.test.ts": 83,
     "test/small/lazy-neighbours.test.ts": 939,
     "test/small/leads-past-keeper.test.ts": 273,
     "test/small/leanings.test.ts": 76,
@@ -1645,6 +1645,7 @@
     "test/small/light-net.test.ts": 24,
     "test/small/hall-making.test.ts": 13,
     "test/small/creature-sources.test.ts": 498,
-    "test/small/creatures-mended.test.ts": 897
+    "test/small/creatures-mended.test.ts": 897,
+    "packages/kyr-cartographer/test/readme.test.ts": 109
   }
 }

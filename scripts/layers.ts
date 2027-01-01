@@ -20,13 +20,15 @@ export type Layer = 'lang' | 'runtime' | 'player' | 'setting' | 'client';
 export class Layers {
   static readonly root = join(import.meta.dir, '..');
   static readonly rank: Record<Layer, number> = { lang: 0, runtime: 1, player: 2, setting: 3, client: 4 };
+  static readonly disk = 'src/campaign/node-bundle-source.ts';
   static readonly seen = ['packages/kyr-lang/src', 'src', 'web/engine'];
   // Which unit a path is of, or none (a test, a script, a type stub).
   static of(path: string): Layer | undefined {
     if (path.startsWith('packages/kyr-lang/src/')) { return 'lang'; }
     // Kyrie, the composition root, and the boots of the roots (OR-8326): above everything, the setting included, as
     // the clients are.
-    if (path === 'src/Kyrie.ts' || path.startsWith('src/boot/')) { return 'client'; }
+    // And what reads the bundles from a disk, which the boots and the tools alone give a campaign.
+    if (path === 'src/Kyrie.ts' || path.startsWith('src/boot/') || path === this.disk) { return 'client'; }
     // The handbooks are a client of the installed catalogs: static reference and audit pages, not setting data. A drawn
     // world's assembly is likewise a composition helper (src/composition): it owns the hand-off from a setting to a
     // play session, and only the clients import it.

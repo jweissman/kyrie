@@ -4,6 +4,8 @@ export interface BundleSource {
   resolve(relative: string, from?: string): string;
   // A portable identity for a source inside the installation, if the host can provide one.
   identity?(path: string): string | undefined;
+  // A path as whoever runs this would say it, in a message.
+  told?(path: string): string;
 }
 export class BundlePaths {
   static dirname(path: string): string {

@@ -144,7 +144,6 @@ export class EngineWordWide {
     ['src/campaign/operators.ts', /exec\(id\)/, 'command-grammar'],
     ['src/campaign/pending-placements.ts', /'\/'/, 'typed-in'],
     ['src/campaign/persona-facts.ts', /station_/, 'kind-by-name'],
-    ['src/campaign/staged-situations.ts', /startsWith\(root\)/, 'typed-in'],
     ['src/rules/amount-actions.ts', /roll/, 'catalog-words'],
     ['src/rules/casting-level.ts', /1-9/, 'catalog-words'],
     ['src/rules/checks.ts', /__/, 'kind-by-name'],

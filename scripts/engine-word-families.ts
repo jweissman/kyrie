@@ -208,7 +208,6 @@ export class EngineWordFamilies {
     ['src/campaign/module-installations.ts', /__`\)|includes\('__'\)/, 'namespace'],
     ['src/campaign/module-namespace.ts', /startsWith\('\?'\)|includes\('\{'\)/, 'kyr-syntax'],
     ['src/campaign/nearby.ts', /ModuleWriter\.call/, 'world-query'],
-    ['src/campaign/parse-store.ts', /ts\|ohm\|json/, 'typed-in'],
     // A name in a compiled module, told from its prose by its form.
     ['src/campaign/lent-names.ts', /\^\\w\+\$/, 'kyr-syntax'],
     ['src/campaign/pending-placements.ts', /startsWith\(p\)|includes\('__'\)/, 'namespace'],

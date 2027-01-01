@@ -4,6 +4,7 @@ import { Glob } from 'bun';
 import { Tiny } from './support/tiny';
 import { ModuleBundle } from '../src/campaign/module-bundle';
 import { RulePackages, type RulePackageDeclaration } from '../src/campaign/rule-packages';
+import type { BundleSource } from '../src/campaign/bundle-source';
 import { OverlayBundleSource } from '../src/campaign/overlay-bundle-source';
 import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { StandardRules } from '../src/campaign/standard-rules';
@@ -27,7 +28,7 @@ class Declared {
   }
   // A world of one place on a package and what it declares it reads, installed from a source of the rules (the
   // standard one, or one whose declaration says less).
-  static start(name: string, base = NodeBundleSource.shared): Promise<Tiny> {
+  static start(name: string, base: BundleSource = NodeBundleSource.shared): Promise<Tiny> {
     return Tiny.start(yard, { horizon: [name], own: true, night: 'none', base, party: plotHolder });
   }
 }

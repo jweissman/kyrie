@@ -22,6 +22,13 @@ describe('the layers', () => {
     expect(Layers.outside('packages/kyr-cartographer/src')).toEqual([]);
     expect(Layers.outside('src/topology')).toContain('src/topology/floor-plans.ts -> kyr-cartographer');
   });
+  // Whatever runs a world may be a page, which has no disk (DR-636): what reads one is the boots' and the tools'.
+  it('leave the runtime no disk and no process to ask', () => {
+    const runtime = Layers.files(`${Layers.root}/src`).filter(f => Layers.of(relative(Layers.root, f)) === 'runtime');
+    expect(runtime.length).toBeGreaterThan(400);
+    expect(runtime.filter(f => /from 'node:|from 'bun'|\bprocess\.(env|cwd|argv)\b|import\.meta\.dir/
+      .test(readFileSync(f, 'utf8').replace(/\/\/.*$/gm, ''))).map(f => relative(Layers.root, f))).toEqual([]);
+  });
   it('place each unit by its folder, and allow only downward', () => {
     expect(['packages/kyr-lang/src/module.ts', 'src/campaign/campaign.ts', 'src/ui/glance.ts', 'src/world/countries.ts',
       'web/reader/reader-app.tsx'].map(p => Layers.of(p))).toEqual(['lang', 'runtime', 'player', 'setting', 'client']);

@@ -1,7 +1,7 @@
 import { CommandRefused } from '../campaign/command-refused';
 import { PlaySession, type CombatController } from './play-session'; import { Config } from '../ports/config';
-import { NodeBundleSource } from '../campaign/node-bundle-source';
 import type { BundleSource } from '../campaign/bundle-source';
+import { OwnBundles } from '../campaign/own-bundles';
 import type { CampaignEvent } from '../record';
 import type { CreatureGenerationContext } from '../content';
 import { ModuleWriter, ModuleParser, type World, type Predicate, type Change, ObservationText, EndingOrder, Chapters } from 'kyr-lang';
@@ -76,7 +76,7 @@ export class Journey {
   private constructor(readonly session: PlaySession, private readonly strict: boolean) {}
   static async start(campaign: string, seed = 'journey', options: { source?: BundleSource;
     party?: CreatureGenerationContext[]; strict?: boolean; pages?: 'kept' | 'read' } = {}): Promise<Journey> {
-    const source = options.source ?? NodeBundleSource.shared;
+    const source = options.source ?? OwnBundles.need;
     const journey = Journey.of(await PlaySession.start(campaign, seed, source, options.party), options.strict);
     return journey.pagesAre(options.pages ?? 'kept');
   }
