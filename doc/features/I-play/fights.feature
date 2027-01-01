@@ -2212,7 +2212,7 @@ Feature: Fights that cost
     Test: has whoever walks any way from the start meet a rat within eight seconds (OR-14059)
     Spec: test/hall-browser.test.ts
     In: the plain hall by hand
-    Test: how to walk is told until the first step, and the fan until it is used (OR-14059)
+    Test: how to walk is told until the first step, and of the ring once it is full (OR-14059)
     Status: closed (1 Jan, hall-seen-0101): HallUnder, HallTide.meets and HallWords.ways. Of 128 walks from the start, sixteen ways each, in the
       hall of the tree, each met its first rat within 6.1 s. Of a hundred runs to a hand, whoever keeps a distance lasts 216 s in the middle
       (224 before), one who goes in a circle 139 s (136), and one who stands 72 s (68); none is down before 20 s. Under the tree with a
@@ -2344,6 +2344,23 @@ Feature: Fights that cost
       in the browser it was full at 23 s and each 13 to 15 s from then on, and the four let go had felled 15, 14, 23 and 2 two tenths of a
       second later
 
+  @OR-14294 @P1
+  Scenario: What whoever plays wears and carries is one page, opened over the hall while it stands still
+    Spec: test/hall-pack.test.ts
+    In: the pack of the hall's mage
+    Test: tells beforehand what the numbers would be, and so they are
+    Sources: OR-14294 (the owner, 1 January; DR-710): "we probably need to start sketching at least a minimal inventory manager and
+      slots we can drag items between". The lead: opened by I over the stopped hall; over a card too, which waits; Escape never leaves a run
+    Calls: each can be taken back. I, Tab or Escape opens it, and each shuts it, Escape only once nothing is in the hand. The hall is left by
+      a press there, or by the arrow as before. The spells stay where the run has put them. The line that says the key comes with the first
+      thing that is found
+    Spec: test/hall-self.test.ts
+    Test: what is found and not put on is counted for the page, and nothing that they came with
+    Spec: test/hall-self.test.ts
+    Test: the spells of the hall stand in the creature's own places, and a charm stays in its socket
+    Status: closed (1 Jan, hall-pack-25-0101): src/survival/hall-pack, web/arenas/pack, web/arenas/hall/hall-carried; played by hand in
+      test/hall-browser and test/pack-browser. Nothing lies in the hall to be found yet, so that the line is not seen there
+
   @OR-14297 @P1
   Scenario: What changes a shot changes it wherever it is loosed from, in the hall as in a fight by turns
     Wanted: Whatever adds to a shot is seen at once in the missile that goes by itself and in the signature. One missile more is, and is the
@@ -2351,4 +2368,5 @@ Feature: Fights that cost
       spell's slot, and the hall has still to read them from the creature | the owner, 1 January ("some of the advancements don't seem to
       compose well with the abilities"; DR-709, DR-710)
     How: the values of a shot are in place (src/survival/hall-shots); they are read from the fighter's shots once the charms are in
-    Status: open (1 Jan)
+    Status: open (1 Jan). By turns it is so: three charms are in the catalogue, neither sold nor found, and a spell with one in its socket
+      does as it says (src/rules/shots, src/sockets; test/shots.test.ts). The hall sets them, and does not read them yet

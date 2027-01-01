@@ -32,6 +32,7 @@ class HallWorker {
   private static packed(run: HallRun, asked: PackAsked | 'shown'): void {
     const { telling } = this, not = asked === 'shown' ? undefined : telling!.does(asked);
     run.dressed();
+    telling!.many = run.fan;
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
   }
   private static rats({ fight: { foes } }: HallRun): Float32Array<ArrayBuffer> {

@@ -19,7 +19,8 @@ export class PackPage {
   // Dragged since the press, so that the click which ends it is none.
   private dragged = false;
   private static readonly far = 5;
-  constructor(private readonly root: HTMLElement, private readonly ask: (asked: PackAsked) => void) {
+  // within: all that the arrows go about in, where that is more than the page itself.
+  constructor(private readonly root: HTMLElement, private readonly ask: (asked: PackAsked) => void, within = root) {
     root.addEventListener('pointerdown', this.down.bind(this));
     root.addEventListener('pointerover', this.over.bind(this));
     root.addEventListener('focusin', this.over.bind(this));
@@ -27,7 +28,10 @@ export class PackPage {
     window.addEventListener('pointermove', this.move.bind(this));
     window.addEventListener('pointerup', this.up.bind(this));
     window.addEventListener('pointercancel', this.lets.bind(this));
-    window.addEventListener('keydown', e => { PackKeys.on(e, this.root, this.lets.bind(this)); });
+    window.addEventListener('keydown', e => {
+      // Laid over another page, it has the keys only while it is seen.
+      if (this.root.checkVisibility()) { PackKeys.on(e, within, this.lets.bind(this)); }
+    });
   }
   hears({ told, not }: PackSaid): void {
     const at = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-nav]');
@@ -181,7 +185,8 @@ export class PackPage {
   private again(id: string): void {
     if (this.worn(id)) { this.asks({ doffs: id }); } else if (!this.thing(id)!.not) { this.asks({ wears: id }); }
   }
-  private lets(): void {
+  // Out of the hand, and nowhere.
+  lets(): void {
     this.held = this.press = this.aimed = undefined;
     this.ghost?.remove();
     this.ghost = undefined;

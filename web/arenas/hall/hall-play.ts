@@ -75,7 +75,10 @@ export class HallPlay {
     this.offers = undefined;
     this.rules.does({ takes: which });
   }
-  get still(): boolean { return !!this.over || !!this.offers; }
+  get still(): boolean { return this.stopped || !!this.over || !!this.offers; }
+  // Stood still by whoever plays, and gone on with from there.
+  private stopped = false;
+  stops(still: boolean): void { this.stopped = still; }
   // The next frame: the hand first, then all else.
   on(ms: number, { asked, heading }: Hand): void {
     const { walk, rules, bolts, rats, sparks, cast } = this;
