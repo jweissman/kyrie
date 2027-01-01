@@ -6,7 +6,7 @@ import type { Body, Place } from './hall-types';
 // A club that is up, and where it comes down: the middle of that, and when.
 interface Raised { at: Place; until: number }
 
-// Dead ogres (OR-14262): one goes slowly to where the most sparks lie and gathers them, and has them until it falls, so
+// Dead ogres (OR-14280): one goes slowly to where the most sparks lie and gathers them, and has them until it falls, so
 // that whoever only keeps away is left with none (HallSparks). It strikes at whoever is near: the club
 // is up for a second, and comes down where they were.
 export class HallOgres implements Mind {

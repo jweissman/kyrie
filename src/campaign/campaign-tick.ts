@@ -1,3 +1,4 @@
+import type { CampaignEvent } from '../record/command-event';
 import { Membership } from './membership'; import { Happenings, type Happening } from './happening';
 import type { Operators } from './operators';
 import { FictionalTime, type Night } from '../time/fictional-time';
@@ -42,6 +43,7 @@ export interface RuleHost {
   readonly world: World; readonly module: Module; readonly playerActor?: string | undefined;
   readonly partyIds?: readonly string[];
   readonly tickState?: { readonly current: RuleTold };
+  readonly history?: readonly CampaignEvent[];
   // done: the act or the rule whose world it is, where one is, by which a thing it hands on is kept (HandedOn).
   commitPaid(world: World, done?: Done): void;
 }

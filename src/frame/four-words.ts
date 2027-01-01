@@ -48,7 +48,9 @@ export class FourWords {
   // One of the four in its words, as the choice it is taken as (taken).
   static named(at: FourAt, a: Promoted): string {
     const c = this.taken(at, a);
-    return c ? this.title(at, a, c) : a.label;
+    // Where the menu holds no row for it, it is still the act it is led for, and is called by that act's words: "Look
+    // at a blasting charge", pressed, had pelted the charge and set it off (OR-14263).
+    return c ? this.title(at, a, c) : a.words?.[a.command ?? ''] ?? a.label;
   }
   static choice(at: FourAt, id: string): Choice | undefined { return MenuModel.lead(at.menu, id); }
   // A row the menu holds no choice for, as the engine's one row makes it (Doable.choice), or none where it refuses it.

@@ -40,13 +40,15 @@ export class HallFight {
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
     this.shots = new HallShots({ player, able: this.able.bind(this), foes: this.all.bind(this),
       say: this.say.bind(this), lands: this.lands.bind(this) }, ground, slots, signature);
-    const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this) };
+    const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
+      sees: this.seen.bind(this) };
     this.slingers = new HallSlingers(nerves);
     this.ogres = new HallOgres(nerves, sparks);
     this.slots = new HallSlots({ ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this), fire: this.fire.bind(this) });
   }
   private static none(this: void): readonly Place[] { return []; }
+  private seen(): Place { return this.shots.sees; }
   private able(): boolean { return HallRules.able(this.player.fighter); }
   private all(): readonly Body[] { return this.foes; }
   get bolts(): readonly Bolt[] { return this.shots.bolts; }

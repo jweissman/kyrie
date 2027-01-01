@@ -4,7 +4,7 @@ import type { Flying, HallFlights } from './hall-flights';
 import { HallFoes } from './hall-foes';
 import type { HallRats } from './hall-rats';
 
-// The pictures of the stones of the slings (OR-14262), and of where a club is about to come down. Both are laid over
+// The pictures of the stones of the slings (OR-14280), and of where a club is about to come down. Both are laid over
 // whatever hangs above the floor too, or nobody could step aside beneath a tree.
 export class HallStones {
   // How high one goes, and how high it is where it comes down.

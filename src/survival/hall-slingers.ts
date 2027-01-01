@@ -6,7 +6,7 @@ import type { Body, Place } from './hall-types';
 // A stone in the air: whose; where; which way it goes, a length of one; and how far it has yet to go.
 interface Stone { id: number; by: Body; at: Place; way: Place; left: number }
 
-// Kobolds with slings (OR-14262): one keeps off, stands and whirls for a while that can be seen, and lets go at where
+// Kobolds with slings (OR-14280): one keeps off, stands and whirls for a while that can be seen, and lets go at where
 // whoever plays is then. The stone goes straight, and so misses one who goes aside; and since whoever throws goes back
 // slowly and waits between throws, they can be gone to.
 export class HallSlingers implements Mind {
@@ -16,6 +16,7 @@ export class HallSlingers implements Mind {
   static readonly whirls = 0.9;
   private static readonly waits = 2.4;
   private static readonly stone = { pace: 10, far: 11, round: 0.1 } as const;
+  private static readonly edge = 0.8;
   private stones: Stone[] = [];
   private many = 0;
   private readonly ready = new WeakMap<Body, { from: number; until?: number }>();
@@ -26,7 +27,7 @@ export class HallSlingers implements Mind {
   }
   private minds(foe: Body, tick: number): void {
     const { nerves: { player: { at }, ground, say } } = this, { least, most } = HallSlingers.off;
-    const far = HallSpace.far(foe.at, at), sees = far < most + 1 && ground.clear(foe.at, at);
+    const far = HallSpace.far(foe.at, at), sees = far < most + 1 && this.seen(foe.at) && ground.clear(foe.at, at);
     const ready = this.ready.get(foe) ?? { from: 0 };
     this.ready.set(foe, ready);
     if (ready.until !== undefined) {
@@ -44,6 +45,11 @@ export class HallSlingers implements Mind {
       return;
     }
     foe.to = !sees ? undefined : far < least ? HallSpace.toward(foe.at, at, -2) : far < most ? 'stays' : undefined;
+  }
+  // Whether whoever plays sees it, and not its feet alone: nobody is thrown at out of nowhere.
+  private seen([x, y]: Place): boolean {
+    const { player: { at }, sees } = this.nerves, [wide, tall] = sees(), { edge } = HallSlingers;
+    return Math.abs(x - at[0]) < wide - edge && Math.abs(y - at[1]) < tall - edge;
   }
   private throws(by: Body): void {
     const { at } = this.nerves.player, far = HallSpace.far(by.at, at) || 1, id = ++this.many;

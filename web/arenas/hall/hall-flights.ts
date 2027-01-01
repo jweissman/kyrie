@@ -4,7 +4,7 @@ import type { Happening } from '../../../src/survival/hall-types';
 // A stone in the air: where, which way it goes, how far it has come, and where it ends, once the rules have said so.
 export interface Flying { at: Point; way: Point; gone: number; ends?: Point }
 
-// The stones of the slings, flown by the frame from what the rules say of each (OR-14262).
+// The stones of the slings, flown by the frame from what the rules say of each (OR-14280).
 export class HallFlights {
   readonly all = new Map<number, Flying>();
   private static readonly pace = 10;

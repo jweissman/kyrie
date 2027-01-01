@@ -32,8 +32,13 @@ export class Ways {
   // (lurks(band, place): the ambush's sign, DeepSounds), and light here to see the sign by; never in the dark. A
   // journey reads the mark, and stops at such a way's mouth (Travel), from here, never from a page built for it.
   static lurking(w: World, actor: string, here: string, there: string): boolean {
-    return w.relates('lurks') && !this.unseen(w, actor, here) && w.related('lurks').some(r => r.args[1] === there && w.one('at', r.args[0]!) === there
-      && w.test(ModuleWriter.call('able', r.args[0]!)));
+    return w.relates('lurks') && !this.unseen(w, actor, here) && this.lurkers(w, there)
+      .some(g => w.one('at', g) === there && w.test(ModuleWriter.call('able', g)));
+  }
+  // Who lies in wait in a place: as it says, or wherever they are (liesLow: BandSounds).
+  private static lurkers(w: World, there: string): string[] {
+    return [...w.related('lurks').filter(r => r.args[1] === there), ...w.relates('liesLow') ? w.related('liesLow') : []]
+      .map(r => r.args[0]!);
   }
   // Whether a way gone by from here to there is one there is no coming back by.
   static single(w: World, { passage, from, to }: Pick<WayInfo, 'passage' | 'from' | 'to'>): boolean {

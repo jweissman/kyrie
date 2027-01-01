@@ -1,4 +1,5 @@
 import type { Campaign } from '../campaign/campaign';
+import { OneVoice } from '../campaign/one-voice';
 import type { CampaignEvent } from '../record';
 import { EntityIndex, LineIndex, ModuleWriter, ObservationText, PutQuestions, type EventLine, type WorldRule }
   from 'kyr-lang';
@@ -261,11 +262,12 @@ export class Travel {
   }
   // Whether something said is said by those who go with the company (speakers), or is a trouble somebody
   // brings up as the company goes by (bonds.kyr's bringingUp, OR-11113): told on the leg and kept in the Notes, to be
-  // taken up at the journey's end. Finnan's journey to the waterside had stopped on the green to be called to.
+  // taken up at the journey's end; or is what somebody kept back the last time (OneVoice.kept).
+  // Finnan's journey to the waterside had stopped on the green to be called to.
   private static aside(campaign: Campaign, said: { id: string; lines?: readonly EventLine[] }): boolean {
     // Words said by whoever the rule's condition found (?who) are kept by the rule and them: "mill_said@tulan".
     const rule = LineIndex.of(campaign.module.rules).get(said.id.split('@')[0]!);
-    if (rule && this.bringsUp(rule)) { return true; }
+    if (rule && (this.bringsUp(rule) || OneVoice.kept(campaign, rule))) { return true; }
     const by = this.speakers(rule, said.lines), world = campaign.world, company = campaign.playerActor!;
     return by.length > 0 && by.every(who => !!who && ['travelsWith', 'following']
       .some(n => world.relates(n) && world.test(ModuleWriter.call(n, who, company))));

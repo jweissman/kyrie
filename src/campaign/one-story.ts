@@ -3,14 +3,16 @@ import { EngineOwned, ModuleWriter, PutQuestions, Reads, type Change, type Opera
 import type { CampaignEvent } from '../record/command-event';
 import { CampaignTick } from './campaign-tick';
 import { Happenings, type Happening } from './happening';
+import { OneVoice } from './one-voice';
 import type { RuleTold } from './rule-telling';
 
 // What a rule would do and tell now, and of what: its instance, each binding its own identity for the trace and for
 // whoever hears the rule.
-interface Telling { rule: WorldRule; instance: string; binding: Record<string, string>; effects: Change[] }
-interface Host { world: World; playerActor?: string | undefined; tickState?: { current: RuleTold } | undefined }
+export interface Telling { rule: WorldRule; instance: string; binding: Record<string, string>; effects: Change[] }
+export interface Host { world: World; playerActor?: string | undefined; tickState?: { current: RuleTold } | undefined;
+  history?: readonly CampaignEvent[] }
 // Whether the company would hear a rule told now, where it is.
-type Hears = (rule: WorldRule, binding: Record<string, string>) => boolean;
+export type Hears = (rule: WorldRule, binding: Record<string, string>) => boolean;
 // One page tells one story at length (OR-12853): a night at home had told three people's on one, a horse, the
 // innkeeper's of a herb and a letter to be read. Somebody's word of three sentences or more is told, and the next waits
 // for the company's next act, or a look: it is not done until it is told, so that whatever it asks for is asked from
@@ -28,7 +30,10 @@ export class OneStory {
   private static readonly clock: ReadonlySet<string> = new Set(EngineOwned.clock);
   private readonly waited = new Map<string, World>();
   private wrote?: ReadonlySet<string>;
-  constructor(private readonly before: World, private readonly done: World, private readonly act?: Operator) {}
+  private readonly voice: OneVoice;
+  constructor(private readonly before: World, private readonly done: World, private readonly act?: Operator) {
+    this.voice = new OneVoice(before, act);
+  }
   static telling(rule: WorldRule, binding: Record<string, string>, effects: Change[]): Telling {
     const of = Object.values(binding);
     return { rule, binding, effects, instance: of.length ? `${rule.id}@${of.join(',')}` : rule.id };
@@ -47,7 +52,7 @@ export class OneStory {
   // Whether this one is a second story on the page, which waits where the company hears it; never one told already and
   // holding still, whose words are none now (RuleTelling.holds).
   waits(host: Host, t: Telling, told: readonly Happening[], hears: Hears): boolean {
-    if (this.second(host.world, t)) { return true; }
+    if (this.second(host.world, t) || this.voice.waits(host, t, told, hears)) { return true; }
     const waits = this.may(host.world, t) && !Happenings.rouses(t.effects, host.playerActor)
       && OneStory.untold(host, t.instance) && hears(t.rule, t.binding)
       && (told.some(h => OneStory.long(h.text)) || this.answered(host, hears));

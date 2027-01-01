@@ -46,12 +46,15 @@ export class Wearing {
     return this.worn.has(slot ?? '') ? `put on ${Words.definite(name)}${place}`
       : `take ${Words.definite(name)} in hand${place}`;
   }
-  // What was come by where the company stands, by its id, since it came there.
+  // What was come by where the company stands, by its id, since it came there. Not a thing put on here and taken off
+  // again for another: of two daggers bought, each had been led in the other's place without end (OR-14248).
   static gained(campaign: GlancePage['campaign']): Map<string, Required<Pick<ItemRow, 'gained'>>> {
     const actor = campaign.playerActor ?? 'party', log = campaign.history, out: ReturnType<typeof this.gained> = new Map();
+    const tried = new Set<string>();
     for (let n = log.length - 1; n >= Math.max(0, log.length - LedUnchosen.reach); n--) {
+      for (const [item] of Delta.facts(campaign.changed(log[n]!), 'wearing')) { tried.add(item!); }
       for (const c of log[n]!.consequences ?? []) {
-        if (c.kind === 'acquired' && 'item' in c) {
+        if (c.kind === 'acquired' && 'item' in c && !tried.has(c.item)) {
           out.set(c.item, { gained: Services.wares.has(log[n]!.act?.declaration ?? '') ? 'bought' : 'found' });
         }
       }

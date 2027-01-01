@@ -70,7 +70,8 @@ export class Provocation {
   static arrival(action: Operator, world: World | undefined): string | undefined {
     const b = action.bindings ?? {}, to = action.movement?.destination ?? b.destination, here = b.origin;
     if (!world || !to || !here || !['go', 'walk'].includes(action.schema ?? action.id)) { return undefined; }
-    const lurks = DeclaredReads.optional(world, 'lurks'), waits = new Set(lurks.map(f => f.args[0]));
+    const lurks = ['lurks', 'liesLow'].flatMap(r => DeclaredReads.optional(world, r));
+    const waits = new Set(lurks.map(f => f.args[0]));
     // One that lies in wait in its own lair is known by its sign alone: in the dark nothing tells of it.
     const kept = [...DeclaredReads.optional(world, 'drawable'),
       ...DeclaredReads.optional(world, 'lair').filter(f => f.args[1] === to && !waits.has(f.args[0]))];
@@ -82,7 +83,7 @@ export class Provocation {
   // Whether a band falls on whoever comes in to it (arrival), told of somewhere the company may stand, from wherever it
   // stands now: what a room is weighed by before the page leads toward it (Guarded.dreading, OR-12837).
   static comes(world: World, band: string, actor?: string): boolean {
-    return (['drawable', 'lurks'].some(r => DeclaredReads.optional(world, r, band).length > 0)
+    return (['drawable', 'lurks', 'liesLow'].some(r => DeclaredReads.optional(world, r, band).length > 0)
       || DeclaredReads.optional(world, 'lair', band).some(f => world.one('at', band) === f.args[1]))
       && this.heard(world, band) && !this.holds(world, 'routed', band) && this.falls(world, band, actor)
       && !this.lets(world, band, actor);

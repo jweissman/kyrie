@@ -17,10 +17,11 @@ export class ArenaLinks {
   ];
   private static readonly by: Readonly<Record<string, string>> =
     Object.fromEntries(this.pairs.flatMap(([a, b]) => [[a, b], [b, a]]));
-  // Those gone by one way alone. The porters' goes from the tower by the gate to the hall, and is bolted behind whoever
-  // comes out of it.
+  // Those gone by one way alone, each bolted behind whoever comes out of it: the porters', from the tower by the gate
+  // to the hall, and the door of the old library.
   static readonly out: Readonly<Record<string, string>> = {
-    'hall-of-the-tree porters_way': 'hall-of-the-tree gate_7' };
+    'hall-of-the-tree porters_way': 'hall-of-the-tree gate_7',
+    'hall-of-the-tree old_door': 'hall-of-the-tree gate_20' };
   // Those that are barred to everybody but whoever carries a thing, by what that is called (Errands).
   private static readonly keys: Readonly<Record<string, string>> = { 'hall-of-the-tree great_gate': 'kings_letter',
     'the-kings-road city_road': 'captains_letter' };

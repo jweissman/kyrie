@@ -48,8 +48,8 @@ export class WayWords {
     // And at either end.
     'hall-of-the-tree gate_17': { title: 'The stables' },
     'hall-of-the-tree gate_19': { title: 'The bakehouse' },
-    'hall-of-the-tree gate_18': { title: 'The library' },
-    'hall-of-the-tree gate_20': { title: 'The old library' },
+    'hall-of-the-tree gate_20': { title: 'The old library', says: 'It is bolted on the other side.' },
+    'hall-of-the-tree old_door': { title: 'The old library\'s own door', says: 'It is bolted on this side, and comes out in the hall.' },
   };
   static of(kind: string, way: string): { told?: WayTold } {
     const told = this.all[`${kind} ${way}`];

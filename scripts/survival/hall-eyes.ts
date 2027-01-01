@@ -2,7 +2,7 @@ import type { HallFight } from '../../src/survival/hall-fight';
 import { HallSpace } from '../../src/survival/hall-space';
 import type { Place } from '../../src/survival/hall-types';
 
-// What anybody who looks sees coming, besides the rats (OR-14262): stones in the air, and clubs that are up. A hand
+// What anybody who looks sees coming, besides the rats (OR-14280): stones in the air, and clubs that are up. A hand
 // that plays with no page goes aside for both, as whoever plays would.
 export class HallEyes {
   private static readonly stone = 10;
