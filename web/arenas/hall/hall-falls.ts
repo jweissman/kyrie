@@ -54,7 +54,8 @@ export class HallFalls {
       return [at[0] + x * on, at[1] + y * on];
     }
     const strong = HallTaken.strong(rat), lives = dead === undefined;
-    const [dx, dy] = HallTaken.thrown(since, strong, way, { far: (lives ? far : further) * (0.5 + 1.5 * strong), lives });
+    const [dx, dy] = HallTaken.thrown(since, strong, way, { far: (lives ? far : further) * (0.5 + 1.5 * strong),
+      lives });
     return [at[0] + dx, at[1] + dy];
   }
   // How pale it is for the blow, from 0 to 1: up over three frames, and then away.

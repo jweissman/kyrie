@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import type { Receipt, Standing } from '../src/survival/hall-types';
 import { HallMarks } from '../web/arenas/hall/hall-marks';
+import { HallTaken } from '../web/arenas/hall/hall-taken';
 import { HallPlay } from '../web/arenas/hall/hall-play';
 import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallRoom } from '../web/arenas/hall/hall-room';
@@ -187,16 +188,19 @@ describe('a run in the hall as a painter is told of it', () => {
     const loosed = { kind: 'looses', bolt: 1, ability: 'magic missile', by: 'you', to: 'rat-7', at: start, tick: 1 };
     worker.tells([loosed as Receipt], [7, x + 3, y]);
     play.on(frame, { asked: [] });
-    const flies = HallMarks.bolt(play.bolts.all[0]!);
     worker.tells([{ kind: 'lands', bolt: 1, on: 'rat-7', at: [x + 3, y], tick: 9 }], [7, x + 3, y]);
     for (let i = 0; i < 20 && !play.bolts.broken.length; i++) { play.on(frame, { asked: [] }); }
-    const rat = play.rats.all.get(7)!, marks = HallMarks.all(play, false);
-    expect([flies.shape, marks[0]?.shape, marks.at(-1)?.substance]).toEqual(['dart', 'burst', 'dust']);
+    const rat = play.rats.all.get(7)!;
+    worker.tells([{ kind: 'harms', who: 'rat-7', by: 'you', with: 'magic_missile', way: [1, 0], harm: 1, had: 2, most: 2,
+      kills: false, tick: 10 }], [7, x + 3, y]);
+    play.on(frame, { asked: [] });
+    const { over, lights } = HallTaken.shown(play, false);
+    expect([over.some(p => p.of === 'bit'), lights.length]).toEqual([true, 1]);
     expect(rat.struck!.way[0]).toBeGreaterThan(0.9);
     play.on(50, { asked: [] });
     expect(HallMarks.hurt(rat)).toBeWithin(0.1, 0.9);
-    for (let i = 0; i < 40; i++) { play.on(frame, { asked: [] }); }
-    expect([HallMarks.all(play, false).length, HallMarks.hurt(rat)]).toEqual([0, 1]);
+    for (let i = 0; i < 100; i++) { play.on(frame, { asked: [] }); }
+    expect([HallTaken.shown(play, false).over, HallMarks.hurt(rat)]).toEqual([[], 1]);
   });
   // There are leaves over all that is past the ninth square; the mage stands at the fifth.
   test('has the leaves thinned for each living rat that is near, and its line drawn over them (OR-14059)', () => {

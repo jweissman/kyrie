@@ -5,13 +5,14 @@ export type Drawn = 'fireBody' | 'fireFloor' | 'fireSpark' | 'forceDart' | 'forc
 // One thing that is drawn of a spell, by plain values (DR-717). of: which program draws it. at: where on the floor it
 // is, and up: how far over that. box: what it covers about there, in squares, up being more. way: turns the box that
 // way on the screen, for what flies. row: the row of the floor by which it is before or behind others, where not its
-// own. form, turned, self and stood are its program's. line, wide: a ribbon through those places in the air, the last of
-// them its head, and half as wide as that at the most; it has no box. wides: half of how wide it is at its two
-// ends, where it is the length of a stream; turns: the
-// places before its first and after its last, by which it is turned there as the next length is.
+// own. form, turned, self and stood are its program's. line, wide: a ribbon through those places in the air, the last
+// of them its head, and half as wide as that at the most; it has no box. wides: half of how wide it is at its two
+// ends, where it is the length of a stream; turns: the places before its first and after its last, by which it is
+// turned there as the next length is.
 export interface Piece { of: Drawn; at: Point; up?: number; box: Box; way?: Point; row?: number;
-  line?: readonly { at: Point; up: number }[]; wide?: number; wides?: Point;
-  turns?: readonly [{ at: Point; up: number }?, { at: Point; up: number }?]; form: Four; turned?: Four; self?: Four; stood?: Three }
+  line?: readonly Air[]; wide?: number; wides?: Point; turns?: readonly [Air?, Air?];
+  form: Four; turned?: Four; self?: Four; stood?: Three }
+export interface Air { at: Point; up: number }
 export type Four = readonly [number, number, number, number];
 type Three = readonly [number, number, number];
 // All that is seen of a spell in one frame. under: on the floor, beneath everybody; among: with whoever stands there,
