@@ -49,7 +49,7 @@ export class ArenaStanding {
         wide: ArenaRatFigure.wide, draw: ArenaRatFigure.as.bind(ArenaRatFigure, how),
         body: { of: 'rat', facing: r.facing, gone, pace: r.pace > 0 ? 1 : 0, lies: how.dead ? 1 : 0 } });
     }
-    return out;
+    return [...out, ...play.people.stood(at => this.put(at, points), unit)];
   }
   // What is loose and in view.
   loose(size: Both): Thing[] {

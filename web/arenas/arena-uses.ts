@@ -1,13 +1,13 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaPerson } from './arena-person';
-import type { Arena, Crystal, Errand, Held, Standing, Way, WayTo } from './arena-types';
+import type { Arena, Crystal, Errand, Held, Somebody, Standing, Way, WayTo } from './arena-types';
 
 // What comes of an act, which the page names and hands out and never does itself (DR-691, DR-693): a way gone through;
 // and somebody waking who had fallen. thing: what was pressed, by its name. to: where that leads.
 export type Act = { does: 'through'; thing: string; to: WayTo } | { does: 'wakes'; to: WayTo }
   | { does: 'become'; thing: string; of: string } | { does: 'keeps' } | { does: 'gives back' }
   | { does: 'read'; thing: string; held: Held }
-  | { does: 'errand'; errand: Errand };
+  | { does: 'errand'; errand: Errand } | { does: 'speaks'; row: string };
 // What can be done with a thing by whoever stands at it: the word for it, what is said of it before, and the act it is.
 // Without an act it can only be looked at.
 export interface Use { title?: string; verb?: string; lines: readonly string[]; act?: Act }
@@ -18,9 +18,10 @@ interface Asking { arenas: readonly Arena[]; person: ArenaPerson; stops?(at: Poi
 
 // What is to be done with what stands in an arena, read from the arena's own record.
 export class ArenaUses {
-  static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [], holes = [] }: Arena,
+  static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [], holes = [], people = [] }: Arena,
     asking: Asking): Use | undefined {
-    const { person } = asking;
+    const { person } = asking, somebody = people.find(p => p.id === at.name);
+    if (somebody) { return this.somebody(somebody); }
     for (const { thing, at: mouth, title, says, stopped, by } of holes) {
       const before = asking.stops?.(mouth);
       if (thing === at.name) { return { title, lines: [before ? stopped : says] }; }
@@ -35,6 +36,11 @@ export class ArenaUses {
     const way = at.of === undefined ? undefined : spawns.find(w => w.id === at.of);
     return way && (way.key && !person.had(way.key) ? this.way({ ...way, shut: 'barred' }, at, asking)
       : this.way({ ...way, ...way.opens && { told: way.opens } }, at, asking));
+  }
+  // Who they are, as the life that they are in tells it.
+  private static somebody({ name, note, row }: Somebody): Use {
+    return { title: name, lines: note ? [`${note.charAt(0).toUpperCase()}${note.slice(1)}`] : [],
+      ...row && { verb: 'Speak', act: { does: 'speaks', row } } };
   }
   // What it holds is told when it is looked into, and its first sentence before that.
   private static reads(thing: string, held: Held): Use {
@@ -68,6 +74,7 @@ export class ArenaUses {
     if (shut) { return { ...title, lines: [told?.says ?? 'It is barred.'] }; }
     if (!to) { return undefined; }
     const there = arenas.find(a => a.kind === to.arena);
+    if (!there && told) { return { title: told.title, lines: told.says ? [told.says] : [] }; }
     if (!there) { return { lines: ['The way beyond has fallen in.'] }; }
     const verb = what !== 'stair' ? 'Go through' : up ? 'Go up' : 'Go down';
     const nobody = person.of === 'commoner' && told?.nobody;

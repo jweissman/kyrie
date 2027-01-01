@@ -1,0 +1,20 @@
+/* A life that is walked (WalkedReader): the floor is the arenas' page, seen where the place has one, and under the
+   page's own talk while that lies over it. */
+.walked-floor { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
+:root:is([data-walked="floor"], [data-walked="talk"]) .walked-floor { visibility: visible; }
+:root[data-walked="floor"] .shell { visibility: hidden; }
+:root[data-walked="talk"] .shell { background: none; }
+:root[data-walked="talk"] .shell .frame { background: none; border-color: transparent; box-shadow: none; }
+:root[data-walked="talk"] .shell :is(.ambient, .scene-surface) { display: none; }
+:root[data-walked="talk"] .shell .frame::after { display: none; }
+:root[data-walked="talk"] .talk .sitter { background: none; }
+/* The words have a soft shade under them, and no more of the place is hidden than that. */
+:root[data-walked="talk"] .talk { background: radial-gradient(ellipse 46vw 74vh at 74% 82%, rgba(7, 8, 10, .84) 62%, transparent); }
+:root[data-walked="talk"] .talk :is(.speaker, .dialogue, .answer) { background: none; }
+@media (max-width: 1023px), (orientation: portrait) {
+  :root[data-walked="talk"] .talk { background: none; }
+  :root[data-walked="talk"] .talk:not([data-above])::before { background: none; }
+  /* What goes by under the likeness goes under the page's ground. */
+  :root[data-walked="talk"] .talk[data-above] .sitter { background: var(--ground); }
+  :root[data-walked="talk"] .talk :is(.speaker, .dialogue, .answer) { background: var(--ground); }
+}

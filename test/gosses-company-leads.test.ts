@@ -6,6 +6,7 @@ import { NodeBundleSource } from '../src/campaign/node-bundle-source';
 import { EngineHost } from '../web/engine/engine-host';
 import type { Frame, Request } from '../src/creation/protocol';
 import type { Choice } from '../src/presentation/choice-list';
+import { Walked } from '../web/reader/walked';
 import { TalkQuestion } from '../src/frame/talk-question';
 import { Explored, type Came, type Met } from '../src/frame/explored';
 
@@ -90,7 +91,7 @@ describe('a life walked at the Salt Quay', () => {
   it('has the quay, whoever works there where the arena has her stand, and the ways out by their own names', async () => {
     const { came, ebba } = await Ashore.start();
     expect([came.page, came.here.place.name, came.here.arena]).toEqual([false, 'the Salt Quay', 'harbour-bay']);
-    expect([ebba.stand, ebba.talk?.label, ebba.note]).toEqual(['store_mouth', 'Talk to Ebba Garrow',
+    expect([ebba.stand, ebba.talk?.label, ebba.note]).toEqual(['at_the_slab', 'Talk to Ebba Garrow',
       'a herring-wife of the guild of Salt, gutting the morning\'s catch']);
     expect(came.here.ways.map(w => w.way).sort()).toEqual(['quay_draper', 'row_quay', 'salt_in']);
   }, 60_000);
@@ -103,8 +104,17 @@ describe('a life walked at the Salt Quay', () => {
     expect([talk?.name, labels(talk?.rows), talk?.portrait]).toEqual(['Ebba Garrow', ['Ask Ebba about her work',
       'Ask Ebba what a stranger should see of the city', 'Ask Ebba why she looks at the water',
       'To Mistress Pardew\'s draper\'s'], life.ebba.portrait]);
-    const over = await life.press(talk!.leave);
-    expect([over.talk, over.page, over.here.arena]).toEqual([undefined, false, 'harbour-bay']);
+    const left = await life.press(talk!.leave);
+    expect([left.talk, left.page, left.here.arena]).toEqual([undefined, false, 'harbour-bay']);
+    // And she can be spoken with again, by a row that the floor is told of and the page has.
+    const again = Walked.told(life.page)?.people.find(p => p.name === 'Ebba Garrow')?.row;
+    expect(Walked.rows(life.page).map(r => r.id)).toContain(again!);
+    expect((await life.press(life.ebba.talk)).talk?.name).toBe('Ebba Garrow');
+    expect([Walked.shows(life.page), Walked.told(life.page)?.held]).toEqual(['talk', true]);
+    // A way is walked there: in the place of its row is the one that ends the talk.
+    const over = Walked.over(life.page).question!.talk!;
+    expect([over.onward, labels(over.rows)?.at(-1)]).toEqual([undefined, 'Leave it there…']);
+    expect((await life.press(over.rows.at(-1))).talk).toBeUndefined();
   }, 60_000);
   it('keeps what was said: her boat is looked for from a roof with no arena, which is its page, and told of', async () => {
     const life = await Ashore.start();

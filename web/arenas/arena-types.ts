@@ -67,6 +67,12 @@ export interface Storeyed { up: number; all: readonly { arena: string; floor: nu
   solids?: { of: string; at: Point }; masses?: readonly StructureMass[]; stairs?: readonly Flight[] }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
+// A place for somebody to stand, by name (src/topology/arenas); and somebody who stands at one (Arena.people). looks:
+// the name that their clothes go by, and which of those of that name they are (Peoples.crowd). row: that by which
+// they are spoken with, if they can be.
+export interface Stand { id: string; at: Point; facing: number }
+export interface Somebody { id: string; name: string; note?: string; stand: string; looks: readonly [string, number];
+  row?: string }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
 // kept at, the fewest first, each half the next; how many points of it a tile is, each way, and how many more it has
 // on every side, by which it lies over the next; and all that can be pointed at in it, the nearest first.
@@ -84,5 +90,7 @@ export interface Arena {
   later?: true;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
+  // people: whoever is there now besides who plays, told from outside (ArenaLife).
+  stands?: readonly Stand[]; people?: readonly Somebody[];
   start: { at: Point }; wide: number; tall: number; fine: number; step: number[];
 }

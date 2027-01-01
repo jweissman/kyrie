@@ -5,6 +5,7 @@ import { AimSaid } from '../../src/presentation/aim-said';
 import { KnownEntry } from '../../src/creation/known-entry';
 import { AsideStands } from './aside-stands';
 import { BookPage } from './book-page';
+import { Walked } from './walked';
 
 // The encyclopedia while a game is played, and from the title and Options (PageActs' read, OR-8653): an entry opens over
 // the game, in the game, and is put away to go on where one was (the owner's play of 10 November: an entry had taken the player out of the game to another page). What opens
@@ -51,7 +52,8 @@ export class EncyclopediaOverlay {
       if (!entry) { return undefined; }
       const key = (e: KeyboardEvent) => { if (e.key === 'Escape') { e.stopPropagation(); close(); } };
       const said = (m: MessageEvent) => {
-        if (m.source === frame.current?.contentWindow && EncyclopediaOverlay.away(m.data)) { close(); }
+        if (m.source !== frame.current?.contentWindow) { return; }
+        if (EncyclopediaOverlay.away(m.data)) { close(); } else if (Walked.begins(m.data)) { location.href = Walked.address; }
       };
       window.addEventListener('keydown', key, true);
       window.addEventListener('message', said);

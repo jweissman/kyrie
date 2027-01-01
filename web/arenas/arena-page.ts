@@ -76,6 +76,8 @@ export class ArenaPage {
   // L has the list of places seen, which is for whoever builds them and not for whoever plays (OR-14349).
   // What Escape is to a run is its own, where it has a use for it.
   private keyed(e: KeyboardEvent): void {
+    // A life is left by Back alone, and its talk has Escape (ArenaLife).
+    if (this.page.matches('[data-held], [data-life]')) { return; }
     if (e.key === 'Escape' && !e.repeat) {
       e.preventDefault();
       if (!this.below?.escapes()) { this.away(); }
@@ -162,6 +164,13 @@ export class ArenaPage {
   }
   keeps(): void { this.person.keeps(); this.changed(); }
   gives(): void { this.person.gives(); this.changed(); }
+  // Held still where they stand while something lies over the floor, and then given back (ArenaLife).
+  holds(on: boolean): void {
+    this.page.toggleAttribute('data-held', on);
+    this.play?.head([0, 0]);
+    this.hands.lets();
+    if (on) { this.view.point(); } else { this.hands.takes(); this.changed(); }
+  }
   private changed(): void {
     this.said = '';
     this.beside();
@@ -247,6 +256,7 @@ export class ArenaPage {
     this.fold(false);
     clearTimeout(this.until);
     this.until = window.setTimeout(this.rest.bind(this), ArenaPage.lasting);
+    if (this.play?.people.by(this.play.walk.at)) { this.told(); }
   }
   private until = 0;
   private rest(): void {
@@ -326,8 +336,9 @@ export class ArenaPage {
   // By the keys, what they stand by is what is looked at.
   private beside(): void { this.told(this.play?.faced); }
   // What is looked at is outlined and said; where nothing is, the arena itself.
-  private told(at?: Standing): void {
-    const { shown } = this;
+  // Whoever one could speak to is offered while nothing else is pointed at.
+  private told(pointed?: Standing): void {
+    const { shown, play: here } = this, at = pointed ?? here?.people.by(here.walk.at);
     this.view.point(at);
     // The arena's own words stand their while with nothing pointed at.
     if (!at) { if (!this.until) { this.rest(); } return; }

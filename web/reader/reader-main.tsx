@@ -7,6 +7,8 @@ import { createRef } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ReaderApp } from './reader-app';
 import { TrialReader } from './trial-reader';
+import { Walked } from './walked';
+import { WalkedReader } from './walked-reader';
 import { Identity } from '../../src/presentation/identity';
 import { RowWords } from './stage/row-words';
 import { BoardField } from './board-field';
@@ -37,7 +39,7 @@ class ReaderMain {
     // The commitment's sound, an address away while M22 tries it (?sound=1; see Tone).
     Tone.set(query);
     EngineClient.before = PageRules.before; EngineClient.drawn(PageRules.begin);
-    const App = trial ? TrialReader : ReaderApp;
+    const App = trial ? TrialReader : Walked.asked(query) ? WalkedReader : ReaderApp;
     createRoot(root).render(<App ref={ReaderMain.app} query={query} />);
     // What automation may do besides look (scripts/journey-browser.ts): set out with a given company, open a save,
     // do a command by its id, let a fight go on, and go back from a fight that has ended.

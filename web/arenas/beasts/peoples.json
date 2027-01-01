@@ -7,6 +7,7 @@
       "dyes": ["russet", "grey", "green", "gall", "plum"], "coats": ["walnut", "gall", "tan", "russet"],
       "trims": ["weld", "madder", "wool"], "hoods": ["madder", "green", "gall", "woad"],
       "hoses": ["gall", "tan", "walnut"], "parts": ["patches"] },
+    "herring-wife": { "people": "human", "robe": true, "parts": ["jerkin"], "dyes": ["madder"], "coats": ["weld"] },
     "villager": { "people": "human", "heads": ["none", "cowl"], "dyes": ["linen", "wool", "grey", "linen", "wool"],
       "trims": ["wool"], "hoses": ["walnut", "woad", "wool", "russet"], "hoods": ["weld", "woad", "madder"] },
     "dwarf": { "people": "dwarf", "arms": "axe", "soldier": true },

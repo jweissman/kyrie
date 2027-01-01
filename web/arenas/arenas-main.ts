@@ -3,7 +3,8 @@ import type { Rules } from './arena-person';
 import type { Arena } from './arena-types';
 import type { Act } from './arena-uses';
 import { HallPainter } from '../effects/hall-painter';
-import { ArenaPage } from './arena-page';
+import { ArenaLife } from './arena-life';
+import { ArenaPage, type Given } from './arena-page';
 import { FigurePlayed } from './figure/figure-played';
 import { HallBelow } from './hall/hall-below';
 
@@ -19,8 +20,10 @@ class ArenasMain {
   private static hall(this: void): ArenaPainter { return new HallPainter(gl => new FigurePlayed(gl)); }
   // What a pressed thing comes to. Here each way is only gone through; a life would be told of it first (OR-14184).
   private static page?: ArenaPage;
+  private static life?: ArenaLife;
   private static does(this: void, act: Act): void { 
     const { page } = ArenasMain;
+    if (ArenasMain.life?.does(act) || act.does === 'speaks') { return; }
     if (act.does === 'become') { page?.becomes(act.of); }
     else if (act.does === 'keeps') { page?.keeps(); }
     else if (act.does === 'gives back') { page?.gives(); }
@@ -31,14 +34,27 @@ class ArenasMain {
   // On a page of its own, which leads back to the arena it was left from: every beast and people there is, to be turned
   // about one by one (OR-14320).
   private static beasts(this: void, from = ''): void { location.href = `beasts/index.html?from=${from}`; }
+  // A life put ashore at the Salt Quay, which is walked (WalkedReader): the storybook's page has it, and its address.
+  private static ashore(this: void): void {
+    if (parent === window) { location.href = '../mono.html?walked&campaign=data/campaigns/dun-rierdan.campaign.json'; } else { parent.postMessage({ kyrie: 'life-begins' }, '*'); }
+  }
+  private static opens(page: HTMLElement, arenas: readonly Arena[], given: Given): ArenaPage {
+    const made = ArenasMain.page = new ArenaPage(page, arenas, given);
+    // For whoever measures the page or walks it by script.
+    Object.assign(window, { kyrieArenasPage: made });
+    return made;
+  }
   static start(): void {
     const { kyrieArenas = [], kyrieRules } = window as { kyrieArenas?: Arena[]; kyrieRules?: Rules };
-    ArenasMain.page = new ArenaPage(document.getElementById('arenas')!, kyrieArenas, { leave: ArenasMain.leave, rules: kyrieRules,
-      painters: ArenasMain.painters(), acted: ArenasMain.does, first: location.hash.slice(1),
-      runs: new HallBelow(),
-      places: [{ name: 'Beasts and peoples', goes: ArenasMain.beasts }] });
-    // For whoever measures the page or walks it by script.
-    Object.assign(window, { kyrieArenasPage: ArenasMain.page });
+    const page = document.getElementById('arenas')!, given = { leave: ArenasMain.leave, rules: kyrieRules,
+      painters: ArenasMain.painters(), acted: ArenasMain.does };
+    if (ArenaLife.asked()) {
+      page.toggleAttribute('data-life', true);
+      ArenasMain.life = new ArenaLife(kyrieArenas, first => ArenasMain.opens(page, kyrieArenas, { ...given, first }));
+      return;
+    }
+    ArenasMain.opens(page, kyrieArenas, { ...given, first: location.hash.slice(1), runs: new HallBelow(),
+      places: [{ name: 'Beasts and peoples', goes: ArenasMain.beasts }, { name: 'Dun Rierdan', goes: ArenasMain.ashore }] });
     window.focus();
   }
 }

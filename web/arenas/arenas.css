@@ -31,6 +31,10 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arenas[data-below] :is(.arena-choice, .arena-card) { display: none; }
 .arenas[data-below] .arena-frame { cursor: default; }
 .arena-card:empty { display: none; }
+/* While a talk lies over the floor, the words there are its own; and a life has no list
+   of places, and is not whoever walks the arenas with four hit points (ArenaLife). */
+.arenas[data-held] :is(.arena-choice, .arena-card, .arena-away),
+.arenas[data-life] :is(.arena-choice, .arena-card[data-quiet]) { display: none; }
 /* Nothing pointed at: a quiet line for whoever walks there. */
 .arena-card[data-quiet] { width: auto; padding: 8px 14px; }
 .arena-card[data-quiet] h1 { font-size: 15px; color: var(--dim); }

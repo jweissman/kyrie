@@ -16,7 +16,8 @@ interface People extends Dress { size: readonly [wide: number, tall: number]; sk
 export type Arms = NonNullable<Two['holds']> | 'axe' | 'hammer';
 // One of them: what they hold; whether they are a soldier, in leather or in rings, with a shield beside all but a
 // spear; and which of them it is, by any number. What their trade says of their dress is heard before their people.
-export interface Member extends Partial<Dress> { arms?: Arms; soldier?: boolean; n?: number }
+// robe: they go in a long one.
+export interface Member extends Partial<Dress> { arms?: Arms; soldier?: boolean; n?: number; robe?: true }
 
 // The peoples, on the body of the figure in the round, in its clothes and its hair (DR-714): a dwarf and a giant are
 // made by its measures, and no two who stand side by side need be alike.

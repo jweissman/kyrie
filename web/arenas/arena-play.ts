@@ -9,6 +9,7 @@ import { Carriage } from './figure/carriage';
 import { ArenaGround } from './arena-ground';
 import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
+import { ArenaPeople } from './arena-people';
 import { ArenaPerson } from './arena-person';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
@@ -25,6 +26,7 @@ export class ArenaPlay {
   readonly rats: ArenaRats;
   readonly loose: ArenaLoose;
   readonly birds: ArenaBirds;
+  readonly people: ArenaPeople;
   readonly stairs: ArenaStairs;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
@@ -60,6 +62,7 @@ export class ArenaPlay {
     this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,
       { many: rat ? arena.rats ?? 0 : 0, from: arena.start.at });
     this.loose = new ArenaLoose(arena, this.ground, this.draws);
+    this.people = new ArenaPeople(arena, this.ground);
     this.birds = new ArenaBirds(arena.roosts ?? [], this.ground, this.draws);
     this.walk = new ArenaWalk(this.ground, arena.start.at, this.stairs.pace.bind(this.stairs));
   }
@@ -179,12 +182,14 @@ export class ArenaPlay {
   // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken. A stair of a
   // town is no thing: it is walked on.
   get pointed(): readonly Standing[] {
-    const { stirred } = this.loose;
-    if (this.all?.stirred !== stirred) { this.all = { stirred, pointed: this.pointable() }; }
+    const { loose: { stirred }, people: { pointed: people } } = this;
+    if (this.all?.stirred !== stirred || this.all.people !== people) {
+      this.all = { stirred, people, pointed: [...people, ...this.pointable()] };
+    }
     return this.all.pointed;
   }
   // Asked for three times in a frame, and the same until something moves.
-  private all?: { stirred: number; pointed: readonly Standing[] };
+  private all?: { stirred: number; people: readonly Standing[]; pointed: readonly Standing[] };
   private pointable(): readonly Standing[] {
     const { pointed = [], loose = [] } = this.arena, was = new Set(loose.map(l => l.name));
     const now = new Map(this.loose.all.map(t => [t.name, t]));
@@ -195,8 +200,14 @@ export class ArenaPlay {
     });
   }
   thing(name: string): Thing | undefined { return this.loose.all.find(t => t.name === name); }
-  // What is hard by them and before them.
-  get faced(): Standing | undefined { return ArenaPicked.by(this.pointed, this.walk.at, this.walk.facing); }
+  // What is hard by them and before them: somebody, before any thing.
+  get faced(): Standing | undefined {
+    const { people, pointed, walk: { at, facing } } = this;
+    return people.by(at) ?? ArenaPicked.by(pointed, at, facing);
+  }
   // Whether they stand by a thing, whichever way they face.
-  beside(name: string): boolean { return ArenaPicked.close(this.pointed.find(p => p.name === name), this.walk.at); }
+  beside(name: string): boolean {
+    const { people, pointed, walk: { at } } = this;
+    return people.by(at)?.name === name || ArenaPicked.close(pointed.find(p => p.name === name), at);
+  }
 }

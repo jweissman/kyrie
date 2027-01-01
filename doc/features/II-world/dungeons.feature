@@ -2082,7 +2082,9 @@ Feature: Dungeons and sites
       explorer offer the same rows there
     Status: open (1 Jan). Built: the three calls (src/frame/explored.ts), a life put ashore at the quay
       (data/campaigns/dun-rierdan.campaign.json) and a herring-wife there, met by the page and the explorer alike
-      (test/gosses-company-leads.test.ts). To come: her portrait and rows laid over the quay that is drawn, and a door to it
+      (test/gosses-company-leads.test.ts); and the quay walked (web/reader/walked-reader.tsx, web/arenas/arena-life.ts,
+      test/arena-people.test.ts, test/walked-browser.test.ts): she stands there, her portrait and rows lie over it at a press (a way out, which
+      is walked there, is no row of them), and a door to it is behind the sword (L, "Dun Rierdan"). To come: the Spectrum's dress, more places that are drawn, and the owner's own walk
     When: M22-beta, Game
 
   @OR-14353 @P1 @requirement
