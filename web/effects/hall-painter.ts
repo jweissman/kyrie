@@ -1,0 +1,100 @@
+import type { ArenaPainter, Frame, Picture } from '../arenas/arena-painter';
+import type { Arena } from '../arenas/arena-types';
+import { Blocks } from './blocks';
+import { EffectPainter } from './effect-painter';
+import { type Cell, EffectPlan } from './effect-plan';
+import { EffectPlaces } from './effect-places';
+import { corners } from './effect-shader';
+import type { Effect, View } from './effect-types';
+import { FireLight } from './fire-light';
+import { GlCard, type Target } from './gl-card';
+import { HallFloor } from './hall-floor';
+import { HallMarks } from './hall-marks';
+import { HallStanding } from './hall-standing';
+import { HallThings } from './hall-things';
+import { LitFigure } from './lit-figure';
+import { PoolPainter } from './pool-painter';
+import { PoolView } from './pool-view';
+
+// All that is worked out once for an arena.
+interface Known { arena: Arena; fires: readonly Effect[]; mists: readonly Effect[]; pools: PoolView; floor: HallFloor;
+  things: HallThings; effects: EffectPainter }
+
+// An arena drawn whole by the graphics card on one canvas (OR-14180, DR-692): its tiles; the sky's light and the fires',
+// cut by what stands; shadows, still water and mist on the floor; whoever stands there among the flames; and the crown
+// of a tree over them. Nothing is copied from one canvas to another but the small sheet that the figures are drawn on.
+export class HallPainter implements ArenaPainter {
+  readonly name = 'hall';
+  readonly canvas = document.createElement('canvas');
+  readonly bitmaps = true;
+  // How much of the sky's light is left: the floors are painted by the whole of it, and within walls there is less.
+  private static readonly sky = [0.745, 0.753, 0.796, 1];
+  // How many of the canvas's points there are to one of the light's, and of the mist's.
+  private static readonly coarse = 4;
+  private readonly card = new GlCard(this.canvas, corners, ['place', 'shape', 'turn', 'own', 'stands']);
+  private readonly standing = new HallStanding(this.card, new HallMarks(this.card), new PoolPainter(this.card));
+  private readonly pictures = new Map<string, WebGLTexture>();
+  private known?: Known;
+  private field?: Target;
+  private low?: Target;
+  drop(): void { this.card.gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+  dropped(key: string): void {
+    const was = this.pictures.get(key);
+    if (was) { this.card.gl.deleteTexture(was); this.pictures.delete(key); }
+  }
+  paint(frame: Frame): boolean {
+    const { card, card: { gl } } = this, view = this.ready(frame), { seconds, arena: { box: [, top, , high] } } = frame;
+    const { fires, mists, floor, pools, things, effects } = this.of(frame.arena), { sky } = HallPainter;
+    gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
+    this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
+    effects.lights(EffectPlan.lights(fires, view, seconds));
+    const low = this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
+    const hall = { view, field: this.field.picture, sky, fires, seconds,
+      deep: (y: number) => 0.8 - 1.6 * Math.min(1, Math.max(0, (y - top) / high)) };
+    card.onto(undefined, this.standing.ground);
+    floor.tiles(frame.tiles, hall);
+    floor.light(hall, { deep: hall.deep, floor: HallStanding.deeps.floor });
+    this.standing.draw(frame, hall, { things, pools, effects, mist: low?.picture,
+      flames: EffectPlan.cells(fires, view, seconds) });
+    gl.disable(gl.DEPTH_TEST);
+    floor.tiles(frame.over, hall, 0.35);
+    return !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
+  }
+  // The canvas and every picture of the frame made ready; and how the arena is seen on it.
+  private ready(frame: Frame): View {
+    const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
+    card.held();
+    if (canvas.width !== wide || canvas.height !== tall) { [canvas.width, canvas.height] = [wide, tall]; }
+    for (const all of [frame.tiles, frame.over, frame.things]) {
+      for (const t of all) { if ('key' in t) { this.keep(t.key, t.picture); } }
+    }
+    const [x, y] = view.view([0, 0]);
+    return { x: x * points, y: y * points, scale: view.scale * points, wide, tall };
+  }
+  private keep(key: string, of: Picture): void {
+    if (!this.pictures.has(key)) { this.pictures.set(key, this.card.picture(of)); }
+  }
+  private coarse(was: Target | undefined, { wide, tall }: View, ink: readonly [number, number, number, number]): Target {
+    const { card } = this, { coarse } = HallPainter;
+    const to = card.target(was, Math.ceil(wide / coarse), Math.ceil(tall / coarse));
+    card.onto(to, ink);
+    return to;
+  }
+  // Mist has no edge to lose, and is drawn small.
+  private misted(cells: readonly Cell[], { who }: Frame, view: View): Target | undefined {
+    if (!cells.length) { return undefined; }
+    this.low = this.coarse(this.low, view, [0, 0, 0, 0]);
+    this.known!.effects.cells(cells, () => 0, who.map(w => w.at));
+    return this.low;
+  }
+  private of(arena: Arena): Known {
+    if (this.known?.arena !== arena) {
+      const blocks = Blocks.of(arena.pointed ?? []), fires = EffectPlaces.of(arena.fires), { card } = this;
+      const shown = (key: string) => this.pictures.get(key)!;
+      this.known = { arena, fires, mists: EffectPlaces.mists(arena.pointed),
+        pools: new PoolView(arena.water ?? [], blocks, fires), floor: new HallFloor(card, blocks, shown),
+        things: new HallThings(card, new LitFigure(blocks), shown), effects: new EffectPainter(card, new FireLight(blocks)) };
+    }
+    return this.known!;
+  }
+}

@@ -1,10 +1,11 @@
 // The one picture of every effect, for the graphics card: how much of a substance there is at a point of its shape at a
 // time, and its colour there. A substance and a shape are the values handed to it; nothing in it knows their names.
 // place: where on the sheet, and where in the shape. turn: which way it goes, how flat it is, how strong. own: two
-// numbers of its own, and how far up its grain has gone. stands: its middle and its size, in squares of the floor.
+// numbers of its own, and how far up its grain has gone. stands: its middle and its size, in squares of the floor; and
+// how far from the eye it is, by which what stands before it hides it.
 export const corners = `attribute vec4 place, shape, turn, own, stands; varying vec2 at; varying vec4 form, turned, self, stood;
 void main() { at = place.zw; form = shape; turned = turn; self = own; stood = stands;
-  gl_Position = vec4(place.xy, 0.0, 1.0); }`;
+  gl_Position = vec4(place.xy, stands.w, 1.0); }`;
 
 // Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together.
 export const noise = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
