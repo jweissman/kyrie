@@ -5979,6 +5979,20 @@ taken back:
   - the keeper of the flame: every brazier tended in one visit, the coldest first.
 - **The mathematician's is made first,** for it needs only the floor and the feet.
 
+**Amended the same evening: the common callings are woken by deeds too, and easily.** The owner: "Maybe mage crystal is always lit, but
+lighting up warrior crystal is _really_ easy (just destroy any of the objects in the room)".
+
+- **The mage's is lit from the first,** so that there is always one to begin with. The warrior's wakes at the first thing broken.
+- **The others wake as lightly,** each by a small deed of its calling that a curious player does unasked, in the hall as it stands: the
+  thief's, to come up behind a rat and touch it before it turns; the cleric's, to light again a fire that has gone out; the ranger's, to
+  follow the rats to their hole; the bard's, to ring three crystals by a touch; the monk's, to go all round the tree on its roots and
+  not step down; the noble's, to sit on the throne; the mystic's, to stand still by the pool.
+- **A deed is answered at once:** the crystal flares where it stands, a thread of its light runs over the floor to whoever did it, and a
+  low note sounds. Nothing is said of a deed before it is done, but that a dark crystal, faced, says one line of its calling's life.
+- **Woken is woken,** from then on, for that player. A calling that cannot be played yet has an empty socket and no crystal, so that
+  nobody looks for a way to wake what is not there. This takes the place of "dark until its class can be played" (DR-691).
+- **The callings beyond them stay secret,** the mathematician's first, and are hard to come by where these are easy.
+
 Trade-off: most who play will never find them, and that is their worth. They are few and cheap, and no great work hangs on one.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-secrets-of-the-throne-room.md). Adds to: DR-234, DR-538, DR-691, DR-693. Rows:

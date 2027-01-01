@@ -1772,3 +1772,12 @@ Feature: Dungeons and sites
       Acceptance: the mage's first; the signature makes an end of all three from where the shades are; a shade never harms; missed, it
       is full again at once; yes, not yet, Esc and the crystal touched again each end it, and not yet leaves nothing behind; from touch
       to question in under thirty seconds by a player who was told nothing but the key
+
+  @OR-14200 @P2 @requirement
+  Scenario: The mage's crystal is lit from the first, and breaking anything in the hall lights the warrior's
+    Wanted: "mage crystal is always lit, but lighting up warrior crystal is _really_ easy (just destroy any of the objects in the room)" |
+      the owner, 31 December (asks/2026-12-31-a-crystal-for-each-class.md; DR-696)
+    How: a deed is a few plain values, as the secrets' are (OR-14190): what is done, to what, how often. Acceptance: the first crate broken
+      by a commoner's own blow wakes the warrior's, which answers at once by its light over the floor; it is lit on the next visit; a
+      socket is bare where the calling cannot be played; of five players who are told nothing, four wake the warrior's in two minutes;
+      the thief's, the cleric's and the noble's are then added with no new code

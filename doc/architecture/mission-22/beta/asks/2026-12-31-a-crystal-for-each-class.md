@@ -21,3 +21,9 @@ inside the gate (OR-14149, OR-14183).
 > insta-kill a group of three low level enemies easily) and then it asks "Be a [profession]?"
 
 DR-691 is amended, and the row is OR-14199.
+
+## And how each is woken
+
+> Maybe mage crystal is always lit, but lighting up warrior crystal is _really_ easy (just destroy any of the objects in the room)
+
+DR-696 is amended, and the row is OR-14200. The mage's and the warrior's are the owner's; the other deeds are the lead's.
