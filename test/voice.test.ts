@@ -9,6 +9,7 @@ import { Voice } from '../src/narrative/voice';
 import { VoiceReview } from '../src/narrative/voice-review';
 import type { CampaignEvent } from '../src/record/command-event';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // The household: you come home to the farm; the dog meets you in the yard; your brother is in the kitchen and will
 // come with you when you ask. What the voice tables say of each, and that it is said as a narrator should say it.
@@ -244,7 +245,7 @@ describe('the one each of Iscoed\'s lives begins beside', () => {
     return { id: said?.id ?? '', text: said?.text ?? '' };
   };
   it('takes a hand of the salt-pans as one of the town\'s own, and so does the town', async () => {
-    const j = await begun('pans'), salter = await met(j, 'Holgar');
+    const j = await begun('pans'), salter = await met(j, Called.town(j).name('merchant'));
     expect(salter.id).toMatch(/^(own|address\.neighbour\.again)/);
     expect(salter.text).not.toMatch(strange);
     await j.play('To the landing at Porthalen');

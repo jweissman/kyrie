@@ -11,6 +11,7 @@ import { Gauntlet } from '../../support/gauntlet';
 import { Wounded } from '../../support/wounded';
 import { Beside } from '../../../src/campaign/beside';
 import { Kept } from '../../support/kept';
+import { Called } from '../../support/called';
 
 // The brief's reference journey (BRIEF §3.2; sprint 3), in the supported fixture: Porthalen, Iscoed's first town, and
 // the dungeon under it, grown from its undertown (three ways down, by the corn-store, the churchyard and the quarry,
@@ -26,14 +27,14 @@ type Row = { id: string; label: string; aside?: string; opens?: Row[] };
 const flat = (rs: Row[]): Row[] => rs.flatMap(r => [r, ...flat(r.opens ?? [])]);
 const rows = (s: Said): Row[] => flat([...s.offer?.primary ?? [], ...s.offer?.rest ?? [],
   ...Object.values(s.offer?.lenses ?? {}).flat()] as Row[]);
-const established = ['~Read the notice on the well-post', "~To Holgar's salt-house",
-  '~Holgar: the rats in the corn-store', '~Buy a torch', '~Buy one ration from Holgar',
+const established = ['~Read the notice on the well-post', "~To {merchant}'s salt-house",
+  '~{merchant}: the rats in the corn-store', '~Buy a torch', '~Buy one ration from {merchant}',
   '~To the old corn-store', '~Light a torch', '~Down to the corn-store cellar', '~To the rat-runs', '~Attack the rats',
   'through', '~Down to the nest', '~Attack the old buck rat', 'through', '~Light a candle', '~Search here',
   // Up and out by the corn-store's door, on the market street now (ways follow topology, OR-8098).
-  '~Out to the market street', "~To Holgar's salt-house", '~Tell Holgar the rats under the corn-store are dead',
-  '~market street', '~To the landing at Porthalen', '~Into the Stone Horn', '~Talk to Kynes', '~Take a bed and supper', '~Out to the landing at Porthalen',
-  "~To Holgar's salt-house", '~Fill a lantern', '~To the landing at Porthalen'];
+  '~Out to the market street', "~To {merchant}'s salt-house", '~Tell {merchant} the rats under the corn-store are dead',
+  '~market street', '~To the landing at Porthalen', '~Into the Stone Horn', '~{innkeeper} about the old quarry|{innkeeper}: the old quarry', '~Take a bed and supper', '~Out to the landing at Porthalen',
+  "~To {merchant}'s salt-house", '~Fill a lantern', '~To the landing at Porthalen'];
 // The second way down, by the churchyard, to the vault's door.
 const churchyard = ['~To the churchyard', '~Set your shoulder to the stone door', '~crypt', '~ossuary',
   '~Attack the man with the black candle', 'through', '~Search here', '~Down to the charnel passage',
@@ -46,14 +47,14 @@ const careful = ['~To the old quarry pit', '~^(?!Resolve).*quarry adit', '~cut g
   '~Attack the dead in the charnel passage', 'through', '~ossuary', '~Attack the man with the black candle', 'through',
   '~Collect a book of the dead', '~Down to the charnel passage', '~To the undercroft', '~Rest six hours',
   '~Press the three deep-cut letters', '~sealed vault'];
-// The workings' first stretch, and back up to Holgar's by the churchyard (its stone door shouldered open from below).
-// Which rooms its ore, its chief and its snare have is the world's own draw (OR-11175; here since 25 December).
+// The workings' first stretch, and back up to the salter's by the churchyard (its stone door shouldered open from
+// below). Which rooms its ore, its chief and its snare have is the world's own draw (OR-11175; here since 25 December).
 const workings = ['~To the adit$', '~crossing', '~Look closely at the carved wall', '~Push the switch in with the pole',
   '~To the old stope', '~Search here', '~Collect a lump of star-iron', '~To the crossing', '~To the spring',
   '~Attack the goblin chief', 'through'];
 const homeward = ['~To the crossing', '~To the adit$', '~adit mouth', '~stair below the vault',
   '~sealed vault', '~Up to the undercroft', '~charnel', '~ossuary', '~crypt', '~Set your shoulder', '~Up to the churchyard',
-  '~landing at Porthalen', "~To Holgar's salt-house"];
+  '~landing at Porthalen', "~To {merchant}'s salt-house"];
 // The second expedition: down by the churchyard, through the vault to the shaft head and the cage. The workings' mouth
 // is named by the workings once the company has been through them (as the opening's longer beats left it, OR-441).
 const again = ['~To the landing at Porthalen', '~To the churchyard', '~crypt', '~ossuary', '~charnel', '~undercroft',
@@ -63,7 +64,8 @@ class Walk {
   s!: Said;
   readonly log: string[] = [];
   fights = 0;
-  private constructor(readonly r: Runner, readonly session: Runner['session']) {}
+  readonly called: Called;
+  private constructor(readonly r: Runner, readonly session: Runner['session']) { this.called = Called.town(session); }
   static async begun(): Promise<Walk> {
     const journey = await Kept.asked(GoldenWalk.args());
     const walk = new Walk(new Runner(journey.session), journey.session);
@@ -98,7 +100,7 @@ class Walk {
   }
   row(words: string): Row | undefined { return rows(this.s).find(TalkWay.called(new RegExp(words, 'i'))); }
   async play(steps: string[]): Promise<void> {
-    for (const step of steps) {
+    for (const step of this.called.all(...steps)) {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
       const way = step === 'through' ? undefined
         : await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(step.slice(1), 'i')));
@@ -131,8 +133,9 @@ describe('the reference journey under Porthalen', () => {
     const records = (walk.session.campaign.module.semantic ?? []).filter(r => r.kind === 'situation').map(r => r.id);
     expect(records).toEqual(expect.arrayContaining(['situation:adit/under_the_fall', 'situation:region/s1_hesper_missing']));
     expect(Situations.lint(walk.session.campaign.module)).toEqual([]);
-    // Holgar is turned to for the question the notice sent the company to ask, not his talk of the old kingdom
-    // (OR-199); and so is Kynes, for the quarry, whose key opens its gate.
+    // The salter is turned to for the question the notice sent the company to ask, not his talk of the old kingdom
+    // (OR-199). The innkeeper is asked of the quarry by name, whose key opens its gate: with the rats told of and the
+    // old ways under the town followed, the inn's own row for him no longer leads with it (since a062ccf73e).
     await walk.play(established.slice(0, 2));
     expect(rows(walk.s).find(x => x.id === 'region__s1_merchant#talk')?.label).toMatch(/rats in the corn-store/);
     // Come into the inn hurt from the rats' nest, the company is seen to be (the town answering its state, once).
@@ -221,10 +224,10 @@ describe('the reference journey under Porthalen', () => {
       Wounded.at(walk.session.campaign, 'region__s1_ud_adit_race_head_dwellers');
       await walk.play(workings);
       expect(walk.fights).toBe(7);
-      // Out again by the churchyard, and Holgar buys the star-iron; only then does he say where the rest of it went:
-      // down the shaft, to the heart of the vein, the aim the town gives the company for having been down.
-      // The crypt's bats may come down as the slab is shifted, by the hour (the opening's beats, OR-441, take a few
-      // minutes more than they did): fought through where they do.
+      // Out again by the churchyard, and the salter buys the star-iron; only then does he say where the rest of it
+      // went: down the shaft, to the heart of the vein, the aim the town gives the company for having been down. The
+      // crypt's bats may come down as the slab is shifted, by the hour (the opening's beats, OR-441, take a few minutes
+      // more than they did): fought through where they do.
       const up = homeward.indexOf('~Up to the churchyard');
       await walk.play(homeward.slice(0, up));
       if (walk.s.moment === 'fight') { await walk.play(['through']); }
@@ -234,14 +237,14 @@ describe('the reference journey under Porthalen', () => {
       expect(walk.said()).toMatch(/three graves by the wall have been dug again/);
       await walk.play(homeward.slice(homeward.indexOf('~Up to the churchyard') + 1));
       expect(walk.row('where the rest of the star-iron went')).toBeUndefined();
-      await walk.play(['~Sell a lump of star-iron to Holgar']);
+      await walk.play(['~Sell a lump of star-iron to {merchant}']);
       expect(walk.holds('knows', 'party', 'region__s1_ud_story')).toBe(false);
       await walk.play(['~where the rest of the star-iron went']);
       expect(walk.holds('knows', 'party', 'region__s1_ud_story')).toBe(true);
       expect(walk.s.aims?.some(a => a.id === 'region__s1_ud_bring')).toBe(true);
-      // The star-iron sold sits on Holgar's counter while he keeps it.
-      await walk.play(['~To the landing at Porthalen', "~To Holgar's salt-house"]);
-      expect(walk.said()).toMatch(/lump of star-iron sits at the end of Holgar's counter/);
+      // The star-iron sold sits on the salter's counter while he keeps it.
+      await walk.play(['~To the landing at Porthalen', "~To {merchant}'s salt-house"]);
+      expect(walk.said()).toMatch(walk.called.like(/lump of star-iron sits at the end of {merchant}'s counter/));
       // And word that the company went through the floor of the undercroft is at the inn before it is, once.
       await walk.play(['~To the landing at Porthalen', '~^Into the Stone Horn']);
       expect(walk.said()).toMatch(/They're saying you've been under the undercroft/);
@@ -255,7 +258,7 @@ describe('the reference journey under Porthalen', () => {
       // Told by the company, and in words that name no way it may not have gone by (OR-10874).
       expect(walk.said()).not.toMatch(/Below the first floor\?/);
       await walk.play(['~you have been below the first floor']);
-      expect(walk.said()).toMatch(/Below the first floor\?.* says Kynes/);
+      expect(walk.said()).toMatch(walk.called.like(/Below the first floor\?.* says {innkeeper}/));
       expect(walk.holds('onTheHouse', 'region__s1_innkeeper', 'party')).toBe(true);
       // And with the spiders gone, the Hobb boy is let out to the quarry again.
       expect(walk.session.campaign.world.one('at', 'region__s1_u_hobb')).toBe('region__s1_u_pit');

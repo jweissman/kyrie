@@ -9,6 +9,7 @@ import { RegionUndertown } from '../../../src/world/region-undertown';
 import { AsMeant } from '../../support/as-meant';
 import { TalkWay } from '../../support/talk-way';
 import { Kept } from '../../support/kept';
+import { Called } from '../../support/called';
 
 // The first town's frame varies (the corpus review, November 2026): every first town had had the churchyard's
 // raised dead and the quarry's spiders. Each has a second cause now, and the loop under the town keeps its shape with
@@ -34,7 +35,7 @@ class Walk {
     return this.session.campaign.world.test(ModuleWriter.call(name, ...args));
   }
   async play(steps: string[]): Promise<void> {
-    for (const step of steps) {
+    for (const step of Called.town(this.session).all(...steps)) {
       // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
       const found = step === 'through' ? undefined : await TalkWay.find(this.r, this.s, TalkWay.called(new RegExp(step, 'i')));
       if (found) { this.s = found.said; }
@@ -120,7 +121,7 @@ describe('the first town\'s frame', () => {
     '^Attack the wol', 'through'];
   it('smokes the she-bear out with oil, a thief warned that she is beyond them', async () => {
     const walk = await Walk.begun('bench-2', 'human/thief/Ned');
-    await walk.play([...quarry, '^(To the landing|Out to the landing)', "To Mildred's chandlery", 'Mildred', 'Buy a flask of lamp oil', 'leave',
+    await walk.play([...quarry, '^(To the landing|Out to the landing)', "To {chandler}'s chandlery", '{chandler}', 'Buy a flask of lamp oil', 'leave',
       '^To the landing|Out to the landing', ...down, '^To the den']);
     expect(rows(walk.s).find(x => /^Attack the she-bear/.test(x.label))?.aside).toMatch(/^Beyond you/);
     await walk.play(['^To the cut gallery', 'Pour lamp oil on wet bracken']);

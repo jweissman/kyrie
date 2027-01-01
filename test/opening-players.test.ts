@@ -17,6 +17,7 @@ import { Creation } from '../web/engine/creation';
 import { ToldWalk } from './support/told-walk';
 import { Wounded } from './support/wounded';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The oubliette's yard is no place to talk Morrow round (the owner's playtest, 12 December, night, OR-8376): the band's
 // generic parleys (inhabitants.kyr: ask them to let you by, warn them off, say you are after the same thing) had been
@@ -460,8 +461,8 @@ describe("the oubliette's cold plays", () => {
     await played(j, ['Give Morrow the toll-silver'], broken);
     expect([gear().includes('toll_silver'), /Aled cuts the noose/.test(j.latest), /You lay Aled by his mill/.test(j.latest)])
       .toEqual([false, false, true]);
-    // Myriil says what the debt is for, asked (OR-9891).
-    await played(j, ['To the gate of Grovewatch', 'Ask Myriil what you owe'], broken);
+    // The creditor says what the debt is for, asked (OR-9891).
+    await played(j, ['To the gate of Grovewatch', Called.town(j).say('Ask {merchant} what you owe')], broken);
     expect(j.latest).toMatch(/Fifty coin, for .+ you lost at the ford/);
   }, 60000);
 });
@@ -572,8 +573,9 @@ describe("World › Wenna's knowledge, paced", () => {
 describe('the careful reader\'s third run, replayed', () => {
   it('tells the debt over the dark as the life begins', async () => {
     const debt = (await new Creation().generate('talirawe')).origins?.find(o => o.id === 'debt');
-    expect(debt?.opening?.beats[0])
-      .toMatch(/^You owe Myriil, who trades here, fifty coin for .+ you lost at the ford last spring\./);
+    const owed = Called.town(await ToldWalk.gytha())
+      .like(/^You owe {merchant}, who trades here, fifty coin for .+ you lost at the ford last spring\./);
+    expect(debt?.opening?.beats[0]).toMatch(owed);
   }, 60000);
   it('says the roll, the silver, Aled, the riders and Garrick\'s wolves, the telling\'s contract held', async () => {
     const j = await ToldWalk.gytha(), c = j.campaign, walk = new ToldWalk(j), played = walk.played.bind(walk);
@@ -602,7 +604,7 @@ describe('the careful reader\'s third run, replayed', () => {
     expect(j.latest).toMatch(/Morrow’s riders came through\. Fifteen, or you buy nothing/);
     // Garrick lives in the country's town now, and is gone to there (DR-510, 28 December).
     const garrick = c.module.entities.find(e => e.name.startsWith('Garrick Thorne, '))!.id;
-    await played('Pay Myriil your debt', 'To Grovewatch green', "To Arannis's house", `>${garrick}`,
+    await played(...Called.town(j).all('Pay {merchant} your debt', 'To Grovewatch green', "To {innkeeper}'s house"), `>${garrick}`,
       ["Watch Garrick Thorne's sword hand", 'pass'], 'Ask Garrick Thorne about his hand', 'Say you will kill it for him');
     expect(j.screen().aims?.map(a => a.text)).toContain("Kill the hollow's wolf for Garrick Thorne: twelve coin.");
     expect(walk.breaches).toEqual([]);
@@ -615,7 +617,7 @@ describe('the careful reader\'s third run, replayed', () => {
 // the fifth's (careful-reader-v3-5) told leads, on the same road.
 describe("the careful reader's fourth run, replayed", () => {
   it('keeps the pit, Aled, Wenna, the hanging and the release true, the telling\'s contract held', async () => {
-    const j = await ToldWalk.gytha(), walk = new ToldWalk(j), saw = walk.saw.bind(walk);
+    const j = await ToldWalk.gytha(), walk = new ToldWalk(j), saw = walk.saw.bind(walk), called = Called.town(j);
     await walk.played(['Turn your back to the draught', 'pass'], ['Strike a match', 'pass'], 'Say nothing',
       'Tell him to find it himself', 'Ask Wenna how to get out', 'Bank the fire',
       ['Take Kell as he steps off the ladder', 'pass']);
@@ -641,16 +643,17 @@ describe("the careful reader's fourth run, replayed", () => {
     // Wenna's word and grief and no hour the clock denies (OR-10156, OR-10159; a rest wants the food Morrow took); set
     // down where the line says, the debt told as it binds, the hanging's word (OR-10154).
     saw(/He was asked\. So were you|Overhead, the wheel creaks/, /Father!/, /Wenna turns her face/, !/Late in the day/
-      .test(j.page), /marches you to the gate of Grovewatch/, /You owe Myriil fifty coin/, /They hanged Aled Hale/,
-      j.at('party') === 'region__s1_shop', !j.takes('To the mill yard'));
-    // And the fifth run's (careful-reader-v3-5, OR-10202): Myriil names only the house where work is heard of, and come
-    // into the market the way there is among the four, beside the aim to take up; no act did nothing (OR-10200).
-    await walk.played('Talk to Myriil', 'Ask Myriil what you owe', 'Ask Myriil where a person finds fifty coin',
-      'Tell Myriil you will have it by market day');
-    saw(!/notice by the well|the inn\b/.test(j.page), /Ask at Arannis.s house/);
+      .test(j.page), /marches you to the gate of Grovewatch/, called.like(/You owe {merchant} fifty coin/),
+      /They hanged Aled Hale/, j.at('party') === 'region__s1_shop', !j.takes('To the mill yard'));
+    // And the fifth run's (careful-reader-v3-5, OR-10202): the creditor names only the house where work is heard of,
+    // and come into the market the way there is among the four, beside the aim to take up; no act did nothing
+    // (OR-10200).
+    await walk.played(...called.all('Talk to {merchant}', 'Ask {merchant} what you owe',
+      'Ask {merchant} where a person finds fifty coin', 'Tell {merchant} you will have it by market day'));
+    saw(!/notice by the well|the inn\b/.test(j.page), called.like(/Ask at {innkeeper}.s house/));
     await walk.played('Take your leave', 'To Grovewatch green');
     const four = (new Runner(j.session).said() as Said).offer.primary.map(o => o.label);
-    saw(four.includes('To Arannis\'s house'), !j.session.receipts.some(r => r.inert));
+    saw(four.includes(called.say('To {innkeeper}\'s house')), !j.session.receipts.some(r => r.inert));
     // Told not to come back, the company is turned back at the ford (OR-10152); Wenna is never in the water there.
     j.put('party', 'oubliette__yard');
     saw(!/black water/i.test(j.seen()));
