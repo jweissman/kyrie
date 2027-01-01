@@ -73,6 +73,15 @@ it('a remark made in the night waits for the morning, and what must be answered 
   expect([warned.cut, warned.watches]).toEqual([true, 12]);
   expect(warned.told).toMatch(/^Your rest is broken\. .Off my grass by sunrise/);
 });
+// A reading-room searched in front of the gate-fishers told only that they warned the company off, and they were taken
+// for what the search had found (the blind wanderer of 1 January; OR-14243).
+it('a search that somebody breaks off says that it was, before what broke it', async () => {
+  const t = await Tiny.start(green(`"'Off my floor,' says {hob}." said by hob { Assert warned(hob, party). }`)
+    .replace('room outdoors', 'room indoors').replace('>= 12', '>= 1'), { horizon: ['care', 'inhabitants', 'bonds', 'discovery'], unread: true });
+  await t.perform('search(party,t__green)');
+  expect(t.campaign.history.at(-1)!.cut).toBe(true);
+  expect((t.leaf.exchange?.lines ?? []).map(l => l.text).join(' ')).toMatch(/^Your search is broken off\. .Off my floor/);
+});
 
 // Giles asked for an hour at a wall, and five hours later had put down everything and gone, while the company slept: he
 // had said nowhere that he would (impatient-presser-v3-11, P117 to P119; OR-13343). An hour before, he asks again and
