@@ -69,3 +69,10 @@ describe('an arena looked at', () => {
     expect([lens.scale / lens.least, lens.moving]).toEqual([2, false]);
   });
 });
+// The hall's own view has no box, and was for a moment twenty times as near after every level (OR-14388).
+test('a view that says how near it is stays so near, whatever was seen by its lens before', () => {
+  const lens = new ArenaLens();
+  lens.given([300, 200], 20);
+  lens.given([1622, 1138], 57);
+  expect([lens.scale, lens.size]).toEqual([57, [1622, 1138]]);
+});
