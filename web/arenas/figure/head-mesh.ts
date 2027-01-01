@@ -81,10 +81,10 @@ export class HeadMesh {
   private neck(): void {
     const { by, j, j: { head, face } } = this, { at, r, f } = Bare.spine(j, 6.85), ink = Ink.skin;
     by.tube(by.hoop({ on: at, r, f, w: 5.6, d: 5.6, push: -0.4, bones: [Bone.chest, Bone.neck, 0.35], ink,
-      dark: () => 0.88 }, 8),
+      dark: 0.88 }, 8),
       by.hoop({ r, f, ink, on: Space.plus(head, face.u, -5), w: 4.9, d: 5.1, push: 0.3,
       bones: [Bone.neck, Bone.head, 0.7],
-        dark: () => 0.62 }, 8));
+        dark: 0.62 }, 8));
   }
   private traits(name: string, ink: number, side: number): Corner['traits'] {
     const { face: { r, f, u } } = this.j, own = ink === Ink.hair ? undefined : HeadMesh.traits[name];
@@ -92,17 +92,18 @@ export class HeadMesh {
       before), u, up)]);
   }
   private half({ corners, faces }: Half, ink: number): void {
-    const { by, j: { head, face } } = this, made: Record<string, number> = {};
-    const put = (name: string, side: number): number => {
-      // A tenth larger than life, to be read when it is small.
-      const [right, before, up] = corners[name]!.map(n => n * 1.09) as unknown as V,
-      at = Space.plus(Space.plus(Space.plus(head, face.r, right * side), face.f, before), face.u, up);
-      return made[right ? `${name} ${side}` : name] ??= by.corner({ at, on: head, bones: [Bone.head], ink,
-        dark: HeadMesh.shade[name],
-        traits: this.traits(name, ink, side) });
-    };
+    const { by } = this, made: Record<string, number> = {};
     for (const side of [1, -1]) {
-      for (const told of faces) { by.face(...told.split(' ').map(n => put(n, side)) as [number, number, number]); }
+      for (const told of faces) {
+        by.face(...told.split(' ').map(name => made[corners[name]![0] ? `${name} ${side}` : name]
+          ??= this.put([name, corners[name]!], side, ink)) as [number, number, number]);
+      }
     }
+  }
+  // A tenth larger than life, to be read when it is small.
+  private put([name, [right, before, up]]: readonly [string, V], side: number, ink: number): number {
+    const { head, face } = this.j;
+    return this.by.corner({ at: Space.off(head, face, [right * 1.09 * side, before * 1.09, up * 1.09]), on: head,
+      bones: [Bone.head], ink, dark: HeadMesh.shade[name], traits: this.traits(name, ink, side) });
   }
 }

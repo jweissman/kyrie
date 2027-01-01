@@ -1,4 +1,5 @@
 import { Callings, type Dressed } from './callings';
+import { Dyes } from './dyes';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureGround } from './figure-ground';
 import { FigureMesh } from './figure-mesh';
@@ -32,21 +33,26 @@ export class FigureStage {
     this.crowd = new FigureCrowd(gl, this.made, this.poses, this.worn.map(w => w.look));
     this.ground = new FigureGround(gl);
   }
-  // One of a crowd: of each calling by turns, in a coat, with a skin and a face of their own, and some in cloaks.
+  // One of a crowd: of each calling by turns, in a coat of cloth that people can dye, with a skin and a face of their
+  // own; some in cloaks, one in six in a colour that few can pay for.
   private static look(n: number): Dressed {
-    const part = (by: number): number => (n * by) % 1, mix = (a: V, b: V, t: number): V =>
-      [0, 1, 2].map(i => a[i]! + (b[i]! - a[i]!) * t) as unknown as V;
-    const dyed = (from: number): V => [0, 2.1, 4.2].map(o => 90 + 30
-      * Math.cos(part(from) * 6.283 + o)) as unknown as V;
-    const skin = mix([218, 174, 140], [98, 64, 46], part(0.377) ** 1.4), cloth = dyed(0.618);
-    const hair = mix([44, 32, 28], [172, 128, 74], part(0.731) ** 2),
-      own = (by: number): number => part(by) * 1.6 - 0.8;
     const all = Object.keys(Callings.drawn), calling = all[n % all.length]!, { wears } = Callings.drawn[calling]!;
+    const skin = Space.between([218, 174, 140], [98, 64, 46], this.part(n, 0.377) ** 1.4),
+      hair = Space.between([44, 32, 28], [172, 128, 74], this.part(n, 0.731) ** 2);
     const { look, stance } = Callings.dressed(calling, { ...wears, ...n % 5 < 2 && { cloak: 'cloak' } },
-      { skin, hair, cloth,
-      lip: mix(skin, [150, 70, 62], 0.35), hat: mix(cloth, [30, 30, 40], 0.3), cloak: dyed(0.271) });
-    return { stance, look: { ...look, face: { brow: own(0.271), slope: own(0.413), jaw: own(0.539), nose: own(0.677),
-      chin: own(0.829), eyes: own(0.311), cheeks: own(0.919), ears: n % 9 ? 0 : 1 } } };
+      { skin, hair, lip: Space.between(skin, [150, 70, 62], 0.35), cloth: this.dyed(n, 0.618),
+      hood: this.dyed(n, 0.445),
+        hose: this.dyed(n, 0.713), trim: this.dyed(n, 0.329), cloak: this.dyed(n, 0.271) });
+    const face = Object.fromEntries(([['brow', 0.271], ['slope', 0.413], ['jaw', 0.539], ['nose', 0.677],
+      ['chin', 0.829],
+      ['eyes', 0.311], ['cheeks', 0.919]] as const).map(([name, by]) => [name, this.part(n, by) * 1.6 - 0.8]));
+    return { stance, look: { ...look, face: { ...face, ears: n % 9 ? 0 : 1 } } };
+  }
+  // A number from 0 to 1 that is each one's own.
+  private static part(n: number, by: number): number { return (n * by) % 1; }
+  private static dyed(n: number, by: number): V {
+    const some = Dyes.some(n % 6 === 3), at = Math.floor(this.part(n, by) * some.length);
+    return Dyes.vat(some[at]!, this.part(n, by * 3.7));
   }
   // Has the one on the page be somebody else, or wear something else.
   dress(dressed: Dressed): void { this.worn[0] = dressed; this.crowd.dress(0, dressed.look); }
@@ -74,7 +80,7 @@ export class FigureStage {
   }
   private sight(look: Spot, unit: number, middle: Spot): Sight {
     const { width, height } = this.canvas, top = look[1] - middle[1] / unit;
-    return { left: look[0] - middle[0] / unit, top, unit, canvas: [width, height],
+    return { left: look[0] - middle[0] / unit, top, unit, time: performance.now() / 1000, canvas: [width, height],
       rows: [top - 2, top + height / unit + 2] };
   }
   // small: the same people again beside them, as large as they are played, so far to the right of the middle.

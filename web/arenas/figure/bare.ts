@@ -71,8 +71,9 @@ export class Bare {
     by.ball(skin, Space.plus(Space.between(hand, end, 0.45), front, 3.6), high, [1.4, 1.5, 2]);
   }
   private leg({ top, knee, ankle, front, toe }: Leg): void {
-    const { by } = this, { skin, linen } = Bare.inks, cloth = (along: number): Ink => along < 0.76 ? linen : skin;
-    by.limb(cloth, [top, knee], front, [[0, 7.7, 8.4], [0.3, 7.5, 8.3, 0.4], [0.7, 6, 6.4, 0.2], [1, 4.9, 5.1]]);
+    const { by } = this, { skin, linen } = Bare.inks;
+    by.limb(along => along < 0.76 ? linen : skin, [top, knee], front,
+      [[0, 7.7, 8.4], [0.3, 7.5, 8.3, 0.4], [0.7, 6, 6.4, 0.2], [1, 4.9, 5.1]]);
     by.limb(skin, [Space.plus(knee, Space.unit(Space.from(ankle, knee)), 3), knee, ankle], front,
       [[0, 4.3, 4.3], [0.2, 4.9, 5.2, 0.5],
       [0.5, 4.8, 4.9, 0.2], [0.64, 5.5, 5.9, -1], [0.8, 4.3, 4.6, -0.7], [1, 3, 3.3]]);

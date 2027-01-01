@@ -1,0 +1,59 @@
+import { Bone } from './bones';
+import { Ink } from './inks';
+import type { Mesh } from './mesh';
+import { Space, type V } from './space';
+import type { Tailor } from './tailor';
+
+// What is held, told at rest as standing upright in the hand that has it; a pose then says which way it stands
+// (Stances).
+export class ArmsMesh {
+  private readonly hand: V;
+  constructor(private readonly by: Mesh, private readonly to: Tailor) {
+    const { hand, end } = to.j.arms[1];
+    this.hand = Space.between(hand, end, 0.55);
+    by.part('staff', () => { this.staff(); });
+    by.part('sword', () => { this.sword(); });
+    by.part('shield', () => { this.shield(); });
+  }
+  private at(up: number): V { return Space.plus(this.hand, Space.up, up); }
+  private ring([up, w, d = w]: readonly [number, number, number?], ink: number, n: number): number[] {
+    return this.by.hoop({ on: this.at(up), r: [0, 1, 0], f: [1, 0, 0], w, d, bones: [Bone.right], ink }, n);
+  }
+  private point(up: number, on: number, ink: number): number {
+    return this.by.corner({ at: this.at(up), on: this.at(on), bones: [Bone.right], ink });
+  }
+  // As tall as they are, held by its middle, with a knot of wood at its head.
+  private staff(): void {
+    const { by, to } = this, rings = ([[-58, 1.1], [52, 1.5], [58, 3.2], [64, 2]] as const).map(r => this.ring(r,
+      Ink.wood, 5));
+    to.limbs(rings);
+    by.shut(rings[3]!);
+  }
+  // A straight blade with two edges, its guard across, and a round end to the hilt.
+  private sword(): void {
+    const { by, to } = this, { steel, gold, leather } = Ink;
+    const blade = [this.ring([4, 2.1, 0.7], steel, 4), this.ring([38, 1.6, 0.5], steel, 4)];
+    to.limbs(blade);
+    by.shut(blade[1]!, this.point(45, 40, steel));
+    const guard = [this.ring([2.8, 5.6, 1], gold, 4), this.ring([4.4, 5.6, 1], gold, 4)],
+      end = this.ring([-5.4, 1.7], gold, 5);
+    to.limbs(guard);
+    by.shut(guard[0]!);
+    by.shut(guard[1]!);
+    by.tube(this.ring([-4, 0.9], leather, 4), this.ring([2.8, 0.9], leather, 4));
+    by.shut(end, this.point(-3.8, -5.4, gold));
+    by.shut(end, this.point(-7, -5.4, gold));
+  }
+  // A round shield on the outer side of the left fore-arm: wood and hide, with iron at its rim and its boss.
+  private shield(): void {
+    const { by, to, to: { j } } = this, { elbow, hand, front, way } = j.arms[0], out = Space.cross(way, front);
+    const on = Space.plus(Space.between(elbow, hand, 0.55), out, 5), { shield, steel, wood } = Ink;
+    const rings = ([[0.4, 16.5, steel], [1.6, 16.5, steel], [2, 14.6, steel], [2, 14.6, shield], [3.6, 4.6, shield],
+      [4, 4.6, steel], [0.4, 16.5, wood]] as const).map(([off, w, ink]) =>
+      by.hoop({ on: Space.plus(on, out, off), r: front, f: way, w, d: w, bones: [Bone.fore], ink }, 12));
+    to.limbs(rings.slice(0, 3));
+    by.tube(rings[3]!, rings[4]!);
+    by.shut(rings[5]!, by.corner({ at: Space.plus(on, out, 7), on, bones: [Bone.fore], ink: steel }));
+    by.shut(rings[6]!);
+  }
+}
