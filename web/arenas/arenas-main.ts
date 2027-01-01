@@ -13,7 +13,8 @@ class ArenasMain {
     if (parent === window) { location.href = '../mono.html'; } else { parent.postMessage({ kyrie: 'arenas-away' }, '*'); }
   }
   // Whoever draws an arena before the plain floor does: the next is tried where one cannot (web/effects).
-  private static painters(): (() => ArenaPainter)[] { return [() => new HallPainter()]; }
+  private static painters(): (() => ArenaPainter)[] { return [ArenasMain.hall]; }
+  private static hall(this: void): ArenaPainter { return new HallPainter(); }
   // What a pressed thing comes to. Here each way is only gone through; a life would be told of it first (OR-14184).
   private static page?: ArenaPage;
   private static does(this: void, act: Act): void { 

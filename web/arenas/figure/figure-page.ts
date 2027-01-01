@@ -200,12 +200,13 @@ export class FigurePage {
       at: [gone[0] + (n % across - (across - 1) / 2) * step[0],
       gone[1] + (Math.floor(n / across) - (rows - 1) / 2) * step[1]] })) };
   }
+  // What is somebody's own of anything, from 0 to 1, by their number.
+  private static own(this: void, n: number, by: number): number { return n * by % 1; }
   // A crowd over the whole page, each in a coat of their own, facing their own way and at their own moment.
   private all(wide: number, tall: number): { look: Spot; unit: number; people: Somebody[] } {
     const { many, gone, part, stage } = this, across = Math.ceil(Math.sqrt(many * wide / tall)),
       down = Math.ceil(many / across);
-    const unit = Math.min(wide / across, tall / down) * this.near,
-      own = (n: number, by: number): number => (n * by) % 1;
+    const unit = Math.min(wide / across, tall / down) * this.near, { own } = FigurePage;
     return { look: [gone[0], gone[1] - 0.5], unit, people: Array.from({ length: many }, (_, n): Somebody => {
       const look = FigurePage.looks(n), move = Moves.all[n % 7 === 0 ? 0 : n % 3 === 0 ? 1 : 2]!;
       return { facing: own(n, 0.618) * 2 * Math.PI, pose: stage.pose(move,

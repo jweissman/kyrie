@@ -69,6 +69,8 @@ export class ArenaView {
     this.lens.glide(play.walk.at, this.near, once ? 1 : ArenaView.coming);
     this.wake();
   }
+  // How evenly it is drawn told of, or no longer.
+  measured(): void { this.frames.turned(); this.wake(); }
   // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters).
   turned(): void {
     if (this.painters.turned() && this.shown) { void this.set(this.shown.standing.play); }
