@@ -1623,6 +1623,7 @@
     "test/small/arena-named.test.ts": 1,
     "test/small/arena-walk.test.ts": 12,
     "test/small/cold-play-counts.test.ts": 17,
-    "test/small/bought-to-wear.test.ts": 158
+    "test/small/bought-to-wear.test.ts": 158,
+    "test/small/bought-for-whom.test.ts": 108
   }
 }

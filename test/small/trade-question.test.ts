@@ -23,8 +23,8 @@ class Counter {
     const plate = Counter.buy('Plate mail', 100, { disabled: 'It costs 100 coin, and you have 12.' });
     delete plate.command;
     const spear = Counter.buy('A spear', 3, { command: undefined, children: [
-      { id: 's:wenna', label: 'for Wenna · better than your club', tone: 'person', command: 'buy_item(spear,wenna)',
-        versus: 'better than your club' },
+      { id: 's:wenna', label: 'for Wenna · better than her club', tone: 'person', command: 'buy_item(spear,wenna)',
+        versus: 'better than her club' },
       { id: 's:bran', label: 'for Bran', tone: 'person', command: 'buy_item(spear,bran)' }] });
     const rest = Array.from({ length: spikes }, (_, i) => Counter.buy(`A spike ${i + 1}`, 1));
     const wares: Ware[] = [{ name: 'torch', price: 1, stock: 8, kind: 'torch', buy: torch },
@@ -100,8 +100,8 @@ describe('trade\'s question', () => {
     // words, its comparison a field.
     expect(at('A spear…')).toMatchObject({ command: 'focus:ask:trade:spear', priced: { coin: 3, left: 2 } });
     const whom = TradeQuestion.rows(Counter.trading(), { page: 0, who: 'Levan', purse: 12, whom: 'spear' }).rows;
-    expect(whom).toMatchObject([{ label: 'A spear for Wenna · better than your club', command: 'buy_item(spear,wenna)',
-      priced: { coin: 3, left: 2, versus: 'better than your club' } }, { label: 'A spear for Bran', priced: { coin: 3, left: 2 } }]);
+    expect(whom).toMatchObject([{ label: 'A spear for Wenna', command: 'buy_item(spear,wenna)',
+      priced: { coin: 3, left: 2, versus: 'better than her club' } }, { label: 'A spear for Bran', priced: { coin: 3, left: 2 } }]);
     // What nothing buys is shut, its price and none left said as fields.
     expect(at('Lamp oil')).toMatchObject({ id: 'trade:ware:oil', disabled: 'Not to be bought today',
       priced: { coin: 1, left: 0 } });

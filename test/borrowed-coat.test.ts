@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { TinyCrypt } from './support/tiny-crypt';
 import type { Tiny } from './support/tiny';
-import { Atlas } from './support/atlas';
+import { QuestionAsked } from '../src/frame/question-asked';
 import { Typography } from '../src/presentation/typography';
 
 // What somebody hired wants against what the company came down for (OR-14041, DR-656; data/situations/borrowed-coat,
@@ -26,7 +26,7 @@ class Coat {
   static told(t: Tiny): string { return (t.leaf.exchange?.lines ?? []).map(l => l.text).join(' '); }
   // What the page tells of the place, held for no look, and its rows.
   static page(t: Tiny): { told: string; rows: string[] } {
-    const place = Atlas.question(t).place!;
+    const place = QuestionAsked.drawn(t.session, { screen: t.screen, leaf: t.leaf }).question.place!;
     return { told: t.leaf.glanced!.situation.map(l => Typography.curl(l)).join(' '),
       rows: place.rows.map(r => r.label.split(' · ')[0]!) };
   }
