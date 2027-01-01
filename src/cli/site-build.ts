@@ -179,6 +179,7 @@ export class SiteBuild {
     await this.arenas(out);
     await this.hall(out);
     await this.pack(out);
+    await this.dive(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
@@ -230,6 +231,17 @@ export class SiteBuild {
       outdir: to, naming: 'pack-rules.js', minify: true, plugins: SiteBuild.engines, define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Pack build failed'); }
     for (const file of ['index.html', 'pack.css']) { await cp(join(from, file), join(to, file)); }
+  }
+  // And the dive of four people (web/arenas/dive, OR-14300): a page, and the rules in a worker of their own.
+  static async dive(out: string) {
+    const from = join(this.root, 'web/arenas/dive'), to = join(out, 'arenas/dive');
+    BattleRoll.whole();
+    const page = await Bun.build({ entrypoints: [join(from, 'dive-main.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'dive.js', minify: true, define: { 'process.env.NODE_ENV': '"production"' } });
+    const rules = await Bun.build({ entrypoints: [join(from, 'dive-worker.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'dive-rules.js', minify: true, plugins: SiteBuild.engines, define: SiteBuild.ruled() });
+    if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Dive build failed'); }
+    for (const file of ['index.html', 'dive.css']) { await cp(join(from, file), join(to, file)); }
   }
   // What a worker of the rules alone is built with.
   private static ruled(): Record<string, string> {

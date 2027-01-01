@@ -1,0 +1,16 @@
+/* The dive (OR-14300): the Spectrum's box of words over the arena, which is seen to go on behind it. */
+.dive-words { position: fixed; inset: 0; pointer-events: none; }
+.dive-words .zx-app { background: none; }
+.dive-words .zx { background: none; }
+.dive-words .zx-box { pointer-events: auto; }
+.arenas .dive-words .zx-row { min-height: 0; color: inherit; background: var(--zx-paper); font: inherit; line-height: 1.25; padding-inline: calc(1ch + 0.5px); }
+.arenas .dive-words .zx-row.lit, .arenas .dive-words .zx-row:focus-visible { background: var(--zx-ink); color: var(--zx-paper);
+  outline: none; }
+/* Four lines of what was done, whose room is kept, so that nothing under them moves as they come. */
+.dive-lines { height: 10em; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.dive-lines[data-asked] { height: auto; display: block; }
+.dive-lines .zx-line { margin: 0 0 .5em; color: var(--zx-dim); }
+.dive-lines:not([data-asked]) .zx-line:last-child, .dive-lines[data-asked] .zx-line { color: var(--zx-ink); }
+.dive-name { position: absolute; left: 0; top: 0; font: 400 16px/1 'Unscii', monospace; color: #D7D7D7; background: #000;
+  padding: 1px 3px; pointer-events: none; -webkit-font-smoothing: none; }
+.arenas #dive-away { left: max(16px, env(safe-area-inset-left)); right: auto; }

@@ -271,6 +271,7 @@
     "test/discovery-scale.test.ts": 1815,
     "test/disputation.test.ts": 74685,
     "test/disrupt-undead.test.ts": 4094,
+    "test/dive-run.test.ts": 5260,
     "test/divine-favor.test.ts": 1304,
     "test/domain-model.test.ts": 2325,
     "test/door-browser.test.ts": 336,
