@@ -2208,7 +2208,7 @@ Feature: Incremental computation
       may give what is wanted; and where it finds no way, it says what stopped it. Acceptance: on the pages of ninety led lives no difference that
       is worse, and the led lives as good; AimLeading.step's cases are gone and nothing stands in their place; a turn is no slower; three
       stories never seen before are led to their ends with no change to it; and the share of all commits that touch the aim's files is
-      halved four weeks after
+      down by a third four weeks after, where the count says some four in ten could go
     Status: open (31 Dec)
     When: M22-beta for the sorting and the two side by side; the handing over case by case after
 
