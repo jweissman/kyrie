@@ -396,6 +396,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The trader's old cat came home without its bell** (OR-14078), and beside a foe beyond the company the page leads to nothing that
   fails into that fight (OR-14122): it leads home, to ask for more hands.
 - **Ruled on:** a crystal at each point of the great hall's star, to choose a class by (DR-691).
+- **A hex touched on the map stays under the hand** (OR-14088), so that a second touch sets out for it; beside the card it had slid away.
+- **Ruled on:** the hall is one engine, with fires, shadows and water as its layers, and the moon court's floor a pool (DR-692).
 
 ## Next to land
 
