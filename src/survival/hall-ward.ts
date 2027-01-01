@@ -2,7 +2,6 @@ import { Charms, type Cast } from '../rules/charms';
 import { HallClock } from './hall-clock';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
-import { HallCrowd } from './hall-crowd';
 import type { Body } from './hall-types';
 
 // A ward in the slot of reactions, as Shield is (DR-727): at a blow that would have landed a pane stands up on the side
@@ -19,11 +18,12 @@ export class HallWard implements Stands {
   // rests where it has let go of what it took; closes: how much further to either side it covers for each.
   private static readonly is = { stands: 1.6, rests: 5, covers: 1.35, fed: 0.3, most: 6, soon: 2,
     closes: 0.15 } as const;
-  // Of what it lets go: how far, in squares; how many squares it throws whoever it meets; and how many blows it is at
-  // the least, and how many of them are the whole of one on each.
-  // Of a blow that goes back: how near to whoever struck it it still falls on others, and how far they are thrown.
-  private static readonly back = { near: 1.2, far: 1.8 } as const;
-  private static readonly out = { far: 3.4, back: 3, least: 3, whole: 6 } as const;
+  // Of what it lets go: how far, in squares; how many squares past its edge it throws whoever it meets; how many blows
+  // it is at the least, and how many of them are the whole of one on each; and how many fill it, and it goes at once.
+  private static readonly out = { far: 4, back: 2, least: 3, whole: 6, full: 10 } as const;
+  // Of a blow that goes back: how near to whoever struck it it still falls on others; and how far those are thrown, and
+  // whoever struck.
+  private static readonly back = { near: 1.2, far: 1.8, own: 3.6 } as const;
   // Which way each pane is from whoever plays, in turns of a circle; and until when they stand.
   private panes: number[] = [];
   pace = 1;
@@ -94,11 +94,11 @@ export class HallWard implements Stands {
     if (!this.worst || by.fighter.maxHp > this.worst.fighter.maxHp) { this.worst = by; }
     if (path !== 'returns') { return; }
     this.until = Math.min(this.from + most * HallClock.ticks, this.until + Math.round(fed * HallClock.ticks));
+    if (this.cast.again && this.took.reduce((a, b) => a + b, 0) >= HallWard.out.full) { this.until = tick + 1; }
     around.say({ kind: 'returns', who: by.fighter.id, from: at, to: by.at });
-    const { near, far } = HallWard.back;
+    const { near, far, own } = HallWard.back;
     for (const foe of around.foes().filter(f => f === by || HallSpace.far(f.at, by.at) < near)) {
-      around.gives(by, foe, { when: `back:${tick}:${by.fighter.id}`, force, from: at });
-      HallCrowd.flings(foe, HallSpace.way(at, foe.at), far);
+      around.gives(by, foe, { when: `back:${tick}:${by.fighter.id}`, force, from: at, back: foe === by ? own : far });
     }
   }
   // All that it took goes out again at once, all round, on whoever is near; whether it did, after which it is not so
@@ -110,9 +110,10 @@ export class HallWard implements Stands {
     if (!this.cast.again || !worst || blows < least) { return false; }
     around.say({ kind: 'gives', at, far, blows });
     for (const foe of around.foes()) {
-      if (HallSpace.far(at, foe.at) - foe.round > far || !ground.clear(at, foe.at)) { continue; }
-      around.gives(worst, foe, { when: `out:${tick}`, force: Math.min(1, blows / whole), from: at });
-      HallCrowd.flings(foe, HallSpace.way(at, foe.at), back);
+      const off = HallSpace.far(at, foe.at);
+      if (off - foe.round > far || !ground.clear(at, foe.at)) { continue; }
+      around.gives(worst, foe, { when: `out:${tick}`, force: Math.min(1, blows / whole), from: at,
+        back: Math.max(0, far - off) + back });
     }
     return true;
   }

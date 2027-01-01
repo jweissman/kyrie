@@ -38,11 +38,12 @@ export class HallSelves {
     this.struck.clear();
     for (const one of this.shares) { one.since += ms; }
     this.shares = this.shares.filter(s => s.since < HallSelves.shared);
-    this.all = likenesses.map(({ id, as, at }) => {
+    this.all = likenesses.map(({ id, as, at, faces }) => {
       const was = had.get(id) ?? { id, as, at, facing: Math.PI / 2, gone: 0, pace: 0, since: 0 };
       const near = 1 - Math.exp(-ms / 60), dx = (at[0] - was.at[0]) * near, dy = (at[1] - was.at[1]) * near;
       const went = Math.hypot(dx, dy), pace = went > 0.003 ? 1 : 0;
-      return { ...was, at: [was.at[0] + dx, was.at[1] + dy], facing: pace ? Math.atan2(dy, dx) : was.facing, pace,
+      return { ...was, at: [was.at[0] + dx, was.at[1] + dy], facing: faces ?? (pace ? Math.atan2(dy, dx) : was.facing),
+        pace,
         gone: was.gone + went / ArenaGait.of(pace).whole, since: was.since + ms };
     });
   }

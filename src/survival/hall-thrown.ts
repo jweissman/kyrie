@@ -81,6 +81,8 @@ export class HallThrown {
   }
   on(tick: number): void {
     for (const flight of [...this.all]) {
+      // By a wound, or as they burn, and by no blow.
+      if (!HallRules.up(flight.body.fighter)) { flight.dead = true; }
       if (flight.until === undefined) { this.goes(flight, tick); } else if (tick >= flight.until) {
         this.ends(flight);
         this.fight.say({ kind: 'rises', who: flight.body.fighter.id });
