@@ -43,6 +43,13 @@ export class Deeds {
     return [{ ahead: 12 * given + one.ahead * (1 - given), up: 0, wide: 2 },
       { ahead: -10 * given + other.ahead * (1 - given), up: 0, wide: 3 }];
   }
+  // Struck: the chest gone back and turned from it, the head down, the left arm come up before them, and a foot behind.
+  static hurt(stance: Stance): Float32Array {
+    const pose = Stances.of(stance, 'stand', Moves.of('stand', 0)), [left, right] = pose.arms;
+    return Bones.of({ ...pose, down: 8, lean: -0.42, twist: 0.5, nod: 0.42, look: -0.35,
+      arms: [{ ...left, to: [-6, 20, 78], by: 0.85 }, { ...right, out: 0.5, by: 0.5 }],
+      feet: [{ ahead: 9, up: 0, wide: 2 }, { ahead: -15, up: 0, wide: 4 }] });
+  }
   // The body as it stands, gone over backward about its heels, and its back come to lie on the floor.
   private static falls(stance: Stance, part: number): Float32Array {
     const pose = Stances.of(stance, 'stand', Moves.of('stand', 0));

@@ -22,7 +22,28 @@ export class PeopleMesh {
     by.part('axe', () => { this.axe(); });
     by.part('hammer', () => { this.hammer(); });
     by.part('spear', () => { this.spear(); });
+    by.part('halves', () => { this.halves(); });
+    by.part('patches', () => { this.patches(); });
   }
+  // Faces of a coat again, a little out from it, in another colour.
+  private sewn(faces: readonly (readonly [number, number, number])[], ink: number): void {
+    const { by } = this, own = new Map([...new Set(faces.flat())].map((n): [number, number] => {
+      const { at, on, ...corner } = by.told(n), out = Space.unit([at[0] - on[0], at[1] - on[1], 0]);
+      return [n, by.corner({ ...corner, at: Space.plus(at, out, 0.45), on, ink })];
+    }));
+    for (const [a, b, c] of faces) { by.face(own.get(a)!, own.get(b)!, own.get(c)!); }
+  }
+  // A livery: the left side of a coat in one colour, and the right in another.
+  private halves(): void {
+    const { by } = this, all = ['jerkin', 'jerkin.under'].flatMap(part => by.faced(part));
+    this.sewn(all.filter(face => face.every(n => by.told(n).at[1] > -0.5)), Ink.trim);
+  }
+  // A coat that has been mended with whatever there was.
+  private patches(): void {
+    const all = this.by.faced('jerkin');
+    for (const [from, ink] of PeopleMesh.mends) { this.by.apart(); this.sewn(all.slice(from, from + 2), ink); }
+  }
+  private static readonly mends = [[2, Ink.trim], [10, Ink.hood], [22, Ink.cloak], [28, Ink.trim]] as const;
   // The right half of each row of a beard, from the middle out.
   private static readonly short: readonly Row[] = [
     [[0, 11.1, -6.6], [3.4, 9.7, -6], [6.5, 6.4, -3], [7.9, 0.6, -0.6]],

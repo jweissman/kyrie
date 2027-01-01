@@ -67,6 +67,15 @@ export class Poses {
     const first = this.kept(name, many, bones, many - 1);
     return [first + i, first + i + 1, at - i];
   }
+  // Whoever is hurt: whatever they were at, they go so far from that to how they hold themselves then, quickly, and
+  // come slowly back. hurt: how far through it they are; shrinks: by what part of it they are as far gone as they will
+  // be.
+  private static readonly shrinks = 0.22;
+  hurt(name: string, now: Between, hurt: number, bones: () => Float32Array): Between {
+    if (hurt <= 0 || hurt >= 1) { return now; }
+    const { shrinks } = Poses, u = hurt < shrinks ? hurt / shrinks : (1 - hurt) / (1 - shrinks);
+    return [now[now[2] < 0.5 ? 0 : 1], this.round(name, [1, 0], bones)[0], u * u * (3 - 2 * u)];
+  }
   // The rows that were reckoned since this was last asked: where they begin, and how many.
   fresh(): readonly [from: number, many: number] {
     const from = this.told;
