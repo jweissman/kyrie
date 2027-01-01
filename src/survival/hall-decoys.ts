@@ -8,9 +8,10 @@ import type { Body, Likeness, Place } from './hall-types';
 export class HallDecoys implements Stands {
   readonly ability = 'fork';
   // How many seconds from one pair to the next, and how long each lasts; how far they go in a second, and for how long
-  // one that has somebody at it stands; from how far off they draw anybody; and for how many they go out.
+  // one that has somebody at it stands; from how far off they draw anybody; and for how many they go out. clear:
+  // for how long nobody catches one, as it gets away.
   private static readonly is = { every: 8, lasts: 3.5, pace: 6.5, struck: 0.6, near: 7, least: 3, reach: 0.9,
-    most: 5 } as const;
+    most: 5, clear: 0.7 } as const;
   all: (Likeness & { way: Place; until: number; met?: number })[] = [];
   private ready = 0;
   private many = 0;
@@ -48,7 +49,8 @@ export class HallDecoys implements Stands {
   // Whoever is nearer to one of them than to whoever plays goes after it. One that stands to a blow, or to throw, is
   // not moved from it.
   leads(all: readonly Body[], tick: number): void {
-    const { player: { at } } = this.around, { near, reach, struck } = HallDecoys.is, led = new Set<Body>();
+    const { near, reach, struck, lasts, clear } = HallDecoys.is, { player: { at } } = this.around;
+    const led = new Set<Body>();
     for (const foe of this.all.length ? all : []) {
       const one = this.all.reduce((a, b) => HallSpace.far(a.at, foe.at) <= HallSpace.far(b.at, foe.at) ? a : b);
       const far = HallSpace.far(one.at, foe.at);
@@ -56,7 +58,9 @@ export class HallDecoys implements Stands {
       if (foe.kind === 'wolf' || foe.to === 'stays' || far > near || far > HallSpace.far(at, foe.at) + 1) { continue; }
       foe.to = one.at;
       led.add(foe);
-      if (far < reach + foe.round) { one.met ??= tick + struck * HallClock.ticks; }
+      if (far < reach + foe.round && one.until - tick < (lasts - clear) * HallClock.ticks) {
+        one.met ??= tick + struck * HallClock.ticks;
+      }
     }
     for (const foe of this.led) { if (!led.has(foe) && foe.to !== 'stays') { foe.to = undefined; } }
     this.led = led;
