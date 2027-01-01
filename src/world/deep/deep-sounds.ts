@@ -69,14 +69,18 @@ export class DeepSounds {
   private static worst(band: Band): 'leader' | 'elite' | undefined {
     return band.elite ? band.person ? 'leader' : 'elite' : undefined;
   }
+  // People who keep their ground go on feet: robbers in their camp had been something moving.
+  private static moves({ moves, person }: Band): string | undefined {
+    return moves ?? (person ? 'snd_feet' : undefined);
+  }
   // The band heard, or its sign seen, from each of the places beside its room; drawn: it can be drawn out though it
   // only keeps its ground (a work's dwellers: RegionDwellers).
   // One with a sound of its own (`heard`) is known by that.
   static beside(band: Band, next: string[], drawn = false): string[] {
     const { id, room, temperament, elite } = band, kindly = `${temperament}:${band.kind ?? ''}`;
     const waits = !elite && temperament === 'ambush', falls = !!elite || temperament === 'savage';
-    const sound = waits ? undefined
-      : BandSounds.closer(this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)], band.moves);
+    const sound = waits ? undefined : BandSounds.closer(
+      this.sounds[this.worst(band) ?? (this.sounds[kindly] ? kindly : temperament)], this.moves(band));
     const told = !waits && !!(band.heard ?? sound), { sign, seen } = this.ambush;
     return [...band.water ? this.kyr('water', { id }) : [],
       ...told && !band.water && (falls || drawn) ? this.kyr('drawn', { id }) : [],

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { CanonVocabulary } from '../../src/canon/canon-vocabulary';
+import { DeepSounds } from '../../src/world/deep/deep-sounds';
 import { RegionDwellers } from '../../src/world/region-dwellers';
 import { WrittenKyr } from '../../src/world/written-kyr';
 
@@ -20,6 +21,10 @@ describe('a makers\' work\'s dwellers', () => {
     expect(lines).toContain('Assert drawable(wyvern).');
     expect(lines).toContain('Initially Assert gives(wyvern, snd_wings).');
     expect(lines).not.toContain(' at foot ');
+  });
+  it('are heard on their feet where they are people', () => {
+    expect(DeepSounds.beside({ id: 'robbers', room: 'camp', temperament: 'territorial', person: true }, ['road'], true)
+      .join('\n')).toContain('Initially Assert gives(robbers, snd_feet).');
   });
   it('show a sign anyone sees where they lie in wait, and are not drawn out', () => {
     const lines = told('ambush');
