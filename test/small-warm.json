@@ -1626,6 +1626,8 @@
     "test/small/cold-play-counts.test.ts": 17,
     "test/small/bought-to-wear.test.ts": 158,
     "test/small/spell-range.test.ts": 4,
-    "test/small/review-delta.test.ts": 46
+    "test/small/review-delta.test.ts": 46,
+    "test/small/fight-opens-on-what-was-learnt.test.ts": 137,
+    "test/small/rope-is-no-stealth.test.ts": 244
   }
 }

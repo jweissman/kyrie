@@ -1,6 +1,10 @@
 import sys,json
 # show.py <out.jsonl> [full]: the turns so far (a path, since a sandbox may refuse a redirect); stdin without one.
 args=sys.argv[1:]
+# What is done as a matter of course, kept from the list unless it is asked for: the page has these behind a row, and a
+# rotted pack's fourteen "Put in …" had stood among forty-five rows (OR-14178).
+def routine(a):
+  return a["id"].startswith(("travel:","put_item","prepare_spell","wait","haggle_item","gather(","pet(","light_item")) or "/0:Put in" in a["id"]
 path=next((a for a in args if a.endswith(".jsonl")),None)
 full="full" in args
 for l in (open(path) if path else sys.stdin):
@@ -17,6 +21,6 @@ for l in (open(path) if path else sys.stdin):
   for a in o.get("primary",[]): print("  P",a["id"],"|",a["label"],a.get("aspects"),a.get("marks") or "", a.get("minutes",""))
   rest=o.get("rest",[])
   for a in rest:
-    if not full and (a["id"].startswith(("travel:","put_item","prepare_spell","wait","haggle_item","gather(","pet(","light_item"))): continue
+    if not full and (routine(a)): continue
     print("  R",a["id"],"|",a["label"],a.get("aspects") or "",a.get("marks") or "",a.get("minutes",""))
-  if not full: print("  (+%d hidden routine rests)"%sum(1 for a in rest if a["id"].startswith(("travel:","put_item","prepare_spell","wait","haggle_item","gather(","pet(","light_item"))))
+  if not full: print("  (+%d hidden routine rests)"%sum(1 for a in rest if routine(a)))
