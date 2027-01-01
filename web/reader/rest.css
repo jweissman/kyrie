@@ -259,7 +259,9 @@
 @media (max-width: 899px), (orientation: portrait) {
   .shell.scene-full .world-page.scale-board .focus { width: calc(var(--menu-rows) + 2 * var(--card-pad));
     margin-left: calc(var(--safe-l) - var(--card-pad)); margin-right: calc(var(--safe-r) - var(--card-pad)); }
-  .shell.scene-full .world-page.scale-board .board-surface .field-tools { top: 150px; bottom: auto; left: auto;
+  .shell.scene-full .world-page.scale-board .board-surface .field-tools { bottom: auto; left: auto;
+    /* Under the round mark of the way back, which stands at the safe zone's head: that is a tenth of the window. */
+    top: max(150px, calc(var(--safe-y) + 66px));
     right: var(--safe-x, 16px); transform: none; }
   /* The map's name and its line keep clear of those controls: the frame reserves their column (nothing floats over
      text, the owner's; at 390 wide "The landing at Porthalen" had run under Nearer and Further). */
