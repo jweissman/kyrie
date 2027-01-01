@@ -56,10 +56,11 @@ ${shown}`;
 export const lights = 4;
 
 // Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
-// under it. turned, self: a fire, which way it is, how strong, and which of the colours of light (glows) it has. stood:
-// where on them this is, from their breast, in squares.
+// under it; and how much of the light that water throws they have. turned, self: a fire, which way it is, how strong,
+// and which of the colours of light (glows) it has. stood: where on them this is, from their breast, in squares; and
+// how far the net has gone by as they walk. how: seconds.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
-uniform sampler2D shown; uniform vec4 glows[${lights}];
+uniform sampler2D shown, net; uniform vec4 glows[${lights}], how;
 vec3 warmed(vec3 c, float a, vec4 fire) {
   vec3 glow = glows[0].rgb;
   for (int i = 1; i < ${lights}; i++) {
@@ -72,6 +73,11 @@ void main() {
   vec4 c = texture2D(shown, at);
   c.rgb = mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x);
   c.rgb = warmed(warmed(c.rgb, c.a, turned), c.a, self);
+  if (form.w > 0.0) {
+    vec2 p = vec2(stood.x + stood.z, stood.y); float t = how.x;
+    c.rgb *= 1.0 + 3.2 * form.w * min(texture2D(net, p * 0.21 + t * vec2(0.008, 0.011), 1.0).r,
+      texture2D(net, p * 0.15 + 0.37 + t * vec2(-0.006, 0.008), 1.0).r);
+  }
   gl_FragColor = c * (at.y > form.y ? form.z : 1.0);
 }`;
 

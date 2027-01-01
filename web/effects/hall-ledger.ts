@@ -17,7 +17,7 @@ export class HallLedger {
     floor: { is: 'the floor’s tiles' },
     sky: { is: 'light laid on the floor' },
     people: { is: 'people and their shadows' },
-    net: { is: 'light on the water’s bed', gives: 0 },
+    net: { is: 'the net of light', gives: 0 },
     water: { is: 'water' },
     marks: { is: 'rings and blows' },
     things: { is: 'all that stands' },
