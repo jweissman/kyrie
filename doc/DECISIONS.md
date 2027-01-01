@@ -6304,3 +6304,19 @@ What it costs: a push's check is as long as its longest job, and that may now be
 about a minute (DR-521), so this is the lead's call, reported, and taken back by deleting the job.
 
 Source: the landings of 31 December 2026 (OR-14222). Amends: DR-521. Adds to: DR-412.
+
+### DR-707 · A search for an aim may know only what the company has been told of it · 2027-01-01 · active
+An automated company that looks for a way to an aim may use the giver's warning only where it was said aloud, and only at a place that the aim
+itself names. Its reason for going there must have stood on a page it has read. A search that knows more finds ways that no player could look
+for, and its number then says the world is fairer than it is.
+
+And a giver warns a company of two or more as they warn one who comes alone: what is too strong for the company is said before they set out.
+
+Source: the led lives of 31 December 2026 and 1 January 2027, the lead. Adds to: DR-016.
+
+### DR-708 · A landing leaves the next one two seconds of the quick specs' time · 2027-01-01 · active
+At each landing the ceiling on the small specs' whole time came down to the sum itself, so what one landing saved was gone at once, and a mend
+that brought a spec of its own stood over it. A landing now lowers the ceiling to the sum and two seconds more, and never raises it: what is
+held already is held.
+
+Source: batch 81 and the batch after it (OR-14223), the lead. Adds to: DR-412.
