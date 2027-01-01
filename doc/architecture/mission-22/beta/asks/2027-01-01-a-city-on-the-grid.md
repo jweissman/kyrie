@@ -53,3 +53,9 @@ And of two films of one townsperson, walking and at work (a jar, a cart, two peo
 > The short films of people look "alright" -- hamster wheel for kids is fun but visually broken/jerky; there's some geometry problems with held objects but we can work through that over time. The walking definitely looks stronger in any case
 
 Taken up under DR-720 and DR-721: the wheel is shown only on its crane, and hands meet what they hold.
+
+And of the first rough harbour quay, with a ship, a crane, a balance and galleries:
+
+> Ulgh the ship geometry is too much of a mess to process that image. And layering looks a bit chaotic now somehow (I feel like I'm seeing objects that "should" be behind others in front?) But yes the ship needs a lot more thinkings, it's very gross-looking and chaotic right now
+
+Ruled on in DR-724.

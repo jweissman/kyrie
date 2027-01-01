@@ -6604,3 +6604,18 @@ Trade-off: a building costs as many plans as it has floors, so there are fewer o
 
 [The design](design/2027-01-01-a-harbour-and-a-palace-at-work.md). [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md).
 Adds to: DR-715, DR-718, DR-722. Rows: OR-14331.
+
+### DR-724 · A place can be read at a glance before anything is added to it · 2027-01-01 · active
+The owner, 1 January, of the first quay: "too much of a mess to process that image"; "I feel like I'm seeing objects that 'should' be behind others
+in front". It had been filled with work, and the filling hid it. The lead's calls, which can be taken back:
+
+- **Calm first.** Floors with clean edges, each of one plain stuff and lightness, in one light. Then things, a few, grouped by their work, with
+  room about them. More is added only while it can still be read.
+- **In front is in front.** What is drawn over what is proved with plain boxes at known heights, for every kind of drawing against every other.
+- **Nothing thin or tall stands between the eye and a floor one walks on:** no rigging, no arm of a crane, no mast.
+- **A large thing is made alone before it is put in a place,** as Fireball was: thought out in plan and from the side, few parts, one clear outline,
+  shown by itself. The ship is out of the quay until then.
+
+Trade-off: the quay is plainer for a while, and has no ship.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-720, DR-722, DR-723. Rows: OR-14329, OR-14331.
