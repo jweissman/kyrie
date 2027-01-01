@@ -1,4 +1,4 @@
-import type { View } from '../effect-types';
+import type { Point, View } from '../effect-types';
 import { GlCard, type Shaders } from '../gl-card';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
@@ -41,17 +41,19 @@ export class PiecePainter {
   }
   // A ribbon along its line: a strip whose corners are shared, so that it bends and never breaks.
   private ribbon(piece: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
-    const { canvas } = this.card, { none } = PiecePainter, { line = [], form, turned, self, stood = [0, 1, 0] } = piece;
+    const { card: { canvas }, numbers } = this, { line = [] } = piece;
     const across = canvas.width / wide, down = canvas.height / tall, on = { left, top, scale, across, down };
-    const sides = PiecePainter.sides(piece, line.map(PiecePainter.put.bind(undefined, on)), on);
+    const sides = PiecePainter.sides(piece, line.map(PiecePainter.spot.bind(undefined, on)), on);
+    this.fills(piece, far);
     for (let i = 1; i < sides.length; i++) {
       for (const [a, b] of GlCard.six) {
         const [x, y] = sides[i - 1 + b]![a as 0 | 1], along = (i - 1 + b) / (sides.length - 1);
-        this.quads.corner(x, y, [a * 2 - 1, along, ...form, ...turned ?? none, ...self ?? none, ...stood, far]);
+        numbers[0] = a * 2 - 1; numbers[1] = along;
+        this.quads.corner(x, y, numbers);
       }
     }
   }
-  private static put({ left, top, scale, across, down }: On, { at: [x, y], up }: Air): Point {
+  private static spot({ left, top, scale, across, down }: On, { at: [x, y], up }: Air): Point {
     return [(left + x * scale) * across, (top + (y - up) * scale) * down];
   }
   // The two edges of a ribbon at each of its places: to either side of the way from the one before to the one after;
@@ -60,8 +62,8 @@ export class PiecePainter {
     on: On): (readonly [Point, Point])[] {
     const before = turns?.[0], after = turns?.[1];
     return seen.map(([x, y], i) => {
-      const a = seen[i - 1] ?? (before ? this.put(on, before) : seen[0]!);
-      const b = seen[i + 1] ?? (after ? this.put(on, after) : seen[i]!), [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+      const a = seen[i - 1] ?? (before ? this.spot(on, before) : seen[0]!);
+      const b = seen[i + 1] ?? (after ? this.spot(on, after) : seen[i]!), [dx, dy] = [b[0] - a[0], b[1] - a[1]];
       const part = i / (seen.length - 1);
       const half = wides ? wides[0] + (wides[1] - wides[0]) * part : wide * (0.3 + 0.7 * part);
       const long = Math.hypot(dx, dy) || 1, bent = Math.abs((x - a[0]) * (b[1] - y) - (y - a[1]) * (b[0] - x))
@@ -80,11 +82,7 @@ export class PiecePainter {
     const mx = (l + r) / 2, my = (d + u) / 2, half = Math.hypot(r - l, u - d) / 2 * scale;
     const px = x + (mx * c - my * s) * scale, py = y - (mx * s + my * c) * scale;
     if (px + half < 0 || py + half < 0 || px - half > wide || py - half > tall) { return; }
-    PiecePainter.put(numbers, 2, one.form, 4);
-    PiecePainter.put(numbers, 6, one.turned ?? PiecePainter.none, 4);
-    PiecePainter.put(numbers, 10, one.self ?? PiecePainter.none, 4);
-    PiecePainter.put(numbers, 14, one.stood ?? PiecePainter.stood, 3);
-    numbers[17] = far;
+    this.fills(one, far);
     for (const corner of GlCard.six) {
       const a = corner[0], b = corner[1], ax = a ? r : l, ay = b ? u : d;
       // What flies is told in parts of its own box, and everything else in squares.
@@ -92,6 +90,15 @@ export class PiecePainter {
       this.quads.corner((x + (ax * c - ay * s) * scale) / wide * width, (y - (ax * s + ay * c) * scale) / tall * height,
         numbers);
     }
+  }
+  // Those that are alike at every corner of a piece.
+  private fills({ form, turned, self, stood }: Piece, far: number): void {
+    const { numbers } = this, { none } = PiecePainter;
+    PiecePainter.put(numbers, 2, form, 4);
+    PiecePainter.put(numbers, 6, turned ?? none, 4);
+    PiecePainter.put(numbers, 10, self ?? none, 4);
+    PiecePainter.put(numbers, 14, stood ?? PiecePainter.stood, 3);
+    numbers[17] = far;
   }
   private static put(into: number[], from: number, these: readonly number[], many: number): void {
     for (let i = 0; i < many; i++) { into[from + i] = these[i]!; }
