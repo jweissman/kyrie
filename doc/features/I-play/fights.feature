@@ -2512,7 +2512,11 @@ Feature: Fights that cost
     Wanted: "start developing the configuration/buildlet side of things" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
     How: coat, stir, spread and set off first; then cold and a heavy blow, drawing together and one stroke, a guard and its answer.
       Acceptance: each is had from three spells or blows at the least; the record of blows shows one using what the other made; the page of a level says it in a line
-    Status: open (1 Jan)
+    Spec: test/hall-coats.test.ts
+    Test: shows one of them using what the other made, for every pair that there is
+    Status: closed (1 Jan, hall-coats-0101): oil, web and rime lie on a foe, one to four deep (src/rules/coats.ts), laid by substance and set off by
+      the kind of a harm, by no spell's name; any other blow works a coat in, who stands by catches it, and a missile that springs carries it. Oil
+      is had from grease, from jars and from what is spilt; rime from every cold; who was driven together is told of the blow that then falls on them
     When: M22-beta, Game
 
   @OR-14369 @P1 @requirement

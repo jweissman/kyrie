@@ -115,14 +115,15 @@ export class HallFireball implements Stands {
       // One that comes back draws them in to the middle of it.
       if (path === 'returns') {
         const [x, y] = foe.at;
-        around.falls(this.ability, foe, { ...how, from: [2 * x - to[0], 2 * y - to[1]], back: Math.max(0, off - 0.5) });
+        around.falls(this.ability, foe, { ...how, from: [2 * x - to[0], 2 * y - to[1]], back: Math.max(0, off - 0.5),
+          heaps: true });
         continue;
       }
       // Out past the edge of it, from wherever they were, each a little nearer or further.
       const own = back.less + (1 - back.less) * (HallNames.number(foe.fighter.id) * 0.618 % 1);
       around.falls(this.ability, foe, { ...how, from: to, back: (Math.max(0, far - off) + back.past) * own });
     }
-    around.fire(to, far);
+    around.fire(to, far, this.ability);
     this.goesOn(ball, tick);
   }
   // Where it is to spring on it goes off again upon each who was burning already; and where nobody was, it is thrown

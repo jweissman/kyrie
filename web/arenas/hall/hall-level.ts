@@ -43,11 +43,12 @@ export class HallLevel {
     this.warned = true;
     return box;
   }
-  private card({ slot, name, says }: Choice, n: number): HTMLElement {
+  private card({ slot, name, says, works }: Choice, n: number): HTMLElement {
     const card = HallLevel.made('button', 'hall-card'), title = HallLevel.made('b', '', name);
     title.prepend(HallLevel.made('kbd', '', String(n + 1)));
     if (slot) { title.append(HallLevel.made('i', '', slot)); }
     card.append(HallLevel.made('div', 'hall-reel'), title, HallLevel.made('span', '', says));
+    if (works) { card.append(HallLevel.made('em', '', works)); }
     card.addEventListener('click', this.takes.bind(this, n));
     return card;
   }

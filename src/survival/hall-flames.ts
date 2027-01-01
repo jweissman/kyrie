@@ -62,7 +62,7 @@ export class HallFlames implements Stands {
       aim: Math.atan2(to[1], to[0]) };
     for (const from of around.casters()) {
       for (const { way, turned } of this.ways(to)) {
-        around.say({ kind: 'fans', at: from, way, far: this.far, lasts: this.lasts, ...turned && { turned } });
+        around.say({ kind: 'fans', ability: this.ability, at: from, way, far: this.far, lasts: this.lasts, ...turned && { turned } });
       }
     }
   }
@@ -86,7 +86,7 @@ export class HallFlames implements Stands {
     for (const from of this.around.casters()) {
       for (const { way: [x, y] } of this.ways([Math.cos(held.aim), Math.sin(held.aim)])) {
         if (this.sears(held, from, [x, y], gone)) { held.last = tick; }
-        if (marks) { this.around.fire([from[0] + x * far / 2, from[1] + y * far / 2], far / 2); }
+        if (marks) { this.around.fire([from[0] + x * far / 2, from[1] + y * far / 2], far / 2, this.ability); }
       }
     }
   }

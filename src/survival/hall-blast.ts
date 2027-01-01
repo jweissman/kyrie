@@ -1,7 +1,6 @@
 import { Charms, type Cast } from '../rules/charms';
 import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
-import { HallCrowd } from './hall-crowd';
 import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
@@ -21,6 +20,7 @@ export class HallBlast extends HallRested implements Stands {
     cone_of_cold: { far: 7, half: 0.56, every: 9, least: 4, near: 6.3, pace: 24, back: 0, chills: 2 },
     gust_of_wind: { far: 8, half: 0.42, every: 5.5, least: 3, near: 4, pace: 17, back: 8, chills: 0 },
   };
+  private static readonly aside = 0.35;
   private readonly aim: HallAim;
   private readonly way: Way;
   private many = 0;
@@ -66,18 +66,19 @@ export class HallBlast extends HallRested implements Stands {
     for (const foe of around.foes()) {
       if (met.has(foe) || HallSpace.far(from, foe.at) - foe.round > out || !this.in(foe, from, way)) { continue; }
       met.add(foe);
-      around.falls(ability, foe, { when: `${since}:${id}`, force, from });
-      if (chills) { around.chills(foe, chills); }
-      this.throws(foe, from);
+      around.falls(ability, foe, { when: `${since}:${id}`, force, from, ...chills && { deep: chills } });
+      this.throws(foe, from, way);
     }
   }
-  // One that comes back draws them in to whoever let it go.
-  private throws(foe: Body, from: Place): void {
-    const { around, cast: { path }, far, way: { back } } = this, off = HallSpace.far(from, foe.at),
-      [x, y] = HallSpace.way(from, foe.at);
-    if (path === 'returns') { HallCrowd.flings(foe, [-x, -y], Math.max(0, off - 1.4)); } else if (back) {
-      around.throws(foe, [x, y], back * (1 - 0.5 * off / far));
-    }
+  // They are driven together, to where it ends, each keeping a little of how far aside it stood; and one that comes
+  // back draws them in to whoever let it go.
+  private throws(foe: Body, from: Place, [x, y]: Place): void {
+    const { around, ability, cast: { path }, far, way: { back } } = this;
+    const [dx, dy] = [foe.at[0] - from[0], foe.at[1] - from[1]];
+    const aside = (dy * x - dx * y) * HallBlast.aside, out = path === 'returns' ? 1.4 : far;
+    if (path !== 'returns' && !back) { return; }
+    const to: Place = [from[0] + x * out - y * aside, from[1] + y * out + x * aside];
+    around.throws(foe, HallSpace.way(foe.at, to), HallSpace.far(foe.at, to), { by: ability, heaps: true });
   }
   private in({ at, round }: Body, from: Place, [x, y]: Place): boolean {
     const off = HallSpace.far(from, at), aside = Math.atan2(round, off || 1);
