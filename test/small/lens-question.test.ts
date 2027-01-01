@@ -64,8 +64,29 @@ describe('a lens focused beside the rows it keeps', () => {
     const reached = new Set(levels.flatMap(l => l.rows.map(r => r.id)));
     expect(rest.filter(a => !reached.has(a.choice))).toEqual([]);
   });
+  // "Press down the stamp of the…" at the shaft's strong-box gave the page back as it had been, two ways kept and the
+  // turn, with no stamp on it (OR-14236): a list opened is shown, and what is kept stands beside it where it fits.
+  it('shows what a row opens on the page it turns to, as much as there is room for', () => {
+    const stamps = ['hammer', 'pick', 'star']
+      .map((s, n) => ({ ...act('box', n), label: `Press down the stamp of the ${s}` }));
+    const rest = [...stamps, { ...act('box', 3), label: 'Prise it open' }, { ...act('box', 4), label: 'Prod it' },
+      ...[1, 2].map(n => act('ore', n)), act('chain', 1)];
+    for (const n of [0, 1, 2, 3]) {
+      const kept = [1, 2, 3].slice(0, n).map(k => act('way', k));
+      const { levels } = LensQuestion.of(at({ promoted: [], rest, aspects: [], kept } as unknown as Lensed), 'things')!;
+      const opened = (key: string) => Object.values(levels).flatMap(l => l.rows
+        .filter(r => r.id === LensQuestion.unitId('things', key))
+        .map(r => levels[l.to[r.id]!]!.rows.map(x => x.label)))[0]!;
+      expect(opened('thing:box|Press down the stamp of the')).toEqual([...stamps.map(x => x.label), LensQuestion.leave]);
+      expect(opened('thing:box'))
+        .toEqual(['Press down the stamp of the…', 'Prise it open', 'Prod it', LensQuestion.leave]);
+      // Beside a list of two there is room for one row of what is kept, the way out.
+      expect(opened('thing:ore')).toEqual([...n ? [`Do way ${n}`] : [], 'Do ore 1', 'Do ore 2', LensQuestion.leave]);
+    }
+  });
   // Three kept since a lens keeps the way out too (OR-10270, LensKept), a thing focused beside them with Leave it and
-  // More…: the census over s4's mage found five in the pit. The page keeps the room's worth, the way out the last.
+  // More…: the census over s4's mage found five in the pit. The lens keeps the room's worth, the way out the last; the
+  // thing focused is shown in their place (OR-14236).
   it('keeps three, the way out last, no more than the four with Leave it and More…', () => {
     const rest = [...[1, 2, 3].map(n => act('coins', n)), ...[1, 2, 3, 4, 5].map(n => act(`stone${n}`, 1))];
     const kept = [act('match', 1), act('wenna', 1), act('out', 1)];
@@ -73,7 +94,7 @@ describe('a lens focused beside the rows it keeps', () => {
     const levels = Object.values(asked.levels);
     expect(levels.filter(l => l.rows.length > 4).map(l => l.rows.map(r => r.label))).toEqual([]);
     const focused = levels.find(l => l.focused.length && l.page?.at === 0)!;
-    expect(focused.rows.filter(r => /^(match|wenna|out)\//.test(r.id)).map(r => r.id)).toEqual(['match/1', 'out/1']);
+    expect(focused.rows.map(r => r.id)).toEqual(['coins/1', 'coins/2', 'coins/3', LensQuestion.leaveId('things')]);
   });
 });
 const move = (id: string, label = id): Choice => ({ id, label, tone: 'ability', command: id });
