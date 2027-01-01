@@ -4,6 +4,7 @@ import { World, type Change } from 'kyr-lang';
 import { CreatureDeclared } from './creature-declared';
 import { Environment } from './environment';
 import { JoinedLives } from './joined-lives';
+import { CreatureFacts as Was } from './creature-facts-was';
 import { Body } from './creature-sources/body';
 import type { Band, BandSource, BodySource, Scope, Source, Turn } from './creature-sources/source';
 import { Belongings } from './creature-sources/belongings';
@@ -51,7 +52,28 @@ export class CreatureFacts {
     [...s.writes, ...s.corrects ?? [], ...s.world ?? []]))];
   private static readonly revised: ReadonlySet<string> = new Set(this.sources.flatMap(s => s.revised ?? []));
   static project(world: World, actors: CampaignActor[], store: CreatureStore, reread?: Reread): World {
-    const different = this.changes(world, actors, store, reread);
+    const held = globalThis as unknown as { proof?: number[] };
+    if (!held.proof) { process.on('exit', () => console.error('PROOF', JSON.stringify(held.proof))); }
+    const proof = held.proof ??= [0, 0, 0, 0, 0];
+    const turned = reread ? [...reread] : [], [part] = turned.filter(([, t]) => !t.has('remedy'));
+    const asWas = () => Was.changes(world, actors, store, { ...part ? { partly: { actor: part[0],
+      moved: part[1].has('place'), environment: part[1].has('ground') } } : {},
+    relieved: new Set(turned.filter(([, t]) => t.has('remedy')).map(([who]) => who)) });
+    const timed = (at: number, f: () => Change[]) => {
+      const t = performance.now(), made = f(); proof[at]! += performance.now() - t; return made;
+    };
+    const is = () => this.changes(world, actors, store, reread);
+    let different: Change[], was: Change[];
+    if (proof[0]! % 2) { was = timed(3, asWas); different = timed(2, is); }
+    else { different = timed(2, is); was = timed(3, asWas); }
+    proof[0]! += 1; proof[1]! += different.length; proof[4]! += actors.length;
+    const [now, then] = [different, was].map(l => JSON.stringify(l));
+    if (now !== then) {
+      const at = different.findIndex((c, i) => JSON.stringify(c) !== JSON.stringify(was[i]));
+      console.error(`SOURCES OTHERWISE at ${at}: ${JSON.stringify(different[at])} was ${JSON.stringify(was[at])}; ${
+        different.length} of ${was.length}`);
+      process.exit(7);
+    }
     return different.length ? world.apply(different) : world;
   }
   // A saved world's creature facts as the creatures project them: the same, or stale (only what a source has since

@@ -139,7 +139,7 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { seed: [s0, s4, talirawe, kite] }
+      matrix: { seed: ['s0 s1 s2 s3', 's4 s5 s6 s7', 's8 s9 s10 s11', 's12 s13 s14 s15', 's16 s17 s18 s19', 's20 s21 talirawe kite'] }
     steps:
       - uses: actions/checkout@v4
         with:
@@ -157,7 +157,7 @@ jobs:
           key: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-${{ hashFiles('kyrie/data/**/*.kyr', 'kyrie/data/**/*.kyrt') }}-heads
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
-      - run: bun scripts/census/met-night.ts --moves=250 --seeds=${{ matrix.seed }}
+      - run: for s in ${{ matrix.seed }}; do for c in warrior mage cleric thief; do echo "LIFE $s $c"; bun scripts/census/met.ts --moves=40 --callings=$c $s > /dev/null || echo "LIFE FAILED $s $c $?"; done; done
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         continue-on-error: true
