@@ -1791,3 +1791,12 @@ Feature: Dungeons and sites
       no page between and no late frame as the floor is fetched; the tree is seen from the gate at the widest zoom; every arch told from
       the next by one thing in it; arches hide and shelter as the hall's pillars do; the gate shut, and what is beyond it seen; the hall's
       other doors each name the part of the castle behind them
+
+  @OR-14204 @P2 @requirement
+  Scenario: Behind the throne is a small chapel, and whoever goes up to its altar wakes the priest's crystal
+    Wanted: "a chapel off the main throne area (or behind it, a private space) and you have to visit to become priest" | the owner, 31
+      December (asks/2026-12-31-a-crystal-for-each-class.md; DR-696)
+    How: a room joined to the hall by a low door behind the throne (the first of OR-14143), drawn as the church is, by the light of its one
+      window; a deed told as a place come to (OR-14200). Acceptance: the door is seen by whoever goes round the throne and by nobody from
+      the star; the altar reached lights its lamp and wakes the crystal; no foe follows through the door; the light of the window falls
+      on whoever kneels; the hall's fires are heard and seen no further than the threshold

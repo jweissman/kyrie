@@ -27,3 +27,9 @@ DR-691 is amended, and the row is OR-14199.
 > Maybe mage crystal is always lit, but lighting up warrior crystal is _really_ easy (just destroy any of the objects in the room)
 
 DR-696 is amended, and the row is OR-14200. The mage's and the warrior's are the owner's; the other deeds are the lead's.
+
+## The priest's chapel
+
+> Maybe there's a chapel off the main throne area (or behind it, a private space) and you have to visit to become priest
+
+DR-696 is amended: this takes the place of the lead's deed for the cleric. The row is OR-14204.

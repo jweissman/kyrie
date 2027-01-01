@@ -5984,9 +5984,14 @@ lighting up warrior crystal is _really_ easy (just destroy any of the objects in
 
 - **The mage's is lit from the first,** so that there is always one to begin with. The warrior's wakes at the first thing broken.
 - **The others wake as lightly,** each by a small deed of its calling that a curious player does unasked, in the hall as it stands: the
-  thief's, to come up behind a rat and touch it before it turns; the cleric's, to light again a fire that has gone out; the ranger's, to
+  thief's, to come up behind a rat and touch it before it turns; the cleric's, to visit the king's chapel (below); the ranger's, to
   follow the rats to their hole; the bard's, to ring three crystals by a touch; the monk's, to go all round the tree on its roots and
   not step down; the noble's, to sit on the throne; the mystic's, to stand still by the pool.
+- **The cleric's is a place and not an act.** The owner: "Maybe there's a chapel off the main throne area (or behind it, a private space) and
+  you have to visit to become priest". Behind the throne a low door leads to the king's own chapel: small, dark, for one to kneel in, lit
+  by one window of coloured glass as the church is (DR-694). To come as far as the altar is enough. Its lamp, long out, takes light by
+  itself, and far off in the hall the crystal answers. It is the first room behind the hall, and its quiet is the point of it: nothing is
+  fought there, and the hall's noise stops at the door.
 - **A deed is answered at once:** the crystal flares where it stands, a thread of its light runs over the floor to whoever did it, and a
   low note sounds. Nothing is said of a deed before it is done, but that a dark crystal, faced, says one line of its calling's life.
 - **Woken is woken,** from then on, for that player. A calling that cannot be played yet has an empty socket and no crystal, so that
