@@ -1,7 +1,9 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { ArenaBelow } from '../../web/arenas/arena-below';
 import { ArenaLens } from '../../web/arenas/arena-lens';
-import type { Frame, Stood, Thing } from '../../web/arenas/arena-painter';
+import type { ArenaPainter, Frame, Stood, Thing } from '../../web/arenas/arena-painter';
 import { ArenaPlain } from '../../web/arenas/arena-plain';
+import type { Arena } from '../../web/arenas/arena-types';
 import { FigureSheet } from '../../web/effects/figure-sheet';
 import type { GlCard } from '../../web/effects/gl-card';
 import { HallThings } from '../../web/effects/hall-things';
@@ -41,6 +43,14 @@ describe('what stands loose in an arena', () => {
     const hall = new HallThings(card as GlCard, undefined as never, undefined as never, shown);
     hall.things(things, { view: { x: 0, y: 0, scale: 10, wide: 300, tall: 200 }, deep: () => 0 } as never);
     expect([[...given], sent]).toEqual([keys, [keys.length]]);
+  });
+  // OR-14323: an arena whose sheet was older than the page could not be gone into at all.
+  test('a floor below that is told in an older way is not shown, and the arena is gone into without it', async () => {
+    const older = { path: '/below.webp', unit: 12, strength: 0.78 }, arena = { kind: 'under-the-hall', below: older };
+    const below = new ArenaBelow(arena as unknown as Arena, new Set(),
+      { painter: { bitmaps: true } as unknown as ArenaPainter, wake: () => undefined });
+    await below.ready();
+    expect(below.laid()).toEqual([]);
   });
   // A browser keeps on the card whatever it makes of each new shape: a walk's were all let go at once (OR-14214).
   test('is somebody whose steps the card has as one picture, by the plain painter, and no canvas is made for them', () => {
