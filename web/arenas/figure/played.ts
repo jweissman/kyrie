@@ -1,6 +1,7 @@
 import type { Body } from '../arena-painter';
 import { ArenaBlows } from '../arena-blows';
 import { ArenaWalk } from '../arena-walk';
+import { Deeds } from './deeds';
 import { Moves, type Move } from './moves';
 import type { Between, Poses } from './poses';
 import type { Stance } from './stances';
@@ -27,12 +28,20 @@ export class PersonPlayed implements Played {
     const { poses, stance } = this;
     for (const move of Moves.all) { await wait(); poses.at(move, 0, stance); }
     for (const deed of ['strike', 'fall'] as const) { await wait(); poses.once(deed, 0, stance); }
+    await wait();
+    this.shrunk(stance, [0, 0, 0], 0.5);
+  }
+  pose(body: Body, seconds: number): Between {
+    const { lies = 0, hurt = 0, light } = body, stance = light ? this.lit : this.stance;
+    return lies ? this.poses.once('fall', lies, stance) : this.shrunk(stance, this.does(body, stance, seconds), hurt);
+  }
+  private shrunk(stance: Stance, now: Between, hurt: number): Between {
+    return this.poses.hurt(`${stance} hurt`, now, hurt, () => Deeds.hurt(stance));
   }
   // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so
   // much in the other, by the nearest moment of each.
-  pose({ gone, pace, swing = 0, lies = 0, light }: Body, seconds: number): Between {
-    const { poses } = this, stance = light ? this.lit : this.stance, { run, walk } = PersonPlayed.paces;
-    if (lies) { return poses.once('fall', lies, stance); }
+  private does({ gone, pace, swing = 0 }: Body, stance: Stance, seconds: number): Between {
+    const { poses } = this, { run, walk } = PersonPlayed.paces;
     if (swing) {
       return pace < walk ? poses.once('strike', swing, stance) : this.strikes([stance, pace < 0.65 ? 'walk' : 'run'], swing, gone);
     }

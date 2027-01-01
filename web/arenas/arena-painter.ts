@@ -20,7 +20,7 @@ export interface Pose { key: string;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
 // A body in the round, for a painter that can have it drawn so: who it is, by the name its clothes go by; which way it
 // faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or through
-// being hurt by one (a rat alone as yet), or down. light: whether it holds one up in its free hand (LightHeld);
+// being hurt by one, or down. light: whether it holds one up in its free hand (LightHeld);
 // whirls: for how many seconds a sling has gone round over its head (BeastPlayed). who: which of those of one name it
 // is, by any number, where they are not all alike (Peoples.crowd).
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; hurt?: number;

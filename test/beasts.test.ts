@@ -12,6 +12,7 @@ import { TwoFrame } from '../web/arenas/beasts/two-frame';
 import { FigureMesh } from '../web/arenas/figure/figure-mesh';
 import { Looks } from '../web/arenas/figure/inks';
 import { Mesh } from '../web/arenas/figure/mesh';
+import { PersonPlayed } from '../web/arenas/figure/played';
 import { Poses } from '../web/arenas/figure/poses';
 import { Tailor } from '../web/arenas/figure/tailor';
 import kin from '../web/arenas/beasts/kin.json';
@@ -99,6 +100,23 @@ test('a person is of their people: as tall and as broad, and with what they are 
   }
   const row = Looks.row(Peoples.dressed('dwarf').look), size = Peoples.of('dwarf').size;
   expect([...row.slice(Looks.beast * 4, Looks.beast * 4 + 3)]).toEqual([0, ...size.map(n => Math.round(n * 64))]);
+});
+test('a person is of no more than 950 faces, whatever they have on', () => {
+  const mesh = FigureMesh.mesh();
+  new PeopleMesh(mesh, new Tailor(mesh));
+  const people = mesh.made(), armed = Peoples.names.flatMap(name => (['blade', 'axe', 'hammer', 'spear'] as const)
+    .flatMap(arms => [0, 1, 2, 3, 4, 5].map(n => Peoples.dressed(name, { arms, soldier: true, n }))));
+  const met = Object.keys(Peoples.met).flatMap(name => Peoples.crowd(name));
+  const most = Math.max(...[...armed, ...met].map(({ look }) => FigureMesh.many(people, look.parts)));
+  expect(most).toBeLessThanOrEqual(950);
+});
+test('a person who is hurt goes from what they were at, and comes back to it', () => {
+  const poses = new Poses(), one = new PersonPlayed(poses, Peoples.crowd('guard')[0]!.stance);
+  const at = { of: 'guard', facing: 0, gone: 0, pace: 0 }, stands = one.pose(at, 0);
+  const [from, to, by] = one.pose({ ...at, hurt: 0.22 }, 0);
+  expect([from, by]).toEqual([stands[0], 1]);
+  expect(poses.rows.slice(to * 324, to * 324 + 324)).not.toEqual(poses.rows.slice(from * 324, from * 324 + 324));
+  expect(one.pose({ ...at, hurt: 1 }, 0)).toEqual(stands);
 });
 test('a crowd of one name stand alike and are not dressed alike', () => {
   for (const name of Object.keys(Peoples.met)) {
