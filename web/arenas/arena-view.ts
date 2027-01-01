@@ -30,6 +30,8 @@ export class ArenaView {
   // The sizes its picture is kept at.
   private units: readonly number[] = [Infinity];
   private frame = 0;
+  // Whether a picture may yet be handed to the painter in this frame.
+  private room = true;
   private readonly rests = new ArenaRests();
   private last = 0;
   // How many times its own size the picture is drawn at the nearest, and does not yet look soft.
@@ -97,7 +99,8 @@ export class ArenaView {
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> { this.put(await this.made(play, this.painters.now)); }
   private async made(play: ArenaPlay, painter: ArenaPainter): Promise<Shown> {
-    const { lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this) };
+    const { lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this),
+      room: this.roomed.bind(this) };
     const next = { tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
     await Promise.all([next.tiles.ready(), next.over.ready(), painter.ahead?.({ arena: play.arena,
@@ -125,11 +128,13 @@ export class ArenaView {
   // Something outlined, or nothing; and where the hand points, whether or not at anything.
   point(at?: Pointed): void { if (at !== this.at) { this.at = at; this.wake(); } }
   peek(at?: Point): void { if (at !== this.peeked) { this.peeked = at; this.wake(); } }
+  // The one picture of this frame, for whichever layer asks first.
+  private roomed(): boolean { const { room } = this; this.room = false; return room; }
   // The next frame asked for, if none is.
   wake(): void { this.frame ||= requestAnimationFrame(this.drawn.bind(this)); }
   private drawn(now: number): void {
     const { shown, lens } = this, ms = Math.min(50, this.last ? now - this.last : 16);
-    this.frame = 0;
+    [this.frame, this.room] = [0, true];
     if (!shown) { return; }
     if (this.rests.due(now, performance.now() - now)) { this.wake(); return; }
     this.frames.drawn(now, this.last && now - this.last, this.drawing.bind(this));

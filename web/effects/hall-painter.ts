@@ -86,12 +86,12 @@ export class HallPainter implements ArenaPainter {
     card.held();
     ArenaCanvas.sized(canvas, [wide, tall]);
     for (const all of [frame.tiles, frame.over, frame.things]) {
-      for (const t of all) { if ('key' in t) { this.keep(t.key, t.picture); } }
+      for (const t of all) { if ('key' in t) { this.takes(t.key, t.picture); } }
     }
     const [x, y] = view.view([0, 0]);
     return { x: x * points, y: y * points, scale: view.scale * points, wide, tall };
   }
-  private keep(key: string, of: Picture): void {
+  takes(key: string, of: Picture): void {
     if (!this.pictures.has(key)) { this.pictures.set(key, this.card.picture(of)); }
   }
   private coarse(was: Target | undefined, { wide, tall }: View,
