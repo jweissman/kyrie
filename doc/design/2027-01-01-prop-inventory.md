@@ -8,7 +8,7 @@ The printer’s cat has left seven steps in wet ink. Someone at the pump has a p
 A snail in the bee court is still making its first crossing. Try the [floor marks](../dev/authoring.md#leaving-a-trace)
 as a last pass over a room. One unattended detail often tells more about the day than another piece of furniture.
 
-The eight room studies and five courts each show one example. In the generated market, petals blow across
+The nine room studies and five courts each show one example. In the generated market, petals blow across
 the lane from the flower seller. These drawings share a collection in the picker and stay out of the fixture
 counts below. The trace is static. The story it suggests belongs to the viewer.
 
@@ -24,10 +24,10 @@ surface. The room studies also connect related objects across different uses.
 | --- | ---: | ---: | ---: |
 | Focus | 43 | 20 | 4 |
 | Support | 49 | 12 | 2 |
-| Rhythm | 33 | 7 | 3 |
-| Accent | 30 | 10 | 3 |
-| Ground | 17 | 11 | 1 |
-| Total | 172 | 60 | 13 |
+| Rhythm | 33 | 7 | 4 |
+| Accent | 30 | 10 | 5 |
+| Ground | 17 | 11 | 3 |
+| Total | 172 | 60 | 18 |
 
 The nine samples are the first four places and the five town courts. Count a fixture once across their
 union. Keep the studies separate so a demonstration cannot improve the result for the places being
@@ -57,9 +57,12 @@ south. Copy the whole room for the spacing, or use its cards to change the selec
 | The pigeon post | Letter facing three sets of boxes | The crossing to the birds |
 | The bee court | Well across from paired hives | The path outside the flower beds |
 | The smith’s reach | Fire, anvil and tools | The swing of a hammer |
+| The carp pool | Fish in the open water | The walk from the deck around the pool |
 
 **Where to look next.** Eleven of the seventeen ground pieces were missing, largely because the samples
-favour interiors and paved courts. Try a wet bank, a dry verge and a cave mouth before making more plants.
+favour interiors and paved courts. The carp pool tries a wet bank. The iris and rushes stand at
+the edge, the lilies lie in the water and the flowers of the tree fall on the deck. Try a dry verge and
+a cave mouth next.
 There is also just one pottery fixture in the surface index, the urn. The crocks on a shelf suggest a
 small family of open, lidded and pouring vessels for a kitchen or a potter’s yard.
 

@@ -5809,6 +5809,11 @@ visual role and a surface in the builder’s inventory. Keep these apart from it
 [room studies](design/2027-01-01-prop-inventory.md#choosing-a-composition) separately so an example never
 fills a gap in the places under review.
 
+The [library review](architecture/mission-22/beta/asks/2027-01-01-library-review.md) keeps the whole
+silhouette in each sample. A finial belongs to the foot of its own post. A carp belongs in water.
+The card shows the piece up close and the room gives its scale. Keep the collection when copying
+a list, since a drawing and a whole fitting can have the same name.
+
 The [traces of a day’s work](architecture/mission-22/beta/asks/2027-01-01-traces.md) are drawings on the
 floor. Ink on a cat’s paws fades across the boards. The drawing turns with the floor and leaves its wear,
 footing and cover alone. The cat and the printer need no place in the cast.

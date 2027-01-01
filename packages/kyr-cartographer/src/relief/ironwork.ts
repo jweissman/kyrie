@@ -88,10 +88,22 @@ export class Ironwork extends Solid {
   }
   private pipe(): void {
     const [w] = this.align();
-    this.rod(copper, 21, [-w / 2, 0, 26], [w / 2, 0, 26]);
-    for (let x = 12 - w / 2; x < w / 2; x += 96) {
-      this.rod(iron, 27, [x - 6, 0, 26], [x + 6, 0, 26]);
-      this.rod(brass, 28, [x - 3, 0, 26], [x + 3, 0, 26]);
+    this.rod(copper, 21, [-w / 2, 0, 30], [w / 2, 0, 30]);
+    const intervals = Math.ceil(w / 100);
+    for (let i = 0; i <= intervals; i++) {
+      const x = (w - 24) * (i / intervals - 0.5);
+      this.block(iron, x, 0, 0, 18, 68, 12, 3);
+      this.rod(iron, 27, [x - 7, 0, 30], [x + 7, 0, 30]);
+      this.rod(brass, 28, [x - 3, 0, 30], [x + 3, 0, 30]);
+    }
+    if (w < 180) { return; }
+    // The valve sits between flanges, with daylight under its handwheel.
+    const x = intervals % 2 ? 0 : (w - 24) / (2 * intervals);
+    this.turn(brass, x, 0, 43, 13, 53, 13, 56, 5, 72, 5, 72, 0);
+    this.turn([152, 45, 32], x, 0, 65, 25, 71, 25, 71, 19, 65, 19);
+    for (let i = 0; i < 3; i++) {
+      const a = i * Math.PI * 2 / 3;
+      this.rod(brass, 2.6, [x, 0, 68], [x + 20 * Math.cos(a), 20 * Math.sin(a), 68]);
     }
   }
   private turbine(): void {
@@ -120,7 +132,10 @@ export class Ironwork extends Solid {
       this.turn(dark, x, 0, 126, 23, 131, 22, 131, 0);
       this.turn(brass, x, 0, 131, 16, 136, 16, 136, 10, 131, 10);
       this.rod(brass, 3, [x - 14, 0, 136], [x + 14, 0, 136]);
-      this.rod(copper, 5, [x, r, 17], [x, r, 104]);
+      this.block(dark, x, r, 18, 17, 10, 82, 2);
+      this.block([106, 191, 193], x, r + 5, 20, 8, 3, 52);
+      for (const z of [18, 96]) { this.block(brass, x, r + 2, z, 20, 14, 6, 2); }
+      for (let z = 32; z < 96; z += 13) { this.block(steel, x + 6, r + 7, z, 6, 2, 2); }
     }
   }
   private machine(): void {

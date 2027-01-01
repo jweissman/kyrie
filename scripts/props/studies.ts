@@ -89,6 +89,18 @@ const studies: Study[] = [
     pieces: [['smithforge', 3, 1, 3, 2], ['bellows', 1, 3, 1, 1], ['anvil', 4, 4, 1, 1],
       ['toolrail', 7, 1, 2, 1], ['grindstone', 10, 3, 1, 1], ['logs', 10, 7, 2, 1], ['waterbutt', 1, 5, 1, 1]],
   },
+  {
+    floor: [['grass', 1, 1, 4, 7], ['grass', 9, 1, 4, 5], ['grass', 4, 6, 1, 1],
+      ['water', 4, 3, 7, 3], ['water', 5, 2, 5, 1], ['water', 5, 6, 5, 1], ['planks', 1, 4, 3, 3]],
+    trace: ['petals', 2.1, 5.05],
+    id: 'pool', name: 'The carp pool', theme: 'garden', finish: 'fair', sky: true,
+    terms: ['koi pond', 'water garden', 'terrace'],
+    principle: 'A low seat looks across the pool. Leave open water between the lilies for the turn of a fish.',
+    pieces: [['koi', 7, 4, 1, 1], ['koi', 8, 5, 1, 1], ['koi', 6, 3, 1, 1],
+      ['lily', 4, 4, 1, 1], ['lily', 5, 5, 1, 1], ['lily', 9, 2, 1, 1], ['lily', 9, 3, 1, 1],
+      ['blossom', 1, 1, 3, 3], ['bench', 1, 4, 2, 1], ['iris', 4, 6, 1, 1], ['iris', 3, 7, 1, 1],
+      ['bulrush', 10, 2, 1, 1], ['bulrush', 11, 3, 1, 1], ['bamboo', 12, 1, 1, 1], ['bamboo', 12, 2, 1, 1]],
+  },
 ];
 
 export class Studies {

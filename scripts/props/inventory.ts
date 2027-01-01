@@ -38,6 +38,7 @@ const settings = { chart: 'study', letter: 'study', volumes: 'study', game: 'lei
 const sizes: Partial<Record<StructureThing, Point>> = {
   foldingscreen: [3, 1], counter: [2, 1], pilgrimcot: [2, 1], reliquary: [2, 1],
   sofa: [2, 1], statue: [2, 2], tree: [2, 2], fir: [2, 2], figure: [2, 2], table: [2, 1],
+  spilt: [2, 1], drain: [2, 1],
   pipe: [3, 1], greatthrone: [2, 2], sunthrone: [3, 3], greatfire: [3, 3], basin: [2, 2], billiard: [3, 2],
   piano: [2, 2], turbine: [2, 2], machine: [2, 2], cage: [2, 2], idol: [2, 2], bell: [2, 2], coffin: [1, 2],
   crystal: [2, 2], iceform: [2, 2], coldoven: [2, 2], bier: [1, 2], willow: [2, 2], highaltar: [3, 1],
@@ -56,7 +57,7 @@ export class Inventory {
       this.basic(id === 'crocks' ? 'shelf' : 'table', settings[id], id));
     const cuts: StructureCut[] = ['spire', 'block', 'blades', 'fan', 'thicket', 'hourglass', 'round', 'lozenge'];
     const gems = cuts.map((id): Item => ({ ...this.entry(id, 'cut', 'jewels'), kind: 'gem',
-      source: 'StructureFixture', value: { kind: 'gem', cut: id } }));
+      source: 'StructureFixture', value: { kind: 'gem', cut: id, at: [0, 0, 1, 1], facing: 1 } }));
     const named = Object.keys(this.table.patterns).map(id => this.named(id));
     return [...base, ...named, ...laid, ...gems, ...this.walls(), ...this.pairs('ancestry'), ...this.pairs('profession'),
       ...this.drawings(), ...this.traces()].map(item => {
@@ -84,6 +85,10 @@ export class Inventory {
     return { id, group, subject, use, rooms: [], tags: [], value: {}, source: this.plain, size: [1, 1] };
   }
   private static outdoors(kind: StructureThing, subject: Subject): Item | undefined {
+    if (kind === 'koi' || kind === 'lily') {
+      return { ...this.entry(kind, 'fixture', subject), kind, tags: ['pond', 'water', kind === 'koi' ? 'carp' : 'pad'],
+        source: 'StructureFixture · place over a water mark', value: { kind, at: [0, 0, 1, 1], facing: 1 } };
+    }
     if (Harbour.has(kind)) {
       const [w, h, cycle, mount] = harbour[kind];
       return { ...this.entry(kind, 'fixture', subject), kind, cycle, size: [w, h],

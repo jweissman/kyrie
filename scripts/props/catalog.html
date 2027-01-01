@@ -26,8 +26,9 @@ input::placeholder{color:#b9c6c3}input,select{width:100%;display:block;font-size
 dialog{background:#182225;color:inherit;max-width:min(460px,96vw);border:1px solid #6a6555;border-radius:10px;padding:20px}
 #grid.traces{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
 #grid.traces img{max-height:360px;object-fit:contain}
+dialog h2{margin:0;flex:1;overflow-wrap:anywhere}dialog .bar{margin-bottom:12px}
 #large.trace{width:100%;max-height:44vh;object-fit:contain}
-dialog::backdrop{background:#05090cd9}dialog img{width:124px;display:block;border-radius:6px;margin-bottom:15px}
+dialog::backdrop{background:#05090cd9}dialog img{width:min(100%,228px);display:block;border-radius:6px;margin:0 auto 15px}
 textarea{font:14px/1.5 monospace;display:block;width:100%;color:#e7cfaa;background:#101618;border:0;padding:10px;margin:8px 0 14px}
 p{color:#c7d0cb}#filters{padding-bottom:6px}#filters button{font-size:14px}
 #empty{padding:25px 0}#empty button{margin:8px 0}#how{max-width:84ch;margin:12px 0}
@@ -78,8 +79,9 @@ Use the sample filter to look for alternatives. A zero opens the unused fittings
 <button id="more">Show more</button>
 </main>
 <dialog id="detail" aria-labelledby="name">
-<div class="bar"><img id="large" alt=""><button id="close">Close</button></div>
-<h2 id="name"></h2><p id="tags"></p><nav id="related"></nav><p id="requested"></p><p id="seen"></p>
+<img id="large" alt="">
+<div class="bar"><h2 id="name"></h2><button id="close">Close</button></div>
+<p id="tags"></p><nav id="related"></nav><p id="requested"></p><p id="seen"></p>
 <label id="source" for="snippet"></label><textarea id="snippet" readonly rows="5"></textarea>
 <div class="bar"><button id="copy">Copy JSON</button><button id="pin"></button></div>
 </dialog>
@@ -123,7 +125,7 @@ function showRoom(id){
  el('title').textContent=room.name;el('principle').textContent=r.principle;
  const view=el('roomView');if(view.alt!==room.name){view.src='data:image/png;base64,'+s.picture;view.alt=room.name}
  el('measure').textContent=[room.finish,room.glazing|| (room.sky?'open sky':'stained glass'),r.fixtures.length+' floor placements'].join(' · ');
- const first=r.fixtures[0],lead=ids.find(i=>first.laid?items[i].id===first.laid:items[i].kind===first.kind);
+ const first=r.fixtures[0],lead=ids.find(i=>items[i].group===(first.laid?'setting':'fixture')&&items[i].id===(first.laid||first.kind));
  const trace=ids.find(i=>items[i].group==='trace');
  el('line').textContent='First piece · '+label(items[lead]);
  if(trace!==undefined){
@@ -164,7 +166,16 @@ function init(){
    const b=node('button',k||'All uses');b.className='cap';b.onclick=()=>{use=k;refresh()};el('filters').append(b)
  }
 }
-function clear(){pinned=false;use='';for(const k of ['q','group','theme','room','sample','scene','role','material'])el(k).value=''}
+const fields=['scene','q','group','theme','room','sample','role','material'];
+function clear(){pinned=false;use='';for(const k of fields)el(k).value=''}
+function remember(){
+ const query=new URLSearchParams();
+ for(const k of fields)if(el(k).value)query.set(k,el(k).value);
+ if(use)query.set('use',use);
+ const key=query.size===1&&query.has('scene')?query.get('scene'):query.toString();
+ const hash=key==='group=trace'?'traces':key==='group=cycles'?'cycles':key;
+ if(location.hash.slice(1)!==hash)history.replaceState(null,'',hash?'#'+hash:location.href.split('#')[0])
+}
 function matches(r,i,terms){
  if(el('scene').value&&!r.studies.includes(el('scene').value))return false;
  for(const key of ['role','material'])if(el(key).value&&r[key]!==el(key).value)return false;
@@ -180,7 +191,7 @@ function matches(r,i,terms){
  return terms.every(t=>words.includes(t))
 }
 function refresh(){
- showRoom(el('scene').value);
+ remember();showRoom(el('scene').value);
  el('reading').textContent=advice[el('role').value]||'';
  const terms=el('q').value.toLowerCase().trim().split(/\s+/);
  results=items.map((_,i)=>i).filter(i=>matches(items[i],i,terms));
@@ -214,7 +225,8 @@ function inspect(i){
    b.onclick=()=>{el('detail').close();study(s.record.id);el('browse').scrollIntoView()};el('related').append(b)
  }
  el('requested').textContent=r.detail?r.detail:r.rooms.length?'Requested by '+r.rooms.join(', '):'';
- el('seen').textContent=r.group==='fixture'?samples.map((s,j)=>s.name+' × '+count(r,j)).join(' · '):'';
+ const seen=samples.flatMap((s,j)=>count(r,j)?[s.name+' × '+count(r,j)]:[]);
+ el('seen').textContent=r.group==='fixture'?seen.join(' · ')||'Absent from all samples.':'';
  el('source').textContent=r.source+' · '+r.id;el('snippet').value=JSON.stringify(r.value,null,2);
  el('pin').textContent=saved.has(i)?'Remove from shortlist':'Add to shortlist';el('copy').textContent='Copy JSON';
  el('detail').showModal()
@@ -227,19 +239,25 @@ el('close').onclick=()=>el('detail').close();
 el('pin').onclick=()=>{saved.has(current)?saved.delete(current):saved.add(current);el('detail').close();const n=limit;refresh();while(limit<n&&limit<results.length)more()};
 el('saved').onclick=()=>{const was=pinned;clear();pinned=!was;refresh()};
 el('copy').onclick=()=>copy(el('copy'),el('snippet').value);
-el('copyList').onclick=()=>copy(el('copyList'),JSON.stringify(results.map(i=>({id:items[i].id,source:items[i].source,value:items[i].value})),null,2));
+el('copyList').onclick=()=>copy(el('copyList'),JSON.stringify(results.map(i=>({group:items[i].group,id:items[i].id,source:items[i].source,value:items[i].value})),null,2));
 el('reset').onclick=()=>{clear();refresh()};el('more').onclick=more;
 for(const k of ['q','theme','room','role','material'])el(k).oninput=refresh;
 el('sample').onchange=()=>{el('group').value=el('sample').value?'fixture':'';refresh()};
 el('group').onchange=()=>{if(el('group').value!=='fixture')el('sample').value='';refresh()};
-init();
-const selected=studies.find(s=>'#'+s.record.id===location.hash);
-if(selected)el('scene').value=selected.record.id;
-if(location.hash==='#studies')el('scene').value=studies[0].record.id;
-if(location.hash==='#traces')el('group').value='trace';
-if(location.hash==='#cycles')el('group').value='cycles';
-if(['#harbour','#harbor','#town'].includes(location.hash))el('q').value=location.hash.slice(1);
-if(location.hash==='#town')el('group').value='fixture';
-refresh();
+function restore(){
+ clear();
+ const query=new URLSearchParams(location.hash.slice(1));
+ for(const k of fields)if(query.has(k))el(k).value=query.get(k);
+ if(uses.includes(query.get('use')))use=query.get('use');
+ const selected=studies.find(s=>'#'+s.record.id===location.hash);
+ if(selected)el('scene').value=selected.record.id;
+ if(location.hash==='#studies')el('scene').value=studies[0].record.id;
+ if(location.hash==='#traces')el('group').value='trace';
+ if(location.hash==='#cycles')el('group').value='cycles';
+ if(['#harbour','#harbor','#town'].includes(location.hash))el('q').value=location.hash.slice(1);
+ if(location.hash==='#town')el('group').value='fixture';
+ refresh();
+}
+init();restore();window.addEventListener('hashchange',restore);
 </script>
 </body></html>

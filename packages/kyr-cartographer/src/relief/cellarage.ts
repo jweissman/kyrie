@@ -39,7 +39,20 @@ export class Cellarage extends Solid {
       lies.round(cx + x, cy + y, r, { colour: ThingBrush.of3(meal, 0.9) });
     }
     this.orb(sack, -48, 0, 15, 36, 22, 16); this.orb(sack, -24, 2, 12, 20, 18, 13);
+    for (const x of [-56, -47]) {
+      for (let i = -3; i < 4; i++) {
+        const a = i * 0.38, b = a + 0.38;
+        this.rod(dark, 1.8, [x, 22 * Math.sin(a), 15 + 16 * Math.cos(a)],
+          [x, 22 * Math.sin(b), 15 + 16 * Math.cos(b)]);
+      }
+    }
+    this.rod(dark, 1.8, [-71, 0, 27], [-19, 0, 26]);
     this.orb(dark, -10, 4, 9, 6, 11, 8);
+    for (let i = 0; i < 28; i++) {
+      const a = i * 2.4, d = 0.23 + i * 0.017;
+      lies.round(cx + 0.35 + d * Math.cos(a), cy + d * Math.sin(a) * 0.62, 0.024,
+        { colour: i % 3 ? [245, 220, 168] : [156, 119, 73] });
+    }
     this.orb(meal, 8, 5, 2, 22, 16, 8); this.orb(meal, 34, 9, 1, 15, 12, 5);
   }
   // A square shaft in the floor with a rim of stone, and its bars thrown down beside it.
@@ -48,9 +61,11 @@ export class Cellarage extends Solid {
     for (const [i, colour] of [[0.02, rim], [0.14, wet], [0.2, gap]] as const) {
       lies.shape([[l + i, y + i], [r - i, y + i], [r - i, y + h - i], [l + i, y + h - i]], { colour });
     }
-    this.angle = 0.34;
-    for (const a of [-24, -12, 0, 12, 24]) { this.rod(iron, 2.4, [-50 + a, -32, 4], [-50 + a, 32, 4]); }
-    for (const b of [-32, 32]) { this.rod(iron, 3, [-76, b, 4], [-24, b, 4]); }
+    // In a narrow yard the grate is still over the shaft, a little askew.
+    const centre = w < 2 ? -6 : -50;
+    this.angle = w < 2 ? 0.19 : 0.34;
+    for (const a of [-24, -12, 0, 12, 24]) { this.rod(iron, 2.4, [centre + a, -32, 4], [centre + a, 32, 4]); }
+    for (const b of [-32, 32]) { this.rod(iron, 3, [centre - 26, b, 4], [centre + 26, b, 4]); }
     this.angle = 0;
   }
 }

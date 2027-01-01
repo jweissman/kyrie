@@ -144,11 +144,19 @@ export class Monuments extends Solid {
     const clay: Colour = [167, 83, 47];
     this.turn(clay, 0, 0, 0, 16, 5, 17, 9, 12, 30, 25, 41, 26, 48, 22, 55, 13, 62, 14, 66, 18, 66, 12, 57, 11);
     this.turn(dark, 0, 0, 57, 12, 57, 0);
-    this.turn(pall, 0, 0, 31, 26, 39, 27, 42, 26);
-    this.turn(gold, 0, 0, 40, 27, 43, 26);
+    this.turn(wax, 0, 0, 63, 16, 66, 18.5, 67, 18, 67, 12, 64, 12);
+    this.turn(pall, 0, 0, 29, 25, 40, 27, 43, 26);
+    this.turn(gold, 0, 0, 41, 27, 44, 26);
+    this.turn(gold, 0, 0, 26, 23, 29, 25);
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6;
+      this.orb(wax, 26 * Math.cos(a), 26 * Math.sin(a), 35, 3);
+    }
     for (const s of [-1, 1]) {
-      this.rod(clay, 3.5, [s * 13, 0, 59], [s * 34, 0, 58]);
-      this.rod(clay, 3.5, [s * 34, 0, 58], [s * 25, 0, 37]);
+      this.rod(clay, 3.5, [s * 13, 0, 59], [s * 31, 0, 62]);
+      this.rod(clay, 3.5, [s * 31, 0, 62], [s * 36, 0, 56]);
+      this.rod(clay, 3.5, [s * 36, 0, 56], [s * 33, 0, 43]);
+      this.rod(clay, 3.5, [s * 33, 0, 43], [s * 25, 0, 37]);
     }
   }
 }

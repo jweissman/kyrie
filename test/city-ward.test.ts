@@ -3,6 +3,7 @@ import { harbour, Harbour, LooseThings, PlanChecks, PlanRelief, PlanStops, PlanT
   StructurePlan, StructureWalked, Town, town, Traces, traces, type Trace, type Quarter,
   type PlaceBook, type Point } from 'kyr-cartographer';
 import { Inventory } from '../scripts/props/inventory';
+import { Plates } from '../scripts/props/plates';
 import { Studies } from '../scripts/props/studies';
 import places from '../data/generation/places.json';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
@@ -176,6 +177,48 @@ describe('a builder choosing a group of fittings', () => {
     expect(find('setting', 'letter').studies).toEqual(['post']);
     expect(find('setting', 'stitching').contexts).toContain('embroidery');
     expect(items.filter(i => i.role !== 'component' && !i.material)).toEqual([]);
+  });
+  it('frames the whole pump above its foot and leaves the next row outside the picture', () => {
+    const room = Studies.arrangements()[0]!;
+    const plan = StructurePlan.of({ ...room, marks: [], fixtures: [
+      { kind: 'handpump', at: [6, 2, 1, 1], room: room.id, facing: 1 },
+      { kind: 'obelisk', at: [6, 7, 1, 1], room: room.id, facing: 1 },
+    ] });
+    const on = new PlanRelief(plan, 16).things;
+    const pump = plan.fixtures.find(f => f.kind === 'handpump')!;
+    const [left, top, side] = Plates.frame(on, pump, 2.8, 5);
+    const split = (pump.at[1] + 3 - on.from.top) * on.unit;
+    let inside = 0, outside = 0;
+    for (const [foot, row] of on.surfaces!) {
+      for (let k = 0; k < row.length; k += 6) {
+        const x = row[k]!, y = row[k + 1]!;
+        if (foot < split) {
+          if (x > left && x < left + side && y > top && y < top + side) { inside++; }
+          else { throw new Error('Pump outside frame'); }
+        } else {
+          if (y <= top + side) { throw new Error('Obelisk intrudes'); }
+          outside++;
+        }
+      }
+    }
+    expect(Math.min(inside, outside)).toBeGreaterThan(50);
+  });
+  it('keeps the carp and lilies in the water and leaves the two banks connected', () => {
+    const pool = Studies.arrangements().find(r => r.id === 'pool')!;
+    let plan = StructurePlan.of(pool);
+    for (let i = 0; i < 4; i++) {
+      const afloat = plan.fixtures.filter(f => f.kind === 'lily' || f.kind === 'koi');
+      const stops = PlanStops.of({ ...plan, fixtures: [] }), { step, wide, fine } = stops;
+      expect(new Set(afloat.map(f => f.kind)).size).toBe(2);
+      for (const { kind, at: [x, y] } of afloat) {
+        expect(step[((y + 0.5) * wide + x + 0.5) * fine]).toBe(1);
+        expect(items.find(item => item.kind === kind)?.value).toEqual({ kind, at: [0, 0, 1, 1], facing: 1 });
+      }
+      const reach = new Reach(PlanStops.of(plan), 1);
+      const [x, y] = plan.fixtures.find(f => f.kind === 'iris')!.at;
+      expect(Reach.lost(reach.fits, reach.from([x + 0.5, y + 0.5]))).toBe(0);
+      plan = PlanTurn.of(plan);
+    }
   });
   it('turns a trace with the floor without paving over wear or making a way across water', () => {
     const room = Studies.arrangements()[0]!, ids = Object.keys(traces) as Trace[];
