@@ -5,33 +5,9 @@ import { ThingBrush, type Placed } from './thing-brush';
 // What a whole building is about: a seat, a likeness, a bell, a stone set up; and what stands of itself in a strange
 // land.
 export class Sights {
-  private static readonly gold: Colour = [204, 160, 76];
-  private static readonly pale: Colour = [176, 168, 152];
   // Whether it is one of these, and drawn.
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
-    return this.set(kind, it, by) || this.made(kind, it, by) || this.found(kind, it, by);
-  }
-  private static set(kind: StructureThing, { box, cx, cy, face }: Placed, by: ThingBrush): boolean {
-    const [, , w, h] = box, { gold } = this, { of3 } = ThingBrush;
-    switch (kind) {
-      case 'greatthrone':
-        by.box(box, of3(face, 1.08), 0.16, 0.02, 0.06); by.box(box, of3(face, 1.16), 0.3, 0.35, 0.06);
-        by.box([cx - 0.7, cy - 0.8, 1.4, 0.34], [226, 184, 92], 1.4, 0, 0.05);
-        by.box([cx - 0.6, cy - 0.46, 1.2, 1.1], gold, 0.7, 0, 0.08);
-        by.box([cx - 0.42, cy - 0.4, 0.84, 0.9], [132, 38, 46], 0.62, 0, 0.06);
-        return true;
-      case 'idol':
-        by.box(box, of3(face, 0.9), 0.4, 0.05, 0.04); by.box(box, face, 1, [w * 0.16, h * 0.2, w * 0.16, h * 0.2], 0.1);
-        by.dome([cx, cy - 0.05, 0.3 * w], of3(face, 1.15), 1.62, 1.2);
-        for (const q of [-0.11, 0.11]) { by.glow(cx + q * w, cy + 0.12 * w, 0.05 * w, [255, 210, 120], 1.6); }
-        by.light(cx, cy + 0.5, 0.45, 4);
-        return true;
-      case 'obelisk':
-        by.box(box, of3(face, 0.86), 0.3, 0.06, 0.02); by.box(box, of3(face, 0.98), 1.1, 0.28, 0.02);
-        by.box(box, [226, 190, 110], 1.3, 0.4, 0.02);
-        return true;
-      default: return false;
-    }
+    return this.made(kind, it, by) || this.found(kind, it, by);
   }
   // The rim of a round pool, of cut blocks on a low step; and of the floor sunk within it, the side that is seen.
   private static basin({ box: [, , w], cx, cy, face, dice }: Placed, by: ThingBrush): void {
@@ -66,7 +42,7 @@ export class Sights {
     });
   }
   private static made(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
-    const { box, cx, cy, face, dice } = it, { of3 } = ThingBrush, [x, y, w, h] = box;
+    const { box, cx, cy, face, dice } = it, { of3 } = ThingBrush, [, , w, h] = box;
     switch (kind) {
       // A broad bowl of iron on a step, heaped with coals: what a great room is lit by.
       case 'greatfire': {
@@ -82,21 +58,6 @@ export class Sights {
         return true;
       }
       case 'basin': this.basin(it, by); return true;
-      case 'bell':
-        by.round(cx, cy, w / 2 - 0.1, [96, 70, 48], 0.3);
-        for (let i = 0; i < 6; i++) {
-          const z = i / 5;
-          by.round(cx, cy, (w / 2 - 0.35) * (1 - 0.55 * z), [116 + 90 * z, 84 + 66 * z, 44 + 40 * z], 0.6 + 0.8 * z);
-        }
-        return true;
-      // The drums of a pillar that has come down.
-      case 'fallen':
-        for (let i = 0; i < 3; i++) {
-          const at = w >= h ? [x + i * w / 3 + 0.05, y + 0.12 + 0.08 * dice.next(), w / 3 - 0.1, h * 0.62] as const
-            : [x + 0.12 + 0.08 * dice.next(), y + i * h / 3 + 0.05, w * 0.62, h / 3 - 0.1] as const;
-          by.box(at, of3(face, dice.between(0.9, 1.1)), 0.46, 0, 0.1);
-        }
-        return true;
       default: return false;
     }
   }

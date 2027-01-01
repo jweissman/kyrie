@@ -52,6 +52,12 @@ describe('a church lit by its windows', () => {
     // And most of the floor is left in the dark.
     expect(times[times.length >> 1]!).toBeLessThan(1.6);
   });
+  it('casts the shadows of the carved pillars across the light on the floor', () => {
+    const fixtures = plan.fixtures.filter(f => f.kind !== 'pillar');
+    const open = new PlanRelief({ ...plan, fixtures }, Church.unit).sunlight().sun;
+    const darker = Church.bare(plan).some(p => Church.light(sun, p) < Church.light(open, p) - 0.001);
+    expect(darker).toBe(true);
+  });
   it('is the dark floor and the light of its windows, the one added to the other', () => {
     let wrong = 0, most = 0;
     for (let s = 0; s < whole.rgba.length; s += 4) {

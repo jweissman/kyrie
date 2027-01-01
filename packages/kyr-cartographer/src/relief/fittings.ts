@@ -56,7 +56,15 @@ export class Fittings extends Workshop {
     for (const x of [-23, 23]) { this.block(dark, x, 0, 0, 4, 63, 47); }
   }
   private trough(): void {
-    this.block(dark, 0, 0, 0, 168, 61, 36);
+    this.block(dark, 0, 0, 7, 168, 61, 29);
+    for (const x of [-62, 62]) {
+      this.block(oak, x, 0, 0, 13, 74, 39, 4);
+      this.block(iron, x, 0, 4, 9, 76, 32, 2);
+    }
+    for (const y of [-12, -3, 13]) {
+      const x = this.it.dice.either(40);
+      this.rod([117, 177, 177], 1.6, [x - 13, y, 38], [x + 9, y, 38]);
+    }
     this.block(water, 0, 0, 36, 161, 53, 2);
     for (const y of [-30, 30]) { this.block(oak, 0, y, 35, 178, 7, 10); }
     for (const x of [-85, 85]) { this.block(pine, x, 0, 35, 8, 54, 10); }
@@ -72,13 +80,16 @@ export class Fittings extends Workshop {
     }
   }
   private handcart(): void {
+    this.angle += 0.1;
     for (const y of [-40, 40]) {
       this.rod(dark, 27, [-32, y - 4, 27], [-32, y + 4, 27]);
+      this.rod(oak, 22, [-32, y - 5, 27], [-32, y + 5, 27]);
       this.rod(pine, 8, [-32, y - 7, 27], [-32, y + 7, 27]);
       this.block(oak, -26, y * 0.74, 37, 104, 6, 21);
       this.block(pine, 43, y * 0.6, 28, 105, 5, 6);
     }
     this.block(dark, -26, 0, 30, 104, 60, 7);
+    for (const y of [-19, 0, 19]) { this.block(oak, -26, y, 37, 97, 17, 2, 1); }
     for (const x of [-75, 23]) { this.block(pine, x, 0, 37, 6, 55, 21); }
   }
   private sawbench(): void {
@@ -96,20 +107,26 @@ export class Fittings extends Workshop {
   }
   private bellows(): void {
     this.angle = -0.62;
-    this.rod(iron, 5, [25, 0, 13], [51, 0, 13]);
+    this.rod(iron, 8, [25, 0, 13], [51, 0, 13], 3);
+    this.rod(copper, 8, [27, 0, 13], [33, 0, 13], 7);
     for (const z of [6, 13, 20]) {
       this.orb(z === 13 ? dark : oak, -5, 0, z, 36, 23, 6);
       this.rod(oak, 4, [-51, 0, z], [-26, 0, z]);
+    }
+    for (const x of [-20, 0, 17]) {
+      for (const s of [-1, 1]) { this.orb(straw, x, s * (x === 17 ? 13 : 17), 24, 2.6); }
     }
     this.turn(gold, -14, 0, 24, 10, 27, 10, 27, 5);
     this.turn(dark, -14, 0, 26, 5, 26, 0);
   }
   private grindstone(): void {
-    this.angle = -0.48;
+    this.angle = -0.31;
     this.rod(stone, 35, [0, -10, 47], [0, 10, 47]);
     for (const y of [-16, 16]) {
       for (const x of [-28, 28]) { this.rod(oak, 4, [x, y, 2], [0, y, 48]); }
     }
+    this.rod(sand, 27, [0, 10, 47], [0, 11, 47]);
+    this.rod(dark, 12, [0, 11, 47], [0, 14, 47]);
     this.rod(iron, 5, [0, -25, 47], [0, 28, 47]);
     this.rod(pine, 3, [0, 27, 47], [18, 27, 32]);
   }
@@ -142,6 +159,9 @@ export class Fittings extends Workshop {
     this.bench(93, 67);
     this.turn(paper, -12, 1, 48, 13, 63, 25, 63, 21, 52, 12);
     this.turn(water, -12, 1, 60, 21, 60, 0);
+    this.block(paper, 25, 21, 48, 18, 29, 3);
+    this.block(paper, 25, 34, 19, 18, 3, 31);
+    this.block(red, 25, 34, 23, 18, 4, 4);
     this.orb(sand, 27, -7, 61, 12, 12, 15); this.turn(sand, 27, -7, 69, 8, 79, 6, 81, 9, 81, 5);
   }
   private herbbed(): void {
@@ -198,8 +218,10 @@ export class Fittings extends Workshop {
     const w = Math.min(156, 91 * Math.max(this.it.box[2], this.it.box[3]));
     this.bench(w, 66);
     const x = w * 0.28;
-    this.block(paper, -15, 0, 48, 37, 46, 1);
-    for (let i = -2; i <= 2; i++) { this.block(dark, -15, i * 6, 49, 24, 1.5, 0.5); }
+    this.block([46, 67, 54], -9, 0, 48, Math.min(w - 25, 83), 57, 1);
+    this.block(paper, -15, 0, 49, 37, 46, 1);
+    this.orb(red, -4, 16, 51, 5, 5, 2);
+    for (let i = -2; i <= 2; i++) { this.block(dark, -15, i * 6 - 3, 50, 24, 2.2, 0.5); }
     this.turn(iron, x, -5, 48, 10, 61, 8, 61, 0);
     this.rod(straw, 1.6, [x, -5, 59], [x + 13, -17, 96]);
     this.orb(paper, x + 10, -14, 87, 4, 4, 13);

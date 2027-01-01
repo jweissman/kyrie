@@ -30,11 +30,30 @@ export class Solid {
       this.surface.triangle(c, a[j]!, b[j]!, a[i]!); this.surface.triangle(c, b[i]!, b[j]!, a[i]!);
     }
   }
-  protected block(c: Colour, ...[x, y, z, w, d, h]: [number, number, number, number, number, number]): void {
-    const [bottom, top] = [z, z + h].map(v => [this.point(x - w / 2, y - d / 2, v), this.point(x + w / 2, y - d / 2, v),
-      this.point(x + w / 2, y + d / 2, v), this.point(x - w / 2, y + d / 2, v)]);
-    this.join(c, bottom!, top!);
-    this.surface.triangle(c, top![0]!, top![1]!, top![2]!); this.surface.triangle(c, top![2]!, top![3]!, top![0]!);
+  // Local front is +y. A long piece has to fit its bay even in plans with a default facing.
+  protected align(axis: 'wide' | 'deep' | 'either' = 'wide'): [number, number] {
+    const { facing, box: [, , w, h] } = this.it;
+    const across = axis === 'either' || w === h ? !!(facing % 2) : (axis === 'wide') === (w > h);
+    this.angle = (across ? facing === 3 ? 2 : 0 : facing === 2 ? 1 : -1) * Math.PI / 2;
+    return across ? [w * 100, h * 100] : [h * 100, w * 100];
+  }
+  // A rectangular section with an optional bevel along the upper arris.
+  protected block(c: Colour, ...[x, y, z, w, d, h, bevel = 0]:
+    [number, number, number, number, number, number, number?]): void {
+    const cut = Math.min(bevel, h, w / 2, d / 2);
+    let last: Vertex[] | undefined;
+    for (const [v, inset] of [[z, 0], [z + h - cut, 0], [z + h, cut]] as const) {
+      const a = w / 2 - inset, b = d / 2 - inset;
+      const ring = [this.point(x - a, y - b, v), this.point(x + a, y - b, v),
+        this.point(x + a, y + b, v), this.point(x - a, y + b, v)];
+      if (last) { this.join(c, last, ring); }
+      last = ring;
+      if (v === z + h) {
+        this.surface.triangle(c, ring[0]!, ring[1]!, ring[2]!);
+        this.surface.triangle(c, ring[2]!, ring[3]!, ring[0]!);
+        break;
+      }
+    }
   }
   // Pairs of height and radius, in order around the section. A return down the inside leaves a hollow.
   protected turn(c: Colour, x: number, y: number, ...section: number[]): void {
@@ -81,6 +100,10 @@ export class Solid {
         this.surface.triangle(colour, l, r, this.plane(b, bottom, z, upright));
       }
     }
+  }
+  protected relief(c: Colour, path: Vertex[], z: number, depth: number): void {
+    this.join(c, path.map(([x, y]) => this.point(x, y, z - depth)), path.map(([x, y]) => this.point(x, y, z)));
+    this.carve(c, path, z);
   }
   private plane(x: number, y: number, z: number, upright: boolean): Vertex {
     return upright ? this.point(x, z, y) : this.point(x, y, z);

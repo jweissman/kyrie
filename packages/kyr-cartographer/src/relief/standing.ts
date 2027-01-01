@@ -14,9 +14,8 @@ interface Stood { thing: PlanFixture; row: number }
 // stood up by itself, twice as large and made smaller, and laid on the picture when that is done, wherever nothing
 // nearer hides it: so its edge is as smooth as a wall's.
 export class Standing {
-  private static readonly kinds: ReadonlySet<StructureThing> = new Set<StructureThing>(['greatfire', 'brazier',
-    'statue', 'idol', 'greatthrone', 'sunthrone', 'throne', 'fallen', 'obelisk', 'altar', 'anvil', 'tomb', 'pillar',
-    'urn', 'candles', 'bier', 'gem', 'basin']);
+  private static readonly kinds: ReadonlySet<StructureThing> = new Set<StructureThing>(['greatfire',
+    'statue', 'sunthrone', 'anvil', 'candles', 'gem', 'basin']);
   // The points of the floor that are under them.
   readonly under: Uint8Array;
   private readonly by = new Map<number, Stood[]>();

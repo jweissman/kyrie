@@ -2,7 +2,7 @@ import type { Motif } from '../prop-patterns';
 import type { Colour } from './brush';
 import type { Vertex } from './surface';
 import { ThingBrush } from './thing-brush';
-import { Solid } from './solid';
+import { Handwork } from './handwork';
 
 const gold: Colour = [224, 157, 52], bright: Colour = [255, 217, 126], brass: Colour = [149, 83, 28];
 const ink: Colour = [41, 36, 44], blue: Colour = [31, 71, 119], red: Colour = [161, 34, 39];
@@ -10,7 +10,7 @@ const paper: Colour = [222, 197, 148], chalk: Colour = [245, 234, 205], wood: Co
 const silver: Colour = [158, 183, 191], jade: Colour = [23, 149, 111], tau = Math.PI * 2;
 
 // Loose pieces and their smaller counterparts on a worktable. All dimensions here fit inside one square.
-export class Treasury extends Solid {
+export class Treasury extends Handwork {
   protected piece(kind: Motif): boolean {
     switch (kind) {
       case 'ruby': case 'jewel': case 'sapphire': this.cut(kind); break;
@@ -20,7 +20,7 @@ export class Treasury extends Solid {
       case 'quill': case 'feather': this.feather(kind === 'feather'); break;
       case 'orb': case 'mirror': case 'plate': this.round(kind); break;
       case 'ring': case 'hoop': this.band(kind === 'ring'); break;
-      default: return false;
+      default: return this.implement(kind);
     }
     return true;
   }

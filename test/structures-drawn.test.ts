@@ -315,6 +315,44 @@ describe('furnishing a room', () => {
     const places = [{ id: 'one', depth: 0, role }];
     return StructureStood.of(StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, book))!;
   };
+  it('keeps the green bed inside six pockets and above the feet as the billiard table turns', () => {
+    const plan = StructurePlan.of(stood('library', 'under')), [x, y] = plan.rooms[0]!.at, unit = 24;
+    for (const facing of [0, 1, 2, 3] as const) {
+      const [w, h] = facing % 2 ? [4, 2] : [2, 4];
+      const at = [x + 1, y + 2, w, h] as const;
+      const fixtures = [{ kind: 'billiard' as const, at, facing, room: 'one' }];
+      const { things, sheet: { from } } = new PlanRelief({ ...plan, fixtures }, unit);
+      const pockets = new Set<string>();
+      let green = 0;
+      for (const [foot, row] of things.surfaces!) {
+        for (let i = 0; i < row.length; i += 6) {
+          const u = (row[i]! + 0.5) / unit + from.left - at[0], v = foot / unit + from.top - at[1];
+          const [a, b] = facing % 2 ? [u, v] : [v, u];
+          if (row[i + 3]! > 2 * row[i + 2]!) { green++; }
+          if (row[i + 2]! < 29 && Math.abs(0.84 - Math.abs(1 - b)) < 0.08 && foot - row[i + 1]! > unit * 0.6) {
+            pockets.add(Math.round(a / 2) + '/' + Math.round(b / 2));
+          }
+        }
+      }
+      expect(green).toBeGreaterThan(4 * unit * unit);
+      expect(pockets.size).toBe(6);
+    }
+  });
+  it('carries the pall on two poles and sets the stone lid on a solid tomb', () => {
+    const plan = StructurePlan.of(stood('library', 'under')), [x, y] = plan.rooms[0]!.at, unit = 40;
+    for (const kind of ['bier', 'tomb'] as const) {
+      const at = [x + 2, y + 2, 1, 2] as const, fixtures = [{ kind, at, facing: 1 as const, room: 'one' }];
+      const { things, sheet: { from, wide } } = new PlanRelief({ ...plan, fixtures }, unit);
+      const height = (u: number, v: number) =>
+        things.high[(at[1] - from.top) * unit * wide + v * wide + (at[0] - from.left) * unit + u]!;
+      expect(height(20, 40)).toBeGreaterThan(unit * (kind === 'tomb' ? 0.6 : 0.4));
+      if (kind === 'bier') {
+        expect(height(20, 9)).toBe(0);
+        expect(height(6, 9)).toBeGreaterThan(0);
+        expect(height(33, 9)).toBeGreaterThan(0);
+      } else { expect(height(20, 9)).toBeGreaterThan(0); }
+    }
+  });
   it('keeps a reading table among the shelves with the chairs facing its edges', () => {
     const plan = StructurePlan.of(stood('library'));
     const { fixtures } = plan, desk = fixtures.find(f => f.kind === 'table')!;

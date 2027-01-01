@@ -1,5 +1,4 @@
 import type { FloorPlan, PlanFixture, Point } from '../plan-types';
-import type { StructureThing } from '../structure-types';
 import type { Colour } from './brush';
 import { Cellarage } from './cellarage';
 import { CutStone } from './cut-stone';
@@ -9,7 +8,9 @@ import { Devotions } from './devotions';
 import { Fittings } from './fittings';
 import { Grown } from './grown';
 import { Housed } from './housed';
+import { Ironwork } from './ironwork';
 import { Joinery } from './joinery';
+import { Monuments } from './monuments';
 import { PropPainter } from './prop-painter';
 import { Sights } from './sights';
 import { Statues } from './statues';
@@ -17,26 +18,20 @@ import { StillLife } from './still-life';
 import { Stones } from './stones';
 import { TableLaid } from './table-laid';
 import { Throne } from './throne';
+import { Undergrowth } from './undergrowth';
 import { ThingBrush, type Lamp, type Placed, type ThingPaint } from './thing-brush';
-
-type Box = Placed['box'];
 
 // What stands and lies in the rooms, each built up of a few plain shapes with a colour and a height, a square high
 // being 1. The nearer hides the farther by its height alone, so that they are painted in any order.
 export class Things {
-  private static readonly stone: Colour = [150, 141, 124];
-  private static readonly dark: Colour = [66, 46, 31];
-  private static readonly iron: Colour = [84, 84, 87];
-  private static readonly cloth: Colour = [112, 46, 40];
-  private static readonly flame: Colour = [255, 178, 96];
   private readonly by: ThingBrush;
-  private constructor(to: ThingPaint, private readonly face: Colour, private readonly own: boolean) {
+  private constructor(to: ThingPaint, private readonly face: Colour) {
     this.by = new ThingBrush(to);
   }
   // What takes long to paint, and lights nothing.
   private static readonly great: ReadonlySet<PlanFixture['kind']> = new Set<PlanFixture['kind']>(['canopy', 'statue', 'figure', 'effigy']);
   static of(plan: FloorPlan, to: ThingPaint): Lamp[] {
-    const { on } = to, things = new Things(to, Stones.of(plan).face, !!plan.shapes);
+    const { on } = to, things = new Things(to, Stones.of(plan).face);
     for (const f of plan.fixtures) {
       if (Things.great.has(f.kind) || Grown.isTree(f.kind)) {
         // A wall-sized tile need not grow the rest of the forest. Include the crown and its shadow.
@@ -51,7 +46,7 @@ export class Things {
   }
   // One of them by itself.
   static one(plan: FloorPlan, thing: PlanFixture, to: ThingPaint): Lamp[] {
-    const things = new Things(to, Stones.of(plan).face, !!plan.shapes);
+    const things = new Things(to, Stones.of(plan).face);
     things.thing(thing, plan);
     return things.by.lamps;
   }
@@ -76,75 +71,32 @@ export class Things {
       return;
     }
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
-      || Sights.paint(kind, placed, this.by)) { return; }
-    if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.kept(kind, placed)) {
-      this.left(kind, placed);
-    }
+      || Ironwork.paint(kind, placed, this.by) || Monuments.paint(kind, placed, this.by)
+      || Sights.paint(kind, placed, this.by) || Undergrowth.paint(kind, placed, this.by)) { return; }
+    if (kind === 'web') { this.web([x, y]); }
+    else if (kind === 'fire' || kind === 'hearth') { this.lit(kind, placed); }
   }
-  // A colour of cut stone, as it is in this building: one told as a record is of a stone of its own, its pillars too.
-  private hewn([r, g, b]: Colour): Colour {
-    const { face, own } = this;
-    return own ? [r * (0.3 + 0.7 * face[0] / 118), g * (0.3 + 0.7 * face[1] / 107), b * (0.3 + 0.7 * face[2] / 92)]
-      : [r, g, b];
-  }
-  private stony(kind: StructureThing, { box, cx, cy, across }: Placed): boolean {
-    const { stone } = Things, [x, y, w, h] = box;
-    switch (kind) {
-      case 'pillar':
-        this.by.box(box, this.hewn([104, 96, 84]), 0.2, 0.14);
-        this.by.box(box, this.hewn([118, 109, 95]), 0.3, 0.19, 0.12);
-        this.by.on.round(cx, cy, 0.27, { colour: this.hewn([132, 123, 107]), high: 0.98, sheer: true });
-        this.by.on.round(cx, cy, 0.31, { colour: this.hewn(stone), high: 1.06, sheer: true });
-        return true;
-      case 'tomb': case 'bier':
-        this.by.box(box, this.hewn([118, 110, 97]), 0.36); this.by.box(box, this.hewn([148, 139, 123]), 0.46, 0.2);
-        if (kind === 'tomb') {
-          if (across) { this.by.box([x + 0.3, y + 0.34, w - 0.6, h - 0.68], this.hewn([170, 161, 145]), 0.58, 0,
-            0.14); }
-          else { this.by.box([x + 0.34, y + 0.3, w - 0.68, h - 0.6], this.hewn([170, 161, 145]), 0.58, 0, 0.14); }
-        }
-        return true;
-      case 'altar':
-        this.by.box(box, this.hewn([146, 137, 120]), 0.55, 0.14, 0.03);
-        this.by.box(across ? [x + w * 0.32, y + 0.13, w * 0.36, h - 0.26]
-          : [x + 0.13, y + h * 0.32, w - 0.26, h * 0.36],
-          Things.cloth, 0.57, 0, 0);
-        for (const q of [0.16, 0.84]) { this.by.candle(across ? x + w * q : cx, across ? cy : y + h * q, 0.55); }
-        this.by.lamps.push({ x: cx, y: cy, bright: 0.4, reach: 3.2 });
-        return true;
-      case 'throne':
-        this.by.box(box, this.hewn([118, 109, 95]), 0.3, 0.06);
-        this.by.box([cx - 0.4, cy - 0.4, 0.8, 0.8], [88, 61, 43], 0.62, 0, 0.04);
-        this.by.box([cx - 0.26, cy - 0.26, 0.52, 0.52], Things.cloth, 0.66, 0);
-        return true;
-      default: return false;
-    }
-  }
-  private lit(kind: StructureThing, placed: Placed): boolean {
-    const { iron, flame } = Things, { box, cx, cy, facing } = placed;
-    if (kind === 'brazier') {
-      this.by.round(cx, cy, 0.3, ThingBrush.of3(iron, 0.8), 0.4); this.by.round(cx, cy, 0.34, iron, 0.6);
-      this.by.on.round(cx, cy, 0.24, { colour: [214, 92, 38], high: 0.62, glow: true });
-      if (!this.by.cold) { this.by.on.round(cx, cy, 0.14, { colour: flame, high: 0.74, to: 0.62, glow: true }); }
-      this.by.burns([cx, cy], [0.95, 6], { wide: 0.27, high: 0.6 });
-      return true;
-    }
-    if (kind !== 'hearth' && kind !== 'fire') { return false; }
+  private lit(kind: 'fire' | 'hearth', placed: Placed): void {
+    const { box, cx, cy, facing } = placed;
     if (kind === 'hearth') { this.chimney(box, facing); }
     else {
+      for (const s of [-1, 1]) {
+        for (let i = -4; i <= 4; i++) {
+          this.by.round(cx + i * 0.065, cy + s * i * 0.055, 0.066, i % 3 ? [71, 43, 30] : [98, 54, 36], 0.16);
+        }
+      }
       for (let i = 0; i < 9; i++) {
         this.by.round(cx + Math.cos(i * 0.7) * 0.36, cy + Math.sin(i * 0.7) * 0.34, 0.09, [104, 95, 82], 0.14);
       }
     }
     const long = Math.max(box[2], box[3]);
-    if (kind === 'hearth' && long >= 4) { this.grate(placed, long); return true; }
+    if (kind === 'hearth' && long >= 4) { this.grate(placed, long); return; }
     for (const [r, colour, high] of [[0.27, [208, 84, 34], 0.22], [0.18, [246, 140, 58], 0.3],
       [0.09, [255, 210, 130], 0.4]] as const) {
       if (this.by.cold && high > 0.25) { break; }
       this.by.on.round(cx, cy, r, { colour, high, to: high - 0.08, glow: true });
     }
     this.by.burns([cx, cy], [1.1, 7], { wide: 0.27, high: 0.22, steady: kind === 'hearth' });
-    return true;
   }
   // A grate of four squares or more: a bed of coals the whole way along it, no two alike, and as many small fires on
   // that as there is room for.
@@ -176,7 +128,12 @@ export class Things {
     // Along the wall from so far to so far, and out from it.
     for (const [a, b, back, front, high, tone] of [[0.06, long - 0.06, 0.3, 0.94, 0.05, 0.28],
       [0.06, long - 0.06, 0.02, 0.36, breast, 1], [0.06, jamb, 0.02, 0.76, side, 1.12],
-      [long - jamb, long - 0.06, 0.02, 0.76, side, 1.12]] as const) {
+      [long - jamb, long - 0.06, 0.02, 0.76, side, 1.12],
+      [0.03, long - 0.03, 0.02, 0.4, breast + 0.07, 0.72],
+      [0.06, long - 0.06, 0.04, 0.36, breast + 0.11, 1.3],
+      [0.03, jamb + 0.03, 0.4, 0.79, side + 0.06, 1.34],
+      [long - jamb - 0.03, long - 0.03, 0.4, 0.79, side + 0.06, 1.34],
+      [0.04, long - 0.04, 0.84, 0.97, 0.09, 0.71]] as const) {
       const at = facing === 1 ? [x + a, y + back, b - a, front - back] as const
         : facing === 3 ? [x + a, y + 1 - front, b - a, front - back] as const
           : facing === 0 ? [x + back, y + a, front - back, b - a] as const
@@ -184,75 +141,15 @@ export class Things {
       this.by.box(at, [stone[0] * tone, stone[1] * tone, stone[2] * tone], high, 0, 0.04);
     }
   }
-  private kept(kind: StructureThing, { box, cx, cy, across, facing }: Placed): boolean {
-    const { dark } = Things, [x, y, w, h] = box;
-    switch (kind) {
-      case 'bed': {
-        const pillow: Box = facing === 0 ? [x + 0.16, y, 0.4, h] : facing === 2 ? [x + w - 0.56, y, 0.4, h]
-          : facing === 1 ? [x, y + 0.16, w, 0.4] : [x, y + h - 0.56, w, 0.4];
-        this.by.box(box, dark, 0.22); this.by.box(box, [112, 60, 50], 0.3, 0.16);
-        this.by.box(pillow, [160, 150, 129], 0.36, across ? [0, 0.22, 0, 0.22] : [0.22, 0, 0.22, 0], 0.08);
-        return true;
-      }
-      case 'urn':
-        this.by.on.round(cx, cy, 0.25, { colour: [130, 87, 61], high: 0.5, to: 0.3 });
-        this.by.round(cx, cy, 0.14, [120, 80, 56], 0.54); this.by.round(cx, cy, 0.09, [46, 30, 23], 0.54);
-        return true;
-      default: return false;
-    }
-  }
-  private left(kind: StructureThing, { box: [x, y], cx, cy, dice }: Placed): void {
-    if (kind === 'spike') {
-      // A foot, and a point on it that leans a little; and most often a lesser one beside it.
-      for (const [r, high, off] of [[dice.between(0.22, 0.3), dice.between(0.7, 1.1), [dice.either(0.06), 0.06]],
-        [dice.between(0.12, 0.17), dice.between(0.3, 0.5), [dice.next() < 0.5 ? -0.27 : 0.27, 0.24]]] as const) {
-        const at = [cx + off[0], cy + off[1]] as const, lean = dice.either(0.05);
-        this.by.on.round(at[0], at[1], r * 1.3, { colour: [96, 86, 72], high: high * 0.22, to: 0 });
-        this.by.on.round(at[0] + lean, at[1], r * 0.8, { colour: [112, 101, 85], high: high * 0.6, to: high * 0.12 });
-        this.by.on.round(at[0] + lean * 1.6, at[1] - r * 0.1, r * 0.42,
-          { colour: [134, 122, 103], high, to: high * 0.45 });
-      }
-    } else if (kind === 'mushroom') {
-      for (let i = 0; i < 4; i++) {
-        const high = dice.between(0.16, 0.32);
-        this.by.on.round(x + dice.between(0.2, 0.8), y + dice.between(0.2, 0.8), dice.between(0.07, 0.15),
-          { colour: [172, 143, 107], high, to: high - 0.08 });
-      }
-    } else if (kind === 'bones') {
-      for (let i = 0; i < 4; i++) {
-        const [u, v, turn] = [x + dice.between(0.28, 0.72), y + dice.between(0.28, 0.72), dice.next() * 3.1];
-        this.by.lies.line([[u - 0.17 * Math.cos(turn), v - 0.17 * Math.sin(turn)], [u + 0.17 * Math.cos(turn), v
-          + 0.17 * Math.sin(turn)]], 0.055, { colour: [178, 168, 145] });
-      }
-    } else if (kind === 'rubble') {
-      for (let i = 0; i < 7; i++) {
-        const r = 0.05 + 0.12 * dice.next() ** 2, tone = dice.between(0.8, 1.1),
-          at = [x + dice.between(0.2, 0.8), y + dice.between(0.2, 0.8)] as const;
-        this.by.on.shape(Array.from({ length: 6 }, (_, k) => {
-          const turn = k * 1.047 + dice.next() * 0.6;
-          return [at[0] + r * Math.cos(turn), at[1] + r * Math.sin(turn)] as const;
-        }), { colour: ThingBrush.of3([114, 104, 89], tone), high: r * 1.6 });
-      }
-    } else if (kind === 'roots') {
-      for (let i = 0; i < 3; i++) {
-        const line = [[x + dice.between(0.15, 0.85), y + 0.1] as const];
-        for (let k = 0; k < 5; k++) {
-          const last = line.at(-1)!;
-          line.push([Math.min(x + 0.92, Math.max(x + 0.08, last[0] + dice.either(0.18))), last[1] + 0.16]);
-        }
-        this.by.lies.line(line, 0.05, { colour: [86, 64, 44] });
-      }
-    } else if (kind === 'web') { this.web([x, y]); }
-  }
   // From its corner of the square to where it hangs on either wall, thread after thread, with a few across them.
   private web([x, y]: Point): void {
-    const thread = { colour: [168, 160, 146], dark: 0.3 } as const;
+    const thread = { colour: [205, 200, 192], dark: 0.55 } as const;
     for (const q of [0.3, 0.55, 0.8]) {
       this.by.lies.line([[x + 0.06 + q, y + 0.06], [x + 0.06 + q * 0.5, y + 0.06 + q * 0.5], [x + 0.06, y + 0.06 + q]],
-        0.02, thread);
+        0.032, thread);
     }
-    for (const [u, v] of [[0.85, 0.12], [0.55, 0.55], [0.12, 0.85]] as const) {
-      this.by.lies.line([[x + 0.04, y + 0.04], [x + u, y + v]], 0.02, thread);
+    for (const [u, v] of [[0.91, 0.07], [0.69, 0.27], [0.55, 0.55], [0.27, 0.69], [0.07, 0.91]] as const) {
+      this.by.lies.line([[x + 0.04, y + 0.04], [x + u, y + v]], 0.032, thread);
     }
   }
 }

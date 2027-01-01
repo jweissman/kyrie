@@ -30,18 +30,33 @@ export class Craft extends Treasury {
     }
   }
   private panel = false;
+  private finishIndex = 0;
+  timber(name: string): void {
+    for (const ch of name) { this.finishIndex = (this.finishIndex * 31 + ch.charCodeAt(0)) % 5; }
+  }
   private table(width: number): void {
     const w = 90 * width / this.scale;
-    for (const x of [10 - w / 2, w / 2 - 10]) {
-      for (const y of [-30, 30]) { this.block(dark, x, y, 0, 11, 11, 39); }
-      this.block(oak, x, 0, 9, 7, 68, 7);
-    }
-    this.block(dark, 0, 0, 31, w - 6, 74, 7);
-    for (const y of [-27, 0, 27]) { this.block(oak, 0, y, 37, w, 26, 5); }
+    const hides: Colour[] = [[74, 50, 41], [40, 62, 61], [67, 49, 54], [50, 54, 68], [82, 60, 37]];
+    const edge: Colour = [178, 117, 62];
     for (const s of [-1, 1]) {
-      const x = s * (w / 2 - 7);
-      this.block(brass, x, 0, 42, 6, 80, 1);
-      for (const y of [-32, 32]) { this.orb(gold, x, y, 43, 2.7); }
+      const x = s * (w / 2 - 13);
+      for (const y of [-31, 31]) {
+        this.block(dark, x, y, 0, 11, 11, 39);
+        this.block(brass, x, y, 2, 13, 13, 6, 2);
+        this.rod(oak, 3, [x, y, 13], [x - 23 * s, y, 34]);
+      }
+      this.block(oak, x, 0, 9, 7, 68, 7);
+      this.block(dark, 0, s * 32, 27, w - 28, 6, 9);
+      this.block(edge, 0, s * 36, 29, w - 31, 2, 2);
+    }
+    this.block(dark, 0, 0, 33, w - 4, 76, 5);
+    this.block(oak, 0, 0, 37, w, 83, 5, 2);
+    this.block(hides[this.finishIndex]!, 0, 0, 41, w - 26, 69, 1.5);
+    for (const s of [-1, 1]) {
+      const x = s * (w / 2 - 8);
+      this.block(edge, x, 0, 42, 7, 79, 2, 1);
+      for (const y of [-31, 31]) { this.orb(ink, x, y, 44, 2.8); }
+      this.block(brass, 0, s * 31, 42, w - 31, 1.6, 1);
     }
   }
   private plaque(width: number): void {
@@ -49,9 +64,13 @@ export class Craft extends Treasury {
     const w = 94 * width / this.scale;
     this.block([89, 78, 67], 0, 0, 0, w, 85, 8);
     this.block([163, 141, 106], 0, 0, 8, w - 12, 75, 20);
-    this.block(ivory, 0, 0, 28, w, 87, 6);
+    this.block(ivory, 0, 0, 28, w, 87, 6, 3);
     this.block(brass, 0, 0, 34, w - 8, 79, 3);
-    this.block(teal, 0, 0, 37, w - 13, 73, 2);
+    const enamel: Colour[] = [teal, [83, 37, 46], [35, 52, 85], [56, 44, 73], [43, 67, 53]];
+    this.block(enamel[this.finishIndex]!, 0, 0, 37, w - 13, 73, 2);
+    for (let i = -3; i <= 3; i++) {
+      this.block(brass, i * (w - 30) / 6, 0, 8, 5, 79, 20);
+    }
     for (const s of [-1, 1]) {
       this.block(gold, s * w * 0.185, 0, 39, 2, 70, 1);
       for (const y of [-31, 31]) { this.orb(gold, s * (w / 2 - 13), y, 40, 3.4); }
@@ -68,7 +87,7 @@ export class Craft extends Treasury {
       for (let i = 1; i < path.length; i++) { this.rod(colour, width * 4, path[i - 1]!, path[i]!); }
       return;
     }
-    this.carve(colour, path, z);
+    this.relief(colour, path, z, this.panel ? 2 : 4);
   }
   private tool(kind: Motif): boolean {
     switch (kind) {

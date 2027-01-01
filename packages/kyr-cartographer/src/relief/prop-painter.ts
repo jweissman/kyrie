@@ -25,7 +25,10 @@ export class PropPainter {
     private readonly setting?: Exclude<StructureLaid, 'crocks'>) {}
   paint(prop: Prop, kind: string): void {
     const wide = kind === 'inlay' || kind === 'worktable';
-    if (wide || kind === 'find') { this.craft = new Craft(this.it, this.by); }
+    if (wide || kind === 'find') {
+      this.craft = new Craft(this.it, this.by);
+      this.craft.timber(prop.name);
+    }
     const { box: [x, y, w, h], facing } = this.it;
     const across = Math.max(w, h), depth = Math.min(w, h);
     const size = Math.min(depth, across / (wide ? 2 : 1)), length = wide ? size * 2 : size;

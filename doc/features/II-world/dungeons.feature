@@ -1867,6 +1867,16 @@ Feature: Dungeons and sites
     In: the parts of a loose thing
     Test: keeps books out of the kitchen even when the dresser breaks
 
+  Scenario: A billiard table keeps its felt and all six pockets in either bay
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: keeps the green bed inside six pockets and above the feet as the billiard table turns
+
+  Scenario: The carrying poles extend past the pall on a bier
+    Spec: test/structures-drawn.test.ts
+    In: furnishing a room
+    Test: carries the pall on two poles and sets the stone lid on a solid tomb
+
   Scenario: The chairs face the reading table and the armour stands by the walls
     Spec: test/structures-drawn.test.ts
     In: furnishing a room

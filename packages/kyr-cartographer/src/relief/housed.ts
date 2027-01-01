@@ -1,119 +1,179 @@
-import { Candles } from '../candles';
 import type { StructureThing } from '../structure-types';
 import type { Colour } from './brush';
-import { ThingBrush, type Placed } from './thing-brush';
+import { Solid } from './solid';
+import type { Placed, ThingBrush } from './thing-brush';
 
-// What a great house or a workshop has in it that a hole in the ground has not.
-export class Housed {
-  // Whether it is one of these, and drawn.
+const oak: Colour = [119, 66, 39], dark: Colour = [66, 35, 26], gilt: Colour = [202, 147, 66];
+const red: Colour = [142, 48, 53], wine: Colour = [84, 30, 40], linen: Colour = [220, 203, 164];
+const ebony: Colour = [46, 32, 33], black: Colour = [21, 16, 21];
+
+export class Housed extends Solid {
+  private static readonly pieces = ['bed', 'greatbed', 'sofa', 'billiard', 'piano', 'throne', 'greatthrone'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
-    return this.seated(kind, it, by) || this.lit(kind, it, by) || this.worked(kind, it, by);
+    const piece = this.pieces.find(p => p === kind);
+    if (!piece) { return false; }
+    const f = new Housed(it, by);
+    f[piece]();
+    f.finish();
+    return true;
   }
-  private static seated(kind: StructureThing, { box, cx, cy, across, facing, dice }: Placed, by: ThingBrush): boolean {
-    const [x, y, w, h] = box;
-    switch (kind) {
-      case 'sofa': {
-        // Its back is to what it is turned from.
-        const back = facing === 0 ? [0.3, 0.16, 0.12, 0.16] : facing === 1 ? [0.16, 0.3, 0.16, 0.12]
-          : facing === 2 ? [0.12, 0.16, 0.3, 0.16] : [0.16, 0.12, 0.16, 0.3];
-        by.box(box, [92, 42, 46], 0.44, 0.1, 0.12);
-        by.box(box, [134, 62, 62], 0.3, back as unknown as [number, number, number, number], 0.08);
-        return true;
+  private bed(): void { this.bedding(false); }
+  private greatbed(): void { this.bedding(true); }
+  private bedding(great: boolean): void {
+    const [w, d] = this.align(great ? 'either' : 'deep');
+    const x = w / 2 - 12, y = d / 2 - 12, z = great ? 31 : 21;
+    const quilt: Colour = great ? [95, 52, 82] : [142, 61, 45];
+    const edge: Colour = great ? [156, 100, 118] : [188, 116, 75];
+    for (const a of [-x, x]) {
+      for (const b of [-y, y]) {
+        const top = great ? 118 : b < 0 ? 61 : 34;
+        this.block(dark, a, b, 0, 12, 12, z);
+        this.turn(oak, a, b, z, 7, z + 6, 7, top - 6, 4, top, 7, top, 0);
+        this.orb(great ? gilt : oak, a, b, top + 4, 6);
       }
-      case 'greatbed': {
-        const head = facing % 2 ? [x + 0.3, facing === 1 ? y + 0.2 : y + h - 0.7, w - 0.6, 0.5] as const
-          : [facing === 0 ? x + 0.2 : x + w - 0.7, y + 0.3, 0.5, h - 0.6] as const;
-        by.box(box, [74, 48, 32], 0.34, 0.08, 0.04); by.box(box, [96, 56, 76], 0.42, 0.2, 0.08);
-        by.box(head, [206, 196, 174], 0.48, 0, 0.1);
-        for (const u of [x + 0.16, x
-          + w - 0.16]) { for (const v of [y + 0.16, y + h - 0.16]) { by.round(u, v, 0.09, [104, 68, 44], 1.2); } }
-        return true;
+    }
+    this.block(oak, 0, -y, z - 6, 2 * x, 9, 42, 3);
+    this.block(oak, 0, y, z - 8, 2 * x, 8, 19, 3);
+    this.block(dark, 0, 0, z - 10, w - 18, 2 * y, 11);
+    this.block(linen, 0, 0, z, w - 23, 2 * y - 7, 13, 5);
+    const n = great ? 2 : 1, span = (w - 33) / n;
+    for (let i = 0; i < n; i++) {
+      this.block([247, 230, 194], (i + 0.5 - n / 2) * span, 26 - y, z + 12, span - 4, 35, 14, 7);
+    }
+    this.block(quilt, 0, 21, z - 3, w - 13, 2 * y - 52, 21, 7);
+    this.block(edge, 0, 57 - y, z + 16, w - 19, 18, 7, 3);
+    for (const b of [y - 26, y - 19, 60 - y]) {
+      this.block(great ? gilt : linen, 0, b, z + (b === 60 - y ? 23 : 18), w - 27, 3, 1);
+    }
+    if (great) { this.brocade(x, y, z); }
+  }
+  private brocade(x: number, y: number, z: number): void {
+    this.rod(oak, 4, [-x, -y, 109], [x, -y, 109]);
+    this.block(gilt, 0, -y, z + 32, 2 * x, 11, 3, 1);
+    const span = x > 130 ? 3 : 1;
+    for (let i = 0; i < span; i++) {
+      const a = (i - (span - 1) / 2) * 2 * x / span;
+      this.block(dark, a, -y, z + 3, 2 * x / span - 15, 11, 23, 2);
+      this.block(oak, a, -y, z + 6, 2 * x / span - 23, 13, 17, 3);
+    }
+    for (const s of [-1, 1]) {
+      this.rod(oak, 4, [s * x, -y, 109], [s * x, y, 109]);
+      for (const u of [0, 7, 14]) {
+        this.rod([116, 46, 70], 7, [s * (x - u), -y, 111], [s * (x - u / 2), -y + 5, 53], 4);
       }
-      case 'piano':
-        by.box(box, [34, 28, 28], 0.5, 0.08, 0.3); by.box(box, [52, 44, 44], 0.52, [0.3, 0.2, 0.3, 0.6], 0.2);
-        by.box([x + 0.15, y + h - 0.42, w - 0.3, 0.26], [226, 220, 204], 0.5, 0, 0);
-        for (let i = 1; i < (w - 0.3) * 6; i++) { by.on.line([[x + 0.15 + i / 6, y + h - 0.42],
-          [x + 0.15 + i / 6, y + h - 0.26]], 0.03, { colour: [30, 24, 24] }); }
-        return true;
-      case 'billiard': {
-        by.box(box, [88, 57, 36], 0.5, 0.06, 0.06); by.box(box, [48, 98, 70], 0.48, 0.24, 0.02);
-        const balls: Colour[] = [[200, 60, 48], [236, 230, 214], [214, 170, 70]];
-        for (const colour of balls) { by.round(x + dice.between(0.4, w - 0.4), y + dice.between(0.4, h - 0.4), 0.06,
-          colour, 0.54); }
-        return true;
+      this.block(gilt, s * (x - 7), -y + 8, 65, 22, 9, 5);
+      this.block([161, 99, 106], s * (x - 13), 27, z + 18, 4, 2 * y - 103, 1);
+      for (const t of [-1, 1]) {
+        this.rod(gilt, 1.9, [0, 20 + s * 26, z + 18], [t * 22, 20, z + 18]);
+        if (x > 130) {
+          this.rod([161, 99, 106], 2, [0, 20 + s * 51, z + 18], [t * 61, 20, z + 18]);
+          this.orb(gilt, t * 80, 20 + s * 8, z + 18, 4, 4, 2);
+        }
       }
-      case 'coffin':
-        by.box(box, [44, 38, 44], 0.4, 0.14, 0.1); by.box(box, [74, 64, 72], 0.5, 0.24, 0.08);
-        by.box(across ? [x + 0.3, cy - 0.04, w - 0.6, 0.08] : [cx - 0.04, y + 0.3, 0.08, h - 0.6], [146, 138, 128],
-          0.52, 0, 0);
-        return true;
-      default: return false;
+    }
+    this.orb(gilt, 0, 20, z + 18, 7, 7, 2);
+  }
+  private sofa(): void {
+    const [w] = this.align(), x = w / 2 - 20, n = Math.max(1, Math.round(w / 100));
+    this.block(dark, 0, 0, 11, w - 24, 75, 9, 3);
+    this.block(wine, 0, 0, 19, w - 20, 74, 11);
+    this.block(wine, 0, -30, 26, w - 24, 19, 44, 6);
+    for (let i = 0; i < n; i++) {
+      const span = (2 * x - 21) / n, a = (i - n / 2 + 0.5) * span;
+      this.block(red, a, -24, 31, span - 1, 21, 38, 6);
+      this.block(red, a, 10, 29, span - 1, 58, 13, 6);
+      for (const b of [-1, 1]) { this.orb(wine, a + b * span / 5, -15, 55, 3); }
+    }
+    for (const a of [-x, x]) {
+      for (const b of [-31, 31]) { this.turn(oak, a, b, 0, 5, 9, 8, 14, 6); }
+      this.block(wine, a, 4, 23, 19, 68, 26);
+      this.rod(red, 12, [a, -34, 49], [a, 38, 49]);
+      this.orb(gilt, a, 38, 49, 6, 3, 6);
+      this.block(oak, a, 0, 14, 13, 74, 4);
+      this.block(gilt, a, 0, 17, 14, 72, 2);
     }
   }
-  private static lit(kind: StructureThing, { box, cx, cy }: Placed, by: ThingBrush): boolean {
-    switch (kind) {
-      case 'lantern':
-        by.box(box, [120, 112, 100], 0.6, 0.24, 0.06); by.glow(cx, cy, 0.15, [255, 214, 140], 0.72);
-        by.light(cx, cy, 0.62, 4.2);
-        return true;
-      case 'candles':
-        for (const { x, y, height } of Candles.wax) { by.candle(cx + x, cy + y, height - 0.24); }
-        by.light(cx, cy, 0.42, 2.8);
-        return true;
-      case 'panel':
-        by.on.box([box[0] + 0.22, box[1] + 0.22, box[2] - 0.44, box[3] - 0.44],
-          { colour: [255, 244, 255], high: 0.06, glow: true }, 0.04);
-        by.light(cx, cy, 0.62, 4.2);
-        return true;
-      case 'console':
-        by.box(box, [70, 70, 84], 0.5, 0.1, 0.06);
-        by.on.box([box[0] + 0.3, box[1] + 0.32, box[2] - 0.6, box[3] - 0.64],
-          { colour: [255, 240, 220], high: 0.52, glow: true }, 0.02);
-        by.light(cx, cy, 0.35, 2.6);
-        return true;
-      default: return false;
+  private billiard(): void {
+    const [w, d] = this.align(), a = w / 2 - 16, b = d / 2 - 16;
+    for (const x of [-a, 0, a]) {
+      for (const y of [-b, b]) {
+        this.turn(dark, x, y, 0, 10, 6, 11, 12, 7, 24, 12, 33, 10, 40, 13);
+        this.turn(gilt, x, y, 7, 11, 10, 10);
+        this.turn(black, x, y, 56, 10, 59, 10, 59, 0);
+      }
+    }
+    this.block(dark, 0, 0, 33, w - 21, d - 21, 13);
+    this.block(gilt, 0, 0, 44, w - 16, d - 16, 3);
+    this.block([25, 68, 58], 0, 0, 47, w - 23, d - 23, 8);
+    this.block([39, 112, 87], 0, 0, 55, w - 42, d - 42, 1);
+    for (const s of [-1, 1]) {
+      this.block(oak, 0, s * b, 47, w - 13, 17, 11, 3);
+      this.block(oak, s * a, 0, 47, 17, d - 32, 11, 3);
+    }
+    for (const s of [-1, 1]) {
+      for (let i = -3; i <= 3; i++) {
+        if (i) { this.orb(linen, i * a / 4, s * (b + 4), 58, 2.4); }
+      }
+    }
+    this.rod(linen, 3, [-a + 16, b - 14, 60], [a * 0.25, b * 0.36, 60], 1.5);
+    this.rod(dark, 4, [-a + 16, b - 14, 60], [-0.63 * a, b - 24, 60], 3);
+    for (const [x, y, c] of [[-0.45, 0, linen], [0.41, -0.3, red], [0.58, -0.1, gilt]] as const) {
+      this.orb(c, a * x, b * y, 65, 8);
     }
   }
-  private static worked(kind: StructureThing, { box, cx, cy, across, dice }: Placed, by: ThingBrush): boolean {
-    const [x, y, w, h] = box;
-    switch (kind) {
-      case 'tank': {
-        const r = w / 2 - 0.12;
-        by.round(cx, cy, r, [96, 112, 112], 1.44); by.round(cx, cy, r * 0.9, [124, 140, 138], 1.5);
-        by.round(cx, cy, r * 0.72, [72, 84, 86], 1.46); by.dome([cx, cy, r * 0.24], [152, 162, 154], 1.62, 1.5);
-        return true;
+  private piano(): void {
+    const [w, d] = this.align(), a = w / 2 - 12, b = d / 2 - 12;
+    for (const x of [-a + 9, a - 9]) {
+      for (const y of [-b + 12, b - 12]) {
+        this.turn(ebony, x, y, 0, 6, 6, 8, 13, 5, 42, 10, 51, 8);
+        this.turn(gilt, x, y, 4, 8, 8, 8);
       }
-      // A drum lying on its side, with a band about it at every square.
-      case 'turbine':
-        for (let i = 0; i < 5; i++) {
-          const z = i / 4, off = 0.1 + 0.3 * z * z, inset = across ? [0.04, off, 0.04, off] : [off, 0.04, off, 0.04];
-          by.box(box, [78 + 46 * z, 92 + 44 * z, 92 + 40 * z], 0.35 + 0.65 * z,
-            inset as unknown as [number, number, number, number], 0.1);
-        }
-        for (let i = 1; i < Math.max(w, h); i++) {
-          by.box(across ? [x + i - 0.05, y + 0.12, 0.1, h - 0.24] : [x + 0.12, y + i - 0.05, w - 0.24, 0.1],
-            [150, 118, 72], 1.02, 0, 0);
-        }
-        return true;
-      case 'machine':
-        by.box(box, [72, 84, 88], 0.8, 0.06, 0.03); by.box(box, [94, 108, 110], 0.86, 0.2, 0.02);
-        for (let i = 0; i < w * h * 2; i++) {
-          by.round(x + dice.between(0.3, w - 0.3), y + dice.between(0.3, h - 0.3), 0.05,
-            ([[230, 110, 60], [110, 220, 200], [60, 70, 74], [50, 58, 60]] as const)[Math.floor(dice.next() * 4)]!,
-              0.9);
-        }
-        return true;
-      case 'pipe':
-        by.box(box, [104, 80, 56], 0.4, across ? [0, 0.28, 0, 0.28] : [0.28, 0, 0.28, 0], 0.1);
-        by.box(box, [142, 112, 78], 0.46, across ? [0, 0.38, 0, 0.42] : [0.38, 0, 0.42, 0], 0.06);
-        return true;
-      case 'cage':
-        for (let i = 0; i <= Math.max(w, h) * 4; i++) {
-          by.box(across ? [x + i * 0.245, y + 0.4, 0.07, 0.2] : [x + 0.4, y + i * 0.245, 0.2, 0.07], [92, 92, 96],
-            0.9, 0, 0);
-        }
-        return true;
-      default: return false;
     }
+    this.block(ebony, 0, 0, 43, 2 * a, 2 * b, 10, 3);
+    this.block(ebony, 0, -17, 51, 2 * a, 2 * b - 34, 24);
+    this.block(gilt, 0, -17, 75, 2 * a, 2 * b - 34, 3);
+    this.block([62, 41, 38], 0, -17, 78, 2 * a + 5, 2 * b - 29, 6, 3);
+    this.block(black, 0, b - 15, 52, 2 * a - 18, 32, 3);
+    const n = w >= 250 ? 35 : 21, span = (2 * a - 20) / n;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5 - n / 2) * span;
+      this.block([245, 231, 200], x, b - 14, 54, span - 0.65, 29, 5, 0.8);
+      if (i % 7 !== 2 && i % 7 !== 6) { this.block(black, x + span / 2, b - 20, 59, span * 0.65, 16, 5); }
+    }
+    this.block(ebony, 0, b - 22, 9, 20, 10, 35);
+    for (const x of [-6, 6]) { this.rod(gilt, 3, [x, b - 22, 9], [x, b + 4, 6]); }
+    for (const s of [-1, 1]) {
+      this.block(oak, s * (a - 7), -17, 84, 2, 2 * b - 49, 1);
+      this.block(oak, 0, -17 + s * (b - 25), 84, 2 * a - 12, 2, 1);
+    }
+    for (const x of [-16, 16]) {
+      this.block(linen, x, b - 59, 84, 31, 40, 3);
+      for (let i = 0; i < 4; i++) { this.block(dark, x, b - 70 + i * 7, 87, 22, 1.6, 1); }
+    }
+  }
+  private throne(): void { this.seat(false); }
+  private greatthrone(): void { this.seat(true); }
+  private seat(great: boolean): void {
+    const [w, d] = this.align(), { face } = this.it, frame = great ? gilt : oak;
+    this.block(face, 0, 0, 0, w - 6, d - 6, 12, 5);
+    if (great) { this.block(face, 0, 0, 12, w - 37, d - 37, 14, 5); }
+    this.lift = great ? 0.26 : 0.12;
+    this.scale = great ? 1.54 : 1;
+    this.block(dark, 0, 0, 21, 78, 62, 13);
+    this.block(red, 0, 3, 33, 65, 54, 11, 5);
+    this.block(frame, 0, -28, 28, 83, 13, 74, 5);
+    this.block(wine, 0, -22, 39, 62, 10, 55, 5);
+    for (const s of [-1, 1]) {
+      const x = s * 37;
+      for (const y of [-29, 25]) {
+        const h = y < 0 ? 103 : 56;
+        this.block(frame, x, y, 0, 11, 11, h, 3);
+        this.orb(gilt, x, y, h, 6);
+      }
+      this.block(frame, x, 0, 51, 13, 66, 8, 3);
+      this.rod(gilt, 4, [x, -29, 98], [0, -29, 115]);
+      for (const t of [-1, 1]) { this.rod(gilt, 2, [0, -15, 70 + t * 16], [s * 11, -15, 70]); }
+    }
+    this.orb(gilt, 0, -29, 115, 6);
   }
 }

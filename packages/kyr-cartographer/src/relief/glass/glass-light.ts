@@ -103,7 +103,8 @@ export class GlassLight {
         const before = x ? last[x - 1]! * aside + last[x]! * (1 - aside) : 0, past = Math.max(0, before - falls / q);
         const s = Math.floor((y + 0.5) * by) * wide + Math.floor((x + 0.5) * by);
         out.at[y * out.wide + x] = past;
-        now[x] = Math.max(past, things.paint[s * 4 + 3]! > 0.5 ? things.high[s]! / unit : 0);
+        // A carved surface stores its colour on the projected face. Its height is still here at the foot.
+        now[x] = Math.max(past, things.high[s]! / unit);
       }
       [last, now] = [now, last];
     }

@@ -131,7 +131,7 @@ export class Trees extends Foliage {
     this.roots(0, 8);
     this.rod(wood, 9, [0, 33, 12], [0, 33, top], 1);
     for (let i = 0; i < 7; i++) {
-      const z = 51 + i * 22, r = fir ? 82 - i * 11 : 34 - Math.max(0, i - 2) * 5.6;
+      const z = 51 + i * 22, r = fir ? 82 - i * 11 : 43 - Math.max(0, i - 2) * 7;
       if (!fir) {
         this.tuft([0, 33, z], r, leaf.cypress, i < 5 ? 1.1 : 2.2, 0.46 + i * 0.09);
         continue;
@@ -185,9 +185,9 @@ export class Trees extends Foliage {
       const frond: Vertex = [u * r, v * 61, i % 2 ? 109 : 125];
       for (let j = 0; j < 10; j++) {
         const f = j / 10, base = this.tip(frond, f), [x, y, z] = this.tip(frond, f + 0.12);
-        const d = 15 * Math.sin(0.2 + f * 3);
+        const d = 19 * Math.sin(0.2 + f * 3);
         this.rod(colour, 2, base, [x, y, z]);
-        for (const s of [-1, 1]) { this.blade(colour, base, [x - v * d * s, y + u * d * s, z - d], 5); }
+        for (const s of [-1, 1]) { this.blade(colour, base, [x - v * d * s, y + u * d * s, z - d], 7); }
       }
     }
     for (let i = -1; i <= 1; i++) { this.orb(wood, 13 + i * 8, 40, 135 + i % 2 * 4, 6); }
