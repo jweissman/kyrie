@@ -133,4 +133,26 @@ describe('an aim that waits for a day its story counts', () => {
     await t.play('=19:00');
     expect(t.gold.map(a => a.label)).toEqual(['Lie down, hands open']);
   }, 30000);
+  // Somebody told all there is to tell them is not led back to for the day it bears fruit: told of the forged seal, the
+  // reeve of a first town had been gold fifteen times in eighty acts, with nothing left to say (OR-176).
+  it('is not led back to whoever has been told already, and is to one seen and not told', async () => {
+    const t = await Tiny.start(`Place town "Holm" is settlement. Place green "the green" is room within town outdoors.
+      Place lane "the lane" is room within town outdoors. Passage corner "the corner" is path between green and lane.
+      Person reeve "the reeve" at green { Role "the reeve". Ancestry human. Peaceable. }
+      Entity forged: fact "The bailiff's seal is a forgery.". Relation reported(group). Relation ended(group).
+      Initially Assert established(forged). Initially Assert knows(party, forged).
+      Topic report with reeve "Tell the reeve of the seal" when not reported(party) once { Says "'I will write,' says she.".
+        On discuss { Assert reported(party). } }
+      Rule falls when reported(party) and watch(clock) >= 72 and not ended(party) { Assert ended(party). }
+      Objective seal when not ended(party) toward reeve "The seal is a forgery: tell {reeve}.".
+      Company party "You" of 1 at green. Goal false.`, { horizon: ['inhabitants', 'probing', 'belongings'] });
+    t.follow('seal');
+    const led: string[][] = [], read = () => led.push(t.gold.map(a => a.label));
+    await t.perform('go(t__corner,t__lane)'); read();
+    await t.perform('go(t__corner,t__green)'); read();
+    await t.play('Tell the reeve of the seal'); read();
+    await t.perform('go(t__corner,t__lane)'); read();
+    expect(led).toEqual([['To the green'], ['Talk to the reeve'], [], []]);
+    expect(t.glance.need?.join(' ')).toMatch(/^Your aim waits /);
+  });
 });
