@@ -8,6 +8,7 @@ import { Undertakings } from '../../../src/presentation/undertakings';
 import { AsMeant } from '../../support/as-meant';
 import { GoldenWalk } from '../../support/golden-walk';
 import { TalkWay } from '../../support/talk-way';
+import { Called } from '../../support/called';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Choice and consequence › The First Aims (OR-443; the
 // owner's direction of 24 November, §9): one optional, nested undertaking in three levels (its chapter, "First
@@ -31,7 +32,7 @@ describe('Choice and consequence › The First Aims', () => {
     const play = async (steps: string[]) => {
       for (const step of steps) {
         // Found as the page's player finds it, a talk open (TalkWay, OR-1451).
-        const way = step === 'through' ? undefined : await TalkWay.find(r, s, TalkWay.called(new RegExp(step, 'i')));
+        const way = step === 'through' ? undefined : await TalkWay.find(r, s, TalkWay.called(Called.town(r.session).like(new RegExp(step, 'i'))));
         if (way) { s = way.said; }
         const found = way?.o;
         if (step !== 'through') { expect([step, found?.label]).toEqual([step, expect.any(String)]); }
@@ -41,8 +42,8 @@ describe('Choice and consequence › The First Aims', () => {
       }
     };
     // Down into the workings under the town, by the corn-store: found; and with that, two things done, the undertaking.
-    await play(['^Read the notice on the well-post', "^To Holgar's salt-house",
-      '^Holgar: the rats in the corn-store', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']);
+    await play(['^Read the notice on the well-post', "^To {merchant}'s salt-house",
+      '^{merchant}: the rats in the corn-store', '^Buy a torch', '^To the old corn-store', '^Light a torch', '^Down to the corn-store cellar']);
     expect(achieved()).toEqual(['aims__help_gained', 'aims__dungeon_found']);
     expect(aim()).toBe(true);
     expect(followed()).not.toBe('aims__orient');
@@ -64,7 +65,7 @@ describe('Choice and consequence › The First Aims', () => {
     const told = () => c.history.filter(e => JSON.stringify(e).includes('You have found your feet in Iscoed')).length;
     expect(told()).toBe(1);
     const before = xp();
-    await play(["^To Holgar's salt-house", '^To the landing at Porthalen']);
+    await play(["^To {merchant}'s salt-house", '^To the landing at Porthalen']);
     expect([xp(), told()]).toEqual([before, 1]);
   }, 240000);
 });

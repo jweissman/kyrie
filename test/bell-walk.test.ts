@@ -6,6 +6,7 @@ import { ScreenModel } from '../src/ui/screen-model';
 import { Itineraries } from '../src/presentation/itinerary';
 import { Narrator } from '../src/presentation/narrator';
 import { Pursuit } from '../src/session/pursuit';
+import { Called } from './support/called';
 
 // The expedition the diagnosis of 30 October chose to repair, walked in by the default company from the bridge-foot
 // of Brightbridge in kite, coming home, and played only by what the aims say and the page offers: the empty frame
@@ -76,8 +77,9 @@ describe('the bell the hobs took, walked in from the bridge-foot', () => {
     expect(Walk.told(j)).toContain('The bell goes up into its frame');
     expect(Walk.aims(j).join(' ')).not.toContain('bell');
     await j.step('>s2_innkeeper');
-    expect(j.offers('Ask Aspen about the bell the hobs took')).toBe(false);
-    await j.step('^Tell Aspen about the bell the hobs took');
+    const called = Called.of(j, 'region__s2_');
+    expect(j.offers(called.say('Ask {innkeeper} about the bell the hobs took'))).toBe(false);
+    await j.step(called.say('^Tell {innkeeper} about the bell the hobs took'));
     expect(Walk.told(j)).toContain('will not take your money tonight');
 
     await Walk.setOut(j, 'region__s4_green');

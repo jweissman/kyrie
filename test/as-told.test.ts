@@ -9,6 +9,7 @@ import { Voice } from '../src/narrative/voice';
 import { Played } from './support/played';
 import traffic from '../data/generation/scenes/traffic.json';
 import { LooseCoin } from './support/loose-coin';
+import { Called } from './support/called';
 
 // People and things as the company would speak of them, found playing thorn with a ranger. The widow who sits on her
 // step is "the woman in black" in every choice, as she is on the page, not a name nobody has told the company. A
@@ -112,7 +113,7 @@ describe('as the company would tell it', () => {
     const w = await WorldAssembler.assemble('a1', NodeBundleSource.shared,
       { origin: 'wanderer', party: [{ name: 'Wenna', raceId: 'human', classId: 'warrior' }] });
     const s = await PlaySession.start(w.path, 'a1', w.source);
-    const news = s.campaign.module.actions.find(a => a.name === 'Ask Lambert for news of Valerun');
+    const news = s.campaign.module.actions.find(a => a.name === Called.town(s).say('Ask {r7} for news of Valerun'));
     expect(JSON.stringify(news)).toContain('Valerun');
   }, 60000);
   // And dice are bought as dice (cov7's ironmongery sold "a dice").

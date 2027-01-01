@@ -30,19 +30,25 @@ describe('World › Gold to the deep', () => {
     expect(offered.length).toBeGreaterThanOrEqual(5);
     const walked = [];
     // And at every frame of the way, no row opens the map before one is found (OR-7814: Unmapped).
-    const breaches: string[] = [];
+    const breaches: string[] = [], keepers = new Set<string>();
     for (const origin of offered) {
-      const each = (f: Frame) => { breaches.push(...Unmapped.at('s0', origin, f)); };
+      const each = (f: Frame) => {
+        breaches.push(...Unmapped.at('s0', origin, f));
+        const keeper = f.screen.people.find(p => p.id === 'region__s1_innkeeper');
+        if (keeper) { keepers.add(keeper.name.split(', ')[0]!); }
+      };
       walked.push(await GoldFollower.walk('s0', origin, GoldFollower.most, each));
     }
     expect(walked.filter(w => !w.reached || w.acts > 12).map(w => `${w.origin} ${w.acts}: ${w.stopped ?? ''}`))
       .toEqual([]);
     expect(breaches).toEqual([]);
-    // A debt's aim says to ask Finnan at his house about the old woods, and he is asked before they are gone into: it
-    // had been led off the green to their edge, and straight back to him (CompanyRecall.toward).
+    // A debt's aim says to ask the innkeeper at his house about the old woods, and he is asked before they are gone
+    // into: it had been led off the green to their edge, and straight back to him (CompanyRecall.toward).
     const debt = walked.find(w => w.origin === 'debt')!.log, first = (words: RegExp) => debt.findIndex(l => words.test(l));
-    expect(first(/: Talk to Finnan$/), debt.join('\n')).toBeGreaterThan(0);
-    expect(first(/: (Into the old woods|To the fallen stones)/)).toBeGreaterThan(first(/: Talk to Finnan$/));
+    const asked = new RegExp(`: Talk to ${[...keepers].join('|')}$`);
+    expect(keepers.size).toBe(1);
+    expect(first(asked), debt.join('\n')).toBeGreaterThan(0);
+    expect(first(/: (Into the old woods|To the fallen stones)/)).toBeGreaterThan(first(asked));
   }, 300000);
   // The Spectrum's walk to the stair and down to the first fight (ZxWalk.pick, ZxWalk.below), taken headless over the
   // engine's own rows in the life the first hour walks the town in (ZxHour.life): the lower rung of

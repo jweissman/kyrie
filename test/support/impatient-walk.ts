@@ -6,6 +6,7 @@ import type { Glance } from '../../src/presentation/glance-types';
 import { BannerClaims } from './banner-claims';
 import { Wounded } from './wounded';
 import { refused, roundFromBelow } from './mill-journey';
+import { Called } from './called';
 
 // The impatient presser's first cold run (2026-12-26-impatient-presser-v3-1: talirawe, set out at once, Tam a human
 // warrior of the lost sister), replayed headless on its way into the old workings and back to the shrine, as the run
@@ -16,7 +17,7 @@ import { refused, roundFromBelow } from './mill-journey';
 // - OR-10190: Wenna down and her binding failed, "no way to a bed or a healer is known from here" had been said at the
 //   shrine whose priestess sells both: now she is the step (tended).
 export class ImpatientWalk {
-  static readonly tended = 'Wenna Hale is down, and Dayereth here can tend them.';
+  static readonly tended = 'Wenna Hale is down, and {priest} here can tend them.';
   static async tam(): Promise<Journey> {
     return (await PlayTool.start(PlayTool.parse(['--world', 'talirawe', '--origin', 'lost', '--as', 'human/warrior/Tam',
       '--opening', 'oubliette']))).journey;
@@ -49,7 +50,7 @@ export class ImpatientWalk {
   // shrine who are asked after the sister, OR-13470): where the banner sends her with it (sale) and, sold, the way back
   // in; then Wenna down, Tam at four, her binding tried and failed: what the banner said each time, or where it led
   // with nothing said, and its breaches.
-  static async shrine(): Promise<{ at: string | undefined; sale: string | undefined;
+  static async shrine(): Promise<{ called: Called; at: string | undefined; sale: string | undefined;
     back: [string | undefined, string[]]; down: [Glance['continuance'], string[]] }> {
     const j = await this.tam(), c = j.campaign;
     await this.out(j);
@@ -67,6 +68,7 @@ export class ImpatientWalk {
       BannerClaims.breaches(c, this.glance(j))];
     Wounded.company(c, m => /Wenna/.test(m.name) ? 0 : 4);
     j.roll('fail'); await j.play("Bind Wenna Hale's wounds"); j.roll();
-    return { at, sale, back, down: [this.glance(j).continuance, BannerClaims.breaches(c, this.glance(j))] };
+    const down: [Glance['continuance'], string[]] = [this.glance(j).continuance, BannerClaims.breaches(c, this.glance(j))];
+    return { called: Called.town(j), at, sale, back, down };
   }
 }

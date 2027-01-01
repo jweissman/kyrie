@@ -2,11 +2,14 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { Glanced } from './support/glanced';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The debt followed, as the player chooses it (nothing is followed for them: the owner, 12 November).
 // Drawn once a process and resumed for each case (Kept.drawn; OR-9510: six draws of kahitude, one a case).
 const debtor = async () => Journey.of(Glanced.following((await Kept.drawn('kahitude', { origin: 'debt', chain: 'salvage',
   party: [{ name: 'Ralf', raceId: 'human', classId: 'warrior' }] })).journey.session));
+
+const lines = (j: Journey, ...words: string[]): string[] => Called.town(j).all(...words);
 
 // The landing at Thornhaven, the debt's way to the inn: the page had led with Stoneking's mound beside it, "further
 // in", where the mummy that kills a newcomer waits; the inn no longer told of deep halls, but the town led there. A
@@ -14,17 +17,17 @@ const debtor = async () => Journey.of(Glanced.following((await Kept.drawn('kahit
 // OR-8722, 19 December: the first country's places named in Common, its names re-pinned on purpose (Thornhaven is
 // Brookwatch).
 describe('the landing, on the way to the inn', () => {
-  // From Tuck's yard, before any way to the inn is known, the aim's way is the heart of the quarter the inn is in: it
-  // had been led only as somewhere not yet been (Glance.toward).
-  it('is led to from Tuck’s yard as the way toward the aim', async () => {
+  // From the woodwright's yard, before any way to the inn is known, the aim's way is the heart of the quarter the inn
+  // is in: it had been led only as somewhere not yet been (Glance.toward).
+  it('is led to from the woodwright’s yard as the way toward the aim', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck');
+    await j.play(...lines(j, 'Tell {merchant}'));
     const first = Glanced.of(j.session).glance.acts[0];
     expect([first?.label, first?.why]).toEqual(['To the landing at Brookwatch', 'toward']);
   }, 120000);
   it('does not lead out to the king-barrow', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing');
+    await j.play(...lines(j, 'Tell {merchant}', 'To the landing'));
     const acts = Glanced.of(j.session).glance.acts;
     expect(acts[0]?.label).toMatch(/Stormy Horn/);
     expect(acts.map(a => a.label).join(' | ')).not.toMatch(/mound/);
@@ -38,8 +41,8 @@ describe('the landing, on the way to the inn', () => {
 describe('the hobs’ store, after a parley', () => {
   it('does not lead with what is theirs, and says whose it is', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
-      'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch');
+    await j.play(...lines(j, 'Tell {merchant}', 'To the landing', 'Into the Stormy Horn', 'Ask {innkeeper} about the country',
+      'map:Silverford', 'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch'));
     const g = Glanced.of(j.session), rings = g.screen.things.find(t => /rings off the dead/.test(t.name));
     expect(rings?.note).toBe("the Gaffer's");
     expect(rings?.valuable).toBeUndefined();
@@ -50,8 +53,8 @@ describe('the hobs’ store, after a parley', () => {
   // (HexBoundary.door).
   it('lets the company in from the doorstep once the hobs have called it in', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
-      'Call to the hobs');
+    await j.play(...lines(j, 'Tell {merchant}', 'To the landing', 'Into the Stormy Horn', 'Ask {innkeeper} about the country',
+      'map:Silverford', 'Call to the hobs'));
     const ways = Glanced.of(j.session).screen.exits;
     for (const into of ['the cave mouth', 'the toll-hall']) {
       expect(ways.find(e => e.destination.name === into)?.crosses).toBeFalsy();
@@ -61,8 +64,8 @@ describe('the hobs’ store, after a parley', () => {
   // rung it sends them out of the back way, where they stay (they had been put back by the fire they ran from).
   it('leads to the stolen bell, and rung, the hobs run and do not come back to the fire', async () => {
     const j = await debtor();
-    await j.play('Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford',
-      'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch');
+    await j.play(...lines(j, 'Tell {merchant}', 'To the landing', 'Into the Stormy Horn', 'Ask {innkeeper} about the country',
+      'map:Silverford', 'Call to the hobs', 'Into the cave mouth', 'To the smoky cavern', 'To a dry side-cave', 'light a torch'));
     expect(Glanced.of(j.session).glance.acts.map(a => a.label)).toContain('Look at a chapel handbell');
     await j.play('handbell: Take', 'Ring the bell', 'To the smoky cavern');
     const cavern = Glanced.of(j.session);
@@ -72,11 +75,12 @@ describe('the hobs’ store, after a parley', () => {
   // A thief's own way past the gate-hobs is led with them, as their gentle way: it had been only under Look…, the page
   // offering Parley and Attack (Mission 20's second round, B 88). A warrior is not offered it.
   it('leads a thief to slip past the hobs on the gate, and not a warrior', async () => {
-    const steps = ['Tell Tuck', 'To the landing', 'Into the Stormy Horn', 'Ask Aiden about the country', 'map:Silverford'];
+    const steps = ['Tell {merchant}', 'To the landing', 'Into the Stormy Horn', 'Ask {innkeeper} about the country',
+      'map:Silverford'];
     const leads = async (raceId: string, classId: string) => {
       const party = [{ name: 'Mialee', raceId, classId }];
       const j = (await Kept.drawn('kahitude', { origin: 'debt', chain: 'salvage', party })).journey;
-      await j.play(...steps);
+      await j.play(...lines(j, ...steps));
       return Glanced.of(j.session).glance.acts.map(a => a.label).join(' | ');
     };
     expect(await leads('elf', 'thief')).toMatch(/slip past the hobs/);
@@ -90,11 +94,11 @@ describe('the hobs’ store, after a parley', () => {
       // The notice read first, and back: the job is asked after only by one who has heard of it (OR-370).
       await j.play('To the landing', 'Read the notice', `>${at}`);
       // Looked at from the market street, where its door is (ways follow topology, OR-8098).
-      await j.play(first, 'To the landing', 'To the market street');
+      await j.play(...lines(j, first), 'To the landing', 'To the market street');
       return Glanced.of(j.session).screen.exits.find(e => e.destination.name === 'the old corn-store');
     };
-    expect((await keyed('Ask Tuck about the rats'))?.keyed).toBe(true);
-    const shut = await keyed('Tell Tuck');
+    expect((await keyed('Ask {merchant} about the rats'))?.keyed).toBe(true);
+    const shut = await keyed('Tell {merchant}');
     expect([shut?.keyed, !!shut?.blocked]).toEqual([undefined, true]);
   }, 200000);
 });

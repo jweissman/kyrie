@@ -13,6 +13,7 @@ import { GoldFollower } from './support/gold-follower';
 import { HeldWalk } from './support/held-walk';
 import { HonestPlayer } from './support/honest-player';
 import { Undertaken } from './support/undertaken';
+import { Called } from './support/called';
 import { Scenery } from '../src/ui/scenery';
 import { PlaceQuestion } from '../src/frame/place-question';
 
@@ -34,13 +35,13 @@ describe('a scenario of its own beside a Westernesse life, in one process', () =
     await alone.play('To the plots', 'Talk to Stan Mullery', 'Ask Stan Mullery about plot 14', 'Take your leave');
     const westAlone = await westernesse();
     // Re-homed 28 December (DR-510): a life begins in a village, whose heart is its green.
-    await westAlone.play('To Streamhold green', 'To Finnan\'s house');
+    await westAlone.play('To Streamhold green', Called.town(westAlone).say('To {innkeeper}\'s house'));
 
     const allotment = await society(), west = await westernesse();
     await allotment.play('To the plots');
     await west.play('To Streamhold green');
     await allotment.play('Talk to Stan Mullery', 'Ask Stan Mullery about plot 14');
-    await west.play('To Finnan\'s house');
+    await west.play(Called.town(westAlone).say('To {innkeeper}\'s house'));
     await allotment.play('Take your leave');
 
     expect(allotment.journey.session.canonical()).toBe(alone.journey.session.canonical());
