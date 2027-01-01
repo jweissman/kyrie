@@ -17,8 +17,8 @@ export interface Played {
 export class PersonPlayed implements Played {
   // From how much of their full pace they walk, and run.
   static readonly paces = { walk: 0.3, run: 0.97 } as const;
-  // How long a blow takes, in seconds (ArenaBlows.long).
-  private static readonly blow = ArenaBlows.long / ArenaWalk.ticks;
+  // How long a blow takes, in seconds (ArenaBlows.long), and a casting.
+  static readonly takes = { strike: ArenaBlows.long / ArenaWalk.ticks, cast: 1.25 } as const;
   // The same with a light in the left hand, whatever else is on that arm.
   private readonly lit: Stance;
   constructor(private readonly poses: Poses, private readonly stance: Stance) {
@@ -27,7 +27,7 @@ export class PersonPlayed implements Played {
   async ready(wait: () => Promise<unknown>): Promise<void> {
     const { poses, stance } = this;
     for (const move of Moves.all) { await wait(); poses.at(move, 0, stance); }
-    for (const deed of ['strike', 'fall'] as const) { await wait(); poses.once(deed, 0, stance); }
+    for (const deed of ['strike', 'fall', 'cast'] as const) { await wait(); poses.once(deed, 0, stance); }
     await wait();
     this.shrunk(stance, [0, 0, 0], 0.5);
   }
@@ -42,11 +42,11 @@ export class PersonPlayed implements Played {
   // much in the other, by the nearest moment of each.
   private does({ gone, pace, swing = 0, cast = 0 }: Body, stance: Stance, seconds: number): Between {
     const { poses } = this, { run, walk } = PersonPlayed.paces;
-    if (swing) {
-      return pace < walk ? poses.once('strike', swing, stance)
-        : this.strikes([stance, pace < 0.65 ? 'walk' : 'run'], swing, gone);
+    const [deed, part] = swing ? ['strike', swing] as const : ['cast', cast] as const;
+    if (part) {
+      return pace < walk ? poses.once(deed, part, stance)
+        : this.goes([stance, pace < 0.65 ? 'walk' : 'run'], [deed, part, gone]);
     }
-    if (cast && pace < walk) { return poses.once('cast', cast, stance); }
     if (pace > run) { return poses.at('run', gone, stance); }
     const stands = poses.at('stand', seconds / Moves.lasts.stand, stance);
     if (pace < 0.02) { return stands; }
@@ -54,8 +54,8 @@ export class PersonPlayed implements Played {
     return pace < walk ? PersonPlayed.between(stands, walks, pace / walk)
       : PersonPlayed.between(walks, poses.at('run', gone, stance), (pace - walk) / (run - walk));
   }
-  private strikes([stance, move]: readonly [Stance, Move], swing: number, gone: number): Between {
-    return this.poses.going(stance, move, [swing, gone], PersonPlayed.blow / Moves.lasts[move]);
+  private goes([stance, move]: readonly [Stance, Move], how: readonly ['strike' | 'cast', number, number]): Between {
+    return this.poses.going(stance, move, how, PersonPlayed.takes[how[0]] / Moves.lasts[move]);
   }
   private static between([a, b, s]: Between, [c, d, t]: Between, part: number): Between {
     return [s < 0.5 ? a : b, t < 0.5 ? c : d, part];

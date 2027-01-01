@@ -44,14 +44,15 @@ export class Poses {
   once(deed: Deed, part: number, stance: Stance = Stances.plain): Between {
     return this.through(`${stance} ${deed}`, [Deeds.moments[deed], part], Deeds.bones.bind(Deeds, stance, deed));
   }
-  // A blow so far through as they go, and the step under it so far on. lasts: how much of a step goes by in the whole
+  // A blow, or a casting, so far through as they go, and the step under it so far on. lasts: how much of a step goes by in the whole
   // blow. Of each moment of a blow there are only as many steps kept as were ever wanted.
-  going(stance: Stance, move: Move, [blow, step]: readonly [number, number], lasts: number): Between {
-    const many = Deeds.moments.strike, at = Math.max(0, Math.min(1, blow)) * (many - 1), steps = Moves.moments[move];
+  going(stance: Stance, move: Move, [deed, blow, step]: readonly ['strike' | 'cast', number, number],
+    lasts: number): Between {
+    const many = Deeds.moments[deed], at = Math.max(0, Math.min(1, blow)) * (many - 1), steps = Moves.moments[move];
     const i = Math.min(many - 2, Math.floor(at)), [from, to] = [i, i + 1].map(k => {
       const n = ((Math.round((step + (k - at) / (many - 1) * lasts) * steps) % steps) + steps) % steps;
-      return this.kept(`${stance} ${move} ${n} strike ${k}`, 1, () => Deeds.going(stance, move,
-        [k / (many - 1), n / steps]));
+      return this.kept(`${stance} ${move} ${n} ${deed} ${k}`, 1, () => Deeds.going(stance, move,
+        [deed, k / (many - 1), n / steps]));
     });
     return [from!, to!, at - i];
   }

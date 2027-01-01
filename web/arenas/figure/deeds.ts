@@ -34,23 +34,24 @@ export class Deeds {
     return [right / tall, before / tall, high / tall];
   }
   private static readonly tall = 118;
-  private static casts(stance: Stance, part: number): Pose {
-    const pose = Stances.of(stance, 'stand', Moves.of('stand', 0)), [left, right] = pose.arms;
+  private static casts(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
+    const pose = Stances.of(stance, move, Moves.of(move, step)), [left, right] = pose.arms, still = move === 'stand';
     const [x, y, z, twist, lean, given] = this.reached(part)
       .slice(1) as [number, number, number, number, number, number];
-    return { ...pose, down: (pose.down ?? 0) + 3 * given, lean: (pose.lean ?? 0) + lean,
-      twist: (pose.twist ?? 0) + twist, arms: [{ ...left, to: [x, y, z], by: Math.max(given, left.by ?? 1) }, right],
-      feet: this.set(pose.feet, given) };
+    return { ...pose, down: (pose.down ?? 0) + (still ? 3 * given : 0), lean: (pose.lean ?? 0) + lean,
+      twist: (pose.twist ?? 0) * (still ? 1 : 1 - given) + twist, arms: [{ ...left, to: [x, y, z], by: Math.max(given, left.by ?? 1) }, right],
+      feet: still ? this.set(pose.feet, given) : pose.feet };
   }
   static bones(stance: Stance, deed: Deed, part: number): Float32Array {
     if (deed === 'cast') { return Bones.of(this.casts(stance, part)); }
     return deed === 'strike' ? Bones.of(this.strikes(stance, part)) : this.falls(stance, part);
   }
   // A blow as they go: the step goes on under it, and the trunk is turned by the blow alone.
-  static going(stance: Stance, move: Move, [blow, step]: readonly [number, number]): Float32Array {
-    const pose = this.strikes(stance, blow, [move, step]);
-    return Bones.of(pose, [this.strikes(stance, blow, [move, step - 0.05]), this.strikes(stance, blow,
-      [move, step - 0.09])]);
+  static going(stance: Stance, move: Move, [deed, part, step]: readonly ['strike' | 'cast', number, number]):
+  Float32Array {
+    const at = (when: number): Pose => deed === 'cast' ? this.casts(stance, part, [move, when])
+      : this.strikes(stance, part, [move, when]);
+    return Bones.of(at(step), [at(step - 0.05), at(step - 0.09)]);
   }
   private static strikes(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
     const { blow } = this, pose = Stances.of(stance, move, Moves.of(move, step)), [left, right] = pose.arms;
