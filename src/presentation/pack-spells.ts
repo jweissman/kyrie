@@ -9,26 +9,29 @@ import { MechanicsText } from './mechanics-text';
 import type { PackPlace, PackSpell, PackThing } from './pack-told';
 import { Words } from './words';
 
+// How many missiles the signature has at the most, and how many of the spell's each of them is worth.
+export interface Volley { many: number; times: number }
 type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
 // The slots for spells and the sockets of their charms, told for the pack's page (OR-14297): what stands in each and
 // what it does now; and of each spell and charm, what it would do in every place, or why it cannot go there.
 export class PackSpells {
-  constructor(private readonly pack: HallPack, private readonly many: number) {}
+  constructor(private readonly pack: HallPack, private readonly volley: Volley) {}
   static readonly spell = 'spell:';
   // The spell that a thing of the page is, if it is one.
   static of({ known }: HallPack, id: string): string | undefined { return known.find(k => this.spell + k === id); }
   // No spell has a picture of its own: what is drawn already that is the likest to each (a flame, a ball of fire).
   private static readonly pictures: Readonly<Record<string, string>> = { burning_hands: 'paintings/gear/torch.webp',
     flaming_sphere: 'paintings/gems/fire_opal.webp' };
-  // Of the signature, the bolts it lets go at once in the hall; of any other, its harm, or else the first thing the
-  // book says of it.
+  // Of the signature, its ring and its missiles in the hall (HallNova); of any other, its harm, or else the first thing
+  // the book says of it.
   private does(id: string): string {
     const { name, description = '', effects, area } = Content.ability(id)!, { ability } = HallCast.spells().signature;
     const harm = effects.find((e): e is Extract<Effect, { kind: 'damage' }> => e.kind === 'damage');
     if (!harm) { return description.split(/(?<=\.) /)[0] ?? name; }
     const does = `${MechanicsText.amount(harm.amount).replace(/ \(.*$/, '')} ${EffectSummary.damageType(harm)}`;
-    return id === ability ? `${this.many} bolts at once, each ${does}.`
-      : Words.upper(`${does}${area ? ', to all it reaches' : ''}.`);
+    const { many, times } = this.volley, each = times > 1 ? `${times} times ${does}` : does;
+    if (id === ability) { return `Throws them back, and a missile comes down on each, up to ${many}: ${each}.`; }
+    return Words.upper(`${does}${area ? ', to all it reaches' : ''}.`);
   }
   // What a charm does to a spell, a line to each of its values.
   static says({ back, through, springs }: Shot): string[] {

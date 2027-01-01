@@ -91,20 +91,32 @@ describe('a fight in a hall with no page', () => {
     expect(played(fight, 0.3).flatMap(r => r.kind === 'looses' ? [r.to] : [])).toEqual(['straw-0', 'straw-1', 'straw-2',
       'straw-0']);
   });
-  test('the signature goes off all round, through whoever is in its way, and throws them back', () => {
-    const you = HallCast.you([0, 0]), { signature } = HallCast.spells();
-    const foes = [[5, 0], [7, 0], [-6, 0], [2, 0]].map(([x, y], i) => {
-      const one = dummy([x!, y!]);
+  // Foes of straw, who stand so far off and do not fall.
+  const signed = (places: Place[], many = 7): Receipt[] => {
+    const you = HallCast.you([0, 0]), signature = { ...HallCast.spells().signature, many };
+    const foes = places.map((at, i) => {
+      const one = dummy(at);
       return { ...one, pace: 1e-3, fighter: { ...one.fighter, id: `straw-${i}` } };
     });
     const fight = new HallFight('one', new Hall(), you, { foes, slots: [], signature });
-    const all = Array.from({ length: 30 }, (_, i) => fight.on([0, 0], i ? {} : { signs: [3, 0] })).flat();
-    const ways = kinds(all, 'looses').flatMap(r => r.kind === 'looses' ? [Math.atan2(r.toward![1], r.toward![0])] : []);
-    expect([ways.length, new Set(ways.map(w => w.toFixed(3))).size]).toEqual([signature.many, signature.many]);
-    expect(new Set(kinds(all, 'passes').map(r => r.kind === 'passes' && r.on)).size).toBe(4);
-    for (const [i, f] of fight.foes.entries()) {
-      expect(Math.hypot(...f.at) - [5, 7, 6, 2][i]!).toBeGreaterThan(2.7);
-    }
+    return Array.from({ length: 30 }, (_, i) => fight.on([0, 0], i ? {} : { signs: [3, 0] })).flat();
+  };
+  test('the ring of the signature comes to each in their turn, the nearest first, and throws them back', () => {
+    const all = signed([[5, 0], [7, 0], [-6, 0], [2, 0], [0, 7]]);
+    const met = all.flatMap(r => r.kind === 'passes' ? [[r.on, r.tick] as const] : []);
+    expect(met.map(([who]) => who)).toEqual(['straw-3', 'straw-0', 'straw-2', 'straw-1']);
+    expect(met.at(-1)![1] - met[0]![1]).toBeGreaterThan(4);
+    expect(new Set(all.flatMap(r => r.kind === 'flies' ? [r.who] : [])).size).toBeGreaterThanOrEqual(4);
+  });
+  test('its missiles go up together, as many as there are foes in reach and no more, and each comes down on one', () => {
+    const places: Place[] = [[5, 0], [7, 0], [-6, 0], [0, 7], [0, 20]], all = signed(places);
+    const up = kinds(all, 'soars').flatMap(r => r.kind === 'soars' ? r.bolts : []);
+    const down = all.flatMap(r => r.kind === 'lands' ? [r] : []);
+    expect([up.length, down.length]).toEqual([4, 4]);
+    expect(new Set(down.map(r => r.on)).size).toBe(4);
+    expect(Math.max(...down.map(r => r.tick)) - Math.min(...down.map(r => r.tick))).toBeLessThan(6);
+    expect(kinds(signed(places, 2), 'lands')).toHaveLength(2);
+    expect(kinds(signed([[0, 20]]), 'soars')).toEqual([]);
   });
   test('a hundred come on round the walls, and none stands in another or for ever behind a wall', () => {
     const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size }), { doors } = HallRoom;

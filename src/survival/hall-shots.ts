@@ -1,6 +1,7 @@
 import { Charms } from '../rules/charms';
 import { HallClock } from './hall-clock';
-import { HallSignature } from './hall-signature';
+import { HallNova } from './hall-nova';
+import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
 import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './hall-types';
 
@@ -10,7 +11,7 @@ import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './ha
 interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; lesser(): readonly Place[];
   foes(): readonly Body[];
   say(what: Happening): void;
-  lands(bolt: Bolt, foe: Body): void; flings(near: number, back: number): void }
+  lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
 // reach; the signature, let go by the hand toward a place; and every bolt of theirs in the air.
@@ -21,11 +22,16 @@ export class HallShots {
   // The tick at which each slot can go off again.
   private readonly ready: number[];
   private many = 0;
+  private readonly nova: HallNova;
   // How much further than its reach a thing will fly after somebody who goes away from it; and how wide a bolt is.
   private static readonly after = 1.25;
   private static readonly round = 0.15;
   constructor(private readonly fight: Fight, private readonly ground: Ground, private readonly slots: readonly Slot[],
-    private readonly signature?: Signature) { this.ready = slots.map(() => 0); }
+    private readonly signature?: Signature) {
+    this.ready = slots.map(() => 0);
+    this.nova = new HallNova({ names: this.names.bind(this), near: this.near.bind(this), say: fight.say,
+      strikes: fight.lands, comes: this.comes.bind(this), breaks: fight.breaks });
+  }
   // Each slot that is ready goes off, if there is anybody to go off at. It waits for somebody, and is not wasted.
   casts(tick: number): void {
     if (!this.fight.able()) { return; }
@@ -52,20 +58,28 @@ export class HallShots {
     }
     return out;
   }
-  // The signature, toward a place: its bolts spread to either side of that, or all round, and each goes straight on;
-  // and whoever is at hand is thrown back.
-  signed([x, y]: Place): boolean {
+  // The signature, from where whoever plays stands (HallNova).
+  signed(): boolean {
     const { signature, fight: { player: { at } } } = this;
     if (!signature || !this.fight.able()) { return false; }
-    const { many, spread, reach, back = 0 } = signature, gaps = spread < 6.28 ? many - 1 : many;
-    const aim = Math.atan2(y - at[1], x - at[0]);
     this.fight.say({ kind: 'signs', at });
-    this.fight.flings(HallSignature.near, back);
-    for (let i = 0; i < many; i++) {
-      const turn = aim + spread * (many > 1 ? i / gaps - 0.5 : 0);
-      this.looses(signature, { at, toward: [Math.cos(turn), Math.sin(turn)], left: reach });
-    }
+    this.nova.signed(signature, at);
     return true;
+  }
+  private names(): number { return ++this.many; }
+  // Those who are seen from there, and are in reach.
+  private near(at: Place, reach: number): readonly Body[] {
+    return this.fight.foes().filter(f => HallRules.up(f.fighter) && HallSpace.far(at, f.at) <= reach
+      && this.seen(f.at) && this.ground.clear(at, f.at))
+      .sort((a, b) => HallSpace.far(at, a.at) - HallSpace.far(at, b.at));
+  }
+  // One of its missiles has come down on somebody, and does there as its charm has it.
+  private comes(bolt: Bolt, foe: Body): void {
+    const charm = this.fight.player.fighter.shots?.[bolt.ability], springs = charm?.springs;
+    const one: Bolt = { ...bolt, to: foe.fighter.id, back: charm?.back, through: charm?.through,
+      on: springs ? [{ does: 'springs', many: springs }] : [] };
+    this.lands(one, foe);
+    this.goesOn(one, foe, HallSpace.way(this.fight.player.at, foe.at));
   }
   // What is grafted on a spell, and the charm in the socket of its slot, which springs on to so many others.
   private looses({ ability, pace, through, back, times, wide, cast }: Slot,
@@ -133,6 +147,7 @@ export class HallShots {
     return best;
   }
   flies(): void {
+    this.nova.on();
     for (const bolt of this.bolts) { if (bolt.toward) { this.straight(bolt, bolt.toward); } else { this.follows(bolt);
       } }
     this.bolts = this.bolts.filter(b => b.left > 0);
