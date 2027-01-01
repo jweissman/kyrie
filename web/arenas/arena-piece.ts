@@ -1,4 +1,4 @@
-import type { ArenaLens } from './arena-lens';
+import type { Seeing } from './arena-eye';
 import type { ArenaPainter, Picture, Tile } from './arena-painter';
 import { ArenaTiles } from './arena-tiles';
 import type { Arena, Single } from './arena-types';
@@ -44,7 +44,7 @@ export class ArenaPiece {
     return on;
   }
   // It as it is seen, and whether more of it is on its way in.
-  laid(lens: ArenaLens, [w, h]: readonly [number, number], points: number): { tiles: Tile[]; more: boolean } {
+  laid(lens: Seeing, [w, h]: readonly [number, number], points: number): { tiles: Tile[]; more: boolean } {
     const now = performance.now(), { piece: { box, units: all }, held } = this, [x, y, wide, tall] = box;
     const units = all.filter(u => !this.failed.has(u));
     const [l, t] = lens.square([0, 0]), [r, b] = lens.square([w, h]);

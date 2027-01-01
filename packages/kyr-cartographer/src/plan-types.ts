@@ -114,6 +114,8 @@ export type PlanShapes = Pick<Structure,
   near?: number;
   // It is a storey over another: where it has neither floor nor wall there is nothing, and not rock.
   aloft?: true;
+  // And of a town built up in storeys, where each of them is so, the ground's too, and all of it is under the sky.
+  town?: true;
   // It is told from a corner of its own, FloorPlan.from, and all its stone with it.
   framed?: true };
 export interface FloorPlan {

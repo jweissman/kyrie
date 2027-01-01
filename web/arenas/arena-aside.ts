@@ -1,15 +1,16 @@
 import type { ArenaBelow } from './arena-below';
+import type { ArenaFloors } from './arena-floors';
 import type { ArenaOpened } from './arena-opened';
 import type { ArenaOver } from './arena-over';
 import type { ArenaPainter, Frame } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
 import type { ArenaStanding } from './arena-standing';
-import type { ArenaTiles } from './arena-tiles';
+import type { ArenaStoreys } from './arena-storeys';
 
-// An arena as it is shown by one painter: its tiles, what is under them and what hangs over them, and all that stands
-// there.
-export interface Shown { by: ArenaPainter; tiles: ArenaTiles; below: ArenaBelow; over: ArenaOver;
-  standing: ArenaStanding; opened: ArenaOpened }
+// An arena as it is shown by one painter: its tiles, with those of the other storeys where it is one of several; what
+// is under them and what hangs over them; and all that stands there.
+export interface Shown { by: ArenaPainter; floors: ArenaFloors; storeys?: ArenaStoreys; below: ArenaBelow;
+  over: ArenaOver; standing: ArenaStanding; opened: ArenaOpened }
 // Whoever makes that, a little at a time (wait: until the page has had its turn); what there is to draw of it now, and
 // whether more of it is on its way; the next frame of the page; and until nobody is at anything there.
 interface How { made(play: ArenaPlay, by: ArenaPainter, wait: () => Promise<unknown>): Promise<Shown>;
@@ -55,7 +56,7 @@ export class ArenaAside {
   }
   put(shown: Shown): void { this.drop(); this.kept = shown; }
   drop(): void { if (this.kept) { ArenaAside.let(this.kept); } this.kept = undefined; }
-  static let({ tiles, below, over, standing, opened }: Shown): void {
-    for (const part of [tiles, below, over, standing, opened]) { part.drop(); }
+  static let({ floors, below, over, standing, opened }: Shown): void {
+    for (const part of [floors, below, over, standing, opened]) { part.drop(); }
   }
 }

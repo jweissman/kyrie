@@ -1,4 +1,4 @@
-import type { Point, Pointed } from 'kyr-cartographer';
+import type { Point, Pointed, StructureMass } from 'kyr-cartographer';
 
 // high: how many squares high it stands, where it does. of: the way it is, where it is one.
 export type Standing = Pointed & { high?: number; of?: string };
@@ -58,6 +58,10 @@ export interface Single { box: Box; path: string; units: readonly number[] }
 // where that lies here; its rooms and ways, as they lie here; and which of them the stair comes down in.
 export interface Below { arena: string; path: string; box: Box;
   rooms: readonly { name: string; line: readonly Point[] }[]; foot: string }
+// The building of several storeys that a place is one of: how high its own floor is, and all of them, the lowest first,
+// with the arena that each is; and what stands there that nobody goes into.
+export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
+  masses?: readonly StructureMass[] }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
@@ -69,7 +73,7 @@ export interface Arena {
   box: [number, number, number, number]; picture: Kept; pointed?: Standing[];
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
-  overhead?: readonly Overhead[]; below?: Below; crystals?: readonly Crystal[];
+  overhead?: readonly Overhead[]; below?: Below; storeyed?: Storeyed; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;
   errands?: readonly Errand[]; holes?: readonly Hole[]; opened?: readonly Open[]; roosts?: readonly Roost[];

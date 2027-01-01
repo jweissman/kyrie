@@ -14,8 +14,10 @@ export class HallLedger {
   static readonly parts: Readonly<Record<string, Part>> = {
     light: { is: 'the fires’ light' },
     mist: { is: 'mist', gives: 1 },
+    under: { is: 'the storeys under this one' },
     floor: { is: 'the floor’s tiles' },
     sky: { is: 'light laid on the floor' },
+    built: { is: 'buildings about the floor' },
     people: { is: 'people and their shadows' },
     net: { is: 'the net of light', gives: 0 },
     water: { is: 'water' },
@@ -24,6 +26,7 @@ export class HallLedger {
     flames: { is: 'flames and spells' },
     smoke: { is: 'smoke', gives: 2 },
     crown: { is: 'what hangs over' },
+    over: { is: 'the storeys over this one' },
     birds: { is: 'birds in the air' },
   };
   // Those that give way where a screen does not keep up, the first to go first: what is missed the least for what it

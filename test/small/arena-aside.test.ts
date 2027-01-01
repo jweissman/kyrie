@@ -11,7 +11,7 @@ test('what another painter shows is made once, out of sight, and only drawn as i
   let coming = 2;
   const aside = new ArenaAside({ next: async () => { said.push('a frame'); return Promise.resolve(); },
     still: async () => { said.push('stands'); return Promise.resolve(); },
-    made: async (of, painter) => { said.push('made'); return Promise.resolve({ by: painter, tiles: part, below: part, over: part,
+    made: async (of, painter) => { said.push('made'); return Promise.resolve({ by: painter, floors: part, below: part, over: part,
       opened: part, standing: { ...part, play: of } } as unknown as Shown); },
     told: () => ({ frame: { things: [1], over: [1] } as unknown as Frame, more: coming-- > 0 }) });
   const best = by as unknown as ArenaPainter;

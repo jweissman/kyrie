@@ -159,6 +159,12 @@ export class ArenaPlay {
     return this.rats.about.some(({ at: r, doing }) => doing !== 'fallen' && ArenaRats.far(r, at) < 0.7
       && ArenaRats.far(r, this.walk.at) < ArenaBlows.reach + 0.4);
   }
+  // The rats about them that are near enough to matter, none of which is to be hidden.
+  get foes(): Point[] {
+    return this.rats.about.filter(r => r.doing !== 'fallen' && ArenaRats.far(r.at, this.walk.at) < ArenaPlay.matters)
+      .map(r => r.at);
+  }
+  private static readonly matters = 9;
   // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken.
   get pointed(): readonly Standing[] {
     const { stirred } = this.loose;

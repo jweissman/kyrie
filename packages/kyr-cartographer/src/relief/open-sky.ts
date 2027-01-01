@@ -18,5 +18,9 @@ export class OpenSky {
     for (let s = 0; s < field.at.length; s++) { field.at[s] = Math.min(1, field.at[s]! * 3); }
     return new OpenSky(new Coarse(field, unit / 4, wide));
   }
+  // The colour of the tops of walls, which in a town have the sky over them.
+  static tops(rock: Colour, shapes: Sheet['plan']['shapes']): Colour {
+    return shapes?.town ? [rock[0] * this.night[0], rock[1] * this.night[1], rock[2] * this.night[2]] : rock;
+  }
   read(y: number): void { this.light.read(y); }
 }

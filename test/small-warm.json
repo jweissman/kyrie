@@ -1651,6 +1651,8 @@
     "test/small/zx-light.test.ts": 98,
     "test/small/figure-carried.test.ts": 120,
     "test/small/hall-poses.test.ts": 12,
-    "test/small/hall-first-seen.test.ts": 42
+    "test/small/hall-first-seen.test.ts": 42,
+    "test/small/arena-storeys-drawn.test.ts": 63,
+    "test/small/arena-storeys.test.ts": 8
   }
 }

@@ -47,6 +47,17 @@ export const picture = `${lit} uniform sampler2D shown; uniform vec4 sky;
 vec4 own() { return texture2D(shown, at); }
 ${shown}`;
 
+// A tile of a storey over the one that is stood on, or under it. form: how much of it there is; and how much of the
+// fires' light it has. fog: its colour, and how much of it there is between the eye and the storey. hole: where whoever
+// goes beneath it is, on the canvas; how far about them it thins; and how much of it is gone there.
+export const storeyed = `${lit} uniform sampler2D shown; uniform vec4 sky, fog, hole;
+void main() {
+  vec4 c = texture2D(shown, at);
+  c.rgb *= under(sky, form.z, gl_FragCoord.xy * stood.xy);
+  c.rgb = mix(c.rgb, fog.rgb * c.a, fog.a);
+  gl_FragColor = c * form.x * (1.0 - hole.w * smoothstep(1.0, 0.6, length(gl_FragCoord.xy - hole.xy) / hole.z));
+}`;
+
 // So many of them in one go, each of its own picture. turned: which that is. For things, which are small: over all of
 // the view, to ask which costs a card eight times what the tiles do.
 export const most = 12;

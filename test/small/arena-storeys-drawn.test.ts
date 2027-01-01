@@ -1,0 +1,68 @@
+import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import type { Point } from 'kyr-cartographer';
+import { ArenaLens } from '../../web/arenas/arena-lens';
+import type { Frame, Storey } from '../../web/arenas/arena-painter';
+import { ArenaPlain } from '../../web/arenas/arena-plain';
+import { HallPainter } from '../../web/effects/hall-painter';
+import { Both } from '../support/arena-both';
+
+// Every floor of a place built up in storeys is drawn by either painter, the lowest first; and with the effects put off
+// nothing there moves by itself, so that no more frames are asked for (OR-14322).
+describe('the floors of a place of storeys', () => {
+  const was = { document: globalThis.document, css: globalThis.getComputedStyle }, drawn: string[] = [];
+  const gl = { isContextLost: () => false, getProgramParameter: () => true, createProgram: () => ({}),
+    createShader: () => ({}), getUniformLocation: () => ({}), getExtension: () => null,
+    getParameter: () => [0, 0, 1, 1], createTexture: () => ({}),
+    createBuffer: () => ({}), createVertexArray: () => ({}), createFramebuffer: () => ({}) };
+  beforeAll(() => {
+    const canvas: object = { width: 300, height: 200, isConnected: true, getContext: (kind: string) => kind === 'webgl2'
+      ? Both.any({ canvas, ...gl }) : Both.any({ canvas, getImageData: () => ({ data: [255, 255, 255, 255] }),
+        createRadialGradient: () => Both.any(),
+        drawImage: (p: { of?: string }) => { if (p.of) { drawn.push(p.of); } } }) };
+    Object.assign(globalThis, { document: { createElement: () => canvas },
+      getComputedStyle: () => ({ getPropertyValue: () => '#ffffff' }) });
+  });
+  afterAll(() => { Object.assign(globalThis, { document: was.document, getComputedStyle: was.css }); });
+  const all = ['deep', 'yard', 'high'].map((arena, floor) => ({ arena, floor, up: (floor - 1) * 4 }));
+  const masses = [{ id: 'a', from: 0, to: 4, roof: 'flat', stuff: 'stone',
+    outline: [[2, 2], [6, 2], [6, 6], [2, 6]] as Point[] }];
+  const fires = [{ name: 'f', kind: 'brazier', at: [5, 5], wide: 0.4, high: 0.5, bright: 1, reach: 6 }];
+  const arena = (up: number): unknown => ({ kind: all[up / 4 + 1]!.arena, box: [0, 0, 30, 20], pointed: [], fires,
+    storeyed: { up, all, masses } });
+  const frame = (more: Partial<Frame> = {}): Frame => {
+    const view = new ArenaLens(true);
+    view.of([0, 0, 30, 20], [300, 200]);
+    const tile = (of: string): Frame['tiles'][number] => ({ key: of, picture: { of } as never, at: [0, 0, 10, 10], part: 1 });
+    const storey = (at: number): Storey => ({ arena: arena((at - 1) * 4) as never, at, tiles: [tile(all[at]!.arena)],
+      view: { x: 0, y: 0, scale: 10, wide: 300, tall: 200 } });
+    return { view, points: 1, size: [300, 200], canvas: [300, 200], seconds: 0, still: false, arena: arena(0),
+      tiles: [tile('yard')], over: [], rings: [], holes: [], things: [], who: [],
+      storeys: { under: [storey(0)], over: [storey(2)], own: 1, focal: 660, left: new Map(), about: [150, 100, 60] },
+      ...more } as unknown as Frame;
+  };
+  test('are all there on a plain canvas, from the lowest up', () => {
+    drawn.length = 0;
+    new ArenaPlain().paint(frame());
+    expect(drawn).toEqual(['deep', 'yard', 'high']);
+  });
+  test('are all there by the card, and rest where the effects are put off', () => {
+    const by = new HallPainter(), sent: string[] = [];
+    const { card } = by as unknown as { card: { use(...a: unknown[]): void } };
+    const use = card.use.bind(card);
+    const key = new Map<unknown, string>();
+    by.takes('deep', { of: 'deep' } as never);
+    card.use = (source: string, values: unknown, pictures: { shown?: unknown } = {}, ...rest: unknown[]): void => {
+      for (const [name, t] of (by as unknown as { pictures: Map<string, unknown> }).pictures) { key.set(t, name); }
+      const of = key.get(pictures.shown);
+      if (of) { sent.push(of); }
+      use(source, values, pictures, ...rest);
+    };
+    for (let i = 0; i < 60; i++) { by.paint(frame({ quiet: true, still: true })); }
+    sent.length = 0;
+    expect(by.paint(frame({ quiet: true, still: true }))).toBe(false);
+    expect(sent).toEqual(['deep', 'yard', 'high']);
+    sent.length = 0;
+    expect(by.paint(frame())).toBe(true);
+    expect(sent).toEqual(['deep', 'yard', 'high']);
+  });
+});

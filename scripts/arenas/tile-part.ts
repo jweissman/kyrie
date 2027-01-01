@@ -58,12 +58,14 @@ export class TilePart {
   async cut(all: Mosaic, [layer, unit]: readonly [PartAsked['layer'], number], [x, y, w, h]: Picture['box'],
     more = 0): Promise<number> {
     const { tile, over } = TilePart.how, across = tile / unit, to = `${this.to}${layer && `/${layer}`}/${unit}`;
+    // What lies under a storey of a town is seen where that has nothing.
+    const clear = layer || this.plan.shapes?.town;
     let written = 0;
     for (let j = 0; j < h; j += across) {
       for (let i = 0; i < w; i += across) {
         const cut = all.tile([(i + more) * unit - over, (j + more) * unit - over], tile + 2 * over);
         if (!cut) { continue; }
-        await Pictures[layer ? 'clear' : 'write'](cut, `${to}/${(x + i) / across}-${(y + j) / across}.webp`, 80);
+        await Pictures[clear ? 'clear' : 'write'](cut, `${to}/${(x + i) / across}-${(y + j) / across}.webp`, 80);
         written++;
       }
     }

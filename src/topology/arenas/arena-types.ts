@@ -23,6 +23,10 @@ export interface Phase { name: string; nth: number; at: Point; reach: number }
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
 // Where birds come down: its middle, how far about that they are, and how many sleep there at first.
 export interface Roost { at: Point; reach: number; many: number }
+// The building that it is one storey of, where the others are seen from it, each at its own height (OR-14312): how high
+// its own floor is; every storey, the lowest first, by the kind of arena that it is; and what is built there.
+export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
+  masses?: Structure['masses'] }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.
 export interface Arena { key: string; kind: string; name: string; asks: string; record: Structure; start: Point;
   spawns: readonly Spawn[];
@@ -30,6 +34,7 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   phases?: readonly Phase[];
   water?: readonly Pool[];
   roosts?: readonly Roost[];
+  storeyed?: Storeyed;
   // Where the corner that it is all told from is, when something is built on to the north or the west of it: a place
   // less this stays what it was, whatever is built on after.
   from?: Point;
