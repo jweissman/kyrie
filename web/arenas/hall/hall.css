@@ -40,7 +40,6 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
 .arenas .hall-card:is(:hover, :focus-visible) { border-color: var(--accent-line); }
 .hall-card kbd { align-self: flex-start; min-width: 22px; text-align: center; font: 500 14px/20px var(--do); color: var(--dim);
   border: 1px solid var(--accent-line); border-radius: 3px; }
-.hall-card .hall-key { margin-top: auto; color: var(--ivory); }
 .hall-card b { font: 500 18px/1.3 var(--told); color: var(--ivory); }
 .hall-card span { font: 400 15px/1.4 var(--told); color: var(--dim); }
 .arenas .hall-again { align-self: flex-start; margin: 10px 0 0 -14px; color: var(--ivory); font-size: 17px; }
@@ -50,5 +49,4 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
   .arenas .hall-card { display: grid; grid-template-columns: auto 1fr auto; gap: 2px 12px; width: 100%; min-height: 0;
     padding: 12px 14px; }
   .hall-card b, .hall-card span { grid-column: 2; }
-  .hall-card .hall-key { grid-area: 1 / 3; margin: 0; }
 }

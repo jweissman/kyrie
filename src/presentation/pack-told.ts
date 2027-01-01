@@ -42,8 +42,8 @@ export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: 
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
-  // many: how many bolts the signature is, which a run may make more.
-  many = HallCast.spells().signature.many;
+  // How many bolts the signature is.
+  private readonly many = HallCast.spells().signature.many;
   constructor(readonly pack: HallPack) {}
   // What it asked done, by the game's own acts: why not, where it could not be.
   does(asked: PackAsked): string | undefined {
@@ -150,12 +150,13 @@ export class PackTelling {
       .map(id => [id, this.figure(id, then).value]));
   }
   // What a thing does, in the words its card has for it; and its pace, which no card of the main game says, for nothing
-  // there goes by it yet (OR-14305).
-  private says(kind: string): string {
+  // there goes by it yet (OR-14305). here: only what it does in the hall, where no fight begins.
+  says(kind: string, here = false): string {
     const { catalog } = this.pack, { modifiers = {}, hooks, armor, weapon, socket } = catalog.get(kind);
     const use = catalog.use(kind);
     const all = [...armor?.ac ? [`armour of ${armor.ac}`] : [], ...weapon ? [`${weapon.damage} ${weapon.type}`] : [],
-      ...modifiers.pace ? [`goes ${modifiers.pace}% faster on foot`] : [], ...MechanicsText.modifiers(modifiers), ...MechanicsText.hooks(hooks), ...use ? [MechanicsText.full(use)] : []];
+      ...modifiers.pace ? [`goes ${modifiers.pace}% faster on foot`] : [], ...MechanicsText.modifiers(modifiers),
+      ...here ? [] : MechanicsText.hooks(hooks), ...use ? [MechanicsText.full(use)] : []];
     if (socket) {
       const says = PackSpells.says(socket).join(' ');
       return `In a spell's socket: ${says.charAt(0).toLowerCase()}${says.slice(1)}`;

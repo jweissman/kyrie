@@ -140,6 +140,7 @@ export class HallScene {
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const things = [...this.rats({ size, still }, made), ...this.sparks(page), ...who, ...lights?.eyes ?? [],
       ...this.glows.things(play.bolts, still, lit), ...this.foes(points, size), ...this.stones.things(play.stones),
+      ...play.found.things(), ...play.warded ? [this.glows.ward(at)] : [],
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
@@ -149,7 +150,8 @@ export class HallScene {
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(play.stones, rats, at => this.floor?.hides?.(at) ?? false)],
-      things, marks: lights && [...lights.marks, ...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
+      things, marks: lights && [...lights.marks, ...play.found.marks(), ...HallMarks.all(play, still),
+        ...HallFires.marks(play.spells, at)],
       rings: this.rings(ready), holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
