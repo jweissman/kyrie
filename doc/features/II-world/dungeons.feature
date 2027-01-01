@@ -2134,6 +2134,30 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14372 @P1 @requirement
+  Scenario: Each storey of a place that is walked is a place of its own, and five things of it are counted from the plan
+    Wanted: "Deepen architectural composition and verticality" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-738)
+    How: a thing of its own on each layer, two ways of different kinds between neighbours, a loop through the height, a view between layers, and something under whatever stands above.
+      Acceptance: one command tells it of every place that is kept; those that fail are named, and none new may
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14373 @P1 @requirement
+  Scenario: The Salt Quay is four layers, and one walks round through all of them
+    Wanted: "Deepen architectural composition and verticality" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-738)
+    How: water stair and salt cellars, quay, gallery, and Playhouse Row above, in a life.
+      Acceptance: somebody is met on each; the draper's is come to from the gallery; the way up and the way down differ; seen as film
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14374 @P2 @requirement
+  Scenario: The great hall has a gallery at the height of its tree's crown
+    Wanted: "Deepen architectural composition and verticality" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-738)
+    How: a narrow stair in the wall, and a walk round the hall that looks down into it through the leaves.
+      Acceptance: it is seen from the floor before it is come to; the floor is seen from it; the frames hold
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

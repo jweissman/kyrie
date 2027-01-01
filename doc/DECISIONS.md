@@ -6823,3 +6823,30 @@ leaves; flower gardens and hedge mazes; statuary gardens"; "build a palace prope
 Trade-off: it is the largest place so far. The Great Market waits until the corner and the court are right.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-radiant-gardens-and-wards-of-glass.md). Adds to: DR-721, DR-723, DR-734. Rows: OR-14362, OR-14364, OR-14365.
+
+### DR-737 · The hall is played by several strategies of magic and of arms that are played unlike, over thirty levels · 2027-01-01 · active
+The owner, 1 January: "It should go at least to 30"; "start developing the configuration/buildlet side of things and let you select more spells (and maybe get more combat classes online?)"; "make multiple
+magical and martial strategies materially different". The lead's calls, which can be taken back:
+
+- **Five words** (the plan is [ways to win in the hall](design/2027-01-01-ways-to-win-in-the-hall.md)): a mechanism is an operation that the rules know; a charm lays one on a slot, a spell or a thing; a virtue is a leaning of the
+  whole person, two in a run at the most; a buildlet is two or three pieces of which one makes what another uses; a strategy is those together, and is never named beforehand.
+- **Thirty levels.** Past the books' twentieth the body stays as it is, and each level gives a mastery, which takes away a limit. Thirty is an end that can be won.
+- **The warrior is the second calling and the mystic the third.** Arms are played by where one stands, and are not spells with other pictures.
+- **Spells come in by families, twenty before any more is polished,** and none that only repeats another in a new colour.
+- **Two strategies differ when their hands cannot be exchanged** without doing clearly worse.
+
+Trade-off: many rough things at once, and the three rows of a company (DR-732) wait behind the warrior.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-two-goals-and-thirty-levels.md). Adds to: DR-592, DR-726, DR-727, DR-729. Rows: OR-14348, OR-14366 to OR-14371.
+
+### DR-738 · A place that is walked is composed from its section: each storey is a place of its own, and they are joined in loops · 2027-01-01 · active
+The owner, 1 January: "Deepen architectural composition and verticality"; and of the first wards, "construct the vertical space using layers not just draw big vertical planes". The lead's calls, which can be taken back:
+
+- **The section comes before the plan** ([building upward](design/2027-01-01-building-upward.md)). A layer has a use, somebody of its own, its light and a view of another, or it is left out.
+- **Five things are counted from the plan alone,** before anything is drawn: a thing of its own on each layer, two ways of different kinds between neighbours, a loop through the height, a view between layers, and something under
+  whatever stands above.
+- **Three places are made by it first:** the Salt Quay in four layers, the king's grove in three terraces, and a gallery round the great hall.
+
+Trade-off: fewer new places for a while, and deeper ones.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-two-goals-and-thirty-levels.md). Adds to: DR-721, DR-723, DR-734, DR-736. Rows: OR-14372 to OR-14374.

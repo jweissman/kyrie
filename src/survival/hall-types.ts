@@ -75,7 +75,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // is left, and what it is worth in gold; and is picked up. crouches: a rat is about to spring, or to bite. catches,
 // quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down. harms:
 // a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how
-// many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that brought it.
+// many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that
+// brought it.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }

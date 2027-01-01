@@ -2472,6 +2472,54 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14366 @P1 @requirement
+  Scenario: A run in the hall goes on to the thirtieth level, and each level past the twentieth takes away a limit
+    Wanted: "It should go at least to 30" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
+    How: the books' table ends at twenty and the hall stopped with it; after that the body stays and a mastery comes with each level.
+      Acceptance: seeded runs reach thirty and a few are won; no offer past twenty is a bare number; no one thing alone reaches it
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14367 @P1 @requirement
+  Scenario: There are twenty spells and more to choose from in the hall, of every family
+    Wanted: "let you select more spells" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
+    How: by the families, substances and sizes that the catalogue has by rule, rough at first.
+      Acceptance: twenty can be had and seen at a glance; each differs from every other by more than its colour; none costs a frame
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14368 @P1 @requirement
+  Scenario: One thing that is chosen in the hall makes what another uses, and the card says so
+    Wanted: "start developing the configuration/buildlet side of things" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
+    How: coat, stir, spread and set off first; then cold and a heavy blow, drawing together and one stroke, a guard and its answer.
+      Acceptance: each is had from three spells or blows at the least; the record of blows shows one using what the other made; the page of a level says it in a line
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14369 @P1 @requirement
+  Scenario: A warrior can go down into the hall, and wins by where they stand
+    Wanted: "maybe get more combat classes online?"; "multiple magical and martial strategies" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
+    How: strokes with a reach and an arc, a sweep, a stance, a parry with its riposte and a leap in the five slots; begun at the warrior's crystal.
+      Acceptance: the wall, the scythe and the thrower each win some of twenty seeded runs by their own hand
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14370 @P2 @requirement
+  Scenario: A virtue leans the whole of a run in the hall
+    Wanted: "Develop the elementary combat mechanisms, virtues, charms and buildlets" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
+    How: at the fifth level and the fifteenth: a thing one is rewarded for doing, a way to begin, and a change to the signature; with the forms of DR-592.
+      Acceptance: with one virtue changed and all else alike, a hand that plays to it does other things and does better
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14371 @P1 @requirement
+  Scenario: Two strategies in the hall are measured to be two
+    Wanted: "make multiple magical and martial strategies materially different" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
+    How: a hand for each on the same twenty seeds: nearness, ground covered, standing still, harm by slot, and the end of it; then the hands exchanged.
+      Acceptance: one command tells it of all there are in a minute or so; a hand with another's things does clearly worse
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
