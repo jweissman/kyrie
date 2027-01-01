@@ -6023,3 +6023,24 @@ Trade-off: chains nobody foresaw will be found, and some will be too strong. Tha
 many steps a chain may have, and never which.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-one-figure-looked-at-closely.md). Adds to: DR-683, DR-696. Rows: OR-14195.
+
+### DR-700 · Whoever takes hold of a thing goes with it, and what moves stays where it was left · 2026-12-31 · active
+
+The owner, 31 December: "there needs to be some command to 'latch' an object so you're pulling it or pushing it". The lead's calls, which
+can be taken back:
+
+- **One key, the one that is used for whatever is nearest.** At a thing that can be moved it takes hold, and again lets go. Held down, it
+  lets go when the key comes up, so that either habit works. A step away from the key's reach, a blow taken or a jump lets go as well.
+- **While they hold, they face it.** To go toward it is to push and away from it is to pull, and to go across swings it round. Their hands
+  are on it and their back bends: a movement of the body (DR-697), and no sign over a head is wanted.
+- **Strength says what moves, and how fast,** by the books: five times what somebody can lift is what they can drag. What is too heavy
+  rocks and does not go, which is the answer. A friend who takes hold of the same thing adds their strength.
+- **A thing in motion is a thing in the world.** It stops a bolt, stands in a doorway, hides whoever is behind it, throws its shadow, and
+  lies on what it is pushed on to. Nothing is made for one puzzle.
+- **What was moved stays moved,** for as long as the place lasts (DR-045).
+- **In a life told in words** it is a choice of the same kind: the chest is set against the door, and the door holds by the same weight.
+
+Trade-off: a hall whose things can be moved can be shut against its own maker. So nobody can be walled in: who is in a corner can always
+pull.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-taking-hold.md). Adds to: DR-692, DR-697, DR-045. Rows: OR-14196.

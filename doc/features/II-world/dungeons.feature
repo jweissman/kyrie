@@ -1732,3 +1732,13 @@ Feature: Dungeons and sites
       take up; clothing as layers hung on the joints, told by values and no code to a garment. Acceptance: the mage, the warrior and the
       mystic first; of the ten outlines in black at the size played, somebody who was not told names eight; an arm never goes through the
       chest in any of the eight facings; a hall with twenty of them keeps its frames
+
+  @OR-14196 @P2 @requirement
+  Scenario: A crate is taken hold of, pushed, pulled and swung, and stays where it is let go
+    Wanted: "some command to 'latch' an object so you're pulling it or pushing it" | the owner, 31 December
+      (asks/2026-12-31-taking-hold.md; DR-700)
+    How: what is loose on a floor is already told and pictured apart from it; each such thing has a weight and a footprint, and the ground
+      that can be walked is cut by where it is now. Acceptance: taken hold of and let go by one key, pressed or held; pushed, pulled and
+      swung with the face turned to it, slower by its weight; it goes through no wall, pillar or person, and its holder through none;
+      too heavy, it rocks; it stops a bolt and throws a shadow where it stands; a doorway shut by it is shut; whoever is in a corner can
+      always pull it away
