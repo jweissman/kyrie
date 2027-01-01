@@ -483,6 +483,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   (OR-14231). The blind plays of this morning had stopped on the first and the last of these.
 - **The survival game is played in the hall of the great tree** (OR-14058): its pillars, its tree and its water stand in the way of the mage and the
   rats alike, and the rats come by its gates and its stairs.
+- **Three stories by the first village share their people** (OR-14162): what is found at the mill, the pinfold and the gates of Undley House is news at
+  the other two, and the village tells of them once the company has been in the deep.
+- **What the world may ask of a creature is a list of twenty-three sources** (OR-14211), each in a file of its own; it had been one file of 438
+  lines that every other landing changed. Ninety-six lives read the same by both. A skill withheld and a station changed are read at once (OR-14225).
 
 ## Next to land
 
