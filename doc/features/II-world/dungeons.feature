@@ -1812,6 +1812,19 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, Game, in the first cut of the survival game
 
+  @OR-14214 @P1 @requirement
+  Scenario: The whole hall with every effect is drawn in less than half of a frame, so that there is room for more
+    Wanted: "I can definitely feel a perceptual difference in responsiveness/framerate with fx on ... make sure we have headroom for
+      interesting effects" | the owner, 31 December (asks/2026-12-31-the-path-to-the-survival-game.md; OR-14205)
+    How: what each layer costs the page's own thread and the card, told apart and by the same walk; the dearest mended first; then a cost
+      said beside every effect, in a ledger that a new one is added to. Acceptance: at 1622 by 1138 and at 2560 by 1440, by turns with
+      main's page, everything on takes under half of a frame at the screen's own rate, thread and card each, the middle and the
+      95th of a hundred; no frame in a hundred is late on a walk from end to end; with a hundred people and thirty bolts it is still
+      under the whole; nothing is made or thrown away in a frame that a pause would come of; and the pictures are the same, or are
+      shown side by side and chosen
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments, now; before a new effect is added
+
   @OR-14207 @P2 @requirement
   Scenario: A stair is walked down with no press, and the floors over and under are always in the picture
     Wanted: "you should just autowalk to the next level ... you should always see the other z-layers anyway" | the owner, 31 December

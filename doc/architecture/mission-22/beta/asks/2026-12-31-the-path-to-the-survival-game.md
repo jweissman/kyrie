@@ -20,3 +20,8 @@ That is 5d41243b40, in Chrome on Windows, a window of 1622 by 1138: the page to 
 > The simple sunburst looks so nice too, although the outermost 'thick' circular edge is too obviously sculpted from rectangles
 
 Mended the same hour: a wide line on a floor is one joined band, painted once, and no more a string of strips. The sunburst stays as it is.
+
+> Yeah, this still feels _okay_, although I can definitely feel a perceptual difference in responsiveness/framerate with fx on -- maybe okay but
+> worth getting a subagent onto perf overall with the drawing logic to just make sure we have headroom for interesting effects.
+
+Said of the build with a key that puts the effects off and on. One builder has the drawing's cost from now on, and nothing else: OR-14214.
