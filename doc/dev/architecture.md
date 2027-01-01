@@ -83,7 +83,7 @@ Three things in this table surprise newcomers:
   catalogs; only the canon is left out.
 
 **Packages.** `packages/kyr-lang` is imported everywhere by its name `kyr-lang`, never by a path into it
-(`test/small/lang-entry.test.ts`). `packages/kyr-cartographer` lays out a floor and draws it from plain values, and
+(`test/small/lang-entry.test.ts`). [`packages/kyr-cartographer`](../../packages/kyr-cartographer/README.md) lays out a floor and draws it from plain values, and
 imports nothing of the game or the language (`test/small/layers.test.ts`); `src/topology/floor-plans.ts` and
 `floor-told.ts` tell it of the world. A place drawn from patterns is stood up as a building by its `StructureStood`, each
 room as `data/generation/stands.json` says of its role, and of its role in one kind of place under `kinds`
