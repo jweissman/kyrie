@@ -25,9 +25,12 @@ export class HallCrowd {
     const { size } = ground;
     if (size) { this.ways = { near: new HallWays(ground, size, 3), off: new HallWays(ground, size, 15) }; }
   }
+  // How far one goes in a tick, with whatever slows it; and whether it goes at all, which one that is held does not.
+  private static pace({ pace, slow = 1 }: Body): number { return pace * slow / HallClock.ticks; }
+  private static goes(this: void, { pace, slow = 1 }: Body): boolean { return pace * slow > 0; }
   // A tick of all who can go, toward somebody.
   comes(all: readonly Body[], { at, round }: Body): void {
-    const going = all.filter(f => f.pace);
+    const going = all.filter(HallCrowd.goes);
     if (!going.length) { return; }
     this.ways?.near.lead(at);
     this.ways?.off.lead(at);
@@ -35,13 +38,13 @@ export class HallCrowd {
     for (const foe of going) {
       const far = HallSpace.far(foe.at, at) - round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
       if (far <= 0) { continue; }
-      const by = foe.pace / HallClock.ticks * (this.free.get(foe) ?? 1);
+      const by = HallCrowd.pace(foe) * (this.free.get(foe) ?? 1);
       foe.at = HallSpace.toward(foe.at, this.next(foe, at), Math.min(by, far));
     }
     this.apart(all, { at, round });
     for (const [i, foe] of going.entries()) {
       foe.at = this.ground.stood(foe.at, foe.round);
-      const went = HallSpace.far(from[i]!, foe.at) / (foe.pace / HallClock.ticks), was = this.free.get(foe) ?? 1;
+      const went = HallSpace.far(from[i]!, foe.at) / HallCrowd.pace(foe), was = this.free.get(foe) ?? 1;
       this.free.set(foe, Math.max(HallCrowd.least, Math.min(1, was + (went > was * 0.7 ? 0.15 : -0.15))));
     }
   }
@@ -76,7 +79,9 @@ export class HallCrowd {
       for (const [one, other] of pairs) { HallCrowd.put(one, other); }
       for (const foe of all) {
         const least = him.round + foe.round;
-        if (foe.pace && HallSpace.far(foe.at, him.at) < least) { foe.at = HallSpace.toward(him.at, foe.at, least); }
+        if (HallCrowd.goes(foe) && HallSpace.far(foe.at, him.at) < least) {
+          foe.at = HallSpace.toward(him.at, foe.at, least);
+        }
       }
     }
   }
@@ -87,8 +92,8 @@ export class HallCrowd {
     const far = HallSpace.far(a.at, b.at), over = least - far;
     if (over <= 0) { return; }
     const off: Place = far > 1e-6 ? [(a.at[0] - b.at[0]) / far, (a.at[1] - b.at[1]) / far] : [1, 0];
-    const part = a.pace && b.pace ? over / 2 : over;
-    if (a.pace) { a.at = [a.at[0] + off[0] * part, a.at[1] + off[1] * part]; }
-    if (b.pace) { b.at = [b.at[0] - off[0] * part, b.at[1] - off[1] * part]; }
+    const [goes, comes] = [HallCrowd.goes(a), HallCrowd.goes(b)], part = goes && comes ? over / 2 : over;
+    if (goes) { a.at = [a.at[0] + off[0] * part, a.at[1] + off[1] * part]; }
+    if (comes) { b.at = [b.at[0] - off[0] * part, b.at[1] - off[1] * part]; }
   }
 }

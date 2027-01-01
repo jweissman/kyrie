@@ -3,6 +3,7 @@ import { HallHand, type Plays } from '../scripts/survival/hall-hand';
 import { HallCards } from '../src/survival/hall-cards';
 import { HallCast } from '../src/survival/hall-cast';
 import type { CombatEvent, Fighter } from '../src/model';
+import { HallFight } from '../src/survival/hall-fight';
 import { HallRules } from '../src/survival/hall-rules';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallRun } from '../src/survival/hall-run';
@@ -40,7 +41,7 @@ describe('a run in the hall', () => {
       came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + many - seen;
       seen = many;
     }
-    expect(came).toEqual([30, 42, 57]);
+    expect(came).toEqual([31, 39, 45]);
   });
   test('nothing at the start is as quick as whoever plays, and a rat is half as quick as the books have a human', () => {
     expect(HallCast.rat.pace / HallCast.mage.pace).toBeCloseTo(15 / 30, 1);
@@ -70,18 +71,20 @@ describe('a run in the hall', () => {
     expect(fight.tick).toBe(tick + 1);
   });
   test('each card does what it says, and one that has gone as far as it goes is not offered', () => {
-    const you = HallCast.you([0, 0]), kit = { ...HallCast.spells(), you, sparks: { reach: 2 } };
+    const you = HallCast.you([0, 0]), { signature, slot } = HallCast.spells();
+    const { slots } = new HallFight('one', ground, you, { foes: [], slots: [slot] });
+    const kit = { signature, you, sparks: { reach: 2 }, slots }, first = signature.many;
     you.fighter.hp = 1;
     for (const card of Object.keys(HallCards.all) as CardId[]) {
-      expect(HallCards.open(card, kit)).toBe(true);
+      expect(HallCards.open(card, kit, 3)).toBe(true);
       HallCards.takes(card, kit);
     }
-    expect([kit.slot.many, kit.slot.every, kit.signature.many, kit.signature.every]).toEqual([2, 0.85, 7, 7.5]);
+    expect([[...slots.standing.keys()], signature.many - first]).toEqual([['hands', 'sphere', 'web'], 2]);
     expect([you.pace, you.wards, kit.sparks.reach, you.fighter.hp]).toEqual([6.75 * 1.1, 3, 4, you.fighter.maxHp]);
-    expect(HallCards.open('whole', kit)).toBe(false);
-    for (const id of ['missile', 'wait', 'reach', 'legs', 'fan', 'rest'] as const) {
-      for (let i = 0; i < 12 && HallCards.open(id, kit); i++) { HallCards.takes(id, kit); }
-      expect(HallCards.open(id, kit), id).toBe(false);
+    for (const id of ['hands', 'sphere', 'web', 'whole'] as const) { expect(HallCards.open(id, kit, 9)).toBe(false); }
+    for (const id of ['reach', 'legs', 'fan'] as const) {
+      for (let i = 0; i < 12 && HallCards.open(id, kit, 3); i++) { HallCards.takes(id, kit); }
+      expect(HallCards.open(id, kit, 3), id).toBe(false);
     }
   });
   test('a common rat does a single point and leaves no wound, and what bites harder may', () => {
@@ -100,10 +103,10 @@ describe('a run in the hall', () => {
     expect([single, HallRules.bleeds(light.you), told(light)]).toEqual([true, false, 0]);
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
-  test('most who stand are dead inside a minute and none at once; none is made whole, and the run is then over', () => {
+  test('most who stand are dead inside a minute and a half and none at once; none is made whole, and the run is then over', () => {
     const all = Array.from({ length: 12 }, (_, i) => played('stands', `run-${i}`, () => false));
     const long = all.map(({ run }) => run.fight.tick / HallClock.ticks);
-    expect(long.filter(s => s < 60).length).toBeGreaterThan(6);
+    expect(long.filter(s => s < 90).length).toBeGreaterThan(6);
     expect(long.filter(s => s < 20)).toEqual([]);
     for (const { run, all: receipts } of all) {
       expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow', who: expect.stringMatching(/^rat-/) }]);

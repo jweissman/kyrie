@@ -1,3 +1,4 @@
+import type { ArenaAbility, Effect } from 'kyr-lang';
 import { AbilityUse } from '../ability-use';
 import { BattleAbilities } from '../battle-abilities';
 import { Content } from '../content';
@@ -53,6 +54,28 @@ export class HallRules {
     const was = wound && { ...wound }, from = this.events.length;
     AbilityUse.perform(act, target, dice, act.spell ? { ...context, free: true } : context);
     if (whom) { this.heals(whom, from, was); }
+  }
+  // What a spell does to one whom the hall has found in it, cast at a level: each of its effects in turn, as the rules
+  // have it of whoever is in a cloud (SpellAreas).
+  falls(actor: Fighter, ability: string, on: Fighter, { when, level }: { when: string; level: number }): void {
+    const act = this.kit.get(ability);
+    if (!act) { throw new Error(`There is no ${ability} in the rules`); }
+    for (const effect of act.effects) { this.effect(actor, effect, on, { when: `${ability}:${when}`, level, of: act }); }
+  }
+  // What a web does to whoever is in it as it burns.
+  burns(actor: Fighter, ability: string, on: Fighter, { when, level }: { when: string; level: number }): void {
+    const act = this.kit.get(ability), amount = act?.spell?.ignition;
+    if (!act || !amount) { throw new Error(`${ability} does not burn`); }
+    this.effect(actor, { kind: 'damage', target: 'enemy', damageType: 'fire', amount, triggers: false }, on,
+      { when: `${ability}:fire:${when}`, level, of: act });
+  }
+  private effect(actor: Fighter, effect: Effect, on: Fighter, { when, level, of }: { when: string; level: number;
+    of: ArenaAbility }): void {
+    const what = `${actor.id}:${when}:${on.id}`, context = this.context(what, actor);
+    if (!HallRules.up(on)) { return; }
+    AbilityUse.effectOn(effect, on, { expressions: this.dice.keyed(what), ability: of.id, context: { ...context,
+      spell: true, spellProfile: of.spell, castingLevel: level, spellCastId: what, areas: undefined,
+      source: { id: of.id, kind: 'ability' } } });
   }
   // The hall's own rule, and not the game's: what does no more than a single point leaves no wound that bleeds, or the
   // first rat would be the end of whoever plays. One they had already stays as it was.

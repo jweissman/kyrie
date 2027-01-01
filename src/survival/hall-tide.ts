@@ -9,7 +9,7 @@ export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
   private static readonly first = 5;
-  private static readonly more = { at: 9, by: 1, faster: 0.06 } as const;
+  private static readonly more = { at: 10, by: 0.6, faster: 0.02 } as const;
   static readonly most = 240;
   // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
   // and how many places are tried for it.
@@ -51,22 +51,24 @@ export class HallTide {
       .sort((a, b) => HallSpace.far(a, from) - HallSpace.far(b, from)).slice(0, near);
     return some[Math.floor(draws.of('door', n) * some.length)]!;
   }
-  // Those who have been left far behind come in again nearer by, where a hall has doors to come in by.
-  strays(tick: number, foes: readonly { at: Place }[], from: Place, sees: Place): void {
+  // Those who have been left far behind come in again nearer by, where a hall has doors to come in by; but not whoever
+  // a web holds.
+  strays(tick: number, foes: readonly { at: Place; slow?: number }[], from: Place, sees: Place): void {
     if (!this.hall.indoors || tick % HallClock.ticks) { return; }
     for (const [i, foe] of foes.entries()) {
-      if (HallSpace.far(foe.at, from) > HallTide.behind) { foe.at = this.door(from, sees, tick + i); }
+      if (foe.slow !== 0 && HallSpace.far(foe.at, from) > HallTide.behind) { foe.at = this.door(from, sees, tick + i); }
     }
   }
   // Whoever goes about and has met none for a while meets one: whichever is furthest off comes from just out of sight,
   // on the side they go to. Whoever stands, or only keeps their distance, has somebody near them as it is.
-  meets(tick: number, foes: readonly { at: Place; round: number }[], from: Place, sees: Place): void {
+  meets(tick: number, foes: readonly { at: Place; round: number; slow?: number }[], from: Place, sees: Place): void {
     const { was = from } = this, ahead: Place = [from[0] - was[0], from[1] - was[1]];
     this.was = from;
     this.alone = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees)) ? 0
       : this.alone + 1;
-    if (!this.hall.indoors || !foes.length || this.alone < HallTide.quiet) { return; }
-    const last = foes.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
+    const free = foes.filter(foe => foe.slow !== 0);
+    if (!this.hall.indoors || !free.length || this.alone < HallTide.quiet) { return; }
+    const last = free.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
     const at = this.beyond(from, sees, { n: tick, round: last.round, ahead });
     if (at) { [last.at, this.alone] = [at, 0]; }
   }

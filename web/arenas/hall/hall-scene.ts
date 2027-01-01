@@ -3,6 +3,7 @@ import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
 import type { Frame, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
+import { HallFires } from './hall-fires';
 import type { HallFloor } from './hall-floor';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
@@ -28,6 +29,7 @@ export class HallScene {
   private readonly bolt = HallPictures.bolts();
   private readonly spark = HallPictures.sparks();
   private readonly digits = HallPictures.digits();
+  private readonly fires = new HallFires();
   private made?: Made;
   constructor(private readonly play: HallPlay, private readonly lens: ArenaLens) {
     const mage = new ArenaPerson({ mage: { ...ArenaPerson.nobody, holds: 'staff' } });
@@ -105,12 +107,14 @@ export class HallScene {
     const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
     const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts(),
-      ...floor.things]
+      ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
-    return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas, tiles: floor.tiles,
+    return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas,
+      tiles: [...floor.tiles, ...this.fires.tiles(play.spells)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)])],
-      things, marks: HallMarks.all(play, still), rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
+      things, marks: [...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
+      rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
         // The blows that a shield has yet to stop, as so much of a wider ring.
         ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],
         ...walk.goal ? [{ at: walk.goal, wide: 0.3 }] : []], holes: [],

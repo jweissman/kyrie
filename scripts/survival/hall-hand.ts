@@ -1,9 +1,11 @@
 import { HallClock } from '../../src/survival/hall-clock';
 import type { HallRun } from '../../src/survival/hall-run';
+import { HallFlames } from '../../src/survival/hall-flames';
 import { HallSpace } from '../../src/survival/hall-space';
-import type { Ground, Hand, Place } from '../../src/survival/hall-types';
+import type { CardId, Ground, Hand, Place } from '../../src/survival/hall-types';
+import { HallWeb } from '../../src/survival/hall-web';
 
-export type Plays = 'stands' | 'circles' | 'keeps';
+export type Plays = 'stands' | 'circles' | 'keeps' | 'minds';
 // A simple hand that plays a run with no page (OR-14055): one that stands where it began, one that runs in a circle
 // whatever comes, and one that keeps its distance and goes for what has fallen when it safely can. None is clever: it
 // looks five times in a second, and lets its signature go when three are near.
@@ -15,6 +17,8 @@ export class HallHand {
   private static readonly step = 1.6;
   // Where it goes with nothing else to go for, if not the middle of the floor.
   home?: Place;
+  // The cards that it does not take, to learn what one is worth without them.
+  leaves: readonly CardId[] = [];
   private at: Place;
   private aim = 0;
   private rests = 0;
@@ -22,16 +26,21 @@ export class HallHand {
     private readonly start: Place) { this.at = start; }
   // Where it has come to by the next tick, and what it does there. chooses: a number from 0 to 1, for a card.
   next(chooses: () => number): { at: Place; hand: Hand } {
-    const { run, run: { fight: { tick, player } } } = this;
-    if (run.offers) { return { at: this.at, hand: { takes: Math.floor(chooses() * run.offers.length) } }; }
+    const { run, run: { fight: { tick, player }, standing: { pace } } } = this;
+    if (run.offers) { return { at: this.at, hand: { takes: this.takes(run.offers, chooses()) } }; }
     if (this.plays !== 'stands') {
-      if (this.plays === 'circles') { this.round(tick, player.pace); }
+      if (this.plays === 'circles') { this.round(tick, pace); }
       else if (tick % HallHand.looks === 0) { this.aim = this.away(); }
-      const by = player.pace / HallClock.ticks;
+      const by = pace / HallClock.ticks;
       this.at = this.ground.stood([this.at[0] + Math.cos(this.aim) * by, this.at[1] + Math.sin(this.aim) * by],
         player.round);
     }
     return { at: this.at, hand: this.signs(tick) };
+  }
+  // One of the cards, and never one of those it is told to leave, while there is another.
+  private takes(offers: readonly CardId[], by: number): number {
+    const some = offers.filter(c => !this.leaves.includes(c)), of = some.length ? some : offers;
+    return offers.indexOf(of[Math.floor(by * of.length)]!);
   }
   // About the place it began, five squares off.
   private round(tick: number, pace: number): void {
@@ -74,13 +83,38 @@ export class HallHand {
     return best;
   }
   // What a way is worth: gone along by steps, with whatever stops it, and all who are near coming after.
+  // What a place is worth to one who walks for the spells they have: near enough before a few, for flames that are
+  // ready; as far off from as many as the ball rolls; and with a web between.
+  private minds([x, y]: Place, aim: number, { foes, webs, i }: { foes: readonly Place[]; webs: readonly Place[];
+    i: number }): number {
+    const { standing, ball } = this.run.fight.slots;
+    if (this.plays !== 'minds') { return 0; }
+    let worth = 0;
+    for (const [fx, fy] of foes) {
+      const [dx, dy] = [fx - x, fy - y], far = Math.hypot(dx, dy) || 1;
+      if (ball && far > 2.2 && far < 3.8) { worth += 0.12; }
+      const ahead = (dx * Math.cos(aim) + dy * Math.sin(aim)) / far > 0.75;
+      if (standing.has('hands') && i <= 2 && far < 3 && far > 1.3 && ahead) {
+        worth += this.flames() ? 0.9 : 0;
+      }
+      if (webs.some(w => HallSpace.past([x, y], [fx, fy], w) < HallWeb.far * 0.7)) { worth += 0.08; }
+    }
+    return worth;
+  }
+  private flames(): boolean {
+    const hands = this.run.fight.slots.standing.get('hands');
+    return hands instanceof HallFlames && hands.rests(this.run.fight.tick) < 8;
+  }
   private worth([first, then]: readonly [number, number], near: readonly Place[], goal: Place, draws: number): number {
     const { step, steps } = HallHand, foes = near.map(([x, y]): [number, number] => [x, y]);
+    const { webs } = this.run.fight.slots;
     let worth = Math.cos(first - this.aim) * 0.2, at = this.at, least = HallSpace.far(goal, at);
     for (let i = 1; i <= steps; i++) {
       const aim = i <= steps / 2 ? first : then;
       at = this.ground.stood([at[0] + Math.cos(aim) * step, at[1] + Math.sin(aim) * step], 0.42);
       least = Math.min(least, HallSpace.far(goal, at));
+      if (webs.some(w => HallSpace.far(w, at) < HallWeb.far)) { worth -= 1; }
+      worth += this.minds(at, aim, { foes, webs, i });
       for (const foe of foes) {
         const [dx, dy] = [at[0] - foe[0], at[1] - foe[1]], far = Math.hypot(dx, dy) || 1;
         const by = Math.min(step / 2, Math.max(0, far - 0.8)) / far;
