@@ -39,7 +39,7 @@ export class Layers {
     // And its processes as values (src/process), the named contract the player reads them by (OR-10374); and beneath
     // the campaign, the record of each command and the time it keeps (src/record, src/time, OR-10487). And the graph of
     // places and ways a hex or a deep is drawn as (src/topology, DR-380): the setting draws one, the player reads it.
-    if (/^src\/(campaign|process|record|time|rules|blows|ports|kept|topology)\//.test(path)
+    if (/^src\/(campaign|process|record|time|rules|blows|ports|kept|topology|survival)\//.test(path)
       || /^src\/[^/]+$/.test(path)) { return 'runtime'; }
     // The frame's menu and its marks, worked out once a frame for every client (src/frame, OR-1071), are the player's.
     // Creation is the player's (MT-16, S5): the making of a life as a flow of questions (CreationFlow and its entries,

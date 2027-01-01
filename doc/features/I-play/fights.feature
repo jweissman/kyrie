@@ -2061,6 +2061,12 @@ Feature: Fights that cost
       goes; the rules settle every spell and blow, and give back receipts. Acceptance: a bolt goes off by itself at the nearest in reach
       and is stopped by a wall; a round is about a second; the same key and moves end the same twice; a minute with one foe is resolved
       in under a second; the page draws from the receipts and settles nothing
+    Spec: test/hall-fight.test.ts
+    In: a fight in a hall with no page
+    Test: the same key and the same hand make the same fight, and another key another
+    Status: closed (31 Dec, survival-1231): src/survival, which the runtime owns and no page is known to. A spell's range is kept with the
+      spell, for 378 of them (data/catalog/spell-ranges.json; test/small/spell-range), at five feet to a square; what lasts is counted by the
+      round, which is a second; and a minute with one foe takes under a tenth of one. That the page settles nothing is held by OR-13983
 
   @OR-14203 @P2 @requirement
   Scenario: A hundred foes come on round the pillars, and neither stand in one another nor cost a path each
