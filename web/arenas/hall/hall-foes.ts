@@ -13,6 +13,10 @@ export class HallFoes {
   // How much larger than a man each is, and how much broader than that.
   static readonly size = { slinger: 0.74, ogre: 1.95 } as const;
   private static readonly broad = 1.28;
+  // How tall and how wide each is, in squares, and how wide with its club up or down, or as it lies: no more than it
+  // needs, as a painter with a sheet for them all is sent the whole of that in every frame.
+  private static readonly room = { slinger: { tall: 1.14, wide: 0.6, up: 0.6, down: 0.6, lies: 1.2 },
+    ogre: { tall: 2.75, wide: 0.85, up: 3.5, down: 2.2, lies: 3.2 } } as const;
   private static readonly kobold: Look = { cloth: '#7a5c35', shade: '#584125', dim: '#3f2e1a', belt: '#2c2013',
     hose: '#93402c', far: '#63291c', shoe: '#7a3324', skin: '#b5523a', hair: '#98432e' };
   private static readonly dead: Look = { cloth: '#5b5a52', shade: '#43433d', dim: '#32322e', belt: '#26241f',
@@ -20,9 +24,9 @@ export class HallFoes {
   // How many times a sling goes round in a second.
   private static readonly round = 2.6;
   static stood(rat: Rat, id: string, [put, unit]: readonly [[number, number], number]): Stood {
-    const ogre = rat.kind === 'ogre', size = ogre ? HallFoes.size.ogre : HallFoes.size.slinger;
-    return { id, at: HallRats.seen(rat), put, unit, tall: ArenaFigure.tall * size * 1.35,
-      wide: size * (rat.dead === undefined ? ogre ? 1.1 : 0.9 : 1.7),
+    const ogre = rat.kind === 'ogre', { tall, wide, up, down, lies } = HallFoes.room[ogre ? 'ogre' : 'slinger'];
+    const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
+    return { id, at: HallRats.seen(rat), put, unit, tall, wide: now,
       draw: (ogre ? HallFoes.ogre : HallFoes.slinger).bind(HallFoes, rat) };
   }
   private static bearing(rat: Rat, look: Look): { facing: number; gone: number; pace: number; lies: number;
