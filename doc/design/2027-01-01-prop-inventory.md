@@ -2,6 +2,16 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## Traces of life
+
+The printer’s cat has left seven steps in wet ink. Someone at the pump has a pebble two hops from home.
+A snail in the bee court is still making its first crossing. Try the [floor marks](../dev/authoring.md#leaving-a-trace)
+as a last pass over a room. One unattended detail often tells more about the day than another piece of furniture.
+
+The eight room studies and five courts each show one example. In the generated market, petals blow across
+the lane from the flower seller. These drawings share a collection in the picker and stay out of the fixture
+counts below. The trace is static. The story it suggests belongs to the viewer.
+
 ## Choosing a composition
 
 The first inventory had 1,053 entries. Of these, 598 described a trade bench by a pair of drawings.

@@ -79,6 +79,7 @@ export class MarketBasin {
       [60, 'flowerstall', 'cheesestall']] as const) {
       site.thing(west, 0, [18, y, 2, 3], 0).thing(east, 0, [23, y, 2, 3], 2);
     }
+    site.mark(0, [20, 60, 3, 2], { lies: 'petals' });
     Houses.row(site, [55, 31, 9, 9], { to: 1, front: 1, flat: true });
     Houses.row(site, [38, 48, 12, 16], { to: 1, front: 3 });
     Houses.row(site, [55, 46, 9, 18], { to: 1, front: 2 });

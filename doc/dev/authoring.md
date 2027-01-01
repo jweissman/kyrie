@@ -1265,6 +1265,17 @@ to a court in `rooms`. This tries a stall after the first piece. At a wall, `cle
 free for customers. Use `machines`, `seats` or `baths` the same way. To specify the exact model, copy
 its `stands.json` entry from the inventory. A fixed structure takes the kind, position, size and facing directly.
 
+### Leaving a trace
+
+Choose **Traces of life** in the picker or run `bun scripts/props.ts trace`. Copy a mark to the end of
+`Structure.marks`, translating all four corners together. In code, `Traces.at('inkpaws', 5, 3)` starts a
+four by two trail at that corner. A fourth argument of 1 turns the trail clockwise in a two by four box
+at the same corner. Keep the corners in order when moving the mark. Use `floor` for an upper storey.
+
+Start near a cause. Let the petals drift away from the flower seller or the broken thread end at the rug.
+Leave most of the floor bare. These traces have no action, inventory, light, collision or effect on the footing.
+A usable or collectible object needs its own record.
+
 ### Composing a map prop
 
 Write a named pattern in `data/generation/prop-patterns.json`. A part is a motif from

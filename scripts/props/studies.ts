@@ -1,7 +1,7 @@
 import type { Item } from './inventory';
 import { CourtStone } from '../../src/topology/city/court-stone';
-import type { Box, Glazing, Structure, StructureFinish, StructureFixture, StructureLaid, StructureMark,
-  StructureTheme, StructureThing } from 'kyr-cartographer';
+import { Traces, type Trace, type Box, type Glazing, type Structure, type StructureFinish, type StructureFixture,
+  type StructureLaid, type StructureMark, type StructureTheme, type StructureThing } from 'kyr-cartographer';
 
 // Every study takes the same twelve by eight bay with a two-square opening at the south.
 // Its first piece sets the subject. Leave space for the activity described in the principle.
@@ -9,12 +9,14 @@ type Placement = [StructureThing, ...Box, StructureLaid?];
 interface Study {
   id: string; name: string; principle: string; terms: string[];
   theme: StructureTheme; finish: StructureFinish; glazing?: Glazing; sky?: true;
+  trace: [Trace, number, number];
   medallion?: [number, number, number, number];
   floor?: [StructureMark['lies'], ...Box][]; pieces: Placement[];
 }
 
 const studies: Study[] = [
   {
+    trace: ['inkpaws', 7.6, 3.92],
     id: 'proof', name: 'The first impression', theme: 'manor', finish: 'boards', glazing: 'shutters',
     terms: ['print shop', 'woodcut', 'ink', 'paper'],
     principle: 'Match the leaf on the block to its mirror on the page. Leave a turning space between press and table for carrying wet sheets.',
@@ -23,6 +25,7 @@ const studies: Study[] = [
   },
   {
     floor: [['carpet', 2, 2, 6, 5]],
+    trace: ['unravelling', 6.6, 4.85],
     id: 'silk', name: 'The unfinished flower', theme: 'palace', finish: 'lime', glazing: 'lattice',
     terms: ['sewing', 'embroidery', 'mending', 'thread', 'silk'],
     principle: 'Carry the curve of the wheel into the embroidery hoop. The screen shelters the work without closing the way to the seat.',
@@ -31,6 +34,7 @@ const studies: Study[] = [
   },
   {
     floor: [['planks', 9, 5, 4, 4]],
+    trace: ['clippings', 2.1, 4.89],
     id: 'balm', name: 'The apothecary', theme: 'garden', finish: 'tiles', glazing: 'arbour',
     terms: ['medicine', 'herbalist', 'mortar', 'healing', 'infirmary'],
     principle: 'Keep the cut herbs, mortar and bottles in that order along the bench. A pale cloth picks out the work against the warm tiles.',
@@ -39,6 +43,7 @@ const studies: Study[] = [
   },
   {
     medallion: [9, 4, 2.1, 12],
+    trace: ['moonstudy', 9.2, 6.2],
     id: 'stars', name: 'The transit', theme: 'night', finish: 'paving', sky: true,
     terms: ['astronomy', 'observatory', 'stars', 'map'],
     principle: 'Leave the middle of the roof open to the sky. Keep the light down by the chart, across the terrace from the telescope.',
@@ -47,6 +52,7 @@ const studies: Study[] = [
   },
   {
     medallion: [7, 4, 1.86, 8], floor: [['carpet', 6, 6, 2, 3]],
+    trace: ['petals', 6, 5.47],
     id: 'water', name: 'The naming chapel', theme: 'temple', finish: 'fair',
     terms: ['baptism', 'chapel', 'ceremony', 'water'],
     principle: 'Set the font on the door axis. Stop the paired benches early so a family can gather around the water.',
@@ -56,6 +62,7 @@ const studies: Study[] = [
   },
   {
     floor: [['carpet', 1, 4, 5, 4]],
+    trace: ['pinions', 6, 2.03],
     id: 'post', name: 'The pigeon post', theme: 'manor', finish: 'boards', glazing: 'shutters',
     terms: ['messenger', 'birds', 'rookery', 'mail'],
     principle: 'Repeat the nesting holes along one wall. Keep a straight path from the writing table to the boxes for the messenger.',
@@ -65,6 +72,7 @@ const studies: Study[] = [
   },
   {
     floor: [['grass', 8, 1, 5, 8], ['grass', 1, 6, 4, 3], ['tile', 2, 1, 4, 4]],
+    trace: ['silvertrail', 6.05, 5.1],
     id: 'bees', name: 'The bee court', theme: 'garden', finish: 'setts', sky: true,
     terms: ['apiary', 'honey', 'garden', 'pollination'],
     principle: 'Pair the hives in the shelter of a hedge. Keep the path to the well on the other side of the flowers.',
@@ -74,6 +82,7 @@ const studies: Study[] = [
   },
   {
     floor: [['slabs', 2, 1, 5, 5], ['planks', 9, 6, 4, 3]],
+    trace: ['hobnails', 4.87, 4.6],
     id: 'iron', name: 'The smith’s reach', theme: 'dusk', finish: 'rough', glazing: 'shutters',
     terms: ['blacksmith', 'foundry', 'forge', 'iron'],
     principle: 'Keep the anvil a short turn from the fire. Store the wood against the far wall and leave room to swing a hammer.',
@@ -84,19 +93,20 @@ const studies: Study[] = [
 
 export class Studies {
   static arrangements(): Structure[] {
-    return studies.map(({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion }) => ({
+    return studies.map(({ id, name, principle, theme, finish, sky, glazing, pieces, floor, medallion, trace }) => ({
       id, kind: 'house', principle, theme, land: 'forest', made: 'built', size: [14, 10],
       rooms: [{ id, name, was: sky ? 'garden' : 'work', finish, sky, glazing, outline: [[1, 1], [13, 1], [13, 9], [1, 9]] }],
       ways: [{ id: 'south', name: 'the entrance', a: id, kind: 'passage', mouth: [[[6, 8], [8, 8], [8, 10], [6, 10]]] }],
       marks: (floor ?? []).map(([lies, x, y, w, h]): StructureMark => ({
         lies, at: [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], ...lies === 'carpet' && { tone: 1 },
-      })).concat(medallion ? CourtStone.medallion(...medallion) : []),
+      })).concat(medallion ? CourtStone.medallion(...medallion) : [], Traces.at(...trace)),
       fixtures: pieces.map(([kind, x, y, w, h, laid]): StructureFixture =>
         ({ room: id, kind, at: [x, y, w, h], facing: 1, ...laid && { laid } })),
     }));
   }
 
   static forItem({ group, id }: Item): string[] {
+    if (group === 'trace') { return studies.filter(s => s.trace[0] === id).map(s => s.id); }
     return studies.filter(s => group === 'window' ? s.glazing === id : s.pieces.some(([kind, , , , , laid]) =>
       laid ? group === 'setting' && id === laid : group === 'fixture' && id === kind)).map(s => s.id);
   }

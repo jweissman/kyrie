@@ -1,3 +1,4 @@
+import type { Trace } from './traces';
 import type { TownPiece } from './town';
 import type { HarbourPiece } from './harbour';
 import type { Landform, WildPlant } from './landscapes';
@@ -130,7 +131,7 @@ export interface StructureWay {
 // how wide a line, in squares. floor: which floor it lies on, where that is not the one at the ground.
 export interface StructureMark {
   at: readonly Point[]; lies: 'inlay' | 'carpet' | 'tile' | 'water' | 'lava' | 'ice' | 'grass' | 'planks' | 'steps'
-    | 'path' | 'earth' | 'ground' | 'slabs' | 'setts' | 'bed';
+    | 'path' | 'earth' | 'ground' | 'slabs' | 'setts' | 'bed' | Trace;
   // through: how much of the floor under it is seen, of one, where that is more than a little.
   tone?: number; line?: true; wide?: number; through?: number; floor?: number;
 }

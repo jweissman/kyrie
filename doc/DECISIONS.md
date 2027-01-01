@@ -5809,6 +5809,10 @@ visual role and a surface in the builder’s inventory. Keep these apart from it
 [room studies](design/2027-01-01-prop-inventory.md#choosing-a-composition) separately so an example never
 fills a gap in the places under review.
 
+The [traces of a day’s work](architecture/mission-22/beta/asks/2027-01-01-traces.md) are drawings on the
+floor. Ink on a cat’s paws fades across the boards. The drawing turns with the floor and leaves its wear,
+footing and cover alone. The cat and the printer need no place in the cast.
+
 The [smith’s hood](architecture/mission-22/beta/asks/2027-01-01-forge-hood.md) rests on four iron beams.
 Each corner sits on a capped post and the front has two diagonal braces. Leave the ends open so that the
 supports can be seen from the side as well as across the fire.

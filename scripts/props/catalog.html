@@ -24,6 +24,9 @@ input::placeholder{color:#b9c6c3}input,select{width:100%;display:block;font-size
 .card b{margin-top:8px;font-weight:540}.card span{position:absolute;top:7px;right:7px;background:#101617eb;padding:3px 8px;border-radius:4px}
 .bar em{font-style:normal;color:#f1c381}#more{display:block;margin:10px auto}
 dialog{background:#182225;color:inherit;max-width:min(460px,96vw);border:1px solid #6a6555;border-radius:10px;padding:20px}
+#grid.traces{grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr))}
+#grid.traces img{max-height:360px;object-fit:contain}
+#large.trace{width:100%;max-height:44vh;object-fit:contain}
 dialog::backdrop{background:#05090cd9}dialog img{width:124px;display:block;border-radius:6px;margin-bottom:15px}
 textarea{font:14px/1.5 monospace;display:block;width:100%;color:#e7cfaa;background:#101618;border:0;padding:10px;margin:8px 0 14px}
 p{color:#c7d0cb}#filters{padding-bottom:6px}#filters button{font-size:14px}
@@ -31,7 +34,7 @@ p{color:#c7d0cb}#filters{padding-bottom:6px}#filters button{font-size:14px}
 [hidden]{display:none!important}
 #study{display:grid;grid-template-columns:minmax(0,1.3fr) 1fr;align-items:center;gap:24px;max-width:1040px;margin:16px auto}
 #study img{display:block;width:100%;border-radius:8px}#study nav{margin:14px 0}#study small{color:#e0b678}
-#related{margin:8px 0}#related button,#study button{font-size:14px}
+#line button{margin-top:12px}#related{margin:8px 0 14px}#related button,#study button{font-size:14px}
 #browse{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-top:18px}
 #browse label{flex:0 1 290px}#browse p{margin:12px 0 0;font-size:14px}
 #reading{font-size:14px;max-width:82ch}#reading:empty{display:none}
@@ -51,7 +54,7 @@ Use the sample filter to look for alternatives. A zero opens the unused fittings
 </details>
 <section id="browse">
 <label>Room study<select id="scene"></select></label>
-<p>Explore one 12 × 8 room at a time. The studies are separate from the nine samples.</p></section>
+<button id="showTraces">Traces of life</button><p>Explore a 12 × 8 room or a detail underfoot.</p></section>
 <section id="study" hidden>
 <img id="roomView" alt="">
 <div><small id="measure"></small><h2 id="title"></h2><p id="principle"></p><p id="line"></p>
@@ -83,7 +86,7 @@ Use the sample filter to look for alternatives. A zero opens the unused fittings
 <script>
 const {items,samples,pictures,studies}=INVENTORY_DATA;
 const el=id=>document.getElementById(id), uses=Object.keys(samples[0].cells), saved=new Set();
-const groups={fixture:'Fixtures',pattern:'Patterns',setting:'Table & shelf',cut:'Stone cuts',window:'Windows',
+const groups={trace:'Traces of life',fixture:'Fixtures',pattern:'Patterns',setting:'Table & shelf',cut:'Stone cuts',window:'Windows',
  hanging:'Hangings',profession:'Trade benches',ancestry:'Ancestry panels',motif:'Small drawings',part:'Pattern parts'};
 let use='',pinned=false,limit=48,current,results=[];
 function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
@@ -121,7 +124,12 @@ function showRoom(id){
  const view=el('roomView');if(view.alt!==room.name){view.src='data:image/png;base64,'+s.picture;view.alt=room.name}
  el('measure').textContent=[room.finish,room.glazing|| (room.sky?'open sky':'stained glass'),r.fixtures.length+' floor placements'].join(' · ');
  const first=r.fixtures[0],lead=ids.find(i=>first.laid?items[i].id===first.laid:items[i].kind===first.kind);
+ const trace=ids.find(i=>items[i].group==='trace');
  el('line').textContent='First piece · '+label(items[lead]);
+ if(trace!==undefined){
+   const b=node('button','Look closer · '+label(items[trace]));b.onclick=()=>inspect(trace);
+   el('line').append(node('br',''),b)
+ }
  el('keep').disabled=ids.every(i=>saved.has(i));
  el('keep').textContent=el('keep').disabled?'On shortlist':'Shortlist room';
  el('keep').onclick=()=>{ids.forEach(i=>saved.add(i));refresh()};
@@ -130,6 +138,7 @@ function showRoom(id){
 function init(){
  option('scene','','Browse the full collection');
  for(const s of studies)option('scene',s.record.id,s.record.rooms[0].name);
+ el('showTraces').onclick=()=>{clear();el('group').value='trace';refresh()};
  el('scene').onchange=()=>study(el('scene').value);el('leave').onclick=()=>study('');
  for(const [field,all] of [['role','All roles'],['material','All surfaces']]){
    option(field,'',all);distinct(items.map(r=>r[field]).filter(Boolean)).forEach(k=>option(field,k,k))
@@ -167,7 +176,7 @@ function matches(r,i,terms){
    if(r.group!=='fixture')return false;
    if(s==='unused'?samples.some((_,idx)=>count(r,idx)):!!count(r,+s.replace(/^in|^out/,''))!==s.startsWith('in'))return false;
  }
- const words=[label(r),r.id,r.kind,r.group,r.subject,r.cycle,r.use,r.role,r.material,...r.tags,...r.rooms,...r.contexts].join(' ').toLowerCase();
+ const words=[label(r),r.id,r.kind,r.group,r.subject,r.cycle,r.use,r.role,r.material,r.detail,...r.tags,...r.rooms,...r.contexts].join(' ').toLowerCase();
  return terms.every(t=>words.includes(t))
 }
 function refresh(){
@@ -180,13 +189,14 @@ function refresh(){
  el('saved').setAttribute('aria-pressed',pinned);el('copyList').hidden=!pinned||!results.length;
  Array.from(el('filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',(uses[i-1]||'')===use));
  el('empty').textContent=pinned&&!saved.size?'Open any card to start a shortlist.':'No matches. Try a broader theme or reset the filters.';
- el('empty').hidden=results.length>0;el('grid').replaceChildren();limit=0;more()
+ el('empty').hidden=results.length>0;el('grid').classList.toggle('traces',el('group').value==='trace');el('grid').replaceChildren();limit=0;more()
 }
 function more(){
  for(const i of results.slice(limit,limit+48)){
    const r=items[i],b=node('button',''),img=node('img','');img.src='data:image/png;base64,'+pictures[i];
    img.alt='';img.loading='lazy';b.className='card';b.onclick=()=>inspect(i);
-   b.append(img,node('b',label(r)),node('small',groups[r.group]+' · '+r.subject),node('small',[r.role,r.material].filter(Boolean).join(' · ')));
+   if(r.detail)b.append(img,node('b',label(r)),node('small',r.detail));
+   else b.append(img,node('b',label(r)),node('small',groups[r.group]+' · '+r.subject),node('small',[r.role,r.material].filter(Boolean).join(' · ')));
    const sample=el('sample').value,n=sample.startsWith('in')?count(r,+sample.slice(2)):0;
    if(n||saved.has(i))b.append(node('span',(saved.has(i)?'★ ':'')+(n?'× '+n:'')));
    el('grid').append(b)
@@ -194,14 +204,16 @@ function more(){
  limit+=48;el('more').hidden=limit>=results.length
 }
 function inspect(i){
- current=i;const r=items[i];el('name').textContent=label(r);el('large').src='data:image/png;base64,'+pictures[i];
- el('tags').textContent=[groups[r.group],r.kind,r.use,r.subject,r.role,r.material,r.cycle,...r.tags].filter(Boolean).join(' · ');
+ current=i;const r=items[i];el('name').textContent=label(r);el('large').classList.toggle('trace',r.group==='trace');el('large').src='data:image/png;base64,'+pictures[i];
+ const tags=r.group==='trace'?[r.size.join(' × ')+' squares',r.material,...r.tags]:
+   [groups[r.group],r.kind,r.use,r.subject,r.role,r.material,r.cycle,...r.tags];
+ el('tags').textContent=[...new Set(tags.filter(Boolean))].join(' · ');
  el('related').replaceChildren();
  for(const s of studies.filter(s=>r.studies.includes(s.record.id))){
-   const b=node('button','See in '+s.record.rooms[0].name);
+   const b=node('button','Visit '+s.record.rooms[0].name.replace(/^The /,'the '));
    b.onclick=()=>{el('detail').close();study(s.record.id);el('browse').scrollIntoView()};el('related').append(b)
  }
- el('requested').textContent=r.rooms.length?'Requested by '+r.rooms.join(', '):'';
+ el('requested').textContent=r.detail?r.detail:r.rooms.length?'Requested by '+r.rooms.join(', '):'';
  el('seen').textContent=r.group==='fixture'?samples.map((s,j)=>s.name+' × '+count(r,j)).join(' · '):'';
  el('source').textContent=r.source+' · '+r.id;el('snippet').value=JSON.stringify(r.value,null,2);
  el('pin').textContent=saved.has(i)?'Remove from shortlist':'Add to shortlist';el('copy').textContent='Copy JSON';
@@ -224,6 +236,7 @@ init();
 const selected=studies.find(s=>'#'+s.record.id===location.hash);
 if(selected)el('scene').value=selected.record.id;
 if(location.hash==='#studies')el('scene').value=studies[0].record.id;
+if(location.hash==='#traces')el('group').value='trace';
 if(location.hash==='#cycles')el('group').value='cycles';
 if(['#harbour','#harbor','#town'].includes(location.hash))el('q').value=location.hash.slice(1);
 if(location.hash==='#town')el('group').value='fixture';

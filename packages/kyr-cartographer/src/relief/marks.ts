@@ -1,3 +1,5 @@
+import { Traces } from '../traces';
+import { FloorTraces } from './floor-traces';
 import type { Point } from '../plan-types';
 import { PlanWalls } from '../plan-walls';
 import { Scan } from '../scan';
@@ -43,6 +45,7 @@ export class Marks {
   }
   private lay(mark: StructureMark): void {
     const { on, sheet: { stone } } = this, { at, lies, tone = 0, through } = mark, dark = 1 - (through ?? 0.06);
+    if (Traces.has(lies)) { FloorTraces.draw(on, lies, at); return; }
     if (mark.line) {
       on.band(at, mark.wide ?? 0.12, { colour: this.colour(mark), dark: through === undefined ? 0.86 : dark });
       return;

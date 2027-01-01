@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { harbour, Harbour, LooseThings, PlanChecks, PlanStops, PlanTurn, Reach, StoreysStand,
-  StructurePlan, StructureWalked, Town, town, type Quarter,
+import { harbour, Harbour, LooseThings, PlanChecks, PlanRelief, PlanStops, PlanTurn, Reach, StoreysStand,
+  StructurePlan, StructureWalked, Town, town, Traces, traces, type Trace, type Quarter,
   type PlaceBook, type Point } from 'kyr-cartographer';
 import { Inventory } from '../scripts/props/inventory';
 import { Studies } from '../scripts/props/studies';
@@ -177,6 +177,30 @@ describe('a builder choosing a group of fittings', () => {
     expect(find('setting', 'stitching').contexts).toContain('embroidery');
     expect(items.filter(i => i.role !== 'component' && !i.material)).toEqual([]);
   });
+  it('turns a trace with the floor without paving over wear or making a way across water', () => {
+    const room = Studies.arrangements()[0]!, ids = Object.keys(traces) as Trace[];
+    const ink = Traces.at('inkpaws', 4, 4);
+    const base = { ...room, fixtures: [], worn: 1, marks: [{ lies: 'water' as const, at: ink.at }] };
+    const plain = StructurePlan.of(base), before = PlanStops.of(plain, { stops: { water: 'both' } });
+    const marks = ids.map(id => Traces.at(id, 4, 4));
+    const plan = StructurePlan.of({ ...base, marks: [...base.marks, ...marks] });
+    const after = PlanStops.of(plan, { stops: { water: 'both' } });
+    expect(items.filter(i => i.group === 'trace').map(i => i.id).sort()).toEqual([...ids].sort());
+    expect(plan.floor).toEqual(plain.floor);
+    expect([after.step, after.bolt]).toEqual([before.step, before.bolt]);
+    const turn = PlanTurn.of(plan);
+    expect(turn.shapes!.marks.find(m => m.lies === 'inkpaws')).toEqual(Traces.at('inkpaws', plan.height - 6, 4, 1));
+  });
+  it('draws every trace on a bare floor at map scale', () => {
+    const room = Studies.arrangements()[0]!;
+    const plan = StructurePlan.of({ ...room, fixtures: [], marks: [] });
+    const plain = new PlanRelief(plan, 8).picture().rgba;
+    for (const id of Object.keys(traces) as Trace[]) {
+      const shapes = { ...plan.shapes!, marks: [Traces.at(id, 4, 3)] };
+      const drawn = new PlanRelief({ ...plan, shapes }, 8).picture().rgba;
+      expect([id, drawn.some((v, i) => Math.abs(v - plain[i]!) > 10)]).toEqual([id, true]);
+    }
+  });
   it('keeps each room study walkable from its entrance and every study choice in the picker', () => {
     const rooms = Studies.arrangements(), settings = new Set<string>();
     expect(new Set(rooms.map(s => s.id)).size).toBe(rooms.length);
@@ -188,6 +212,7 @@ describe('a builder choosing a group of fittings', () => {
       const keys = new Set(record.fixtures.map(f => f.laid ? 'setting/' + f.laid : 'fixture/' + f.kind));
       for (const f of record.fixtures) { if (f.laid) { settings.add(f.laid); } }
       for (const w of plan.shapes?.windows ?? []) { if (w.glazing) { keys.add('window/' + w.glazing); } }
+      for (const m of record.marks) { if (Traces.has(m.lies)) { keys.add('trace/' + m.lies); } }
       const choices = items.filter(i => i.studies.includes(record.id)).map(i => i.group + '/' + i.id);
       expect(choices.sort()).toEqual([...keys].sort());
     }

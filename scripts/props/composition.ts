@@ -1,3 +1,4 @@
+import type { Trace } from 'kyr-cartographer';
 import type { Item } from './inventory';
 
 // The first read at room scale. A row of pews, for instance, draws a line towards an altar.
@@ -81,8 +82,13 @@ const materials = {
 
 export interface Composition {
   role: keyof typeof roles | 'component';
-  material?: keyof typeof materials;
+  material?: keyof typeof materials | 'ink' | 'chalk' | 'feather' | 'shell' | 'soot';
 }
+
+const residue: Record<Trace, Composition['material']> = {
+  inkpaws: 'ink', unravelling: 'textile', clippings: 'foliage', moonstudy: 'chalk', petals: 'foliage',
+  pinions: 'feather', silvertrail: 'shell', hobnails: 'soot', hopscotch: 'chalk', shavings: 'timber',
+};
 
 export class CompositionTags {
   private static readonly role = this.index(roles);
@@ -101,6 +107,7 @@ export class CompositionTags {
   // Recipes and their components can share a name (a root, a bell, a letter).
   static of({ group, id }: Item): Composition {
     switch (group) {
+      case 'trace': return { role: 'ground', material: residue[id as Trace] };
       case 'fixture': case 'pattern': {
         const weight = this.role.get(id), material = this.surface.get(id);
         if (!weight || !material) { throw new Error(`Missing composition tags for ${group}/${id}`); }

@@ -6,7 +6,7 @@ export const subjects = {
   functional: ['light', 'storage', 'study', 'food', 'water', 'workshop', 'husbandry', 'ritual', 'defence', 'trade'],
   comfort: ['seating', 'rest', 'warmth', 'bathing', 'leisure'],
   mechanical: ['machinery', 'instruments', 'transport', 'production'],
-  decoration: ['garden', 'landscape', 'ruin', 'sculpture', 'architecture', 'heraldry', 'jewels', 'memorial', 'glass'],
+  decoration: ['traces', 'garden', 'landscape', 'ruin', 'sculpture', 'architecture', 'heraldry', 'jewels', 'memorial', 'glass'],
 } as const;
 export type Use = keyof typeof subjects;
 export type Subject = typeof subjects[Use][number];

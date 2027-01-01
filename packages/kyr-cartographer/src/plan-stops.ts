@@ -1,3 +1,4 @@
+import { Traces } from './traces';
 import type { FloorPlan, PlanLeaving, Point } from './plan-types';
 import { Candles } from './candles';
 import { PlanSolids } from './plan-solids';
@@ -168,7 +169,7 @@ export class PlanStops {
   private lying(marks: readonly StructureMark[]): void {
     const { fine, wide, tall } = this, on = new Uint8Array(wide * tall);
     for (const { at, lies, line } of marks) {
-      if (line) { continue; }
+      if (line || Traces.has(lies)) { continue; }
       const stop = this.of(lies) ?? 'nothing', as = stop === 'nothing' ? 0 : stop === 'step' ? 1 : 2;
       const shape = at.map(([x, y]): Point => [x * fine, y * fine]);
       Scan.each(shape, [wide, tall], (from, to) => { on.fill(as, from, to); });

@@ -1,4 +1,4 @@
-import { harbour, Harbour, landscapes, town, Town } from 'kyr-cartographer';
+import { harbour, Harbour, landscapes, town, Town, Traces, traces, type Trace } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -9,13 +9,28 @@ import { Studies } from './studies';
 import { CompositionTags, type Composition } from './composition';
 import { cycles, drawings, fittings, subjects, wayside, type Subject, type Use } from './tags';
 
-type Group = 'fixture' | 'pattern' | 'setting' | 'cut' | 'profession' | 'ancestry' | 'window' | 'hanging' | 'part' | 'motif';
+type Group = 'trace' | 'fixture' | 'pattern' | 'setting' | 'cut' | 'profession' | 'ancestry' | 'window' | 'hanging'
+  | 'part' | 'motif';
 export interface Item {
-  id: string; label?: string; group: Group; kind?: StructureThing; use: Use; subject: Subject; cycle?: string;
+  id: string; label?: string; detail?: string; group: Group; kind?: StructureThing;
+  use: Use; subject: Subject; cycle?: string;
   tags: readonly string[]; rooms: string[]; source: string; value: object; size: Point;
 }
 
 export type Selection = Item & Composition & { studies: string[]; contexts: string[] };
+
+const details: Record<Trace, [string, string, ...string[]]> = {
+  inkpaws: ['The printer’s cat', 'Seven steps before the ink wears off.', 'paw prints', 'cat', 'ink'],
+  unravelling: ['A runaway ball', 'The thread still leads back to the sewing table.', 'yarn', 'wool'],
+  clippings: ['The cut ends', 'A few flower heads missed the mortar.', 'herbs', 'stems'],
+  moonstudy: ['Five moons', 'Someone has worked out the phases in chalk on the roof.', 'astronomy', 'chalk'],
+  petals: ['A shower of petals', 'A few petals travel the length of the aisle on the hems of coats.', 'roses', 'wedding'],
+  pinions: ['After the flock', 'Three barred feathers and the last of the grain.', 'pigeons', 'feathers'],
+  silvertrail: ['A very slow turn', 'A snail doubles back across its own silver trail.', 'snail', 'garden'],
+  hobnails: ['Boots in the ash', 'The heel marks fade first as the smith crosses the floor.', 'soot', 'footprints'],
+  hopscotch: ['Last one home', 'Someone has left a pebble two hops short of the sun.', 'chalk', 'street game'],
+  shavings: ['Under the trestle', 'The plane leaves curls of pale wood at the wheelwright’s feet.', 'carpentry', 'wood'],
+};
 
 const settings = { chart: 'study', letter: 'study', volumes: 'study', game: 'leisure', loaves: 'food',
   proofs: 'study', stitching: 'workshop', remedies: 'workshop',
@@ -44,9 +59,16 @@ export class Inventory {
       source: 'StructureFixture', value: { kind: 'gem', cut: id } }));
     const named = Object.keys(this.table.patterns).map(id => this.named(id));
     return [...base, ...named, ...laid, ...gems, ...this.walls(), ...this.pairs('ancestry'), ...this.pairs('profession'),
-      ...this.drawings()].map(item => {
+      ...this.drawings(), ...this.traces()].map(item => {
       const studies = Studies.forItem(item);
       return { ...item, ...CompositionTags.of(item), studies, contexts: Studies.terms(studies) };
+    });
+  }
+  private static traces(): Item[] {
+    return (Object.keys(traces) as Trace[]).map(id => {
+      const [label, detail, ...tags] = details[id];
+      return { ...this.entry(id, 'trace', 'traces'), label, detail, tags, size: traces[id],
+        value: Traces.at(id, 0, 0), source: 'Structure · marks' };
     });
   }
   // Small drawings can be used on a bench, panel or hanging. They are not loose treasure in a room.

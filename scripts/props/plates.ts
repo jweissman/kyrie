@@ -1,4 +1,6 @@
-import { PlanRelief, StructurePlan, type FloorPlan, type Glazing, type Hanging, type Motif, type Picture,
+import { TownCourts, courts } from '../../src/topology/city/town-courts';
+import { Studies } from './studies';
+import { PlanRelief, type Quarter, StructurePlan, type FloorPlan, type Glazing, type Hanging, type Motif, type Picture,
   type Structure, type PlanFixture, type StructureCut, type StructureLaid } from 'kyr-cartographer';
 import { Pictures } from '../arenas/pictures';
 import { Inventory, type Item } from './inventory';
@@ -13,8 +15,13 @@ export class Plates {
   }
   static of(items: readonly Item[]): string[] {
     const pictures = items.map(() => '');
+    const rooms = [...Studies.arrangements(), ...(Object.keys(courts) as Quarter[]).map(id => TownCourts.record(id))];
     const trays = new Map<number, number[]>();
     for (const [i, item] of items.entries()) {
+      if (item.group === 'trace') {
+        pictures[i] = this.trace(rooms, item.id);
+        continue;
+      }
       if (item.cycle === 'barges' || item.cycle === 'shopfronts') {
         pictures[i] = this.harbour(item);
         continue;
@@ -36,6 +43,16 @@ export class Plates {
       }
     }
     return pictures;
+  }
+  // Keep the edge of the bench or the path in the frame so the mark has a scale.
+  private static trace(rooms: Structure[], id: string): string {
+    const record = rooms.find(s => s.marks.some(m => m.lies === id));
+    if (!record) { throw new Error(`No example for ${id}`); }
+    const plan = StructurePlan.of(record), mark = plan.shapes!.marks.find(m => m.lies === id)!;
+    const x = mark.at.reduce((n, p) => n + p[0], 0) / 4, y = mark.at.reduce((n, p) => n + p[1], 0) / 4;
+    const left = Math.floor(x - 2.5), top = Math.floor(y - 2.5), unit = 68;
+    const view = new PlanRelief(plan, unit, { part: [left, top, 6, 6], close: true });
+    return this.crop(view.picture(record.id), (x - 2.5 - left) * unit, (y - 2.5 - top) * unit, 5 * unit);
   }
   private static plan(w: number, h: number): FloorPlan {
     return StructurePlan.of({ id: 'one', kind: 'house', principle: 'one', land: 'under', theme: 'dusk',

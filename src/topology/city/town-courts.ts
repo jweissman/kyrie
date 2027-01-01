@@ -1,4 +1,4 @@
-import { town, Town, type Point, type Quarter, type Side, type Structure, type StructureFixture,
+import { town, Town, Traces, type Point, type Quarter, type Side, type Structure, type StructureFixture,
   type StructureRoom, type StructureMark, type StructureTheme, type StructureThing } from 'kyr-cartographer';
 import { CourtStone } from './court-stone';
 import { Squares, type Rect } from './squares';
@@ -7,6 +7,7 @@ import { Ward } from './ward';
 type Pitch = readonly [StructureThing, number, number, Side?, number?, number?];
 interface Court {
   name: string; use: string; theme: StructureTheme; size: Point; street: number;
+  trace: StructureMark;
   room?: Pick<StructureRoom, 'finish' | 'was' | 'glazing' | 'hanging'>;
   recesses: readonly Rect[];
   beds: readonly [StructureMark['lies'], Rect][];
@@ -17,6 +18,7 @@ interface Court {
 // Positions are local to the court, so a designer can put the same group against another row of houses.
 export const courts: Record<Quarter, Court> = {
   market: {
+    trace: Traces.at('petals', 20, 4.05),
     name: 'The morning market', use: 'Eight sellers face the cross street. Carts can turn at the weighing table.',
     theme: 'manor', size: [23, 13], street: 6,
     recesses: [[0, 4, 2, 2], [21, 4, 2, 2], [10, 11, 3, 2]],
@@ -30,6 +32,7 @@ export const courts: Record<Quarter, Court> = {
     ],
   },
   gardens: {
+    trace: Traces.at('silvertrail', 9.75, 5.35),
     name: 'The rose walk', use: 'A formal walk opens at the middle onto a private seat among the roses.',
     theme: 'palace', size: [19, 14], street: 7,
     room: { was: 'garden', finish: 'fair' },
@@ -48,6 +51,7 @@ export const courts: Record<Quarter, Court> = {
     ],
   },
   schools: {
+    trace: Traces.at('moonstudy', 5.35, 6.12),
     name: 'The college quadrangle',
     use: 'The class meets by the north colonnade. Readers share the lamps on the other side.',
     room: { was: 'books', finish: 'paving', glazing: 'astrolabe',
@@ -65,6 +69,7 @@ export const courts: Record<Quarter, Court> = {
     ],
   },
   poor: {
+    trace: Traces.at('hopscotch', 8.35, 6.15, 1),
     name: 'The pump yard', use: 'Neighbours share a pump and a drying line. A cobbler works beside the passage.',
     room: { was: 'work', finish: 'tiles', glazing: 'shutters' },
     theme: 'manor', size: [14, 12], street: 6,
@@ -80,6 +85,7 @@ export const courts: Record<Quarter, Court> = {
     ],
   },
   forges: {
+    trace: Traces.at('shavings', 7.1, 11.05),
     name: 'Bell and wheel yard',
     use: 'The bell hangs by the forge. A cart can pass between the casting frame and the wheelwright’s trestles.',
     room: { was: 'work', finish: 'rough',
@@ -115,7 +121,7 @@ export class TownCourts {
         { id: 'east', name: 'the east street', kind: 'passage', a: id, mouth: [Ward.box([w, street + 1, 2, 2])] }],
       marks: [...beds.map(([lies, [x, y, wide, deep]]) =>
         ({ lies, at: Ward.box([x + 1, y + 1, wide, deep]), ...lies === 'carpet' ? { tone: 1 } : {} })),
-        ...CourtStone.of(id)],
+        ...CourtStone.of(id), courts[id].trace],
       fixtures: this.fixtures(id, [1, 1], id) };
   }
 }
