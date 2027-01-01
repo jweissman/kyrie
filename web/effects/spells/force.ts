@@ -68,8 +68,9 @@ export class Force {
     const [a] = F.own(own), turn = Math.atan2(-y, -x) + (on ? Math.PI : 0) + (a / 32 - 1) * (on ? 0.5 : 1.05);
     const fast = (1.6 + 3.4 * F.part(`${own}/fast`)) * (0.7 + 0.8 * strong) * (on ? 1.3 : 1);
     const how = [turn, fast, (1 + 2.6 * F.part(`${own}/up`)) * (0.7 + 0.6 * strong), up] as const;
-    const now = this.flung(how, t), was = this.flung(how, Math.max(0, t - 0.035));
-    const tint = this.tint(dull ? '' : what), wide = (tint.shines ? 0.034 : 0.045) * (0.75 + 0.5 * strong);
+    const tint = this.tint(dull ? '' : what), { shines } = tint, wide = (shines ? 0.034 : 0.019) * (0.75 + 0.5 * strong);
+    // What shines is drawn out behind itself; a chip of plain matter hardly is, or it would be as long as a dagger.
+    const now = this.flung(how, t), was = this.flung(how, Math.max(0, t - (shines ? 0.035 : 0.009)));
     return this.bit({ at: [at[0] + now.at[0], at[1] + now.at[1]], up: now.up },
       [was.at[0] - now.at[0], was.up - was.at[1] - now.up + now.at[1]], { ...tint, wide, much });
   }

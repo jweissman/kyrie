@@ -2,7 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallLessons } from '../../../src/survival/hall-lessons';
 import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
+import type { Calling, Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
 import type { Loosing } from '../arena-painter';
 import type { ArenaGround } from '../arena-ground';
@@ -32,6 +32,7 @@ import { HallTaken } from './hall-taken';
 import { HallCasts } from './hall-casts';
 import { HallScorched } from './hall-scorched';
 import { HallWebs } from './hall-webs';
+import { HallWields } from './hall-wields';
 import { HandWalk } from './hand-walk';
 
 // What goes on in the plain hall, with nothing drawn and nothing known of who draws it (OR-13983): a mage whom the hand
@@ -60,6 +61,7 @@ export class HallPlay {
   readonly globe = new HallGlobed();
   readonly hexes = new HallHex();
   readonly casts = new HallCasts();
+  readonly wields = new HallWields();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -101,7 +103,7 @@ export class HallPlay {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
       this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched, this.pieces,
-      this.casts]) {
+      this.casts, this.wields]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
@@ -173,9 +175,11 @@ export class HallPlay {
     this.globe.on(ms);
     this.hexes.on(ms);
     this.casts.on(held, walk.at);
+    this.wields.on(ms, walk);
     for (const { ends, way, met } of bolts.on(held, this.hand)) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
+    if (this.wields.throwing || (!went && this.wields.turns)) { walk.turn(this.wields.aim, ms); }
   }
   // How far their arm is up, from 0 to 1; and how ready the signature is.
   get arm(): number {
@@ -198,6 +202,8 @@ export class HallPlay {
   get swing(): number { return this.struck / HallPlay.blow.long; }
   private get given(): number { const { since, was } = this.cast; return Deeds.given({ since: since / 1000, was }); }
   get aim(): number { return this.cast.aim; }
+  // What whoever plays is, by the name of their class.
+  get calling(): Calling { return this.rules.calling; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
   // Nothing in the hall can be used yet.
   uses(): boolean { return false; }
@@ -226,7 +232,9 @@ export class HallPlay {
       if (r.kind === 'stopped') { this.bolts.ends(r.bolt, { at: r.at, fell: [] }); }
       if (r.kind === 'passes') { this.bolts.passes(r.bolt, r.at); }
       if (r.kind === 'swings' || r.kind === 'touches' || r.kind === 'passes') { last = undefined; }
-      if (r.kind === 'harms') { if (last && r.bolt !== undefined) { (last.harms ??= []).push(r); } else { this.met(r); } }
+      if (r.kind === 'harms') { if (last && r.bolt !== undefined) { (last.harms ??= []).push(r); } else {
+        this.met(r); }
+      }
       if (r.kind === 'flies' && last) { this.rats.waits(r.who); (last.flies ??= []).push(r); continue; }
       if (r.kind === 'flies') { this.rats.flies(r); }
       if (r.kind === 'falls' && last) { last.fell.push(r.who); } else { this.told(r); }
@@ -247,11 +255,14 @@ export class HallPlay {
     if (r.kind === 'ends') { this.over = r; }
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
-    this.feel.told(r, this.walk.at);
+    // The light of a signature is a mage's: a warrior goes with theirs, and is felt as they come down.
+    if (r.kind !== 'signs' || this.calling === 'mage') { this.feel.told(r, this.walk.at); }
     this.sound.told(r, this.rats, this.walk.at);
     if (r.kind === 'hurls') {
       Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });
     }
+    this.wields.told(r);
+    if (r.kind === 'leaps') { this.walk.leaps(r.to, r.lasts); }
     this.pieces.told(r, this.plain);
     this.balls.told(r);
     this.jets.told(r, this.rules.you?.level, this.walk.at);

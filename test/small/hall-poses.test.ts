@@ -1,8 +1,8 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
-import { HallDangers } from '../../web/arenas/hall/hall-dangers';
 import { HallFalls } from '../../web/arenas/hall/hall-falls';
 import { HallPoses } from '../../web/arenas/hall/hall-poses';
 import type { Rat } from '../../web/arenas/hall/hall-rats';
+import { HallStones } from '../../web/arenas/hall/hall-stones';
 import { KeptPoses } from '../../web/effects/kept-poses';
 import type { GlCard, Target } from '../../web/effects/gl-card';
 import { Both } from '../support/arena-both';
@@ -71,11 +71,7 @@ describe('the few ways that a foe is drawn in', () => {
     expect(Math.hypot(...HallFalls.shakes(all, [3, 4], false))).toBeGreaterThan(1);
   });
   test('tell where a club shall fall, and when: a ring is as wide as the blow as it comes', () => {
-    const ring = (since: number): number => {
-      const all = new Map([[1, one({ kind: 'ogre', raised: { at: [9, 9], wide: 1.25, since, up: 600 } })]]);
-      const { long, size } = HallDangers.marks(all, false).find(m => m.shape === 'hoop')!;
-      return long! * size;
-    };
+    const ring = (since: number): number => HallStones.closes({ wide: 1.25, since, up: 600 });
     expect([ring(0) > ring(500), ring(500) > ring(1000)]).toEqual([true, true]);
     expect(ring(1000)).toBeCloseTo(1.25);
   });

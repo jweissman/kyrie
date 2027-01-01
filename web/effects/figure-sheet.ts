@@ -53,9 +53,9 @@ export class FigureSheet {
   }
   // Whatever lies loose there and has a body that can be drawn here, as somebody who stands.
   raised(t: Stood | Thing, { x, y, scale }: View): Stood | Thing {
-    const { body, at, key, wide, pale, seen, burnt } = t as Thing;
+    const { body, at, up = 0, key, wide, pale, seen, burnt } = t as Thing;
     if ('draw' in t || !body) { return t; }
-    const stood = { id: key, at, put: [x + at[0] * scale, y + at[1] * scale] as [number, number], unit: scale,
+    const stood = { id: key, at, put: [x + at[0] * scale, y + (at[1] - up) * scale] as [number, number], unit: scale,
       tall: body.tall, wide, body, pale, seen, burnt, draw: FigureSheet.none };
     return this.crowd?.draws(stood) ? stood : t;
   }
@@ -67,7 +67,7 @@ export class FigureSheet {
     const people = who.filter(one => 'draw' in one), round = people.filter(one => this.crowd?.draws(one));
     const others = people.filter(one => !this.crowd?.draws(one));
     this.keeps ||= who.length > people.length || others.some(one => one.pose);
-    const shelves = new ArenaShelves(round), least = this.sheet(Math.max(1, shelves.wide), shelves.tall + 1);
+    const shelves = ArenaShelves.within(round), least = this.sheet(Math.max(1, shelves.wide), shelves.tall + 1);
     if (this.keeps) { this.keep(who.filter(one => !('draw' in one) || one.pose && !round.includes(one)), view, by); }
     const hand = new ArenaShelves(others.filter(one => !by.has(one)));
     const sheet = hand.all.length ? this.sheet(hand.wide, shelves.tall + hand.tall) : least;
@@ -133,11 +133,12 @@ export class FigureSheet {
       .map(([now, was]) => Math.max(was!, Math.ceil(now! / 128) * 128));
     return this.made = this.card.target(made, w!, h!);
   }
-  private byCard({ all, wide, tall }: ArenaShelves, sheet: Target, seconds: number): Placed[] {
+  private byCard({ all, wide, tall, part }: ArenaShelves, sheet: Target, seconds: number): Placed[] {
     if (!all.length) { return []; }
-    const out = all.map(l => FigureSheet.placed(l, sheet));
+    const out = all.map(l => FigureSheet.placed(l, sheet, part));
     const casts = all.map(({ one, at: [x, y] }, i): Cast =>
-      ({ one, feet: [x + out[i]!.feet[0], y + out[i]!.feet[1]] }));
+      ({ one: part === 1 ? one : { ...one, unit: one.unit * part },
+        feet: [x + out[i]!.feet[0] * part, y + out[i]!.feet[1] * part] }));
     this.smooth.onto(sheet, [wide, tall], () => { this.crowd!.draw(casts, [wide, tall], seconds); });
     return out;
   }
@@ -153,8 +154,16 @@ export class FigureSheet {
     return all.map(({ one, room, at: [x, y] }) => FigureSheet.placed({ one, room, at: [x, y + over] }, sheet));
   }
   // So that they are as sharp as if drawn on the canvas itself, their corner is on a whole point of both.
-  private static placed({ one, room: { wide, tall, feet: [fx, fy] }, at: [x, y] }: Laid, sheet: Target): Placed {
+  // part: how large they are drawn there, of what they are on the canvas.
+  private static placed({ one, room: { wide, tall, feet: [fx, fy] }, at: [x, y] }: Laid, sheet: Target,
+    part = 1): Placed {
     const { put: [px, py], unit } = one, [left, top] = [Math.floor(px), Math.floor(py)];
+    if (part < 1) {
+      const feet = [fx / part, fy / part] as const, [l, t] = [px - feet[0], py - feet[1]];
+      return { one, from: [x / sheet.wide, y / sheet.tall, (x + wide) / sheet.wide, (y + tall) / sheet.tall],
+        to: [l, t, l + wide / part, t + tall / part], feet,
+        square: [unit * part / sheet.wide, unit * part / sheet.tall] };
+    }
     return { one, from: [x / sheet.wide, y / sheet.tall, (x + wide) / sheet.wide, (y + tall) / sheet.tall],
       to: [left - fx, top - fy, left - fx + wide, top - fy + tall], feet: [fx + px - left, fy + py - top],
       square: [unit / sheet.wide, unit / sheet.tall] };

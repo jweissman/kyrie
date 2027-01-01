@@ -12,7 +12,8 @@ import { HallStage } from './hall-stage';
 class HallMain {
   static start(): void {
     const room = HallMain.room(), key = HallMain.asked('key') ?? HallRules.key();
-    const rules = new HallRules(HallRules.worker(), key, HallRoom.floor(room));
+    const calling = HallRules.as(HallMain.asked('as'));
+    const rules = new HallRules(HallRules.worker(), key, HallRoom.floor(room), calling);
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
     const stage = HallStage.own(document.getElementById('hall')!, [HallMain.full]);
     const page = new HallPage(stage, { rules, room, leaves: HallMain.leave });
@@ -33,7 +34,7 @@ class HallMain {
   }
   // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
   private static full(this: void): ArenaPainter {
-    return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'rat', ...HallBeasts.names]));
+    return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'warrior', 'rat', ...HallBeasts.names]));
   }
   private static asked(what: string): string | null { return new URLSearchParams(location.search).get(what); }
   // To the arenas, and the one of them that it was come from.

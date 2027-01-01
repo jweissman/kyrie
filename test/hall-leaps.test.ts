@@ -21,12 +21,12 @@ wall(9, 9, 1, 12);
 wall(20, 9, 1, 5);
 wall(20, 15, 1, 6);
 const ground = HallRoom.ground({ wide, tall, fine, step: Runs.of(grid), start: [15, 15], doors: [] });
-type Leapt = Extract<Happening, { kind: 'leaps' }>;
+type Leapt = Extract<Happening, { kind: 'descends' }>;
 const leapt = (at: Place, { kind = 'rat' as FoeKind, many = 12, seconds = 6 } = {}): { all: Leapt[]; foes: Body[] } => {
   const all: Leapt[] = [], player = HallCast.you(at);
   const foes = Array.from({ length: many }, (_, n) => HallCast.comes(kind, n, [26 + n % 4, 24 + n / 4]));
   const nerves = { ground, player, strikes: () => false, sees: () => [14, 10], soon: () => at,
-    say: (r: Happening) => { if (r.kind === 'leaps') { all.push(r); } } };
+    say: (r: Happening) => { if (r.kind === 'descends') { all.push(r); } } };
   const leaps = new HallLeaps(nerves as unknown as Nerves);
   for (let tick = 1; tick <= seconds * HallClock.ticks; tick++) { leaps.on(foes, tick); }
   return { all, foes };

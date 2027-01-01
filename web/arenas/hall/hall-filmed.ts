@@ -7,6 +7,7 @@ import type { Film } from './hall-told';
 // comes.
 export class HallFilmed implements Runs {
   you?: Runs['you'];
+  constructor(readonly calling: Runs['calling']) {}
   all: Film['all'] = [];
   private gone = 0;
   private heard = 0;

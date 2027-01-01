@@ -60,8 +60,8 @@ export class LoosePoints {
     }
   }
   // All of a part of them brought aside by so much, and not sped by it, but for what it drags along.
-  shift(from: number, to: number, [x, y]: readonly [number, number]): void {
-    for (let i = from * 3; i < to * 3; i += 3) { this.now[i]! += x; this.now[i + 1]! += y; }
+  shift(from: number, to: number, [x, y, z]: V): void {
+    for (let i = from * 3; i < to * 3; i += 3) { this.now[i]! += x; this.now[i + 1]! += y; this.now[i + 2]! += z; }
   }
   // Each so much of its way to where it is wanted.
   drawn(to: readonly V[], part: number): void {

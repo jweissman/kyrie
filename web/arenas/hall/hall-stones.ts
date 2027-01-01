@@ -1,8 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import type { Thing, Tile } from '../arena-painter';
 import { HallFlights, type Down } from './hall-flights';
-import { HallFoes } from './hall-foes';
-import type { HallRats } from './hall-rats';
+import type { Blow, HallRats } from './hall-rats';
 import { HallHung } from './hall-hung';
 import { HallShafts } from './hall-shafts';
 
@@ -12,20 +11,55 @@ export class HallStones {
   private readonly grey = HallStones.pictured();
   private readonly shafts = new HallShafts();
   private readonly blow = HallStones.blows();
+  private readonly closes = HallStones.ring();
   // In the page's own memory, as the card's sheet is given a copy (HallGlows).
   private static canvas(size: Point, draw: (on: CanvasRenderingContext2D) => void): HTMLCanvasElement {
     const canvas = Object.assign(document.createElement('canvas'), { width: size[0], height: size[1] });
     draw(canvas.getContext('2d', { willReadFrequently: true })!);
     return canvas;
   }
-  // A plain grey stone, with a dark edge; and its shadow.
+  // A stone as it is found in a field, no two corners of it alike, in so many turns of it, lit from the upper left;
+  // and its shadow.
+  private static readonly corners: readonly Point[] = [[-9, -1], [-6, -6.5], [0.5, -7.5], [6.5, -5], [9, 0.5], [6, 6],
+    [-1, 7], [-7, 5]];
+  private static readonly turns = 8;
   private static pictured(): HTMLCanvasElement {
-    return this.canvas([80, 40], on => {
-      HallFoes.stone(on, [20, 20], 9);
+    const { turns } = this;
+    return this.canvas([40 * (turns + 1), 40], on => {
+      for (let i = 0; i < turns; i++) { this.hewn(on, [20 + 40 * i, 20], i / turns * 2 * Math.PI); }
       on.fillStyle = 'rgba(8, 8, 12, .5)';
       on.beginPath();
-      on.ellipse(60, 20, 10, 6, 0, 0, 7);
+      on.ellipse(20 + 40 * turns, 20, 9, 5, 0, 0, 7);
       on.fill();
+    });
+  }
+  // Three faces of it: the upper, the one toward us, and the one that is in the dark.
+  private static hewn(on: CanvasRenderingContext2D, [x, y]: Point, turn: number): void {
+    const c = Math.cos(turn), s = Math.sin(turn), all = this.corners.map(([a, b]): Point =>
+      [x + a * c - b * s, y + (a * s + b * c) * 0.86]);
+    const ridge: Point = [x + 1.6 * c, y - 1.2 + 1.2 * s];
+    for (const [i, [a, b]] of all.entries()) {
+      const [p, q] = all[(i + 1) % all.length]!, lit = (x - (a + p) / 2 + (y - (b + q) / 2) * 1.5) / 14;
+      const grey = Math.round(104 + 74 * Math.max(-1, Math.min(1, lit)));
+      on.beginPath();
+      on.moveTo(...ridge); on.lineTo(a, b); on.lineTo(p, q);
+      on.closePath();
+      Object.assign(on, { fillStyle: `rgb(${grey}, ${grey - 5}, ${grey - 14})`, lineWidth: 0.7 });
+      on.strokeStyle = on.fillStyle;
+      on.fill();
+      on.stroke();
+    }
+  }
+  // What closes upon that round until the club falls: as wide as the blow when it does, and so it says where and when.
+  private static ring(): HTMLCanvasElement {
+    return this.canvas([256, 256], on => {
+      for (const [wide, ink] of [[16, 'rgba(150, 20, 12, .25)'], [8, 'rgba(214, 40, 24, .55)'],
+        [3.5, '#ff6a48']] as const) {
+        Object.assign(on, { strokeStyle: ink, lineWidth: wide });
+        on.beginPath();
+        on.arc(128, 128, 118, 0, 7);
+        on.stroke();
+      }
     });
   }
   // Where a club shall fall: a dark round on the floor, its edge the clearest.
@@ -43,9 +77,11 @@ export class HallStones {
       on.stroke();
     });
   }
+  // It turns over as it goes, and lies as it came to lie.
   private stone(at: Point, up: number): Thing {
-    return { key: 'hall/stone', picture: this.grey, cut: [0, 0, 40, 40], shade: [40, 0, 40, 40], foot: [20, 20],
-      unit: 84, at, up, wide: 0.2 };
+    const { turns } = HallStones, turned = Math.floor((at[0] * 1.9 + at[1] * 2.3) * turns / 2), n = turned % turns;
+    return { key: 'hall/stone', picture: this.grey, cut: [(n < 0 ? n + turns : n) * 40, 0, 40, 40],
+      shade: [40 * turns, 0, 40, 40], foot: [20, 20], unit: 120, at, up, wide: 0.15 };
   }
   // All that is in the air, and all that has come down. lit: for a painter with lights, by which what flies is seen as
   // it is, however dark the floor is.
@@ -67,14 +103,23 @@ export class HallStones {
     return [[x + way[0] * far, y + way[1] * far], hop];
   }
   aims(foes: HallRats, you: Point): Thing[] { return this.shafts.aims(foes.all, you); }
+  // How far out the ring is that closes on where a club falls: as wide as the blow as it comes.
+  static closes({ wide, since, up }: Pick<Blow, 'wide' | 'since' | 'up'>): number {
+    return wide * (1 + 0.9 * (1 - Math.min(1, since / up)));
+  }
   // Where the clubs that are up shall fall, the plainer the sooner.
   tiles(foes: HallRats): Tile[] {
-    return [...foes.all.values()].flatMap(({ raised, smote }): Tile[] => {
+    return [...foes.all.values()].flatMap(({ raised, smote, dead }): Tile[] => {
       const blow = raised ?? smote;
-      if (!blow) { return []; }
+      // One who has fallen strikes nobody.
+      if (!blow || dead !== undefined) { return []; }
       const { at: [x, y], wide, since, up } = blow;
       const part = raised ? 0.35 + 0.65 * Math.min(1, since / up) : Math.max(0, 1 - since / 420);
-      return [{ key: 'hall/blow', picture: this.blow, part, at: [x - wide, y - wide, wide * 2, wide * 2] }];
+      const far = HallStones.closes(blow) * 128 / 118;
+      return [{ key: 'hall/blow', picture: this.blow, part, at: [x - wide, y - wide, wide * 2, wide * 2] },
+        ...raised ? [{ key: 'hall/closes', picture: this.closes, part,
+          at: [x - far, y - far, far * 2, far * 2] as const }]
+          : []];
     });
   }
   // The clubs again over what hides the floor there.

@@ -8,37 +8,47 @@ import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
 import type { Family } from '../rules/spell-family';
+import { HallArms } from './hall-arms';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
-import type { Body, SpellId, Use } from './hall-types';
+import type { ArmId, Body, Calling, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
 // (pack), and the body of them that fights, which is read again from it at a level and whenever what they wear has
 // changed. The hall adds no number of its own to either, but how far an ordinary pace takes one in a second.
 export class HallSelf {
-  readonly pack = new HallPack(HallSelf.made());
+  readonly pack: HallPack;
   private level = 1;
   // What they came with; and how many things they have found since that could be put on, and are not.
-  private readonly came = new Set(this.pack.things.map(i => i.id));
+  private readonly came: ReadonlySet<string>;
+  // What they have learned of arms, who have no spells.
+  arms: readonly ArmId[] = [];
   found = 0;
   // body: whose hit points, in a fight, are the ones that count.
-  constructor(readonly body: Body) { this.reads(); }
-  private static made(): Creature {
-    const you = new Content(`hall:${HallNames.you}`).createCreature(ItemCatalog.canon, HallNames.you, HallCast.kind);
+  constructor(readonly body: Body, readonly calling: Calling = 'mage') {
+    this.pack = new HallPack(HallSelf.made(calling));
+    this.came = new Set(this.pack.things.map(i => i.id));
+    this.reads();
+  }
+  private static made(calling: Calling): Creature {
+    const you = new Content(`hall:${HallNames.you}`).createCreature(ItemCatalog.canon, HallNames.you,
+      HallCast.called(calling));
+    if (calling !== 'mage') { return you; }
     const { signature: { ability } } = HallCast.spells();
     Advancement.teach(you, ability);
     you.state.sockets = [{ spell: ability }, {}, {}, {}];
     return you;
   }
-  // What the creature is now, to the body that fights. Its level there stays the first: each missile is cast by
-  // itself, and would else be as many again.
+  // What the creature is now, to the body that fights. A mage's level there stays the first: each missile is cast by
+  // itself, and would else be as many again; but by theirs whoever strikes with arms hits the surer.
   reads(): void {
     const { body: { fighter }, pack, pack: { creature, catalog } } = this, { maxHp, equipment, shots } = pack.fighter;
     fighter.hp = Math.min(maxHp, fighter.hp + Math.max(0, maxHp - fighter.maxHp));
     Object.assign(fighter, { maxHp, shots, equipment: structuredClone(equipment) });
+    if (this.calling !== 'mage') { fighter.level = this.level; }
     const set = pack.sockets.map(s => s.charm);
     this.found = pack.things.filter(i => !i.equipped && !this.came.has(i.id) && !set.includes(i.id)
       && (catalog.get(i.definition).slot ?? catalog.get(i.definition).socket)).length;
@@ -57,7 +67,8 @@ export class HallSelf {
   }
   // The spells that a level is a choice of: what the books would have them learn now, of those that the hall has a way
   // for, while there is a slot for one more; and of the third circle even when there is none.
-  get lessons(): readonly SpellId[] {
+  get lessons(): readonly (SpellId | ArmId)[] {
+    if (this.calling !== 'mage') { return HallArms.lessons(this.arms); }
     const { pack: { creature, sockets } } = this;
     const books = Advancement.learnable(creature), full = sockets.every(s => s.spell);
     const first = HallLessons.first.filter(id => books.length && !creature.state.learnedAbilities.includes(id));
@@ -65,7 +76,8 @@ export class HallSelf {
     return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
-  learns(spell: SpellId): void {
+  learns(spell: SpellId | ArmId): void {
+    if (HallArms.is(spell)) { this.arms = [...this.arms, spell]; return; }
     const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);

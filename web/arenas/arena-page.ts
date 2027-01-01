@@ -159,7 +159,7 @@ export class ArenaPage {
   becomes(of: string): void {
     this.person.becomes(of);
     const under = this.find(this.given.runs?.within ?? '');
-    if (under && this.person.tried) { this.given.runs!.warms(under); }
+    if (under && this.person.tried) { this.given.runs!.warms(under, of); }
     this.changed();
   }
   keeps(): void { this.person.keeps(); this.changed(); }
@@ -177,7 +177,7 @@ export class ArenaPage {
     this.view.wake();
   }
   // The run that is played here now. Whoever comes there by any way is in it, and nobody in particular is a mage
-  // from then on, until there are other runs than a mage's.
+  // from then on.
   private below?: Run | undefined;
   private async runs(): Promise<void> {
     if (this.passing || this.below) { return; }
@@ -195,7 +195,8 @@ export class ArenaPage {
     this.play?.head([0, 0]);
     [this.shown, this.play] = [undefined, undefined];
     page.toggleAttribute('data-below', true);
-    this.below = await runs!.begins(await view.lends(), { arena, way, near, leaves: this.up.bind(this) });
+    this.below = await runs!.begins(await view.lends(), { arena, way, near, of: person.of,
+      leaves: this.up.bind(this) });
     this.frame.toggleAttribute('data-away', false);
     this.passing = false;
   }
@@ -276,7 +277,9 @@ export class ArenaPage {
     this.climbs();
     const { play } = this;
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
-    if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({ does: 'through', thing: id, to: to! }); }
+    if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({
+      does: 'through', thing: id, to: to! });
+    }
     if (this.byKeys) { this.beside(); } else { this.hands.again(); }
   }
   private look(point: Point): void {
@@ -376,7 +379,8 @@ export class ArenaPage {
     this.card.toggleAttribute('data-quiet', quiet);
     const head = document.createElement('h1');
     head.textContent = title;
-    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [ArenaPage.line(verb, 'arena-use')] : [],
+    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)),
+      ...verb ? [ArenaPage.line(verb, 'arena-use')] : [],
       ...ways.map(([label, goes]) => this.button(label, goes)),
       ...hurt ? [ArenaPage.line(`${person.name}, ${this.life}`, 'arena-life')] : []);
   }

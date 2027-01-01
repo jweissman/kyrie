@@ -12,15 +12,17 @@ export class HallBelow implements Runs {
   readonly within = 'the-undercroft';
   readonly by = 'up';
   private made?: { room: Room; rules: HallRules } | undefined;
-  warms(arena: Arena): void {
-    if (this.made) { return; }
+  warms(arena: Arena, of: string): void {
+    const calling = HallRules.as(of), { made } = this;
+    if (made?.rules.calling === calling) { return; }
+    made?.rules.ends();
     const room = HallRoom.of(arena);
-    this.made = { room, rules: new HallRules(HallRules.worker(), HallRules.key(), HallRoom.floor(room)) };
+    this.made = { room, rules: new HallRules(HallRules.worker(), HallRules.key(), HallRoom.floor(room), calling) };
   }
   // For no longer than this is anything waited for that is not there yet, in milliseconds.
   private static readonly most = 4000;
-  async begins(stage: HallStage, { arena, way, near, leaves }: Asked): Promise<Run> {
-    this.warms(arena);
+  async begins(stage: HallStage, { arena, way, near, of, leaves }: Asked): Promise<Run> {
+    this.warms(arena, of);
     const { room, rules } = this.made!, leads = new ArenaLeads({ ...arena,
       spawns: arena.spawns?.filter(w => w.id === way) ?? [] }, () => true);
     this.made = undefined;

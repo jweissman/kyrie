@@ -11,7 +11,7 @@ export class Slabs {
   // What is narrower than this is nothing, in squares.
   private static readonly least = 1e-6;
   // How far past the back of it somebody may reach who stands behind it, in squares.
-  private static readonly past = 0.35;
+  static readonly past = 0.35;
   static of(foot: readonly Point[]): Slab[] {
     const cuts = [...new Set(foot.map(([x]) => x))].sort((a, b) => a - b), out: Slab[] = [];
     for (const [i, from] of cuts.entries()) {

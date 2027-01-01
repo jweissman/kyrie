@@ -71,4 +71,27 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the hall and the run under it', () 
     await card.getByText('A mage').waitFor({ timeout: 12000 });
     await page.close();
   }, 60000);
+  // OR-14369.
+  test('whoever takes the warrior\'s crystal goes down with a sword, and strikes', async () => {
+    const page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
+    await page.addInitScript(() => { Object.defineProperty(window, 'kyrieArenas', { configurable: true,
+      set: (all: Arena[]) => {
+        const own = all.map(a => ({ ...a, ...a.crystals && { crystals: a.crystals.map(c => ({ ...c, of: 'warrior' })) } }));
+        Object.defineProperty(window, 'kyrieArenas', { value: own });
+      } }); });
+    const card = page.locator('.arena-card'), run = page.locator('.hall-words:not([hidden])');
+    await page.goto(`http://localhost:${server.port}/arenas/index.html`);
+    await card.getByText('hall-of-the-tree').waitFor();
+    await Joined.held(page, 'd', 60);
+    await card.getByText('Try its light').waitFor();
+    await page.keyboard.press('e');
+    await card.getByText('Be a warrior?').waitFor();
+    await page.keyboard.press('1');
+    await card.getByText('Its light has gone into you.').waitFor();
+    await Joined.held(page, 'a', 1900);
+    await run.waitFor({ state: 'attached', timeout: 20000 });
+    expect(await page.evaluate('window.kyrieHall.play.calling')).toBe('warrior');
+    await run.getByText('You strike whoever is before you.').waitFor();
+    await page.close();
+  }, 60000);
 });
