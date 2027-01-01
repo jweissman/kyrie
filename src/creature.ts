@@ -1,3 +1,4 @@
+import { Charms } from './rules/charms';
 import { Shots } from './rules/shots';
 import { SettingPort } from './ports/setting-port';
 import { Persona } from './ports/persona';
@@ -80,6 +81,8 @@ export interface Creature {
     skills?: string[];
     // The places a spell of theirs stands in, at most four, and the charm in the socket of each (Shots).
     sockets?: import('./rules/shots').Socket[];
+    // The charms it has alone in a slot, and those grafted on its spells for good (Charms, DR-727).
+    charms?: import('./rules/charms').Charmed;
     learnedAbilities: string[]; conditions: ConditionInstance[]; inventory?: ItemInstance[];
     // What it has used today of what it can do only so often a day, until it rests (see DailyUses).
     daily?: Daily;
@@ -185,6 +188,7 @@ export class CreatureSchema {
       throw new Error('Invalid creature abilities');
     }
     if (!Shots.stand(creature.state.sockets, [...grants, ...learned])) { throw new Error('Invalid spell sockets'); }
+    if (!Charms.valid(creature.state.charms)) { throw new Error('Invalid charms'); }
     if (!Array.isArray(creature.state.conditions) || creature.state.conditions.some(c =>
       (c.clock !== undefined && !['owner-turn', 'world-time', 'until-removed'].includes(c.clock))
       || typeof c.id !== 'string' || !c.id || !Number.isSafeInteger(c.remaining) || c.remaining < 1)

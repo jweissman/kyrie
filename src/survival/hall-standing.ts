@@ -1,12 +1,16 @@
 import type { Body, Ground, Happening, Place } from './hall-types';
 
+// When a spell comes to somebody: a word of its own for this casting, with how much of its force, and from where.
+export interface Falls { when: string; force?: number; from?: Place }
 // What a spell that stands in a slot asks of the fight (HallSlots): its ground; whoever plays, which way they go, or
 // face while they stand, as a length of one; the foes there are now; to be told; and to have the rules settle the spell
-// on one of them. back: the way behind them as they go, and toward the nearest foe while they stand. fire: by what
-// the rules say of whoever is in a web as it burns; self: of a spell on whoever plays. sees: how far whoever plays
-// sees, across and down.
+// on one of them. back: the way behind them as they go, and toward the nearest foe while they stand. ignites: by
+// what the rules say of whoever is in a web as it burns; fire: that there is fire at a place, so far about it. casters:
+// from where a spell goes off, which is whoever plays, and any double of theirs. self: of a spell on whoever plays.
+// sees: how far whoever plays sees, across and down.
 export interface Around { ground: Ground; player: Body; way(): Place; back(): Place; foes(): readonly Body[];
-  say(what: Happening): void; falls(ability: string, on: Body, when: string): void; fire(on: Body, when: string): void;
+  say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void; ignites(on: Body, when: string): void;
+  fire(at: Place, far: number): void; casters(): readonly Place[];
   self(ability: string, when: string): void; sees(): Place }
 // A spell that stands in a slot, and does what it does by itself. burns: fire has come to a place, so far about it.
 // ends: it stands there no more.

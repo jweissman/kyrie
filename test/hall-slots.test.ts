@@ -1,6 +1,4 @@
 import { describe, expect, test } from 'bun:test';
-import { Effects } from '../src/effects';
-import { Fighting } from '../src/rules/fighting';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
@@ -34,28 +32,21 @@ const id = (body: Body): string => body.fighter.id;
 const held = (body: Body): boolean => body.fighter.statuses.some(s => s.id === 'entangled');
 
 describe('what stands in the slots', () => {
-  test('flames go out the way one goes, on all within three squares there, and wait until there is somebody', () => {
-    const ahead = straw([2, 0.5]), behind = straw([-2, 0]), far = straw([5, 0]), aside = straw([0, 2]);
-    const fight = begun(['burning_hands'], [ahead, behind, far, aside]);
-    const all = played(fight, 1, tick => [(tick + 1) * 0.02, 0]);
-    expect(touched(all, 'burning_hands')).toEqual([id(ahead)]);
-    expect(all.filter(r => r.kind === 'fans')).toMatchObject([{ way: [1, 0], far: 3 }]);
+  test('flames go out at whoever is near, on all within reach that way, and wait until there is somebody', () => {
+    const near = straw([2, 0.5]), behind = straw([-2.3, 0]), far = straw([5, 0]), fight = begun(['burning_hands'],
+      [near, behind, far]);
+    const all = played(fight, 1), fans = all.filter(r => r.kind === 'fans');
+    expect(touched(all, 'burning_hands')).toEqual([id(near)]);
+    expect(fans).toHaveLength(1);
     expect(all.some(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.damageType === 'fire')).toBe(true);
-    // To one who turns they go out the other way, and not before three seconds have gone by.
-    const back = played(fight, 4, tick => [0.6 - tick * 0.01, 0]).filter(r => r.kind === 'fans');
-    expect(back[0]).toMatchObject({ way: [-1, 0] });
-    expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(3 * HallClock.ticks);
+    const then = played(fight, 2).filter(r => r.kind === 'fans');
+    expect(then[0]!.tick - fans[0]!.tick).toBe(1.5 * HallClock.ticks);
     expect(touched(played(begun(['burning_hands'], [straw([5, 0])]), 5), 'burning_hands')).toEqual([]);
   });
-  test('the sphere rolls about one at its distance, burns whoever it comes to once in a round, and none nearer', () => {
-    const out = straw([3, 0]), near = straw([1.2, 0]), fight = begun(['flaming_sphere'], [out, near]);
-    const all = played(fight, 8), ticks = all.flatMap(r => r.kind === 'touches' ? [r.tick] : []);
-    expect(HallSpace.far([0, 0], fight.slots.ball!)).toBeCloseTo(3);
-    expect(new Set(touched(all, 'flaming_sphere'))).toEqual(new Set([id(out)]));
-    expect(ticks.length).toBeGreaterThan(1);
-    for (const [i, tick] of ticks.slice(1).entries()) {
-      expect(tick - ticks[i]!).toBeGreaterThanOrEqual(HallClock.ticks);
-    }
+  test('a sphere rolls the way one goes, and burns whoever it comes to', () => {
+    const ahead = straw([4, 0]), behind = straw([-3, 0]), fight = begun(['flaming_sphere'], [ahead, behind]);
+    const all = played(fight, 2, tick => [(tick + 1) * 0.02, 0]);
+    expect(new Set(touched(all, 'flaming_sphere'))).toEqual(new Set([id(ahead)]));
   });
   test('a web is spun behind whoever goes, and stays where it was laid; it holds some and slows the rest',
     () => {
@@ -86,30 +77,34 @@ describe('what stands in the slots', () => {
     expect(then.filter(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.damageType === 'fire').length)
       .toBeGreaterThanOrEqual(5);
   });
-  test('a shield of force is cast on whoever plays, and again once it is over, and is gone with its slot', () => {
-    const fight = begun(['force_shield'], []), { player: { fighter } } = fight;
-    const shielded = (): number => fighter.statuses.filter(s => s.id === 'shield_disk').length;
-    const bare = Fighting.armorClass(Effects.combatant(HallCast.you([0, 0]).fighter));
-    for (let i = 0; i < 40; i++) { played(fight, 1); expect(shielded()).toBe(1); }
-    expect(Fighting.armorClass(Effects.combatant(fighter))).toBe(bare - 4);
-    fight.slots.holds([]);
-    expect([shielded(), fight.slots.standing.size]).toEqual([0, 0]);
+  test('a shield stands up at a blow, on that side, takes it and those that follow it there, and rests', () => {
+    const fight = begun(['force_shield'], []), { slots } = fight;
+    played(fight, 1);
+    expect(slots.panes).toEqual([]);
+    expect([slots.turns([2, 0]), slots.panes.length, slots.turns([2, 0.5]), slots.turns([-2, 0])])
+      .toEqual([true, 1, true, false]);
+    played(fight, 2);
+    expect([slots.panes, slots.turns([2, 0])]).toEqual([[], false]);
+    played(fight, 6);
+    expect(slots.turns([-2, 0])).toBe(true);
+    slots.holds([]);
+    expect(slots.standing.size).toBe(0);
   });
 });
 
 describe('the spells on the page', () => {
-  test('the ball rolls on by itself between two words of the rules, and never leaps', () => {
-    const spells = new HallSpells(), at = (turn: number): Place => [3 * Math.cos(turn), 3 * Math.sin(turn)];
+  test('a ball rolls on by itself between two words of the rules, and never leaps', () => {
+    const spells = new HallSpells();
     let was: Place | undefined;
-    for (let i = 0; i < 300; i++) {
-      // Told of every third frame only, and a little late.
-      spells.on(17, at(Math.floor(i / 3) * 0.1));
-      const now = spells.seen([0, 0])!;
-      if (was && i > 30) { expect(HallSpace.far(now, was)).toBeWithin(0.02, 0.2); }
+    for (let i = 0; i < 90; i++) {
+      // Told of every third frame only.
+      spells.on(17, [{ id: 1, at: [Math.floor(i / 3) * 0.3, 0] }]);
+      const now = spells.balls.get(1)!.at;
+      if (was && i > 10) { expect(HallSpace.far(now, was)).toBeWithin(0.02, 0.25); }
       was = now;
     }
     spells.on(17);
-    expect(spells.seen([0, 0])).toBeUndefined();
+    expect(spells.balls.size).toBe(0);
   });
   test('a web comes, and goes when it is told to, and one that burns has flames for a painter of effects', () => {
     const spells = new HallSpells();

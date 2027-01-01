@@ -9,11 +9,17 @@ import type { Floor } from './hall-room';
 export interface Trod extends Hand { at: Place }
 export type Told = { key: string; floor?: Floor } | { trod: readonly Trod[] }
   | { pack: PackAsked | 'shown' };
+// One tick of a film of something that can be chosen (HallFilm), told as the run's own are; and where whoever plays is in
+// it. across: how many squares of it are seen.
+export interface Filmed { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>; at: Place }
+export interface Film { across: number; all: readonly Filmed[] }
 // The worker: that the run is ready, and how whoever plays stands; and what has happened, how they stand after it, and
-// where each rat is, as HallRats tells it. And their things, as they are after what was asked; not: why it was
+// where each rat is, as HallRats tells it. The films of what a level
+// offers, in its order. And their things, as they are after what was asked; not: why it was
 // not done. found: what each thing
 // that was picked up does, in words, and what has been broken.
 export type Said = { ready: Standing }
   | { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>;
     found?: readonly string[] }
+  | { films: readonly Film[] }
   | { pack: PackTold; you: Standing; not?: string };

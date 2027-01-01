@@ -1,8 +1,10 @@
 import { HallBands } from './hall-bands';
+import { Charms, type Charmed } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallFight } from './hall-fight';
 import { HallNames } from './hall-names';
+import { HallOffers } from './hall-offers';
 import type { HallPack } from './hall-pack';
 import { HallRules } from './hall-rules';
 import { HallSelf } from './hall-self';
@@ -11,9 +13,8 @@ import { HallSpace } from './hall-space';
 import { HallSparks } from './hall-sparks';
 import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
-import type { Body, Ground, Hall, Hand, Happening, Place,
-  Receipt, Signature, Slot, SpellId, Standing,
-  Use } from './hall-types';
+import type { Body, Ground, Hall, Hand, Happening, Offered, Place, Receipt, Signature, Slot,
+  Standing, Use } from './hall-types';
 
 // A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
 // from each that falls, and now and then a thing; a level of the books for enough of them, with a spell to choose where
@@ -27,7 +28,9 @@ export class HallRun {
   got = 0;
   fell = 0;
   // The spells that are offered now.
-  offers?: readonly SpellId[];
+  offers?: Offered;
+  // From which tick the next level can come.
+  private next = 0;
   readonly things: HallThings;
   private readonly missile: Slot;
   private readonly storm: Signature;
@@ -38,6 +41,7 @@ export class HallRun {
   private signed = -Infinity;
   private static readonly after = 20;
   private readonly draws: HallDraws;
+  private readonly chooses: HallOffers;
   private readonly tide: HallTide;
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
@@ -47,6 +51,7 @@ export class HallRun {
     this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature,
       sparks: this.lie.bind(this) });
     this.draws = new HallDraws(key);
+    this.chooses = new HallOffers(this.draws);
     this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.things = new HallThings(ground, this.draws, this.say.bind(this));
@@ -59,8 +64,11 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell));
+    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
+  // What is grafted on each of their spells.
+  get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
   private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
   // How many sparks make the next level, by a table of our own; and no number does past the books' last.
   static needs(level: number): number {
@@ -69,11 +77,11 @@ export class HallRun {
   get needs(): number { return HallRun.needs(this.level); }
   get over(): boolean { return this.fight.over; }
   get standing(): Standing {
-    const { level, got, needs, fight: { tick, slots: { ball }, player } } = this;
+    const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, images }, player } } = this;
     const { fighter, pace, slow = 1 } = player;
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
       ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
-      warded: this.fight.slots.standing.has('force_shield'), ...ball && { ball },
+      balls, panes, likenesses, images,
       ...this.self.found && { things: this.self.found } };
   }
   // The next tick, as a fight has it. While spells are offered nothing goes on but the choice of one.
@@ -109,7 +117,7 @@ export class HallRun {
     this.got += gold;
     this.signature.fills(gold, this.level);
     this.things.on(at, this.picks.bind(this));
-    if (this.got >= this.needs) { this.rises(); }
+    if (this.got >= this.needs && fight.tick >= this.next) { this.rises(); }
     return this.receipts;
   }
   private enters(foe: Body): void {
@@ -168,16 +176,15 @@ export class HallRun {
     this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
     this.fight.flings(...HallRun.clears);
-    const { lessons } = this.self;
-    if (lessons.length) { this.offers = lessons; }
-    this.say({ kind: 'level', level: this.level, spells: lessons });
+    this.offers = this.chooses.at(this.level, this.self);
+    if (this.offers) { this.next = this.fight.tick + HallOffers.apart; }
+    this.say({ kind: 'level', level: this.level, ...this.offers && { offers: this.offers } });
   }
-  private takes(which?: number): void {
-    const spell = which === undefined ? undefined : this.offers?.[which];
-    if (!spell) { return; }
-    this.self.learns(spell);
+  private takes(which = -1): void {
+    const { spells, charm, slots } = this.offers!, spell = spells[which], to = slots?.[which];
+    if (spell) { this.self.learns(spell); } else if (charm && to) { this.self.charmed(charm, to.slot); } else { return; }
     this.dressed();
     this.offers = undefined;
-    this.say({ kind: 'learns', spell });
+    this.say(charm && to ? { kind: 'charmed', charm, ...to } : { kind: 'learns', spell: spell! });
   }
 }

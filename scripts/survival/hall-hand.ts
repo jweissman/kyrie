@@ -4,7 +4,7 @@ import { HallEyes } from './hall-eyes';
 import { HallFlames } from '../../src/survival/hall-flames';
 import { HallSpace } from '../../src/survival/hall-space';
 import { HallThings } from '../../src/survival/hall-things';
-import type { SpellId, Ground, Hand, Place } from '../../src/survival/hall-types';
+import type { Ground, Hand, Offered, Place, SpellId } from '../../src/survival/hall-types';
 import { HallWeb } from '../../src/survival/hall-web';
 
 export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds';
@@ -44,10 +44,11 @@ export class HallHand {
     }
     return { at: this.at, hand: this.signs(tick) };
   }
-  // One of the spells, and never one of those it is told to leave, while there is another.
-  private takes(offers: readonly SpellId[], by: number): number {
-    const some = offers.filter(c => !this.leaves.includes(c)), of = some.length ? some : offers;
-    return offers.indexOf(of[Math.floor(by * of.length)]!);
+  // One of what is offered, and never a spell that it is told to leave, while there is another.
+  private takes({ spells, slots = [] }: Offered, by: number): number {
+    const all = spells.length ? spells : slots, some = all.filter(c => !this.leaves.some(l => l === c));
+    const of = some.length ? some : all;
+    return (all as readonly unknown[]).indexOf(of[Math.floor(by * of.length)]);
   }
   // About the place it began, five squares off.
   private round(tick: number, pace: number): void {
@@ -101,12 +102,12 @@ export class HallHand {
   // ready; as far off from as many as the ball rolls; and with a web between.
   private minds([x, y]: Place, aim: number, { foes, webs, i }: { foes: readonly Place[]; webs: readonly Place[];
     i: number }): number {
-    const { standing, ball } = this.run.fight.slots;
+    const { standing, balls } = this.run.fight.slots;
     if (this.plays !== 'minds') { return 0; }
     let worth = 0;
     for (const [fx, fy] of foes) {
       const [dx, dy] = [fx - x, fy - y], far = Math.hypot(dx, dy) || 1;
-      if (ball && far > 2.2 && far < 3.8) { worth += 0.12; }
+      if (balls.length && far > 2.2 && far < 3.8) { worth += 0.12; }
       const ahead = (dx * Math.cos(aim) + dy * Math.sin(aim)) / far > 0.75;
       if (standing.has('burning_hands') && i <= 2 && far < 3 && far > 1.3 && ahead) {
         worth += this.flames() ? 0.9 : 0;

@@ -88,15 +88,15 @@ describe('a run in the hall', () => {
   test('at a level the books have a mage learn a spell, and all stands still until one is chosen', () => {
     const run = levelled(), { fight, offers } = run, { tick, foes } = fight, were = foes.map(f => f.at);
     expect([run.level, fight.player.fighter.maxHp]).toEqual([2, run.pack.creature.base.maxHp]);
-    expect(offers).toEqual(['burning_hands', 'force_shield']);
+    expect([...offers!.spells].sort()).toEqual(['burning_hands', 'force_shield']);
     for (let i = 0; i < 60; i++) { expect(run.on([5, 5])).toEqual([]); }
     expect([fight.tick, fight.foes.map(f => f.at)]).toEqual([tick, were]);
     expect(run.on([5, 5], { takes: 3 })).toEqual([]);
-    expect(run.on([5, 5], { takes: 1 })).toEqual([{ kind: 'learns', spell: 'force_shield', tick }]);
-    expect([run.offers, run.pack.sockets[1], run.pack.creature.state.learnedAbilities.includes('force_shield')])
+    expect(run.on([5, 5], { takes: offers!.spells.indexOf('force_shield') })).toEqual([{ kind: 'learns', spell: 'force_shield', tick }]);
+    expect([run.offers, run.pack.sockets[3], run.pack.creature.state.learnedAbilities.includes('force_shield')])
       .toEqual([undefined, { spell: 'force_shield' }, true]);
     run.on([5, 5]);
-    expect([fight.tick, run.standing.warded]).toEqual([tick + 1, true]);
+    expect([fight.tick, [...fight.slots.standing.keys()]]).toEqual([tick + 1, ['force_shield']]);
   });
   test('a level has whoever plays a hundredth of their first pace quicker, and no spell of the second circle before the third', () => {
     const { self, run } = ((): { self: HallSelf; run: HallRun } => {

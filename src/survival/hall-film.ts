@@ -1,0 +1,86 @@
+import { Charms, type CharmName, type SlotName } from '../rules/charms';
+import { Families } from '../rules/families';
+import { HallCast } from './hall-cast';
+import { HallClock } from './hall-clock';
+import { HallFight } from './hall-fight';
+import { HallSelf } from './hall-self';
+import type { Body, Ground, Hand, Offered, Place, Receipt, SpellId, Standing } from './hall-types';
+
+// What a film is of: a spell with what is grafted on it, or a charm alone in a slot.
+interface Subject { slot: SlotName; spell?: SpellId; grafts: CharmName[]; alone?: CharmName }
+// How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
+// go at; when the signature is let go, in seconds; how many squares are
+// seen across it; and how long it lasts.
+interface Scene { goes: number; foes: readonly Place[]; slow?: number; signs?: number; across?: number;
+  lasts?: number }
+
+// A few seconds of a fight with one thing that can be chosen and nothing else (DR-725), by the same rules as the run it
+// is chosen in, so that what it does is seen before it is taken. Whoever plays has all they have there, but is not hurt.
+export class HallFilm {
+  private static readonly near: readonly Place[] = [[3.4, -0.5], [3.7, 0.6], [4.4, 0]];
+  private static readonly open: Ground = { stood: at => at, clear: () => true };
+  // Two little crowds, one to either side.
+  private static readonly sides: readonly Place[] = [[4.2, -0.7], [4.6, 0.5], [5.2, -0.1], [-4.4, 0.6], [-4.8, -0.5],
+    [-5.4, 0.2]];
+  private static readonly ahead: readonly Place[] = [[5, 0], [6.4, -0.7], [6.6, 0.8], [8, 0.1], [8.4, -1.3], [8.6, 1.3]];
+  private static readonly behind: readonly Place[] = [[-2.4, 0], [-3, 0.8], [-3.2, -0.7], [-4, 0.2], [-4.4, -0.9],
+    [-4.8, 1]];
+  private static readonly crowds: readonly Place[] = [[7.5, -2.6], [8.3, -3.2], [8.4, -2], [9.2, -2.7], [-7.5, 2.4],
+    [-8.2, 1.7], [-8.4, 3], [-9.2, 2.3]];
+  private static readonly scenes: Readonly<Record<string, Scene>> = {
+    missile: { goes: 0, foes: [...this.ahead, [9.6, 0.4], [9.9, -0.7], [10.4, 1]], slow: 0.6, lasts: 2 },
+    servant: { goes: 2.6, foes: [...this.ahead, [11, -0.4], [11.6, 0.9]], slow: 0.5, lasts: 2.6 }, field: { goes: 3, foes: this.behind },
+    ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
+    reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
+    area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
+    signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
+  };
+  private readonly fight: HallFight;
+  private readonly scene: Scene;
+  private tick = 0;
+  constructor(private readonly start: Place, level: number, private readonly of: Subject) {
+    const { spell, slot, grafts } = of, you = HallCast.you(start), self = new HallSelf(you);
+    const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
+    for (let n = 1; n < level; n++) { self.rises(); }
+    if (spell && spell !== 'magic_missile') { self.learns(spell); }
+    const scene = HallFilm.scenes[spell ? Families.of(spell)!.family : slot] ?? { goes: 0, foes: HallFilm.sides };
+    // What is done to a ward is seen where there are some on either side.
+    this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
+    const { foes: all, slow = 1 } = this.scene, foes = all.map(([x, y], n): Body => {
+      const foe = HallCast.foe(n, [start[0] + x, start[1] + y]);
+      return { ...foe, pace: foe.pace * slow };
+    });
+    const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? grafts : []);
+    this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature, times: many },
+      slots: missile ? [{ ...first.slot, many, cast }] : [] });
+    this.fight.level = level;
+    this.fight.slots.holds(spell ? [spell] : [], { ...spell && { grafts: { [spell]: grafts } },
+      ...of.alone && { slots: { [slot]: of.alone } } });
+  }
+  // All that is offered, each as a film of itself. start: a place in the hall with nothing near.
+  static of({ spells, charm, slots = [] }: Offered, { level, grafts = {}, start }: { level: number;
+    grafts?: Record<string, CharmName[]>; start: Place }): HallFilm[] {
+    const subjects: Subject[] = charm ? slots.map(({ slot, spell }) => spell
+      ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
+      : spells.map(spell => ({ slot: 'area', spell, grafts: [] }));
+    return subjects.map(subject => new HallFilm(start, level, subject));
+  }
+  // How many ticks there are of it.
+  get lasts(): number { return (this.scene.lasts ?? 3.6) * HallClock.ticks; }
+  get across(): number { return this.scene.across ?? 9; }
+  get foes(): readonly Body[] { return this.fight.foes; }
+  get at(): Place { return this.fight.player.at; }
+  get standing(): Standing {
+    const { fight: { tick, slots: { balls, panes, likenesses, images }, player: { fighter, pace } } } = this;
+    return { tick, hp: fighter.hp, of: fighter.maxHp, level: 1, got: 0, needs: 1, pace, ready: 0, bleeds: false,
+      balls, panes, likenesses, images };
+  }
+  // The next tick of it.
+  on(): readonly Receipt[] {
+    const { scene: { goes, signs }, fight, fight: { player: { fighter } } } = this;
+    const { start: [x, y] } = this, gone = ++this.tick / HallClock.ticks, hand: Hand = signs !== undefined && this.tick === signs * HallClock.ticks
+      ? { signs: [x + 3, y] } : {};
+    fighter.hp = fighter.maxHp;
+    return fight.on([x + gone * goes, y], hand);
+  }
+}
