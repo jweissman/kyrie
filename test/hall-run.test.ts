@@ -28,10 +28,10 @@ const played = (plays: Plays, key: string, until: (run: HallRun) => boolean): { 
 const levelled = (): HallRun => played('keeps', 'two', r => !!r.offers).run;
 
 describe('a run in the hall', () => {
-  test('begins with twelve, each out of sight, and more come in each half minute than in the last', () => {
+  test('begins with ten, each out of sight, and more come in each half minute than in the last', () => {
     const run = begun(), { start } = HallRoom, came: number[] = [];
     run.on(start, { sees: [14, 10] });
-    expect(run.fight.foes).toHaveLength(12);
+    expect(run.fight.foes).toHaveLength(10);
     for (const { at: [x, y] } of run.fight.foes) {
       expect(Math.abs(x - start[0]) > 14 || Math.abs(y - start[1]) > 10).toBe(true);
       expect(HallSpace.far(ground.stood([x, y], HallCast.rat.round), [x, y])).toBeLessThan(0.15);
@@ -136,11 +136,11 @@ describe('a run in the hall', () => {
     expect([single, HallRules.bleeds(light.you), told(light)]).toEqual([true, false, 0]);
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
-  test('most who stand are dead inside a minute and a half and none at once; none is made whole, and the run is then over', () => {
+  test('most who stand are dead inside three quarters of a minute and few at once; none is made whole, and the run is then over', () => {
     const all = Array.from({ length: 12 }, (_, i) => played('stands', `run-${i}`, () => false));
     const long = all.map(({ run }) => run.fight.tick / HallClock.ticks);
-    expect(long.filter(s => s < 90).length).toBeGreaterThan(6);
-    expect(long.filter(s => s < 20)).toEqual([]);
+    expect(long.filter(s => s < 45).length).toBeGreaterThan(6);
+    expect(long.filter(s => s < 10).length).toBeLessThan(3);
     for (const { run, all: receipts } of all) {
       expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow', who: expect.stringMatching(/^(rat|slinger|ogre)-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
