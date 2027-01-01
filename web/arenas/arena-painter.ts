@@ -39,6 +39,9 @@ export interface Frame { view: ArenaLens; points: number; seconds: number; still
   over: readonly Tile[];
   things: readonly (Stood | Thing)[]; aloft?: readonly Thing[]; rings: readonly Ring[]; holes: readonly Point[];
   swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed;
+  // How far it has grown dark, from 0, the light that its floor is painted by, to 1, where hardly any is left but what
+  // the fires and the spells there give. Bodies are seen through it all.
+  dusk?: number;
   // How many of the painter's effects are done without, the first to go first (ArenaSpared): none, if it is not said.
   spared?: number }
 // What a part of the picture costs in the middle frame of the last hundred or so, in milliseconds: of the page's own

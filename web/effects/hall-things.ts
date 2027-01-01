@@ -66,9 +66,14 @@ export class HallThings {
     this.people(mirror);
   }
   figures(all: readonly Placed[], hall: Hall, water: Pools): void {
-    const { net, seconds } = hall;
-    for (const p of all) { this.figure(p, hall, { sunk: water.sunk(p.one.at), near: net ? water.near(p.one.at) : 0 }); }
-    this.people(figure, { glows: HallThings.glows, how: [seconds % 6400, 0, 0, 0] }, net && { net });
+    if (!all.length) { return; }
+    const { net, seconds, sky } = hall, { wide, tall } = this.sheet.size, edge = 1.7;
+    const pale = Math.max(0, Math.min(0.85, (sky[3]! - 1) / 2));
+    for (const p of all) {
+      this.figure(p, hall, { sunk: water.sunk(p.one.at), near: net ? water.near(p.one.at) : 0 });
+    }
+    this.people(figure, { glows: HallThings.glows, how: [seconds % 6400, pale, edge / wide, edge / tall] },
+      net && { net });
   }
   // The colours that the light of a substance may have.
   private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
