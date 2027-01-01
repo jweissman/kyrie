@@ -118,6 +118,8 @@ export class HallPage {
     this.nearer ||= wide / (wide < 600 ? 13 : HallPage.across);
     this.zoomed(1);
     lens.scale = this.nearer;
+    // Over whoever walks from the first, and not from the first frame: a press may come before the hall is lit.
+    lens.at = [...this.play.walk.at];
   }
   private zoomed(times: number): void {
     const [wide, tall] = this.page.size, { room: { wide: across, tall: down } } = this.play,

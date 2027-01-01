@@ -7,7 +7,7 @@ import { SiteBuild } from '../src/cli/site-build';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 import { MonoBrowser } from './support/mono-browser';
 
-interface Hall { play: { walk: { at: readonly [number, number]; goal?: unknown } } }
+interface Hall { play: { offers?: readonly string[]; walk: { at: readonly [number, number]; goal?: unknown } } }
 
 // The plain hall played by the mouse alone, and by the keys alone (OR-14206, DR-703).
 describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
@@ -15,10 +15,15 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   const server = Bun.serve({ port: 0, fetch: async r => SiteBuild.serve(site, r) });
   const at = async (): Promise<readonly [number, number]> =>
     page.evaluate(() => (window as unknown as { kyrieHall: Hall }).kyrieHall.play.walk.at);
-  const opened = async (key = 'one'): Promise<void> => {
+  const come = async (key = 'one'): Promise<void> => {
     page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
     await page.goto(`http://localhost:${server.port}/arenas/hall/index.html?key=${key}`);
     await page.waitForFunction(() => 'kyrieHall' in window);
+  };
+  // Come into, and seen: it is dark till its lights are drawn, and nobody walks in it before (OR-14311).
+  const opened = async (key = 'one'): Promise<void> => {
+    await come(key);
+    await page.locator('.hall-words:not([hidden])').waitFor({ state: 'attached' });
   };
   // Put in the mouth of the rules, of how whoever plays stands, from now on.
   const says = async (what: object): Promise<void> => page.evaluate(more => {
@@ -57,6 +62,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(await at()).toEqual([x, y]);
     await page.close();
   }, 30000);
+  test('a press made while the hall is still dark leads to the place it was laid on', async () => {
+    await come();
+    await page.mouse.click(560 + 120, 400, { button: 'right' });
+    await page.waitForFunction(() =>
+      Math.round((window as unknown as { kyrieHall: Hall }).kyrieHall.play.walk.at[0]) === 33, undefined, { timeout: 9000 });
+    await page.close();
+  }, 30000);
   test('the browser opens no menu there, and the third button starts none of its scrolling', async () => {
     await opened();
     const kept = await page.evaluate(() => {
@@ -84,9 +96,14 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await opened('k94');
     const told = page.locator('.hall-told'), line = page.locator('.hall-line');
     await page.waitForFunction(() => /^5 of 5 hit points/.test(document.querySelector('.hall-line')!.textContent!));
+    const cards: number[] = [];
     for (let i = 0; i < 400 && await told.getAttribute('data-laid') !== 'end'; i++) {
       if (await told.getAttribute('data-laid') === 'cards') {
-        expect(await told.locator('button').count()).toBe(3);
+        // As many as the books have a mage learn at that level (test/hall-run): two at the second.
+        const many = await page.evaluate(() =>
+          (window as unknown as { kyrieHall: Hall }).kyrieHall.play.offers!.length);
+        expect(await told.locator('button').count()).toBe(many);
+        cards.push(many);
         const at = await line.textContent();
         await page.waitForTimeout(300);
         expect(await line.textContent()).toBe(at);
@@ -94,6 +111,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
       }
       await page.waitForTimeout(250);
     }
+    expect(cards[0]).toBe(2);
     expect(await told.innerText()).toMatch(/killed you|bled to death/);
     await page.waitForTimeout(700);
     await page.keyboard.press('Enter');
