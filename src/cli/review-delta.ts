@@ -5,7 +5,7 @@
 // witness saw it fire), someone's own act (the event's npc decisions), or not known.
 import type { Campaign } from '../campaign/campaign';
 import type { CampaignEvent } from '../record/command-event';
-import { World, type Change } from 'kyr-lang';
+import { ModuleWriter, World, type Change } from 'kyr-lang';
 import type { ReviewProvenance } from './review-provenance';
 import type { ReviewDelta as Delta, ReviewFrame, SourceRef } from './review-types';
 
@@ -25,9 +25,11 @@ export class ReviewDelta {
     const changes = s.after.changes(s.before), [was, now] = s.frames;
     const asserted: string[] = [], retracted: string[] = [], measures: Delta['measures'] = [];
     for (const c of changes) { ReviewDelta.sort(c, { asserted, retracted, measures }); }
-    const calls = ReviewDelta.calls;
-    const learned = calls(asserted, 'knows').map(a => a[1]!);
-    const gained = calls(asserted, 'ownedItem').map(a => a[0]!), lost = calls(retracted, 'ownedItem').map(a => a[0]!);
+    const calls = ReviewDelta.calls, company = this.campaign.playerActor ?? 'party';
+    // The company's own, never what somebody else came by or learned in the same step (GR-13).
+    const learned = calls(asserted, 'knows').filter(a => a[0] === company).map(a => a[1]!);
+    const gained = calls(asserted, 'ownedItem').filter(a => ReviewDelta.within(s, a[1]!, company)).map(a => a[0]!);
+    const lost = calls(retracted, 'ownedItem').filter(a => ReviewDelta.within(s, a[1]!, company)).map(a => a[0]!);
     const from = new Map(calls(retracted, 'at').map(a => [a[0]!, a[1]!])), to = new Map(calls(asserted, 'at').map(a => [a[0]!, a[1]!]));
     const moved = [...new Set([...from.keys(), ...to.keys()])].map(who => ({ who,
       ...from.has(who) ? { from: from.get(who) } : {}, ...to.has(who) ? { to: to.get(who) } : {} }));
@@ -38,6 +40,9 @@ export class ReviewDelta {
         ...now && followed[0] !== followed[1] ? { followed: { ...followed[0] ? { from: followed[0] } : {},
           ...followed[1] ? { to: followed[1] } : {} } } : {} },
       elapsed: (now?.elapsed ?? was.elapsed) - was.elapsed, by: this.by(changes, s) };
+  }
+  private static within(s: Stepped, who: string, company: string): boolean {
+    return [s.before, s.after].some(w => w.relates('memberOf') && w.test(ModuleWriter.call('memberOf', who, company)));
   }
   // A change's own words sorted: "+ fact", "- fact", and a measure's "- m = a" and "+ m = b".
   private static sort(c: string, into: Pick<Delta, 'asserted' | 'retracted' | 'measures'>) {
