@@ -1,9 +1,8 @@
 import type { Operator } from 'kyr-lang';
-import type { CampaignView } from '../campaign-view';
 import { Anew } from './anew';
 import { AimAdvances } from './aim-advances';
 import { HeldActs, type Herein } from './held-acts';
-import { PlayerFrame } from './player-frame';
+import type { PlayerFrame } from './player-frame';
 import { Undertakings } from './undertakings';
 
 // An aim held, as far as what there is to do for it here is read of it.
@@ -16,25 +15,25 @@ interface AnAim { id: string; text: string; near?: 'here' | 'told'; followed?: t
 // as it stood in the yard, and the words the miller had waited forty years for were further down.
 export class StoryAct {
   // Of the aims about this place or somebody in it, none followed, the first with one act here that is its own.
-  static of(campaign: CampaignView, aims: readonly AnAim[]): { aim: string; lead: string } | undefined {
+  static of(frame: PlayerFrame, aims: readonly AnAim[]): { aim: string; lead: string } | undefined {
     if (aims.some(a => a.followed)) { return undefined; }
     for (const { id } of aims.filter(a => a.near === 'here')) {
-      const { lead } = this.here(campaign, id);
+      const { lead } = this.here(frame, id);
       if (lead) { return { aim: id, lead }; }
     }
     return undefined;
   }
   // The aims there is a row to take up for: none whose row would bid the company see about the place it stands in, nor
   // one of a story here that has its acts here already, which are the page's own, to be chosen among.
-  static others<A extends AnAim>(campaign: CampaignView, at: Herein, aims: readonly A[]): A[] {
+  static others<A extends AnAim>(frame: PlayerFrame, at: Herein, aims: readonly A[]): A[] {
     return aims.filter(a => a.followed || !(HeldActs.herein(at, a)
-      || (a.near === 'here' && this.here(campaign, a.id).acts > 0)));
+      || (a.near === 'here' && this.here(frame, a.id).acts > 0)));
   }
   // How many acts here would further it, and the one that leads: its next step, where no end of the story is offered
   // beside it; of the ends, which are the player's to choose among (OR-11112), the only one, or the one that has come
   // of what the company did since it last spoke with whoever it is said to (Anew): the answer it went for.
-  private static here(campaign: CampaignView, id: string): { lead?: string; acts: number } {
-    const frame = PlayerFrame.of(campaign), { rows } = frame, def = Undertakings.held(campaign).find(o => o.id === id);
+  private static here(frame: PlayerFrame, id: string): { lead?: string; acts: number } {
+    const { campaign, rows } = frame, def = Undertakings.held(campaign).find(o => o.id === id);
     const moving = AimAdvances.of(campaign, rows, def), ends = AimAdvances.endings(campaign, rows, def);
     const steps = rows.filter(r => moving.has(r.choice.id) && !this.goes(r.action));
     const news = Anew.of(frame);

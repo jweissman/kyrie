@@ -57,9 +57,9 @@ export class HeldLead {
   // comes after any that can be gone on with. S0's warrior, the heifer's fine paid and Finnan's work not yet asked for,
   // was offered his sister first of all, resolved on her, and was told of the king's hall again (28 December, DR-510).
   static pull(campaign: CampaignView, screen: Screen): Promoted | undefined {
-    const aims = screen.aims ?? [], act = StoryAct.of(campaign, aims);
+    const aims = screen.aims ?? [], act = StoryAct.of(PlayerFrame.of(campaign), aims);
     const aim = aims.find(a => a.id === act?.aim) ?? this.first(campaign, screen.place.id,
-      StoryAct.others(campaign, screen, aims), left => HeldActs.follow({ ...screen, aims: left })?.aim);
+      StoryAct.others(PlayerFrame.of(campaign), screen, aims), left => HeldActs.follow({ ...screen, aims: left })?.aim);
     return aim && HeldActs.follow({ ...screen, aims: [aim] });
   }
   // The first to be offered (foremost); but one of elsewhere, in an adventure come to with others set aside for it,
@@ -178,7 +178,7 @@ export class HeldLead {
     const others = this.others(campaign, screen).filter(a => !this.passed(campaign, here, a)
       && !LedUnchosen.putBy(campaign, a.id));
     for (const a of this.near(campaign, here, others)) {
-      const row = this.atRisk(campaign, here, a.id, true) || Homecoming.back(campaign, to, a) ? undefined
+      const row = this.atRisk(campaign, here, a.id, true) || this.along(campaign, to, a, followed) ? undefined
         : this.taking(campaign, screen, a.id);
       const talk = row && !LedUnchosen.stood(campaign, here, row) ? this.asked(campaign, a.id, at) : 'passed';
       if (talk !== 'passed') {
@@ -186,6 +186,14 @@ export class HeldLead {
       }
     }
     return undefined;
+  }
+  // Whether an aim goes where the one followed goes (to: the sites and towns of it). A trouble of the country just told
+  // of is somewhere of its own, though one wood holds them both: with her errand under the fallen stones, s0's cleric
+  // had a row for the far cloth and the draught, and never for the hut by the lake (OR-14165).
+  private static along(campaign: CampaignView, to: ReadonlySet<string>, aim: Aims[number], followed: Aims[number]):
+    boolean {
+    return aim.near === 'told' ? !!aim.places?.[0] && !!followed.places?.includes(aim.places[0])
+      : Homecoming.back(campaign, to, aim);
   }
   // Where an aim's step is a question for somebody here, the talk with them, which is its row: led already, or to be
   // led; or gone from with it unasked as often as it may be (LedUnchosen), when it has given its place. "Talk to Mik"
@@ -376,10 +384,10 @@ export class HeldLead {
     if (!held.some(o => AimAdvances.of(campaign, this.own(campaign, command), o).has(command))) { return undefined; }
     const view = PlayerView.observe(campaign);
     const here = view.location?.id ?? '', aims = Undertakings.shown(campaign, view.objectives ?? [], here).aims ?? [];
-    const act = StoryAct.of(campaign, aims), map = view.map.places;
+    const act = StoryAct.of(PlayerFrame.of(campaign), aims), map = view.map.places;
     if (act) { return act.lead === command ? act.aim : undefined; }
-    const pull = this.first(campaign, here, StoryAct.others(campaign, { map, place: { id: here } }, aims),
-      left => HeldActs.pull(left)?.id);
+    const others = StoryAct.others(PlayerFrame.of(campaign), { map, place: { id: here } }, aims);
+    const pull = this.first(campaign, here, others, left => HeldActs.pull(left)?.id);
     const said = pull && (HeldActs.said({ map }, pull) ?? HeldActs.taking);
     return pull && said && this.of(campaign, pull.id, said) === command ? pull.id : undefined;
   }
@@ -423,7 +431,8 @@ export class HeldLead {
   }
   private static folded(campaign: CampaignView, at: { acts: Promoted[]; cands: Candidate[] }, screen: Screen,
     pull?: Promoted): Held {
-    const said = HeldActs.saidOf(screen, pull?.aim), its = pull && StoryAct.of(campaign, screen.aims ?? []);
+    const said = HeldActs.saidOf(screen, pull?.aim);
+    const its = pull && StoryAct.of(PlayerFrame.of(campaign), screen.aims ?? []);
     const lead = its && its.aim === pull?.aim ? its.lead
       : pull?.aim && said && HeldLead.of(campaign, pull.aim, said);
     if (!pull || !lead) { return { acts: at.acts, ...pull ? { pull } : {} }; }

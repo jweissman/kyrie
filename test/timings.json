@@ -1922,7 +1922,7 @@
     "test/phrase-collisions.test.ts": 13062,
     "test/small/phrase-values.test.ts": 420,
     "test/small/awaited-stagings.test.ts": 1600,
-    "test/picayunes.test.ts": 10042,
+    "test/picayunes.test.ts": 10990,
     "test/small/pin-deep-mine.test.ts": 1082,
     "test/small/pin-familiar-scouting.test.ts": 662,
     "test/small/pin-fiery-blade.test.ts": 2132,
