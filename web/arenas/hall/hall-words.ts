@@ -92,8 +92,9 @@ export class HallWords {
   }
   // What brought them down. Whoever is in the hall is known by the first word of their name.
   private static killed({ by, who = '' }: NonNullable<Saying['over']>): string {
-    const whose = who.startsWith('rat') ? 'a rat' : 'a foe';
-    return by === 'wound' ? `You bled to death of ${whose}'s bite.` : `The bite of ${whose} killed you.`;
+    if (by === 'wound') { return 'You bled to death of a bite.'; }
+    return { rat: 'The bite of a rat killed you.', slinger: 'The stone of a kobold killed you.',
+      ogre: 'The club of a dead ogre killed you.' }[who.split('-')[0]!] ?? 'A blow killed you.';
   }
   private end({ you, fell, taken, over }: Saying): HTMLElement[] {
     const many = new Map<string, number>(), again = HallWords.made('button', 'hall-again', 'Again');
@@ -102,7 +103,7 @@ export class HallWords {
     again.addEventListener('click', this.begins.bind(this));
     return [HallWords.made('h1', '', 'You are down'), HallWords.made('p', '', HallWords.killed(over!)),
       HallWords.made('p', '', `You lasted ${HallWords.time(you!.tick)}, and came to level ${you!.level}.`),
-      HallWords.made('p', '', `${fell} ${fell === 1 ? 'rat' : 'rats'} fell.`),
+      HallWords.made('p', '', `${fell} of them fell.`),
       ...chosen ? [HallWords.made('p', '', `Chosen: ${chosen}.`)] : [], again];
   }
 }

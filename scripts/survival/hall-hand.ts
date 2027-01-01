@@ -1,5 +1,6 @@
 import { HallClock } from '../../src/survival/hall-clock';
 import type { HallRun } from '../../src/survival/hall-run';
+import { HallEyes } from './hall-eyes';
 import { HallFlames } from '../../src/survival/hall-flames';
 import { HallSpace } from '../../src/survival/hall-space';
 import type { CardId, Ground, Hand, Place } from '../../src/survival/hall-types';
@@ -22,6 +23,8 @@ export class HallHand {
   private at: Place;
   private aim = 0;
   private rests = 0;
+  // How much wider than a rat each is of those who are near, which one keeps off by as much more.
+  private wide: readonly number[] = [];
   constructor(private readonly plays: Plays, private readonly run: HallRun, private readonly ground: Ground,
     private readonly start: Place) { this.at = start; }
   // Where it has come to by the next tick, and what it does there. chooses: a number from 0 to 1, for a card.
@@ -61,7 +64,8 @@ export class HallHand {
   // The best of so many ways on for the next two seconds, each with a turn in the middle of it or none: clear of all
   // who are near, and toward a spark that is safe or else the middle of the hall.
   private away(): number {
-    const near = this.run.fight.foes.filter(f => HallSpace.far(f.at, this.at) < 14).map(f => f.at);
+    const all = this.run.fight.foes.filter(f => HallSpace.far(f.at, this.at) < 14), near = all.map(f => f.at);
+    this.wide = all.map(f => Math.max(0, f.round - 0.3) * 1.8);
     const [wide, tall] = this.ground.size!, goal = this.spark(near);
     let best = this.aim, most = -Infinity;
     for (let i = 0; i < HallHand.ways; i++) {
@@ -115,9 +119,12 @@ export class HallHand {
       least = Math.min(least, HallSpace.far(goal, at));
       if (webs.some(w => HallSpace.far(w, at) < HallWeb.far)) { worth -= 1; }
       worth += this.minds(at, aim, { foes, webs, i });
-      for (const foe of foes) {
-        const [dx, dy] = [at[0] - foe[0], at[1] - foe[1]], far = Math.hypot(dx, dy) || 1;
-        const by = Math.min(step / 2, Math.max(0, far - 0.8)) / far;
+      worth -= HallEyes.harm(this.run.fight, at, i * step / 6.75);
+      if (this.plays === 'minds') { worth += HallEyes.gone(this.run.fight, at); }
+      for (const [n, foe] of foes.entries()) {
+        const wide = this.wide[n]!;
+        const [dx, dy] = [at[0] - foe[0], at[1] - foe[1]], far = Math.max(0.1, Math.hypot(dx, dy) - wide);
+        const by = Math.min(wide ? step / 4 : step / 2, Math.max(0, far - 0.8)) / far;
         foe[0] += dx * by;
         foe[1] += dy * by;
         const off = far * (1 - by);
