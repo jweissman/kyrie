@@ -24,7 +24,7 @@ export class HallThings {
   private static readonly first = 12;
   private static readonly every = 27;
   // And how much has to fall before a potion is left; and by how much more each time.
-  private static readonly drinks = { first: 45, more: 45 } as const;
+  private static readonly drinks = { first: 45, more: 120 } as const;
   // From how near one is picked up; and how far aside of whoever left it it lies.
   private static readonly near = 1.2;
   private static readonly aside = 0.8;
