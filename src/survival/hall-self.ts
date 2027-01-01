@@ -56,8 +56,8 @@ export class HallSelf {
         ...was[n]?.charm && { charm: was[n].charm } }));
     });
   }
-  // Whatever else is changed, their things are first as the fight has left them: a shield as it is worn down, and a suit
-  // of wood gone once it has taken its blow (CombatProjection.things).
+  // Whatever else is changed, their things are first as the fight has left them: a shield as it is worn down, and a
+  // suit of wood gone once it has taken its blow (CombatProjection.things).
   private changes(how: (creature: Creature) => void): void {
     const lease = this.pack.store.acquire([HallNames.you]), { state } = lease.creatures[0]!;
     state.inventory = CombatProjection.things(this.body.fighter, state.inventory ?? []);

@@ -4,7 +4,7 @@ import type { EffectContext } from '../effect-context';
 import type { Fighter } from '../model';
 import type { Attribute, Condition } from './catalog-schema';
 import type { Combatant } from './fighting';
-import type { Modifiers } from './modifiers';
+import type { Dice, Modifiers } from './modifiers';
 
 // What the rules ask of the effect resolver above them (OR-7212: the rules a pure leaf). A rule that takes part in an
 // effect's resolution (an image taking a blow, a chain's leap, a perk's reward, a law of a place) calls back into the
@@ -13,6 +13,8 @@ import type { Modifiers } from './modifiers';
 export interface EffectEngine {
   // Deem values for an actor's expressions (ActorValues with its gathered bonuses).
   context(actor: Fighter, castingLevel?: number): Record<string, number>;
+  // A modifier that may be dice, thrown by whoever has it.
+  dice(value: Dice | undefined, context: EffectContext, actor?: Fighter): number;
   // Orsino's gatherEffects: a fighter's modifiers from everything it holds.
   scores(fighter: Fighter): Record<Attribute, number>;
   modifiers(fighter: Fighter): Modifiers;

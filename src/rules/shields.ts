@@ -1,7 +1,7 @@
 import type { EffectContext } from '../effect-context';
-import { Effects } from '../effects';
 import type { Bearing } from '../item-catalog';
 import type { Fighter } from '../model';
+import { Effecting } from './effecting';
 import { Fighting, type AttackRoll, type Combatant } from './fighting';
 
 // What a blow does to what it strikes, and to the shield that turned it (OR-14307).
@@ -10,15 +10,15 @@ import { Fighting, type AttackRoll, type Combatant } from './fighting';
 // has; the older books' is a blow that the shield alone turned, one that would have landed had it not been there. This
 // takes the second, for it asks nothing new of whoever strikes, and the shield is harmed by the very blows it is worn
 // for. What the blow does to it is the SRD's: the harm of the weapon, less the shield's hardness, and from a thing shot
-// or thrown half of it first. But it is never less than one, which is ours and not the books': by hardness alone a round
-// shield would stand before rats for ever, and a shield is to be seen to go.
+// or thrown half of it first. But it is never less than one, which is ours and not the books': by hardness alone a
+// round shield would stand before rats for ever, and a shield is to be seen to go.
 export class Shields {
   // The harm of a weapon's blow, by its dice.
   static harm(actor: Fighter, attacker: Combatant, critical: boolean, context: EffectContext):
     { amount: number; critical: number } {
     const rolled = context.expressions!.number(attacker.weapon.damage,
-      () => Effects.context(actor, context.castingLevel));
-    const melee = Effects.dice(attacker.modifiers.bonusMeleeDamage, context, actor);
+      () => Effecting.given.context(actor, context.castingLevel));
+    const melee = Effecting.given.dice(attacker.modifiers.bonusMeleeDamage, context, actor);
     return Fighting.weaponDamage(attacker, rolled, critical, melee);
   }
   // Whether it was the shield that turned a blow: it missed by no more than the shield adds. Not a blow nobody could
