@@ -243,7 +243,7 @@ export class HallPlay {
     this.jets.told(r, this.rules.you?.level, this.walk.at);
     this.webs.told(r);
     this.casts(r);
-    if (r.kind === 'turned') { this.shield.told(r, this.walk.at, this.rats.throws(r.who)); }
+    this.shield.told(r, this.walk.at, this.rats.throws.bind(this.rats));
     this.spells.told(r, this.walk.at);
     this.selves.told(r);
     this.stones.told(r, this.walk.facing);

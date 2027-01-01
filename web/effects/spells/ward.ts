@@ -2,16 +2,18 @@ import type { Point } from '../effect-types';
 import { FireParts as F, type Shown } from './fire-parts';
 import type { Piece } from './piece';
 import { breaks } from './ward-body';
+import { WardThrown } from './ward-thrown';
 import { type OnPane, WardShape } from './ward-shape';
 
 // A blow that it has turned aside: where on the pane that was, how many seconds since, how hard it was, from 0 to 1;
-// and whether it was an arrow, which is seen to go off it.
-export interface Rung { key: string; at: OnPane; since: number; hard: number; thrown?: boolean }
+// whether it was an arrow, which is seen to go off it; and whether it is thrown back, for which the pane swells.
+export interface Rung { key: string; at: OnPane; since: number; hard: number; thrown?: boolean; back?: boolean }
 // A shield of force at a moment: whose it is, by where they stand; which way off them it is, a length of one, and which
 // way it is turned, which is nearly the same; how clear it is, how much of it has risen, how worn it is, each from 0 to
-// 1; the blows it rings with, the last first; and how many seconds since it broke, once it has.
+// 1; the blows it rings with, the last first; and how many seconds since it broke, once it has, and whether that was
+// inward, upon whoever is behind it. out: how much further off them it has gone than it stands.
 export interface Warding { key: string; at: Point; off: Point; faces: Point; clear: number; rises: number; worn: number;
-  rungs: readonly Rung[]; broke?: number; strong?: number }
+  rungs: readonly Rung[]; broke?: number; inward?: boolean; strong?: number; out?: number }
 
 // A shield of force as a painter of effects has it (OR-14335), a function of what it is just now and of nothing else.
 export class Ward {
@@ -19,12 +21,27 @@ export class Ward {
   static readonly lasts = { flecks: 0.42, rings: 1.3, breaks: breaks.lasts } as const;
   private static readonly none: Rung = { key: '', at: [0, 0], since: 9, hard: 0 };
   // Where it stands on the floor.
-  static place({ at: [x, y], off: [a, b] }: Warding): Point {
-    const far = WardShape.off - Ward.behind.near * Math.max(0, -b);
+  static place({ at: [x, y], off: [a, b], out = 0 }: Warding): Point {
+    const far = out + WardShape.off - Ward.behind.near * Math.max(0, -b);
     return [x + a * far, y + b * far];
   }
   // Behind whoever it is for it is nearer to them, and its foot is on the floor, or it would be seen over their head.
   private static readonly behind = { near: 0.2, low: 0.14 } as const;
+  // Which way one that stands so, in turns of a circle, is turned: that way, or as near to it as leaves something of
+  // its breadth to be seen, or there would be nothing of it.
+  static faces(way: number): Point {
+    const across = Math.cos(way), down = Math.sin(way);
+    const seen = Math.max(Ward.least, Math.abs(down)) * (down < 0 ? -1 : 1);
+    return [(across < 0 ? -1 : 1) * Math.sqrt(1 - seen * seen), seen];
+  }
+  private static readonly least = 0.55;
+  // How far it swells toward a blow that it throws back, in squares: it gives a little first, and then springs out, and
+  // comes to rest.
+  static swells(since: number): number {
+    const { dents } = WardThrown.is, s = since - dents;
+    return s < 0 ? -0.09 * Math.sin(Math.PI * Math.max(0, since) / dents)
+      : 0.42 * Math.sin(Math.min(1, s * 24) * Math.PI / 2) * Math.exp(-s * 6) * Math.cos(s * 11);
+  }
   static up({ off: [, b] }: Warding): number { return -this.behind.low * Math.max(0, -b); }
   static at(one: Warding): Shown {
     const { broke = -1, clear, rises, strong = 1, rungs: [last = Ward.none], key } = one, at = Ward.place(one);
@@ -37,11 +54,13 @@ export class Ward {
         bright: (lit + rings) * rises * strong }] };
   }
   private static pane(one: Warding, at: Point): Piece {
-    const { faces: [x, y], clear, rises, worn, broke = -1, strong = 1, key, rungs } = one;
+    const { faces: [x, y], clear, rises, worn, broke = -1, inward, strong = 1, key, rungs } = one;
     const [a = Ward.none, b = Ward.none] = rungs;
-    const { half, top, foot, high } = WardShape.is, more = broke < 0 ? 0.06 : 0.75, wide = half + 0.1 + more;
+    const { half, top, foot, high } = WardShape.is, more = broke >= 0 ? 0.75 : a.back ? 0.46 : 0.06;
+    const wide = half + 0.1 + more;
     return { of: 'wardBody', at, up: this.up(one), box: [-wide, high - foot - 0.5 - more, wide, high + top + 0.55 + more],
-      form: [x, y, clear, rises], turned: [...a.at, a.since, a.hard], self: [worn, broke, ...b.at],
+      form: [x, y, clear, rises], turned: [...a.at, a.since, a.back ? 10 + this.swells(a.since) : a.hard],
+      self: [worn, broke + (inward ? 10 : 0), ...b.at],
       stood: [F.own(key)[0] / 7, b.since, strong] };
   }
   private static flown(from: Point, fast: Point, s: number): Point {
