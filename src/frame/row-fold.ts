@@ -29,7 +29,11 @@ export class RowFold {
     const own = Fold.paid(this.g, c, id, this.paying);
     if (c && !c.command) { return own; }
     const rows = this.page(c, id);
-    return rows?.length ? [...own, ...rows.flatMap(k => Fold.paid(this.g, k, k.id, this.paying))] : own;
+    if (!rows?.length) { return own; }
+    // What a row of its page bears is that row's: of an answer owed, the talk's own row had borne it besides, as if to
+    // turn to somebody were to answer them (OR-14163).
+    const theirs = rows.flatMap(k => Fold.paid(this.g, k, k.id, this.paying));
+    return [...own.map(l => Fold.apart(l, theirs)), ...theirs];
   }
   // The rows the page a row opens draws: a talk's replies, a thing's acts.
   private page(c: Choice | undefined, id: string): readonly Choice[] | undefined {

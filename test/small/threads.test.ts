@@ -6,6 +6,8 @@ import { Fold } from '../../src/presentation/fold';
 import { MenuTree } from '../../src/frame/menu-tree';
 import type { Menu } from '../../src/frame/menu-model';
 import { TalkFocus } from '../../src/presentation/talk-focus';
+import { TalkHire } from '../../src/frame/talk-hire';
+import { TalkPages } from '../../src/frame/talk-pages';
 import type { Choice } from '../../src/presentation/choice-list';
 import type { Frame } from '../../src/creation/protocol';
 
@@ -54,6 +56,17 @@ describe('the Atlas threads', () => {
     const all = [1, 2, 3, 4, 5].map(topic);
     expect(TalkFocus.of(all, { asked: [] }).salient.map(c => c.id)).toEqual(['t1', 't2', 't3']);
     expect(TalkFocus.of(all, { asked: [], coloured: ['t5'] }).salient.map(c => c.id)).toEqual(['t5', 't1', 't2']);
+  });
+  // Carlin, for hire at the Stone Horn, with the aim's way on among his rows: the week and the share had both stood
+  // before the one thing he knew, which was blue (OR-14163).
+  it('keep one place of a hire\'s first page, for the first of their terms that can be met', () => {
+    const term = (id: string, more: object = {}): Choice => ({ id, label: id, tone: 'person', command: id, ...more });
+    const [week, share] = [term('week'), term('share')], road = term('road');
+    const stood = (terms: Choice[]) => TalkPages.stood([...terms, road, term('news')], [], { room: 3, shop: false, sold: [],
+      hues: c => c === road ? ['knowledge'] : [], kept: TalkPages.kept.bind(TalkPages, TalkHire.kept(terms), []) })
+      .map(c => (c as Choice).id);
+    expect(stood([week, share]).slice(0, 2)).toEqual(['week', 'road']);
+    expect(stood([{ ...week, disabled: 'It costs 6 coin.' }, share]).slice(0, 2)).toEqual(['road', 'share']);
   });
   // Finnan asks what brings the company, three answers to it, and he would buy what it carries: his row is green for
   // the trade, which waits for the answer (s0's adversary, 24 December: Trade bears its deal's colour, DR-405).

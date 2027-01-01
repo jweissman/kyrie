@@ -1766,3 +1766,17 @@ Feature: Aims and the gold thread
       the aim waits on hands, a way to a room not yet seen leading or none. Shown in a small country, down a drop with
       no way back known; kite's undercroft itself was not played again
     When: M22-beta, World
+
+  @OR-14163 @P1
+  Scenario: Somebody who waits on an answer has the aim's way on beside the answers, in its gold
+    Wanted: Ten leads out of the first town went dead in Levan's shop: asked about a bill, he answered, and had then a
+      question of his own, and nothing on his page was gold. At the mill Morrow waited on an answer, and his page had that
+      answer alone | four specs red on main from 31 December, batches 52 to 62
+    Spec: test/small/talk-answers-turned.test.ts
+    In: a question with more answers than a page has rows
+    Test: puts no aim's gold out: the way on is beside them, in it, and the place's row for her bears her own alone
+    Status: closed (31 Dec): a question of theirs waits for the company's since OR-14094, so that it is owed on pages where
+      none had been, and such a page kept no row for the aim's step. It keeps one wherever the answers leave room. With
+      it the row for somebody at the place no longer bears what an answer to them would teach, which is the answer's own;
+      and of a hire's two terms one alone keeps its place before a question that bears a colour (OR-13996)
+    When: M22-beta, Game

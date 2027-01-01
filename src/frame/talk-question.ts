@@ -167,8 +167,7 @@ export class TalkQuestion {
     const trades = wares.length > 0 || focused.services.length > 0 || (counter?.buys.length ?? 0) > 0;
     // Asking them to go on stands over the first page, and takes a row of its four; the pages after have that row back.
     const hire = TalkHire.rows(all, talk), { on, past } = TalkHire.owed(focus.owed, who, hire);
-    // Where the aim's next step lies at the place, and nothing said here has it, the first page keeps a row for it.
-    const steps = !context.answers && !!this.elsewhere(g, talk, replies)[0], lead = Number(!!on) + Number(steps);
+    const steps = this.steps(g, talk, replies, focused.answers), lead = Number(!!on) + Number(steps);
     // Four rows, everything counted (doc/design/menu-items.md rule 2).
     const { owed, first, room } = this.answered(focused.answers, TalkFocus.rows - lead);
     const { sales, rest: services } = TalkFocus.parted(focused.services);
@@ -202,8 +201,8 @@ export class TalkQuestion {
     // put Trade past its More…, its colour counted as none.
     const hues = this.hued.bind(this, replies, counted), drawn = this.drawn.bind(this, replies);
     const tail = trades && !leads ? ['trade' as const] : [], later = [...order, ...tail];
-    const said = TalkPages.stood(order, tail, { room, hues, shop: wares.length > 0, sold: use.wanted,
-      kept: TalkPages.kept.bind(TalkPages, [...hire, ...care, ...cheaper], screen.paying), weighty: screen.weighty });
+    const said = TalkPages.stood(order, tail, { room, hues, shop: !!wares.length, weighty: screen.weighty,
+      sold: use.wanted, kept: TalkPages.kept.bind(TalkPages, TalkHire.kept(hire, care, cheaper), screen.paying) });
     // Beside an answer owed, what a colour promised, or else what the company needs of them (OR-11311: "Talk to
     // Zachariah about food" had opened on his question alone, the work for its keep behind Something else…). With two
     // answers to choose of, what was left had been turned through a row at a time, six pages of it (OR-13406).
@@ -350,6 +349,13 @@ export class TalkQuestion {
   private static elsewhere(g: Frame['leaf']['glance'], talk: Talk, replies: Record<string, Leaf[]>): Leaf[] {
     return this.held(replies) ? [] : (g?.acts ?? []).filter(a => a.continues && a.subject !== talk.subject.id)
       .map(a => Fold.step(a.choice, [Attest.only(Attest.witness(g, a.choice), 'undertaking')])).filter(l => this.aimed(l));
+  }
+  // Whether the first page keeps a row for the aim's next step: where it lies at the place, and nothing said here has
+  // it. Beside an answer owed too, which stands before the way on and does not put its gold out (HeardFirst): Levan's
+  // own question, once it waited for the company's, had left nothing gold on his page (OR-14163).
+  private static steps(g: Frame['leaf']['glance'], talk: Talk, replies: Record<string, Leaf[]>, answers: Choice[]):
+    boolean {
+    return answers.length < TalkFocus.rows && !!this.elsewhere(g, talk, replies)[0];
   }
   // Whether the aim's gold is among these things to be said.
   private static golden(replies: Record<string, Leaf[]>, said: Choice[]): boolean {

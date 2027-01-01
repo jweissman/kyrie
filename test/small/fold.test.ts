@@ -62,6 +62,14 @@ describe('a container\'s mark', () => {
     expect(Fold.mark([step], true)?.tone).toBe('gold');
     expect(() => Fold.step('x_mill', [Attest.witness(g, 'tablet/0')])).toThrow(/not along the way/);
   });
+  it('leaves to another row what that row bears by the same witness, and keeps its own', () => {
+    const g = { acts: [{ choice: 'tablet/0', aspects: ['knowledge'] }], following: ['x_mill'] } as unknown as Projected;
+    const ask = Fold.leaf({ id: 'osric/0', command: 'tablet/0' }, [Attest.witness(g, 'tablet/0')]);
+    const both = ['x_mill', 'tablet/0'].map(x => Attest.witness(g, x));
+    const talk = Fold.leaf({ id: 'x_mill', command: 'x_mill' }, both);
+    expect(Fold.apart(talk, [ask]).witnesses.map(w => w.id)).toEqual(['x_mill']);
+    expect(Fold.apart(talk, []).witnesses.map(w => w.id)).toEqual(['x_mill', 'tablet/0']);
+  });
   it('folds someone by the engine\'s one value for their likeness: the aim\'s next step first, a danger, a companion', () => {
     // What the acts with them and their drawer's rows bear, together (Likenesses), never the acts alone (OR-1001).
     const plain = { acts: [], likenesses: { cyril: { aspects: ['companionship', 'knowledge'] } } } as unknown as Projected;

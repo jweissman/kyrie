@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import type { Frame } from '../../src/creation/protocol';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { Threads } from '../../src/frame/threads';
 import { Tiny } from '../support/tiny';
 
 // Someone's question with more answers to it than a page has rows is turned through like anything said: the
@@ -48,5 +49,19 @@ describe('a question with more answers than a page has rows', () => {
       .toEqual(['Ask Anwen to go on', ...answers, turn]);
     // Said to its end, it leaves a row, and one of the others stands in it.
     expect(page({})).toEqual([...answers, expect.stringMatching(/^Ask about /), turn]);
+  });
+  // Levan asked his own question once the company had asked him about a bill, and nothing on his page was gold: a
+  // player who kept to the gold stood there with the errand's way a page of the place away.
+  it('puts no aim\'s gold out: the way on is beside them, in it, and the place\'s row for her bears her own alone', async () => {
+    const aim = 'Place lane "the lane" is room outdoors. Passage door "the door" is door between shrine and lane.\n'
+      + '  Objective out when not been(party, lane) toward lane "Go out to the lane.".\n  Goal false.';
+    const t = (await Tiny.start(plant.replace('Goal false.', aim), { horizon: ['inhabitants', 'services'] })).follow('out');
+    await t.play('Ask Anwen what lies under the stones');
+    const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
+    const { rows, marks } = MenuTree.question(frame, { kind: 'talk', with: 't__priest', page: 0, trading: false }).talk!;
+    const gold = rows.filter(r => Threads.colours(marks[r.id]).includes('gold')).map(r => r.label);
+    expect([rows.slice(0, 2).map(r => r.label), gold, rows.length]).toEqual([['Say a sun, rising', 'Say a door'],
+      ['Take your leave'], 4]);
+    expect(Threads.of(frame)).toEqual([]);
   });
 });
