@@ -2,7 +2,7 @@ import { useLayoutEffect, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Figures } from '../reader/creation/figures';
 import { ZxSprite } from '../reader/spectrum/zx-sprite';
-import { ClassicalTelling, type TellingWay } from './classical-telling';
+import { ClassicalTelling } from './classical-telling';
 import { LookbookApp, type LookbookRowSet } from './lookbook-app';
 
 export type ClassicalScene = keyof LookbookRowSet['classical'];
@@ -16,19 +16,19 @@ export class ClassicalPage {
   static readonly scenes = ['place', 'talk', 'hall'] as const;
   // The hard cases, in the marked look alone.
   static readonly hard: readonly ClassicalScene[] = ['long', 'lead', 'shut', 'answer'];
-  static href(scene: ClassicalScene, choices: ClassicalChoices, telling?: TellingWay): string {
-    return `lookbook/classical-page.html#${[scene, choices, ...telling ? [telling] : []].join('/')}`;
+  static href(scene: ClassicalScene, choices: ClassicalChoices): string {
+    return `lookbook/classical-page.html#${scene}/${choices}`;
   }
-  static read(hash: string): { scene: ClassicalScene; choices: ClassicalChoices; telling: TellingWay } {
-    const [scene, choices, telling] = hash.replace(/^#/, '').split('/');
+  static read(hash: string): { scene: ClassicalScene; choices: ClassicalChoices } {
+    const [scene, choices] = hash.replace(/^#/, '').split('/');
     return { scene: [...ClassicalPage.scenes, ...ClassicalPage.hard].find(s => s === scene) ?? 'place',
-      choices: choices === 'bare' ? 'bare' : 'marked', telling: telling === 'held' ? 'held' : 'grown' };
+      choices: choices === 'bare' ? 'bare' : 'marked' };
   }
   static start(rows: LookbookRowSet) {
     const el = document.getElementById('classical');
     if (!el) { return; }
-    const { scene, choices, telling } = ClassicalPage.read(location.hash);
-    Object.assign(document.documentElement.dataset, { look: 'classical', choices, telling, specimen: `classical-${scene}` });
+    const { scene, choices } = ClassicalPage.read(location.hash);
+    Object.assign(document.documentElement.dataset, { look: 'classical', choices, specimen: `classical-${scene}` });
     window.addEventListener('hashchange', () => location.reload());
     createRoot(el).render(<ClassicalPage.View><ClassicalPage.Drawn rows={rows} scene={scene} /></ClassicalPage.View>);
   }
@@ -39,7 +39,10 @@ export class ClassicalPage {
     useLayoutEffect(() => {
       // With marks, nothing is lit until a key or the hand lights it, so that no light is taken for the page's lead.
       if (document.documentElement.dataset.choices === 'bare') { ClassicalPage.light(ClassicalPage.lines()[0]); }
-      void document.fonts.ready.then(ClassicalPage.answered);
+      void document.fonts.ready.then(ClassicalPage.settled);
+      // A line's width is its face's, which may come after the page does.
+      document.fonts.addEventListener('loadingdone', ClassicalPage.settled);
+      window.addEventListener('resize', ClassicalTelling.lay);
       document.addEventListener('keydown', ClassicalPage.key);
       document.addEventListener('focusin', ClassicalPage.over);
       document.addEventListener('pointerover', ClassicalPage.over);
@@ -47,6 +50,8 @@ export class ClassicalPage {
       const drawn = window.setTimeout(() => { document.documentElement.dataset.drawn = 'true'; }, 600);
       return () => {
         window.clearTimeout(drawn);
+        document.fonts.removeEventListener('loadingdone', ClassicalPage.settled);
+        window.removeEventListener('resize', ClassicalTelling.lay);
         document.removeEventListener('keydown', ClassicalPage.key);
         document.removeEventListener('focusin', ClassicalPage.over);
         document.removeEventListener('pointerover', ClassicalPage.over);
@@ -60,15 +65,27 @@ export class ClassicalPage {
   private static light(line: HTMLElement | undefined) {
     if (line) { for (const l of ClassicalPage.lines()) { l.classList.toggle('sel', l === line); } }
   }
+  private static settled(this: void) { ClassicalTelling.lay(); ClassicalPage.answered(); }
   // An answer longer than the panel stands at its own first words, and what may be said back stays under it.
-  private static answered(this: void) {
+  private static answered() {
     const lines = document.querySelector<HTMLElement>('.talk .lines'), asked = [...lines?.querySelectorAll<HTMLElement>('.you') ?? []].at(-1);
     if (!lines || !asked) { return; }
+    lines.style.maxHeight = '';
     lines.scrollTop += asked.getBoundingClientRect().top - lines.getBoundingClientRect().top;
     // Where that is past its end, its head is the first line of a speech and never half of one: it stands so much lower.
     const head = lines.getBoundingClientRect().top, tops = [...lines.children].map(l => l.getBoundingClientRect().top - head);
     const over = tops.find(t => t > -1) ?? 0;
     if (lines.scrollTop > 0 && over > 1) { lines.style.maxHeight = `${lines.clientHeight - over}px`; lines.scrollTop += over; }
+    ClassicalPage.whole(lines);
+  }
+  // Its foot is the foot of a line, never the half of one.
+  private static whole(lines: HTMLElement) {
+    const words = document.createRange(), foot = lines.getBoundingClientRect().bottom, at = lines.scrollTop;
+    words.selectNodeContents(lines);
+    const last = [...words.getClientRects()].reduce((low, r) => (r.bottom < foot + 3 ? Math.max(low, r.bottom) : low), 0);
+    if (foot - last < 1 || lines.scrollHeight - at - lines.clientHeight < 1) { return; }
+    lines.style.maxHeight = `${Math.ceil(last - lines.getBoundingClientRect().top)}px`;
+    lines.scrollTop = at;
   }
   private static pressed(this: void, e: Event) {
     if (ClassicalTelling.column()?.contains(e.target as Node)) { ClassicalTelling.press(); }
