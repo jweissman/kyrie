@@ -14,6 +14,7 @@ import { chromium, type Page } from 'playwright-core';
 import { createInterface } from 'node:readline';
 import { MonoDriver, type ChoiceShape, type MonoInspection } from '../../test/support/mono-driver';
 import { SetOut } from '../../test/support/set-out';
+import { FightPace } from '../../src/presentation/fight-pace';
 
 interface Row { id: string; label: string; aspects?: string[] }
 // What the page draws to press: its menu's rows, the mark in its corner where there is one, and whether it is a fight's
@@ -26,6 +27,7 @@ export class PageRunner {
   // What the page shows now: its words as drawn, the four it leads with and the rest.
   async said(): Promise<Record<string, unknown>> {
     await this.d.settle().catch(PageRunner.none);
+    await this.playedOut();
     const s = await this.d.inspect();
     const text: string = await this.page.evaluate(() =>
       (document.querySelector<HTMLElement>('.stage') ?? document.body).innerText);
@@ -39,6 +41,12 @@ export class PageRunner {
       aims: (s.aims ?? []).map(a => ({ id: a.id, text: a.text, ...a.followed ? { followed: true } : {} })),
       ...s.error ? { error: s.error } : {} };
   }
+  // A fight told at its own pace is waited for: read while its rounds were still being shown, its one row was Pause
+  // combat, and when the player pressed that the fight was over and the page had no such row (OR-14178).
+  private async playedOut(): Promise<void> {
+    for (let n = 0; n < 60 && PageRunner.showing(await this.drawn()); n++) { await this.page.waitForTimeout(250); }
+  }
+  static showing(rows: readonly Row[]): boolean { return rows.length > 0 && rows.every(r => r.id === FightPace.hold); }
   // The page's words as lines, a line repeated at once said once: never every repeat on the page, which had taken a
   // second foe's gauge (the same bar as the first's) and its "down" from what the blind player read (cold round D1's
   // third zombie "with no gauge").
@@ -84,12 +92,19 @@ export class PageRunner {
   // The rows the page's menu draws and shows, whatever each does (in a fight the hand's own too: the blow, the moves
   // named, the way out beside it, Engage and each kind of move turned to; OR-1971, OR-14104), but the turning of its
   // pages and a talk's trade, said among the rest.
-  private drawn(): Promise<Row[]> {
-    return this.page.locator('.intentions [data-choice]').evaluateAll(ns => ns
-      .filter((n, i) => (n as HTMLElement).checkVisibility() && !/^(place|talk|trade):/.test(n.getAttribute('data-choice')!)
-        && ns.findIndex(x => x.getAttribute('data-choice') === n.getAttribute('data-choice')) === i)
-      .map(n => ({ id: n.getAttribute('data-choice')!,
-        label: (n.querySelector('.row-label')?.textContent ?? (n as HTMLElement).innerText).trim() })));
+  private async drawn(): Promise<Row[]> {
+    return PageRunner.named(await this.page.locator('.intentions [data-choice]').evaluateAll(ns => ns
+      .filter(n => (n as HTMLElement).checkVisibility() && !/^(place|talk|trade):/.test(n.getAttribute('data-choice')!))
+      .map(n => ({ id: n.getAttribute('data-choice')!, aria: n.getAttribute('aria-label') ?? '',
+        label: (n.querySelector('.row-label')?.textContent ?? (n as HTMLElement).innerText).trim() }))));
+  }
+  // Each choice once, in the words the page draws it with: whom to strike is a row, and the ring over their card before
+  // it, which has no words of its own ("Pike 1, a stout one" had been given to the player as a blank: OR-14178).
+  static named(drawn: readonly { id: string; label: string; aria: string }[]): Row[] {
+    return [...new Set(drawn.map(r => r.id))].map(id => {
+      const all = drawn.filter(r => r.id === id);
+      return { id, label: all.find(r => r.label)?.label ?? all.find(r => r.aria)?.aria ?? '' };
+    });
   }
   // The mark in the corner that leaves a talk, a trade or a page turned to (PageAway), said as what it does.
   private static readonly corner = '[data-control="page-away"]';
