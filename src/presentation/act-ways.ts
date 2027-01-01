@@ -71,7 +71,9 @@ export class ActWays {
       this.weights.set(key, price);
       more ||= price !== ActPrice.none;
     }
-    if (more) { this.tree = this.searched(this.tree); }
+    // An opener costs what the way to it does now, and no longer what it did before that was weighed.
+    const opened = [...this.tree.values()].some(r => r.opens.length);
+    if (more) { this.tree = this.searched(opened ? this.searched(new Map()) : this.tree); }
     return more;
   }
   // The same of a place that no way known comes to: whether its dwellers could end the company, once weighed.

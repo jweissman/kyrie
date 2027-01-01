@@ -28,6 +28,10 @@ const wolves = (room: string) => `Person pack "the pack" at ${room} { Role "wolv
 const bell = (room: string) => `Action ring(actor: group, site: place) "Ring the bell" {
     Requires able(actor) and at(actor, site) and at(actor, ${room}) and not rung(actor). On success { Assert rung(actor). } }
   Objective hear when not rung(party) toward ${room} "Ring the bell in {${room}}.".`;
+// Somebody to be told a thing, whose whereabouts nobody has said.
+const reeve = (room: string) => `Relation told(group). Person reeve "the reeve" at ${room} { Role "the reeve". Ancestry human. Peaceable. }
+  Action say(actor: group, site: place) "Tell the reeve" { Speaker reeve. Requires able(actor) and at(actor, site) and at(reeve, site).
+    On success { Assert told(actor). } }`;
 // Told of by the sound that they make, in the next room.
 const heard = 'Initially Assert gives(pack, snd_breathing).';
 const rules = ['needs', 'inhabitants', 'conflict'];
@@ -94,6 +98,68 @@ describe('the search back from an aim', () => {
     expect(said(t).thing).toBeUndefined();
     await t.perform('go(t__track,t__foot)');
     expect(said(t)).toMatchObject({ to: 't__green', at: 't__shop', thing: 'rope', seller: 't__nest' });
+  });
+  // The crowbar sent for to free a wheel in a room that nobody had been in, or said anything of.
+  it('knows what opens a way from elsewhere, and what that wants, only once it has been where it stands', async () => {
+    const t = (await Tiny.start(`Place town "Holm" is settlement. Place shop "the chandlery" is room within town indoors.
+      Place tower "the tower" is site. Place floor "the floor" is room within tower indoors. Place loft "the loft" is room within tower indoors.
+      Place works "the wheel-room" is room within tower indoors. Passage track "the track" is path between shop and floor taking 30 minutes.
+      Passage up "the stair" is stair between floor and loft taking 5 minutes. Passage side "the side door" is path between floor and works.
+      Thing water "the black water" on up { State standing blocking "Black water fills the stair.". State gone "The stair is dry.". }
+      Thing wheel "the wheel" at works { State seized "The wheel is seized.". State turning "The wheel turns.".
+        Change free "Lever the wheel free" from seized to turning needing crowbar. }
+      Rule drained when state(wheel, turning) and state(water, standing) { Retract state(water, standing). Assert state(water, gone). }
+      Person nest "Nest" at shop { Role "a chandler". Peaceable. Pronouns she. Sells crowbar for 2 coin from 3. }
+      Initially Assert state(wheel, seized). Initially Assert state(water, standing). Initially Set quantity(party, gold) to 5.
+      Company party "You" of 1 at shop. Goal false. Objective climb when not been(party, loft) toward loft "Climb to {loft}.".`,
+    { party: [{ name: 'Wenna', raceId: 'human', classId: 'fighter' }], horizon: ['belongings', 'services', 'probing'] })).follow('climb');
+    await t.perform('go(t__track,t__floor)');
+    expect(said(t)).toMatchObject({ to: 't__works', hope: true });
+    await t.perform('go(t__side,t__works)');
+    expect(said(t)).toMatchObject({ to: 't__floor', at: 't__shop', thing: 'crowbar', seller: 't__nest' });
+  });
+  // The antechamber, its keeper in the next room: led back through the whole hold to look for a way round.
+  it('asks for a hand where the fight that could end it is in the very place, whatever room is unseen', async () => {
+    const t = (await Tiny.start(`Place holm "Holm" is settlement. Place green "the green" is room within holm outdoors.
+      Place workings "the workings" is site. Place mouth "the adit mouth" is room within workings outdoors.
+      Place hall "the troll's hall" is room within workings underground. Place shed "the shed" is room within workings indoors.
+      Passage track "the track" is path between green and mouth taking 10 minutes. Passage arch "the arch" is path between mouth and hall.
+      Passage shed_door "the shed door" is door between mouth and shed.
+      Person hob "Hob" at green { Role "a hired hand". Ancestry human. Calling warrior. Peaceable. Pronouns he. }
+      Person troll "the troll" at hall { Role "a troll". Species troll. Level 6. Lair hall. }
+      Initially Assert willing(hob, party). Initially Set hire(hob) to 4. Initially Assert gives(troll, snd_breathing).
+      Objective slay when not dead(troll) toward hall "Put down {troll} in {hall}.". Company party "You" of 1 at green. Goal false.`,
+    { horizon: ['conflict', 'people', 'inhabitants'], party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] })).follow('slay');
+    t.journey.coin(10);
+    await t.perform('go(t__track,t__mouth)');
+    expect(said(t)).toMatchObject({ to: 't__green', act: 'hire', whom: 't__hob', stopped: ['deadly'] });
+  });
+  // Led back out of the tower and in again, turn about, with a way that nobody had found yet still before it.
+  it('never goes back to where it went in by, for a room of the site it is in', async () => {
+    const t = (await Tiny.start(barrow('Objective in when not been(party, far) toward hall "Go into the barrow.".').replace(
+      'Passage two "the long way" is path between hall and far taking 30 minutes.',
+      'Entity slot: fact "There is a slot.". Passage two "the slot" is path between near and far hidden until slot.')
+      .replace('"the hall" is room within barrow indoors', '"the mouth of the barrow" is wilderness'),
+    { horizon: rules })).follow('in');
+    expect(said(t)).toMatchObject({ to: 't__hall', at: 't__hall' });
+    for (const go of ['track,t__hall', 'one,t__near']) { await t.perform(`go(t__${go})`); }
+    expect(said(t)).toMatchObject({ to: undefined, act: 'stand', stopped: ['unknown'] });
+  });
+  // The innkeeper of a town, nobody knew where, looked for down the mine that the company stood in.
+  it('hopes for nobody in the rooms of a site that nothing says they are in', async () => {
+    const t = (await Tiny.start(barrow(`${reeve('far')} Objective tell when not told(party) toward reeve "Tell {reeve}.".`),
+    { horizon: rules })).follow('tell');
+    await t.perform('go(t__track,t__hall)');
+    expect(said(t)).toEqual({ to: undefined, price: undefined, stopped: ['unknown'] });
+  });
+  // The library told of, and a porch gone to for being as near as the dining room that is on the way to it.
+  it('hopes toward where its author says before any nearer room unseen', async () => {
+    const t = (await Tiny.start(barrow(`Place end "the end cell" is room within barrow indoors.
+      Passage three "the last door" is path between far and end.
+      ${reeve('end')} Objective tell when not told(party) toward end "Ask in {end}.".`),
+    { horizon: rules })).follow('tell');
+    await t.perform('go(t__track,t__hall)');
+    expect(said(t)).toMatchObject({ to: 't__far', hope: true });
   });
   it('says what nothing known brings, and why', async () => {
     const t = (await Tiny.start(barrow(bell('far')).replace('Passage two "the long way" is path between hall and far taking 30 minutes.',
