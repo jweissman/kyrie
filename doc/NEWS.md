@@ -537,6 +537,15 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A light that is carried is held in the free hand**, whichever way one faces.
 - **Whoever calls the company over says what they wanted** (OR-14290), and a favour wanted by an hour is answered before a night is slept
   over it (OR-14291).
+- **The page of things** (OR-14294), at /arenas/pack/: a mage's numbers, what is worn, the pack and four spell slots, moved by hand
+  through the engine's own rules.
+- **One goes a hundredth quicker a level** (OR-14301), and much quicker only by what is worn: Boots of Speed, the Greater, the Cloak of
+  Swiftness. None of it shortens a road yet (OR-14305).
+- **The kitchens** are the second wing behind the hall (OR-14143): an oven lit from a fire that is never out, and a rats' hole to stop.
+- **Whoever runs carries a staff at the trail** (OR-14304), and has feet under the robe.
+- **Ten fights on one page** (OR-14284), each with its hand; no hand has a page on which nothing can be pressed.
+- **With somebody down, whoever may know of a healer is asked first** (OR-14239); what is said to the company comes before a sound from the
+  next place (OR-14271); gold does not go down and up again for each hand hired (OR-14273).
 
 ## Next to land
 
