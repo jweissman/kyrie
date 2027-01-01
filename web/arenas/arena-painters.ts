@@ -20,6 +20,8 @@ export class ArenaPainters {
       return painter;
     } catch (e) { console.error('The arena is drawn by another painter', e); this.without(); return this.next(); }
   }
+  // Whether it has been found that there is no other to have.
+  get alone(): boolean { return this.all.length < 2; }
   private without(): void { this.all = this.all.slice(1); this.plain = this.all.length < 2; }
   // The best there is in place of the plain one, or the plain one again. Whether there was another to have.
   turned(): boolean {

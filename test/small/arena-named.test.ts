@@ -24,7 +24,8 @@ describe('an arena pointed at', () => {
   test('answers by its room from far off, and by the pillar or the shelf from near', () => {
     expect([4, 40].map(scale => Floor.said([3, 1.5], scale))).toEqual(['Library', 'Shelf. In the library']);
     expect([4, 40].map(scale => Floor.said([9, 5], scale))).toEqual(['Library', 'Pillar. In the library']);
-    expect([Floor.said([30, 5], 40), Floor.said([60, 5], 40)]).toEqual(['Room', 'nothing']);
+    // A room with no name of its own says nothing, as the dark about them all does.
+    expect([Floor.said([30, 5], 40), Floor.said([60, 5], 40)]).toEqual(['nothing', 'nothing']);
   });
   test('says nothing for a floor that is all one room, which is the arena itself', () => {
     expect(ArenaPicked.at(Floor.all.slice(0, 3), [15, 9], 40)).toBeUndefined();

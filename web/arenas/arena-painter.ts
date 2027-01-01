@@ -14,7 +14,7 @@ export interface Stood { id: string; at: Point; put: [number, number]; unit: num
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
-  unit: number; at: Point; up: number; wide: number; glow?: { ink: string; reach: number } }
+  unit: number; at: Point; up: number; wide: number }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 export interface Ring { at: Point; wide: number; through?: number }
 // All there is to draw of an arena in one frame, by plain values. points: the canvas's to one of the page's; canvas:
