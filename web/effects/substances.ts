@@ -67,4 +67,8 @@ export const substances: Readonly<Record<string, Substance>> = {
   'light of fire': { colours: [[110, 18, 6], [214, 66, 14], [250, 146, 46], [255, 230, 166]], strong: 0, hides: 0,
     rises: 0, widens: 1, sways: 0, grain: { size: 1, long: 1, ragged: 0, speed: 0 },
     light: { colour: [255, 106, 14], reach: 0, bright: 1, wavers: 0 } },
+  // The light of Magic Missile, with nothing to be seen of what gives it: nearly white, and its rim alone is violet.
+  'light of magic': { colours: [[92, 28, 190], [170, 84, 250], [232, 176, 255], [255, 252, 255]], strong: 0, hides: 0,
+    rises: 0, widens: 1, sways: 0, grain: { size: 1, long: 1, ragged: 0, speed: 0 },
+    light: { colour: [214, 186, 255], reach: 0, bright: 1, wavers: 0 } },
 };

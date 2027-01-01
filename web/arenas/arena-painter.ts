@@ -19,11 +19,14 @@ export interface Stood { id: string; at: Point; row?: number; short?: number; pu
   unit: number; tall: number; wide: number;
   body?: Body; pose?: Pose; pale?: number; burnt?: number;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
-// pale, burnt: how pale somebody is for a blow, and how much of them has burnt away to dust, from 0 to 1, for a painter
+// pale, burnt: how pale somebody is for a blow, and how much of them has gone to ash, from 0 to 1, and past 1 by fire, for a painter
 // that can have it so.
 // The nearest of a few drawings of somebody, for a painter that keeps them: by its key it is always the same one.
 export interface Pose { key: string;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
+// An arm flung out as something leaves the hand: which way, by the compass; how many seconds since; and how far it was
+// out already, from 0 to 1.
+export interface Loosing { aim: number; since: number; was: number }
 // A body in the round, for a painter that can have it drawn so: who it is, by the name its clothes go by; which way it
 // faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or through
 // being hurt by one, or down. light: whether it holds one up in its free hand (LightHeld);
@@ -33,8 +36,8 @@ export interface Pose { key: string;
 // through the crouch before a bite or a spring, and through that itself; from: which way the blow came from that it was
 // last struck by. who: which of those of one name it is, by any number, where they are not all alike (Peoples.crowd).
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; cast?: number;
-  hurt?: number; lies?: number; light?: boolean; whirls?: number; draws?: number; gathers?: number; bites?: number;
-  from?: number; who?: number; borne?: Carriage | undefined }
+  looses?: Loosing; hurt?: number; lies?: number; light?: boolean; whirls?: number; draws?: number; gathers?: number;
+  bites?: number; from?: number; who?: number; borne?: Carriage | undefined }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that
