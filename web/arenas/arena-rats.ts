@@ -155,7 +155,8 @@ export class ArenaRats {
   flown(at: Point, wide: number, harm: number): number {
     let dead = 0;
     for (const r of this.all) {
-      if (this.up(r) && ArenaRats.far(r.at, at) < wide + ArenaRats.round && this.hit(r, at, { harm, push: 0.3 })) { dead++; }
+      if (!this.up(r) || ArenaRats.far(r.at, at) > wide + ArenaRats.round) { continue; }
+      if (this.hit(r, at, { harm, push: 0.3 })) { dead++; }
     }
     this.scared(at, 2.6);
     return dead;

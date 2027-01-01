@@ -63,7 +63,10 @@ export class ArenaPlay {
   head(to: Point): void { this.walk.head(this.down ? [0, 0] : to); }
   to(place: Point): Point | undefined { return this.down ? undefined : this.walk.to(place); }
   // Turned to face a place.
-  turns([x, y]: Point): void { if (!this.down) { this.walk.facing = Math.atan2(y - this.walk.at[1], x - this.walk.at[0]); } }
+  turns([x, y]: Point): void {
+    const { walk } = this;
+    if (!this.down) { walk.facing = Math.atan2(y - walk.at[1], x - walk.at[0]); }
+  }
   // A blow before them, begun now: not a second before the first is done, and none by somebody lying down.
   strike(): void { if (!this.swing && !this.down) { this.swing = 1; } }
   on(ms: number): void {

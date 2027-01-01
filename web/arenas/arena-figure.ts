@@ -38,7 +38,8 @@ export class ArenaFigure {
   }
   // At a point of the canvas, so many of its points to a square.
   static draw(on: CanvasRenderingContext2D, [x, y]: Spot, unit: number, bearing: Bearing): void {
-    const { facing, gone, pace, swing = 0, lies = 0, look: { holds, ...own } = {} } = bearing, ink: Inks = { ...inks, ...own };
+    const { facing, gone, pace, swing = 0, lies = 0, look: { holds, ...own } = {} } = bearing;
+    const ink: Inks = { ...inks, ...own };
     const gait = ArenaGait.of(pace), ahead: Spot = [Math.cos(facing), Math.sin(facing)], going = Math.min(1, pace * 4);
     const rise = ArenaGait.rise(gone, gait) * going, [side, front] = ahead;
     // The limbs of the side turned from the eye are drawn first, darker and a little higher, so that left and right are
@@ -109,8 +110,8 @@ export class ArenaFigure {
     this.shape(on, ink.skin, () => { on.arc(...hand, 0.05, 0, 7); });
   }
   // The arm that strikes, going round before them from their right to their left, held out and low.
-  private static blow([on, [side, front], ink]: readonly [CanvasRenderingContext2D, Spot, Inks], from: Spot, swing: number,
-    holds?: 'cudgel'): void {
+  private static blow([on, [side, front], ink]: readonly [CanvasRenderingContext2D, Spot, Inks], from: Spot,
+    swing: number, holds?: 'cudgel'): void {
     const turn = Math.atan2(front, side) + 1.5 - 3 * Math.min(1, swing * 1.6), { arm } = this.long;
     const to: Spot = [Math.cos(turn), Math.sin(turn) * 0.6];
     const elbow: Spot = [from[0] + to[0] * arm, from[1] + to[1] * arm + 0.08];

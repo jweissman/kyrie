@@ -9,9 +9,9 @@ interface Held { picture: Picture; since: number; used: number }
 // them. path, tiles: of a layer of the picture, where it is kept, and the tiles there are of it.
 interface Tiled { ceiling: number; painter: ArenaPainter; wake(): void; path?: string; tiles?: readonly string[] }
 
-// An arena's picture, kept in tiles at a few sizes and told of as a lens sees them. The smallest size is held whole, so that
-// no part of the floor is ever blank; the size wanted is laid over it, tile by tile as they come, those nearest the
-// middle of the view first. Each comes in softly over the ones before it, which are taken away only when it has.
+// An arena's picture, kept in tiles at a few sizes and told of as a lens sees them. The smallest size is held whole, so
+// that no part of the floor is ever blank; the size wanted is laid over it, tile by tile as they come, those nearest
+// the middle of the view first. Each comes in softly over the ones before it, which are taken away only when it has.
 export class ArenaTiles {
   // How long a tile takes to come in, in milliseconds; how many are asked for at a time, and handed to the page's
   // painter in one frame, which is when a picture costs it.

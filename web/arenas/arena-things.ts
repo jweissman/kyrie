@@ -5,7 +5,8 @@ import type { Loose, LooseKind, Piece } from './arena-types';
 // done to it; its hit points; and its armour class, five and a little more for one that is small (the rules' tables of
 // breaking things). thick: how thick its walls are, in inches, each worth so many hit points.
 const stuffs: Readonly<Record<string, { hard: number; each: number; thick: number }>> = {
-  wood: { hard: 5, each: 10, thick: 0.5 }, clay: { hard: 1, each: 1, thick: 1 }, iron: { hard: 10, each: 30, thick: 0.25 },
+  wood: { hard: 5, each: 10, thick: 0.5 }, clay: { hard: 1, each: 1, thick: 1 },
+  iron: { hard: 10, each: 30, thick: 0.25 },
   stone: { hard: 8, each: 15, thick: 3 }, cloth: { hard: 0, each: 2, thick: 1 } };
 
 // Something loose on the floor as it is now. rounds: the circles its foot is made of, from its middle, as it is first
@@ -13,16 +14,17 @@ const stuffs: Readonly<Record<string, { hard: number; each: number; thick: numbe
 // how high off the floor it is. piece: which of its kind's broken pieces it is, for one that is no longer whole.
 export interface Thing { name: string; kind: string; piece?: number; at: [number, number]; was: [number, number];
   turn: number; before: number; up: number; high: number; rises: number; going: [number, number]; spin: number;
-  rounds: readonly Point[]; round: number; foot: Point; weight: number; hp: number; left: number; hard: number; ac: number;
-  awake: boolean; moved: boolean }
+  rounds: readonly Point[]; round: number; foot: Point; weight: number; hp: number; left: number; hard: number;
+  ac: number; awake: boolean; moved: boolean }
 
 // How a thing loose on a floor is made from its record, and broken, and where it stands.
 export class ArenaThings {
   static of({ name, kind, at, turn, foot, high, of, weight }: Loose): Thing {
-    const { hard, each, thick } = stuffs[of] ?? stuffs.wood!, across = typeof foot === 'number' ? [foot * 2, foot * 2] as const : foot;
+    const { hard, each, thick } = stuffs[of] ?? stuffs.wood!;
+    const across = typeof foot === 'number' ? [foot * 2, foot * 2] as const : foot, now = turn * Math.PI / 8;
     const hp = Math.max(1, Math.round(each * thick)), size = Math.max(...across);
-    return { ...this.made(name, kind, at), turn: turn * Math.PI / 8, before: turn * Math.PI / 8, high, ...this.rounds(across),
-      foot: across, weight, hp, left: hp, hard, ac: size > 2 ? 5 : size > 0.5 ? 6 : 7 };
+    return { ...this.made(name, kind, at), turn: now, before: now, high, ...this.rounds(across), foot: across,
+      weight, hp, left: hp, hard, ac: size > 2 ? 5 : size > 0.5 ? 6 : 7 };
   }
   private static made(name: string, kind: string, [x, y]: Point): Pick<Thing, 'name' | 'kind' | 'at' | 'was' | 'up' | 'rises'
     | 'going' | 'spin' | 'awake' | 'moved'> {
@@ -30,7 +32,8 @@ export class ArenaThings {
   }
   // A foot as a row of circles along its longer side.
   private static rounds([wide, deep]: Point): { rounds: Point[]; round: number } {
-    const round = Math.min(wide, deep) / 2, long = Math.max(wide, deep) / 2 - round, many = Math.max(1, Math.ceil(long / round) + 1);
+    const round = Math.min(wide, deep) / 2, long = Math.max(wide, deep) / 2 - round;
+    const many = Math.max(1, Math.ceil(long / round) + 1);
     return { round, rounds: many === 1 || long < 0.05 ? [[0, 0]] : Array.from({ length: many }, (_, i) => {
       const along = -long + 2 * long * i / (many - 1);
       return wide > deep ? [along, 0] as const : [0, along] as const;
@@ -39,8 +42,8 @@ export class ArenaThings {
   // The pieces a thing comes to, where it stood and going as it went.
   static pieces(of: Thing, pieces: readonly Piece[]): Thing[] {
     return pieces.map(({ lies, high, weight }, i) => ({ ...this.made(`${of.name}/${i}`, of.kind, of.at), piece: i,
-      turn: of.turn, before: of.turn, high, rounds: [[0, 0]], round: Math.max(0.05, Math.min(...lies) / 2), foot: lies, weight,
-      hp: 0, left: 0, hard: 0, ac: 5, awake: true, going: [of.going[0], of.going[1]], moved: true }));
+      turn: of.turn, before: of.turn, high, rounds: [[0, 0]], round: Math.max(0.05, Math.min(...lies) / 2),
+      foot: lies, weight, hp: 0, left: 0, hard: 0, ac: 5, awake: true, going: [of.going[0], of.going[1]], moved: true }));
   }
   // Where its circles are now.
   static feet({ at: [x, y], turn, rounds }: Thing): Point[] {
