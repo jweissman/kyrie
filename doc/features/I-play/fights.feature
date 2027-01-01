@@ -1573,6 +1573,17 @@ Feature: Fights that cost
     Status: open (29 Dec), raised (30 Dec)
     When: M22-gamma, Game
 
+  @OR-14300 @P2 @direction
+  Scenario: A company of four goes down a made dungeon, and its virtues are seen in how it fights
+    Wanted: Some ten rooms, one below another, with no town to go back to. Four companions, each bearing one virtue or two,
+      fight by their own leanings, and the player gives few orders. The same descent can be gone down again from the same
+      seed with one virtue changed, and the page tells what was done otherwise: who stood between, who mended and when, who
+      struck first and at whom, and how deep each company came | the owner, 1 January
+      (asks/2027-01-01-a-party-goes-down.md; DR-711)
+    How: the forms in scripts/balance/virtues.json and the leanings of OR-13630; the fight that goes on by itself (OR-14114)
+    Status: open (1 Jan)
+    When: M22-gamma, Game
+
   @OR-11942 @P3 @direction
   Scenario: Two virtues of one colour win by different means
     Wanted: Courage, ardour, decisiveness and audacity are each plainly red and none another's copy: they differ in what they
