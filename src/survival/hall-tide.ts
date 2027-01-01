@@ -17,7 +17,7 @@ export class HallTide {
   // How much quicker all of them go than the first did, for each ten seconds gone by; how much more for each ten past
   // the kind first minute; and the most of it, which is a little more than whoever plays gains by the sixteenth level
   // (DR-729). And of how many rats one is quicker than the rest from then on, and by how much.
-  private static readonly haste = { by: 0.03, later: 0.02, most: 1.45 } as const;
+  private static readonly haste = { by: 0.03, later: 0.035, most: 1.5 } as const;
   private static readonly few = { one: 5, by: 1.15 } as const;
   // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
   // seconds; and the most they are.
