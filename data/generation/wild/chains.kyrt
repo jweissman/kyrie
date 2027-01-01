@@ -224,7 +224,7 @@
   Entity {e}_told: fact "{name} holds a girl's heifer in the pinfold on {heath}.".
   Initially Assert leadsTo({e}_told, {pinfold}).
   Initially Assert bringsUp({priest}, {e}_told).
-  Rule {e}_said when bringingUp(?who, {e}_told) says "'I had a girl in here before it was light, praying for a heifer,' says {?who}. '{name} has it penned on {heath} until the fine is paid. She went straight back out to sit with it.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
+  Rule {e}_said when bringingUp(?who, {e}_told) says "'I had a girl in here at first light, praying for a heifer,' says {?who}. '{name} has it penned on {heath} for the fine. She went straight back out to sit with it.'" teaches {e}_told { Assert toldBy(party, ?who, {e}_told). Retract bringingUp(?who, {e}_told). }
   Rule {e}_again when remindingOf(?who, {e}_told) says "'The girl is still at the pinfold,' says {?who}. 'I told you about her heifer, and you had to go. {name} has not let it out. She has not gone home.'" { Retract remindingOf(?who, {e}_told). }
   Objective {e}_go when knows(party, {e}_told) and not acquainted({e}, party) toward {pinfold} "See {name} about the girl's heifer.".
 --- pinder_story lock

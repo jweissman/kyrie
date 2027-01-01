@@ -3250,6 +3250,7 @@
     "test/gatehouse.test.ts": 7000,
     "test/kings-letter.test.ts": 9000,
     "test/arena-birds.test.ts": 1200,
-    "test/hall-slots.test.ts": 1100
+    "test/hall-slots.test.ts": 1100,
+    "test/one-voice.test.ts": 2300
   }
 }

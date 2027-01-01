@@ -200,9 +200,11 @@ export class ModuleNamespace {
       id => bound.includes(id) ? id : this.entities[id] ?? id);
   }
   // A rule of the shared rules modules is the world's, not the installation's: it keeps its id and is joined once.
-  private rule(r: WorldRule): WorldRule {
+  // One of its own says whose it is (InstalledBy), as an aim does.
+  private rule(r: WorldRule): WorldRule & Declared {
+    const shared = this.rules.rules?.some(s => s.id === r.id);
     return CheckedActions.derived({ ...r,
-      id: this.rules.rules?.some(s => s.id === r.id) ? r.id : `${this.bindings.id}__${r.id}`,
+      ...shared ? {} : { id: `${this.bindings.id}__${r.id}`, installation: this.bindings.id },
       when: this.predicate(r.when), effects: r.effects.map(c => this.change(c)),
       ...(r.place ? { place: this.entities[r.place] ?? r.place } : {}), ...this.words(r),
       ...(r.by ? { by: this.entities[r.by] ?? r.by } : {}),
