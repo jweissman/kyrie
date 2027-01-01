@@ -12,8 +12,8 @@ export interface Worn { parts: readonly string[]; hides?: readonly string[]; ink
 // Plain clothing is cut otherwise for each calling (Callings), and so has no entry of its own.
 export class Wardrobe {
   static robe(cloth: DyeName, trim: DyeName): Worn {
-    return { parts: ['robe', 'belt'], hides: ['trunk', 'legs', 'shafts'], skirt: true,
-      inks: { cloth: Dyes.vat(cloth), trim: Dyes.vat(trim) } };
+    return { parts: ['robe', 'hose', 'belt'], hides: ['trunk', 'legs'], skirt: true,
+      inks: { cloth: Dyes.vat(cloth), trim: Dyes.vat(trim), hose: Dyes.vat(cloth) } };
   }
   static tunic(cloth: DyeName, trim: DyeName, hose: DyeName): Worn {
     return { parts: ['tunic', 'hose', 'belt'], hides: ['trunk', 'legs'],

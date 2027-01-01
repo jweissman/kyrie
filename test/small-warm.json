@@ -575,6 +575,7 @@
     "test/small/fight-won-own-words.test.ts": 1,
     "test/small/fight-words.test.ts": 389,
     "test/small/figments.test.ts": 133,
+    "test/small/figure-carried.test.ts": 120,
     "test/small/figure-mesh.test.ts": 66,
     "test/small/files-handed-over.test.ts": 11,
     "test/small/find-in-a-box.test.ts": 343,
