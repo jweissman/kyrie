@@ -11,7 +11,10 @@ export interface Tile { key: string; picture: Picture; at: Box; part: number }
 // many of its points there are to a square; and their own drawing, for any canvas. tall, wide: how high they stand, and
 // how far to either side, in squares.
 export interface Stood { id: string; at: Point; put: [number, number]; unit: number; tall: number; wide: number;
-  body?: Body;
+  body?: Body; pose?: Pose;
+  draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
+// The nearest of a few drawings of somebody, for a painter that keeps them: by its key it is always the same one.
+export interface Pose { key: string;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
 // A body in the round, for a painter that can have it drawn so: who it is, by the name its clothes go by; which way it
 // faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or through
@@ -21,10 +24,10 @@ export interface Body { of: string; facing: number; gone: number; pace: number; 
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that
-// can have that: its picture is then not drawn.
+// can have that: its picture is then not drawn. glows: it is seen by its own light, and no darker where the place is.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
   unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number };
-  mark?: Effect }
+  mark?: Effect; glows?: true }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 export interface Ring { at: Point; wide: number; through?: number; part?: number }

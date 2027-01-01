@@ -99,6 +99,8 @@ export class HallRats {
   static down({ dead }: Rat): number {
     return dead === undefined ? 0 : Math.min(1, (dead + 16) / this.takes.falling);
   }
+  // For how long one has been falling that is so far down.
+  static falling(down: number): number { return down * this.takes.falling - 16; }
   static runs({ stood }: Rat): boolean { return stood < this.takes.standing; }
   on(ms: number, you?: Point): void {
     for (const [n, rat] of this.all) {
