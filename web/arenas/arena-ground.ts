@@ -15,19 +15,24 @@ export class ArenaGround {
   private readonly tall: number;
   private readonly fine: number;
   private readonly step: Uint8Array;
+  // The squares that have anything in them that stops a body: most have not, and need be looked at no closer.
+  private readonly some: Uint8Array;
   private readonly reach: Reach;
   private readonly across: number;
   // What else stands on the floor for now: where it puts a body that would be at a place (ArenaLoose).
   else?: (at: [number, number], wide: number) => [number, number];
-  constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine' | 'step'>) {
+  constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] }) {
     const by = fine / ArenaGround.coarse, coarse = new Uint8Array(wide * tall * ArenaGround.coarse ** 2);
     [this.wide, this.tall, this.fine] = [wide * fine, tall * fine, fine];
     this.step = Runs.laid(step, this.wide * this.tall);
     this.across = wide * ArenaGround.coarse;
+    this.some = new Uint8Array(wide * tall);
     for (let y = 0; y < this.tall; y++) {
       const row = Math.floor(y / by) * this.across;
       for (let x = 0; x < this.wide; x++) {
-        if (this.step[y * this.wide + x]) { coarse[row + Math.floor(x / by)] = 1; }
+        if (!this.step[y * this.wide + x]) { continue; }
+        coarse[row + Math.floor(x / by)] = 1;
+        this.some[Math.floor(y / fine) * wide + Math.floor(x / fine)] = 1;
       }
     }
     this.reach = new Reach({ wide: this.across, tall: tall * ArenaGround.coarse, fine: ArenaGround.coarse,
@@ -54,8 +59,19 @@ export class ArenaGround {
     }
     return [at[0] / fine, at[1] / fine];
   }
+  // Whether there is nothing at all in any square that it is in.
+  private free([x, y]: Point, round: number): boolean {
+    const { fine, some, wide, tall } = this, across = wide / fine;
+    if (x - round < 0 || y - round < 0 || x + round + 1 >= wide || y + round + 1 >= tall) { return false; }
+    const last = Math.floor((x + round + 1) / fine), lowest = Math.floor((y + round + 1) / fine);
+    for (let j = Math.floor((y - round) / fine); j <= lowest; j++) {
+      for (let i = Math.floor((x - round) / fine); i <= last; i++) { if (some[j * across + i]) { return false; } }
+    }
+    return true;
+  }
   // Put out of the point that lies deepest in it, if any does.
   private put([x, y]: Point, round: number): [number, number] | undefined {
+    if (this.free([x, y], round)) { return undefined; }
     let deep = 1e-3, to: [number, number] | undefined;
     for (let j = Math.floor(y - round); j <= y + round; j++) {
       for (let i = Math.floor(x - round); i <= x + round; i++) {

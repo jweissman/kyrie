@@ -4,9 +4,15 @@ import type { CombatEvent, Fighter } from '../model';
 export type Place = readonly [x: number, y: number];
 // The floor as it is walked on, told by whoever has it: where a body so wide stands that would be at a place, put out
 // of whatever stops it; whether a thing that flies could go straight from one place to another; and how many squares
-// there are across and down, where a way is to be found about it.
+// there are across and down, where a way is to be found about it. parts: what HallWays has found of it, which is
+// long to find in a great hall, kept for the next run there.
 export interface Ground { stood(at: Place, round: number): Place; clear(from: Place, to: Place): boolean;
-  readonly size?: Place }
+  readonly size?: Place; parts?: Parts }
+// Which parts of a floor can be stood on, and which can be gone to from each (HallWays).
+export interface Parts { fits: Uint8Array; out: Int32Array }
+// What a run needs to be told of a hall besides its ground: where whoever plays begins; its doors; and whether all who
+// come after the first come in by those, or else anywhere out of sight.
+export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // Somebody in the hall: what the rules know of them; where they stand, and how wide they are, from their middle; and
 // how far they go in a second. lane: how far to a side of the common way it keeps, across and down, so that many do not
 // go in file. wards: how many blows yet do nothing to it. reach:

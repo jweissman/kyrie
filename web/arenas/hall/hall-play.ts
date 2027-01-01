@@ -2,12 +2,12 @@ import type { Point } from 'kyr-cartographer';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { CardId, Happening, Receipt } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
-import { ArenaGround } from '../arena-ground';
+import type { ArenaGround } from '../arena-ground';
 import { HallBolts, type End } from './hall-bolts';
 import type { Asked, Hand } from './hall-hands';
 import { HallHurts } from './hall-hurts';
 import { HallRats } from './hall-rats';
-import { HallRoom } from './hall-room';
+import { HallRoom, type Room } from './hall-room';
 import type { HallRules, Heard } from './hall-rules';
 import { HallSparks } from './hall-sparks';
 import { HandWalk } from './hand-walk';
@@ -21,7 +21,7 @@ export class HallPlay {
   readonly sparks = new HallSparks();
   readonly hurts = new HallHurts();
   readonly bolts = new HallBolts(this.where.bind(this));
-  readonly ground = new ArenaGround(HallRoom.arena());
+  readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
   done = { met: 0, fell: 0 };
   // What whoever plays has done by hand since the page was opened, so that they need not be told how any more: how far
@@ -43,12 +43,15 @@ export class HallPlay {
   // How long the arm is going up, is held out, and is let down.
   private static readonly arm = { up: 50, out: 170, down: 160 } as const;
   private rested = Infinity;
-  constructor(private readonly rules: HallRules) { this.walk = new HandWalk(this.ground, HallRoom.start); }
+  constructor(private readonly rules: HallRules, readonly room: Room = HallRoom.room()) {
+    this.ground = HallRoom.ground(room);
+    this.walk = new HandWalk(this.ground, room.start);
+  }
   // Another run, by its key.
   opens(key: string): void {
     this.rules.opens(key);
     for (const those of [this.rats, this.sparks, this.bolts]) { those.clear(); }
-    this.walk = new HandWalk(this.ground, HallRoom.start);
+    this.walk = new HandWalk(this.ground, this.room.start);
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
     this.sees = [0, 0];

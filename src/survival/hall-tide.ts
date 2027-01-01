@@ -1,9 +1,10 @@
 import { HallClock } from './hall-clock';
 import type { HallDraws } from './hall-draws';
-import type { Ground, Place } from './hall-types';
+import { HallSpace } from './hall-space';
+import type { Ground, Hall, Place } from './hall-types';
 
 // How they come (OR-14055): a few at first, and a few more in each ten seconds than in the last, one by one, from just
-// out of sight of whoever plays.
+// out of sight of whoever plays, or by the doors of a hall that has its own.
 export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
@@ -13,10 +14,13 @@ export class HallTide {
   // How far out of sight one comes in, in squares; and how many places are tried for it.
   private static readonly past = 1.5;
   private static readonly tries = 24;
+  // How many doors there are to choose from, the nearest of those out of sight; and how far off one is left behind, in
+  // squares, and comes in again by one of them.
+  private static readonly near = 3;
+  private static readonly behind = 60;
   private owed = 0;
   private born = 0;
-  constructor(private readonly draws: HallDraws, private readonly ground: Ground, private readonly doors:
-    readonly Place[]) {}
+  constructor(private readonly draws: HallDraws, private readonly ground: Ground, private readonly hall: Hall) {}
   // How many come in by a tick, where there are so many already.
   many(tick: number, here: number): number {
     if (!tick) { return HallTide.first; }
@@ -27,8 +31,27 @@ export class HallTide {
     return many;
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
-  place([x, y]: Place, [wide, tall]: Place, round: number): { n: number; at: Place } {
-    const n = this.born++, { draws, ground: { size = [0, 0] }, ground } = this;
+  place(from: Place, sees: Place, round: number): { n: number; at: Place } {
+    const n = this.born++, { hall: { doors, indoors } } = this;
+    if (indoors && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
+    return { n, at: this.beyond(from, sees, { n, round }) ?? doors[n % doors.length]! };
+  }
+  private door(from: Place, [wide, tall]: Place, n: number): Place {
+    const { near, past } = HallTide, { hall: { doors }, draws } = this;
+    const out = doors.filter(([x, y]) => Math.abs(x - from[0]) > wide + past || Math.abs(y - from[1]) > tall + past);
+    const some = (out.length ? out : [...doors])
+      .sort((a, b) => HallSpace.far(a, from) - HallSpace.far(b, from)).slice(0, near);
+    return some[Math.floor(draws.of('door', n) * some.length)]!;
+  }
+  // Those who have been left far behind come in again nearer by, where a hall has doors to come in by.
+  strays(tick: number, foes: readonly { at: Place }[], from: Place, sees: Place): void {
+    if (!this.hall.indoors || tick % HallClock.ticks) { return; }
+    for (const [i, foe] of foes.entries()) {
+      if (HallSpace.far(foe.at, from) > HallTide.behind) { foe.at = this.door(from, sees, tick + i); }
+    }
+  }
+  private beyond([x, y]: Place, [wide, tall]: Place, { n, round }: { n: number; round: number }): Place | undefined {
+    const { draws, ground: { size = [0, 0] }, ground } = this;
     const [w, h] = [wide + HallTide.past, tall + HallTide.past];
     for (let i = 0; i < HallTide.tries; i++) {
       // Round the edge of what is seen, each part of it as likely as another.
@@ -36,8 +59,8 @@ export class HallTide {
       const at: Place = along < 2 * w ? [x - w + along, y + side * h] : [x + side * w, y - h + along - 2 * w];
       const stood = ground.stood(at, round);
       if (at[0] > 1 && at[1] > 1 && at[0] < size[0] - 1 && at[1] < size[1] - 1
-        && Math.hypot(stood[0] - at[0], stood[1] - at[1]) < 0.01) { return { n, at }; }
+        && Math.hypot(stood[0] - at[0], stood[1] - at[1]) < 0.01) { return at; }
     }
-    return { n, at: this.doors[n % this.doors.length]! };
+    return undefined;
   }
 }

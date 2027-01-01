@@ -2,8 +2,7 @@
 import { Kyrie } from '../../../src/Kyrie';
 import { HallRun } from '../../../src/survival/hall-run';
 import { WorkerAbilities } from '../../engine/worker-abilities';
-import { ArenaGround } from '../arena-ground';
-import { HallRoom } from './hall-room';
+import { HallRoom, type Floor } from './hall-room';
 import type { Said, Told } from './hall-told';
 
 // The rules of the hall, in a worker of their own (OR-14202): told where whoever plays has been, it says what came of
@@ -11,13 +10,15 @@ import type { Said, Told } from './hall-told';
 class HallWorker {
   private static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   private static run?: HallRun;
+  // The hall, and its ground, kept for the next run there.
+  private static floor: Floor = HallRoom.room();
+  private static ground = HallRoom.ground(HallWorker.floor);
   private static say(said: Said, over: Transferable[] = []): void { this.scope.postMessage(said, over); }
   private static opened(key: string): HallRun {
-    const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
-    return new HallRun(key, ground, HallRoom);
+    return new HallRun(key, this.ground, this.floor);
   }
   static hear(this: void, { data }: MessageEvent<Told>): void {
-    if ('key' in data) { HallWorker.open(data.key); return; }
+    if ('key' in data) { HallWorker.open(data.key, data.floor); return; }
     const { run } = HallWorker;
     if (!run) { return; }
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run);
@@ -27,8 +28,9 @@ class HallWorker {
     return Float32Array.from(foes.flatMap(({ fighter: { id }, at: [x, y] }) => [Number(id.slice(4)), x, y]));
   }
   // Another is begun first for a few seconds and thrown away, so that the first bolt of this one is not the slowest.
-  private static open(key: string): void {
-    const { start } = HallRoom;
+  private static open(key: string, floor?: Floor): void {
+    if (floor) { [this.floor, this.ground] = [floor, HallRoom.ground(floor)]; }
+    const { start } = this.floor;
     if (!this.run) {
       const first = this.opened('first');
       for (let i = 0; i < 120; i++) { first.on(start, i === 60 ? { strikes: true, signs: [start[0], 0] } : {}); }

@@ -6,9 +6,11 @@ import type { ArenaPainter } from '../arena-painter';
 import { ArenaPainters } from '../arena-painters';
 import { ArenaPlain } from '../arena-plain';
 import { ArenaRests } from '../arena-rests';
+import { ArenaSpared } from '../arena-spared';
+import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
 import { HallPlay } from './hall-play';
-import { HallRoom } from './hall-room';
+import type { Room } from './hall-room';
 import { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
 import { HallWords } from './hall-words';
@@ -27,18 +29,28 @@ export class HallPage {
   private readonly frames: ArenaFrames;
   private readonly words: HallWords;
   private readonly rests = new ArenaRests();
+  private readonly spared = new ArenaSpared();
   private last = 0;
   // How many points of the page there are to a square, as it is, and as it is going to be.
   private nearer = 0;
   // How many squares are seen across the page at first, and how long it takes to be brought nearer, in milliseconds.
   private static readonly across = 28;
   private static readonly slow = 60;
+  // The most squares that are seen across it, however great the hall is.
+  private static readonly widest = 64;
+  private readonly rules: HallRules;
+  // The floor as each painter has it, by its name: a picture handed to one is no use to another.
+  private readonly floors = new Map<string, HallFloor>();
+  private readonly small = matchMedia('(pointer: coarse)').matches;
+  // Whether another painter is being made ready.
+  private turning = false;
   // others: whoever else can draw it, asked for by X; it begins with the plain painter, always (ArenaPainters).
-  constructor(readonly box: HTMLElement, private readonly rules: HallRules,
-    others: readonly (() => ArenaPainter)[] = []) {
+  constructor(readonly box: HTMLElement, { rules, room, others = [] }: { rules: HallRules; room: Room;
+    others?: readonly (() => ArenaPainter)[] }) {
+    this.rules = rules;
     this.page = new ArenaCanvas(box, this.sized.bind(this));
     this.frames = new ArenaFrames(box);
-    this.play = new HallPlay(rules);
+    this.play = new HallPlay(rules, room);
     this.scene = new HallScene(this.play, this.lens);
     this.painters = new ArenaPainters([...others, HallPage.plain], this.taken.bind(this));
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
@@ -52,12 +64,25 @@ export class HallPage {
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private taken({ canvas }: ArenaPainter): void { this.box.prepend(canvas); }
   private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
+  private floor(by: ArenaPainter): HallFloor {
+    const { floors, play: { room: { arena, indoors } }, lens, small } = this;
+    const had = floors.get(by.name) ?? HallTiles.of(indoors && arena, lens, by, small);
+    floors.set(by.name, had);
+    return had;
+  }
   // Every effect on, or off again, once it can be drawn at all, the rest of it coming in as it is made; the play goes
   // on meanwhile.
   private async turned(): Promise<void> {
-    await this.painters.ready({ arena: this.scene.arena, canvas: this.page.dots }, HallPage.waits,
-      () => false);
-    this.painters.turned();
+    const { painters, page, play: { room: { arena } } } = this;
+    if (this.turning) { return; }
+    this.turning = true;
+    try {
+      await painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false);
+      const by = painters.other();
+      if (by) { await this.floor(by).ready?.(); }
+      painters.turned(by);
+      this.spared.again();
+    } finally { this.turning = false; }
   }
   private square(view: Point): Point { return this.lens.square(view); }
   private stands(): Point { return this.play.walk.at; }
@@ -76,8 +101,8 @@ export class HallPage {
     lens.scale = this.nearer;
   }
   private zoomed(times: number): void {
-    const [wide, tall] = this.page.size, [across, down] = HallRoom.size,
-      least = Math.max(wide / across, tall / down), most = Math.min(wide, tall) / 6;
+    const [wide, tall] = this.page.size, { room: { wide: across, tall: down } } = this.play,
+      least = Math.max(wide / Math.min(across, HallPage.widest), tall / down), most = Math.min(wide, tall) / 6;
     this.nearer = this.lens.whole(Math.max(least, Math.min(most, this.nearer * times)));
   }
   private drawn(now: number): void {
@@ -85,12 +110,14 @@ export class HallPage {
     if (this.rests.due(now, performance.now() - now)) { return; }
     const gap = this.last && now - this.last, ms = Math.min(50, gap || 16);
     this.last = now;
+    this.spared.drawn(gap, this.painters.now.spares ?? 0);
     this.play.on(ms, this.hands.read(now));
     this.looks(ms);
     const { page: { size, points, dots } } = this;
+    this.scene.floor = this.floor(this.painters.now);
     this.painters.paint(this.scene.frame({ size, points, canvas: dots, seconds: now / 1000,
-      still: this.still }));
-    this.frames.drawn(now, gap, () => `${dots.join(' by ')} points, ${this.painters.now.name}`);
+      still: this.still, spared: this.spared.gone }));
+    this.frames.drawn(now, gap, () => `${dots.join(' by ')} points, ${this.painters.now.name}`, this.painters.now);
     this.says();
     this.rests.done(performance.now() - now, true);
   }

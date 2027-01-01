@@ -2154,3 +2154,17 @@ Feature: Fights that cost
     Sources: OR-14057 (the lead, 1 January; DR-234): "Rats in the hall" stands among the arenas' names, and is a page of its own. Escape and
       its Back lead to the arena it was left from, and Back there to the title
     Status: closed (1 Jan, hall-door-1231): ArenaPage's places. Each coming in is another run, by a key of its own
+
+  @OR-14058 @P1
+  Scenario: A run is played in the hall of the tree, and rats come by its gates and its stairs
+    Spec: test/hall-floor.test.ts
+    In: an arena played in as a hall
+    Test: has all who come after the first five come in by a door that is not in view
+    Sources: OR-14058 (the lead, 1 January): the floor as it was painted in place of plain squares; its pillars, its tree and its water in the
+      way of mage and rats alike, and a bolt goes over water; the keys as quick as they were
+    Calls: each can be taken back. The first five are in the hall already, out of sight, or nothing would come for ten seconds. A rat left sixty
+      squares behind comes in again by a gate nearer by. What is loose in the hall is left out, as the rules know of none of it
+    Status: closed (1 Jan, hall-tree-1231): HallRoom.told makes any arena a hall to play in, and HallTiles draws it. Of a thousand
+      runs to a hand (scripts/survival/hall-runs.ts), whoever keeps a distance lasts 194 s in the middle of them (137 to 266 for the middle
+      half), one who goes in a circle 112 s, and one who stands 68 s; none is down before 20 s. With a hundred rats, from a key to the
+      screen is 19 ms in the middle and 30 at nine in ten with the effects off, and 20 and 29 with them on

@@ -6,7 +6,7 @@ import { HallNames } from './hall-names';
 import { HallRules } from './hall-rules';
 import { HallSparks } from './hall-sparks';
 import { HallTide } from './hall-tide';
-import type { CardId, Ground, Hand, Happening, Place, Receipt, Standing } from './hall-types';
+import type { CardId, Ground, Hall, Hand, Happening, Place, Receipt, Standing } from './hall-types';
 
 // A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
 // from each that falls, a level for enough of them and a choice of three cards at it, and the end when whoever plays is
@@ -26,11 +26,11 @@ export class HallRun {
   private readonly tide: HallTide;
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
-  constructor(key: string, ground: Ground, { start, doors }: { start: Place; doors: readonly Place[] }) {
-    const you = HallCast.you(start), { slot, signature } = HallCast.spells();
+  constructor(key: string, ground: Ground, hall: Hall) {
+    const you = HallCast.you(hall.start), { slot, signature } = HallCast.spells();
     this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature });
     this.draws = new HallDraws(key);
-    this.tide = new HallTide(this.draws, ground, doors);
+    this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.kit = { slot, signature, you, sparks: this.sparks };
   }
@@ -54,6 +54,7 @@ export class HallRun {
       const { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
       fight.enters(HallCast.foe(born, door));
     }
+    tide.strays(fight.tick, fight.foes, at, this.sees);
     for (const said of fight.on(at, hand)) { this.receipts.push(said); }
     for (const r of [...this.receipts]) {
       if (r.kind === 'falls' && r.who !== HallNames.you) { this.fell++; this.sparks.leaves(r.at); }
