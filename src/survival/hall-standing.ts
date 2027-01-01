@@ -25,9 +25,11 @@ export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
 // (Body.to), and does the rest by itself. strikes: a blow that has met somebody, for the rules to settle,
 // and whether it did harm. casts: the same of a spell of theirs, by its name in the rules; stops: where such a spell
-// dies on its way, if anything stops it; hangs: where a stone or an arrow of somebody's does. sees: how far
-// whoever plays sees, across and down.
+// dies on its way, if anything stops it; hangs: where a stone or an arrow of somebody's does. sees: how far whoever
+// plays sees, across and down. soon: where they will be in so many seconds if they go on as they do, for whoever looks
+// ahead; which nobody does in the kind first minute (HallGoing).
 export interface Nerves { ground: Ground; player: Body; say(what: Happening): void;
   strikes(by: Body, on: Body): boolean; casts(by: Body, ability: string): boolean;
-  stops(spell: Passing): Place | undefined; hangs(by: Body, from: Place, to: Place): Place | undefined; sees(): Place }
+  stops(spell: Passing): Place | undefined; hangs(by: Body, from: Place, to: Place): Place | undefined; sees(): Place;
+  soon(seconds: number): Place }
 export interface Mind { on(all: readonly Body[], tick: number): void }

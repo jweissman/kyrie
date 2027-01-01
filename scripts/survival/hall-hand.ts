@@ -6,12 +6,13 @@ import { HallSpace } from '../../src/survival/hall-space';
 import { HallThings } from '../../src/survival/hall-things';
 import type { Ground, Hand, Offered, Place, SpellId } from '../../src/survival/hall-types';
 import { HallWeb } from '../../src/survival/hall-web';
+import { HallWeaver } from './hall-weaver';
 
-export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds';
+export type Plays = 'stands' | 'shuns' | 'circles' | 'keeps' | 'minds' | 'weaves';
 // A simple hand that plays a run with no page (OR-14055): one that stands where it began, one that runs in a circle
-// whatever comes, one that keeps its distance and goes for what has fallen when it safely can, and one that shuns
-// them and goes for nothing. None is clever: it looks five times in a second, and lets its
-// signature go when many are near.
+// whatever comes, one that weaves through them on that same round, one that keeps its distance and goes for what has
+// fallen when it safely can, and one that shuns them and goes for nothing. None is clever: it looks five times in a
+// second, and lets its signature go when many are near.
 export class HallHand {
   private static readonly looks = HallClock.ticks / 5;
   private static readonly ways = 16;
@@ -25,18 +26,20 @@ export class HallHand {
   // The spells that it does not take, to learn what one is worth without them.
   leaves: readonly SpellId[] = [];
   private at: Place;
+  private readonly weaver: HallWeaver;
   private aim = 0;
   private rests = 0;
   // How much wider than a rat each is of those who are near, which one keeps off by as much more.
   private wide: readonly number[] = [];
   constructor(private readonly plays: Plays, private readonly run: HallRun, private readonly ground: Ground,
-    private readonly start: Place) { this.at = start; }
+    private readonly start: Place) { this.at = start; this.weaver = new HallWeaver(ground, start); }
   // Where it has come to by the next tick, and what it does there. chooses: a number from 0 to 1, for a spell.
   next(chooses: () => number): { at: Place; hand: Hand } {
     const { run, run: { fight: { tick, player }, standing: { pace } } } = this;
     if (run.offers) { return { at: this.at, hand: { takes: this.takes(run.offers, chooses()) } }; }
     if (this.plays !== 'stands') {
       if (this.plays === 'circles') { this.round(tick, pace); }
+      else if (this.plays === 'weaves') { if (tick % 3 === 0) { this.aim = this.weaver.aims(run.fight, this.at, pace); } }
       else if (tick % HallHand.looks === 0) { this.aim = this.away(); }
       const by = pace / HallClock.ticks;
       this.at = this.ground.stood([this.at[0] + Math.cos(this.aim) * by, this.at[1] + Math.sin(this.aim) * by],
