@@ -420,6 +420,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   edge (the owner, of the great hall's sunburst).
 - **The survival game begins bare:** the arena as it stood on main this evening is the measure of how soon a key moves the figure, and an
   effect is let in only where nobody can feel it (OR-14205). A chapel behind the throne is asked for (OR-14204).
+- **The survival game's fight stands with no page** (OR-14202): a mage's missile goes off by itself once a second, by the game's own rules, and
+  the same key and the same hand make the same fight. Each spell has its range (378 of them), which play had never read.
+- **Ruled on tonight:** the mouse alone is enough, and a stair is walked and not pressed (DR-703); what an aim does next is to be found by one
+  search (DR-704); one net of light is baked for water, leaves and heat (DR-705); the whole hall is to be drawn in half a frame (OR-14214).
 
 ## Next to land
 
