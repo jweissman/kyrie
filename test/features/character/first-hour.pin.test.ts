@@ -1,5 +1,5 @@
 import { describe, expect, it, spyOn } from 'bun:test';
-import { FirstHour } from '../../support/first-hour';
+import { FirstHour, type Moves } from '../../support/first-hour';
 import { PlaySession } from '../../../src/session/play-session';
 
 // Feature pins: see test/features/choice/consequence.pin.test.ts. Character › Each calling's first hour (the owner, 28
@@ -26,10 +26,10 @@ import { PlaySession } from '../../../src/session/play-session';
 // The ranger is allowed two since 25 December (DR-424): a fight that should be won now leads, so a life at the first
 // level fights more of them, and of fourteen led lives five fell in forty moves where about two had (s0 and s4 of these
 // four), each in one fight reckoned at 96 in a hundred or better, or in the band that came at its noise (OR-11339).
-const made = (calling: string, moves: number, failing = false, seed?: string) =>
+const made = (calling: string, moves: Moves, failing = false, seed?: string) =>
   FirstHour.walk(calling, moves, failing, seed);
 const countries = ['s0', 's1', 's4', 's7'], falls = 1, rangersFall = 2;
-const walked = async (calling: string, moves: number, failing = false) => {
+const walked = async (calling: string, moves: Moves, failing = false) => {
   const lives: [string, Awaited<ReturnType<typeof made>>][] = [];
   for (const seed of countries) { lives.push([seed, await made(calling, moves, failing, seed)]); }
   return lives;
@@ -64,15 +64,17 @@ describe('Character › Each calling\'s first hour', () => {
   // Eighty moves in four countries, his own aim kept to: since an aim that waits leads on to the rest of its own site
   // (OR-11621), he fights his way through the first level of it and goes down to the second. On s0 the burned men at
   // the back-stone could fell one of the three who stand before them, and he is led off to other work (OR-11676); it
-  // had been held to the king's grave there, by a reckoning that a candle turned (OR-11623). How he fights is held in
-  // the fragment beside this one.
+  // had been held to the king's grave there, by a reckoning that a candle turned (OR-11623). Each life is walked
+  // until he stands on his second level, or its eighty moves are done, for the moves after it are the slowest
+  // (OR-14283): that he stands is read there, and not of what befalls him further down. How he fights is held in the
+  // fragment beside this one.
   it('as a warrior: by his own aim to the second level under the stones, in three countries of four', async () => {
-    const lives = await walked('warrior', 80, true);
+    const levels = (places: readonly string[]) =>
+      new Set(places.flatMap(p => /_ud_([a-z]+)_/.exec(p)?.[1] ?? [])).size;
+    const lives = await walked('warrior', { most: 80, until: places => levels(places) >= 2 }, true);
     for (const [, h] of lives) { begun(h); }
-    const levels = (h: Awaited<ReturnType<typeof made>>) =>
-      new Set([...h.places].flatMap(p => /_ud_([a-z]+)_/.exec(p)?.[1] ?? [])).size;
-    const gone = lives.map(([seed, h]) => `${seed}: ${levels(h)}`);
-    expect(lives.filter(([, h]) => levels(h) >= 2).length, gone.join(', ')).toBeGreaterThanOrEqual(3);
+    const gone = lives.map(([seed, h]) => `${seed}: ${levels(h.places)} in ${h.places.length}`);
+    expect(lives.filter(([, h]) => levels(h.places) >= 2).length, gone.join(', ')).toBeGreaterThanOrEqual(3);
   }, 300000);
   it('as a mage: down under the stones, with Light to see by', async () => {
     const h = await made('mage', 34);

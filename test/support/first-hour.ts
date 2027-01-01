@@ -33,6 +33,7 @@ export interface Hour {
   // Their power points of their most after every move (a mystic's: none for a calling without them).
   points: [number, number][];
 }
+export type Moves = number | { most: number; until?: (places: readonly string[]) => boolean };
 export class FirstHour {
   static readonly seed = 's0';
   // opening: 'none', a spec whose claim is the town's or the deep's begins without one whatever its country keeps (7
@@ -77,19 +78,23 @@ export class FirstHour {
   static readonly words = /^(Ask .+ to let you by|Warn .+ off|Pretend to .+ you are after the same thing)\b/;
   // failing: whether words to a band the page leads with fail, whatever the die would say (OR-2091: the robbers'
   // captain's parley, led at an even chance, had killed a thief and a monk when it failed).
-  static async walk(calling: string, moves = 40, failing = false, seed = this.seed): Promise<Hour> {
+  // moves: how many, or the most there may be and where they end before it, by the places stood in so far: once what is
+  // asked of the walk is seen.
+  static async walk(calling: string, moves: Moves = 40, failing = false, seed = this.seed): Promise<Hour> {
+    const { most, until } = typeof moves === 'number' ? { most: moves, until: undefined } : moves;
     const { s, state } = await this.made(calling, undefined, seed), c = s.campaign, h = new HonestPlayer(s);
     const offered = new Set<string>(), used = new Map<string, number>(), points: [number, number][] = [];
     const stones = c.module.entities.find(e => /_wood_stones$/.test(e.id))?.id ?? '';
     const stair = stones.replace(/_wood_stones$/, '_ud');
     let at: number | null = null, deep: number | null = null;
     const places: string[] = [], round: string[] = [], ways = new Set<string>();
-    for (let i = 0; i < moves && c.running; i++) {
+    for (let i = 0; i < most && c.running; i++) {
       // A turn of the loop, or no limit of a spec's could stop a walk: nothing else here waits on anything.
       await Bun.sleep(0);
       for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
       const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
       places.push(here);
+      if (until?.(places)) { break; }
       if (lead?.command && PlayerView.only(c, new Set(['go'])).some(r => r.choice.id === lead.command)) {
         const way = `${here}|${lead.command}|${LedAgain.of(c).mark}`;
         if (ways.has(way)) { round.push(`${here}: ${lead.label}`); }
