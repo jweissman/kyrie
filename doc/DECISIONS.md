@@ -6360,3 +6360,15 @@ _concrete_ and ideally adding value to the entire engine". The lead's calls, whi
   sockets. It is made by itself first, and opens over the hall by a key.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-hall-played-on-friday.md). Adds to: DR-683, DR-693, DR-709. Rows: OR-14294, OR-14297.
+
+### DR-711 · The virtues are tried next by a company that goes down and does not come back up between fights · 2027-01-01 · active
+The owner, 1 January: "an actual deep dungeon dive/gauntlet maybe but giving us a chance to experiment with the virtues and seeing how they
+interact with combat behavior". The lead's calls, which can be taken back:
+
+- **It is an experiment by itself,** beside the hall, the messenger and the Explorer, and begins once the hall and the page of things are played.
+- **The company fights by its leanings,** and the player gives few orders, so that what a virtue does can be seen at all.
+- **The same descent, one virtue changed,** is the whole of the reading: from one seed, told by what was done and not by a score alone.
+- **The fights are the engine's own,** by turns, and what is worn and carried down is the engine's too (DR-710). Nothing of it reaches the game
+  by a hidden way (DR-234), and a virtue still has no colour (DR-592).
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-party-goes-down.md). Adds to: DR-438, DR-592, DR-710. Rows: OR-14300.
