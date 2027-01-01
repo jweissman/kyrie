@@ -199,12 +199,15 @@
 --- holder
   // Whoever holds a level's way down (DeepGates): nobody goes by them on it ({!guards}) while they stand. One whose
   // state is written has no words but its own (CreatureFacts.temperament): its temper's, here. True wherever they stand:
-  // drawn a room off by the noise of a fight, they had barred the way there, and barred nothing (OR-13691).
+  // drawn a room off by the noise of a fight, they had barred the way there, and barred nothing (OR-13691). So the
+  // state has no words, which would be told as long as it lasts: fed, or come to terms with, they let the company by,
+  // and the page had gone on saying that they would not (OR-14230).
   Person {id} {!label} at {room} { Role {!role}. {!who} Numbers {count}. Level {level}. Temperament {temperament}.{!varied} Lair {room}.{!guards}
-    State {id}_holding blocking "{they} will not have you go down.".
+    State {id}_holding blocking "".
     Warns "{they} warn{s} you off.".
     Comes "{they} come{s} at you.".
   }
+  Observe {id}_holds near {id} of {id} when able({id}) and state({id}, {id}_holding) and not tolerates({id}, party) "{they} will not have you go down.".
   // Against whoever would go down: a company come up from below is let into the room, as into any band's.
   Initially Assert barsFrom({id}, {room}).
 --- beside

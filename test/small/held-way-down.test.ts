@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'bun:test';
+import { DeepRooms } from '../../src/world/deep/deep-rooms';
 import { Tiny } from '../support/tiny';
 
 // The way down opened, somebody still standing across it (OR-12515). Thorn's mage freed the gate-wheel and saw the way
@@ -61,4 +62,23 @@ describe('a way on opened, and held still', () => {
     expect(await freed(site(6), 'warrior')).toEqual({ gold: ['To the reading-room'], rows: ['To the reading-room'],
       said: 'The gatehouse bear warns you off, and is beyond you as you are: go back while you can.' });
   }, 60000);
+  // "Feed the great snake a day's food" was answered as done, and the pages after told again that "the great snake will
+  // not have you go down", where only a rope was wanting (the blind impatient of 1 January; OR-14230).
+  it('is no more refused by one that has been fed', async () => {
+    const snake = DeepRooms.section('holder', { id: 'snake', label: '"the great snake"', room: 'head', role: '"a snake"',
+      who: 'Species wolf.', count: '1', level: '1', temperament: 'territorial', varied: '', guards: ' Guards stair.',
+      they: 'The great snake', s: 's', es: 'es' });
+    const t = await Tiny.start(`Place read "the reading-room" is room underground. Place head "the head" is room underground.
+      Place foot "the foot" is room underground. Passage arch "the arch" is passage between read and head.
+      Passage stair "the stair" is stair between head and foot. Company party "You" of 1 at read.
+      Initially Set quantity(party, rations) to 3.
+      Initially Assert bandSort(snake, sort_beast). ${snake.join('\n')} Goal false.`, { horizon: ['inhabitants', 'belongings'] });
+    await t.perform('go(t__arch,t__head)');
+    const said = () => [...t.leaf.situation, ...t.leaf.presence].join(' ');
+    expect(said()).toContain('The great snake will not have you go down.');
+    await t.play('Feed the great snake');
+    await t.perform('go(t__arch,t__read)');
+    await t.perform('go(t__arch,t__head)');
+    expect(said()).not.toContain('will not have you');
+  });
 });
