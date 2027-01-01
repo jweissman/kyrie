@@ -229,7 +229,7 @@
     "test/small/book-urgency.test.ts": 1,
     "test/small/books-material.test.ts": 18,
     "test/small/both-dresses.test.ts": 55,
-    "test/small/bought-for-whom.test.ts": 98,
+    "test/small/bought-for-whom.test.ts": 120,
     "test/small/bought-to-wear.test.ts": 158,
     "test/small/boundary-allotment.test.ts": 980,
     "test/small/boundary-leaks.test.ts": 728,

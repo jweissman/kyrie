@@ -445,6 +445,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Whoever is walked in the great hall is drawn in the round** (OR-14150): a commoner, a mage or a warrior turned to any way, lit by the fires, shaded
   by the pillars and mirrored in the pool. A hundred of them at once cost the page what one drawn by hand did. With the effects off, and where
   there is no card to draw with, the figure drawn by hand stays.
+- **The rats are drawn in the round too** (OR-14150), for the survival game: 240 in view take the page under 3 ms. Whoever runs no longer seems to leap,
+  a commoner strikes with a club, and a blow is struck without breaking the step.
+- **A counter says a price once** (OR-13999): to one who goes alone it had said "A dagger — 2 coin for you", with the price again beside it.
+- **The great hall's floors are drawn in a third of the memory** (OR-14119): 1 GB by one hand where it was 2.9, the pictures the same to the last point.
 
 ## Next to land
 

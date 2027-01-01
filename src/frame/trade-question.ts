@@ -176,9 +176,9 @@ export class TradeQuestion {
       const priced: Priced = { coin: w.price, left: w.stock,
         ...w.use ? { use: w.use } : {}, ...versus ? { versus } : {},
         ...!k.command && w.price > purse ? { dear: true as const } : {} };
-      // Its price said once, beside it (OR-9897: a ware that could not be had now read "A torch — 1 coin — 1 coin"), and
-      // how it compares too, by every client (ChoicePrice.beside), and so neither in its words; nor whom it is for, where
-      // there is nobody but the one who buys ("A dagger — 2 coin for you").
+      // Its price said once, beside it (OR-9897: a ware that could not be had now read "A torch — 1 coin — 1 coin"),
+      // and how it compares too, by every client (ChoicePrice.beside), and so neither in its words; nor whom it is for,
+      // where there is nobody but the one who buys ("A dagger — 2 coin for you").
       const beside = versus ? ` · ${versus}` : '';
       const own = ChoicePrice.unsaid(w.buy!.label.replace(beside, '').replace(/ for you$/, ''), `${w.price} coin`);
       const label = each ? `${own} ${k.label.replace(beside, '')}` : own;
