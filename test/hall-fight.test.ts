@@ -2,8 +2,11 @@ import { describe, expect, test } from 'bun:test';
 import { CombatProjection } from '../src/combat-projection';
 import { Content, type CreatureGenerationContext } from '../src/content';
 import { ItemCatalog } from '../src/item-catalog';
+import { HallRoom } from '../web/arenas/hall/hall-room';
+import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallFight } from '../src/survival/hall-fight';
+import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt } from '../src/survival/hall-types';
 
 // A fight in a hall with no page (OR-14202): by even ticks, and the rules' own code.
@@ -15,7 +18,7 @@ class Hall implements Ground {
     for (const [l, t, r, b] of this.walls) {
       const outs: readonly Place[] = [[l - round, y], [r + round, y], [x, t - round], [x, b + round]];
       if (x <= l - round || x >= r + round || y <= t - round || y >= b + round) { continue; }
-      return outs.reduce((a, o) => HallFight.far(o, [x, y]) < HallFight.far(a, [x, y]) ? o : a);
+      return outs.reduce((a, o) => HallSpace.far(o, [x, y]) < HallSpace.far(a, [x, y]) ? o : a);
     }
     return [x, y];
   }
@@ -70,6 +73,33 @@ describe('a fight in a hall with no page', () => {
     goes.foes[0]!.at = [9, 0];
     expect(kinds(played(goes, 1, () => [0, 6]), 'stopped')).toMatchObject([{ by: 'wall' }]);
   });
+  test('it waits until whoever it would go off at is seen on the page', () => {
+    const fight = opened([dummy([9, 0])]);
+    fight.on([0, 0], { sees: [8, 5] });
+    expect(kinds(played(fight, 2), 'looses')).toEqual([]);
+    expect(kinds(played(fight, 1, () => [1, 0]), 'looses')).toHaveLength(1);
+  });
+  test('the signature goes off in a fan toward a place, at whoever is in its way, and then rests ten seconds', () => {
+    const { fight } = new HallCast('one', new Hall(), { start: [0, 0], straw: [6, 0], doors: [] });
+    const all = Array.from({ length: 330 }, () => fight.on([0, 0], { signs: [3, 0], sees: [1, 1] })).flat();
+    expect(kinds(all, 'signs').map(r => r.tick)).toEqual([1, 301]);
+    expect(kinds(all, 'looses')).toHaveLength(10);
+    expect(kinds(all, 'lands').map(r => r.kind === 'lands' && r.bolt)).toEqual([3, 8]);
+  });
+  test('a hundred come on round the walls, and none stands in another or for ever behind a wall', () => {
+    const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
+    const cast = new HallCast('one', ground, { ...HallRoom, start: HallRoom.start, straw: HallRoom.straw,
+      doors: HallRoom.doors }, 100);
+    const { fight } = cast, at: Place = [18, 13];
+    for (let i = 0; i < 20 * HallFight.ticks; i++) { cast.fills(); fight.on(at); }
+    const rats = fight.foes.filter(f => f.pace), near = rats.filter(f => HallSpace.far(f.at, at) < 5);
+    expect(rats.length).toBeGreaterThan(95);
+    expect(near.length).toBeGreaterThan(80);
+    for (const a of rats) {
+      expect(HallSpace.far(ground.stood(a.at, a.round), a.at)).toBeLessThan(0.02);
+      for (const b of rats) { if (a !== b) { expect(HallSpace.far(a.at, b.at)).toBeGreaterThan(0.25); } }
+    }
+  });
   test('a foe comes on, strikes once a second when it is near, and somebody falls', () => {
     const fight = opened([body('ogre', { raceId: 'ogre' }, [4, 0])]), all = played(fight, 60);
     const swings = kinds(all, 'swings').map(r => r.tick), fallen = kinds(all, 'falls');
@@ -80,8 +110,8 @@ describe('a fight in a hall with no page', () => {
   });
   test('a blow of the hand meets whoever is near enough, once a round, and nobody further off', () => {
     const hand = (at: Place): Receipt[] => {
-      const fight = HallCast.opened('one', new Hall(), { start: at, straw: [3, 0] });
-      return Array.from({ length: 45 }, () => fight.on(at, true)).flat();
+      const { fight } = new HallCast('one', new Hall(), { start: at, straw: [3, 0], doors: [] });
+      return Array.from({ length: 45 }, () => fight.on(at, { strikes: true })).flat();
     };
     expect(kinds(hand([1.8, 0]), 'swings').map(r => r.tick)).toEqual([1, 31]);
     expect(kinds(hand([0, 0]), 'swings')).toEqual([]);

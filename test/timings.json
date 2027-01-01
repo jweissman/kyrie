@@ -3232,11 +3232,13 @@
     "test/floors-pointed.test.ts": 2600,
     "test/arena-canvas-browser.test.ts": 340,
     "test/arenas-kept.test.ts": 300,
-    "test/hall-fight.test.ts": 1400,
+    "test/hall-fight.test.ts": 1700,
     "test/floors-loose.test.ts": 1600,
     "test/floors-furnished.test.ts": 3200,
     "test/stairs-hung.test.ts": 3600,
     "test/borrowed-coat.test.ts": 5600,
-    "test/figure-cloak.test.ts": 2300
+    "test/figure-cloak.test.ts": 2300,
+    "test/hall-hand.test.ts": 900,
+    "test/hall-browser.test.ts": 340
   }
 }

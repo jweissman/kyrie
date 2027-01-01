@@ -175,6 +175,7 @@ export class SiteBuild {
     await writeFile(join(out, 'index.html'), WorldDoor.html(WorldDoor.doors(Scenarios.worlds)));
     await this.health(out);
     await this.arenas(out);
+    await this.hall(out);
     await writeFile(join(out, '.nojekyll'), '');
     await writeFile(join(out, 'version.json'), `${JSON.stringify({ commit: this.commit(), built: new Date().toISOString() })}\n`);
     const handbooks = new Handbooks(this.root, CanonVocabulary.context(), CatalogContext.canon);
@@ -201,6 +202,21 @@ export class SiteBuild {
       outdir: to, naming: 'arenas.js', minify: true });
     if (!result.success) { throw new AggregateError(result.logs, 'Arenas build failed'); }
     for (const file of ['index.html', 'arenas.css']) { await cp(join(from, file), join(to, file)); }
+  }
+  // The plain hall beside them (web/arenas/hall, OR-13983): its page, which has none of the rules in it, and the rules
+  // in a worker of their own, with no paintings and no world.
+  static async hall(out: string) {
+    const from = join(this.root, 'web/arenas/hall'), to = join(out, 'arenas/hall');
+    BattleRoll.whole();
+    const page = await Bun.build({ entrypoints: [join(from, 'hall-main.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'hall.js', minify: true });
+    const rules = await Bun.build({ entrypoints: [join(from, 'hall-worker.ts')], target: 'browser', format: 'iife',
+      outdir: to, naming: 'hall-rules.js', minify: true, plugins: SiteBuild.engines,
+      define: { 'process.env.NODE_ENV': '"production"',
+        KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
+        KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()) } });
+    if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Hall build failed'); }
+    await cp(join(from, 'index.html'), join(to, 'index.html'));
   }
   // An author's preview: the reader unminified, with the campaign's directories, and a page that reloads itself when
   // the preview server says it has built again.

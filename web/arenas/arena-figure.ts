@@ -2,12 +2,16 @@ import { ArenaGait, type Gait } from './arena-gait';
 
 type Spot = readonly [number, number];
 const inks = { cloth: '#8a6f4d', shade: '#5f4a33', dim: '#43341f', belt: '#33261a', hose: '#4a443c',
-  far: '#28241f', shoe: '#1f1a16', skin: '#c99a73', hair: '#40291a', edge: 'rgba(12, 10, 9, .8)', shadow: 'rgba(8, 8, 12, .5)' } as const;
+  far: '#28241f', shoe: '#1f1a16', skin: '#c99a73', hair: '#40291a', edge: 'rgba(12, 10, 9, .8)',
+    shadow: 'rgba(8, 8, 12, .5)' } as const;
 // How somebody stands or goes: facing, by the compass of the page; how many double steps they have gone; and how much
 // of their full pace they are at, from 0, standing, to 1. swing: how far they are through a blow. lies: how far they
-// have gone down. look: their clothes, by the colour of each, and what they hold, which may be changed at any time.
-export interface Bearing { facing: number; gone: number; pace: number; swing?: number; lies?: number; look?: Look }
+// have gone down. casts: their left arm held out at what a spell of theirs goes to, by the compass, and how far it is
+// up. look: their clothes, by the colour of each, and what they hold, which may be changed at any time.
+export interface Bearing { facing: number; gone: number; pace: number; swing?: number; lies?: number; look?: Look;
+  casts?: Casting }
 export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' | 'staff' | 'sword' };
+interface Casting { aim: number; up: number }
 type Inks = Record<keyof typeof inks, string>;
 // The canvas, which way they face, how they go, and their colours.
 type Limbs = readonly [CanvasRenderingContext2D, Spot, Gait, Inks];
@@ -38,7 +42,7 @@ export class ArenaFigure {
   }
   // At a point of the canvas, so many of its points to a square.
   static draw(on: CanvasRenderingContext2D, [x, y]: Spot, unit: number, bearing: Bearing): void {
-    const { facing, gone, pace, swing = 0, lies = 0, look: { holds, ...own } = {} } = bearing;
+    const { facing, gone, pace, swing = 0, lies = 0, casts, look: { holds, ...own } = {} } = bearing;
     const ink: Inks = { ...inks, ...own };
     const gait = ArenaGait.of(pace), ahead: Spot = [Math.cos(facing), Math.sin(facing)], going = Math.min(1, pace * 4);
     const rise = ArenaGait.rise(gone, gait) * going, [side, front] = ahead;
@@ -59,11 +63,13 @@ export class ArenaFigure {
     const lean = 0.13 * gait.jog * going;
     on.transform(1, 0, -lean * side, 1 - lean * front * 0.15, -lean * side * 0.45, -rise);
     const over = this.over(side, front);
+    // An arm held out is before the body, or behind it where it is held out up the page.
+    const last = casts ? sides.map((s, i) => s.left ? Math.sin(casts.aim) > -0.3 : over[i]!) : over;
     for (const before of [false, true]) {
       if (before) { this.body(on, ink, 0.68 + 0.32 * Math.abs(front)); }
       for (const [i, s] of sides.entries()) {
-        if (over[i] !== before) { continue; }
-        this.arm(limbs, s, { back: -steps[i]!.ahead * going, ...!s.left && { swing, holds } });
+        if (last[i] !== before) { continue; }
+        this.arm(limbs, s, { back: -steps[i]!.ahead * going, ...!s.left ? { swing, holds } : { casts } });
       }
     }
     this.head(on, ink, [side, front]);
@@ -97,18 +103,31 @@ export class ArenaFigure {
   }
   // An arm swung against the leg of its side: hanging at a walk, bent and close at a jog.
   private static arm([on, [side, front], { jog }, ink]: Limbs, { out, far }: Side,
-    { back, swing = 0, holds }: { back: number; swing?: number; holds?: 'cudgel' | 'staff' | 'sword' }): void {
+    { back, swing = 0, holds, casts }: { back: number; swing?: number; holds?: Look['holds']; casts?: Casting }): void {
     const { arm } = this.long, up = back * 2, fore = up + 0.15 + 1.1 * jog, seen = 0.35;
     const from: Spot = [out[0] * 0.19, -0.93];
     if (swing) { this.blow([on, [side, front], ink], from, swing, holds); return; }
-    const elbow: Spot = [from[0] + Math.sin(up) * arm * side + out[0] * 0.04, from[1] + Math.cos(up) * arm];
-    const hand: Spot = [elbow[0] + Math.sin(fore) * arm * side - out[0] * 0.05 * jog,
+    let elbow: Spot = [from[0] + Math.sin(up) * arm * side + out[0] * 0.04, from[1] + Math.cos(up) * arm];
+    let hand: Spot = [elbow[0] + Math.sin(fore) * arm * side - out[0] * 0.05 * jog,
       elbow[1] + Math.cos(fore) * arm + Math.sin(fore) * arm * front * seen];
+    if (casts) {
+      const to = this.out(from, casts.aim), mid: Spot = [(from[0] + to[0]) / 2, (from[1] + to[1]) / 2 + 0.03];
+      [elbow, hand] = [this.part(elbow, mid, casts.up), this.part(hand, to, casts.up)];
+    }
     // What is held hangs from the hand, a little before them.
     if (holds) { this.held(on, hand, [side * 0.16, 0.27 + front * 0.06]); }
     this.limb(on, [from, elbow, hand], [0.115, 'round'], far || out[1] < 0 ? ink.dim : ink.shade);
     this.shape(on, ink.skin, () => { on.arc(...hand, 0.05, 0, 7); });
   }
+  private static part([x, y]: Spot, [tx, ty]: Spot, part: number): Spot {
+    return [x + (tx - x) * part, y + (ty - y) * part];
+  }
+  // Where the hand of an arm is that is held out from a shoulder; and that of whoever faces so, with their left arm
+  // out, in squares from their feet, as it is seen.
+  private static out([x, y]: Spot, aim: number): Spot {
+    return [x + Math.cos(aim) * this.long.arm * 1.9, y + Math.sin(aim) * this.long.arm * 1.3 - 0.05];
+  }
+  static hand(facing: number, aim: number): Spot { return this.out([Math.sin(facing) * 0.19, -0.93], aim); }
   // The arm that strikes, going round before them from their right to their left, held out and low.
   private static blow([on, [side, front], ink]: readonly [CanvasRenderingContext2D, Spot, Inks], from: Spot,
     swing: number, holds?: Look['holds']): void {

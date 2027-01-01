@@ -2,7 +2,7 @@ import type { Point, Pointed } from 'kyr-cartographer';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFigure } from './arena-figure';
 import { ArenaMarks } from './arena-marks';
-import type { ArenaPainter, Frame, Stood, Thing, Tile } from './arena-painter';
+import type { ArenaPainter, Frame, Ring, Stood, Thing, Tile } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRatFigure } from './arena-rat-figure';
 import type { Arena } from './arena-types';
@@ -44,7 +44,7 @@ export class ArenaPlain implements ArenaPainter {
     if (swing) { marks.swept(swing.at, points, { facing: swing.facing, swing: swing.part }); }
     for (const one of things) {
       if (!('draw' in one)) { this.lies(frame, one); continue; }
-      this.figure(one, points, rings.find(r => r.through && r.at === one.at)?.through);
+      this.figure(one, points, rings.find(r => r.through && r.at === one.at));
     }
     for (const t of over) { this.lay(frame, t); }
     if (outlined) { marks.outlined(outlined, points); }
@@ -87,19 +87,19 @@ export class ArenaPlain implements ArenaPainter {
   }
   // Somebody, and their ring if they have one, hidden by whatever tall thing stands between them and the eye, through
   // which the ring is seen faintly.
-  private figure(one: Stood, points: number, ring?: number): void {
+  private figure(one: Stood, points: number, ring?: Ring): void {
     const { at, put, unit, draw, tall, wide } = one, { on } = this, marks = this.marks!;
     const before = this.before(at, [wide + 0.3, tall, wide + 0.4, 0.5]);
     on.save();
     for (const p of before) { marks.off(p, points); }
     if (ring) { ArenaFigure.shadow(on, put, unit); }
-    if (ring) { marks.ring(at, points); }
+    if (ring) { marks.ring(at, points, { part: ring.part }); }
     draw(on, put, unit);
     on.restore();
     for (const p of ring ? before : []) {
       on.save();
       marks.only(p, points);
-      marks.ring(at, points, { faint: ring });
+      marks.ring(at, points, { faint: ring!.through });
       on.restore();
     }
   }
