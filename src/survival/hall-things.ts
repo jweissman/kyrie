@@ -19,6 +19,8 @@ export class HallThings {
   private static readonly great: readonly string[] = ['greater_boots_of_speed', 'cloak_of_swiftness'];
   private static readonly after = 5;
   static readonly potion = 'healing_potion';
+  // No more of them lie there at once than this.
+  private static readonly lies = 2;
   // How much has to fall before the first is left, a rat being one; and how many seconds after it each other that has
   // not been found yet is, by the next who falls, so that they last through the first five minutes (OR-14330).
   private static readonly first = 12;
@@ -48,7 +50,8 @@ export class HallThings {
     if (!fresh && this.fell < this.due && !always) { return; }
     if (fresh) { [this.next, this.found] = [tick + HallThings.every * HallClock.ticks, this.found + 1]; }
     else if (this.fell >= this.due) { this.due += this.gap += HallThings.drinks.more; }
-    this.leaves(at, fresh ?? HallThings.potion);
+    const { potion, lies } = HallThings;
+    if (fresh || this.lying.filter(l => l.of === potion).length < lies) { this.leaves(at, fresh ?? potion); }
   }
   private leaves(at: Place, of: string): void {
     this.shown.add(of);
