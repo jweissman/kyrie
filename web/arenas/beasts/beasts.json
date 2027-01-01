@@ -211,6 +211,12 @@
       "colours": {
         "hide": [134, 84, 52], "under": [158, 110, 72], "bare": [190, 150, 78], "mane": [152, 50, 40],
         "horn": [196, 164, 96], "eye": [20, 14, 12] } },
+    "pigeon": { "like": "crow", "high": 26, "long": 18, "girth": 14, "deep": 15, "leg": 9, "limb": 0.7, "neck": 6, "rise": 1.1, "head": 9,
+      "broad": 0.38, "snout": 0.34, "jaw": 0.25, "tail": 14, "brush": 4.5, "stoop": 0.34, "wing": 36, "vane": 15,
+      "colours": { "hide": [118, 122, 132], "under": [140, 142, 150], "bare": [168, 92, 84], "mane": [72, 92, 88], "horn": [74, 70, 70], "eye": [188, 96, 40] } },
+    "gull": { "like": "crow", "high": 34, "long": 24, "girth": 14, "deep": 15, "leg": 13, "limb": 0.7, "neck": 7, "rise": 0.95, "head": 14,
+      "broad": 0.32, "snout": 0.44, "jaw": 0.6, "tail": 13, "brush": 4, "stoop": 0.3, "wing": 60, "vane": 15,
+      "colours": { "hide": [214, 214, 210], "under": [226, 226, 222], "bare": [196, 150, 90], "mane": [128, 134, 142], "horn": [206, 164, 62], "eye": [186, 170, 110] } },
     "lark": {
       "like": "crow", "high": 16, "long": 11, "girth": 8, "deep": 8, "leg": 7, "limb": 0.5, "neck": 2.5, "head": 8.5,
       "broad": 0.38, "snout": 0.36, "jaw": 0.25, "tail": 9, "brush": 2.6, "wing": 20, "vane": 9,
