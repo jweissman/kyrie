@@ -1,3 +1,4 @@
+import type { ArenaAbility } from 'kyr-lang';
 import { Content } from '../content';
 import type { ItemInstance } from '../creature';
 import { PresentationResources } from '../ports/presentation-resources';
@@ -151,6 +152,11 @@ export class PackTelling {
     return Object.fromEntries(HallPack.all.filter(id => then[id] !== now[id])
       .map(id => [id, this.figure(id, then).value]));
   }
+  // In the hall there is nobody to use it on but whoever plays.
+  private static used(use: ArenaAbility, here: boolean): string {
+    const all = MechanicsText.full(use);
+    return here ? all.replace(/^Heal one ally for/, 'heals') : all;
+  }
   // What a thing does, in the words its card has for it; and its pace, which no card of the main game says, for nothing
   // there goes by it yet (OR-14305). here: only what it does in the hall, where no fight begins.
   says(kind: string, here = false): string {
@@ -159,7 +165,7 @@ export class PackTelling {
     const all = [...armor?.ac ? [`armour of ${armor.ac}`] : [], ...weapon ? [`${weapon.damage} ${weapon.type}`] : [],
       ...modifiers.pace ? [`goes ${modifiers.pace}% faster on foot`] : [], ...MechanicsText.modifiers(modifiers),
       ...spares ? ['takes one blow whole, and flies apart'] : [],
-      ...here ? [] : MechanicsText.hooks(hooks), ...use ? [MechanicsText.full(use)] : []];
+      ...here ? [] : MechanicsText.hooks(hooks), ...use ? [PackTelling.used(use, here)] : []];
     if (socket) {
       const says = PackSpells.says(socket).join(' ');
       return `In a spell's socket: ${says.charAt(0).toLowerCase()}${says.slice(1)}`;
