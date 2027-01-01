@@ -43,7 +43,11 @@ const played = (fight: HallFight, seconds: number, hand: (tick: number) => Place
   Array.from({ length: seconds * HallFight.ticks }, (_, i) => fight.on(hand(i))).flat();
 const kinds = (all: readonly Receipt[], kind: Receipt['kind']): Receipt[] => all.filter(r => r.kind === kind);
 const circle = (tick: number): Place => [4 * Math.cos(tick / 40) - 4, 4 * Math.sin(tick / 40)];
-const dummy = (at: Place): Body => body('straw', { raceId: 'golem' }, at, { pace: 0, mends: true });
+// One that takes every blow and never falls.
+const dummy = (at: Place): Body => {
+  const straw = body('straw', { raceId: 'golem' }, at, { pace: 0 });
+  return { ...straw, fighter: { ...straw.fighter, hp: 9000, maxHp: 9000 } };
+};
 
 describe('a fight in a hall with no page', () => {
   test('a bolt goes off by itself each second at whoever is nearest, and the rules say what it does', () => {
@@ -79,21 +83,32 @@ describe('a fight in a hall with no page', () => {
     expect(kinds(played(fight, 2), 'looses')).toEqual([]);
     expect(kinds(played(fight, 1, () => [1, 0]), 'looses')).toHaveLength(1);
   });
+  test('at more than one at once, each bolt goes to another foe, and first to those that none is on its way to', () => {
+    const you = body('you', { classId: 'mage', raceId: 'human' }, [0, 0]), at: readonly Place[] = [[9, 0], [0, 10], [-11, 0]];
+    const foes = at.map((a, i) => ({ ...dummy(a), fighter: { ...dummy(a).fighter, id: `straw-${i}` } }));
+    const fight = new HallFight('one', new Hall(), you, { foes, slots: [{ ...HallCast.slot('magic_missile', 1), many: 2,
+      every: 0.2 }] });
+    expect(played(fight, 0.3).flatMap(r => r.kind === 'looses' ? [r.to] : [])).toEqual(['straw-0', 'straw-1', 'straw-2',
+      'straw-0']);
+  });
   test('the signature goes off in a fan toward a place, at whoever is in its way, and then rests ten seconds', () => {
-    const { fight } = new HallCast('one', new Hall(), { start: [0, 0], straw: [6, 0], doors: [] });
+    const you = HallCast.you([0, 0]), { signature } = HallCast.spells();
+    const fight = new HallFight('one', new Hall(), you, { foes: [dummy([6, 0])], slots: [], signature });
     const all = Array.from({ length: 330 }, () => fight.on([0, 0], { signs: [3, 0], sees: [1, 1] })).flat();
     expect(kinds(all, 'signs').map(r => r.tick)).toEqual([1, 301]);
     expect(kinds(all, 'looses')).toHaveLength(10);
     expect(kinds(all, 'lands').map(r => r.kind === 'lands' && r.bolt)).toEqual([3, 8]);
   });
   test('a hundred come on round the walls, and none stands in another or for ever behind a wall', () => {
-    const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
-    const cast = new HallCast('one', ground, { ...HallRoom, start: HallRoom.start, straw: HallRoom.straw,
-      doors: HallRoom.doors }, 100);
-    const { fight } = cast, at: Place = [18, 13];
-    for (let i = 0; i < 20 * HallFight.ticks; i++) { cast.fills(); fight.on(at); }
-    const rats = fight.foes.filter(f => f.pace), near = rats.filter(f => HallSpace.far(f.at, at) < 5);
-    expect(rats.length).toBeGreaterThan(95);
+    const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size }), { doors } = HallRoom;
+    const at: Place = [18, 13], fight = new HallFight('one', ground, { ...HallCast.you(at), wards: 1e6 },
+      { foes: [], slots: [] });
+    for (let i = 0; i < 25 * HallFight.ticks; i++) {
+      if (i % 3 === 0 && i < 300) { fight.enters(HallCast.foe(i / 3, doors[i / 3 % doors.length]!)); }
+      fight.on(at);
+    }
+    const rats = fight.foes, near = rats.filter(f => HallSpace.far(f.at, at) < 5);
+    expect(rats).toHaveLength(100);
     expect(near.length).toBeGreaterThan(80);
     for (const a of rats) {
       expect(HallSpace.far(ground.stood(a.at, a.round), a.at)).toBeLessThan(0.02);
@@ -110,17 +125,19 @@ describe('a fight in a hall with no page', () => {
   });
   test('a blow of the hand meets whoever is near enough, once a round, and nobody further off', () => {
     const hand = (at: Place): Receipt[] => {
-      const { fight } = new HallCast('one', new Hall(), { start: at, straw: [3, 0], doors: [] });
+      const fight = new HallFight('one', new Hall(), HallCast.you(at), { foes: [dummy([3, 0])], slots: [] });
       return Array.from({ length: 45 }, () => fight.on(at, { strikes: true })).flat();
     };
     expect(kinds(hand([1.8, 0]), 'swings').map(r => r.tick)).toEqual([1, 31]);
     expect(kinds(hand([0, 0]), 'swings')).toEqual([]);
   });
-  test('a figure for practice is whole again when it is down', () => {
-    const fight = opened([dummy([5, 0])]), all = played(fight, 30);
-    expect(kinds(all, 'mends').length).toBeGreaterThan(1);
-    expect(kinds(all, 'falls')).toEqual([]);
-    expect(fight.foes).toHaveLength(1);
+  test('a shield stops so many blows, and the next is felt', () => {
+    const fight = new HallFight('one', new Hall(), { ...HallCast.you([0, 0]), wards: 2 },
+      { foes: [HallCast.foe(1, [0.9, 0])], slots: [] });
+    const all = played(fight, 2);
+    expect(all.flatMap(r => r.kind === 'wards' ? [r.left] : [])).toEqual([1, 0]);
+    expect(kinds(all, 'rules')).toEqual([]);
+    expect(kinds(played(fight, 5), 'rules').length).toBeGreaterThan(0);
   });
   test('the same key and the same hand make the same fight, and another key another', () => {
     const foes = (): Body[] => [dummy([5, 0]), body('ogre', { raceId: 'ogre' }, [14, 3]),

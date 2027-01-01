@@ -1,3 +1,5 @@
+import { HallPainter } from '../../effects/hall-painter';
+import type { ArenaPainter } from '../arena-painter';
 import { HallPage } from './hall-page';
 import { HallRules, type Far } from './hall-rules';
 
@@ -8,13 +10,15 @@ class HallMain {
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
     window.addEventListener('keydown', e => { if (e.key === 'Escape') { HallMain.leave(); } });
     // For whoever measures the page or plays it by script, as the reader's own page has (kyrieMono).
-    Object.assign(window, { kyrieHall: new HallPage(document.getElementById('hall')!, rules) });
+    Object.assign(window, { kyrieHall: new HallPage(document.getElementById('hall')!, rules, [HallMain.full]) });
     window.focus();
   }
   // A page opened from a file may begin no worker. It can still be walked about in.
   private static worker(): Far | undefined {
     try { return new Worker('hall-rules.js'); } catch { return undefined; }
   }
+  // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
+  private static full(this: void): ArenaPainter { return new HallPainter(); }
   private static leave(this: void): void { location.href = location.protocol === 'file:' ? '../index.html' : '../'; }
 }
 HallMain.start();

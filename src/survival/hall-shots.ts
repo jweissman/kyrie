@@ -27,18 +27,30 @@ export class HallShots {
     const { at } = this.fight.player;
     if (!this.fight.able()) { return; }
     for (const [n, slot] of this.slots.entries()) {
-      const foe = tick >= this.ready[n]! ? this.nearest(at, slot.reach) : undefined;
-      if (!foe) { continue; }
-      this.ready[n] = tick + slot.every * HallClock.ticks;
-      this.looses(slot, { to: foe.fighter.id, left: slot.reach * HallShots.after });
+      const foes = tick >= this.ready[n]! ? this.aimed(at, slot) : [];
+      if (!foes.length) { continue; }
+      this.ready[n] = tick + Math.round(slot.every * HallClock.ticks);
+      for (const foe of foes) { this.looses(slot, { to: foe.fighter.id, left: slot.reach * HallShots.after }); }
     }
+  }
+  // The nearest, as many as it goes off at; and first those that nothing is on its way to yet.
+  private aimed(at: Place, { reach, many = 1 }: Slot): readonly Body[] {
+    const after = new Set(this.bolts.map(b => b.to)), out: Body[] = [];
+    for (const fresh of [true, false]) {
+      while (out.length < many) {
+        const foe = this.nearest(at, reach, f => !out.includes(f) && !after.has(f.fighter.id) === fresh);
+        if (!foe) { break; }
+        out.push(foe);
+      }
+    }
+    return out;
   }
   // The signature, toward a place: its bolts spread to either side of that, and each goes straight on.
   signed(tick: number, [x, y]: Place): void {
     const { signature, fight: { player: { at } } } = this;
     if (!signature || tick < this.signs || !this.fight.able()) { return; }
     const { many, spread, every, reach } = signature, aim = Math.atan2(y - at[1], x - at[0]);
-    this.signs = tick + every * HallClock.ticks;
+    this.signs = tick + Math.round(every * HallClock.ticks);
     this.fight.say({ kind: 'signs', rests: every });
     for (let i = 0; i < many; i++) {
       const turn = aim + spread * (many > 1 ? i / (many - 1) - 0.5 : 0);
@@ -54,12 +66,13 @@ export class HallShots {
     const { sees: [wide, tall], fight: { player: { at } } } = this;
     return Math.abs(x - at[0]) <= wide && Math.abs(y - at[1]) <= tall;
   }
-  // The nearest foe that is seen from a place, no further off than so many squares.
-  nearest(at: Place, reach: number): Body | undefined {
+  // The nearest foe that is seen from a place, no further off than so many squares, of those that are asked for.
+  nearest(at: Place, reach: number, of?: (foe: Body) => boolean): Body | undefined {
     let best: Body | undefined, least = reach;
     for (const foe of this.fight.foes()) {
       const far = HallSpace.far(at, foe.at);
-      if ((best ? far < least : far <= least) && this.seen(foe.at) && this.ground.clear(at, foe.at)) {
+      if ((best ? far < least : far <= least) && (!of || of(foe)) && this.seen(foe.at)
+        && this.ground.clear(at, foe.at)) {
         [best, least] = [foe, far];
       }
     }

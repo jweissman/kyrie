@@ -21,6 +21,8 @@ export class HallRules {
   private readonly content: Content;
   private readonly areas = new SpellAreas();
   private round = 0;
+  // What a wound that bleeds is called in the rules.
+  static readonly wound = 'bleed';
   private dice: Expressions;
   private static readonly hook = AbilityUse.hooks.bind(AbilityUse);
   private static readonly lapse = AbilityUse.lapse.bind(AbilityUse);
@@ -47,8 +49,22 @@ export class HallRules {
     const act = this.kit.get(ability), dice = this.dice.keyed(`${actor.id}:${ability}:${when}`);
     if (!act) { throw new Error(`There is no ${ability} in the rules`); }
     const context = this.context(`${actor.id}:${ability}:${when}`, actor);
+    const whom = this.fighters.find(f => f.id === target), wound = whom?.statuses.find(s => s.id === HallRules.wound);
+    const was = wound && { ...wound }, from = this.events.length;
     AbilityUse.perform(act, target, dice, act.spell ? { ...context, free: true } : context);
+    if (whom) { this.heals(whom, from, was); }
   }
+  // The hall's own rule, and not the game's: what does no more than a single point leaves no wound that bleeds, or the
+  // first rat would be the end of whoever plays. One they had already stays as it was.
+  private heals(whom: Fighter, from: number, was?: Fighter['statuses'][number]): void {
+    const said = this.events.slice(from);
+    const harm = said.reduce((n, e) => n + (e.type === 'damage' && e.target === whom.id ? e.amount : 0), 0);
+    if (harm > 1 || !said.some(e => e.type === 'status' && e.target === whom.id && e.detail === HallRules.wound)) { return; }
+    whom.statuses = whom.statuses.flatMap(s => s.id !== HallRules.wound ? [s] : was ? [was] : []);
+    this.events.length = from;
+    for (const e of said) { if (e.type !== 'status' || e.detail !== HallRules.wound) { this.events.push(e); } }
+  }
+  static bleeds(f: Fighter): boolean { return f.statuses.some(s => s.id === this.wound); }
   // A round gone by: what lasts has one round less to last, and what tells on each in a turn has told on them.
   passes(): void {
     this.round++;

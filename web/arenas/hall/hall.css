@@ -1,0 +1,34 @@
+/* The words over the hall (HallWords). While it is played: one line, and two thin bars, neither under the hand. What is
+   laid over it lies below whoever plays, who stands at the middle. */
+.hall-words { position: absolute; inset: 0; pointer-events: none; }
+.hall-edge { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 44px 3px rgba(190, 36, 26, .7); }
+.hall-how { position: absolute; left: 50%; top: 56%; transform: translateX(-50%); margin: 0; width: max-content;
+  max-width: min(440px, calc(100vw - 32px)); text-align: center; color: var(--ivory); font: 400 16px/1.45 var(--told);
+  text-shadow: 0 1px 3px #000, 0 0 8px #000; }
+.hall-how[hidden] { display: none; }
+.hall-line { position: absolute; left: 50%; top: max(14px, env(safe-area-inset-top)); transform: translateX(-50%); margin: 0;
+  color: var(--ivory); font: 500 16px/1.4 var(--told); font-variant-numeric: tabular-nums; white-space: pre;
+  text-shadow: 0 1px 3px #000; }
+.hall-life { position: absolute; left: calc(50% - 90px); top: calc(max(14px, env(safe-area-inset-top)) + 28px); width: 180px;
+  height: 3px; background: #b6483f; transform-origin: left; }
+.hall-sparks { position: absolute; left: 0; right: 0; top: 0; height: 3px; background: #d9a950; transform-origin: left; }
+.hall-told { position: absolute; left: 50%; top: 57%; transform: translateX(-50%); display: flex; gap: 12px;
+  pointer-events: auto; }
+.hall-told[hidden] { display: none; }
+.hall-told:is([data-laid="end"], [data-laid="away"]) { flex-direction: column; gap: 6px; box-sizing: border-box; width: 340px;
+  max-width: calc(100vw - 24px); padding: 20px 22px; background: var(--surface); }
+.hall-told h1 { margin: 0 0 4px; font: 500 22px/1.3 var(--told); }
+.hall-told p { margin: 0; color: var(--dim); }
+.arenas .hall-card { display: flex; flex-direction: column; gap: 6px; width: 200px; min-height: 150px; padding: 16px;
+  background: var(--surface); border: 1.5px solid transparent; border-radius: 6px; }
+.arenas .hall-card:is(:hover, :focus-visible) { border-color: var(--accent-line); }
+.hall-card kbd { align-self: flex-start; min-width: 22px; text-align: center; font: 500 14px/20px var(--do); color: var(--dim);
+  border: 1px solid var(--accent-line); border-radius: 3px; }
+.hall-card .hall-key { margin-top: auto; color: var(--ivory); }
+.hall-card b { font: 500 18px/1.3 var(--told); color: var(--ivory); }
+.hall-card span { font: 400 15px/1.4 var(--told); color: var(--dim); }
+.arenas .hall-again { align-self: flex-start; margin: 10px 0 0 -14px; color: var(--ivory); font-size: 17px; }
+@media (max-width: 699px) {
+  .hall-told[data-laid="cards"] { flex-direction: column; width: min(320px, calc(100vw - 24px)); }
+  .arenas .hall-card { width: 100%; min-height: 0; }
+}

@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import type { Receipt } from '../src/survival/hall-types';
+import type { Receipt, Standing } from '../src/survival/hall-types';
 import { HallPlay } from '../web/arenas/hall/hall-play';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 import { HallRules } from '../web/arenas/hall/hall-rules';
@@ -13,6 +13,12 @@ class Far {
   onmessage: ((e: MessageEvent<Said>) => void) | null = null;
   readonly told: Told[] = [];
   postMessage(told: Told): void { this.told.push(told); }
+  // What happened, in a run that stands so, with rats where they are told to be.
+  tells(receipts: readonly Receipt[], rats: readonly number[] = [], how: Partial<Standing> = {}): void {
+    this.says({ receipts, rats: Float32Array.from(rats), you: { ...Far.fresh, ...how } });
+  }
+  static readonly fresh: Standing = { tick: 0, hp: 5, of: 5, level: 1, got: 0, needs: 4, pace: HandWalk.full,
+    wards: 0, bleeds: false };
   says(said: Said): void { this.onmessage!({ data: said } as MessageEvent<Said>); }
   get trod(): Trod[] { return this.told.flatMap(t => 'trod' in t ? t.trod : []); }
 }
@@ -55,44 +61,89 @@ describe('the hand in the plain hall', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
     for (let i = 0; i < 30; i++) { play.on(frame, { asked: [], heading: [0, 1] }); }
     expect(far(play.walk.at, start)).toBeCloseTo(HandWalk.full / 2, 3);
-    expect(worker.told).toEqual([{ key: 'one', rats: 0 }]);
-    worker.says({ ready: { hp: 4 } });
+    expect(worker.told).toEqual([{ key: 'one' }]);
+    worker.says({ ready: Far.fresh });
     for (let i = 0; i < 60; i++) { play.on(frame, { asked: i === 10 ? [{ does: 'strike' }] : [], heading: [0, -1] }); }
     expect(worker.trod.length).toBeWithin(29, 31);
     expect(worker.trod.filter(t => t.strikes)).toHaveLength(1);
     for (const [i, { at }] of worker.trod.entries()) { if (i) { expect(at[1]).toBeLessThan(worker.trod[i - 1]!.at[1]);
       } }
   });
-  test('uses the straw by walking up to it and striking, and bare floor for nothing', () => {
-    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
-    worker.says({ ready: { hp: 4 } });
-    play.on(frame, { asked: [{ does: 'use', at: [34, 22] }] });
-    expect(play.walk.goal).toBeUndefined();
-    play.on(frame, { asked: [{ does: 'use', at: [30, 13] }] });
-    for (let i = 0; i < 120; i++) { play.on(frame, { asked: [] }); }
-    expect(play.far).toBeWithin(0.7, 1.31);
-    expect(worker.trod.filter(t => t.strikes)).toHaveLength(1);
-  });
-  test('sees a bolt come to the straw before it tells what the rules said of it, and the straw then rocks', () => {
-    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
-    const event = { type: 'damage', amount: 4, target: 'straw' } as Extract<Receipt, { kind: 'rules' }>['event'];
-    worker.says({ ready: { hp: 4 } });
-    worker.says({ rats: new Float32Array(), receipts: [
-      { kind: 'looses', bolt: 1, ability: 'magic_missile', by: 'you', to: 'straw', at: start, tick: 1 },
-      { kind: 'lands', bolt: 1, on: 'straw', at: HallRoom.straw, tick: 9 }, { kind: 'rules', event, tick: 9 }] });
+  test('sees a bolt come to a rat before the rat falls, and a spark is then where it was', () => {
+    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')), at = [30, 14] as const;
+    worker.says({ ready: Far.fresh });
+    worker.tells([], [3, ...at]);
+    worker.tells([{ kind: 'looses', bolt: 1, ability: 'magic_missile', by: 'you', to: 'rat-3', at: start, tick: 1 },
+      { kind: 'lands', bolt: 1, on: 'rat-3', at, tick: 9 }, { kind: 'falls', who: 'rat-3', at, tick: 9 },
+      { kind: 'leaves', spark: 1, at, tick: 9 }]);
     play.on(frame, { asked: [] });
-    expect([play.bolts.all.length, play.done.met]).toEqual([1, 0]);
+    expect([play.bolts.all.length, play.done.fell]).toEqual([1, 0]);
     for (let i = 0; i < 4; i++) { play.on(frame, { asked: [] }); }
     expect(play.arm).toBe(1);
     for (let i = 0; i < 26; i++) { play.on(frame, { asked: [] }); }
-    expect([play.bolts.all.length, play.done.met, play.done.harm]).toEqual([0, 1, 4]);
-    expect(play.straw.since).toBeLessThan(400);
+    expect([play.bolts.all.length, play.done.fell]).toEqual([0, 1]);
+    expect(play.sparks.all.get(1)!.at).toEqual(at);
+    worker.tells([{ kind: 'comes', spark: 1, tick: 40 }]);
+    for (let i = 0; i < 30; i++) { play.on(frame, { asked: [] }); }
+    expect(play.sparks.all.size).toBe(0);
+  });
+  test('shows each point that is lost, of a bite or of a wound, and for a moment only', () => {
+    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
+    const lost = (amount: number, damageType: string): Receipt => ({ kind: 'rules', tick: 3, event: { type: 'damage', amount,
+      damageType, target: 'you' } as Extract<Receipt, { kind: 'rules' }>['event'] });
+    worker.says({ ready: Far.fresh });
+    worker.tells([lost(1, 'piercing'), lost(12, 'bleed')]);
+    play.on(frame, { asked: [] });
+    expect(play.hurts.all.map(h => [h.digits, h.wound])).toEqual([[[1], false], [[1, 2], true]]);
+    // The edge of the page comes up with it, is held by another, and goes again; and it never comes and goes by turns.
+    const edge = [play.hurts.edge];
+    for (let i = 0; i < 180; i++) {
+      if (i < 60 && i % 12 === 0) { worker.tells([lost(1, 'piercing')]); }
+      play.on(frame, { asked: [] });
+      edge.push(play.hurts.edge);
+    }
+    const most = edge.indexOf(edge.reduce((a, b) => Math.max(a, b)));
+    expect(edge[most]).toBeGreaterThan(0.95);
+    expect(edge.slice(20, 60).every(e => e > 0.8)).toBe(true);
+    expect([play.hurts.all, edge.at(-1)]).toEqual([[], 0]);
+  });
+  test('stands still with everything else while a card is chosen, tells the choice once, and goes as quick as it is told',
+    () => {
+    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
+    worker.says({ ready: Far.fresh });
+    worker.tells([{ kind: 'level', level: 2, cards: ['legs', 'wait', 'whole'], tick: 1 }]);
+    play.on(frame, { asked: [] });
+    const { at } = play.walk, told = worker.trod.length;
+    for (let i = 0; i < 30; i++) { play.on(frame, { asked: [{ does: 'strike' }], heading: [1, 0] }); }
+    expect([play.walk.at, worker.trod.length]).toEqual([at, told]);
+    play.takes(3);
+    expect(play.still).toBe(true);
+    play.takes(0);
+    worker.tells([{ kind: 'takes', card: 'legs', tick: 1 }], [], { pace: 9 });
+    for (let i = 0; i < 31; i++) { play.on(frame, { asked: [], heading: [1, 0] }); }
+    expect(worker.trod.filter(t => t.takes === 0)).toHaveLength(1);
+    expect([play.taken, far(play.walk.at, at) > HandWalk.full / 2 + 0.5]).toEqual([['legs'], true]);
+  });
+  test('ends with the run, and begins another from the same place', () => {
+    const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
+    worker.says({ ready: Far.fresh });
+    for (let i = 0; i < 9; i++) { play.on(frame, { asked: [], heading: [1, 0] }); }
+    worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', tick: 5 }], [1, 9, 9]);
+    play.on(frame, { asked: [] });
+    expect([play.over?.who, play.rats.all.size]).toEqual(['rat-1', 1]);
+    play.opens('two');
+    expect([play.over, play.rats.all.size, play.walk.at]).toEqual([undefined, 0, ground.stood(start)]);
+    expect(worker.told.at(-1)).toEqual({ key: 'two' });
+    // What was still said of the run before is let go.
+    worker.tells([{ kind: 'ends', by: 'blow', who: 'rat-1', tick: 6 }]);
+    play.on(frame, { asked: [] });
+    expect(play.over).toBeUndefined();
   });
   test('asks for the signature once it is rested, and not before', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')),
       asked = [{ does: 'signature' }] as const;
-    worker.says({ ready: { hp: 4 } });
-    worker.says({ rats: new Float32Array(), receipts: [{ kind: 'signs', rests: 10, tick: 1 }] });
+    worker.says({ ready: Far.fresh });
+    worker.tells([{ kind: 'signs', rests: 10, tick: 1 }]);
     play.on(frame, { asked: [] });
     expect(play.ready).toBeLessThan(0.01);
     for (let i = 0; i < 300; i++) { play.on(frame, { asked }); }
@@ -104,13 +155,13 @@ describe('the hand in the plain hall', () => {
   test('carries a rat by the frame from each place it is told at to the next, and lays it dead where it was seen',
     () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one'));
-    worker.says({ ready: { hp: 4 } });
+    worker.says({ ready: Far.fresh });
     for (const x of [5, 5.1, 5.2]) {
-      worker.says({ receipts: [], rats: Float32Array.of(7, x, 6) });
+      worker.tells([], [7, x, 6]);
       for (let i = 0; i < 2; i++) { play.on(frame, { asked: [] }); }
     }
     expect(play.rats.where('rat-7')![0]).toBeWithin(5.15, 5.21);
-    worker.says({ receipts: [{ kind: 'falls', who: 'rat-7', tick: 9 }], rats: new Float32Array() });
+    worker.tells([{ kind: 'falls', who: 'rat-7', at: [5.2, 6], tick: 9 }]);
     play.on(frame, { asked: [] });
     expect([play.done.fell, play.rats.all.get(7)!.dead !== undefined]).toEqual([1, true]);
   });

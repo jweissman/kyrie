@@ -1,0 +1,93 @@
+import { HallCards, type Kit } from './hall-cards';
+import { HallCast } from './hall-cast';
+import { HallDraws } from './hall-draws';
+import { HallFight } from './hall-fight';
+import { HallNames } from './hall-names';
+import { HallRules } from './hall-rules';
+import { HallSparks } from './hall-sparks';
+import { HallTide } from './hall-tide';
+import type { CardId, Ground, Hand, Happening, Place, Receipt, Standing } from './hall-types';
+
+// A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
+// from each that falls, a level for enough of them and a choice of three cards at it, and the end when whoever plays is
+// down. All of it stands still while a card is chosen. The same key and the same hand make the same run.
+export class HallRun {
+  readonly fight: HallFight;
+  readonly sparks: HallSparks;
+  level = 1;
+  // How many sparks have come since the last level.
+  got = 0;
+  fell = 0;
+  // The cards that are offered now, and those that were taken.
+  offers?: readonly CardId[];
+  readonly taken: CardId[] = [];
+  private readonly kit: Kit;
+  private readonly draws: HallDraws;
+  private readonly tide: HallTide;
+  private sees: Place = [14, 10];
+  private receipts: Receipt[] = [];
+  constructor(key: string, ground: Ground, { start, doors }: { start: Place; doors: readonly Place[] }) {
+    const you = HallCast.you(start), { slot, signature } = HallCast.spells();
+    this.fight = new HallFight(key, ground, you, { foes: [], slots: [slot], signature });
+    this.draws = new HallDraws(key);
+    this.tide = new HallTide(this.draws, ground, doors);
+    this.sparks = new HallSparks(ground, this.say.bind(this));
+    this.kit = { slot, signature, you, sparks: this.sparks };
+  }
+  // How many sparks make the next level, by a table of our own.
+  static needs(level: number): number { return Math.round(4 + 2 * (level - 1) + 0.3 * (level - 1) ** 2); }
+  get needs(): number { return HallRun.needs(this.level); }
+  get over(): boolean { return this.fight.over; }
+  get standing(): Standing {
+    const { level, got, needs, fight: { tick, player: { fighter, pace, wards = 0 } } } = this;
+    return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace, wards,
+      bleeds: HallRules.bleeds(fighter) };
+  }
+  // The next tick, as a fight has it. While cards are offered nothing goes on but the taking of one.
+  on(at: Place, hand: Hand = {}): readonly Receipt[] {
+    this.receipts = [];
+    if (this.over) { return []; }
+    if (this.offers) { this.takes(hand.takes); return this.receipts; }
+    const { fight, tide } = this;
+    this.sees = hand.sees ?? this.sees;
+    for (let n = tide.many(fight.tick, fight.foes.length); n > 0; n--) {
+      const { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
+      fight.enters(HallCast.foe(born, door));
+    }
+    for (const said of fight.on(at, hand)) { this.receipts.push(said); }
+    for (const r of [...this.receipts]) {
+      if (r.kind === 'falls' && r.who !== HallNames.you) { this.fell++; this.sparks.leaves(r.at); }
+    }
+    if (this.over) { this.say({ kind: 'ends', ...this.ended() }); return this.receipts; }
+    this.got += this.sparks.on(at);
+    if (this.got >= this.needs) { this.rises(); }
+    return this.receipts;
+  }
+  private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
+  // What brought whoever plays down: the last harm that was done to them, and whose it was.
+  private ended(): { by: 'wound' | 'blow'; who?: string } {
+    const { player: { fighter: { id, statuses } } } = this.fight;
+    const last = this.receipts.findLast(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.target === id);
+    const who = last?.kind === 'rules' && last.event.type === 'damage' ? last.event.actor : undefined;
+    return who === HallRules.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by } : { by: 'blow', who };
+  }
+  // A level: the books' hit points for it, and three cards.
+  private rises(): void {
+    const { kit, kit: { you: { fighter } } } = this;
+    this.got -= this.needs;
+    this.level++;
+    const more = HallCast.hp(this.level) - fighter.maxHp;
+    fighter.maxHp += more;
+    fighter.hp += more;
+    this.offers = HallCards.deal(kit, this.draws, this.level);
+    this.say({ kind: 'level', level: this.level, cards: this.offers });
+  }
+  private takes(which?: number): void {
+    const card = which === undefined ? undefined : this.offers?.[which];
+    if (!card) { return; }
+    HallCards.takes(card, this.kit);
+    this.taken.push(card);
+    this.offers = undefined;
+    this.say({ kind: 'takes', card });
+  }
+}

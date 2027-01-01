@@ -9,8 +9,7 @@ export class HallRoom {
   static readonly high = 1.2;
   private static readonly fine = 4;
   static readonly start: Point = [30, 20];
-  static readonly straw: Point = [30, 14];
-  // Where rats come in, one in the middle of each side.
+  // Where rats come in when all the hall is seen, one in the middle of each side.
   static readonly doors: readonly Point[] = [[32, 1.6], [62.4, 20], [32, 38.4], [1.6, 20]];
   // The walls: those about it, and those within.
   static readonly walls: readonly Box[] = [[1, 0, 62, 1], [1, 39, 62, 1], [0, 0, 1, 40], [63, 0, 1, 40],
