@@ -25,24 +25,18 @@ export class Furnisher {
         const rough = asked.made === 'cave' ? book.rough?.[piece.kind] : undefined;
         stage.set(rough ? { ...piece, kind: rough, across: 1, along: 1 } : piece, i < pieces.length ? 'use' : 'age');
       }
-      return stage.fixtures;
+      return stage.opened();
     });
   }
   // What stands in the rooms already, once a way has been cut into them: all of it but what is in that way, which has
   // been carried off.
   static cleared(laying: FloorLaying, fixtures: readonly PlanFixture[]): PlanFixture[] {
     return laying.rooms.flatMap(room => {
-      const doors = this.doors(room, laying), { ground } = laying, own = new Set(room.squares);
-      const stand = fixtures.filter(f => f.room === room.id);
-      let left = stand.filter(f => f.of !== undefined || !ground.squares(f.at).some(s => doors.includes(s)));
-      while (!Stage.crossed({ doors, own, ground }, left.map(f => f.at))) {
-        const last = left.findLast(f => f.of === undefined);
-        if (!last) { break; }
-        left = left.filter(f => f !== last);
-      }
-      // Lights stand on both sides of an altar, or on neither.
+      const doors = this.doors(room, laying), { ground } = laying, stand = fixtures.filter(f => f.room === room.id);
+      const left = stand.filter(f => f.of !== undefined || !ground.squares(f.at).some(s => doors.includes(s)));
       const lights = left.filter(f => f.kind === 'brazier' && f.of === undefined);
-      return lights.length === 1 && left.some(f => f.kind === 'altar') ? left.filter(f => f !== lights[0]) : left;
+      return Stage.opened(room, doors, ground, lights.length === 1 && left.some(f => f.kind === 'altar')
+        ? left.filter(f => f !== lights[0]) : left);
     });
   }
   // The squares of a room its ways and its stairs come into.

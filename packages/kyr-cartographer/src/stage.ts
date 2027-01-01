@@ -24,6 +24,8 @@ export class Stage {
   // How far across the room is, and how far down from its head.
   private readonly wide: number;
   private readonly long: number;
+  // How much of a square whoever stands in it leaves free on each side.
+  private static readonly about = 0.2;
   private why: Why = { by: 'use' };
   readonly fixtures: PlanFixture[] = [];
   constructor(private readonly ground: Ground, private readonly room: PlanRoom,
@@ -179,6 +181,34 @@ export class Stage {
     const all = [...this.fixtures.map(f => f.at), ...more];
     return new Set(all.flatMap(at => this.squares(at))).size <= this.own.size * 0.45
       && Stage.crossed({ doors: this.doors, own: this.own, ground: this.ground }, all);
+  }
+  // What is left standing, once whoever has to walk there can go from each door to every other.
+  opened(): PlanFixture[] { return Stage.opened(this.room, this.doors, this.ground, this.fixtures); }
+  // The same of any room: whatever shuts one of its doors is carried off, the least of it that will do, and never what
+  // is the world's.
+  static opened(room: PlanRoom, doors: readonly number[], ground: Ground,
+    things: readonly PlanFixture[]): PlanFixture[] {
+    const own = this.walked(room, doors, ground);
+    let left = [...things];
+    while (!this.crossed({ doors, own, ground }, left.map(f => f.at))) {
+      const mine = left.filter(f => f.of === undefined), now = left;
+      const gone = mine.findLast(f => this.crossed({ doors, own, ground }, now.filter(g => g !== f).map(g => g.at)))
+        ?? mine.at(-1);
+      if (!gone) { break; }
+      left = left.filter(f => f !== gone);
+    }
+    // Lights stand on both sides of an altar, or on neither.
+    const lights = left.filter(f => f.kind === 'brazier' && f.of === undefined);
+    return left.length < things.length && lights.length === 1 && left.some(f => f.kind === 'altar')
+      ? left.filter(f => f !== lights[0]) : left;
+  }
+  // The squares of a room that a body has room on: where its wall bends across a square, or comes far into it, nobody
+  // goes by there, however much of its floor is seen. All of them, where its doors are not joined by those alone.
+  private static walked(room: PlanRoom, doors: readonly number[], ground: Ground): ReadonlySet<number> {
+    const line = PlanWalls.line(room), all = new Set(room.squares), { about } = this;
+    const own = new Set(room.squares.filter(s => doors.includes(s)
+      || PlanSolids.clear(line, [ground.x(s) + about, ground.y(s) + about, 1 - 2 * about, 1 - 2 * about]) >= 0));
+    return this.crossed({ doors, own, ground }, []) ? own : all;
   }
   // Whether every door of a room can be come to from every other, about what stands in it.
   static crossed(room: { doors: readonly number[]; own: ReadonlySet<number>; ground: Ground },
