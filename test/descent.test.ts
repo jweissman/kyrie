@@ -80,9 +80,9 @@ class Descent {
       if (!c && this.tends.test(step) && this.whole(s)) { continue; }
       const offered = () => PlayerView.choices(s.campaign).map(x => x.choice.name).join(' | ');
       if (!c) { throw new Error(`Choice ${i + 1}, ${step}, is not offered: ${offered()}`); }
-      await Played.leg(s, c.choice.id);
+      await Played.leg(s, c.choice.id, Played.pressed);
       const asked = FavourAsked.answer(PlayerView.choices(s.campaign).map(x => ({ id: x.choice.id })));
-      if (asked) { await Played.leg(s, asked.id); }
+      if (asked) { await Played.leg(s, asked.id, Played.pressed); }
     }
     return s;
   }
