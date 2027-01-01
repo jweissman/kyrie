@@ -1631,6 +1631,7 @@
     "test/small/arena-play.test.ts": 51,
     "test/small/effects.test.ts": 8,
     "test/small/figure-mesh.test.ts": 28,
-    "test/small/arena-rests.test.ts": 20
+    "test/small/arena-rests.test.ts": 20,
+    "test/small/arena-shown.test.ts": 12
   }
 }
