@@ -113,8 +113,12 @@ export class TradeQuestion {
   }
   private static early({ drawn, each }: { drawn?: Drawn | undefined; each: Record<string, Choice[]> },
     c: Choice): number {
-    const drawing = Math.min(this.plain, ...(each[c.id] ?? [c]).map(x => drawn?.(x) ?? this.plain));
+    const drawing = this.first((each[c.id] ?? [c]).map(x => drawn?.(x) ?? this.plain));
     return c.does === TradeUse.haggle ? Math.min(drawing, 1) : drawing;
+  }
+  // How strongly the strongest of them draws the eye.
+  private static first(drawing: readonly number[]): number {
+    return drawing.reduce((a, b) => Math.min(a, b), this.plain);
   }
   // All that was found, sold at once, before each thing by itself (OR-13283).
   private static allFirst(sales: Choice[]): Choice[] {
@@ -129,8 +133,8 @@ export class TradeQuestion {
   static opens(q: Trading, drawn: Drawn): string {
     const sides = this.sides(q, { who: '', purse: Infinity });
     const each = this.each(q);
-    const [buying, selling] = sides.map(x => Math.min(this.plain,
-      ...x.entries.flatMap(c => each[c.id] ?? [c]).map(drawn))) as [number, number];
+    const [buying, selling] = sides.map(x => this.first(
+      x.entries.flatMap(c => each[c.id] ?? [c]).map(drawn))) as [number, number];
     if (selling < buying) { return 'focus:trade:sell'; }
     return buying === this.plain && sides.every(x => x.entries.length) ? 'focus:trade:ask' : 'focus:trade:on';
   }

@@ -32,7 +32,7 @@ describe('a thing on a counter', () => {
     expect(counter.filter(r => /longsword/i.test(r.label)).map(r => [r.label, !!r.disabled])).toEqual([['A longsword', true]]);
     const whom = await rows(t, row(/dagger/i).command!);
     expect(whom.map(r => [r.label, r.priced?.versus])).toEqual([['A dagger for you', 'worse than your battleaxe'],
-      ['A dagger for Bran', 'worse than their battleaxe']]);
+      ['A dagger for Bran', 'worse than the battleaxe in hand']]);
     await t.perform(whom[1]!.command!);
     expect(t.screen.items.filter(i => i.kind === 'dagger').map(i => i.ownerName)).toEqual(['Bran']);
   });

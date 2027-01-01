@@ -11,13 +11,14 @@
     }
   },
   "complication": {
-    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake; and the favours somebody who goes with the company may ask (OR-11135), by the ground each is asked on (Stage … of any complication on road): data/generation/scenes/fellows.kyrt. The small pleasures of a country (OR-11379) stand on ground of their own, pastime, which nothing asks for: src/world/region-pastimes.ts deals them out from data/generation/scenes/pastimes.json.",
+    "about": "What may turn up inside a situation that has a socket for it (snag (a complication of belonging)), by what is at stake; and the favours somebody who goes with the company may ask (OR-11135), by the ground each is asked on (Stage … of any complication on road): data/generation/scenes/fellows.kyrt. The small pleasures of a country (OR-11379) stand on ground of their own, pastime, which nothing asks for: src/world/region-pastimes.ts deals them out from data/generation/scenes/pastimes.json. So with founder, a founder's vault, which a village stages for itself (data/generation/town/village.kyrt).",
     "discriminator": "stakes",
     "groups": {
       "belonging": [
         "own-kin",
         { "brick": "dark-lamp", "on": ["town"] },
         { "brick": "left-wedding", "on": ["road"] },
+        { "brick": "borrowed-coat", "on": ["founder"] },
         { "brick": "barbers-chair", "on": ["pastime"] },
         { "brick": "bean-draughts", "on": ["pastime"] },
         { "brick": "brown-dog", "on": ["pastime"] },
@@ -37,6 +38,7 @@
       ],
       "livelihood": [
         "founders-bushel",
+        { "brick": "borrowed-coat", "on": ["founder"] },
         { "brick": "tin-bird", "on": ["road"] },
         { "brick": "first-loaf", "on": ["pastime"] },
         { "brick": "red-cow", "on": ["pastime"] }
