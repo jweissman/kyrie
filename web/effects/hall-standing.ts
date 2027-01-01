@@ -65,7 +65,11 @@ export class HallStanding {
     clock.at('marks');
     gl.depthFunc(gl.GREATER);
     marks.rings(through, view, { points, hidden: true, deep });
-    if (frame.opens) { by.things.through(people.filter(p => frame.who.some(w => w.id === p.one.id)), hall); }
+    // And whoever plays, as through a veil, whatever is before them: a wall, a pillar, or the crowd that they are in.
+    if (frame.opens) {
+      gl.depthFunc(gl.ALWAYS);
+      by.things.through(people.filter(p => frame.who.some(w => w.id === p.one.id)), hall);
+    }
     gl.depthFunc(gl.LEQUAL);
   }
   private pools(frame: Frame, hall: Hall, people: readonly Placed[], { pools, things, has }: With): void {

@@ -37,6 +37,8 @@ export class HallFeel {
       this.feels('signed', [dx / far, dy / far]);
     }
     if (r.kind === 'smites') { this.clubbed([r.at[0] - x, r.at[1] - y]); }
+    if (r.kind === 'treads') { this.blows.feels(0.8, [0, 1]); }
+    if (r.kind === 'parries') { this.blows.feels(0.2, [-r.way[0], -r.way[1]]); }
     if (r.kind === 'level') { this.feels('level'); }
     if (r.kind === 'finds') { this.feels('found'); }
   }

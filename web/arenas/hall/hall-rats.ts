@@ -25,15 +25,17 @@ export interface Rat { was: Point; at: Point; since: number; facing: number; gon
   smote?: Blow; has?: number;
   large?: number; crouches?: number; snaps?: number; held?: boolean; hung?: number; dead?: number; struck?: Hit;
   burns?: number; alight?: number; quenched?: number; lick?: Point; flies?: Flies; waits?: boolean;
-  deep?: number; chilled?: number; cracked?: number; acid?: number }
+  deep?: number; chilled?: number; cracked?: number; acid?: number;
+  lifted?: { since: number; lasts: number; from: Point } }
 // burns: how long since a great fire came upon it. alight, quenched: how long since it caught fire, and since it
 // burnt out (HallBurning); and lick: where the one was that it caught it of. waits: it is thrown, and the bolt
 // that does it is not seen to have come yet. deep, chilled: how deep the cold in it is, and since when; cracked: how
-// long since it was broken; and acid: since acid last told on it.
+// long since it was broken; and acid: since acid last told on it. lifted: whoever plays has hold
+// of it, since when, and for how long; and where it was.
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
-// when it lies, and since when it gets up.
+// when it lies, and since when it gets up; high: how high it was as that began.
 export interface Flies { since: number; way: Point; far: number; lasts: number; from: Point; lies?: number;
-  rises?: number }
+  rises?: number; high?: number }
 // How one was struck last, and how long since (Dealt).
 type Hit = Omit<Dealt, 'id' | 'who' | 'at' | 'harm'>;
 
@@ -60,7 +62,7 @@ export class HallRats {
     for (let i = 0; i < rats.length; i += 5) {
       const at: Point = [rats[i + 1]!, rats[i + 2]!], rat = this.all.get(rats[i]!);
       const held = !!(rats[i + 3]! & 1), large = rats[i + 3]! & 2 ? HallRats.dire : 1;
-      if (rat?.waits) { continue; }
+      if (rat?.waits || rat?.lifted) { continue; }
       if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0, held }); continue; }
       this.all.set(rats[i]!, { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held, large,
         kind: HallRats.kinds[rats[i + 4] ?? 0]! });
@@ -99,19 +101,36 @@ export class HallRats {
     const rat = this.all.get(HallNames.number(who));
     if (!rat) { return; }
     delete rat.waits;
-    for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses'] as const) { delete rat[what]; }
-    rat.flies = { since: 0, way, far, lasts: lasts * 1000, from: HallRats.seen(rat) };
+    for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses'] as const) {
+      delete rat[what];
+    }
+    rat.flies = { since: 0, way, far, lasts: lasts * 1000, from: HallRats.seen(rat),
+      ...rat.lifted && { high: HallRats.held } };
+    delete rat.lifted;
+  }
+  // How high whoever is held overhead is, in squares.
+  static readonly held = 1.3;
+  // Taken hold of: whatever it was at is over, and if it was dead it does not burn away in anybody's hands.
+  private static seized(rat: Rat, lasts: number): void {
+    for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses', 'flies'] as const) {
+      delete rat[what];
+    }
+    if (rat.dead !== undefined) { rat.dead = 0; }
+    rat.lifted = { since: 0, lasts: lasts * 1000, from: HallRats.seen(rat) };
   }
   // What the rules say that one does, besides to go.
   does(r: Happening): void {
     const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
     if (!rat) { return; }
+    if (r.kind === 'seizes') { HallRats.seized(rat, r.lasts); }
     if (r.kind === 'drops') { delete rat.waits; }
     if (rat.flies) {
       if (r.kind === 'drops') { rat.flies.lies ??= 0; }
       if (r.kind === 'rises') { rat.flies.rises ??= 0; }
     }
-    if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else { rat.crouches = HallRats.crouches; } }
+    if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else {
+      rat.crouches = HallRats.crouches; }
+    }
     if (r.kind === 'swings' && rat.crouches) { HallRats.snap(rat); }
     if (r.kind === 'catches') {
       Object.assign(rat,
@@ -169,6 +188,12 @@ export class HallRats {
       rat.hung = Math.max(0, rat.hung - ms / 150);
     }
   }
+  // In the hands of whoever plays, and with them as they go.
+  private static lifts(rat: Rat, lifted: NonNullable<Rat['lifted']>, [x, y]: Point, ms: number): void {
+    const { from: [a, b] } = lifted, part = Math.min(1, (lifted.since += ms) / lifted.lasts / 0.6);
+    const at: Point = [a + (x - a) * part, b + (y + 0.06 - b) * part];
+    Object.assign(rat, { was: at, at, since: 0 });
+  }
   private static snap(rat: Rat): void {
     delete rat.crouches;
     rat.snaps = 0;
@@ -209,6 +234,7 @@ export class HallRats {
         if (rat[fire] !== undefined) { rat[fire] += ms; }
       }
       HallRats.flying(rat, ms);
+      if (rat.lifted && you) { HallRats.lifts(rat, rat.lifted, you, ms); continue; }
       if (rat.dead !== undefined) {
         rat.dead += ms;
         rat.since += ms;

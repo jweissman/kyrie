@@ -3,6 +3,7 @@ import type { Effect, View } from '../effects/effect-types';
 import type { Pieces } from '../effects/spells/piece';
 import type { Carriage } from './figure/carriage';
 import type { Thrown } from './figure/jointed';
+import type { Wielding } from './figure/wielding';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
 import type { Opened } from './arena-well';
@@ -37,12 +38,12 @@ export interface Loosing { aim: number; since: number; was: number }
 // whirls: for how many seconds a sling has gone round over its head (BeastPlayed);
 // draws: how far a bow is drawn, to 1, and from there to 2 how far it is let down. gathers, bites: how far
 // through the crouch before a bite or a spring, and through that itself; from: which way the blow came from that it was
-// last struck by; thrown: how far it is through being thrown. who: which of those of one name it is, by any number,
-// where they are not all alike (Peoples.crowd).
+// last struck by; thrown: how far it is through being thrown; wields: what it does with its weapon. who: which of those
+// of one name it is, by any number, where they are not all alike (Peoples.crowd).
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; cast?: number;
   looses?: Loosing; spreads?: number; aims?: number; hurt?: number; lies?: number; light?: boolean; whirls?: number;
   draws?: number; gathers?: number; bites?: number; from?: number; who?: number; borne?: Carriage | undefined;
-  thrown?: Thrown }
+  thrown?: Thrown; wields?: Wielding | undefined }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that

@@ -36,6 +36,7 @@ export class HallPieces {
       this.throws({ at: r.at, of: 'stone', many: Math.min(9, Math.round(r.hard * 3.5)), pace: 2.4, way: back, up: 0.4 });
     }
     if (r.kind === 'smites') { this.throws({ at: r.at, of: 'stone', many: 12, pace: 3.6 }); }
+    if (r.kind === 'treads') { this.throws({ at: r.at, of: 'stone', many: 18, pace: 4.6 }); }
     if (r.kind === 'bursts') { this.throws({ at: r.at, of: 'stone', many: 22, pace: 6.5 }); }
   }
   private chance(n: number): number {
@@ -49,7 +50,7 @@ export class HallPieces {
       this.all.push({ x: x + Math.cos(turn) * 0.12, y: y + Math.sin(turn) * 0.12, up: up * (0.4 + this.chance(3)), of,
         pace: [(Math.cos(turn) * 0.6 + wx) * out, (Math.sin(turn) * 0.6 + wy) * out,
           pace * (0.5 + 0.9 * this.chance(4))],
-        shape: Math.floor(this.chance(5) * 4), size: 0.5 + 0.8 * this.chance(6) ** 2, since: 0 });
+        shape: Math.floor(this.chance(5) * 4), size: (of === 'clay' ? 0.5 : 0.32) + (of === 'clay' ? 0.8 : 0.5) * this.chance(6) ** 2, since: 0 });
     }
     this.all = this.all.slice(-HallPieces.most);
   }

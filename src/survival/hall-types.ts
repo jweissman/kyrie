@@ -53,9 +53,15 @@ export interface Likeness { id: string; as: 'image' | 'likeness' | 'double'; at:
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
   | 'ray_of_frost' | 'scorching_ray' | 'lightning_bolt' | 'cone_of_cold' | 'ice_storm' | 'grease' | 'gust_of_wind'
   | 'acid_arrow' | 'shatter' | 'invulnerability' | 'protection_from_arrows';
-// What a level is a choice of: one of these spells; or, of a charm, which of these slots it goes to: on the spell that
-// stands there, for good, or alone where none does; or, past the books' last level, one of these masteries.
-export interface Offered { spells: readonly SpellId[]; charm?: CharmName; masteries?: readonly MasteryName[];
+// What whoever plays is, by the name of their class in the rules.
+export type Calling = 'mage' | 'warrior';
+// What one who fights with arms can learn (HallArms).
+export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry';
+// What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
+// charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does; or, past
+// the books' last level, one of these masteries.
+export interface Offered { spells: readonly (SpellId | ArmId)[]; again?: readonly ArmId[]; charm?: CharmName;
+  masteries?: readonly MasteryName[];
   slots?: readonly { slot: SlotName; spell?: SpellId }[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
@@ -87,12 +93,18 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // shared: a blow has told on another too, who is not whoever plays. lies, finds: a thing of the catalogue (of) is left,
 // and what it is worth in gold; and is picked up. ebbs: the
 // flames that were to be held for so long are let go now. crouches: a rat is about to spring, or to bite. catches,
-// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down. harms:
-// a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a wound; how
-// many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt that brought
-// it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it has come
-// against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the jars stand
-// (HallJars), and one is broken, by what came so.
+// quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down.
+// harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
+// wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
+// that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
+// has come against another, or a wall; drops: it has come to rest; rises: it is up again. jars, shatters: where the
+// jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and lands so many
+// seconds after (up), and has gone through its arc, from the right of whoever strikes or from their left (side); beat:
+// which of three in a row it is; lasts: how long until the next can come. seizes, heaves: somebody is taken hold of,
+// for so long, and is thrown by hand. hard: how much of a charge was behind a stroke, to 1 (HallStance); braces,
+// charges: whoever plays is planted, or has run far enough for a charge, or is so no more; circles, circled: a blade is
+// drawn back to go all round, so many times, and has gone; parries: one has turned a blow, or a shot; leaps, treads:
+// one leaps, and has come down among them.
 // casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
 // goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
 // and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
@@ -105,6 +117,18 @@ export type Happening =
   | { kind: 'lands'; bolt: number; on: string; at: Place }
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
   | { kind: 'swings'; who: string }
+  | { kind: 'winds'; way: Place; side: 1 | -1; beat: number; up: number; lasts: number; arc: number }
+  | { kind: 'strokes'; at: Place; way: Place; side: 1 | -1; beat: number; reach: number; arc: number; met: number;
+    hard: number }
+  | { kind: 'seizes'; who: string; lasts: number }
+  | { kind: 'heaves'; who: string; at: Place; way: Place }
+  | { kind: 'braces'; set: boolean }
+  | { kind: 'charges'; set: boolean }
+  | { kind: 'circles'; at: Place; up: number; far: number; rounds: number; again: number }
+  | { kind: 'circled'; at: Place; far: number; met: number }
+  | { kind: 'parries'; who: string; at: Place; way: Place; shot: boolean }
+  | { kind: 'leaps'; at: Place; to: Place; lasts: number }
+  | { kind: 'treads'; at: Place; far: number; met: number }
   | { kind: 'touches'; ability: string; who: string }
   | { kind: 'fans'; at: Place; way: Place; far: number; lasts?: number; turned?: number }
   | { kind: 'sweeps'; way: Place }
@@ -154,7 +178,7 @@ export type Happening =
   | { kind: 'leaves'; spark: number; at: Place }
   | { kind: 'comes'; spark: number; to?: string }
   | { kind: 'level'; level: number; offers?: Offered }
-  | { kind: 'learns'; spell: SpellId }
+  | { kind: 'learns'; spell: SpellId | ArmId }
   | { kind: 'masters'; mastery: MasteryName; offers?: Offered }
   | { kind: 'charmed'; charm: CharmName; slot: SlotName; spell?: SpellId }
   | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }

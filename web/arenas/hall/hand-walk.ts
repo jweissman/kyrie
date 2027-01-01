@@ -21,12 +21,35 @@ export class HandWalk {
   gone = 0;
   pace = 0;
   private way: Point[] = [];
+  // A leap that they are in the middle of: from where, to where, for how many seconds, and how long since.
+  private leap?: { from: Point; to: Point; lasts: number; since: number } | undefined;
+  // How high off the floor they are at the most, in squares: of a leap on the spot, and for each square of it.
+  private static readonly rises = { least: 0.7, each: 0.09 } as const;
+  // How high they are now.
+  up = 0;
   private side = 1;
   constructor(private readonly ground: ArenaGround, start: Point) { this.at = ground.stood(start); }
   // To a place, round what is between; where that is, if there is a way.
   to(place: Point): Point | undefined { this.way = this.ground.way(this.at, place); return this.goal; }
   get goal(): Point | undefined { return this.way.at(-1); }
   stop(): void { this.way = []; }
+  // Off the floor and over whoever is between, and down at a place; until then the hand does nothing.
+  leaps(to: Point, lasts: number): void {
+    this.leap = { from: this.at, to, lasts, since: 0 };
+    this.way = [];
+  }
+  private aloft(ms: number): boolean {
+    const { leap } = this, { least, each } = HandWalk.rises;
+    if (!leap) { return false; }
+    const { from: [x, y], to, lasts } = leap, part = Math.min(1, (leap.since += ms / 1000) / lasts);
+    const [dx, dy] = [to[0] - x, to[1] - y], far = Math.hypot(dx, dy);
+    this.at = [x + dx * part, y + dy * part];
+    this.up = (least + each * far) * 4 * part * (1 - part);
+    this.pace *= Math.exp(-ms / HandWalk.limbs);
+    if (far > 0.1) { this.turn(Math.atan2(dy, dx), ms); }
+    if (part === 1) { [this.leap, this.up, this.pace] = [undefined, 0, 0]; }
+    return true;
+  }
   turn(facing: number, ms: number): void {
     const by = facing - this.facing, part = 1 - Math.exp(-ms / HandWalk.turns);
     this.facing += Math.atan2(Math.sin(by), Math.cos(by)) * part;
@@ -34,6 +57,7 @@ export class HandWalk {
   // So many milliseconds on: as they are headed by hand (so much across and down), which ends any way they were on; or
   // else along their way. Whether they went.
   on(ms: number, heading?: Point): boolean {
+    if (this.aloft(ms)) { return false; }
     const from = this.at, far = this.full * ms / 1000;
     if (heading) { this.way = []; }
     if (heading?.some(Boolean)) { this.goes(heading, far); } else { this.along(far); }

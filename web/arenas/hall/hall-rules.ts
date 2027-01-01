@@ -1,7 +1,7 @@
 import type { PackAsked } from '../../../src/presentation/pack-told';
 import { HallClock } from '../../../src/survival/hall-clock';
 import type { Kept } from '../../../src/survival/hall-kept';
-import type { Hand, Place, Standing } from '../../../src/survival/hall-types';
+import type { Calling, Hand, Place, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
 import type { Film, Said, Told, Trod } from './hall-told';
 
@@ -11,7 +11,7 @@ export interface Far { postMessage(told: Told): void; terminate?(): void;
 export type Heard = Extract<Said, { receipts: unknown }>;
 
 // What a play asks of the rules, or of whatever stands in for them (HallReel).
-export type Runs = Pick<HallRules, 'you' | 'on' | 'taken' | 'does' | 'opens'>;
+export type Runs = Pick<HallRules, 'you' | 'on' | 'taken' | 'does' | 'opens' | 'calling'>;
 
 // The page's end of the rules. It keeps their clock, of even ticks, by the time the frames take; sends where whoever
 // plays was at each; and holds what comes back until a frame asks for it. Nothing here is waited for.
@@ -29,8 +29,10 @@ export class HallRules {
   static worker(): Far | undefined {
     try { return new Worker('hall/hall-rules.js'); } catch { return undefined; }
   }
-  // floor: the hall of every run there is here.
-  constructor(private readonly far: Far | undefined, key: string, floor?: Floor) {
+  // The calling that there is a run for, by the name of a class: a mage's, where it has none of its own.
+  static as(of?: string | null): Calling { return of === 'warrior' ? of : 'mage'; }
+  // floor, calling: the hall of every run there is here, and what whoever plays is in it.
+  constructor(private readonly far: Far | undefined, key: string, floor?: Floor, readonly calling: Calling = 'mage') {
     if (!far) { this.none = true; return; }
     far.onerror = this.stopped.bind(this);
     far.onmessage = this.said.bind(this);
@@ -39,7 +41,7 @@ export class HallRules {
   // A run begun, by its key; or taken up from where another stood.
   opens(key: string, floor?: Floor, from?: Kept): void {
     [this.you, this.heard, this.hand, this.was] = [undefined, [], {}, undefined];
-    this.far?.postMessage({ key, ...floor && { floor }, ...from && { from } });
+    this.far?.postMessage({ key, calling: this.calling, ...floor && { floor }, ...from && { from } });
   }
   ends(): void { this.far?.terminate?.(); }
   private stopped({ message }: { message: string }): void {
