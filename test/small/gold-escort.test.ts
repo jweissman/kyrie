@@ -32,7 +32,7 @@ const pens = `
 describe('someone to be taken home', () => {
   it('is led to be asked along first, and then home, never told to go their own way', async () => {
     const t = await Tiny.start(pens, { horizon: ['inhabitants'] });
-    for (const go of ['road,t__hill', 'hole,t__mouth', 'rope,t__pit']) { await t.perform(`go(t__${go})`); }
+    await t.through(...['road,t__hill', 'hole,t__mouth', 'rope,t__pit'].map(go => `go(t__${go})`));
     t.follow('take');
     const led: (string | undefined)[] = [];
     for (let n = 0; n < 6 && !t.world.test(ModuleWriter.call('t__freed', 't__boy')); n++) {
@@ -50,7 +50,7 @@ describe('someone to be taken home', () => {
     const taken = pens.replace(/Objective take .*$/m, `Objective take when acceptsEscort(boy, party) and not freed(boy)
       "{boy} wants taking home to {town}.".`).replace('of 1 at green', 'of 1 at hill');
     const t = await Tiny.start(taken, { horizon: ['inhabitants'] });
-    for (const go of ['hole,t__mouth', 'rope,t__pit']) { await t.perform(`go(t__${go})`); }
+    await t.through(...['hole,t__mouth', 'rope,t__pit'].map(go => `go(t__${go})`));
     t.follow('take');
     for (const act of ['lead(t__boy)', 'travel:t__hill', 'go(t__road,t__green)']) {
       expect(t.gold[0]?.for ?? t.gold[0]?.command).toBe(act);

@@ -131,7 +131,7 @@ describe('the aims held beside one followed', () => {
   it('are led nowhere, and led again as soon as none is followed', async () => {
     const t = await Tiny.start(yard, { horizon: [] }), lead = spyOn(AimLeading, 'lead');
     const led = async () => {
-      lead.mockClear(); await t.perform('wait'); t.look();
+      lead.mockClear(); await t.perform('wait'); expect(t.look().glance.acts).not.toEqual([]);
       return [...new Set(lead.mock.calls.map(([, , def]) => def.id))].sort();
     };
     try {

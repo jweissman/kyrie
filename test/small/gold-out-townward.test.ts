@@ -96,7 +96,7 @@ describe('the way out of a site walked through', () => {
         Change dig "Dig the portal out" from fallen to dug needing shovel. }
       Company party "You" of 1 at green.
       Goal false.`, { party, horizon: ['conflict', 'probing', 'belongings'] });
-    for (const step of ['go(t__road,t__end)', 'go(t__slope,t__portal)']) { await t.perform(step); }
+    await t.through('go(t__road,t__end)', 'go(t__slope,t__portal)');
     expect(led(t)).toEqual(["out To the road's end"]);
   });
 });

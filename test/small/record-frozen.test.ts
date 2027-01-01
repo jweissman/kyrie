@@ -57,7 +57,7 @@ describe('the record, frozen as it is appended', () => {
       closed.push(this.digest);
       return event;
     };
-    try { for (const act of [candle, 'wait']) { await t.perform(act); } } finally { CommandResult.prototype.close = close; }
+    try { await t.through(candle, 'wait'); } finally { CommandResult.prototype.close = close; }
     const steps = s.transcript.steps.slice(-2).map(x => x.digest);
     expect(closed).toEqual(steps as string[]);
     expect(closed.at(-1)).toBe(Digest.of(t.campaign));

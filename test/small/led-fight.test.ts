@@ -30,7 +30,7 @@ ${DeepSounds.beside({ id: 'band', room: 'hall', temperament: 'territorial' }, ['
 const at = async (kyr: string, party: readonly object[] = pair) => {
   const t = await Tiny.start(kyr, { horizon: ['conflict', 'inhabitants', 'probing', 'services'], party: party as never });
   t.follow('find');
-  for (const way of ['go(t__track,t__mouth)', 'go(t__way_in,t__adit)']) { await t.perform(way); }
+  await t.through('go(t__track,t__mouth)', 'go(t__way_in,t__adit)');
   const row = Marks.on(t.screen, [ChoiceList.ways(t.screen.exits)])[0]!.choices
     .flatMap(c => [c, ...c.children ?? []]).find(c => c.command === 'go(t__arch,t__hall)')!;
   return { t, row };

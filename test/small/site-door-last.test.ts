@@ -26,7 +26,7 @@ const mill = `
   Goal rung(party).`;
 const inside = async (kyr: string) => {
   const t = (await Tiny.start(kyr, { horizon: ['inhabitants', 'probing', 'belongings'] })).follow('bell');
-  for (const s of ['mouth,t__culvert', 'duct,t__hall']) { await t.perform(`go(t__${s})`); }
+  await t.through(...['mouth,t__culvert', 'duct,t__hall'].map(s => `go(t__${s})`));
   return t;
 };
 describe('a door of the site seen from within', () => {

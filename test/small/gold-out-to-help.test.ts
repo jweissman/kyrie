@@ -69,8 +69,8 @@ describe('the way out to whoever would go along', () => {
     const t = await Tiny.start(row(work), { horizon: ['conflict', 'belongings'],
       party: [{ name: 'Alma', raceId: 'human', classId: 'warrior' }] });
     t.follow('slay');
-    for (const step of ['go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
-      'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait']) { await t.perform(step); }
+    await t.through('go(t__lane,t__ford)', 'go(t__track,t__mouth)', 'go(t__way_in,t__adit)',
+      'light_item(t__party_1__torch)', 'go(t__drift,t__stope)', 'go(t__drift,t__adit)', 'wait');
     expect(t.glance.continuance?.said).toContain('ask Hob, at the green, to go with you');
     expect(t.glance.acts.map(a => a.label)).toEqual(['Out to the ford']);
     expect(t.gold.map(a => a.label)).toEqual(['Out to the ford']);

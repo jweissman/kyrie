@@ -105,7 +105,7 @@ describe('the fever\'s gold, with herbs sold in the town', () => {
   Initially Assert established(word). Initially Assert knows(party, word).`;
     const told = (await start(town(1, word), { horizon })).follow('fever');
     const seen = await start(town(1), { horizon });
-    for (const s of ['fell', 'green']) { await seen.perform(`go(t__hill_path,t__${s})`); }
+    await seen.through(...['fell', 'green'].map(s => `go(t__hill_path,t__${s})`));
     for (const t of [told, seen.follow('fever')]) {
       expect(page(t)).toEqual([['To the hills'], undefined]);
       await t.play('To the hills');

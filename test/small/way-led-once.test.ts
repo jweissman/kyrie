@@ -86,7 +86,7 @@ describe('a way led once', () => {
   it('is not led straight back for the aim where the aim has just led the company out', async () => {
     const back = async (out: Promoted['why']) => {
       const t = await Tiny.start(stone, { horizon: ['inhabitants', 'probing'] });
-      for (const to of ['t__ride', 't__stones']) { await t.perform(`go(t__slope,${to})`); }
+      await t.through(...['t__ride', 't__stones'].map(to => `go(t__slope,${to})`));
       LedPages.keep(t.campaign, { again: LedAgain.page(t.page, [{ choice: 't__ride', command: 'go(t__slope,t__ride)', why: out } as Promoted], []) });
       await t.perform('go(t__slope,t__ride)');
       return LedAgain.hold(t.campaign, 't__ride', [{ choice: 't__stones', command: 'go(t__slope,t__stones)',

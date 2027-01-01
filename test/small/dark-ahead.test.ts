@@ -122,7 +122,7 @@ describe('the way into the dark, with nothing to see by', () => {
       Company party "You" of 1 at green.
       Objective ore when true toward stope "See {stope}.".
       Goal false.`, { horizon: ['belongings'] });
-    for (const way of ['cart,t__road', 'track,t__mouth', 'timber,t__adit', 'timber,t__mouth']) { await t.perform(`go(t__${way})`); }
+    await t.through(...['cart,t__road', 'track,t__mouth', 'timber,t__adit', 'timber,t__mouth'].map(way => `go(t__${way})`));
     Dark.out(t);
     t.follow('ore');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/cart road/)]);
@@ -151,8 +151,8 @@ describe('the way into the dark, with nothing to see by', () => {
       Company party "You" of 1 at green. Initially Set quantity(party, gold) to 2.
       Objective ore when not been(party, stope) toward mine "See the end of {mine}.".
       Goal false.`, { horizon: ['services', 'exploring'] });
-    for (const way of ['shop_door,t__shop', 'shop_door,t__green', 'cart,t__road', 'track,t__mouth', 'timber,t__adit',
-      'timber,t__mouth', 'track,t__road', 'cart,t__green']) { await t.perform(`go(t__${way})`); }
+    await t.through(...['shop_door,t__shop', 'shop_door,t__green', 'cart,t__road', 'track,t__mouth', 'timber,t__adit',
+      'timber,t__mouth', 'track,t__road', 'cart,t__green'].map(way => `go(t__${way})`));
     t.follow('ore');
     expect(t.gold.map(a => a.label)).toEqual([expect.stringMatching(/old workings/)]);
     Dark.out(t);

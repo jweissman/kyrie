@@ -54,7 +54,7 @@ describe('an aim that waits, on the page', () => {
   it('is led back to where its way is kept by day, says why it is shut, and waits there for the night', async () => {
     const t = await (await Tiny.start(ford, { horizon: ['needs'] })).play('=2:00');
     await t.perform('go(t__gate,t__road)');
-    for (const go of ['lane,t__green', 'door,t__store']) { await t.perform(`go(t__${go})`); }
+    await t.through(...['lane,t__green', 'door,t__store'].map(go => `go(t__${go})`));
     await t.play('=9:00'); t.follow('back');
     const led: string[] = [];
     for (let n = 0; n < 6 && t.where() !== 't__mill'; n++) {

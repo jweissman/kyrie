@@ -22,7 +22,7 @@ describe('the walker who follows the page', () => {
   let t: Tiny;
   beforeAll(async () => {
     t = await Tiny.start(row, { horizon: ['inhabitants'] });
-    for (const step of ['go(t__door,t__ride)', 'go(t__slope,t__stones)']) { await t.perform(step); }
+    await t.through('go(t__door,t__ride)', 'go(t__slope,t__stones)');
   });
   // Whoever is named, put where they are said to be.
   const put = (who: string, place: string) => {

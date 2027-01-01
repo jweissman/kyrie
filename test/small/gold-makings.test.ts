@@ -67,7 +67,7 @@ describe('an aim whose end is several acts away', () => {
   }, 30000);
   it('sends nobody for what is in hand already', async () => {
     const t = await start({ more: sack + fish });
-    for (const id of ['sack', 'fish']) { await t.perform(take(id)); }
+    await t.through(...['sack', 'fish'].map(id => take(id)));
     expect(await walked(t)).toEqual(whole.slice(2));
   }, 30000);
   it('goes back for what is wanted still, where the company saw it', async () => {

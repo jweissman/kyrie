@@ -26,7 +26,7 @@ const town = `
 const party = [{ name: 'Thora', raceId: 'human' as const, classId: 'warrior' as const, outfit: 'own' as const }];
 const under = async (world = town) => {
   const t = await Tiny.start(world, { party, horizon: ['belongings'] });
-  for (const way of ['go(t__mouth,t__adit)', 'go(t__cut,t__drain)', 'go(t__gap,t__runs)']) { await t.perform(way); }
+  await t.through('go(t__mouth,t__adit)', 'go(t__cut,t__drain)', 'go(t__gap,t__runs)');
   return t;
 };
 // The page's lead followed until the company is on the green, or six steps.

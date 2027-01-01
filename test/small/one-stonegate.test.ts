@@ -22,8 +22,8 @@ const stonegate = `
 describe('a site and the ground of its name', () => {
   it('are one place to set out for, the ground the map draws, and the journey goes there', async () => {
     const t = await Tiny.start(stonegate, { horizon: [] });
-    for (const step of ['go(t__trail,t__water)', 'go(t__track,t__ground)', 'go(t__way_in,t__mouth)',
-      'go(t__way_in,t__ground)', 'go(t__track,t__water)', 'go(t__trail,t__heart)']) { await t.perform(step); }
+    await t.through('go(t__trail,t__water)', 'go(t__track,t__ground)', 'go(t__way_in,t__mouth)',
+      'go(t__way_in,t__ground)', 'go(t__track,t__water)', 'go(t__trail,t__heart)');
     const named = (t.screen.destinations ?? []).filter(d => d.name === 'Stonegate').map(d => d.id);
     expect(named).toEqual(['t__ground']);
   });

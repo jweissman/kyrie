@@ -33,8 +33,8 @@ describe('what the beast of the crypt had of the church\'s', () => {
     const t = await TinyCrypt.start({ foe: 'owl' }, ['warrior'],
       'Objective light when not carries(party, v_crypt_lost) toward v_crypt_bones "Find a light.".');
     await t.play('To the green', 'a torch: Light'); t.follow('light');
-    for (const step of ['go(t__v_shrine_door,t__v_shrine)', 'go(t__v_crypt_stair,t__v_crypt)',
-      'go(t__v_crypt_arch,t__v_crypt_bones)', `attack(${TinyCrypt.foe})`]) { await t.perform(step); }
+    await t.through('go(t__v_shrine_door,t__v_shrine)', 'go(t__v_crypt_stair,t__v_crypt)',
+      'go(t__v_crypt_arch,t__v_crypt_bones)', `attack(${TinyCrypt.foe})`);
     await t.perform(t.campaign.offered().find(o => o.id.startsWith('take_item(party,t__v_crypt_lost'))!.id);
     expect([t.glance.next?.text, t.glance.next?.at]).toEqual(['Give Aiden back the candle', 'the church']);
     // What every page of every small walk is read for, as it is drawn (Tiny).

@@ -56,6 +56,6 @@ it('keeps no purse of a house they have left, and the company sleeps on', async 
   const t = await asked(30, '\n  Initially Assert buysValuables(fendrel). Initially Set purse(fendrel) to 400.',
     ['belongings']);
   await t.play(join);
-  for (const until of ['wait_for_dark', 'wait_for_light', 'wait_for_dark']) { await t.perform(until); }
+  await t.through('wait_for_dark', 'wait_for_light', 'wait_for_dark');
   expect(t.world.related('travelsWith').map(r => r.args)).toEqual([['t__fendrel', 'party']]);
 });

@@ -32,13 +32,18 @@ import { Unfilled } from './unfilled';
 //   const t = await Tiny.start(`Place yard "the yard" is room outdoors. Company party "You" of 1 at yard.`);
 //   const t = await Tiny.start(kyr, { horizon: ['needs'] });   the kernel and food and sleep, and nothing else
 export class Tiny {
-  leaf!: Leaf;
-  screen!: Screen;
+  // The page, drawn the first time anything reads it (OR-14217). One that another takes the place of, with no command
+  // between them (a start, then an aim followed), is never drawn, and nothing is lost by it: what the pages shown are
+  // remembered by (LedPages) is kept by the commands done, so the later page's stands for both.
+  get leaf(): Leaf { return this.drawn().leaf; }
+  get screen(): Screen { return this.drawn().screen; }
+  private shown?: { screen: Screen; leaf: Leaf };
+  private draw?: () => { screen: Screen; leaf: Leaf };
   // What its start crossed (see Costs): a tiny world draws no country and composes no world.
   costs: Tally = {};
   private horizon?: Horizon;
   private oracle?: KyrOracle;
-  private constructor(readonly journey: Journey) { this.look(); }
+  private constructor(private readonly played: Journey) { this.look(); }
   // The module's body (or a whole `Module t "…" { … }`), the company's members, and any other rules it reads; and the
   // land of its place `region` where it has one drawn by hand, its open country as places t0, t1… (see LandModel).
   // horizon: the packages of the shared rules it is proved among, beyond the kernel (rules: the whole set, by default);
@@ -69,31 +74,42 @@ export class Tiny {
     // The earned stage (OR-1245): every surface earned at once, for a rule of the map or the lenses proved here.
     if (options.earned) { Earned.grant(session.campaign); }
     const tiny = new Tiny(Journey.of(session, true));
-    tiny.journey.unpaged = !options.pages;
+    tiny.played.unpaged = !options.pages;
     tiny.costs = costs;
     // Beside the reference interpreter, where KYR_ORACLE asks (OR-2561).
     tiny.oracle = KyrOracle.begin(typeof kyr === 'string' ? kyr : kyr.join('\n'), tiny.world);
     return tiny;
   }
   // What it does, a read beyond its horizon said as one (see Horizon).
+  private drawn(): { screen: Screen; leaf: Leaf } {
+    const { draw } = this;
+    if (draw) {
+      this.draw = undefined;
+      try { this.shown = draw(); } catch (error) { throw this.horizon?.explain(error) ?? error; }
+      Unfilled.none(this.shown);
+    }
+    return this.shown!;
+  }
   private within<T>(work: () => Promise<T>): Promise<T> { return this.horizon ? this.horizon.within(work) : work(); }
+  // Whoever takes the game itself in hand may change it: the page is drawn first, as it stands.
+  get journey(): Journey { this.drawn(); return this.played; }
   get session(): PlaySession { return this.journey.session; }
   // Whether the host's last act came off (its event's result), for the reference's check beside it.
   private get came(): boolean | undefined {
-    const result = this.campaign.history.at(-1)?.result;
+    const result = this.played.campaign.history.at(-1)?.result;
     return result === undefined ? undefined : result === 'success';
   }
   get campaign() { return this.journey.campaign; }
-  get world() { return this.campaign.world; }
+  get world() { return this.played.campaign.world; }
   get glance(): Glance { return this.leaf.glance!; }
   // What the page leads with in gold: the next step of the one aim followed (the owner, 12 November), and nothing else.
   get gold() { return this.glance.acts.filter(a => a.continues || a.aspects.includes('undertaking')); }
   // The page as what is led again is told by it (LedAgain.page).
   get page() { return { campaign: this.campaign, here: this.where()! }; }
-  where(who = 'party'): string | undefined { return this.journey.at(who); }
+  where(who = 'party'): string | undefined { return this.played.at(who); }
   // The aim chosen in the notes (Follow this), by its id in the module, or none.
   follow(aim?: string): this {
-    Pursuit.follow(this.campaign, aim === undefined ? undefined : `t__${aim}`);
+    Pursuit.follow(this.played.campaign, aim === undefined ? undefined : `t__${aim}`);
     return this.look();
   }
   // Steps by the labels a player sees (see Journey), then the page as it is drawn after them.
@@ -112,25 +128,39 @@ export class Tiny {
   }
   // A command by its id, as the page sends it, told as the page tells it.
   async perform(command: string): Promise<this> {
-    const c = this.campaign, before = PlayerView.observe(c);
-    this.oracle?.before(this.world);
-    const event = await this.within(() => Played.leg(this.session, command));
-    this.oracle?.performed(command, this.world, this.came);
+    const c = this.campaign, before = PlayerView.observe(c), event = await this.act(command);
     const moved = before.location?.id !== c.world.one('at', c.playerActor ?? 'party');
     // Charted, as the page's frame is (Itineraries.charted): the page draws the map from it.
-    this.screen = Itineraries.charted(c, ScreenModel.build(c));
-    this.leaf = Narrator.shown(c, this.screen, { event, feedback: ActionFeedbackView.read(c, event, before),
-      said: command, moved });
-    Unfilled.none(this);
+    const feedback = ActionFeedbackView.read(c, event, before);
+    this.draw = () => {
+      const screen = Itineraries.charted(c, ScreenModel.build(c));
+      return { screen, leaf: Narrator.shown(c, screen, { event, feedback, said: command, moved }) };
+    };
     return this;
+  }
+  // Commands one after another, as the legs of one journey are (LedPages): the page is the last one's, and nobody was
+  // shown those on the way. For a spec that only has to come to where its rule is; one that is about a page on the way
+  // performs each.
+  async through(...commands: string[]): Promise<this> {
+    this.drawn();
+    for (const command of commands.slice(0, -1)) { await this.act(command); }
+    return this.perform(commands.at(-1)!);
+  }
+  private async act(command: string) {
+    this.oracle?.before(this.world);
+    const event = await this.within(() => Played.leg(this.played.session, command));
+    this.oracle?.performed(command, this.world, this.came);
+    return event;
   }
   // drawn: the screen the journey has just drawn for where the company stands, after its steps (Journey.screen,
   // charted as this is), not drawn again (OR-8706: a tiny world's step had drawn it twice); else drawn afresh, as after
   // an aim followed, which moves neither the world nor the record the journey keeps its screen by.
   look(drawn = false): this {
-    this.screen = drawn ? this.journey.screen() : Itineraries.charted(this.campaign, ScreenModel.build(this.campaign));
-    this.leaf = Narrator.shown(this.campaign, this.screen);
-    Unfilled.none(this);
+    const campaign = this.played.campaign;
+    this.draw = () => {
+      const screen = drawn ? this.played.screen() : Itineraries.charted(campaign, ScreenModel.build(campaign));
+      return { screen, leaf: Narrator.shown(campaign, screen) };
+    };
     return this;
   }
 }

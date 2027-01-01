@@ -82,7 +82,7 @@ describe('an aim whose place is known, and nothing here leads there', () => {
   const walked = async (more?: string, last: string[] = [], place = 'the sea-bank') => {
     const t = await Tiny.start(bank(more).replace('the sea-bank', place), { horizon: ['services', 'probing'] });
     const steps = ['go(t__out,t__lane)', 'go(t__down,t__bank)', 'go(t__down,t__lane)', ...last, 'go(t__out,t__green)'];
-    for (const step of steps) { await t.perform(step); }
+    await t.through(...steps);
     return t;
   };
   const said = (t: Tiny) => AimAside.frontier(t.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__bank'] }, false);

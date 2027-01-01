@@ -185,7 +185,7 @@ describe('gold on through a site\'s rooms been to', () => {
       { name: 'Car', raceId: 'human', classId: 'warrior' }] });
     await t.follow('jar').play('To the hall', 'To the passage', 'To the store', 'To the passage', 'To the hall', 'To a spy-crack', 'To the hall');
     const round = beyond ? ['cleft,t__crack', 'chute,t__pit', 'chute,t__crack', 'cleft,t__hall'] : [];
-    for (const to of [...round, 'way_in,t__door', 'way_in,t__hall']) { await t.perform(`go(t__${to})`); }
+    await t.through(...[...round, 'way_in,t__door', 'way_in,t__hall'].map(to => `go(t__${to})`));
     expect(t.where()).toBe('t__hall');
     expect(golden(t)).toEqual([]);
     expect(t.glance.continuance?.said).toBe('Your aim\'s way on is down to the den, at a risk.');

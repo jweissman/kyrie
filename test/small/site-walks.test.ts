@@ -33,7 +33,7 @@ const rows = (t: Tiny) => (t.screen.around ?? []).filter(d => !d.round);
 const down = ['steps,t__stair', 'gallery,t__hall', 'arch,t__store', 'door,t__cell'];
 const led = async (steps: string[]) => {
   const t = await Tiny.start(works, { horizon: ['inhabitants', 'probing', 'belongings'] });
-  for (const s of steps) { await t.perform(`go(t__${s})`); }
+  await t.through(...steps.map(s => `go(t__${s})`));
   return t.follow('find');
 };
 describe('the walks inside a site', () => {
@@ -55,7 +55,7 @@ describe('the walks inside a site', () => {
     const hill = works.replace('Place yard "the yard" is room outdoors.', 'Place yard "the hill" is wilderness.')
       .replace('is site', 'is site within yard');
     const t = await Tiny.start(hill, { horizon: ['inhabitants', 'probing', 'belongings'] });
-    for (const s of down) { await t.perform(`go(t__${s})`); }
+    await t.through(...down.map(s => `go(t__${s})`));
     expect(rows(t).map(d => d.name)).toEqual(['the hall']);
   });
   // A drop the company can only go down: a journey stops before it (Travel), so a walk begun by it would be led and
@@ -64,7 +64,7 @@ describe('the walks inside a site', () => {
     const pass = works.replace('is doorway between store and cell.', `is doorway between store and cell one way.
   Passage pass "the ore pass" is path between cell and stair one way.`);
     const t = await Tiny.start(pass, { horizon: ['inhabitants', 'probing', 'belongings'] });
-    for (const s of down) { await t.perform(`go(t__${s})`); }
+    await t.through(...down.map(s => `go(t__${s})`));
     expect([t.where(), t.screen.exits.map(e => e.id), rows(t).map(d => d.name)])
       .toEqual(['t__cell', ['exit:t__stair'], []]);
   });
@@ -73,7 +73,7 @@ describe('the walks inside a site', () => {
     const round = works.replace('is path between hall and store.', `is path between hall and store taking 20 minutes.
   Passage pass "the ore pass" is path between cell and stair one way.`);
     const t = await Tiny.start(round, { horizon: ['inhabitants', 'probing', 'belongings'] });
-    for (const s of down) { await t.perform(`go(t__${s})`); }
+    await t.through(...down.map(s => `go(t__${s})`));
     expect(rows(t).map(d => [d.name, d.stops])).toEqual([['the hall', ['t__store', 't__hall']],
       ['the yard', ['t__store', 't__hall', 't__stair', 't__yard']]]);
     await Played.leg(t.session, 'travel:t__hall');
@@ -115,7 +115,7 @@ const bears = 'Person bears "the bears" at head { Role "bears". Species bear. Nu
 describe('the way led within a site', () => {
   const at = async (keeper: string) => {
     const t = await Tiny.start(mine(keeper), { horizon: ['inhabitants', 'probing', 'belongings'] });
-    for (const s of round) { await t.perform(`go(t__${s})`); }
+    await t.through(...round.map(s => `go(t__${s})`));
     return t.follow('find');
   };
   const golds = (t: Tiny) => t.gold.map(a => a.command);

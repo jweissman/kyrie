@@ -37,7 +37,7 @@ describe('a hold cleared from within', () => {
   it('is led out of by the four, to the gate and its keepers, within the rooms left to see', async () => {
     const t = await start(hold, { party: [{ name: 'Thora', raceId: 'dwarf', classId: 'warrior' }] });
     await t.perform('light_item(t__party_1__torch)');
-    for (const way of ['go(t__throat,t__cavern)', 'go(t__log,t__ledge)', 'go(t__log,t__cavern)']) { await t.perform(way); }
+    await t.through('go(t__throat,t__cavern)', 'go(t__log,t__ledge)', 'go(t__log,t__cavern)');
     // The truce over ("THIEVES!"): the hobs on the gate will not let the company by.
     const held = t.campaign as unknown as { world: { apply(c: unknown[]): unknown }; commit(w: unknown): void };
     held.commit(held.world.apply([{ kind: 'retract', call: ModuleWriter.call('tolerates', 't__watchers', 'party') }]));
