@@ -1,4 +1,5 @@
 import type { V } from '../figure/space';
+import type { Chain, Jointed } from '../figure/jointed';
 import type { Four } from './kinds';
 import type { Limb } from './rig';
 import { Wings, type Pair } from './wings';
@@ -34,6 +35,16 @@ export class FourFrame {
     const one = up(root, Math.PI - hangs * 0.75, tail * 0.34), two = up(one, Math.PI - hangs, tail * 0.33);
     this.tail = [root, one, two, up(two, Math.PI - hangs * 0.8, tail * 0.33)];
     this.limbs = [-1, 1].flatMap(s => [this.hind(s)]).concat([-1, 1].map(s => this.fore(s)));
+  }
+  // How it is put together, for one that is thrown.
+  get joints(): Jointed {
+    const { m: { deep, girth, head, limb, tail }, limbs, neck, face } = this, round = 2.2 * limb;
+    return { trunk: { behind: FourBone.rump, before: FourBone.chest, round: Math.min(deep, girth) * 0.45 },
+      limbs: limbs.map(({ places, first }): Chain =>
+        ({ places, bones: [first, first + 1, first + 2], round })) as unknown as Jointed['limbs'],
+      head: { places: [neck, face], bones: [FourBone.neck, FourBone.nape, FourBone.head], round: head * 0.3 },
+      ...tail && { tail: { places: this.tail, bones: [FourBone.tail, FourBone.tail + 1, FourBone.tail + 2], round } },
+      with: [[FourBone.jaw, FourBone.head]] };
   }
   // So far from a place, upward by an angle from straight ahead.
   private static up(at: V, by: number, far: number): V {

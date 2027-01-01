@@ -3291,6 +3291,10 @@
     "test/arena-people.test.ts": 300,
     "test/walked-browser.test.ts": 340,
     "test/hall-globe.test.ts": 900,
-    "test/hall-arrows.test.ts": 900
+    "test/hall-arrows.test.ts": 900,
+    "test/hall-thrown.test.ts": 600,
+    "test/loose-body.test.ts": 300,
+    "test/blow-felt.test.ts": 100,
+    "test/hall-jars.test.ts": 900
   }
 }

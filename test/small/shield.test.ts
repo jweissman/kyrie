@@ -146,7 +146,7 @@ describe('a shield of force that gives back', () => {
   });
   test('is broken inward by a club, and by nothing else', () => {
     const before = fed(2);
-    before.shield.told({ kind: 'shatters', who: 'ogre-1', pane: 0, way: 0 }, Before.at);
+    before.shield.told({ kind: 'cracks', who: 'ogre-1', pane: 0, way: 0 }, Before.at);
     before.ways = [];
     expect(before.on(3).at(-1)).toMatchObject({ inward: true });
   });
