@@ -92,8 +92,8 @@ export class Force {
     return { key: `${key}/light`, at: [at[0] - x * 0.3, at[1] - y * 0.3], substance: light, shape: 'none', size: 1,
       reach: 1.3 + 2 * strong, bright: (0.5 + 1.1 * strong) * now, strong: Math.min(1, 1.4 * strong) * now };
   }
-  // Small lights that are many at once share so much between them, so that the floor is not flooded: each keeps its part
-  // of what there would be, and so none leaps as another comes.
+  // Small lights that are many at once share so much between them, so that the floor is not flooded: each keeps its
+  // part of what there would be, and so none leaps as another comes.
   static shared(lights: readonly Effect[], most = 4): Effect[] {
     const whole = lights.reduce((n, l) => n + (l.bright ?? 1), 0), part = Math.min(1, most / (whole || 1));
     return lights.map(l => ({ ...l, bright: (l.bright ?? 1) * part }));

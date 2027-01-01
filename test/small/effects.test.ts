@@ -1,6 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { HallArc } from '../../web/arenas/hall/hall-arc';
-import { HallMarks } from '../../web/arenas/hall/hall-marks';
 import { BlowMarks } from '../../web/effects/blow-marks';
 import { Blocks } from '../../web/effects/blocks';
 import { EffectPlan } from '../../web/effects/effect-plan';
@@ -13,7 +11,7 @@ import { EffectMoments, moments } from '../../web/effects/moments';
 import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
 import { SpellFields } from '../../web/effects/spell-fields';
-import { SpellMarks } from '../../web/effects/spell-marks';
+import { MagicMissile } from '../../web/effects/spells/missile';
 import { substances } from '../../web/effects/substances';
 import { Triangles } from '../../web/effects/triangles';
 
@@ -61,47 +59,18 @@ describe('An effect is a substance in a shape through its moments', () => {
 });
 
 describe('A bolt of a spell', () => {
-  const bolt = (flown: number): Effect => SpellMarks.bolt({ key: 'one', of: 'force', at: [10 + flown, 10], up: 0.8,
-    way: [1, 0], flown });
-  it('goes with its head before it, and comes up to its whole strength as it leaves the hand', () => {
-    expect(bolt(3)).toMatchObject({ at: [13, 10], high: 0.8, substance: 'force', shape: 'dart', strong: 1 });
-    expect(Math.cos(bolt(3).toward!)).toBeCloseTo(-1);
-    expect(bolt(0).strong).toBeWithin(0.2, 0.6);
-  });
-  // Held on the screen, where what goes up in the air goes up, and not on the floor: told by the floor alone, or with
-  // its tail turned over, it is seen to fly aslant (OR-14296).
-  it('lies along the way that it is seen to go, whichever way that is, and its trail behind it', () => {
-    for (let i = 0; i < 16; i++) {
-      const turn = i / 16 * 2 * Math.PI, arc = { from: [10, 10] as const, leaves: 0.95, meets: 0.2, bend: i % 3 - 1,
-        springs: i % 2, to: [10 + Math.cos(turn) * 4, 10 + Math.sin(turn) * 4] as const };
-      for (const part of [0.1, 0.5, 0.9]) {
-        const way = HallArc.way(arc, part), head = HallArc.place(arc, part), flies = { id: i, arc, flown: part * 4,
-          way, ...head }, [x, y] = HallArc.seen(arc, part), [a, b] = HallArc.seen(arc, part - 0.01);
-        const gone = Math.atan2(y - b, x - a), { toward = 0 } = HallMarks.bolt(flies);
-        // An effect is told its angles with up as more; the tail of a dart is the way that it came.
-        expect(Math.cos(Math.atan2(Math.sin(toward), -Math.cos(toward)) - gone)).toBeGreaterThan(0.995);
-        for (const [n, { at, high = 0, toward: to = 0, long = 0, size }] of HallMarks.trail(flies).entries()) {
-          const [u, v] = HallArc.seen(arc, part - n * 0.06);
-          expect(Math.hypot(at[0] + Math.cos(to) * long * size - u, at[1] - high - Math.sin(to) * long * size - v))
-            .toBeLessThan(0.001);
-        }
-      }
-    }
-  });
-  // The dust of a blow goes by the same rule as what a bolt breaks into.
-  it('breaks where it lands, and is gone in half a second; and nothing of it flashes', () => {
-    const one = { key: 'one', at: [13, 10] as const, up: 0.2 };
-    for (const at of [(since: number) => SpellMarks.burst({ ...one, of: 'force', since }),
-      (since: number) => BlowMarks.puff({ ...one, way: [1, 0], wide: 0.5, since })]) {
-      expect(at(0.51)).toBeUndefined();
-      const strong = Array.from({ length: 21 }, (_, i) => at(i / 60)!.strong!);
-      for (let i = 1; i < strong.length; i++) { expect(strong[i - 1]! - strong[i]!).toBeWithin(0, 0.1); }
-    }
+  const bolt = (flown: number): Effect => MagicMissile.light('one', [10 + flown, 10], flown);
+  // The dust of a club goes by the same rule as all else that a blow throws up.
+  it('and the dust of a blow are gone in half a second, and nothing of it flashes', () => {
+    const one = { key: 'one', at: [13, 10] as const, up: 0.2, way: [1, 0] as const, wide: 0.5 };
+    expect(BlowMarks.puff({ ...one, since: 0.51 })).toBeUndefined();
+    const strong = Array.from({ length: 21 }, (_, i) => BlowMarks.puff({ ...one, since: i / 60 })!.strong!);
+    for (let i = 1; i < strong.length; i++) { expect(strong[i - 1]! - strong[i]!).toBeWithin(0, 0.1); }
     expect(substances.dust!.light).toBeUndefined();
   });
   it('lights whoever is near in its own colour, which the card has room to be told of', () => {
     const light = new FireLight(), [lit] = light.at([13.5, 10], [bolt(3)], 0);
-    expect(lit!.colour).toBe(substances.force!.light!.colour);
+    expect(lit!.colour).toBe(substances['light of magic']!.light!.colour);
     expect([[0, 0, 0], [255, 255, 255], [0, 255, 0]].map(c => GlCard.packed(c as never))).toEqual([0, 262143, 4032]);
   });
   it('lights nobody where it is told to reach none, whoever stands at the very place', () => {

@@ -19,9 +19,9 @@ export interface Stood { id: string; at: Point; row?: number; short?: number; pu
   unit: number; tall: number; wide: number;
   body?: Body; pose?: Pose; pale?: number; burnt?: number;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
-// pale, burnt: how pale somebody is for a blow, and how much of them has gone to ash, from 0 to 1, and past 1 by fire, for a painter
-// that can have it so.
-// The nearest of a few drawings of somebody, for a painter that keeps them: by its key it is always the same one.
+// pale, burnt: how pale somebody is for a blow, and how much of them has gone to ash, from 0 to 1, and past 1 by fire,
+// for a painter that can have it so. The nearest of a few drawings of somebody, for a painter that keeps them: by its
+// key it is always the same one.
 export interface Pose { key: string;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
 // An arm flung out as something leaves the hand: which way, by the compass; how many seconds since; and how far it was

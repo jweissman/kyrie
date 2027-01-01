@@ -4,7 +4,10 @@ import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail } from './force-body';
-import type { Four, Piece, Pieces } from './piece';
+import type { Air, Four, Piece, Pieces } from './piece';
+
+// Where the picture lies on the card: its left and top, in squares; the points of a square; and the card's own to one.
+interface On { left: number; top: number; scale: number; across: number; down: number }
 
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
@@ -36,24 +39,32 @@ export class PiecePainter {
     return [(x + at[0] * scale) * by, canvas.height - (y + (at[1] - up) * scale) * high, 1.5 * scale * by, 0];
   }
   // A ribbon along its line: a strip whose corners are shared, so that it bends and never breaks.
-  private ribbon({ line = [], wide = 0.1, wides, turns: [before, after] = [], form, turned, self, stood = [0, 1, 0] }: Piece, { x: left, y: top, scale, wide: w, tall: h }: View,
-    far: number): void {
-    const { canvas } = this.card, { none } = PiecePainter, across = canvas.width / w, down = canvas.height / h;
-    const put = ({ at: [x, y], up }: NonNullable<Piece['line']>[number]): Point => [(left + x * scale) * across,
-      (top + (y - up) * scale) * down], seen = line.map(put);
-    const sides = seen.map(([x, y], i) => {
-      const [a, b] = [seen[i - 1] ?? (before ? put(before) : seen[0]!), seen[i + 1] ?? (after ? put(after) : seen[i]!)], [dx, dy] = [b[0] - a[0],
-        b[1] - a[1]], part = i / (seen.length - 1),
-        half = wides ? wides[0] + (wides[1] - wides[0]) * part : wide * (0.3 + 0.7 * part), thin = half * scale * across / (Math.hypot(dx, dy) || 1);
-      return [[x - dy * thin, y + dx * thin], [x + dy * thin, y - dx * thin]] as const;
-    });
+  private ribbon(piece: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
+    const { canvas } = this.card, { none } = PiecePainter, { line = [], form, turned, self, stood = [0, 1, 0] } = piece;
+    const across = canvas.width / wide, down = canvas.height / tall, on = { left, top, scale, across, down };
+    const sides = PiecePainter.sides(piece, line.map(PiecePainter.put.bind(undefined, on)), on);
     for (let i = 1; i < sides.length; i++) {
       for (const [a, b] of GlCard.six) {
-        const [x, y] = sides[i - 1 + b]![a as 0 | 1];
-        this.quads.corner(x, y, [a * 2 - 1, (i - 1 + b) / (sides.length - 1), ...form, ...turned ?? none, ...self ?? none,
-          ...stood, far]);
+        const [x, y] = sides[i - 1 + b]![a as 0 | 1], along = (i - 1 + b) / (sides.length - 1);
+        this.quads.corner(x, y, [a * 2 - 1, along, ...form, ...turned ?? none, ...self ?? none, ...stood, far]);
       }
     }
+  }
+  private static put({ left, top, scale, across, down }: On, { at: [x, y], up }: Air): Point {
+    return [(left + x * scale) * across, (top + (y - up) * scale) * down];
+  }
+  // The two edges of a ribbon at each of its places: to either side of the way from the one before to the one after.
+  private static sides({ wide = 0.1, wides, turns }: Piece, seen: readonly Point[],
+    on: On): (readonly [Point, Point])[] {
+    const before = turns?.[0], after = turns?.[1];
+    return seen.map(([x, y], i) => {
+      const a = seen[i - 1] ?? (before ? this.put(on, before) : seen[0]!);
+      const b = seen[i + 1] ?? (after ? this.put(on, after) : seen[i]!), [dx, dy] = [b[0] - a[0], b[1] - a[1]];
+      const part = i / (seen.length - 1);
+      const half = wides ? wides[0] + (wides[1] - wides[0]) * part : wide * (0.3 + 0.7 * part);
+      const thin = half * on.scale * on.across / (Math.hypot(dx, dy) || 1);
+      return [[x - dy * thin, y + dx * thin], [x + dy * thin, y - dx * thin]];
+    });
   }
   private static readonly away: Four = [-1e5, -1e5, 1, 0];
   private told({ at: [x, y], up = 0, box: [l, d, r, u], way, form, turned = PiecePainter.none, self = PiecePainter.none,

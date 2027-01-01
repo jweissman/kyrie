@@ -2,8 +2,8 @@ import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 
 // Flames that have gone out of the hand: from where, which way, a length of one, and how far; and how many milliseconds
-// since, and for how many they are held. A web upon the floor: where, and how far about; how long since it was spun; and since it went, if it has, and
-// whether by fire.
+// since, and for how many they are held. A web upon the floor: where, and how far about; how long since it was spun;
+// and since it went, if it has, and whether by fire.
 export interface Fan { id: number; at: Point; way: Point; far: number; since: number;
   held: number }
 export interface Spun { at: Point; far: number; since: number; gone?: number; burnt?: boolean }

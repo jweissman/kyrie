@@ -44,7 +44,7 @@ test('what is found is worn where it is the better, and else is kept', () => {
   expect(worn()).toContain('round_shield');
 });
 test('a shield wears out as the books have it, a suit of wood is gone with one blow, and each can be found again', () => {
-  const run = new HallRun('three', ground, HallRoom), { start } = HallRoom, { fighter } = run.fight.player;
+  const run = new HallRun('nine', ground, HallRoom), { start } = HallRoom, { fighter } = run.fight.player;
   const has = (of: string): boolean => run.pack.things.some(i => i.definition === of && i.equipped);
   for (const [id, of] of ['suit_of_wood', 'round_shield'].entries()) { run.things.lying.push({ id, of, at: start }); }
   run.on(start);
@@ -52,7 +52,7 @@ test('a shield wears out as the books have it, a suit of wood is gone with one b
   const kinds = new Set<string>();
   for (let i = 0; i < 180 * HallClock.ticks && (has('suit_of_wood') || has('round_shield')); i++) {
     fighter.hp = fighter.maxHp;
-    for (const r of run.on(start, run.offers && { takes: 0 })) { if (r.kind === 'rules') { kinds.add(r.event.type); } }
+    for (const r of run.on(start, run.offers && { takes: run.offers.length - 1 })) { if (r.kind === 'rules') { kinds.add(r.event.type); } }
   }
   expect([has('suit_of_wood'), has('round_shield'), kinds.has('spared'), kinds.has('wear')]).toEqual([false, false, true, true]);
 });

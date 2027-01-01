@@ -3,8 +3,8 @@ import type { Harms } from '../../../src/survival/hall-types';
 
 // A blow as it is seen: where, on whom and with what; which way it went, a length of one; how hard it was, as a part of
 // what whoever took it had (hard), and of all that they can have (share), each from 0 to 1; whether they fell by it;
-// whether it is the last still to land of bolts that were loosed together; how many milliseconds since; and met, where on
-// them it came, of what flies.
+// whether it is the last still to land of bolts that were loosed together; how many milliseconds since; and met, where
+// on them it came, of what flies.
 export interface Dealt { id: number; who: string; at: Point; way: Point; with: string; hard: number; share: number;
   kills: boolean; last: boolean; since: number; met?: { at: Point; up: number } }
 

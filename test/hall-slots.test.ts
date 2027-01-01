@@ -7,6 +7,7 @@ import { HallFight } from '../src/survival/hall-fight';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt, SpellId } from '../src/survival/hall-types';
 import { HallFires } from '../web/arenas/hall/hall-fires';
+import { HallJets } from '../web/arenas/hall/hall-jets';
 import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallSpells } from '../web/arenas/hall/hall-spells';
 import { Blocks } from '../web/effects/blocks';
@@ -37,14 +38,15 @@ describe('what stands in the slots', () => {
   test('flames go out the way one goes, on all within three squares there, and wait until there is somebody', () => {
     const ahead = straw([2, 0.5]), behind = straw([-2, 0]), far = straw([5, 0]), aside = straw([0, 2]);
     const fight = begun(['burning_hands'], [ahead, behind, far, aside]);
-    const all = played(fight, 1, tick => [(tick + 1) * 0.02, 0]);
+    const all = played(fight, 1.9, tick => [(tick + 1) * 0.02, 0]);
+    // Held over somebody for all that while, they burn them once.
     expect(touched(all, 'burning_hands')).toEqual([id(ahead)]);
     expect(all.filter(r => r.kind === 'fans')).toMatchObject([{ way: [1, 0], far: 3 }]);
     expect(all.some(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.damageType === 'fire')).toBe(true);
-    // To one who turns they go out the other way, and not before three seconds have gone by.
-    const back = played(fight, 4, tick => [0.6 - tick * 0.01, 0]).filter(r => r.kind === 'fans');
+    // To one who turns they go out the other way, and not before three seconds and two fifths have gone by.
+    const back = played(fight, 4, tick => [1.1 - tick * 0.01, 0]).filter(r => r.kind === 'fans');
     expect(back[0]).toMatchObject({ way: [-1, 0] });
-    expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(3 * HallClock.ticks);
+    expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(3.4 * HallClock.ticks);
     expect(touched(played(begun(['burning_hands'], [straw([5, 0])]), 5), 'burning_hands')).toEqual([]);
   });
   test('the sphere rolls about one at its distance, burns whoever it comes to once in a round, and none nearer', () => {
@@ -132,13 +134,18 @@ describe('the spells on the page', () => {
       expect([dim, ...warm.map(w => w.strong)].every(Number.isFinite)).toBe(true);
     }
   });
-  test('flames are over in a third of a second, and go with whoever they go out from', () => {
-    const spells = new HallSpells();
-    spells.told({ kind: 'fans', at: [5, 5], way: [1, 0], far: 3 });
-    const [near] = HallFires.marks(spells, [5, 5]), [on] = HallFires.marks(spells, [6, 5]);
-    expect(on!.at[0] - near!.at[0]).toBeCloseTo(1);
-    spells.on(334);
+  test('flames are held as long as the rules have it, go with whoever they go out from, and bend as they turn', () => {
+    const spells = new HallSpells(), jets = new HallJets();
+    for (const one of [spells, jets]) { one.told({ kind: 'fans', at: [5, 5], way: [1, 0], far: 3, lasts: 1 }); }
+    spells.on(1100);
+    expect(spells.fans).toHaveLength(1);
+    spells.on(300);
     expect(spells.fans).toEqual([]);
+    for (let i = 0; i < 60; i++) { jets.on(1000 / 60, [5 + i / 60, 5], i / 60); }
+    const streams = jets.shown(new Map(), false).among.filter(p => p.of === 'fireJet'), ends = streams.at(-1)!.line!;
+    const turn = ([a, b]: readonly { at: Place }[]): number => Math.atan2(b!.at[1] - a!.at[1], b!.at[0] - a!.at[0]);
+    expect(Math.min(...streams.flatMap(p => p.line!.map(q => q.at[0])))).toBeGreaterThan(5.9);
+    expect(turn(streams[0]!.line!)).toBeGreaterThan(turn(ends.slice(-2)));
   });
   test('the page is told which of them a web holds', () => {
     const rats = new HallRats(), caught = Array.from({ length: 8 }, (_, i) => straw([7, i - 3.5]));

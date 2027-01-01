@@ -39,8 +39,8 @@ export class HallBolts {
   private static readonly kept = 500;
   // where: where somebody is, as they are seen; and meets: where on them they are met.
   constructor(private readonly where: (id: string) => Point | undefined,
-    private readonly meets: (id: string) => Meets = () => HallBolts.rat) {}
-  private static readonly rat: Meets = { up: 0.2, round: 0.25 };
+    private readonly meets: (id: string) => Meets = HallBolts.rat.bind(HallBolts)) {}
+  private static rat(): Meets { return { up: 0.2, round: 0.25 }; }
   // from: what it leaves, a hand or the foe that it springs from, and how high that is.
   looses({ bolt: id, to, toward, from, tick }: Loosed, { at, up, springs }: Aloft & { springs?: boolean }): void {
     const { flies, springs: high } = HallBolts.high, { reach, sides, swing } = HallBolts;
@@ -82,7 +82,8 @@ export class HallBolts {
   // Where the near side of somebody is for one that comes to them, a little to either side of the middle.
   private near({ id, to, arc: { from: [x, y] } }: Shown, [a, b]: Point): Point {
     const { round } = to === undefined ? { round: 0 } : this.meets(to), far = Math.hypot(a - x, b - y) || 1;
-    const [dx, dy] = [(a - x) / far, (b - y) / far], back = Math.min(far, round * 0.75), side = HallBolts.own(id, 3) * round * 0.5;
+    const [dx, dy] = [(a - x) / far, (b - y) / far], back = Math.min(far, round * 0.75),
+      side = HallBolts.own(id, 3) * round * 0.5;
     return [a - dx * back - dy * side, b - dy * back + dx * side];
   }
   // So many milliseconds on. What came of those that have come to their end, and where they did. hand: where the hand

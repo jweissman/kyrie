@@ -1658,6 +1658,8 @@
     "test/small/arena-stairs.test.ts": 43,
     "test/small/arena-well.test.ts": 20,
     "test/small/arena-boxes.test.ts": 623,
-    "test/small/fireball.test.ts": 52
+    "test/small/fireball.test.ts": 52,
+    "test/small/missile.test.ts": 7,
+    "test/small/spell-programs.test.ts": 20
   }
 }

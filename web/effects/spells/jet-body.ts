@@ -5,8 +5,8 @@ import { noise } from '../effect-shader';
 // burst (fireBody). Its lobes are as large as it is wide where they are, and run out along it, slower the further.
 // form: where this length begins and ends, in squares from the hand; how hot it is; and how far it has run. turned,
 // stood: whoever stands in it, by how far along, how far across and how wide they are, all in squares; turned.w and
-// self.z: how long the whole of it is, and where it now begins. self: two numbers of its own; and how large it is, one being the
-// least.
+// self.z: how long the whole of it is, and where it now begins. self: two numbers of its own; and how large it is, one
+// being the least.
 export const widths = { root: 0.1, grows: 0.24 } as const;
 export const fireJet = `${noise}
 float solid(vec3 p) {

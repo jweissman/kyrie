@@ -113,7 +113,8 @@ export class HallFires {
   things(spells: HallSpells, you: Point, lit: boolean): Thing[] {
     const at = spells.seen(you), { ball } = spells;
     for (const id of this.fans.keys()) { if (!spells.fans.some(f => f.id === id)) { this.fans.delete(id); } }
-    return [...lit ? [] : spells.fans.map(this.flaming.bind(this, you)), ...at && ball ? [this.rolling(at, ball.gone)] : []];
+    return [...lit ? [] : spells.fans.map(this.flaming.bind(this, you)),
+      ...at && ball ? [this.rolling(at, ball.gone)] : []];
   }
   // They go with whoever they go out from, and rats that they come upon stand before them, dark on the light.
   private flaming([x, y]: Point, fan: Fan): Thing {
