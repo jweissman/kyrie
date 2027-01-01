@@ -11,6 +11,7 @@ import { HallRoom, type Room } from './hall-room';
 import type { HallRules, Heard } from './hall-rules';
 import { HallSparks } from './hall-sparks';
 import { HallSpells } from './hall-spells';
+import { HallStones } from './hall-stones';
 import { HandWalk } from './hand-walk';
 
 // What goes on in the plain hall, with nothing drawn and nothing known of who draws it (OR-13983): a mage whom the hand
@@ -21,6 +22,8 @@ export class HallPlay {
   readonly rats = new HallRats();
   readonly sparks = new HallSparks();
   readonly spells = new HallSpells();
+  readonly stones = new HallStones();
+  private readonly gathers = { where: this.where.bind(this), had: this.rats.has.bind(this.rats) };
   readonly hurts = new HallHurts();
   readonly bolts = new HallBolts(this.where.bind(this));
   readonly ground: ArenaGround;
@@ -52,7 +55,7 @@ export class HallPlay {
   // Another run, by its key.
   opens(key: string): void {
     this.rules.opens(key);
-    for (const those of [this.rats, this.sparks, this.bolts, this.spells]) { those.clear(); }
+    for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones]) { those.clear(); }
     this.walk = new HandWalk(this.ground, this.room.start);
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
@@ -90,8 +93,9 @@ export class HallPlay {
     rest.left = Math.max(0, rest.left - ms);
     rules.on(ms, walk.at);
     for (const heard of rules.taken()) { this.hear(heard); }
-    rats.on(ms);
-    sparks.on(ms, walk.at);
+    rats.on(ms, walk.at);
+    this.stones.on(ms);
+    sparks.on(ms, walk.at, this.gathers);
     this.spells.on(ms, rules.you?.ball);
     this.hurts.on(ms, !!rules.you?.bleeds);
     for (const { ends, way } of bolts.on(ms)) { this.came(ends, way); }
@@ -150,6 +154,8 @@ export class HallPlay {
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
     this.spells.told(r);
+    this.stones.told(r);
+    this.rats.does(r);
     this.sparks.told(r);
   }
   // From their hand, held out as it goes.

@@ -4,6 +4,7 @@ import type { ArenaLens } from '../arena-lens';
 import type { Frame, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import { HallFires } from './hall-fires';
+import { HallFoes } from './hall-foes';
 import type { HallFloor } from './hall-floor';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
@@ -91,7 +92,7 @@ export class HallScene {
     const one = picture.width / ways, [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
     for (const rat of all.values()) {
       const at = HallRats.seen(rat), x = HallPictures.way(rat.facing);
-      if (at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1) { continue; }
+      if (rat.kind !== 'rat' || at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1) { continue; }
       const y = rat.dead === undefined ? Math.floor(rat.gone / whole * steps) % steps : steps;
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
         foot: [one / 2, one / 2], unit, at, up: 0, wide: 0.5, body: { of: 'rat', facing: rat.facing,
@@ -101,10 +102,21 @@ export class HallScene {
     }
     return out;
   }
-  private holds([x, y]: Point): Thing {
+  // The other foes in view, and the threads about those that a web holds.
+  private foes(points: number, [wide, tall]: Point): (Stood | Thing)[] {
+    const { lens, play: { rats: { all } } } = this, [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
+    return [...all]
+      .filter(([, { kind, at: [x, y] }]) => kind !== 'rat' && x > l - 2 && x < r + 2 && y > t - 1 && y < b + 4)
+      .flatMap(([n, rat]) => {
+        const at = HallRats.seen(rat), held = rat.held && rat.dead === undefined;
+        const one = HallFoes.stood(rat, `${rat.kind}-${n}`, [this.put(at, points), lens.scale * points]);
+        return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : []];
+      });
+  }
+  private holds([x, y]: Point, size = 1): Thing {
     const { size: [w, h], unit, foot, none } = HallPictures.hold;
-    return { key: 'hall/hold', picture: this.hold, cut: [0, 0, w, h], shade: [...none], foot, unit, at: [x, y + 0.01],
-      up: 0.08, wide: 0.4 };
+    return { key: 'hall/hold', picture: this.hold, cut: [0, 0, w, h], shade: [...none], foot, unit: unit / size,
+      at: [x, y + 0.01], up: 0.08 * size ** 3, wide: 0.4 };
   }
   frame({ size, canvas, points, seconds, still, spared }: Page): Frame {
     const { at } = this.play.walk, ms = (seconds - this.last) * 1000;
@@ -114,12 +126,14 @@ export class HallScene {
     const { play: { walk, swing, ready, wards }, lens } = this, made = this.pictures(points);
     const who = this.stood(points);
     const things = [...this.rats({ size, still }, made), ...this.sparks(size), ...who, ...this.bolts(),
+      ...this.foes(points, size), ...play.stones.things(),
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, spared, size, arena: play.room.arena, who, canvas,
-      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at)],
-      over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)])],
+      tiles: [...floor.tiles, ...this.fires.tiles(play.spells, at), ...play.stones.tiles(rats)],
+      over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
+        ...play.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: [...HallMarks.all(play, still), ...HallFires.marks(play.spells, at)],
       rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
         // The blows that a shield has yet to stop, as so much of a wider ring.

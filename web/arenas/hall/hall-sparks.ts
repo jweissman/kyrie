@@ -2,29 +2,36 @@ import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 
 // A spark as the page shows it: where it is, how long it has been there, and whether it is on its way.
-interface Lit { at: Point; since: number; comes?: true }
+interface Lit { at: Point; since: number; comes?: true; to?: string }
 
 // The sparks that the fallen leave, as they are seen: each grows where somebody fell, lies there, and flies to whoever
 // plays when the rules say that it comes.
 export class HallSparks {
   readonly all = new Map<number, Lit>();
   private static readonly pace = 16;
+  private static readonly slow = 5;
   // How long one takes to be as large as it is, in milliseconds.
   private static readonly grows = 180;
   clear(): void { this.all.clear(); }
   told(what: Happening): void {
     if (what.kind === 'leaves') { this.all.set(what.spark, { at: what.at, since: 0 }); }
     const lit = what.kind === 'comes' && this.all.get(what.spark);
-    if (lit) { lit.comes = true; }
+    if (lit && what.kind === 'comes') { Object.assign(lit, { comes: true, to: what.to }); }
   }
   static size({ since }: Lit): number { return Math.min(1, since / this.grows); }
-  // So many milliseconds on, for whoever plays at a place.
-  on(ms: number, [x, y]: Point): void {
+  // So many milliseconds on, for whoever plays at a place. where: where a foe is that one goes to; had: it has it.
+  on(ms: number, you: Point, { where, had }: { where(id: string): Point | undefined; had(id: string): void }): void {
     for (const [id, lit] of this.all) {
       lit.since += ms;
       if (!lit.comes) { continue; }
-      const [dx, dy] = [x - lit.at[0], y - lit.at[1]], far = Math.hypot(dx, dy), by = HallSparks.pace * ms / 1000;
-      if (far <= by + 0.2) { this.all.delete(id); continue; }
+      const [x, y] = lit.to === undefined ? you : where(lit.to) ?? lit.at;
+      const by = (lit.to === undefined ? HallSparks.pace : HallSparks.slow) * ms / 1000;
+      const [dx, dy] = [x - lit.at[0], y - lit.at[1]], far = Math.hypot(dx, dy);
+      if (far <= by + 0.2) {
+        this.all.delete(id);
+        if (lit.to !== undefined) { had(lit.to); }
+        continue;
+      }
       lit.at = [lit.at[0] + dx / far * by, lit.at[1] + dy / far * by];
     }
   }

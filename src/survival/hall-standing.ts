@@ -8,3 +8,7 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
   say(what: Happening): void; falls(ability: string, on: Body, when: string): void; fire(on: Body, when: string): void }
 // A spell that stands in a slot, and does what it does by itself. burns: fire has come to a place, so far about it.
 export interface Stands { readonly ability: string; on(tick: number): void; burns?(at: Place, far: number): void }
+// What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
+// (Body.to), and does the rest by itself. strikes: a blow that has met somebody, for the rules to settle.
+export interface Nerves { ground: Ground; player: Body; say(what: Happening): void; strikes(by: Body, on: Body): void }
+export interface Mind { on(all: readonly Body[], tick: number): void }
