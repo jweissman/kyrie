@@ -20,6 +20,8 @@ export class ArenaWords {
     const words = `${this.sole.includes(kind) ? 'the ' : ''}${this.plain(kind)}`;
     return words.charAt(0).toUpperCase() + words.slice(1);
   }
+  // A book by its spine, and what is found in it.
+  static spine({ title, note }: { title: string; note?: string }): string { return note ? `${title}. ${note}` : title; }
   // How whole somebody or something is.
   static left(left: number, of: number): string { return left ? `${left} of ${of} hit points` : 'Fallen'; }
 }

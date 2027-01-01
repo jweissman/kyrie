@@ -12,6 +12,7 @@ type Within = readonly [left: number, top: number, right: number, bottom: number
 // The floor of an arena drawn on a plain canvas, as it is where there is no other painter: its tiles; what lies and
 // whoever stands there, each hidden by what stands before it; and the layers laid under, among and over them.
 export class ArenaPlain implements ArenaPainter {
+  readonly name = 'plain';
   readonly canvas = document.createElement('canvas');
   private readonly on = this.canvas.getContext('2d', { alpha: false })!;
   private readonly layers: ArenaLayers;
