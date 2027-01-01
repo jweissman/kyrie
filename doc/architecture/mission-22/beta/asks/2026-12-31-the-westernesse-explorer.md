@@ -231,3 +231,8 @@ Ruled on in DR-693. Much of it is under way: the messenger (OR-14146), the wings
 (OR-14141), the dungeon under the hall (OR-14147), the wizard's slots (OR-13983) and the one engine (OR-14180). New rows: OR-14183, a
 fortress of two storeys; OR-14184, a life opened in the explorer; OR-14185, the painting as a card beside the map; OR-14186, four slots for
 each calling; OR-14187, pillars, doors and heights that matter in a fight.
+
+## Later the same evening
+
+Of the gatehouse's three floors, drawn: "Hmmm, maybe actually make the gatehouse a _bridge_ over the main gate/entrance?" So it is:
+two towers with a bridge between them over the road, walked over and walked under (OR-14183).

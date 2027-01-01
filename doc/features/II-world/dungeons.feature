@@ -1593,7 +1593,8 @@ Feature: Dungeons and sites
     Wanted: "a single two-storey fortress with a courtyard, an elevated walkway and a small cellar" | the owner, 31 December
       (asks/2026-12-31-the-westernesse-explorer.md; DR-693)
     How: a floor says its storey, and a way says both its ends and the height of each; the gatehouse is the castle's own, where the
-      messenger comes out (OR-14146). Acceptance: each of a hundred drawn has every stair at the same spot above and below; nobody
+      messenger comes out (OR-14146): two towers and a bridge between them over the road, "a bridge over the main gate" (the owner),
+      walked over and walked under. Acceptance: each of a hundred drawn has every stair at the same spot above and below; nobody
       steps from the court to the walk over it; the storey overhead fades over whoever goes under it, and its shadow stays; the
       court is seen from the walk, paler
     Status: open (31 Dec)

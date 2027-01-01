@@ -5824,7 +5824,8 @@ lead's calls, which can be taken back:
   speak or to take does, and only when it is pressed: to come near shows what can be done, and does none of it.
 - **Every way says both its ends, and how high each is.** To be in a place, beside it, able to go there and able to see it are four
   things, each told apart: a bridge overhead is seen from the street and not reached from it.
-- **The first building with height is the castle's own gatehouse:** two storeys, a court, a walk along the wall and a small cellar. So one
+- **The first building with height is the castle's own gatehouse:** two towers
+  and a bridge over the road between them, with a court, a walk along the wall and a small cellar. So one
   piece of work serves the messenger, the stairs and the wings. The storey overhead fades as one goes under it, as the tree's crown
   does; the court is seen from the wall, paler. A city of towers comes after that is good.
 - **The four slots are every calling's** (DR-683): a stroke, a sweep, a guard and a great blow for a warrior, and as much for a ranger
