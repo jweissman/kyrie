@@ -1,5 +1,5 @@
-// How high and how long one flies who is thrown (HallThrown), which the page reckons as the rules do. It is by itself so
-// that the page does not carry the rules with it.
+// How high and how long one flies who is thrown (HallThrown), which the page reckons as the rules do. It is by itself
+// so that the page does not carry the rules with it.
 export class HallFlown {
   // For how long one is in the air, in seconds: at the least, and for each square.
   private static readonly air = { least: 0.16, each: 0.055 } as const;

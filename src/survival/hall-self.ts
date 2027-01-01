@@ -58,7 +58,9 @@ export class HallSelf {
   // for, while there is a slot for one more; and of the third circle even when there is none.
   get lessons(): readonly SpellId[] {
     const { pack: { creature, sockets } } = this;
-    const all = Advancement.learnable(creature), full = sockets.every(s => s.spell);
+    const books = Advancement.learnable(creature), full = sockets.every(s => s.spell);
+    const first = HallLessons.first.filter(id => books.length && !creature.state.learnedAbilities.includes(id));
+    const all = [...first, ...books];
     return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
@@ -67,7 +69,10 @@ export class HallSelf {
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
-    this.changes(creature => { Advancement.learn(creature, spell); });
+    this.changes(creature => {
+      if (!HallLessons.first.includes(spell)) { Advancement.learn(creature, spell); return; }
+      creature.state.learnedAbilities.push(spell); creature.state.advances!.spells--;
+    });
     // The charm in that socket may not be for this spell: then it goes back into the pack.
     const { charm } = this.pack.sockets[n]!, first = this.pack.stands(spell, n);
     if (first && charm) { this.pack.sets(charm); }

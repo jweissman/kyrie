@@ -46,6 +46,8 @@ export class HallLessons {
   static family(id: SpellId): Family { return this.all[id].family; }
   // What is offered even to one whose slots are all full, and then takes the place of the last of them.
   static readonly late: readonly SpellId[] = ['fireball', 'lightning_bolt', 'ice_storm', 'cone_of_cold'];
+  // A mage has the lesser ones, which no level of the books teaches, from their school; here it is one of the choices.
+  static readonly first: readonly SpellId[] = ['ray_of_frost'];
   // The missile is known from the beginning.
   static readonly ids = (Object.keys(this.all) as SpellId[]).filter(id => id !== 'magic_missile');
   static is(id: string): id is SpellId { return (this.ids as readonly string[]).includes(id); }

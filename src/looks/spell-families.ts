@@ -12,6 +12,12 @@ export interface Familiar { family: Family; of: SubstanceName; far: number; wide
 export const familyHands: Readonly<Record<string, Family>> = {
   // A spread in the book's words, that lies nowhere: it is a bead, and bursts.
   'delayed-blast-fireball': 'ball',
+  // It lies there, and nothing bursts.
+  grease: 'field',
+  // A wind has no edge: it widens as it goes.
+  'gust-of-wind': 'cone',
+  // A note at one place, and all about it are told on.
+  shatter: 'ball',
 };
 
 // The rule from a spell's parts to its family. It never reads a name.

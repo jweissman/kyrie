@@ -3296,6 +3296,7 @@
     "test/hall-jars.test.ts": 900,
     "test/hall-slope.test.ts": 700,
     "test/hall-levels.test.ts": 2500,
-    "test/hall-slope-runs.test.ts": 95000
+    "test/hall-slope-runs.test.ts": 95000,
+    "test/hall-spells-many.test.ts": 900
   }
 }
