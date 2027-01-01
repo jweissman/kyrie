@@ -108,11 +108,12 @@ export class HallFight {
     if (this.goes) { this.went = [(at[0] - was[0]) / far, (at[1] - was[1]) / far]; }
     player.at = at;
   }
-  // Toward the nearest, for whoever stands.
+  // Toward the nearest, for whoever stands; and where the last was, once there is nobody.
   private way(): Place {
     const { player: { at } } = this, foe = this.goes ? undefined : this.shots.nearest(at, Infinity);
     const far = foe && HallSpace.far(at, foe.at);
-    return foe && far ? [(foe.at[0] - at[0]) / far, (foe.at[1] - at[1]) / far] : this.went;
+    if (foe && far) { this.went = [(foe.at[0] - at[0]) / far, (foe.at[1] - at[1]) / far]; }
+    return this.went;
   }
   private back(): Place { const { goes, went: [x, y] } = this; return goes ? [-x, -y] : this.way(); }
   private falls(ability: string, on: Body, { when, force, from = this.player.at }: Falls): void {
