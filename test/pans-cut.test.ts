@@ -4,6 +4,7 @@ import { Undertakings } from '../src/presentation/undertakings';
 import { PlayerView } from '../src/presentation/player-view';
 import { ModuleWriter } from 'kyr-lang';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The cold pans tied to the sea-gate's cut and to the reeve's tally (ST-04; mission-22/story-sheets.md, the cold pans'
 // sheet): nobody at the staithe takes the boat through because Ifan Rhys has told them not to; with the sea-gate shut
@@ -79,13 +80,13 @@ describe('the cold pans and the sea-gate\'s cut', () => {
     expect(Cut.holds(j, 'holding', 'party', 'fuel_sack_kind')).toBe(true);
     expect(aim('cold_stranded')).toBe(false);
     expect(aim('cold_carry')).toBe(true);
-    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', "To Holgar's salt-house");
+    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', Called.town(j).say("To {merchant}'s salt-house"));
     Cut.knows(j, 'pans__ffion_need');
     expect(offered()).not.toContain('pans__share_load');
     expect(offered()).not.toContain('pans__boat_come');
     const coin = () => c.world.number(ModuleWriter.call('quantity', 'party', 'gold'));
     const before = coin();
-    await j.play('Give Holgar the charcoal');
+    await j.play(Called.town(j).say('Give {merchant} the charcoal'));
     expect(coin()).toBe(before + 8);
     expect(Cut.holds(j, 'knows', 'party', 'pans__salt_sacks')).toBe(true);
     expect(Cut.holds(j, 'knows', 'party', 'pans__salt_whole')).toBe(false);
@@ -109,7 +110,7 @@ describe('the cold pans and the sea-gate\'s cut', () => {
     expect(j.latest).toMatch(/noses into Porthalen.s quay/);
     const bringing = () => Undertakings.held(j.session.campaign).some(a => a.id === 'pans__cold_down');
     expect(bringing()).toBe(true);
-    await j.play('To Holgar\'s salt-house', 'Tell Holgar the fuel boat is at the quay');
+    await j.play(...Called.town(j).all('To {merchant}\'s salt-house', 'Tell {merchant} the fuel boat is at the quay'));
     expect(bringing()).toBe(false);
     expect(Cut.holds(j, 'knows', 'party', 'pans__salt_whole')).toBe(true);
     const c = j.session.campaign;

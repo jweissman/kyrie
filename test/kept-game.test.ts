@@ -8,6 +8,7 @@ import { KeptGame, type KeptState } from '../web/engine/kept-game';
 import { Played } from './support/played';
 import { Reopened } from './support/reopened';
 import { EngineHost } from '../web/engine/engine-host';
+import { Called } from './support/called';
 
 // A game kept in the browser is its state, kept after every command, and the world it is played in, kept once. Put
 // back together, it is the game it was: every fact in the order the world held it, and the same things happen next.
@@ -63,7 +64,7 @@ describe('a game kept in the browser', () => {
     // The notice read first: a job is asked after only by one who has heard of it (OR-370); read, it has told the
     // company what the matter is with the merchant (OR-423).
     await Played.leg(s, 'region__s1_u_notice_read(party,region__s1_green)');
-    await Played.leg(s, (await Quartered.choice(s, /^Take Falkor's door/))!.choice.id);
+    await Played.leg(s, (await Quartered.choice(s, Called.town(s).like(/^Take {merchant}'s door/)))!.choice.id);
     await Played.leg(s, PlayerView.choices(s.campaign).find(x => /^region__s1_u_(rats|runaway|apprentice)_job_ask$/
       .test(x.choice.id))!.choice.id);
     const checkpoint = s.checkpoint(true);

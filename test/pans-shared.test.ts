@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { Journey } from '../src/session/journey';
 import { ModuleWriter } from 'kyr-lang';
 import { Kept } from './support/kept';
+import { Called } from './support/called';
 
 // The cold pans given a second claim on the boat (Sprint 2, S2-7; mission-22/story-sheets.md, the cold pans' sheet):
 // Ffion Wyn's pans stand cold beside the salter's, and the boat has always gone to the bigger man. Told of her, the
@@ -27,7 +28,7 @@ class Pans {
     // Poled off the staithe, the boat comes down the cut with the company's own journey to the town, on the map
     // (TR-20: the act had put the company in the boiling-house, hexes off, with no journey).
     await j.play('Ask Ianto about the fuel boat', 'Pole Ianto\'s fuel boat down the cut');
-    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', 'To Holgar\'s salt-house');
+    await j.play('map:Porthalen', '?map:Porthalen', '?map:Porthalen', Called.town(j).say('To {merchant}\'s salt-house'));
   }
 }
 describe('the cold pans, with Ffion\'s beside them', () => {
@@ -35,10 +36,10 @@ describe('the cold pans, with Ffion\'s beside them', () => {
     const j = await Pans.begin();
     await Pans.poled(j);
     const before = Pans.coin(j);
-    await j.play('Tell Holgar the fuel boat is at the quay, and that a third of it is Ffion\'s');
+    await j.play(Called.town(j).say('Tell {merchant} the fuel boat is at the quay, and that a third of it is Ffion\'s'));
     expect(j.latest).toMatch(/You.re free with my fuel/);
     // The milestone says the salter's name, not his id (ObservationText, as all authored text is).
-    expect(j.latest).toMatch(/kept Holgar.s pans burning/);
+    expect(j.latest).toMatch(Called.town(j).like(/kept {merchant}.s pans burning/));
     expect(Pans.coin(j)).toBe(before + 10);
     await j.play('To the landing at Porthalen');
     expect(j.latest).toMatch(/two chimneys are smoking/);
@@ -49,7 +50,7 @@ describe('the cold pans, with Ffion\'s beside them', () => {
   it('gives the salter the whole load, and Ffion\'s pans stay cold', async () => {
     const j = await Pans.begin();
     await Pans.poled(j);
-    await j.play('Tell Holgar the fuel boat is at the quay');
+    await j.play(Called.town(j).say('Tell {merchant} the fuel boat is at the quay'));
     expect(j.latest).toMatch(/The whole load/);
     await j.play('To the landing at Porthalen');
     expect(j.latest).toMatch(/nobody stands at Ffion.s door/);

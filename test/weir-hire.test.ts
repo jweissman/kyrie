@@ -3,6 +3,7 @@ import { RunnerOffer } from '../src/cli/runner-offer';
 import { PlayTool } from '../src/cli/play-tool';
 import { Runner, type Said } from '../src/cli/runner';
 import { DangerSense } from '../src/presentation/danger-sense';
+import { Called } from './support/called';
 
 // The hire at Gatesend, found, afforded and taken on the weir route (Sprint 3, S3-R4 and the mage's half of S3-R3;
 // CB-03's "discover, afford, recruit"). Ilse starts on Gatesend's gate-yard with 7 coin. The guest-hall's door is
@@ -20,13 +21,14 @@ describe('the weir life\'s hire at Gatesend', () => {
   it('is told of, asks what she can pay, and once taken on changes what the rats are reckoned', async () => {
     const { journey } = await PlayTool.start(PlayTool.parse(['--world', 'iscoed', '--as', 'elf/mage/Ilse/scholar']));
     const r = new Runner(journey.session), c = journey.session.campaign;
+    const hand = Called.of(journey, 'region__s4_');
     const start = r.said();
     expect([start.at, start.purse?.coin, start.company]).toEqual(['region__s4_green', 7, undefined]);
     expect(DangerSense.reckon(c, 'region__s4_u_rats')?.danger).toBe('grave');
     const door = 'go(region__s4_inn_door,region__s4_taproom)';
     expect(ids(start)).toContain(door);
     const hall = said(await r.ask(JSON.stringify({ act: door })));
-    expect(text(hall)).toMatch(/points out Gesk\. .That one is looking for work/);
+    expect(text(hall)).toMatch(hand.like(/points out {traveller}\. .That one is looking for work/));
     expect(ids(hall)).toContain('region__s4_traveller_brings');
     const asked = said(await r.ask(JSON.stringify({ act: 'region__s4_traveller_brings' })));
     const price = Number(/asking (\d+) coin/.exec(text(asked))?.[1]);
@@ -37,7 +39,7 @@ describe('the weir life\'s hire at Gatesend', () => {
     expect(ids(asked)).toContain('recruit(region__s4_traveller)');
     const hired = said(await r.ask(JSON.stringify({ act: 'recruit(region__s4_traveller)' })));
     expect(hired.purse?.coin).toBe(7 - price);
-    expect(hired.company).toEqual([expect.stringMatching(/^Gesk, human warrior, (\d+) of \1$/)]);
+    expect(hired.company).toEqual([expect.stringMatching(hand.like(/^{traveller}, human warrior, (\d+) of \1$/))]);
     expect(c.readout.partyIds).toHaveLength(2);
     expect(['slight', 'fair']).toContain(DangerSense.reckon(c, 'region__s4_u_rats')?.danger ?? 'unreckoned');
   }, 60000);

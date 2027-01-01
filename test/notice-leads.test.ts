@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
 import { PlayTool } from '../src/cli/play-tool';
 import { Undertakings } from '../src/presentation/undertakings';
+import { Called } from './support/called';
 
 // A notice gives leads, not aims (HP-01, the maturity track's step L): reading the well-post's notice had made each
 // job on it a held aim at once, three new aims from one look. Now the notice is a lead in the Notes, the jobs said on
@@ -20,7 +21,9 @@ describe('the notice on the well-post', () => {
     expect(held()).toEqual(before);
     expect(j.screen().knowledge.map(k => k.text))
       .toContainEqual(expect.stringMatching(/^A notice on the post by the well/));
-    for (const step of ['To Mik\'s salt-house', 'Talk to Mik', 'Ask Mik about the rats']) { await j.step(step); }
+    for (const step of ['To {merchant}\'s salt-house', 'Talk to {merchant}', 'Ask {merchant} about the rats']) {
+      await j.step(Called.town(j).say(step));
+    }
     expect(held().filter(id => !before.includes(id))).toEqual(['region__s1_u_rats_job_aim']);
     // Every job's question waits on the notice, or on the trouble seen for oneself (OR-370: the first town's jobs
     // uncovered, not handed out; it had been asked of its giver by anyone who walked in).

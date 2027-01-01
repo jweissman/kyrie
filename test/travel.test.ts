@@ -10,6 +10,7 @@ import { Travel } from '../src/session/travel';
 import { GeneratedWorld } from './support/generated';
 import { Hours } from '../src/frame/hours';
 import { Played } from './support/played';
+import { Called } from './support/called';
 
 // The way into adventure (Mission 16's Gate B): the first country's towns tell of the authored country beyond it,
 // the notice is up where travellers are kept, and once it is known the way there is known too, over the country's
@@ -52,8 +53,8 @@ describe('the way into Merrowdale', () => {
     expect(names()).not.toContain('Read a notice from Merrowdale');
     const merrowdale = () => Itineraries.destinations(c).find(d => d.name === 'the way into Merrowdale');
     expect(merrowdale()).toBeUndefined();
-    await Played.leg(s, PlayerView.choices(c).find(x => x.choice.name === 'Ask Fargrim about the forty crowns in Merrowdale')!
-      .choice.id);
+    await Played.leg(s, PlayerView.choices(c).find(x => x.choice.name === Called.town(s)
+      .say('Ask {innkeeper} about the forty crowns in Merrowdale'))!.choice.id);
     // Known, the way in is somewhere to set out for, across the country as the company reckons it (OR-35).
     const to = merrowdale();
     expect(to!.legs.length).toBeGreaterThan(1);

@@ -8,6 +8,7 @@ import { Played } from './support/played';
 import { HonestPlayer } from './support/honest-player';
 import { PlayTool } from '../src/cli/play-tool';
 import { StockOpenings } from '../src/world/stock-openings';
+import { Called } from './support/called';
 
 // Back in town with what was won, the page leads with what it can be put to: someone here who buys a treasure the
 // company carries, someone who teaches what it has earned and can pay for (a company back from a site was shown
@@ -26,13 +27,14 @@ class Back {
     k.commit(k.world.apply([{ kind: 'assert', call: ModuleWriter.call('at', 'party', room) },
       ...won.rings ? [{ kind: 'retract' as const, call: ModuleWriter.call('at', 'tower__rings', c.world.one('at', 'tower__rings')!) },
         { kind: 'assert' as const, call: ModuleWriter.call('ownedItem', 'tower__rings', member) }] : []]));
-    return Glanced.of(s).glance.acts.map(a => `${a.why}: ${a.label}${a.note ? ` — ${a.note}` : ''}`);
+    return { called: Called.town(s), led: Glanced.of(s).glance.acts.map(a => `${a.why}: ${a.label}${a.note ? ` — ${a.note}` : ''}`) };
   }
 }
 
 describe('back in town with what was won', () => {
   it('leads with whoever buys a treasure the company carries, and what it fetches', async () => {
-    expect((await Back.at('region__s1_shop', { rings: true }))[0]).toBe('spoils: Sell a cord of grave rings to Falkor — 7 coin');
+    const { called, led } = await Back.at('region__s1_shop', { rings: true });
+    expect(led[0]).toBe(called.say('spoils: Sell a cord of grave rings to {merchant} — 7 coin'));
   }, 120000);
   // Kite's warrior takes an aquamarine out of the spring-head on her first day, and a dealer of her first town gives a
   // hundred and twenty-five coin for it. Following the page she had come home with it four times and gone out with it
@@ -74,8 +76,9 @@ describe('back in town with what was won', () => {
     for (const row of led) { expect(row).toMatch(/aquamarine.*125 coin\)$/); }
   }, 300000);
   it('leads with a lesson the company has earned and can pay for, and not one it cannot', async () => {
-    expect((await Back.at('region__s1_drill', { gold: 80, experience: 60 }))[0]).toBe('means: Talk to Randal — a lesson in Dirty Trick');
-    expect((await Back.at('region__s1_drill', { gold: 5, experience: 60 })).some(a => a.startsWith('means'))).toBe(false);
+    const { called, led } = await Back.at('region__s1_drill', { gold: 80, experience: 60 });
+    expect(led[0]).toBe(called.say('means: Talk to {drill_master} — a lesson in Dirty Trick'));
+    expect((await Back.at('region__s1_drill', { gold: 5, experience: 60 })).led.some(a => a.startsWith('means'))).toBe(false);
   }, 180000);
   // Told where something is, the company is led toward it: an aim names a work's rooms, not the place it is set out
   // for by, and nothing had led toward Moonlake once the factor named its reading-glass (OWN-56).
