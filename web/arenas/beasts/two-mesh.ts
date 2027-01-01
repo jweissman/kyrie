@@ -3,6 +3,7 @@ import { Coat, type Cut, type Hide } from './hide';
 import type { Limb } from './rig';
 import { TwoBone as B, type TwoFrame } from './two-frame';
 import { TwoHeld } from './two-held';
+import { Wings } from './wings';
 
 // A beast on two legs in the round: a trunk from its hips to its neck, or the bones of one; a head with a jaw; arms,
 // legs
@@ -18,6 +19,7 @@ export class TwoMesh {
     if (m.tail) { this.tail(); }
     if (m.wears) { this.cloth(); }
     new TwoHeld(hide, to);
+    new Wings(hide, to.wing, m);
   }
   private trunk(): void {
     const { m: { wide, hips, girth, deep, belly, neck: long, limb, wears }, hips: low, waist, ribs, neck,

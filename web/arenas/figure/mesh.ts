@@ -58,6 +58,8 @@ export class Mesh {
   hang(corner: number, bones: Hung['bones']): void { this.corners[corner] = { ...this.corners[corner]!, bones }; }
   // Has it told as round about another place, by which its outer side is known.
   about(corner: number, on: V): void { this.corners[corner] = { ...this.corners[corner]!, on }; }
+  // Has it in another colour.
+  dye(corner: number, ink: number): void { this.corners[corner] = { ...this.corners[corner]!, ink }; }
   face(...corners: [number, number, number]): void { this.faces.push(corners); this.owns.push(this.now); }
   // start: how far about the first corner is, of the way from one to the next.
   hoop({ on, r, f, w, d, push = 0, ink, bones, dark = 1, inner = [Space.up, 0] }: Hoop, n: number,

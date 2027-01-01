@@ -20,7 +20,7 @@ export class BeastRule {
   private static readonly lines: readonly Line[] = told.kin;
   private static readonly dyes = told.dyes as unknown as Readonly<Record<string, V>>;
   // The measures that are parts of others, or angles, and no lengths.
-  private static readonly parts = ['limb', 'croup', 'waist', 'rise', 'droop', 'snout', 'jaw', 'stoop', 'broad'];
+  private static readonly parts = ['limb', 'croup', 'waist', 'rise', 'droop', 'snout', 'jaw', 'stoop', 'broad', 'rears'];
   // What is said of a dead thing besides what it was.
   private static readonly undead = ['skeleton', 'zombie', 'human', 'warrior', 'commoner', 'advanced', 'skeletal'];
   private static words(text: string): string[] { return text.toLowerCase().split(/[^a-z]+/).filter(Boolean); }
@@ -59,7 +59,7 @@ export class BeastRule {
     }
     if (!own) { return { body: as as Bodies, as, how: 'not', lacks }; }
     const beast = this.dyed(this.armed(this.sized(own, as, creature.type), creature), words);
-    const bones = words.includes('skeleton') && as !== 'skeleton', four = beast.kind === 'four';
+    const bones = words.includes('skeleton') && as !== 'skeleton', four = beast.kind !== 'two';
     const well = all && !wants.length && !(bones && four);
     const how = undrawn ? 'not' : well ? 'well' : 'passably';
     return { body: beast.kind, as, how, lacks, beast: bones ? this.bones(beast) : beast };
@@ -71,7 +71,7 @@ export class BeastRule {
   }
   private static bones(beast: Beast): Beast {
     const { colours, holds } = Beasts.all.skeleton as Two;
-    if (beast.kind === 'four') { return { ...beast, colours }; }
+    if (beast.kind !== 'two') { return { ...beast, colours }; }
     return { ...beast, colours, bare: true, wears: undefined, ear: 0, belly: 0, limb: beast.limb * 0.5,
       holds: beast.holds ?? holds };
   }
@@ -81,7 +81,7 @@ export class BeastRule {
   }
   // Every length of it so many times as long; and its limbs a little thicker than that where it is larger.
   static scaled(beast: Beast, by: number): Beast {
-    const thick = (beast.kind === 'four' ? Math.sqrt(by) : by) * by ** 0.08;
+    const thick = (beast.kind !== 'two' ? Math.sqrt(by) : by) * by ** 0.08;
     const all = Object.entries(beast).map(([name, n]): [string, unknown] =>
       [name, typeof n === 'number' && !this.parts.includes(name) ? n * by : n]);
     return { ...Object.fromEntries(all) as unknown as Beast, limb: beast.limb * thick };

@@ -3,6 +3,8 @@ import { Ink } from '../figure/inks';
 import type { Mesh } from '../figure/mesh';
 import { Space, type V } from '../figure/space';
 import type { Tailor } from '../figure/tailor';
+import { Hide } from './hide';
+import { Wings } from './wings';
 
 // Places about the head: so far to the right of its middle, before it, and up.
 type Row = readonly V[];
@@ -22,8 +24,17 @@ export class PeopleMesh {
     by.part('axe', () => { this.axe(); });
     by.part('hammer', () => { this.hammer(); });
     by.part('spear', () => { this.spear(); });
+    for (const wings of ['feather', 'skin'] as const) {
+      by.part(`${wings} wings`, () => { this.wings(wings); });
+    }
     by.part('halves', () => { this.halves(); });
     by.part('patches', () => { this.patches(); });
+  }
+  // Behind their shoulders, raised and half shut.
+  private wings(wings: 'feather' | 'skin'): void {
+    const { chest, neck } = this.to.j, root: V = [chest[0] - 8, 3, neck[2] - 8];
+    new Wings(new Hide(this.by), { root, first: 0, tilt: 1.35 }, { wing: 96, vane: 46, wings },
+      { on: [Bone.chest], held: { up: -0.3, hand: -0.1, raised: 0.72 }, ink: Ink.cloak });
   }
   // Faces of a coat again, a little out from it, in another colour.
   private sewn(faces: readonly (readonly [number, number, number])[], ink: number): void {

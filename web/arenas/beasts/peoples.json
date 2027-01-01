@@ -81,6 +81,14 @@
     "cloud_giant": { "like": "hill_giant", "size": [1.9, 2.1], "skins": [[190, 196, 206]], "hairs": [[176, 184, 196]],
       "parts": ["locks"], "face": { "slope": 0.3, "jaw": 0.3 }, "robe": true, "some": [], "dyes": ["linen", "blue"] },
     "storm_giant": { "like": "cloud_giant", "size": [2, 2.3], "skins": [[122, 132, 128]], "hairs": [[74, 92, 84]],
-      "parts": ["locks", "great beard"], "dyes": ["blue", "purple"] }
+      "parts": ["locks", "great beard"], "dyes": ["blue", "purple"] },
+    "angel": { "like": "aasimar", "size": [1.14, 1.16], "parts": ["feather wings"], "robe": true, "dyes": ["linen"],
+      "hoods": ["linen"] },
+    "fallen": { "like": "tiefling", "parts": ["feather wings"], "some": [["locks", 1]], "dyes": ["gall", "scarlet"],
+      "hoods": ["gall"] },
+    "succubus": { "like": "tiefling", "parts": ["horns", "skin wings"], "some": [["locks", 1]], "robe": true,
+      "dyes": ["plum", "scarlet"], "hoods": ["gall"] },
+    "sprite": { "like": "elf", "size": [0.36, 0.36], "parts": ["points", "skin wings"], "dyes": ["green", "weld"],
+      "hoods": ["linen"], "heads": ["none"] }
   }
 }

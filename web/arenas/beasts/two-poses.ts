@@ -1,5 +1,6 @@
 import { Rig, type Moved } from './rig';
 import { TwoBone as B, type TwoFrame } from './two-frame';
+import { Wings, type Spread } from './wings';
 
 // An arm: swung forward, held out, bent at the elbow, and the hand turned at its wrist.
 // whirl: what it holds is level, and so far about.
@@ -7,7 +8,7 @@ interface Arm { swing: number; out?: number; bend?: number; hand?: number; whirl
 // How it holds itself at a moment. lean, twist: of its chest; steps: where its feet are from where they rest.
 interface Held { root?: Moved; lean?: number; twist?: number; head?: number; look?: number; jaw?: number; wag?:
   number; when?: number;
-  arms: readonly [Arm, Arm]; feet: readonly (readonly [ahead: number, up: number, tip?: number])[] }
+  arms: readonly [Arm, Arm]; feet: readonly (readonly [ahead: number, up: number, tip?: number])[]; wings?: Spread }
 
 // A beast on two legs as it stands, goes, runs, strikes, shrinks back and falls.
 export class TwoPoses {
@@ -22,7 +23,7 @@ export class TwoPoses {
       : holds === 'blade' ? { swing: 0.05, out: 0.14, bend: 1.05 } : { swing: 0.1, bend: 0.35 };
   }
   private row({ root = Rig.still, lean = 0, twist = 0, head = 0, look = 0, jaw = 0, wag = 0.15, when = 0, arms,
-    feet }: Held): Float32Array {
+    feet, wings = { up: -0.15 + 0.06 * Math.sin(when), raised: 0.75 } }: Held): Float32Array {
     const rig = new Rig(), { to } = this;
     rig.hang(B.hips, root, to.hips, { aside: -twist * 0.35 });
     rig.hang(B.chest, B.hips, to.waist, { lift: -lean, aside: twist });
@@ -39,6 +40,7 @@ export class TwoPoses {
       if (whirl === undefined) { rig.hang(first + 2, first + 1, wrist, { lift: hand }); continue; }
       rig.set(first + 2, Rig.turned(wrist, { aside: whirl, lift: 0.1 }, [x - wrist[0], y - wrist[1], z - wrist[2]]));
     }
+    Wings.hold(rig, rig.of(B.chest), to.wing, [to.m, wings]);
     for (const [i, limb] of to.legs.entries()) {
       const [ahead, up, tip = 0] = feet[i]!;
       rig.reach(limb, rig.of(B.hips), { at: [limb.places[3][0] + ahead, up], tip });
@@ -63,7 +65,8 @@ export class TwoPoses {
       : { swing: hang + loose * c, out: 0.05, bend: big ? 0.9 : 0.3 };
     return this.row({ root: this.moved(0, [0, -drop + leg * (big ? 0.06 : 0.025) * Math.sin(2 * t - 0.6)],
       0.035 * s * hips / 30), lean: lean + 0.02 * Math.sin(2 * t), twist: 0.14 * c,
-      wag: 0.22, when: t, arms: [{ swing: hang - loose * c, out: 0.05, bend: big ? 0.9 : 0.3 }, right],
+      wag: 0.22, when: t, ...big && { wings: { up: -0.25 + 0.4 * s, hand: 0.3 * c, raised: 0.45 } },
+        arms: [{ swing: hang - loose * c, out: 0.05, bend: big ? 0.9 : 0.3 }, right],
       feet: [TwoPoses.goes(part, stands, far, leg * high), TwoPoses.goes(part + 0.5, stands, far, leg * high)] });
   }
   walk(part: number): Float32Array { return this.going(part, [0.6, this.strides[0], 0.13, 0.04]); }
@@ -92,6 +95,7 @@ export class TwoPoses {
     const arm = this.struck(back, home);
     return this.row({ root: this.moved(0, [leg * (-0.06 * back + 0.2 * home), -leg * (0.04 * back + 0.1 * home)]),
       lean: -0.16 * back + 0.38 * home, twist: 0.35 * back - 0.4 * home, look: 0,
+      wings: { up: -0.15 - 0.45 * back + 0.5 * home, raised: 0.75 - 0.45 * Math.max(back, home) },
       jaw: 0.3 * home, arms: [{ swing: 0.5 * back - 0.35 * home, out: 0.1, bend: 0.7 }, arm],
         feet: [[leg * (0.1 * back + 0.34 * home), 0], [-leg * 0.12, 0, -0.25 * home]] });
   }
