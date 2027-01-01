@@ -473,7 +473,7 @@ export class ActionFeedbackView {
     const resources = FeedbackResources.changed(before, after);
     // An aim given whose fight is beyond a company alone is said so by whoever gave it (OR-64; see Outmatched), taken
     // or offered to take up (OR-248): Eamon warns a lone mage of the quarry as he tells of it.
-    const warned = Outmatched.warning(campaign, event, [...taken, ...arose.arisen]);
+    const warned = Outmatched.warning(campaign, event, [...taken, ...arose.arisen], before.objectives);
     return { resources, attempt: this.attempt(campaign, event, before),
       result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result), ...fallback && !warned ? { fallback } : {},
       time: this.time(before, { elapsed: event.elapsed, minutes: after.minutes }),

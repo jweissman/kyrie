@@ -600,6 +600,7 @@
     "test/give-kind.test.ts": 1772,
     "test/give.test.ts": 4492,
     "test/given-seen.test.ts": 2078,
+    "test/giver-warns.test.ts": 2600,
     "test/glance-aim-first.test.ts": 18921,
     "test/glance-browser.test.ts": 428,
     "test/glance-countries.test.ts": 45308,
