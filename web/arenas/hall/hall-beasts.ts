@@ -25,9 +25,10 @@ export class HallBeasts {
     const slow = kind === 'ogre' || kind === 'zombie', swing = HallBeasts.swing(rat), hurt = HallMarks.hurt(rat);
     const draws = HallBeasts.draws(rat);
     return { of: HallBeasts.of[kind], facing: HallFalls.facing(rat, still), gone: rat.gone,
-      pace: HallRats.runs(rat) ? slow ? HallBeasts.walks : 1 : 0, lies: HallRats.down(rat), swing,
+      pace: HallRats.runs(rat) ? slow ? HallBeasts.walks : 1 : 0, lies: HallRats.down(rat),
+        swing: rat.flies ? 0 : swing,
       ...rat.whirls !== undefined && { whirls: rat.whirls / 1000 }, ...draws !== undefined && { draws },
-      ...!still && !swing && { hurt } };
+      ...!still && !swing && !rat.flies && { hurt } };
   }
   // How far through its blow one is: drawn back, held there, and home as the blow falls.
   static swing({ raised, smote, bites }: Rat): number {
@@ -60,7 +61,7 @@ export class HallBeasts {
     const { crouches, snaps, struck, gone, large = 1 } = rat;
     return { of: 'rat', who: large > 1 ? 1 : 0, facing: HallFalls.facing(rat, still), gone,
       pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
-      ...!still && { hurt: HallMarks.hurt(rat) },
+      ...!still && !rat.flies && { hurt: HallMarks.hurt(rat) },
       ...crouches && { gathers: 1 - crouches / HallRats.crouches },
       ...snaps !== undefined && { bites: snaps / HallRats.snaps },
       ...struck && { from: Math.atan2(-struck.way[1], -struck.way[0]) } };

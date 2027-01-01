@@ -1,3 +1,4 @@
+import type { Jointed } from '../figure/jointed';
 import { FourBone as B, type FourFrame } from './four-frame';
 import { Rig, type Moved, type Step } from './rig';
 import { Wings, type Spread } from './wings';
@@ -13,6 +14,7 @@ type At = readonly [ahead: number, up: number, tip?: number, out?: number];
 // A beast on four legs as it stands, goes, runs, strikes, shrinks back and falls.
 export class FourPoses {
   constructor(private readonly to: FourFrame) {}
+  get joints(): Jointed { return this.to.joints; }
   // How many squares it covers in one round of its legs, walking and running.
   get strides(): readonly [walk: number, run: number] {
     const { high, long } = this.to.m;

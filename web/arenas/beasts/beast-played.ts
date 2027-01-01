@@ -1,5 +1,6 @@
 import type { Body } from '../arena-painter';
 import type { Played } from '../figure/played';
+import type { Jointed } from '../figure/jointed';
 import type { Between, Poses } from '../figure/poses';
 import type { Goes } from './beast-made';
 
@@ -15,6 +16,7 @@ export class BeastPlayed implements Played {
   private static readonly whirls = 2.6;
   static readonly blow = { back: 0.32, home: 0.52 } as const;
   constructor(private readonly poses: Poses, private readonly name: string, private readonly goes: Goes) {}
+  get joints(): Jointed | undefined { return this.goes.joints; }
   async ready(wait: () => Promise<unknown>): Promise<void> {
     const all: Partial<Body>[] = [{}, { pace: 0.4 }, { pace: 1 }, { swing: 0.5 }, { lies: 1 }, { hurt: 0.2 }];
     if (this.goes.whirl) { all.push({ whirls: 0 }); }
