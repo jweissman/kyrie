@@ -6899,3 +6899,17 @@ other cosmetic things". The lead's calls, which can be taken back:
 Trade-off: looks that last are one more thing that every figure must draw, so only the walker and their own likenesses have them. It comes after the Salt Quay and the King's Court.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-theatre-in-the-palace.md). Adds to: DR-721, DR-736, DR-738. Rows: OR-14384, OR-14385, OR-14386.
+
+### DR-743 · Foes choose among the images by chance; each missile of the nova has somebody; and what one has can be read · 2027-01-01 · active
+The owner, 1 January: mirror images "should actually mess with their pathing (ie only one in n chance to pick the right target)"; the missiles after the nova "don't seem to hit anyone or do anything"; "a magic missile with 36 bolts [...] I
+don't see those in inventory". The lead's calls, which can be taken back:
+
+- **Each foe takes one of them for the real one,** by a draw of its own: with three images, one in four goes for whoever plays. It goes to that one and strikes at it. An image that is struck bursts, and whoever believed in it chooses again
+  among those that are left. Nobody is excepted, until an exception can be seen.
+- **The images stand apart** and do as whoever plays does, so that a crowd parts among them.
+- **The nova is its ring,** which harms and throws whoever it passes. What follows is no fan of thirty-six: as many missiles rise as there are foes in reach, up to a limit by level, and each goes to one of them.
+- **What one has is read where one's things are:** each slot, its spell, how many go off at once, and each charm on it. It is the first piece of the sheet (DR-740).
+
+Trade-off: a nova with nobody near is only a ring. That is right, as it is let go by hand.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md). Adds to: DR-727, DR-733, DR-740. Rows: OR-14387, OR-14388, OR-14389.
