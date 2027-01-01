@@ -27,6 +27,11 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arena-card .arena-use::before { content: attr(data-key); display: inline-block; min-width: 20px; margin-right: 8px; text-align: center;
   border: 1px solid var(--accent-line); border-radius: 3px; }
 .arena-card .arena-life { margin-top: 8px; }
+/* A note being written: the one thing in the card that takes a hand. */
+.arena-card[data-noting] { pointer-events: auto; }
+.arena-note { box-sizing: border-box; width: 100%; margin-top: 8px; min-height: 36px; padding: 4px 8px; color: var(--ivory);
+  background: var(--ground); border: 1px solid var(--accent-line); border-radius: 3px; font: 400 15px/1.4 var(--told); }
+.arena-note:focus { outline: none; border-color: var(--accent); }
 @media (pointer: coarse) { .arena-card .arena-use::before { content: none; } }
 .arena-frames { position: absolute; z-index: 1; left: 50%; top: 8px; transform: translateX(-50%); margin: 0; padding: 4px 10px;
   background: var(--surface); color: var(--dim); font: 400 13px/1.4 var(--told); pointer-events: none; }

@@ -1945,3 +1945,14 @@ Feature: Dungeons and sites
     Test: have an oven that is lit by hand from the fire that never goes out, and the light lives nowhere else
     Test: have a hole that the rats come by, which is stopped by a crate shoved up to it, and says so
     Test: keep food and no books
+
+  Scenario: The king's messenger carries five letters by hand, from the throne to a gate that stays barred
+    Spec: test/kings-messenger.test.ts
+    In: the king's messenger
+    Test: has somebody at each end of every letter, dressed, on open floor
+    Test: is carried from the throne to the gate by five letters, each given by hand to whoever it is for
+    Test: has its way told by anybody else, who keeps no letter of another's
+    Test: is told a way that is there
+    Test: leaves the hall as it is for whoever only walks there
+    Test: is looked at by whoever they come near, who turns back to their work
+    Test: keeps the notes that are made on the way, and reads them out as one list

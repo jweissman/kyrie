@@ -5,6 +5,7 @@ import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { Messenger } from '../src/world/messenger';
 import { ArenaDress } from '../web/arenas/arena-dress';
 import { ArenaMessenger } from '../web/arenas/arena-messenger';
+import { ArenaNotes } from '../web/arenas/arena-notes';
 import { ArenaPerson } from '../web/arenas/arena-person';
 import { ArenaPlay } from '../web/arenas/arena-play';
 import { ArenaTalks } from '../web/arenas/arena-talks';
@@ -119,5 +120,17 @@ describe('the king\'s messenger', () => {
     play.walk.set([king!.person.at[0], king!.person.at[1] + 12]);
     for (let i = 0; i < 60; i++) { play.tick(); }
     expect([play.folk.turning, Math.abs(king!.facing - Math.PI / 2) < 0.02]).toEqual([false, true]);
+  });
+  it('keeps the notes that are made on the way, and reads them out as one list', () => {
+    const kept: Record<string, string> = {};
+    const store = { getItem: (k: string) => kept[k] ?? null, setItem: (k: string, v: string) => { kept[k] = v; } };
+    const note = { title: 'The cook', of: 'person/cook', arena: 'hall-of-the-tree', at: [15, 114.5] as const };
+    new ArenaNotes(store).keep({ ...note, word: 'too near the table' });
+    const again = new ArenaNotes(store);
+    again.keep({ ...note, title: 'Barrel', of: 'kitchen/barrel@25,22', word: 'good' });
+    expect(new ArenaNotes(store).text).toBe('- The cook (hall-of-the-tree, person/cook, from 15.0 114.5): too near the table\n'
+      + '- Barrel (hall-of-the-tree, kitchen/barrel@25,22, from 15.0 114.5): good');
+    kept[Object.keys(kept)[0]!] = 'spoilt';
+    expect([new ArenaNotes(store).many, new ArenaNotes().many]).toEqual([0, 0]);
   });
 });

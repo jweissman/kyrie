@@ -3,6 +3,8 @@ import { ArenaHands } from './arena-hands';
 import type { ArenaPainter } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
 import { ArenaPlain } from './arena-plain';
+import { ArenaNoteLine } from './arena-note-line';
+import { ArenaNotes } from './arena-notes';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
@@ -56,7 +58,8 @@ export class ArenaPage {
       [...given.painters ?? [], ArenaPage.plain]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
-      use: this.use.bind(this), again: this.again.bind(this), frames: this.view.measured.bind(this.view),
+      use: this.use.bind(this), again: this.again.bind(this),
+      note: this.note.bind(this), copy: this.copy.bind(this), frames: this.view.measured.bind(this.view),
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
     // A site built without its pictures has none to show, and says so.
@@ -126,12 +129,41 @@ export class ArenaPage {
   // What is carried, read again.
   private again(): void {
     const letter = ArenaTalks.carried(this.person, this.game);
-    if (!letter) { return; }
-    this.saying('The letter you carry', [letter.cover, letter.way]);
-    [this.byKeys, this.rereads] = [true, true];
+    if (letter) { this.stays('The letter you carry', [letter.cover, letter.way]); }
   }
-  // Whether that is being read, as it is until they walk on, whatever they stand by.
-  private rereads = false;
+  // Said until they walk on or the mouse is on something, whatever they stand by; and whether anything is.
+  private stays(title: string, lines: readonly string[]): void {
+    this.saying(title, lines);
+    [this.byKeys, this.staying] = [true, true];
+  }
+  private staying = false;
+  private readonly notes = ArenaNotes.here();
+  // The line that a note is being written in.
+  private asked?: ArenaNoteLine | undefined;
+  // What is looked at, and what the card calls it.
+  private looked?: { at: Standing; title: string } | undefined;
+  // A word of the player's own about that, or the arena where there is nothing.
+  private note(): void {
+    const { shown, play, card } = this;
+    if (!shown || !play || this.asked) { return; }
+    const { title, at: { name: of } } = this.looked ?? { title: shown.name, at: { name: shown.kind } };
+    this.fold(false);
+    card.toggleAttribute('data-noting', true);
+    card.toggleAttribute('data-quiet', false);
+    this.asked = new ArenaNoteLine(card, title, word => {
+      if (word) { this.notes.keep({ title, of, arena: shown.kind, at: play.walk.at, word }); }
+      [this.asked, this.said] = [undefined, ''];
+      card.toggleAttribute('data-noting', false);
+      this.stays(title, [word ? 'Your note is kept.' : 'No note is kept.']);
+      this.frame.focus();
+    });
+  }
+  private copy(): void {
+    const { notes, notes: { many } } = this;
+    if (!many) { this.stays('Your notes', ['None are kept yet. N keeps one of whatever you face.']); return; }
+    void notes.copied().then(done => { this.stays('Your notes', [!done ? 'They could not be copied.'
+      : many > 1 ? `All ${many} are copied, one to a line.` : 'The one there is has been copied.']); });
+  }
   // Made somebody of a class.
   becomes(of: string): void {
     this.person.becomes(of);
@@ -174,7 +206,8 @@ export class ArenaPage {
     if (!shown) { return; }
     const first = game && !person.had(game.letters[0]!.id);
     if (!game) { this.saying(shown.name, [shown.asks]); }
-    else { this.saying(first ? ArenaMessenger.named : shown.name, first ? [game.first] : []); }
+    else { this.saying(first ? ArenaMessenger.named : shown.name, first ? [game.first,
+      'N keeps a note of whatever you face, and C copies them all.'] : []); }
   }
   private saying(title: string, lines: readonly string[]): void {
     this.view.point();
@@ -250,16 +283,18 @@ export class ArenaPage {
   private beside(): void { this.told(this.play?.faced); }
   // What is looked at is outlined and said; where nothing is, the arena itself.
   private told(at?: Standing): void {
-    this.rereads &&= this.byKeys && !this.play?.walk.moving;
-    if (this.rereads) { return; }
+    this.staying &&= this.byKeys && !this.play?.walk.moving;
+    if (this.staying) { return; }
     const { shown } = this;
     this.view.point(this.play?.folk.ringed(at));
     // The arena's own words stand their while with nothing pointed at.
+    this.looked = undefined;
     if (!at) { if (!this.until) { this.rest(); } return; }
     clearTimeout(this.until);
     this.until = 0;
     if (this.reading?.thing === at.name) {
       const { held: { title, says, books = [] } } = this.reading;
+      this.looked = { at, title };
       this.say(title, [...says, ...books.map(b => ArenaWords.spine(b))]);
       return;
     }
@@ -267,6 +302,7 @@ export class ArenaPage {
     const { title, lines } = ArenaWords.of(at, shown?.pointed?.find(p => p.what === 'room' && p.name === at.room));
     const use = shown && ArenaUses.of(at, shown, this), { play } = this, thing = play?.thing(at.name);
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];
+    this.looked = { at, title: use?.title ?? title };
     this.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
       { verb: play?.beside(at.name) ? use?.verb : undefined });
   }
@@ -274,6 +310,7 @@ export class ArenaPage {
   // verb: what E does there, or another key. Whoever is hurt has that said under anything else.
   private say(title: string, lines: readonly string[],
     { verb, key = 'E', quiet = false }: { verb?: string; key?: string; quiet?: boolean } = {}): void {
+    if (this.asked) { return; }
     const { person } = this, hurt = !quiet && person.left < person.figures.hp;
     const said = [title, ...lines, verb, hurt && this.life].join('\n');
     if (said === this.said) { return; }
