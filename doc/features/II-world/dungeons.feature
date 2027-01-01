@@ -1742,3 +1742,12 @@ Feature: Dungeons and sites
       swung with the face turned to it, slower by its weight; it goes through no wall, pillar or person, and its holder through none;
       too heavy, it rocks; it stops a bolt and throws a shadow where it stands; a doorway shut by it is shut; whoever is in a corner can
       always pull it away
+
+  @OR-14197 @P2 @requirement
+  Scenario: A hundred people are on the screen at once and the hall keeps its frames
+    Wanted: "let's say <500 triangles? We should benchmark I guess what it's like with 100 characters onscreen" | the owner, 31 December
+      (asks/2026-12-31-one-figure-looked-at-closely.md; DR-697)
+    How: the figure page has a crowd of 1, 20, 100 and 300, each at another moment of a step and facing another way, and says the
+      triangles, the middle and the late frames. Acceptance: at 2560 by 1440 on the owner's kind of card, a hundred dressed people in the
+      hall with its fires, no more than one frame in a hundred late at the screen's own rate; the numbers are written here for that card,
+      for a phone, and for a machine with no card; a spec holds the count of triangles of each body and each thing worn

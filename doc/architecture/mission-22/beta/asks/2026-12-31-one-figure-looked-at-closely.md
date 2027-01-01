@@ -18,9 +18,16 @@ Later the same evening:
 > Right, it might not literally be that formula -- it's some kind of _time step_ like effect into a contingencied _living echo_
 > (something like _mirror image_ but it copies your spelling) with other metamagic
 
+Later still, after the first page of it, the body bare:
+
+> I wonder if the same level of granularity for the head couldn't help us pick better polygons. Again note we probably do need _some_
+> simplicity of form here and let's say <500 triangles? We should benchmark I guess what it's like with 100 characters onscreen
+
 ## The lead's reading
 
 - The page and the body: DR-697, OR-14191 and OR-14192.
 - The stones and the mystic's arts: DR-698, OR-14193 and OR-14194. "Auras that don't exclude them" is read as: the mystic stands in their
   own aura, and it takes from them too.
 - The mathematician: DR-699, OR-14195.
+- Triangles: DR-697 as amended, OR-14192 and OR-14197. Five hundred is read as the whole bare body with its head and hair, and what is worn
+  has a budget of its own.

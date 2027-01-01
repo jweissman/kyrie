@@ -5989,7 +5989,19 @@ The owner, 31 December: "a full-page MWE for reviewing a single character model 
 
 Trade-off: a body of joints is stiffer at first than a picture made by hand, and every calling gains by each joint mended.
 
-[The ask](architecture/mission-22/beta/asks/2026-12-31-one-figure-looked-at-closely.md). Adds to: DR-692, DR-688. Rows: OR-14191, OR-14192.
+**Amended the same evening.** The owner: "we probably do need _some_ simplicity of form here and let's say <500 triangles? We should
+benchmark I guess what it's like with 100 characters onscreen". It takes the place of pictures drawn once and kept:
+
+- **The body is one mesh of fewer than 500 triangles,** its head and hair among them, moved by the joints and drawn by the card as it is
+  seen. About a third of them are the head's and the hair's, for that is where somebody is looked at.
+- **What is worn is meshes on the same joints,** and a whole figure dressed has fewer than 1,500. A robe takes the place of the legs it
+  hides, and does not lie over them.
+- **Why it is better:** a hundred people in a hundred coats, turned any way and at any moment of a step, would need kept pictures past
+  counting, and a mesh needs none. Depth, the fires' light and the pillars then hold for people as they do for stone.
+- **A hundred on the screen is the measure,** each dressed otherwise and at another moment of a step, and the hall keeps its frames.
+- **Where there is no WebGL,** the same mesh is drawn to a few kept pictures, which is enough to walk about by.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-one-figure-looked-at-closely.md). Adds to: DR-692, DR-688. Rows: OR-14191, OR-14192, OR-14197.
 
 ### DR-698 · The mystic is the most terrible to fight, and wears their stones about the head · 2026-12-31 · active
 
