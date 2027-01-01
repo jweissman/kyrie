@@ -574,6 +574,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   throws and blackens them, and leaves smoke, embers and a scorch.
 - **Whoever is played runs as a person does** (DR-720, OR-14327): a foot that is down stays on its place, the knee comes through bent, the body
   leans into a start and a turn and is brought up by a foot, and staff and sword are held in the fist. A key is answered as soon as it was.
+- In the hall, whoever plays runs as a person does, and goes on running through a blow and a casting. Kobolds and goblins draw short
+  bows and shoot plain arrows, slings throw plain stones, and no rat's eyes glow. A run begins more kindly. A wall hides whoever is
+  behind it, and nobody beside it.
 
 ## Next to land
 
