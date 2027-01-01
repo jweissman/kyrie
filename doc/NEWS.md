@@ -430,6 +430,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   when coin has come in, ask for a share of that coin. What they ask is on the page with its answers, and a yes says what it costs now.
 - **A counter asks whom a thing is for,** of what is worn or held, compares it with what that one has, and a weapon handed to empty hands is taken up
   (OR-13999). **The page says one line of the aims it holds,** and one set aside waits among them (OR-13722).
+- **The great hall is a place to walk in** (OR-14180, OR-14205): three courts in one, the kings' star under eight crystals, a tree, a pool with the
+  moon's month about it, a throne and a chapel behind it, reached by the sword on the title. It opens with its effects off: X puts on the fires,
+  their light, the mist, the water and the leaves, and F says how evenly it is drawn and how soon a key is shown. From a key to the screen it
+  takes half of what the plain hall took, effects on or off, by turns in one browser on one machine.
 
 ## Next to land
 
