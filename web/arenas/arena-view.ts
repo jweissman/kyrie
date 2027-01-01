@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import { ArenaBelow } from './arena-below';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFrames } from './arena-frames';
 import { ArenaLens } from './arena-lens';
@@ -11,8 +12,8 @@ import { ArenaRests } from './arena-rests';
 import { ArenaStanding } from './arena-standing';
 import { ArenaTiles } from './arena-tiles';
 
-// An arena as it is shown: its tiles, what hangs over them, and all that stands there.
-interface Shown { tiles: ArenaTiles; over: ArenaOver; standing: ArenaStanding }
+// An arena as it is shown: its tiles, what is under them and what hangs over them, and all that stands there.
+interface Shown { tiles: ArenaTiles; below: ArenaBelow; over: ArenaOver; standing: ArenaStanding }
 
 // An arena on the page. What is to be seen of it in each frame is told to its painter in plain values. It is drawn only
 // while something of it changes.
@@ -102,13 +103,14 @@ export class ArenaView {
     const { lens } = this, how = { ceiling: ArenaView.ceiling(), painter, wake: this.wake.bind(this),
       room: this.roomed.bind(this) };
     const next = { tiles: new ArenaTiles(play.arena, how), over: new ArenaOver(play.arena, how),
+      below: new ArenaBelow(play.arena, play.person.been(play.arena.below?.arena ?? ''), how),
       standing: new ArenaStanding(play, lens, painter, how.wake) };
-    await Promise.all([next.tiles.ready(), next.over.ready(), painter.ahead?.({ arena: play.arena,
+    await Promise.all([next.tiles.ready(), next.over.ready(), next.below.ready(), painter.ahead?.({ arena: play.arena,
       canvas: this.page.dots }, async () => new Promise(done => { setTimeout(done, 4); }))]);
     return next;
   }
   private put(next: Shown): void {
-    for (const part of [this.shown?.tiles, this.shown?.over, this.shown?.standing]) { part?.drop(); }
+    for (const part of [this.shown?.tiles, this.shown?.below, this.shown?.over, this.shown?.standing]) { part?.drop(); }
     this.shown = next;
     this.wake();
   }
@@ -167,14 +169,15 @@ export class ArenaView {
     void this.inTurn(async () => this.set(shown.standing.play));
     return true;
   }
-  private told(now: number, ms: number, { tiles, over, standing }: Shown): { frame: Frame; more: boolean } {
+  private told(now: number, ms: number, { tiles, below, over, standing }: Shown): { frame: Frame; more: boolean } {
     const { lens, still, page: { points, size, dots }, at: outlined } = this, { play } = standing;
     const { bearing: { facing, swing = 0 } } = play;
     const floor = tiles.laid(lens, size, points), who = standing.who(points, size);
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
-      seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined, tiles: floor.tiles, over: above.tiles,
+      seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
+      tiles: [...floor.tiles, ...below.laid()], over: above.tiles,
       things: [...who, ...standing.loose(size), ...standing.crystals(size)].sort((a, b) => a.at[1] - b.at[1]),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };

@@ -3232,6 +3232,7 @@
     "test/floors-pointed.test.ts": 2600,
     "test/arena-canvas-browser.test.ts": 340,
     "test/arena-over.test.ts": 300,
+    "test/arena-below.test.ts": 900,
     "test/arenas-kept.test.ts": 300,
     "test/hall-fight.test.ts": 1700,
     "test/floors-loose.test.ts": 1600,

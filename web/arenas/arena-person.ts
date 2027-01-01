@@ -22,6 +22,13 @@ export class ArenaPerson {
   // Whether a class can be played, by which its crystal is awake.
   can(of: string): boolean { return !!this.rules[of]; }
   becomes(of: string): void { if (this.can(of)) { [this.of, this.left] = [of, this.rules[of]!.hp]; } }
+  // The rooms and the ways they have stood in, of each arena by its kind.
+  private readonly rooms = new Map<string, Set<string>>();
+  been(kind: string): Set<string> {
+    const been = this.rooms.get(kind) ?? new Set<string>();
+    this.rooms.set(kind, been);
+    return been;
+  }
   whole(): void { this.left = this.figures.hp; }
   hurt(harm: number): void { this.left = Math.max(0, this.left - harm); }
 }
