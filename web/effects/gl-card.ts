@@ -11,7 +11,7 @@ type Shown = HTMLCanvasElement | ImageBitmap;
 // for; its pictures; and what is told of each corner, four numbers to a name. Without such a card it cannot be made.
 export class GlCard {
   readonly gl: WebGL2RenderingContext;
-  private readonly programs = new Map<string, Program>();
+  private readonly programs = new Map<string, Map<string, Program>>();
   private readonly told: WebGLBuffer;
   constructor(readonly canvas: HTMLCanvasElement, private readonly corners: string,
     private readonly each: readonly string[]) {
@@ -59,10 +59,10 @@ export class GlCard {
     this.gl.drawArrays(this.gl.TRIANGLES, 0, long);
     this.from(this.told);
   }
-  draw(corners: readonly number[]): void {
+  draw(corners: readonly number[] | Float32Array): void {
     const { gl, each } = this;
     if (!corners.length) { return; }
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(corners), gl.STREAM_DRAW);
+    gl.bufferData(gl.ARRAY_BUFFER, corners instanceof Float32Array ? corners : new Float32Array(corners), gl.STREAM_DRAW);
     gl.drawArrays(gl.TRIANGLES, 0, corners.length / (4 * each.length));
   }
   // A picture of the page's, or plain numbers, one to a point.
@@ -119,8 +119,15 @@ export class GlCard {
     return at.get(name)!;
   }
   private program(source: string, corners: string): Program {
-    const key = corners + source, has = this.programs.get(key), { gl, each } = this;
+    const by = this.programs.get(corners) ?? new Map<string, Program>(), has = by.get(source);
     if (has) { return has; }
+    const made = this.linked(source, corners);
+    by.set(source, made);
+    this.programs.set(corners, by);
+    return made;
+  }
+  private linked(source: string, corners: string): Program {
+    const { gl, each } = this;
     const made = gl.createProgram();
     for (const [kind, text] of [[gl.VERTEX_SHADER, corners], [gl.FRAGMENT_SHADER, source]] as const) {
       const shader = gl.createShader(kind)!;
@@ -132,8 +139,6 @@ export class GlCard {
       const said = gl.getAttachedShaders(made)!.map(s => gl.getShaderInfoLog(s));
       throw new Error(`The shader of the floor: ${said.join(' ')}`);
     }
-    const program = { made, at: new Map() };
-    this.programs.set(key, program);
-    return program;
+    return { made, at: new Map() };
   }
 }
