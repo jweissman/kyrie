@@ -55,8 +55,11 @@ export class Solids {
     if (!out[0] && !out[1] && !out[2]) { return false; }
     const rows = ids.length / wide, parts = [0, 0.5, 1];
     return parts.every(a => parts.every(b => {
-      const id = ids[Math.round(a * (rows - 1)) * wide + Math.round(b * (wide - 1))]! * Solids.wide;
-      const [x, y, z] = [0, 1, 2].map(i => this.corners[id + i]! + out[i]! * 0.06) as unknown as V;
+      // The middle of a face may lie between two of its corners.
+      const [i, k] = [a * (rows - 1), b * (wide - 1)];
+      const [p, q] = [ids[Math.floor(i) * wide + Math.floor(k)]!, ids[Math.ceil(i) * wide + Math.ceil(k)]!];
+      const [x, y, z] = [0, 1, 2].map(n => (this.corners[p * Solids.wide + n]! + this.corners[q * Solids.wide + n]!) / 2
+        + out[n]! * 0.06) as unknown as V;
       return near.get(Solids.cell(x, y))?.some(n => x > n.lo[0] && x < n.hi[0] && y > n.lo[1] && y < n.hi[1]
         && z > n.lo[2] && z < n.hi[2] && n.has(x, y, z)) ?? false;
     }));
