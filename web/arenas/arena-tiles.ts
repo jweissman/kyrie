@@ -1,4 +1,4 @@
-import type { ArenaLens } from './arena-lens';
+import type { Seeing } from './arena-eye';
 import type { ArenaPainter, Picture, Tile as Laid } from './arena-painter';
 import type { Arena } from './arena-types';
 
@@ -171,7 +171,7 @@ export class ArenaTiles {
   }
   // The tiles to draw as the lens sees the picture, in their order, points being the screen's to one of the page's; and
   // whether more of it is on its way in.
-  laid(lens: ArenaLens, [w, h]: readonly [number, number], points: number): { tiles: Laid[]; more: boolean } {
+  laid(lens: Seeing, [w, h]: readonly [number, number], points: number): { tiles: Laid[]; more: boolean } {
     const now = performance.now(), [l, t] = lens.square([0, 0]), [r, b] = lens.square([w, h]);
     const seen = [l, t, r, b] as const;
     const { units } = this.arena.picture, unit = this.unit(lens.scale * points), going = this.unit(lens.going * points);

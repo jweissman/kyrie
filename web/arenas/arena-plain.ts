@@ -5,6 +5,7 @@ import { ArenaFigure } from './arena-figure';
 import { ArenaMarks } from './arena-marks';
 import type { ArenaPainter, Frame, Ring, Stood, Thing, Tile } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
+import { ArenaPlainStoreys } from './arena-plain-storeys';
 import { ArenaRatFigure } from './arena-rat-figure';
 import type { Arena } from './arena-types';
 
@@ -19,6 +20,7 @@ export class ArenaPlain implements ArenaPainter {
   readonly canvas = document.createElement('canvas');
   private readonly on = this.canvas.getContext('2d', { alpha: false })!;
   private readonly hand = new ArenaByHand();
+  private readonly storeys = new ArenaPlainStoreys(this.on);
   private marks?: ArenaMarks;
   // What stands tall enough to hide somebody, and what each lies within, reckoned once for an arena.
   private tall: { thing: Pointed; within: Within }[] = [];
@@ -41,8 +43,10 @@ export class ArenaPlain implements ArenaPainter {
     const laid = things.filter((t): t is Thing => !('draw' in t));
     marks.cleared(...frame.canvas);
     if (this.fresh) { this.first(frame.who); }
+    if (frame.storeys) { this.storeys.under(frame); }
     for (const t of tiles) { this.lay(frame, t); }
     if (frame.dusk) { this.darkened(frame, frame.dusk); }
+    if (frame.storeys) { this.storeys.own(frame, false); }
     for (const hole of holes) { ArenaRatFigure.hole(on, this.put(frame, hole), unit); }
     for (const t of laid) { this.thing(frame, t, t.shade); }
     for (const r of rings) { if (!r.through) { marks.ring(r.at, points, r); } }
@@ -52,7 +56,9 @@ export class ArenaPlain implements ArenaPainter {
       if (!('draw' in one)) { this.lies(frame, one); continue; }
       this.figure(one, points, rings.find(r => r.through && r.at === one.at));
     }
+    if (frame.storeys) { this.storeys.own(frame, true); }
     for (const t of over) { this.lay(frame, t); }
+    if (frame.storeys) { this.storeys.over(frame); }
     for (const t of frame.aloft ?? []) { this.thing(frame, t, t.cut); }
     if (outlined) { marks.outlined(outlined, points); }
     return false;

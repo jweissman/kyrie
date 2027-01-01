@@ -4,6 +4,7 @@ import { ArenaLinks } from '../arenas/arena-links';
 import type { Laid, Spawn } from '../arenas/arena-types';
 import type { Rect } from './squares';
 import { Ward } from './ward';
+import { WardSeen } from './ward-seen';
 
 interface Floor { floor: number; name: string; asks: string; start: Point }
 
@@ -27,6 +28,8 @@ export class BridgeWard {
     'ward-roofs': { floor: 3, name: 'The roofs', asks: 'One way from roof to roof, and the city below it.',
       start: [33, 4.5] } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
+  private static readonly kindsBy: ReadonlyMap<number, string> =
+    new Map(Object.entries(this.floors).map(([kind, { floor }]) => [floor, kind]));
   static record(): Structure {
     const ward = new Ward(this.size);
     this.ground(ward); this.above(ward); this.north(ward); this.south(ward); this.carried(ward);
@@ -35,9 +38,10 @@ export class BridgeWard {
       theme: 'dusk' });
   }
   static laid(key: string, kind: string): Laid {
-    const { floor, name, asks, start } = this.floors[kind]!, plan = StructurePlan.of(this.record(), { floor });
+    const { floor, name, asks, start } = this.floors[kind]!, record = this.record();
+    const plan = StructurePlan.of(record, { floor });
     const spawns = plan.leaving.map(l => this.way(kind, l));
-    return { key, kind, name, asks, plan, spawns, start };
+    return { key, kind, name, asks, plan, spawns, start, storeyed: WardSeen.of(record, this.kindsBy, floor) };
   }
   private static way(kind: string, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
     if (by === 'stair') { return { ...ArenaDraft.end(id, at, side), to: ArenaLinks.to(kind, id)! }; }

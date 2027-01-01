@@ -1,5 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
-import type { Effect } from '../effects/effect-types';
+import type { Effect, View } from '../effects/effect-types';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
 
@@ -36,6 +36,17 @@ export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; fo
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 // thick: how many times as thick as another, and then so much the dimmer where it has yet to fill.
 export interface Ring { at: Point; wide: number; through?: number; part?: number; thick?: number }
+// Another storey of the same building: which arena that is; its place among them all; where it is on the canvas, in the
+// canvas's points; its tiles; and where somebody goes beneath it: where they are on the canvas, how far about them it
+// thins, and how much; and where on the canvas there is solid ground under it, over which it stays as it is.
+export interface Storey { arena: Arena; at: number; view: View; tiles: readonly Tile[];
+  hole?: readonly [x: number, y: number, wide: number, part: number]; solid?: readonly Box[] }
+// All the storeys about the one that is stood on, the lowest first: those under it and those over it; its own place
+// among them; how far off the eye is, in the canvas's points; and of each building that stands before somebody, by its
+// place among them, how much is left. about: where whoever plays there is on the canvas, and how far about them what
+// hides them is open.
+export interface Storeys { under: readonly Storey[]; over: readonly Storey[]; own: number; focal: number;
+  left: ReadonlyMap<number, number>; about: readonly [x: number, y: number, wide: number] }
 // All there is to draw of an arena in one frame, by plain values. points: the canvas's to one of the page's; canvas:
 // how many it has each way. seconds: since the page began, or the same always for one who asks for less motion
 // (still). tiles: the floor, in the order they are laid; over: what hangs over it, after all the rest. things: whoever
@@ -44,14 +55,16 @@ export interface Ring { at: Point; wide: number; through?: number; part?: number
 // what is pointed at. marks: of spells, for a painter that draws effects (SpellMarks).
 export interface Frame { view: ArenaLens; points: number; seconds: number; still: boolean; size: [number, number];
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
-  over: readonly Tile[];
+  over: readonly Tile[]; storeys?: Storeys;
   things: readonly (Stood | Thing)[]; aloft?: readonly Thing[]; rings: readonly Ring[]; holes: readonly Point[];
   swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed;
   // How far it has grown dark, from 0, the light that its floor is painted by, to 1, where hardly any is left but what
   // the fires and the spells there give. Bodies are seen through it all.
   dusk?: number;
   // How many of the painter's effects are done without, the first to go first (ArenaSpared): none, if it is not said.
-  spared?: number }
+  spared?: number;
+  // Only what is still: no fire's light, no flames, no mist.
+  quiet?: true }
 // What a part of the picture costs in the middle frame of the last hundred or so, in milliseconds: of the page's own
 // thread, and of the card where that can be told; what was kept of it, the thread's, and the card's at two sizes; and
 // whether it is done without now.

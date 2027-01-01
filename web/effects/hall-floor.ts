@@ -67,6 +67,16 @@ export class HallFloor {
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthFunc(gl.LEQUAL); gl.depthMask(false);
   }
+  // Where what stands on it is, for the card alone, whoever it hides being drawn after; its light is on it already.
+  stand({ view, field, sky }: Seen): void {
+    const { card, card: { gl } } = this;
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LESS); gl.depthMask(true);
+    gl.colorMask(false, false, false, false);
+    card.use(shine, { sky, onto: HallFloor.onto(view) }, { field }, standing);
+    card.again(this.stands);
+    gl.colorMask(true, true, true, true);
+    gl.depthFunc(gl.LEQUAL);
+  }
   private static onto({ x, y, scale, wide, tall }: View): number[] {
     return [2 * scale / wide, -2 * scale / tall, 2 * x / wide - 1, 1 - 2 * y / tall];
   }

@@ -319,8 +319,8 @@ export class Raised {
     const shut = (1 - 0.62 * (this.of.glass?.mask[x] ?? 0))
       * (1 - 0.48 * (this.of.sky?.row[x] ?? 0));
     const above = s >= wide ? open.at[s - wide]! : 0, lip = 1 + 0.35 * Math.max(0, above - open.at[s]!);
-    const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face, { rock } = stone;
-    const rim = walls.pier?.[s] ? walls.rim!.at : undefined, { walk } = walls;
+    const own = this.rooms.faces[Math.floor(x / unit)], face = own?.face ?? stone.face;
+    const rim = walls.pier?.[s] ? walls.rim!.at : undefined, { walk } = walls, rock = OpenSky.tops(stone.rock, shapes);
     const grain = rows.mid[x]! * 0.5 + rows.great[x]! * 0.5, rough = 0.84 + 0.3 * rows.fine[x]!;
     for (let k = Math.min(last, top[x]! - 1); k >= from; k--) {
       if (k < y && this.rgba[(k * wide + x) * 4 + 3]) { continue; }

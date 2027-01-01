@@ -5,6 +5,7 @@ import { ArenaPicked } from './arena-picked';
 import { ArenaPlain } from './arena-plain';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
+import { ArenaRoute, type Bound } from './arena-route';
 import { ArenaTiles } from './arena-tiles';
 import type { Arena, Errand, Held, Standing, WayTo } from './arena-types';
 import { ArenaUses, type Act } from './arena-uses';
@@ -23,6 +24,7 @@ export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; fi
 export class ArenaPage {
   private readonly view: ArenaView;
   private readonly hands: ArenaHands;
+  private readonly route: ArenaRoute;
   private readonly card = document.createElement('section');
   private readonly choice = document.createElement('nav');
   private readonly frame = document.createElement('div');
@@ -48,8 +50,9 @@ export class ArenaPage {
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })),
       ...(given.places ?? []).map(p => this.button(p.name, () => { p.goes(this.shown?.kind); })));
     page.append(frame, this.choice, this.card, away);
-    this.view = new ArenaView(frame, this.moved.bind(this),
-      [...given.painters ?? [], ArenaPage.plain]);
+    const find = this.find.bind(this);
+    this.route = new ArenaRoute(find, this.person.had.bind(this.person));
+    this.view = new ArenaView(frame, this.moved.bind(this), [...given.painters ?? [], ArenaPage.plain], find);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
       use: this.use.bind(this), frames: this.view.measured.bind(this.view),
@@ -59,6 +62,7 @@ export class ArenaPage {
     const first = arenas.find(a => a.kind === given.first) ?? arenas[0];
     if (first) { void this.show(first); } else { this.say('No arena has been drawn here.', []); }
   }
+  private find(kind: string): Arena | undefined { return this.arenas.find(a => a.kind === kind); }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private button(label: string, press: () => void): HTMLButtonElement {
     const b = document.createElement('button');
@@ -82,6 +86,8 @@ export class ArenaPage {
   // It is this one that is walked in from now on.
   private turns(play: ArenaPlay, way?: string): void {
     if (way !== undefined || play !== this.play) { play.enters(way); }
+    // Whoever is left there stands, though a key that walked them was still down.
+    if (play !== this.play) { this.play?.head([0, 0]); }
     [this.shown, this.play] = [play.arena, play];
     for (const [i, a] of this.arenas.entries()) {
       const named = this.choice.children[i] as HTMLElement;
@@ -90,9 +96,11 @@ export class ArenaPage {
     }
   }
   private async passes(play: ArenaPlay, way: string): Promise<void> {
-    await this.dims();
+    // One storey of a building is seen from the next, and nothing goes dark between them.
+    if (!this.near(play.arena)) { await this.dims(); }
     this.turns(play, way);
   }
+  private near({ kind }: Arena): boolean { return !!this.shown?.storeyed?.all.some(s => s.arena === kind); }
   // What a thing holds, told whole for as long as it is stood by or pointed at.
   private reading?: { thing: string; held: Held };
   reads(thing: string, held: Held): void { this.reading = { thing, held }; this.beside(); }
@@ -127,6 +135,7 @@ export class ArenaPage {
     this.frame.toggleAttribute('data-away', false);
     this.passing = false;
     this.hands.headed();
+    if (this.onward()) { this.go(); }
   }
   // Its name pressed: what it asks said again, and the whole of it seen, or whoever walks there again.
   private named(arena: Arena): void {
@@ -187,7 +196,18 @@ export class ArenaPage {
       if (play.thing(thing.name)) { this.strike(); } else { this.does(thing); }
       return;
     }
-    if (play.to(at)) { this.go(); }
+    this.bound = this.view.storey(point);
+    if (this.onward() || play.to(at)) { this.go(); }
+  }
+  // On their way to a place on another storey: to the next stair of it, or to the place itself once they are there.
+  private bound?: Bound | undefined;
+  private onward(): boolean {
+    const { bound, play } = this;
+    if (!bound || !play) { return false; }
+    if (bound.kind === play.arena.kind) { this.bound = undefined; return !!play.to(bound.at); }
+    const way = this.route.first(play.arena, play.walk.at, bound);
+    if (!way) { this.bound = undefined; }
+    return !!way && !!play.to(ArenaRoute.end(way));
   }
   private strike(): void { if (!this.passing) { this.play?.strike(); this.view.wake(); } }
   private use(): void {
@@ -205,7 +225,7 @@ export class ArenaPage {
   }
   private walked(to: Point): void {
     this.play?.head(this.passing ? [0, 0] : to);
-    if (to[0] || to[1]) { this.byKeys = true; this.view.peek(); this.go(); }
+    if (to[0] || to[1]) { [this.byKeys, this.bound] = [true, undefined]; this.view.peek(); this.go(); }
   }
   private go(): void { this.view.lens.follow = this.play?.walk.at; this.view.wake(); }
   // By the keys, what they stand by is what is looked at.

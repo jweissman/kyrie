@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import { ArenaEye } from './arena-eye';
 
 type Both = [number, number];
 type Box = readonly [left: number, top: number, wide: number, tall: number];
@@ -127,6 +128,16 @@ export class ArenaLens {
     this.stop();
     this.scale = this.most(scale);
     this.at = this.kept(at, this.scale);
+  }
+  // Onto another storey so many squares up, or down, where nothing of what is seen moves for it: and from there to the
+  // size there was, over whoever went.
+  climbs(up: number, box: Box, who: Point): void {
+    const { scale, size } = this, focal = ArenaEye.focal(size);
+    this.stop();
+    [this.box, this.follow] = [box, who];
+    this.at = [this.at[0], this.at[1] + ArenaEye.rise * up];
+    this.scale = focal / (focal / scale - up);
+    this.aim = { at: this.at, scale, slow: ArenaLens.slow.coast };
   }
   // The place it goes to comes nearer in the view at an even pace, as its size does.
   private glided(ms: number): boolean {

@@ -43,7 +43,8 @@ export class StructurePlan {
     const { record, ground: { width, height } } = this,
       { theme, land, wall, thick, foot, piers, monoliths, trees, spans, tiers, worn, marks, breaches, yards,
         views } = record;
-    const aloft = this.floor > 0 && record.storeys !== undefined;
+    const town = record.storeys !== undefined && !!record.masses?.length;
+    const aloft = town || (this.floor > 0 && record.storeys !== undefined);
     const joined = record.ways.filter(w => this.rooms.has(w.a) && w.b !== undefined && this.rooms.has(w.b));
     const windows = StructureWindows.of(record, this.floor).map(w => ({ ...w, room: this.called(w.room) }));
     const ways = joined.map(w => this.way(w)), rooms = [...this.rooms.values()];
@@ -52,7 +53,7 @@ export class StructurePlan {
       fixtures: record.fixtures.flatMap(f => this.fixture(f)), floor: this.lying(rooms, ways),
       from: record.from ?? [0, 0],
       shapes: { ...record.from && { framed: true as const }, theme, land: this.floor < 0 || aloft ? 'under' : land,
-        ...aloft && { aloft },
+        ...aloft && { aloft }, ...town && { town },
         marks: marks.filter(m => (m.floor ?? 0) === this.floor), ...wall !== undefined && { wall },
         ...thick !== undefined && { thick },
         ...foot !== undefined && { foot }, ...piers !== undefined && { piers }, ...monoliths && { monoliths },

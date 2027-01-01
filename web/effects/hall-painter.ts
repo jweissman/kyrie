@@ -19,6 +19,7 @@ import { HallThings } from './hall-things';
 import { LitFigure } from './lit-figure';
 import { PoolPainter } from './pool-painter';
 import { PoolView } from './pool-view';
+import { StoreyPainter } from './storey-painter';
 import { ThrownLight } from './thrown-light';
 
 // All that is worked out once for an arena.
@@ -35,6 +36,9 @@ export class HallPainter implements ArenaPainter {
   readonly spares = HallLedger.gives.length;
   // How much of the sky's light is left: the floors are painted by the whole of it, and within walls there is less.
   private static readonly sky = [0.745, 0.753, 0.796] as const;
+  // And what there is where no fire is seen to burn, which is as the tiles are painted.
+  private static readonly day = [0.94, 0.95, 0.98, 1] as const;
+  private static readonly none: readonly Effect[] = [];
   // The same once it has grown dark.
   private static readonly night = [0.16, 0.19, 0.34] as const;
   // How many of the canvas's points there are to one of the light's, and of the mist's.
@@ -48,6 +52,9 @@ export class HallPainter implements ArenaPainter {
   private readonly making: HallMaking;
   private readonly pictures = new Map<string, WebGLTexture>();
   private readonly known = new Map<Arena, Known>();
+  // The storeys about the one that is stood on, where a place has any.
+  private readonly storeys = new StoreyPainter({ card: this.card, shown: this.shown.bind(this), lit: this.of.bind(this),
+    field: this.unlit.bind(this) });
   private readonly sheet: FigureSheet;
   private field?: Target;
   private low?: Target;
@@ -63,6 +70,7 @@ export class HallPainter implements ArenaPainter {
     if (!this.canvas.isConnected) { ArenaCanvas.sized(this.canvas, canvas); }
     await wait();
     const { wants } = this.of(arena);
+    this.storeys.ahead(arena);
     if (wants.rest.length > 1) { void this.netted(); }
     await this.making.ahead(wants, wait, idle);
   }
@@ -84,25 +92,35 @@ export class HallPainter implements ArenaPainter {
     if (was) { this.card.gl.deleteTexture(was); this.pictures.delete(key); }
   }
   paint(frame: Frame): boolean {
-    const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, spared = 0 } = frame;
+    const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, quiet } = frame;
+    const spared = quiet ? HallLedger.gives.length : frame.spared ?? 0;
     const { mists, floor, pools, things, effects, thrown, wants, fires: kept } = this.of(frame.arena);
-    const has = this.making.ready(wants), sky = HallPainter.left(frame.dusk);
-    const fires = HallPainter.burning(kept, frame);
+    const has = this.making.ready(wants), sky = quiet ? HallPainter.day : HallPainter.left(frame.dusk);
+    const fires = HallPainter.burning(quiet ? HallPainter.none : kept, frame);
     this.spared = spared;
     clock.at('light');
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
-    this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
+    this.field = this.unlit(this.field, view);
     effects.lights(EffectPlan.lights(fires, view, seconds));
+    this.storeys.lights(frame);
     clock.at('mist');
     const low = HallLedger.gone('mist', spared) || !has.flames ? undefined
       : this.misted(EffectPlan.cells(mists, view, seconds), frame, view);
     const net = HallLedger.gone('net', spared) ? undefined : this.net;
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena) };
-    clock.at('floor');
+    clock.at('under');
     card.onto(undefined, this.standing.ground);
-    floor.tiles(frame.tiles, hall);
+    if (frame.storeys) { this.storeys.under(frame, hall); }
+    clock.at('floor');
+    // What is seen past its edges has its own light already.
+    floor.tiles(frame.tiles, hall, frame.storeys && 1);
     clock.at('sky');
-    floor.light(hall);
+    if (frame.storeys) {
+      floor.stand(hall);
+      clock.at('built');
+      this.storeys.own(frame, hall, false);
+      gl.depthMask(false);
+    } else { floor.light(hall); }
     clock.at('net');
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
@@ -111,7 +129,12 @@ export class HallPainter implements ArenaPainter {
       flames: has.flames ? EffectPlan.cells(fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
     gl.disable(gl.DEPTH_TEST);
+    if (frame.storeys) { this.storeys.own(frame, hall, true); }
     floor.tiles(frame.over, hall, 0.35);
+    if (frame.storeys) {
+      clock.at('over');
+      this.storeys.over(frame, hall);
+    }
     clock.at('birds');
     if (frame.aloft?.length) { things.things(frame.aloft, hall); }
     clock.done();
@@ -140,7 +163,8 @@ export class HallPainter implements ArenaPainter {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
     ArenaCanvas.sized(canvas, [wide, tall]);
-    for (const all of [frame.tiles, frame.over, frame.things, frame.aloft ?? []]) {
+    const { under = [], over = [] } = frame.storeys ?? {}, storeys = [...under, ...over].map(s => s.tiles);
+    for (const all of [frame.tiles, frame.over, frame.things, frame.aloft ?? [], ...storeys]) {
       for (const t of all) { if ('key' in t) { this.takes(t.key, t.picture); } }
     }
     const [x, y] = view.view([0, 0]);
@@ -149,6 +173,7 @@ export class HallPainter implements ArenaPainter {
   takes(key: string, of: Picture): void {
     if (!this.pictures.has(key)) { this.pictures.set(key, this.card.picture(of)); }
   }
+  private unlit(was: Target | undefined, view: View): Target { return this.coarse(was, view, [0, 0, 0, 1]); }
   private coarse(was: Target | undefined, { wide, tall }: View,
     ink: readonly [number, number, number, number]): Target {
     const { card } = this, { coarse } = HallPainter;
