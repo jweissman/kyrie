@@ -139,6 +139,10 @@ describe('the reference journey under Porthalen', () => {
     const inn = established.indexOf('~Into the Stone Horn') + 1;
     await walk.play(established.slice(2, inn));
     expect(walk.said()).toMatch(/Bleed on my floor and I'll charge you for the sand/);
+    // And the innkeeper's row says what there is to ask him: the rats fought for the salter take up nothing by
+    // themselves that would be led on from, and the quarry's question stands (OR-14254).
+    expect(rows(walk.s).find(x => x.id === 'region__s1_innkeeper#talk')?.label).toMatch(/ask about the old quarry$/);
+    expect(walk.session.campaign.following).toBeUndefined();
     await walk.play([...established.slice(inn), ...churchyard]);
     console.log(walk.log.join('\n'));
     // Established, prepared, the job done and paid; the bed taken; the salter a friend; the vault opened by its
