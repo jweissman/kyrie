@@ -2,8 +2,13 @@ import type { Point } from 'kyr-cartographer';
 import { ArenaGait } from './arena-gait';
 import type { ArenaGround } from './arena-ground';
 
+// All that a tick changes of them.
+interface Step {
+  at: [number, number]; going: [number, number]; gone: number; facing: number; side: number; way: Point[];
+}
+
 // Whoever walks about an arena: where they are and which way they are going, in ticks of one length, so that the same
-// presses walk the same walk however fast it is drawn. It is drawn between the last tick and the one before.
+// presses walk the same walk however fast it is drawn. It is drawn carried on from the last tick.
 export class ArenaWalk {
   // Ticks to a second; squares walked in one; and how much of the way to its new pace a body gets in a tick,
   // which is most of it in a tenth of a second.
@@ -14,15 +19,15 @@ export class ArenaWalk {
   facing = Math.PI / 2;
   // How many double steps they have taken in all, by which their limbs are drawn: longer ones the faster they go.
   gone = 0;
-  private was: [number, number];
-  private before = 0;
-  private paced = 0;
+  // How far they are shown from where they are, and how soon that is made good, in milliseconds.
+  private off: [number, number] = [0, 0];
+  private static readonly soft = 50;
   private going: [number, number] = [0, 0];
   private heading: Point = [0, 0];
   private way: Point[] = [];
   // The side by which they last went round something, 1 to the right of their way and -1 to the left.
   private side = 1;
-  constructor(private readonly ground: ArenaGround, start: Point) { this.at = ground.stood(start); this.was = this.at; }
+  constructor(private readonly ground: ArenaGround, start: Point) { this.at = ground.stood(start); }
   // By the keys: so much across and down. It ends any walk to a place.
   head(to: Point): void { this.heading = to; if (to[0] || to[1]) { this.way = []; } }
   // To a place, as near as can be stood; where that is, if there is a way.
@@ -30,50 +35,65 @@ export class ArenaWalk {
   get goal(): Point | undefined { return this.way.at(-1); }
   get moving(): boolean {
     return this.way.length > 0 || this.heading[0] !== 0 || this.heading[1] !== 0 || Math.hypot(...this.going) > 0.01
-      || this.was[0] !== this.at[0] || this.was[1] !== this.at[1];
+      || Math.hypot(...this.off) > 0.002;
   }
   tick(): void {
-    const [x, y] = this.wanted(), { gather } = ArenaWalk, each = ArenaWalk.full / ArenaWalk.ticks;
-    [this.was, this.before, this.paced] = [this.at, this.gone, Math.hypot(...this.going)];
-    this.going = [this.going[0] + (x - this.going[0]) * gather, this.going[1] + (y - this.going[1]) * gather];
-    if (!x && !y && Math.hypot(...this.going) < 0.05) { this.going = [0, 0]; return; }
-    this.at = this.moved([this.going[0] * each, this.going[1] * each]);
-    const went = Math.hypot(this.at[0] - this.was[0], this.at[1] - this.was[1]);
-    this.gone += went / ArenaGait.of(Math.hypot(...this.going)).whole;
-    if (x || y) {
-      const turn = Math.atan2(y, x) - this.facing;
-      this.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.75;
-    }
+    const { at, going, gone, facing, side, way } = this.next();
+    [this.at, this.going, this.gone, this.facing, this.side, this.way] = [at, going, gone, facing, side, way];
+  }
+  // Where the next tick would bring them, by what is asked of them now.
+  private next(): Step {
+    const { way, to: [x, y] } = this.wanted(), { gather } = ArenaWalk, each = ArenaWalk.full / ArenaWalk.ticks;
+    const { at: was, gone, facing, side: by, going: [dx, dy] } = this;
+    const going: [number, number] = [dx + (x - dx) * gather, dy + (y - dy) * gather], pace = Math.hypot(...going);
+    if (!x && !y && pace < 0.05) { return { at: was, going: [0, 0], gone, facing, side: by, way }; }
+    const { at, side } = this.moved([going[0] * each, going[1] * each]);
+    const went = Math.hypot(at[0] - was[0], at[1] - was[1]), turn = Math.atan2(y, x) - facing;
+    return { at, going, side, way, gone: gone + went / ArenaGait.of(pace).whole,
+      facing: x || y ? facing + Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.75 : facing };
   }
   // Where a step brings them: along whatever stops it, and round it where it all but stops them.
-  private moved([dx, dy]: Point): [number, number] {
-    const [x, y] = this.at, at = this.ground.stood([x + dx, y + dy]), long = Math.hypot(dx, dy);
+  private moved([dx, dy]: Point): { at: [number, number]; side: number } {
+    const [x, y] = this.at, at = this.ground.stood([x + dx, y + dy]), long = Math.hypot(dx, dy), { side } = this;
     const got = ((at[0] - x) * dx + (at[1] - y) * dy) / (long || 1);
-    if (long < 0.02 || got > long * 0.35) { return at; }
-    const round = this.ground.aside(this.at, [dx / long, dy / long], this.side);
-    if (!round) { return at; }
-    this.side = round.side;
-    return this.ground.stood([x + round.to[0] * long, y + round.to[1] * long]);
+    if (long < 0.02 || got > long * 0.35) { return { at, side }; }
+    const round = this.ground.aside(this.at, [dx / long, dy / long], side);
+    if (!round) { return { at, side }; }
+    return { at: this.ground.stood([x + round.to[0] * long, y + round.to[1] * long]), side: round.side };
   }
-  // Which way, and how much of their pace: by the keys, or to the next corner of the way, slower at the end of it.
-  private wanted(): Point {
+  // Which way, and how much of their pace: by the keys, or to the next corner of the way, slower at the end of it; and
+  // what is left of the way.
+  private wanted(): { to: Point; way: Point[] } {
     const long = Math.hypot(...this.heading as [number, number]), each = ArenaWalk.full / ArenaWalk.ticks;
-    if (long) { return [this.heading[0] / long, this.heading[1] / long]; }
-    while (this.way.length) {
-      const [next] = this.way, dx = next![0] - this.at[0], dy = next![1] - this.at[1], far = Math.hypot(dx, dy);
-      if (far < (this.way.length > 1 ? 0.3 : each / 2)) { this.way.shift(); continue; }
+    if (long) { return { to: [this.heading[0] / long, this.heading[1] / long], way: this.way }; }
+    for (const [i, [x, y]] of this.way.entries()) {
+      const dx = x - this.at[0], dy = y - this.at[1], far = Math.hypot(dx, dy), last = i === this.way.length - 1;
+      if (far < (last ? each / 2 : 0.3)) { continue; }
       // The last of the way is walked, and not run.
-      const pace = this.way.length > 1 ? 1 : Math.max(Math.min(0.3, far / each), Math.min(1, far / 1.8));
-      return [dx / far * pace, dy / far * pace];
+      const pace = last ? Math.max(Math.min(0.3, far / each), Math.min(1, far / 1.8)) : 1;
+      return { to: [dx / far * pace, dy / far * pace], way: this.way.slice(i) };
     }
-    return [0, 0];
+    return { to: [0, 0], way: [] };
   }
-  // Where they are drawn, so much of the way from the last tick but one to the last; how far they have gone; and how
-  // much of their pace they are at.
-  between(part: number): { at: [number, number]; gone: number; pace: number } {
-    const [[x, y], [bx, by]] = [this.at, this.was];
-    return { at: [bx + (x - bx) * part, by + (y - by) * part], gone: this.before + (this.gone - this.before) * part,
-      pace: Math.min(1, this.paced + (this.pace - this.paced) * part) };
+  // Where they are drawn: where the last tick left them, and carried on from there by what is asked of them now, for so
+  // much of a tick as has gone by, so that no hand waits for the next one, which then confirms it (OR-14205). What a
+  // new way makes of the part of a tick already shown is given back softly (off), and nobody is seen to leap.
+  ahead(part: number): { at: [number, number]; gone: number; pace: number; facing: number } {
+    const { at: [x, y], gone, facing, pace, off } = this, to = this.next(), toPace = Math.hypot(...to.going);
+    return { at: [x + (to.at[0] - x) * part + off[0], y + (to.at[1] - y) * part + off[1]],
+      gone: gone + (to.gone - gone) * part, facing: facing + (to.facing - facing) * part,
+      pace: Math.min(1, pace + (toPace - pace) * part) };
+  }
+  // A way asked of somebody who is shown so much of a tick on.
+  turned(part: number, asked: () => void): void {
+    const { at: was } = this.ahead(part);
+    asked();
+    const { at } = this.ahead(part);
+    this.off = [this.off[0] + was[0] - at[0], this.off[1] + was[1] - at[1]];
+  }
+  settled(ms: number): void {
+    const part = Math.exp(-ms / ArenaWalk.soft);
+    this.off = [this.off[0] * part, this.off[1] * part];
   }
   // How much of their full pace they are at.
   get pace(): number { return Math.hypot(...this.going); }
@@ -84,5 +104,5 @@ export class ArenaWalk {
   }
   // Stopped where they are; and set down at another place.
   stop(): void { [this.going, this.way] = [[0, 0], []]; }
-  set(at: Point): void { this.stop(); this.at = this.ground.stood(at); this.was = this.at; }
+  set(at: Point): void { this.stop(); this.at = this.ground.stood(at); this.off = [0, 0]; }
 }
