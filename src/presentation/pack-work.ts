@@ -26,7 +26,8 @@ export class PackWork {
     return slot === 'signature' ? slot : spell ?? `${slot}:${alone ?? ''}`;
   }
   private static readonly took: Readonly<Record<string, string>> = { force_shield: 'blows taken',
-    invulnerability: 'spells stopped', protection_from_arrows: 'shafts stopped', 'reaction:fork': 'blows shared' };
+    invulnerability: 'spells stopped', protection_from_arrows: 'shafts stopped', 'reaction:fork': 'blows shared',
+    'aura:fork': 'struck in your place', 'area:fork': 'struck in your place' };
   private static readonly met: Readonly<Partial<Record<Term, string>>> = { hold: 'held', slip: 'made to slide',
     push: 'thrown', pull: 'drawn in' };
   private kind(held: Lane): 'harm' | 'took' | 'met' | undefined {

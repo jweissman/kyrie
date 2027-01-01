@@ -20,7 +20,7 @@ export class HallOgres implements Mind {
     for (const foe of all) { if (foe.kind === 'ogre') { this.minds(foe, tick); } }
   }
   private minds(foe: Body, tick: number): void {
-    const does = this.does.get(foe) ?? { looks: 0 }, far = HallSpace.far(foe.at, this.nerves.player.at);
+    const does = this.does.get(foe) ?? { looks: 0 }, far = HallSpace.far(foe.at, this.nerves.whom(foe).at);
     this.does.set(foe, does);
     if (this.blows.strikes(foe, tick)) { return; }
     if (tick >= does.looks) { [does.goal, does.looks] = [this.heap(foe.at), tick + HallClock.ticks]; }

@@ -16,8 +16,8 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
   static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
-    bit, fireJet, fireClings, webSilk, webShade, ray, mist, pool, wardBody, wardFleck, wardThrown,
-    wardFacet, globeBody, globePane, globeFleck } as const;
+    bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, wardThrown,
+    wardFacet, globeBody, globePane, globeFleck, ray, mist, pool } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
   private static readonly none: Four = [0, 0, 0, 1];

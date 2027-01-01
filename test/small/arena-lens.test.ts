@@ -63,9 +63,29 @@ describe('an arena looked at', () => {
     expect([lens.scale, most < 1.1]).toEqual([ends, true]);
     expect(Math.abs(lens.at[0] - 47.4)).toBeLessThan(4);
   });
+  // "Feels very soupy" (the owner, 1 January): one went 91 points before the view stirred.
+  test('whoever walks has the view with them from the first frame, and at every turn', () => {
+    const lens = Looking.of(), off: number[] = [];
+    lens.scale *= 4;
+    lens.at = [50, 40];
+    for (let i = 0; i < 60; i++) {
+      const was = lens.at[0], x = 50 + (i < 30 ? i : 60 - i) * 0.11;
+      lens.follow = [x, 40];
+      lens.step(16.7);
+      if (i) { off.push(Math.abs(lens.at[0] - was - (i < 31 ? 0.11 : -0.11))); }
+    }
+    expect(Math.max(...off)).toBeLessThan(1e-6);
+  });
   test('for whoever asks for less motion it is there in one frame', () => {
     const lens = Looking.of(true);
     lens.nearer(2, Looking.hand); lens.step(16.7);
     expect([lens.scale / lens.least, lens.moving]).toEqual([2, false]);
   });
+});
+// The hall's own view has no box, and was for a moment twenty times as near after every level (OR-14388).
+test('a view that says how near it is stays so near, whatever was seen by its lens before', () => {
+  const lens = new ArenaLens();
+  lens.given([300, 200], 20);
+  lens.given([1622, 1138], 57);
+  expect([lens.scale, lens.square([811, 569])]).toEqual([57, lens.at]);
 });

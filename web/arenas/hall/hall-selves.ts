@@ -1,49 +1,56 @@
 import type { Point } from 'kyr-cartographer';
-import type { Happening, Likeness, Standing } from '../../../src/survival/hall-types';
+import type { Likeness, Receipt, Standing } from '../../../src/survival/hall-types';
+import { FireParts, type Shown } from '../../effects/spells/fire-parts';
+import { Shiver, type Shivers } from '../../effects/spells/shiver';
 import { ArenaGait } from '../arena-gait';
 
 // One who looks like whoever plays, as they are seen now: where, which way they face, how many double steps they have
 // gone and at how much of their pace, and how long since they came, in milliseconds.
-export interface Alike { id: string; as: Likeness['as'] | 'image'; at: Point; facing: number; gone: number; pace: number;
+export interface Alike { id: string; as: Likeness['as']; at: Point; facing: number; gone: number; pace: number;
   since: number }
 
 // All who look like whoever plays (DR-727): the likenesses that run from them, the double that casts, and the mirror
-// images about them. The rules say where each is; the page carries them from one word of theirs to the next.
+// images about them, which do as they do. The rules say where each is; the page carries them from one word of theirs to
+// the next.
 export class HallSelves {
-  // How far off the images stand, and how far round they go in a second.
-  private static readonly about = { off: 0.85, turns: 0.7, most: 5 } as const;
   static readonly shared = 320;
   all: Alike[] = [];
-  images = 0;
   // To where a blow has gone on from whoever plays, and how long since.
   shares: { to: Point; since: number }[] = [];
-  private time = 0;
-  clear(): void { [this.all, this.images, this.shares] = [[], 0, []]; }
-  told(r: Happening): void {
+  // Where one of them was struck of late.
+  private shivers: Shivers[] = [];
+  private many = 0;
+  clear(): void { [this.all, this.shares, this.shivers] = [[], [], []]; }
+  told(r: Receipt): void {
     if (r.kind === 'shared') { this.shares.push({ to: r.at, since: 0 }); }
+    if (r.kind !== 'shivers') { return; }
+    // Where it is seen, which is a little behind where the rules have it.
+    const at = this.all.find(a => a.id === r.who)?.at ?? r.at;
+    this.shivers.push({ key: `shiver/${++this.many}`, at, since: 0, last: !r.left });
   }
-  on(ms: number, { likenesses = [], images = 0 }: Partial<Standing> = {}): void {
+  // how: whoever plays, as they are seen to go.
+  on(ms: number, how: Pick<Alike, 'facing' | 'gone' | 'pace'>, { likenesses = [] }: Partial<Standing> = {}): void {
     const had = new Map(this.all.map(a => [a.id, a]));
-    this.time += ms;
-    this.images = images;
     for (const one of this.shares) { one.since += ms; }
     this.shares = this.shares.filter(s => s.since < HallSelves.shared);
-    this.all = likenesses.map(({ id, as, at, faces }) => {
+    for (const one of this.shivers) { one.since += ms / 1000; }
+    this.shivers = this.shivers.filter(s => s.since < Shiver.lasts);
+    this.all = likenesses.map(({ id, as, at }) => {
       const was = had.get(id) ?? { id, as, at, facing: Math.PI / 2, gone: 0, pace: 0, since: 0 };
       const near = 1 - Math.exp(-ms / 60), dx = (at[0] - was.at[0]) * near, dy = (at[1] - was.at[1]) * near;
-      const went = Math.hypot(dx, dy), pace = went > 0.003 ? 1 : 0;
-      return { ...was, at: [was.at[0] + dx, was.at[1] + dy], facing: faces ?? (pace ? Math.atan2(dy, dx) : was.facing),
-        pace,
-        gone: was.gone + went / ArenaGait.of(pace).whole, since: was.since + ms };
+      const went = Math.hypot(dx, dy), pace = went > 0.003 ? 1 : 0, since = was.since + ms;
+      const to: Point = [was.at[0] + dx, was.at[1] + dy];
+      return as === 'image' ? { id, as, at: to, since, facing: how.facing, gone: how.gone, pace: how.pace }
+        : { ...was, at: to, facing: pace ? Math.atan2(dy, dx) : was.facing, pace,
+          gone: was.gone + went / ArenaGait.of(pace).whole, since };
     });
   }
-  // The images, each where it is now about a place, doing as whoever plays does.
-  around([x, y]: Point, how: Pick<Alike, 'facing' | 'gone' | 'pace'>): Alike[] {
-    const { off, turns, most } = HallSelves.about, many = Math.min(most, this.images);
-    return Array.from({ length: many }, (_, n) => {
-      const turn = this.time / 1000 * turns + n / many * 2 * Math.PI;
-      return { ...how, id: `image-${n}`, as: 'image', since: Infinity,
-        at: [x + Math.cos(turn) * off, y + Math.sin(turn) * off * 0.8] };
-    });
+  // How those that were struck break, for a painter of effects; and where, for one without.
+  shown(still: boolean): Shown {
+    return still ? FireParts.nothing : this.shivers.map(s => Shiver.at(s)).reduce(FireParts.both, FireParts.nothing);
+  }
+  rings(): { at: Point; wide: number; part: number; thick: number }[] {
+    return this.shivers.filter(s => s.since < 0.3)
+      .map(({ at, since }) => ({ at, wide: 0.3 + since * 2, part: 1, thick: 2 }));
   }
 }

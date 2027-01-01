@@ -94,11 +94,11 @@ export class HallRun {
   won = false;
   get over(): boolean { return this.fight.over || this.won; }
   get standing(): Standing {
-    const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, images }, player } } = this;
+    const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses }, player } } = this;
     const { fighter, pace, slow = 1 } = player;
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
       ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
-      balls, panes, likenesses, images,
+      balls, panes, likenesses,
       ...this.self.found && { things: this.self.found } };
   }
   // The next tick, as a fight has it. While spells are offered nothing goes on but the choice of one.
@@ -126,7 +126,7 @@ export class HallRun {
     }
     this.sparks.gathers(fight.foes.filter(f => f.kind === 'ogre'));
     this.work.hears(this.receipts);
-    this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length + fight.slots.images);
+    this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length);
     this.won = this.last && !fight.over && !this.due.length && !fight.foes.length;
     if (this.over) { this.say({ kind: 'ends', ...this.ended() }); return this.receipts; }
     const gold = this.sparks.on(at);

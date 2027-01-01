@@ -5,6 +5,9 @@ import type { Body, Ground, Happening, Place, SpellId } from './hall-types';
 // many squares it throws them back, besides what the blow itself does. deep: how deep its cold goes in them, if it is
 // cold, and not one deep; heaps: it drives them together.
 export interface Falls { when: string; force?: number; from?: Place; back?: number; deep?: number; heaps?: true }
+// Whom a foe goes for and strikes at: whoever plays, or an image of theirs that it takes for them (HallBeliefs), by its
+// name; and how far that goes in a second, if it has a way of its own.
+export interface Target { at: Place; round: number; image?: string; goes?: Place }
 // What a spell that stands in a slot asks of the fight (HallSlots): its ground; whoever plays, which way they go, or
 // face while they stand, as a length of one; the foes there are now; to be told; and to have the rules settle the spell
 // on one of them. back: the way behind them as they go, and toward the nearest foe while they stand. ignites: by
@@ -35,13 +38,15 @@ export interface Stands { readonly ability: string; pace?: number; ready?: numbe
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.
 export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
-// (Body.to), and does the rest by itself. strikes: a blow that has met somebody, for the rules to settle,
+// (Body.to), and does the rest by itself. whom: whom a foe goes for; those: all whom it could, whoever plays
+// the first of them. strikes: a blow that has met somebody, for the rules to settle,
 // and whether it did harm. casts: the same of a spell of theirs, by its name in the rules; stops: where such a spell
 // dies on its way, if anything stops it; hangs: where a stone or an arrow of somebody's does. sees: how far whoever
 // plays sees, across and down. soon: where they will be in so many seconds if they go on as they do, for whoever looks
-// ahead; which nobody does in the kind first minute (HallGoing).
+// ahead; which nobody does in the kind first minute (HallGoing). An image goes as they do.
 export interface Nerves { ground: Ground; player: Body; say(what: Happening): void;
-  strikes(by: Body, on: Body): boolean; casts(by: Body, ability: string): boolean;
+  whom(foe: Body): Target; those(): readonly Target[]; strikes(by: Body, on: Target): boolean;
+  casts(by: Body, ability: string): boolean;
   stops(spell: Passing): Place | undefined; hangs(by: Body, from: Place, to: Place): Place | undefined; sees(): Place;
-  soon(seconds: number): Place }
+  soon(seconds: number, whom: Target): Place }
 export interface Mind { on(all: readonly Body[], tick: number): void }

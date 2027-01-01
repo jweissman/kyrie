@@ -6899,3 +6899,66 @@ other cosmetic things". The lead's calls, which can be taken back:
 Trade-off: looks that last are one more thing that every figure must draw, so only the walker and their own likenesses have them. It comes after the Salt Quay and the King's Court.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-theatre-in-the-palace.md). Adds to: DR-721, DR-736, DR-738. Rows: OR-14384, OR-14385, OR-14386.
+
+### DR-743 · Foes choose among the images by chance; each missile of the nova has somebody; and what one has can be read · 2027-01-01 · active
+The owner, 1 January: mirror images "should actually mess with their pathing (ie only one in n chance to pick the right target)"; the missiles after the nova "don't seem to hit anyone or do anything"; "a magic missile with 36 bolts [...] I
+don't see those in inventory". The lead's calls, which can be taken back:
+
+- **Each foe takes one of them for the real one,** by a draw of its own: with three images, one in four goes for whoever plays. It goes to that one and strikes at it. An image that is struck bursts, and whoever believed in it chooses again
+  among those that are left. Nobody is excepted, until an exception can be seen.
+- **The images stand apart** and do as whoever plays does, so that a crowd parts among them.
+- **The nova is its ring,** which harms and throws whoever it passes. What follows is no fan of thirty-six: as many missiles rise as there are foes in reach, up to a limit by level, and each goes to one of them.
+- **What one has is read where one's things are:** each slot, its spell, how many go off at once, and each charm on it. It is the first piece of the sheet (DR-740).
+
+Trade-off: a nova with nobody near is only a ring. That is right, as it is let go by hand.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md). Adds to: DR-727, DR-733, DR-740. Rows: OR-14387, OR-14388, OR-14389.
+
+### DR-744 · From the hand to the eye, and each frame, has a budget of which half is kept free · 2027-01-01 · active
+The owner, 1 January: "We should really put the whole turn under a budget so we have headroom to do the expressive things we care about"; the castle "feels very soupy" beside the basement. The lead's calls, which can be taken back:
+
+- **From the hand to the eye.** What a key does is seen in the next frame that is drawn, and in no case later than 50 ms: one walks, turns, strikes. The view goes with whoever walks, and is never behind them. Whatever is asked with `e`, or chosen
+  on a card, is answered within 100 ms, if only by a first sign of it. An ease is for what the page does by itself, never for what a hand does.
+- **Each frame,** at 1622 by 1138, in the worst minute there is (level 16 or later, the crowd at its most): on the page's thread 8 ms in the middle and 12 at nine in ten; on the card 8 ms; the rules' tick half of the time between two.
+- **Half is for what is new.** An effect comes in with its price in the ledger. Where the sum is over, something is made cheaper first, and nothing that costs next to nothing is taken from the player instead.
+- **One command measures all of it,** with the machine to itself, and says which part is over. Its numbers go down by ratchet.
+- The story's turn keeps the targets that it has (DR-286).
+
+Trade-off: today the late hall is over it, at 14 to 16 ms on the page's thread, of which the painter has ten. Until that is mended, new effects wait on it, and the ones that are made already come in.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-whole-turn-under-a-budget.md). Adds to: DR-015, DR-286. Rows: OR-14392, OR-14393.
+
+### DR-745 · Foes come in waves that each ask one thing, with a breath between; and one of them is a captain with a spear, who fights · 2027-01-01 · active
+The owner, 1 January: "a really fast/aggressive adversary, who jumps into combat, deals area damage to you and starts doing spear attacks (he backs into defensive posture and throws if you aggress.)"; "more variety in the enemy waves and to
+get some proper prep time between them". The lead's calls, which can be taken back:
+
+- **The captain** leaps, thrusts, gives ground, throws, and runs for the spear, by what whoever plays does; each is seen before it comes, and leaves an opening ([the spear, and the waves](design/2027-01-01-the-spear-and-the-waves.md)).
+- **Eight waves,** each with a face and a question. No two alike follow one another.
+- **A breath of twenty seconds,** later eight: gold comes in, levels are chosen, things are put on and set down, and the hall tells what comes next. Whoever is ready knocks at a door.
+- **Levels are chosen in the breath,** and no longer stop the fight, but for the first two.
+
+Trade-off: a breath can take the frenzy out of a run (DR-729). So as many foes come in the same time as before, and the slope is measured again with it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-spear-and-the-breath-between-waves.md). Adds to: DR-729, DR-737. Rows: OR-14394, OR-14396.
+
+### DR-746 · The city is furnished from whole plans, by who lives there, and its districts differ by how they build · 2027-01-01 · active
+The owner, 1 January, of the branch rooms-city-0101: "it supports what we need to make the cityscape plausible but should hopefully also improve feel broadly if we integrate carefully". The lead's calls, which can be taken back:
+
+- **The branch comes in whole** and by itself, before whatever is built on it.
+- **Whole plans are used, and not single props:** a frontage, a recess, a court, a civic hall, turned together with the space that it keeps free.
+- **Each district builds in one tradition,** and a stranger's house in it is seen to be a stranger's: river merchants about the market, the coastal poor on the Row, the imperial in the King's Court.
+- **The Salt Quay is the first to use it,** then the market basin, then the rooms under the palace.
+
+Trade-off: what Cities has drawn for the quay already is set against these plans piece by piece, and the better one stays.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-spear-and-the-breath-between-waves.md). Adds to: DR-734, DR-738. Row: OR-14397.
+
+### DR-747 · The king has a menagerie: six small countries without bars, and an aviary one climbs · 2027-01-01 · active
+The owner, 1 January: "a menagerie off the palace garden where we can show off all the animals and terrains in little microhabitats". The lead's calls, which can be taken back:
+
+- **Each terrain is a small country** with its own ground, plants, light and weather: wood, sand, snow, ash, shore, and a dark house. Ditch, water, ledge and glass divide them, never bars.
+- **Its beasts live there:** each has wants, and the country has a place for each, so that where a beast is depends on the hour, on its keeper and on who is near.
+- **Standing still is the way to be approached,** and is how the ranger or the druid is found.
+- **It is where our beasts and terrains are judged,** at play's size. It comes after the grove and the quay; the wood and the shore are first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-menagerie-off-the-garden.md); [the design](design/2027-01-01-the-kings-menagerie.md). Adds to: DR-736, DR-742. Row: OR-14398.

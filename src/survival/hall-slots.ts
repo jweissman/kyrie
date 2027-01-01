@@ -13,7 +13,7 @@ import { HallLessons } from './hall-lessons';
 import { HallRays } from './hall-rays';
 import { HallShatter } from './hall-shatter';
 import { HallSphere } from './hall-sphere';
-import type { Around, Passing, Stands } from './hall-standing';
+import type { Around, Passing, Stands, Target } from './hall-standing';
 import { HallStroke } from './hall-stroke';
 import type { Body, Likeness, Place, Rolling, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
@@ -109,10 +109,23 @@ export class HallSlots {
   private feeds(tick: number): void {
     const [images, decoys] = this.feed ?? [];
     if (!images || !decoys) { return; }
-    const caught = decoys.rings(images.many, tick);
-    for (const at of caught) { images.spends(); decoys.steps(tick, at); }
-    for (let n = images.lost() - caught.length; n > 0; n--) { decoys.steps(tick); }
-    for (const at of decoys.homes()) { images.joins(tick); this.around.say({ kind: 'joins', who: images.ability, at }); }
+    for (const at of decoys.homes()) {
+      images.joins(tick);
+      this.around.say({ kind: 'joins', who: images.ability, at });
+    }
+  }
+  // All whom a foe might take for whoever plays, and which these are of all there have been (HallBeliefs).
+  targets(): { all: readonly Target[]; stood: string } {
+    const images = this.of(HallImages), decoys = this.of(HallDecoys);
+    return { all: [...images?.targets ?? [], ...decoys?.targets ?? []],
+      stood: images?.many ? `image/${images.stood}` : `likeness/${decoys?.stood}` };
+  }
+  // One of them has been struck, and bursts.
+  struck(id: string, tick: number): void {
+    const decoys = this.of(HallDecoys), of = this.of(HallImages)?.struck(id), at = of ?? decoys?.struck(id);
+    if (!at) { return; }
+    this.around.say({ kind: 'shivers', who: id, at, left: this.targets().all.length });
+    if (of) { decoys?.steps(tick, of); }
   }
   // The signature has been let go, from a place.
   // What an echo alone makes of it is that everything one has goes off again with it.
@@ -124,25 +137,18 @@ export class HallSlots {
   blown(tick: number): void { this.when.blown(tick); }
   // Whether a ward takes a blow that somebody strikes.
   turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
-  // The images that are put aside for a blow on whoever plays, where whoever strikes it is not deceived by them.
-  apart(by: Body): Body['fighter']['statuses'] {
-    return by.kind === 'wolf' ? this.of(HallImages)?.apart() ?? [] : [];
-  }
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.
   stops(spell: Passing): Place | undefined { return this.of(HallGlobe)?.stops(spell); }
   // Where what is shot stops in the air, if there is a ward that stops it.
   hangs(from: Place, to: Place): Place | undefined { return this.of(HallArrows)?.hangs(from, to); }
-  leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }
   // And those who cast a missile at a time and nothing else.
-  get lesser(): readonly Place[] { return this.feed ? this.feed[1].shown.map(l => l.at) : []; }
+  get lesser(): readonly Place[] { return this.feed ? this.targets().all.map(l => l.at) : []; }
   get likenesses(): readonly Likeness[] {
-    return [...this.double.all, ...this.of(HallDecoys)?.shown ?? []]
-      .map(({ id, as, at, faces }) => ({ id, as, at, ...faces !== undefined && { faces } }));
+    return [...this.double.all.map(({ id, as, at }) => ({ id, as, at })), ...this.of(HallImages)?.shown ?? [],
+      ...this.of(HallDecoys)?.shown ?? []];
   }
-  // Those that are close about whoever plays, and are not seen to stand by themselves.
-  get images(): number { return this.feed ? 0 : this.of(HallImages)?.many ?? 0; }
   get panes(): readonly number[] { return this.of(HallWard)?.shown ?? []; }
   get balls(): readonly Rolling[] { return (this.of(HallSphere)?.all ?? []).map(({ id, at }) => ({ id, at })); }
   get webs(): readonly Place[] { return this.of(HallWeb)?.all.map(w => w.at) ?? []; }

@@ -120,6 +120,8 @@ describe('the last minute of each slot', () => {
     expect(work.of('force_shield').took).toBe(3);
     work.hears([blow(25 + HallWork.seconds * HallClock.ticks)]);
     expect(work.of('force_shield').took).toBe(2);
+    work.hears([{ kind: 'shivers', who: 'image-3', at: [0, 0], left: 2, tick: 900 }]);
+    expect(work.of('aura:fork').took).toBe(1);
   });
   test('a slot with nothing in it says what could stand there', () => {
     const { told } = played([], {}, [], 1), empty = told.spells.filter(s => !s.name);

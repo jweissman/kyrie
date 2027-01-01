@@ -101,9 +101,9 @@ export class HallScene {
   }
   // All who look like them, paler than they are (HallSelves).
   private alike(points: number): Stood[] {
-    const { play: { walk, selves }, lens, look } = this, unit = lens.scale * points;
-    return [...selves.all, ...selves.around(walk.at, walk)].map(({ id, at, facing, gone, pace, as }) => {
-      const how = { facing, gone, pace }, part = as === 'double' ? 0.8 : 0.5;
+    const { play: { selves }, lens, look } = this, unit = lens.scale * points;
+    return selves.all.map(({ id, at, facing, gone, pace, as }) => {
+      const how = { facing, gone, pace }, part = as === 'likeness' ? 0.5 : as === 'image' ? 0.7 : 0.8;
       return { id, at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
         draw: HallScene.faintly.bind(undefined, { ...how, look, part }), body: { of: 'mage', ...how }, pale: 0.18 };
     });
@@ -195,7 +195,9 @@ export class HallScene {
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
     const cold = { ...HallChilled.pieces(rats.all, still, view), lights: [] };
-    const shown = [jets, seen, burning, cold, play.casts.shown(rats, still), play.hexes.shown(rats.all, still),
+    const casts = FireParts.both(cold, play.casts.shown(rats, still));
+    const shown = [jets, seen, burning, casts, play.selves.shown(still),
+      play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f))]
       .reduce((all, one) => FireParts.both(all, one));
@@ -255,7 +257,8 @@ export class HallScene {
       things, marks: lights && [...play.found.marks(), ...lights.marks,
         ...HallFires.marks(play.spells), ...spells?.lights ?? []],
       ...spells && { spells: { ...spells, thins: { at, up: 0.6 } } },
-      rings: [...this.rings(ready, still), ...lit ? [] : [...play.balls.rings(), ...play.casts.rings()]], holes: [],
+      rings: [...this.rings(ready, still), ...lit ? [] : [...play.balls.rings(), ...play.casts.rings(),
+        ...play.selves.rings()]], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }
   // The one about whoever plays is the signature's alone, and fills as it does.

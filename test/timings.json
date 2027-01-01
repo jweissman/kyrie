@@ -3304,6 +3304,8 @@
     "test/hall-spells-many.test.ts": 900,
     "test/hall-coats.test.ts": 1500,
     "test/hall-sentence.test.ts": 2500,
-    "test/hall-when.test.ts": 2500
+    "test/hall-when.test.ts": 2500,
+    "test/heavy-alone.test.ts": 6000,
+    "test/hall-images.test.ts": 2600
   }
 }

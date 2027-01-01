@@ -2496,7 +2496,12 @@ Feature: Fights that cost
       Acceptance: seeded runs reach thirty and a few are won; no offer past twenty is a bare number; no one thing alone reaches it
     Status: open (1 Jan). In the hall (hall-thirty-0101; test/hall-levels.test.ts, test/small/masteries.test.ts): the thirty levels, foes past the twentieth
       that answer what is leant on, a last crowd that wins the run, and three masteries. Not done: a mastery for each of the ten levels, which now have a
-      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured
+      charm or nothing once those are had; and that no one thing alone reaches the thirtieth is not measured.
+      Who aims, with what is offered and no plan (1 January): 7 of 21 won, at 702 to 713 s, with the first last crowd, and 5 of the 12 that were played to the
+      end with that crowd doubled. Who circles falls at 128 to 327 s, the middle at 206, and none wins.
+      A wing was a safe place (20 seeds, who circles, stopped at 420 s): in the chapel 14 stood at the end, in the round hall 5, the middle there 255 s. A dead
+      ogre is wider than the chapel's door, and stood in it with all the others behind. Now it stoops, and the lesser run past it (test/hall-floor.test.ts);
+      the same seeds are to be asked again
     When: M22-beta, Game
 
   @OR-14367 @P1 @requirement
@@ -2592,6 +2597,68 @@ Feature: Fights that cost
     Wanted: "Reaction should include simple thorns" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-739)
     How: a part of each blow goes back, by the rules' own harm; then spikes that fly off, and a step back.
       Acceptance: the record shows the blow and its answer; it can be had by arms and by magic
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14387 @P1
+  Scenario: Foes are deceived by mirror images, and go for one of them by chance
+    Spec: test/hall-images.test.ts
+    In: whom a foe takes for whoever plays
+    Test: with three images, of a hundred foes about one in four comes for whoever plays
+    Sources: OR-14387: "it should actually mess with their pathing (ie only one in n chance to pick the right target)" (the owner, 1 January;
+      asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    Calls: each can be taken back. A blow at whoever plays is stopped by no image, as the draw has been made already. What comes down, or is
+      shot, bursts whichever of them it meets, and not the one alone that it was meant for. Wolves are deceived too
+
+  @OR-14388 @P1 @requirement
+  Scenario: Every missile that follows the nova has somebody to go to
+    Wanted: "they don't seem to hit anyone or do anything" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    How: the ring harms and throws as it goes out; then as many missiles rise as there are foes in reach, by level, and each finds one.
+      Acceptance: in seeded runs at least nine in ten of them strike; with nobody near there are none; filmed, and looked at beside the old one
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14389 @P1 @requirement
+  Scenario: What a player has in their five slots is read where their things are
+    Wanted: "I don't see those in inventory" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    How: each slot, its spell, how many go off at once, and the charms on it, by the same words as the card.
+      Acceptance: whatever was chosen at a level is there at once, with its number; a number on the page is the number in the rules, by a spec
+    Spec: test/hall-held.test.ts
+    Test: so many go off at once as the page says, at any level, and by the signature too
+    Status: closed (1 Jan, hall-sheet-0101): five rows over the page of one's things, which I opens at any time and a touch of the top line; each
+      has the slot's lane of the sheet made small, how many go off at once, from the rules (src/survival/hall-held.ts), and every charm in the
+      card's words; and a slot with nothing in it says what could stand there
+    When: M22-beta, Game
+
+  @OR-14392 @P1 @requirement
+  Scenario: What a hand asks is seen in the next frame, in the castle as in the basement
+    Wanted: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" | the owner, 1 January (asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
+    How: the view goes with whoever walks; no ease lies between a key and what it does; whatever is asked with e is answered at once.
+      Acceptance: walking, turning, striking, a stair, a door, a word and a card each timed from the key to the picture, by one command: 50 ms for the hand, 100 for an answer
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14393 @P1 @requirement
+  Scenario: The hall at its fullest takes half a frame
+    Wanted: "put the whole turn under a budget so we have headroom to do the expressive things we care about" | the owner, 1 January (asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
+    How: the painter first, which has ten of the fourteen milliseconds: what is seen is drawn by the card in few draws, and nothing is made anew that has not changed.
+      Acceptance: with the machine to itself, at level 16 and at 30, 8 ms on the page's thread in the middle and 12 at nine in ten, 8 on the card, the rules' tick under half of the time between two; held by a ratchet
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14394 @P1 @requirement
+  Scenario: A captain with a spear leaps into the hall, and fights by what one does
+    Wanted: "a really fast/aggressive adversary, who jumps into combat, deals area damage to you and starts doing spear attacks (he backs into defensive posture and throws if you aggress.)" | the owner, 1 January (asks/2027-01-01-the-spear-and-the-breath-between-waves.md; DR-745)
+    How: leap, three thrusts, ground given with the point forward, a throw, and a run for the spear, each told beforehand.
+      Acceptance: four hands (who circles, who closes, who stands, who aims) each see it do another thing most; each thing it does has an opening that a hand can use; filmed near; the frames hold
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14396 @P1 @requirement
+  Scenario: Foes come in waves that differ, with a breath between them
+    Wanted: "more variety in the enemy waves and to get some proper prep time between them" | the owner, 1 January (asks/2027-01-01-the-spear-and-the-breath-between-waves.md; DR-745)
+    How: eight kinds of wave, drawn by the run's key; twenty seconds of quiet, later eight, with the next one told by the hall, and called sooner by a knock.
+      Acceptance: no two alike follow; all eight are met by the seventh minute; who falls to what differs between them; as many foes in the same time as before, and the slope as it was; the next wave is rightly named by whoever listens
     Status: open (1 Jan)
     When: M22-beta, Game
 

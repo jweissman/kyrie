@@ -47,6 +47,10 @@ export class HallWork {
       this.puts('took', HallWork.takes[r.kind], HallNames.you);
       return;
     }
+    if (r.kind === 'shivers') {
+      this.puts('took', r.who.startsWith('image') ? 'aura:fork' : 'area:fork', r.who);
+      return;
+    }
     if (r.kind === 'coats' || r.kind === 'blasts') { this.joins(r.of, r.from, r.by); return; }
     if (r.kind !== 'harms') { return; }
     if (r.who === HallNames.you) { this.puts('hurt', r.with, r.who); return; }

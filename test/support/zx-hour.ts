@@ -158,19 +158,32 @@ export class ZxHour {
     }
     await this.take(/^Set out/);
   }
-  // The fight's three regions (ZxField) held still: their boxes the first fight page's on every page after it (the log
-  // grown), and the same before and after each row is lit (the foe it aims at lit); what moved, in moved.
+  // The fight's three regions (ZxField) held still while it goes on: their boxes the first fight page's on every page
+  // after it (the log grown), and the same before and after each row is lit (the foe it aims at lit); what moved, in
+  // moved. On a phone the page of a fight that is over stands otherwise, its telling in the room its rows no longer
+  // need (OR-14282), and so is held to its own boxes as its rows are lit. That it is over is the engine's word, never
+  // read from how the page is drawn; at a desk it moves no box either.
   readonly moved: string[] = [];
+  // Whether the fight was over on each page of it read.
+  readonly ended: boolean[] = [];
   private regions?: string;
   static readonly field = '[data-region="foes"], [data-region="actions"], [data-region="log"]';
+  private over(): Promise<boolean> {
+    return this.page.evaluate(() => !!(window as unknown as { kyrieMono: { inspect(): {
+      combat?: { outcome?: string } } } }).kyrieMono.inspect().combat?.outcome);
+  }
   async held(at: string) {
+    const over = await this.over();
+    this.ended.push(over);
     const boxes = await this.page.locator(ZxHour.field).evaluateAll(els => els.map(e => {
       const r = e.getBoundingClientRect();
-      return `${e.getAttribute('data-region')} ${Math.round(r.x)},${Math.round(r.y)},${Math.round(r.width)},${Math.round(r.height)}`;
+      return `${e.getAttribute('data-region')} ${[r.x, r.y, r.width, r.height].map(Math.round).join(',')}`;
     }).join('|'));
     if (boxes.split('|').length !== 3) { this.moved.push(`${at}: ${boxes || 'no regions'}`); }
-    this.regions ??= boxes;
-    if (boxes !== this.regions) { this.moved.push(`${at}: ${this.regions} -> ${boxes}`); }
+    if (!over || !await this.page.locator('.zx.phone').count()) {
+      this.regions ??= boxes;
+      if (boxes !== this.regions) { this.moved.push(`${at}: ${this.regions} -> ${boxes}`); }
+    }
     this.moved.push(...(await this.walk.steady('.zx-row', ZxHour.field)).map(r => `${at}, ${r} lit`));
   }
   // A held row taken by a finger as a player takes it: pressed and held past the engine's hold, then let go.

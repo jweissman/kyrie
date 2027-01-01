@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { Runs } from 'kyr-cartographer';
+import { HallCast } from '../src/survival/hall-cast';
+import { HallClock } from '../src/survival/hall-clock';
+import { HallCrowd } from '../src/survival/hall-crowd';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
-import type { Place } from '../src/survival/hall-types';
+import type { Body, Place } from '../src/survival/hall-types';
 import { HallWays } from '../src/survival/hall-ways';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
@@ -46,6 +49,21 @@ describe('an arena played in as a hall', () => {
       for (let i = 0; i < 200; i++) { at = walled.stood(HallSpace.toward(at, ways.next(at) ?? at, 0.5), 0.3); }
       expect(HallSpace.far(at, [30, 30])).toBeLessThan(1.5);
     }
+  });
+  test('has the biggest of them stoop through such a door, and the lesser run past it there', () => {
+    const { wide, tall, fine } = floor, grid = new Uint8Array(wide * tall * fine * fine), [x, y] = [30, 20];
+    for (let j = 0; j < tall * fine; j++) {
+      if (j < y * fine || j >= (y + 1) * fine) { grid.fill(1, (j * wide + x) * fine, (j * wide + x + 3) * fine); }
+    }
+    const walled = HallRoom.ground({ wide, tall, fine, step: Runs.of(grid), start: [20, 20.5], doors: [] });
+    const ogre = HallCast.comes('ogre', 1, [39, 20.5]), crowd = new HallCrowd(walled);
+    const rats = Array.from({ length: 10 }, (_, n) => HallCast.foe(n, [41 + n % 3, 19 + n / 3]));
+    const you = HallCast.you([20, 20.5]), first = new Set<Body>();
+    for (let tick = 0; tick < 8 * HallClock.ticks; tick++) {
+      crowd.comes([ogre, ...rats], you, () => you);
+      for (const rat of rats) { if (rat.at[0] < 29 && ogre.at[0] > 30) { first.add(rat); } }
+    }
+    expect([ogre.at[0] < 29, first.size > 3]).toEqual([true, true]);
   });
   test('has one who is left far behind come in again by a door', () => {
     const run = new HallRun('one', ground, floor), at: Place = [2.5, 2.5];

@@ -49,6 +49,7 @@ export class HallFilm {
     grease: { goes: 0, foes: HallFilm.ahead, across: 13, lasts: 3.4 },
     shatter: { goes: 0, foes: HallFilm.ahead, slow: 0.3, across: 13 },
     ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
+    aura: { goes: 1.2, foes: [...this.sides, ...this.crowds], across: 15, lasts: 3.6 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
   private static readonly struck = HallClock.ticks;
@@ -67,8 +68,8 @@ export class HallFilm {
     const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
     for (let n = 1; n < level; n++) { self.rises(); }
     for (const one of [spell, of.beside]) { if (one && one !== 'magic_missile') { self.learns(one); } }
-    const scene = of.joined ? HallFilm.joined : HallFilm.scenes[spell ?? slot]
-      ?? HallFilm.scenes[spell ? HallLessons.family(spell) : slot] ?? { goes: 0, foes: HallFilm.sides };
+    const shows = spell ? HallLessons.family(spell) : slot, scene = of.joined ? HallFilm.joined
+      : HallFilm.scenes[spell ?? ''] ?? HallFilm.scenes[shows] ?? { goes: 0, foes: HallFilm.sides };
     // What is done to a ward is seen where there are some on either side.
     this.scene = scene.foes === HallFilm.near && grafts.length ? { ...scene, foes: HallFilm.sides } : scene;
     const { foes: all, kind = 'rat', slow = 1, hp } = this.scene, foes = all.map(([x, y], n): Body => {
@@ -111,9 +112,9 @@ export class HallFilm {
   get corpses(): readonly Body[] { return this.fight.corpses; }
   get at(): Place { return this.fight.player.at; }
   get standing(): Standing {
-    const { fight: { tick, slots: { balls, panes, likenesses, images }, player: { fighter, pace } } } = this;
+    const { fight: { tick, slots: { balls, panes, likenesses }, player: { fighter, pace } } } = this;
     return { tick, hp: fighter.hp, of: fighter.maxHp, level: 1, got: 0, needs: 1, pace, ready: 0, bleeds: false,
-      balls, panes, likenesses, images };
+      balls, panes, likenesses };
   }
   // The next tick of it.
   on(): readonly Receipt[] {

@@ -113,7 +113,7 @@ export class HallPlay {
     [this.offers, this.taken, this.over, this.had, this.finds] = [undefined, [], undefined, [], undefined];
   }
   // The spells of foes, and the globe that they die on.
-  private hexed(r: Receipt): void {
+  private spelled(r: Receipt): void {
     const { hexes, globe, walk: { at } } = this;
     if (r.kind === 'throws') { hexes.throws(r); }
     if (r.kind === 'breaks') { hexes.ends(r.stone, r.at); }
@@ -162,7 +162,7 @@ export class HallPlay {
     if (this.finds && (this.finds.since += ms) > HallPlay.told) { this.finds = undefined; }
     sparks.on(ms, walk.at, this.gathers);
     this.spells.on(ms, rules.you?.balls);
-    this.selves.on(ms, rules.you);
+    this.selves.on(ms, walk, rules.you);
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(held);
     this.balls.on(held);
@@ -256,7 +256,7 @@ export class HallPlay {
     this.balls.told(r);
     this.jets.told(r, this.rules.you?.level, this.walk.at);
     this.webs.told(r);
-    this.hexed(r);
+    this.spelled(r);
     this.shield.told(r, this.walk.at, this.rats.throws.bind(this.rats));
     this.casts.told(r);
     this.spells.told(r, this.walk.at);

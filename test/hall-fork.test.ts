@@ -39,16 +39,18 @@ describe('fork alone in a slot', () => {
     const foes = [0, 1, 2, 3].map(n => straw([5, n - 1.5], { pace: 3 })), fight = begun(foes, { slots: { area: 'fork' } });
     played(fight, 1);
     expect(fight.slots.likenesses.map(l => l.as)).toEqual(['likeness', 'likeness']);
-    const to = foes.map(f => f.to);
-    expect(to.filter(t => t && t !== 'stays').length).toBeGreaterThan(0);
+    // Aside of the straight way to whoever plays, by so many squares.
+    const aside = foes.map(({ at: [x, y] }, n) => Math.abs(x * (n - 1.5) - y * 5) / 5);
+    expect(aside.some(far => far > 0.5)).toBe(true);
+    expect(aside.some(far => far < 0.1)).toBe(true);
   });
   test('in the aura gives mirror images, which take blows, to whoever has it', () => {
     const fight = begun([straw([0.8, 0], { pace: 5 })], { slots: { aura: 'fork' } });
     played(fight, 0.1);
-    const { images } = fight.slots;
-    expect(images).toBeGreaterThan(0);
-    played(fight, 6);
-    expect(fight.slots.images).toBeLessThan(images);
+    const { length } = fight.slots.likenesses;
+    expect(length).toBeGreaterThan(0);
+    expect(played(fight, 6).some(r => r.kind === 'shivers')).toBe(true);
+    expect(fight.slots.likenesses.length).toBeLessThan(length);
   });
   test('as a reaction shares a blow with whoever stands nearest, and is nothing until there is a blow', () => {
     const far = straw([3, 0]), fight = begun([far], { slots: { reaction: 'fork' } });
@@ -115,7 +117,7 @@ describe('a level of charms', () => {
     run.on(floor.start, { takes: at });
     expect(run.pack.creature.state.charms).toEqual({ slots: { aura: 'fork' }, grafts: {} });
     run.on(floor.start);
-    const { images }: Standing = run.standing;
-    expect(images).toBeGreaterThan(0);
+    const { likenesses }: Standing = run.standing;
+    expect(likenesses.length).toBeGreaterThan(0);
   });
 });

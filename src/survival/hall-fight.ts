@@ -1,6 +1,7 @@
 import type { ArenaAbility } from 'kyr-lang';
 import type { CombatEvent } from '../model';
 import { Coats, type Blast, type Coat } from '../rules/coats';
+import { HallBeliefs } from './hall-beliefs';
 import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
 import { HallBurning } from './hall-burning';
@@ -20,7 +21,7 @@ import { HallShooters } from './hall-shooters';
 import { HallShots } from './hall-shots';
 import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
-import type { Falls, Passing } from './hall-standing';
+import type { Falls, Passing, Target } from './hall-standing';
 import { HallThrown } from './hall-thrown';
 import { HallWeb } from './hall-web';
 import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
@@ -55,6 +56,7 @@ export class HallFight {
   private went: Place = [0, 1];
   private goes = false;
   private readonly going = new HallGoing();
+  private readonly beliefs: HallBeliefs;
   // The tick at which each can strike again.
   private readonly rested: Record<string, number> = {};
   private receipts: Receipt[] = [];
@@ -69,9 +71,10 @@ export class HallFight {
     this.shots = new HallShots({ player, able: this.able.bind(this), casters: this.casters.bind(this),
       lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
       carried: this.carried.bind(this), flings: this.flings.bind(this) }, ground, slots, signature);
-    const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
+    const nerves = { ground, player, say: this.say.bind(this), whom: this.whom.bind(this),
+      those: this.those.bind(this), strikes: this.meets.bind(this),
       casts: this.cast.bind(this), stops: this.stops.bind(this), hangs: this.hangs.bind(this),
-      sees: this.seen.bind(this), soon: this.going.soon.bind(this.going) };
+      sees: this.seen.bind(this), soon: this.soon.bind(this) };
     this.darts = new HallDarts(nerves);
     this.shooters = new HallShooters(nerves);
     this.blows = new HallBlows(nerves);
@@ -89,6 +92,7 @@ export class HallFight {
       level: this.at.bind(this), gives: this.gives.bind(this), alight: this.alight.bind(this),
       throws: this.throws.bind(this),
       cold: HallCold.deep.bind(HallCold), cracks: this.cracks.bind(this) });
+    this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
   }
@@ -133,17 +137,36 @@ export class HallFight {
     this.shots.flies();
     this.burning.on(this.tick);
     this.coats.on(this.tick);
+    this.beliefs.clear();
     this.thrown.on(this.tick);
     this.cold.on(this.tick, this.foes);
     const able = this.standing(), sane = able.filter(f => !this.burning.wild(f));
     for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
-    this.slots.leads(sane, this.tick);
     // Whoever can do nothing is put back all the same.
-    this.crowd.comes(this.foes.filter(f => f.flung !== undefined || able.includes(f)), this.player);
+    this.crowd.comes(this.foes.filter(f => f.flung !== undefined || able.includes(f)), this.player,
+      this.whom.bind(this));
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
+  }
+  // Whom a foe takes for whoever plays; and all whom one could.
+  private whom(foe: Body): Target { return this.beliefs.whom(foe, this.player); }
+  private those(): readonly Target[] { return [this.player, ...this.beliefs.all]; }
+  private soon(seconds: number, { at: [x, y], image, goes }: Target): Place {
+    const { going, player: { at } } = this;
+    if (goes) { return [x + goes[0] * seconds, y + goes[1] * seconds]; }
+    const to = going.soon(seconds);
+    return image ? [x + to[0] - at[0], y + to[1] - at[1]] : to;
+  }
+  // A foe's blow has come to whoever plays, or to an image, which bursts and is no more.
+  private meets(by: Body, { image }: Target): boolean {
+    if (!image) { return this.strikes(by, this.player); }
+    this.rested[by.fighter.id] = this.tick + HallFight.ticks;
+    this.say({ kind: 'swings', who: by.fighter.id });
+    this.slots.struck(image, this.tick);
+    this.beliefs.clear();
+    return false;
   }
   // Those who can do anything now, and are not thrown or down.
   private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)
@@ -320,9 +343,7 @@ export class HallFight {
     if (on === this.player && this.slots.turns(by)) { return false; }
     const other = on === this.player ? this.shares(by) : undefined, blow = this.rules.weaker('melee', other ? 0.5 : 1);
     const { hp } = on.fighter;
-    const away = on === this.player ? this.slots.apart(by) : [];
     this.rules.does(by.fighter, blow, on.fighter.id, this.tick);
-    for (const status of away) { on.fighter.statuses.push(status); }
     this.told({ with: 'melee', way: HallSpace.way(by.at, on.at) });
     const harmed = on.fighter.hp < hp;
     if (!other) { return harmed; }
