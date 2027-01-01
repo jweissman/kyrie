@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import type { Effect } from '../effects/effect-types';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
 
@@ -17,9 +18,11 @@ export interface Stood { id: string; at: Point; put: [number, number]; unit: num
 export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; lies?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
-// same in the round, and how tall that is, for a painter that can have it so: its picture is then not drawn.
+// same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that
+// can have that: its picture is then not drawn.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
-  unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number } }
+  unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number };
+  mark?: Effect }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 export interface Ring { at: Point; wide: number; through?: number; part?: number }
@@ -27,11 +30,11 @@ export interface Ring { at: Point; wide: number; through?: number; part?: number
 // how many it has each way. seconds: since the page began, or the same always for one who asks for less motion
 // (still). tiles: the floor, in the order they are laid; over: what hangs over it, after all the rest. things: whoever
 // stands there and whatever lies there, the nearest the eye last. swing: a blow, and how far through it is. outlined:
-// what is pointed at.
+// what is pointed at. marks: of spells, for a painter that draws effects (SpellMarks).
 export interface Frame { view: ArenaLens; points: number; seconds: number; still: boolean; size: [number, number];
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
   over: readonly Tile[]; things: readonly (Stood | Thing)[]; rings: readonly Ring[]; holes: readonly Point[];
-  swing?: { at: Point; facing: number; part: number }; outlined?: Pointed }
+  swing?: { at: Point; facing: number; part: number }; marks?: readonly Effect[]; outlined?: Pointed }
 // Whoever draws the floor of an arena (ArenaPlain, and the one in web/effects), on a canvas of their own.
 export interface ArenaPainter {
   // What it is called, for whoever asks who draws (ArenaFrames).

@@ -52,14 +52,21 @@ ${Array.from({ length: most }, (_, i) => `  if (turned.x < ${i}.5) { return text
 }
 ${shown}`;
 
+// How many colours of light the card is told of together.
+export const lights = 4;
+
 // Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
-// under it. turned, self: a fire, which way it is, how strong, and nothing. stood: where on them this is, from their
-// breast, in squares.
+// under it. turned, self: a fire, which way it is, how strong, and which of the colours of light (glows) it has. stood:
+// where on them this is, from their breast, in squares.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
-uniform sampler2D shown; uniform vec4 glow;
+uniform sampler2D shown; uniform vec4 glows[${lights}];
 vec3 warmed(vec3 c, float a, vec4 fire) {
+  vec3 glow = glows[0].rgb;
+  for (int i = 1; i < ${lights}; i++) {
+    if (abs(fire.w - float(i)) < 0.5) { glow = glows[i].rgb; }
+  }
   float side = clamp(0.5 + dot(stood.xy, fire.xy), 0.0, 1.0);
-  return mix(c, glow.rgb * a, fire.z * (side > 0.5 ? mix(0.18, 0.55, side * 2.0 - 1.0) : 0.36 * side));
+  return mix(c, glow * a, fire.z * (side > 0.5 ? mix(0.18, 0.55, side * 2.0 - 1.0) : 0.36 * side));
 }
 void main() {
   vec4 c = texture2D(shown, at);

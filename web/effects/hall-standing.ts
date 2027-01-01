@@ -28,7 +28,7 @@ export class HallStanding {
   draw(frame: Frame, hall: Hall, by: With): void {
     const { marks, card: { gl } } = this, { view, deep } = hall, { points } = frame, { deeps } = HallStanding;
     const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view));
-    const loose = all.filter((t): t is Thing => !('draw' in t));
+    const loose = all.filter((t): t is Thing => !('draw' in t) && !t.mark);
     const people = sheet.place(all.filter((t): t is Stood => 'draw' in t), frame.seconds);
     marks.holes(frame.holes, view, deeps.floor);
     by.things.things(loose, hall, deeps.floor);

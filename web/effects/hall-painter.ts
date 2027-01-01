@@ -66,7 +66,8 @@ export class HallPainter implements ArenaPainter {
   }
   paint(frame: Frame): boolean {
     const { card, card: { gl } } = this, view = this.seen(frame), { seconds } = frame;
-    const { fires, mists, floor, pools, things, effects } = this.of(frame.arena), { sky } = HallPainter;
+    const { mists, floor, pools, things, effects, fires: kept } = this.of(frame.arena), { sky } = HallPainter;
+    const fires = HallPainter.burning(kept, frame);
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
     this.field = this.coarse(this.field, view, [0, 0, 0, 1]);
     effects.lights(EffectPlan.lights(fires, view, seconds));
@@ -80,6 +81,11 @@ export class HallPainter implements ArenaPainter {
     gl.disable(gl.DEPTH_TEST);
     floor.tiles(frame.over, hall, 0.35);
     return !frame.still && (fires.length > 0 || !!low || pools.pools.all.length > 0);
+  }
+  // The fires of the place, and whatever spells are seen there: they light it alike.
+  private static burning(fires: readonly Effect[], { things, marks = [] }: Frame): readonly Effect[] {
+    const loose = things.flatMap(t => 'mark' in t && t.mark ? [t.mark] : []);
+    return loose.length || marks.length ? [...fires, ...loose, ...marks] : fires;
   }
   // How far off what stands on the floor is, by how far down it: 0.8 at its head, and -0.8 at its foot.
   private static deep({ box: [, top, , high] }: Arena): (y: number) => number {

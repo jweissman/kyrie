@@ -19,6 +19,10 @@ export const substances: Readonly<Record<string, Substance>> = {
   frost: { colours: [[70, 110, 160], [126, 176, 214], [190, 224, 240], [244, 252, 255]], strong: 0.85, hides: 0.7,
     rises: 0.25, widens: 1.1, sways: 0.05, grain: { size: 0.42, long: 1, ragged: 0.7, speed: 0.06, sharp: 1 },
     light: { colour: [150, 200, 255], reach: 5, bright: 0.4, wavers: 0.15 } },
+  // Force is light made hard: nearly white at its heart, with a clean edge and little grain.
+  force: { colours: [[46, 62, 168], [104, 130, 255], [182, 202, 255], [250, 252, 255]], strong: 1, hides: 0.35,
+    rises: 0.05, widens: 1, sways: 0, grain: { size: 0.9, long: 1, ragged: 0.3, speed: 1.3 },
+    light: { colour: [126, 154, 255], reach: 9, bright: 0.45, wavers: 0.1 } },
   water: { colours: [[9, 13, 27], [52, 53, 66], [112, 108, 112], [196, 214, 236]], strong: 1, hides: 0.6,
     rises: 0.1, widens: 1.05, sways: 0.1, grain: { size: 0.7, long: 1, ragged: 0.3, speed: 1 } },
 };

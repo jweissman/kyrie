@@ -470,7 +470,7 @@
     "test/small/each-turn-told.test.ts": 190,
     "test/small/eased-try-fresh.test.ts": 86,
     "test/small/effect-in-place.test.ts": 52,
-    "test/small/effects.test.ts": 16,
+    "test/small/effects.test.ts": 32,
     "test/small/electric-is-lightning.test.ts": 309,
     "test/small/element-template.test.ts": 317,
     "test/small/ember-trials.test.ts": 2388,
