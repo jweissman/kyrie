@@ -21,7 +21,8 @@ class Church {
   Topic pine with sam "Say that it is pine" answering door when true { Says "'Oak,' says Sam.". }
   Entity tale: fact "Oak is hard.". Entity thanked: fact "You left the coat.".
   Observe oak at crypt as feature when looked(party) "The steps are oak as well." teaches tale.
-  Rule coat at church when at(party, church) and left(party) and not knows(party, thanked) once says "${this.coat}" said by sam { }
+  Query owed() means left(party) and not knows(party, thanked).
+  Rule coat at church when at(party, church) and owed() once says "${this.coat}" said by sam { }
   Rule bell at church when at(party, church) and took(party) once says "${this.bell}" said by sam { }`, { horizon: [] });
     for (const r of t.campaign.module.rules ?? []) {
       if (/coat|bell/.test(r.id)) { Object.assign(r, { installation: r.id }); }
