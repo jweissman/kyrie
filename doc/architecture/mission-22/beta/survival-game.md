@@ -14,13 +14,25 @@ Each step is done when its test is met, and no step begins on a promise of the o
 |---|---|---|---|
 | 0 | One arena on main: the surface, the figure, the blow and the rats, which are some twelve thousand lines on one branch | landed, and the next piece is built on main | OR-14180 |
 | 1 | The fight with no page: a place, a body, a foe, a spell that goes off by itself, all by the rules and on even ticks | the same key and the same moves end the same twice, and a minute is resolved in well under a second | OR-14202 |
-| 2 | The first cut: the mage in the hall, one bolt by itself, its range and its walls, a dummy that never falls | the owner walks and shoots for five minutes and does not want to stop | OR-13983 |
+| 2 | The first cut: the mage in the plainest room, with no effects, one bolt by itself, its range and its walls, a dummy that never falls | the owner walks and shoots for five minutes and does not want to stop | OR-13983 |
 | 3 | Many foes: a hundred that come on round pillars and do not stand in one another | a hundred walk and are shot at, and the frames hold | OR-14203 |
 | 4 | The loop: foes fall, something is left, a level is a choice of three, and the run ends | a run has a beginning and an end, and another is begun unasked | OR-13983 |
 | 5 | Four slots, four charms, eight spells, five kinds of foe | three builds play unlike each other, and each can win | OR-13983 |
 | 6 | The instrument: a thousand runs with no page | the spells of each level are ranked by how far they carry | OR-13983 |
 
 Steps 1 and 0 go on at the same time, since step 1 needs no page. Step 3 can begin as soon as step 1 has a foe in it.
+
+## It is felt before it is seen
+
+The owner, 31 December: "the bare client without effects and the simpler room is _so_ much more perceptually responsive". Frames were being
+counted, and what is felt is the time from a key to a figure that has moved. So (OR-14205):
+
+- **The bare page is the measure.** From a key pressed to the changed picture, and how evenly the pictures after it come: whatever is added is
+  held to the bare page's own numbers, in the same room, on the same machine.
+- **The game begins bare.** An effect or a richer room is let in one at a time, when it keeps to them. What does not is left out of the game,
+  though it stay in the hall that is for walking about.
+- **The hand comes first in every frame.** Keys are read, the figure moved and the view with it, before anything else is thought of. Nothing is
+  eased that the player did by their own hand.
 
 ## What can go wrong, and where it is found out
 

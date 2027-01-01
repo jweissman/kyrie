@@ -1800,3 +1800,12 @@ Feature: Dungeons and sites
       window; a deed told as a place come to (OR-14200). Acceptance: the door is seen by whoever goes round the throne and by nobody from
       the star; the altar reached lights its lamp and wakes the crystal; no foe follows through the door; the light of the window falls
       on whoever kneels; the hall's fires are heard and seen no further than the threshold
+
+  @OR-14205 @P1 @requirement
+  Scenario: A key pressed moves the figure as soon in the full hall as it does in the bare room
+    Wanted: "the bare client without effects and the simpler room is _so_ much more perceptually responsive" | the owner, 31 December
+      (asks/2026-12-31-the-path-to-the-survival-game.md; DR-692)
+    How: the time from a key to the first picture with the figure moved, and the evenness of the next sixty, measured in four: the plain room
+      and the great hall, each bare and with its effects; then the cause in each step between. Acceptance: with everything on, the middle and
+      the worst of twenty presses are within one frame of the bare room's; a key puts every effect off and on, to compare by hand; the owner
+      cannot tell the two apart with their eyes on the figure
