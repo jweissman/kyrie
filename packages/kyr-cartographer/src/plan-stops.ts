@@ -25,6 +25,7 @@ export class PlanStops {
     bracken: 'nothing', heather: 'nothing', fireweed: 'nothing', iris: 'nothing', bulrush: 'nothing',
     glowcaps: 'nothing', pricklypear: 'step', bamboo: 'step',
     roots: 'nothing', bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing',
+    bracketlamp: 'nothing', fishsign: 'nothing', anchorsign: 'nothing', innsign: 'nothing',
     foldingscreen: 'both', reliquary: 'both',
     armour: 'both', koi: 'nothing', rathole: 'nothing', pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both',
     tree: 'both', cypress: 'both', fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both',
@@ -87,7 +88,12 @@ export class PlanStops {
   stand(things: Pick<FloorPlan, 'fixtures'>): this {
     for (const { kind, foot, round } of PlanSolids.of(things)) {
       const stop = this.of(kind) ?? 'step', [x, y, w, h] = foot;
-      if (kind === 'candles') {
+      if (kind === 'washingline' || kind === 'netrack') {
+        // Only the two feet touch the ground. The line passes overhead.
+        for (const offset of [0, Math.max(w, h) - 0.2]) {
+          this.box(w > h ? [x + offset, y, 0.2, h] : [x, y + offset, w, 0.2], stop);
+        }
+      } else if (kind === 'candles') {
         for (const [a, b] of Candles.feet) { this.round([x + w / 2 + a, y + h / 2 + b], Candles.radius, stop); }
       } else if (round) { this.round([x + w / 2, y + h / 2], w / 2, stop); } else { this.box(foot, stop); }
     }

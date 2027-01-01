@@ -1193,6 +1193,25 @@ For a single specimen, search the inventory for `landforms` or `wild plants` and
 An outcrop takes two squares each way, a tuft one. The high rocks give cover. A tide pool,
 prickly pear and bamboo stop feet but let shots through. The other plants in the table let both through.
 
+### Furnishing a quay
+
+Search the inventory for `harbour`. Each quay card gives a fixture to place in a structure.
+Replace the first two numbers of `at` with the corner of its box and give it the id of the room
+on that floor. The last two numbers are the width and depth. Facing 1 looks south. Swap the two
+dimensions when turning east or west. In a city ward, `BasinGoods` takes care of the turn.
+
+| Group | Pieces | Placement |
+| --- | --- | --- |
+| Fish market | `fishstall`, `fishbasket`, `balance` | Leave the counter side open. Leave space for the buyers. |
+| Barges | `emptybarge`, `ladenbarge` | Lay six by two squares on water. The bow points east at facing 1. |
+| Quayside | `mooringpost`, `capstan`, `waterbutt` | Put the post beside the bow on timber or stone. Keep the winding bars clear. |
+| Shopfronts | `bracketlamp`, `fishsign`, `innsign`, `anchorsign` | Put the back of the box against a wall. A lamp also lights the street. |
+| Drying lines | `netrack`, `washingline` | Leave four squares along the line. Feet can pass between the two posts. |
+
+For a pair, try an empty barge at `[22, 31, 2, 6]` facing 0 and a post at `[24, 31, 1, 1]` facing 1.
+The painter joins the bow to the nearest post within 1¾ squares on the same floor.
+The mooring is a detail of the drawing. A barge has no sailing action.
+
 ### Choosing a map prop
 
 Run `bun scripts/props.ts mechanical forge` to see fittings with both terms, or search for `forest`,

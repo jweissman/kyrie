@@ -1,3 +1,4 @@
+export { harbour, Harbour, type HarbourPiece } from './harbour';
 export { Chance } from './chance';
 export { Fires, type Fire } from './fires';
 export { FloorPlanner } from './floor-planner';

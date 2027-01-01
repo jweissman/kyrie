@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructurePlan, StructureWalked, type PlaceBook,
-  type Point } from 'kyr-cartographer';
+import { harbour, Harbour, LooseThings, PlanChecks, PlanStops, Reach, StoreysStand, StructurePlan, StructureWalked,
+  type PlaceBook, type Point } from 'kyr-cartographer';
 import places from '../data/generation/places.json';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { BridgeWard } from '../src/topology/city/bridge-ward';
@@ -52,7 +52,7 @@ describe('two wards side by side', () => {
     const city = CityWards.city(places.city as unknown as PlaceBook, 'city 180');
     const record = city.record('two', [17, 11], [2, 1]);
     const kinds = record.fixtures.map(f => f.kind);
-    expect(kinds.filter(k => k.endsWith('stall'))).toHaveLength(8);
+    expect(record.fixtures.filter(f => f.kind.endsWith('stall') && f.kind !== 'fishstall')).toHaveLength(8);
     expect(kinds).toContain('balance');
     expect(kinds).toContain('counter');
     const [fx, fy] = record.fixtures.find(f => f.kind === 'fountain')!.at;
@@ -66,6 +66,28 @@ describe('two wards side by side', () => {
       const left = ((y + row + 0.5) * wide + x + 2.5) * fine;
       expect(step.slice(left, left + 2 * fine + 1).some(Boolean)).toBe(false);
     }
+  });
+  it('berths the barges in water and keeps the winding gear and pier on dry footing', () => {
+    const city = CityWards.city(places.city as unknown as PlaceBook, 'city 180');
+    const record = city.record('two', [17, 11], [2, 1]);
+    const quay = StructurePlan.of(record, { floor: -1 });
+    const { step, fine, wide } = PlanStops.of({ ...quay, fixtures: [] });
+    expect(new Set<string>(record.fixtures.filter(f => Harbour.has(f.kind)).map(f => f.kind)))
+      .toEqual(new Set(Object.keys(harbour)));
+    for (const { at: [x, y, w, h], kind } of quay.fixtures) {
+      if (!Harbour.has(kind)) { continue; }
+      const wet = harbour[kind][3] === 'water';
+      for (let j = y; j < y + h; j++) {
+        for (let i = x; i < x + w; i++) {
+          expect([kind, step[((j + 0.5) * wide + i + 0.5) * fine]]).toEqual([kind, wet ? 1 : 0]);
+        }
+      }
+    }
+    const path = PlanStops.of(quay);
+    for (let y = 29; y <= 38; y++) { expect(path.step[((y + 0.5) * wide + 25.5) * fine]).toBe(0); }
+    const auction = StructurePlan.of(record, { floor: 1 });
+    expect(auction.fixtures.filter(f => f.kind === 'fishstall')).toHaveLength(2);
+    expect(auction.fixtures.find(f => f.kind === 'balance')?.at).toEqual([31, 26, 2, 1]);
   });
   const made = new CanalAndCastle(places.city as unknown as PlaceBook);
   const floors = CanalAndCastle.kinds.map(kind => made.laid('one', kind));

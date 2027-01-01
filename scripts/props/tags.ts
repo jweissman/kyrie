@@ -16,6 +16,9 @@ type Patterned = 'chair' | 'armour' | 'wayside' | 'worktable' | 'inlay' | 'effig
 
 export const fittings = {
   counter: 'trade', pilgrimcot: 'rest', reliquary: 'ritual', foldingscreen: 'heraldry', audiencechair: 'seating',
+  emptybarge: 'transport', ladenbarge: 'transport', mooringpost: 'transport', fishstall: 'trade', fishbasket: 'food',
+  bracketlamp: 'light', fishsign: 'trade', anchorsign: 'trade', innsign: 'trade', washingline: 'workshop',
+  waterbutt: 'water', netrack: 'workshop', capstan: 'machinery',
   fruitstall: 'trade', silkstall: 'trade', spicestall: 'trade',
   balance: 'instruments', spinningwheel: 'production', windlass: 'machinery',
   settle: 'seating', daybed: 'rest', foldingbench: 'seating', cedartub: 'bathing', laver: 'bathing', ewer: 'bathing',

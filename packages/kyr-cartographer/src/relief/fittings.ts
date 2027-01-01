@@ -1,4 +1,8 @@
 import type { StructureThing } from '../structure-types';
+import { Drying } from './drying';
+import { Fishery } from './fishery';
+import { Quayside } from './quayside';
+import { Shopfront } from './shopfront';
 import { Bathing } from './bathing';
 import { Household } from './household';
 import { Machinery } from './machinery';
@@ -31,7 +35,15 @@ export class Fittings extends Workshop {
       || kind === 'audiencechair') {
       new Household(it, by).paint(kind); return true;
     }
-    if (kind === 'fruitstall' || kind === 'silkstall' || kind === 'spicestall') {
+    if (kind === 'washingline' || kind === 'netrack') { new Drying(it, by).paint(kind); return true; }
+    if (kind === 'fishbasket') { new Fishery(it, by).basket(); return true; }
+    if (kind === 'bracketlamp' || kind === 'fishsign' || kind === 'anchorsign' || kind === 'innsign') {
+      new Shopfront(it, by).paint(kind); return true;
+    }
+    if (kind === 'mooringpost' || kind === 'waterbutt' || kind === 'capstan') {
+      new Quayside(it, by).paint(kind); return true;
+    }
+    if (kind === 'fishstall' || kind === 'fruitstall' || kind === 'silkstall' || kind === 'spicestall') {
       new Market(it, by).paint(kind); return true;
     }
     if (kind === 'balance' || kind === 'spinningwheel' || kind === 'windlass') {

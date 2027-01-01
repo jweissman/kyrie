@@ -1,4 +1,4 @@
-import { landscapes } from 'kyr-cartographer';
+import { harbour, Harbour, landscapes } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -54,6 +54,13 @@ export class Inventory {
     return { id, group, subject, use, rooms: [], tags: [], value: {}, source: this.plain, size: [1, 1] };
   }
   private static outdoors(kind: StructureThing, subject: Subject): Item | undefined {
+    if (Harbour.has(kind)) {
+      const [w, h, cycle, mount] = harbour[kind];
+      return { ...this.entry(kind, 'fixture', subject), kind, cycle, size: [w, h],
+        source: 'BasinGoods · StructureFixture', rooms: ['market basin'],
+        tags: ['harbour', 'harbor', 'quay', mount, ...mount === 'wall' ? ['bracket', 'hanging'] : []],
+        value: { kind, at: [0, 0, w, h], facing: 1 } };
+    }
     if (kind === 'handrail') {
       const rooms = Object.keys(this.roles).filter(k => this.roles[k]!.forms?.includes('brook'));
       return { ...this.entry(kind, 'fixture', subject), kind, rooms, size: [3, 1], tags: ['brook', 'bridge'],
@@ -93,11 +100,13 @@ export class Inventory {
         if (pick) { rooms.push(room); clear ||= !!pick.clear; }
       }
     }
+    const tags = kind === 'balance' ? ['harbour', 'harbor', 'quay', 'fish market'] : [];
+    if (tags.length) { rooms.push('market basin'); }
     const piece = asks[0]?.piece;
     const size: Point = laid ? kind === 'shelf' ? [2, 1] : [5, 2] :
       set ? [set.across, set.along] : sizes[kind] ?? [piece?.across ?? 1, piece?.along ?? 1];
     return { ...this.entry(laid ?? kind, laid ? 'setting' : 'fixture', subject), kind, size,
-      cycle, rooms: [...new Set(rooms)], value: { kind, how: piece?.how ?? 'walls', across: size[0],
+      tags, cycle, rooms: [...new Set(rooms)], value: { kind, how: piece?.how ?? 'walls', across: size[0],
         along: size[1], ...clear && { clear }, ...laid && { laid } } };
   }
   private static pairs(group: 'ancestry' | 'profession'): Item[] {

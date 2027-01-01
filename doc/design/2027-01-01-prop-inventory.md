@@ -2,6 +2,18 @@
 
 1 January 2027 · [DR-687](../DECISIONS.md#dr-687--the-tools-on-a-plan-tell-the-work-of-the-room--2026-12-31--active)
 
+## The market basin after the quay was fitted
+
+The [harbour fittings](../dev/authoring.md#furnishing-a-quay) bring the market and gatehouse to
+25 kinds and 59 placements. The braziers still number 13. The middle terrace trades one of its
+three carts for a fish auction. The landing has two barges, their posts and a capstan.
+The lower street has a water butt, an anchor sign and a bracket lamp. Two trades advertise on
+the high street, between the nets and the laundry.
+
+| Place | Functional | Comfort | Mechanical | Decoration | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| City quarter | 15 / 40 | 2 / 3 | 6 / 11 | 2 / 5 | 59 |
+
 ## A second walk through the four places
 
 The market and gatehouse now have twelve kinds of fitting. The eight awnings face a common lane or the

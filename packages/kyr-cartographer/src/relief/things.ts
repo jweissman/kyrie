@@ -1,5 +1,6 @@
 import type { FloorPlan, PlanFixture, Point } from '../plan-types';
 import type { Colour } from './brush';
+import { Barge } from './barge';
 import { Cellarage } from './cellarage';
 import { CutStone } from './cut-stone';
 import { Dice } from './dice';
@@ -30,6 +31,7 @@ export class Things {
   }
   // What takes long to paint, and lights nothing.
   private static readonly great: ReadonlySet<PlanFixture['kind']> = new Set<PlanFixture['kind']>([
+    'emptybarge', 'ladenbarge', 'fishstall', 'fishbasket', 'netrack', 'washingline',
     'canopy', 'statue', 'figure', 'effigy', 'basalt', 'serac', 'tor', 'hoodoo', 'tidepool', 'flowstone',
     'heather', 'bracken', 'bulrush', 'pricklypear', 'bamboo', 'iris', 'fireweed']);
   static of(plan: FloorPlan, to: ThingPaint): Lamp[] {
@@ -52,9 +54,16 @@ export class Things {
     things.thing(thing, plan);
     return things.by.lamps;
   }
-  private thing({ kind, at, facing, prop, cut, laid }: PlanFixture, { from: [ox, oy] }: FloorPlan): void {
+  private thing(fixture: PlanFixture, { from: [ox, oy], fixtures }: FloorPlan): void {
+    const { kind, at, facing, prop, cut, laid } = fixture;
     const [x, y, w, h] = at, dice = new Dice((x - ox) * 977 + (y - oy) * 31 + kind.length);
     const placed: Placed = { box: at, cx: x + w / 2, cy: y + h / 2, across: w >= h, facing, dice, face: this.face };
+    if (kind === 'emptybarge' || kind === 'ladenbarge') {
+      new Barge(placed, this.by).paint(kind === 'ladenbarge');
+      const line = Barge.line(fixture, fixtures);
+      if (line) { Barge.tie(placed, this.by, line); }
+      return;
+    }
     if (kind === 'gem') { CutStone.paint(cut ?? 'spire', [placed.cx, placed.cy], this.face, this.by.on); return; }
     if (kind === 'statue' || kind === 'figure') {
       new Statues(placed, this.by).paint(kind === 'statue' ? 'guard' : 'enthroned'); return;

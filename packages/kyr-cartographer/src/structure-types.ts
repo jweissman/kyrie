@@ -1,3 +1,4 @@
+import type { HarbourPiece } from './harbour';
 import type { Landform, WildPlant } from './landscapes';
 import type { Motif, Prop } from './prop-patterns';
 import type { StoryName } from './relief/glass/story';
@@ -134,7 +135,8 @@ export interface StructureMark {
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
-export type StructureThing = FixtureKind | Landform | WildPlant | 'chair' | 'armour' | 'wayside'
+export type StructureThing = FixtureKind | HarbourPiece | Landform | WildPlant
+  | 'chair' | 'armour' | 'wayside'
   | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
   | 'pew' | 'highaltar' | 'kneeler' | 'graveslab' | 'candlestand' | 'oillamp' | 'litlamp'
   | 'coldoven' | 'rathole' | 'spilt' | 'drain'

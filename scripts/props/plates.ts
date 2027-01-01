@@ -10,6 +10,10 @@ export class Plates {
     const pictures = items.map(() => '');
     const trays = new Map<number, number[]>();
     for (const [i, item] of items.entries()) {
+      if (item.cycle === 'barges' || item.cycle === 'shopfronts') {
+        pictures[i] = this.harbour(item);
+        continue;
+      }
       if (item.group === 'window' || item.group === 'hanging') {
         pictures[i] = this.wall(item);
         continue;
@@ -34,6 +38,19 @@ export class Plates {
         { id: 'one', name: 'one', was: 'hall', finish: 'paving',
           outline: [[3, 3], [w + 3, 3], [w + 3, h + 3], [3, h + 3]] },
       ] });
+  }
+  private static harbour(item: Item): string {
+    const boat = item.cycle === 'barges', span = boat ? 8 : 4;
+    const plan = this.plan(10, 8), [x, y] = plan.rooms[0]!.at, unit = this.side / span;
+    plan.fixtures = [this.fixture(item, x + 5, y + (boat ? 4.5 : 0.5))];
+    if (boat) {
+      plan.shapes = { ...plan.shapes!, marks: [{ lies: 'water', at: [
+        [x, y], [x + 10, y], [x + 10, y + 8], [x, y + 8],
+      ] }] };
+    }
+    const pic = new PlanRelief(plan, unit).picture('one');
+    const top = boat ? y : y - 2.7;
+    return this.crop(pic, (x + 5 - span / 2 - pic.box[0]) * unit, (top - pic.box[1]) * unit, this.side);
   }
   private static wall({ id, group, value }: Item): string {
     const plan = this.plan(6, 5), [x, y] = plan.rooms[0]!.at, unit = 42;

@@ -1,15 +1,15 @@
 import type { Colour } from './brush';
-import { Solid } from './solid';
+import { Fishery } from './fishery';
 
 const oak: Colour = [147, 86, 44], pine: Colour = [204, 142, 77], dark: Colour = [81, 43, 29];
 const brass: Colour = [245, 182, 73], cream: Colour = [248, 224, 163], shadow: Colour = [52, 37, 34];
 const red: Colour = [182, 45, 38], green: Colour = [30, 116, 87], blue: Colour = [42, 87, 146];
 const grape: Colour = [102, 54, 113], lime: Colour = [155, 184, 58], peach: Colour = [240, 112, 37];
 
-export type Stall = 'fruitstall' | 'silkstall' | 'spicestall';
+export type Stall = 'fishstall' | 'fruitstall' | 'silkstall' | 'spicestall';
 
 // A deep stall. The canvas stops short of the goods, the better to see them from the street.
-export class Market extends Solid {
+export class Market extends Fishery {
   paint(kind: Stall): void {
     const [w, d] = this.align();
     this.scale = Math.min(1, w / 300, d / 200);
@@ -34,11 +34,12 @@ export class Market extends Solid {
     this.finish();
   }
   private awning(kind: Stall): void {
-    const dye = kind === 'fruitstall' ? green : kind === 'silkstall' ? blue : red;
+    const dye = { fishstall: [30, 97, 110] as Colour, fruitstall: green, silkstall: blue, spicestall: red }[kind];
     const n = kind === 'silkstall' ? 8 : 10, width = 276 / n;
     for (let i = 0; i < n; i++) {
       const x = i * width - 138, r = x + width, mid = (x + r) / 2;
-      const colour = i % 2 ? kind === 'spicestall' ? brass : cream : dye;
+      const light: Colour = kind === 'fishstall' ? [160, 222, 225] : kind === 'spicestall' ? brass : cream;
+      const colour = i % 2 ? light : dye;
       for (let j = 0; j < 6; j++) {
         const a = j / 6, b = (j + 1) / 6;
         const z = 166 - 40 * a - 8 * Math.sin(Math.PI * a), t = 166 - 40 * b - 8 * Math.sin(Math.PI * b);

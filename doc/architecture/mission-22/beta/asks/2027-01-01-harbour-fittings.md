@@ -1,0 +1,1 @@
+Here's some prop requests from the city designer if any sound fun to tackle -- fish stall with awning, barge laden and empty, balance, lamp on a wall bracket, hanging trade sign, mooring post with rope, baskets of fish, water butt, washing on a line. Maybe nice to do a broad suite of prop cycles for a harbor setting?

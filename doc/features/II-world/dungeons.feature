@@ -1947,6 +1947,21 @@ Feature: Dungeons and sites
     In: furnishing a room
     Test: keeps a reading table among the shelves with the chairs facing its edges
 
+  Scenario: The fish auction stands above a landing stage and two berths
+    Spec: test/city-ward.test.ts
+    In: two wards side by side
+    Test: berths the barges in water and keeps the winding gear and pier on dry footing
+
+  Scenario: A barge needs a post at its bow to be tied up
+    Spec: packages/kyr-cartographer/test/plan-stops.test.ts
+    In: mooring and hanging on the quay
+    Test: ties the bow to a nearby post through a turn and leaves the rope off without it
+
+  Scenario: Hanging a sign leaves the paving clear
+    Spec: packages/kyr-cartographer/test/plan-stops.test.ts
+    In: mooring and hanging on the quay
+    Test: admits a step below the shop signs and between the feet of a drying line
+
   Scenario: A loaded cart has a way between the awnings of the market
     Spec: test/city-ward.test.ts
     In: two wards side by side

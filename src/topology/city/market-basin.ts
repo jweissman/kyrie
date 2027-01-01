@@ -1,4 +1,5 @@
 import type { Rect } from './squares';
+import { BasinGoods } from './basin-goods';
 import { Houses } from './houses';
 import type { WardSite } from './ward-site';
 
@@ -13,6 +14,7 @@ export class MarketBasin {
   }
   static lay(site: WardSite): void {
     this.water(site); this.street(site); this.floors(site); this.behind(site); this.south(site);
+    new BasinGoods(site).lay();
   }
   private static readonly basin: Rect = [17, 28, 30, 12];
   // Water is led to the basin from every side that it comes by.
@@ -50,7 +52,7 @@ export class MarketBasin {
     site.thing('silkstall', 2, [21, 20, 3, 2]).thing('spicestall', 2, [40, 20, 3, 2]);
     site.thing('counter', 2, [26, 21, 2, 1]).thing('balance', 2, [36, 21, 2, 1]);
     site.thing('foldingbench', 2, [30, 17, 2, 1]);
-    for (const x of [22, 30, 38]) { site.thing('handcart', 1, [x, 26]); }
+    for (const x of [22, 41]) { site.thing('handcart', 1, [x, 26]); }
     for (const x of [14, 50]) { site.thing('brazier', 2, [x, 17]); }
     for (const x of [18, 45]) { site.thing('brazier', 1, [x, 30]); }
   }
@@ -62,7 +64,7 @@ export class MarketBasin {
       site.mass([0, 0, 64, 4], [0, high]);
       for (const x of [7, 29, 51]) { site.mass([x, 0, 6, 6], [0, high + 0.7], { roof: 'spire', cover: 'slate' }); }
       for (const [x, w] of [[0, 7], [13, 16], [35, 16], [57, 7]] as const) { Houses.row(site, [x, 4, w, 8],
-        { to: 2.9 }); }
+        { to: 3.1 }); }
       for (const x of [7, 29, 51]) { Houses.row(site, [x, 6, 6, 6], { to: 2.3 }); }
     } else { Houses.row(site, [0, 0, 64, 12], { to: 3.2 }); }
     for (const [x, w] of [[0, 16], [48, 16]] as const) {

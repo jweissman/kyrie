@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { FloorPlanner, PlanStops, Reach, Runs, StructurePlan, StructureWalked, type Point, type Structure } from '../src/index';
+import { FloorPlanner, harbour, PlanStops, PlanTurn, Reach, Runs, StructurePlan, StructureWalked,
+  type Point, type Structure } from '../src/index';
+import { Barge } from '../src/relief/barge';
 import { BathHouse } from './use-book';
 import { Floors } from './floors';
 
@@ -60,5 +62,44 @@ describe('where one can stand', () => {
     const { step, wide, fine } = stops, open = plan.rooms.map(r => r.squares.filter(s =>
       !step[(Math.floor(s / plan.width) * fine + 4) * wide + (s % plan.width) * fine + 4]).length);
     expect(open.every(n => n > 3)).toBe(true);
+  });
+});
+
+describe('mooring and hanging on the quay', () => {
+  const plan = StructurePlan.of(Cistern.record);
+  it('ties the bow to a nearby post through a turn and leaves the rope off without it', () => {
+    let floor: typeof plan = { ...plan, fixtures: [
+      { kind: 'ladenbarge', at: [10, 3, 2, 6], facing: 0 }, { kind: 'mooringpost', at: [12, 3, 1, 1], facing: 1 },
+    ] };
+    for (let i = 0; i < 4; i++) {
+      const [boat, post] = floor.fixtures;
+      const [a, b] = Barge.line(boat!, floor.fixtures)!;
+      const [x, y] = post!.at;
+      expect(Math.hypot(a[0] - b[0], a[1] - b[1])).toBeCloseTo(Math.hypot(1.36, 0.19));
+      expect(Math.hypot(b[0] - x - 0.5, b[1] - y - 0.5)).toBeCloseTo(0.14);
+      expect(Barge.line(boat!, [])).toBeUndefined();
+      expect(Barge.line(boat!, [{ ...post!, at: [1, 1, 1, 1] }])).toBeUndefined();
+      floor = PlanTurn.of(floor);
+    }
+  });
+  it('admits a step below the shop signs and between the feet of a drying line', () => {
+    for (const kind of ['washingline', 'netrack', 'bracketlamp', 'innsign', 'anchorsign', 'fishsign'] as const) {
+      const line = harbour[kind][3] === 'posts';
+      const at = [15, 6, harbour[kind][0], 1] as const;
+      let floor: typeof plan = { ...plan, fixtures: [{ at, kind, facing: 1 }] };
+      for (let i = 0; i < 4; i++) {
+        const [x, y, w, h] = floor.fixtures[0]!.at;
+        const { step, fine, wide } = PlanStops.of(floor);
+        const middle = ((y + h / 2) * wide + x + w / 2) * fine;
+        expect(step[middle]).toBe(0);
+        if (line) {
+          for (const end of [-1, 1]) {
+            const u = x + w / 2 + (w > h ? end * 1.82 : 0), v = y + h / 2 + (h > w ? end * 1.82 : 0);
+            expect(step[Math.floor(v * fine) * wide + Math.floor(u * fine)]).toBe(1);
+          }
+        }
+        floor = PlanTurn.of(floor);
+      }
+    }
   });
 });
