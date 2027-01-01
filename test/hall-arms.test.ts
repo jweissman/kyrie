@@ -16,7 +16,7 @@ const straw = (at: Place, kind: Body['kind'] = 'rat'): Body => {
 };
 const begun = (foes: readonly Body[], ...arms: 'seize'[]): HallFight => {
   const you = HallCast.you([0, 0], 'warrior');
-  const fight = new HallFight('one', open, you, { foes, slots: [], armed: true });
+  const fight = new HallFight('one', open, you, { foes, slots: [], armed: 'warrior' });
   new HallSelf(you, 'warrior').reads();
   fight.arms!.holds(arms);
   return fight;

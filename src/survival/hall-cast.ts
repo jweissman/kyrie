@@ -40,7 +40,7 @@ export class HallCast {
   static readonly gnoll = { round: 0.45, pace: 4.9 } as const;
   static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // The callings that a run can be begun in, by their names in the rules.
-  static readonly callings = ['mage', 'warrior'] as const;
+  static readonly callings = ['mage', 'warrior', 'ranger'] as const;
   static called(classId: Calling): { classId: Calling; raceId: 'human' } { return { ...this.kind, classId }; }
   // A rat as the books have it, made once: each that comes in is that one again, under its own name.
   private static one?: Fighter;

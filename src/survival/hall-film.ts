@@ -1,6 +1,6 @@
 import { Charms, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
-import { HallArms } from './hall-arms';
+import { HallArts } from './hall-arts';
 import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
@@ -69,7 +69,7 @@ export class HallFilm {
   private readonly scene: Scene;
   private tick = 0;
   constructor(private readonly start: Place, level: number, private readonly of: Subject) {
-    const { spell, slot, grafts, arms = [] } = of, [arm] = arms, calling = arm ? 'warrior' : 'mage';
+    const { spell, slot, grafts, arms = [] } = of, [arm] = arms, calling = arm ? HallArts.calling(arm) : 'mage';
     const you = HallCast.you(start, calling), self = new HallSelf(you, calling);
     const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
     for (let n = 1; n < level; n++) { self.rises(); }
@@ -84,7 +84,7 @@ export class HallFilm {
     });
     const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? grafts : []);
     this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature, times: many },
-      slots: missile ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
+      slots: missile ? [{ ...first.slot, many, cast }] : [], ...arm && { armed: HallArts.calling(arm) } });
     this.fight.arms?.holds(arms);
     this.fight.level = level;
     this.fight.slots.holds(spell ? [spell, of.beside] : [], { ...spell && { grafts: { [spell]: grafts } },
@@ -98,7 +98,7 @@ export class HallFilm {
     const subjects: Subject[] = masteries ? masteries.map(m => this.mastered(m))
       : charm ? slots.map(({ slot, spell }) => spell
       ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
-      : spells.map(one => ({ slot: 'area', ...HallArms.is(one)
+      : spells.map(one => ({ slot: 'area', ...HallArts.is(one)
         ? { arms: again.includes(one) ? [one, one] : [one] } : { spell: one }, grafts: [] }));
     const subject = subjects[n];
     return subject && new HallFilm(start, level, subject);

@@ -3305,6 +3305,7 @@
     "test/hall-images.test.ts": 2600,
     "test/arena-shelves.test.ts": 60,
     "test/hall-arms.test.ts": 900,
+    "test/hall-archer.test.ts": 1500,
     "test/hall-arts.test.ts": 700
   }
 }

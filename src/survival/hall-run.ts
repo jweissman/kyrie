@@ -61,7 +61,7 @@ export class HallRun {
     this.self = new HallSelf(you, calling);
     this.jars = new HallJars(key, ground, hall.start);
     this.fight = new HallFight(key, ground, you, { foes: [], slots: armed ? [] : [slot],
-      ...armed ? { armed } : { signature },
+      ...armed ? { armed: calling } : { signature },
       sparks: this.lie.bind(this), jars: this.jars });
     this.draws = new HallDraws(key);
     this.chooses = new HallOffers(this.draws);

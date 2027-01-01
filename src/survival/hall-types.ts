@@ -54,9 +54,9 @@ export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flam
   | 'ray_of_frost' | 'scorching_ray' | 'lightning_bolt' | 'cone_of_cold' | 'ice_storm' | 'grease' | 'gust_of_wind'
   | 'acid_arrow' | 'shatter' | 'invulnerability' | 'protection_from_arrows';
 // What whoever plays is, by the name of their class in the rules.
-export type Calling = 'mage' | 'warrior';
-// What one who fights with arms can learn (HallArms).
-export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry';
+export type Calling = 'mage' | 'warrior' | 'ranger';
+// What one who fights with arms can learn (HallArts).
+export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry' | 'volley' | 'bodkin';
 // What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
 // charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does; or, past
 // the books' last level, one of these masteries.
@@ -104,7 +104,10 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // for so long, and is thrown by hand. hard: how much of a charge was behind a stroke, to 1 (HallStance); braces,
 // charges: whoever plays is planted, or has run far enough for a charge, or is so no more; circles, circled: a blade is
 // drawn back to go all round, so many times, and has gone; parries: one has turned a blow, or a shot; leaps, treads:
-// one leaps, and has come down among them.
+// one leaps, and has come down among them. nocks: an arrow is laid on the string, or as many as go up at once (many,
+// high), and is let go so many seconds after (up); shoots: one is on its way to somebody who is so far off, and is in
+// the floor so far on if it meets nobody; arcs: some are in the air, and come down each at a place, after so many
+// seconds; sticks: one is in the floor, a wall, or in somebody.
 // casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon one; the way it
 // goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that lay there is gone,
 // and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three being frozen; and
@@ -127,6 +130,10 @@ export type Happening =
   | { kind: 'circles'; at: Place; up: number; far: number; rounds: number; again: number }
   | { kind: 'circled'; at: Place; far: number; met: number }
   | { kind: 'parries'; who: string; at: Place; way: Place; shot: boolean }
+  | { kind: 'nocks'; way: Place; up: number; many: number; high?: true; who?: string }
+  | { kind: 'shoots'; shaft: number; at: Place; way: Place; far: number; to?: string; off?: number }
+  | { kind: 'arcs'; at: Place; all: readonly { shaft: number; to: Place; lasts: number }[] }
+  | { kind: 'sticks'; shaft: number; at: Place; in: 'floor' | 'wall' | 'body'; who?: string }
   | { kind: 'leaps'; at: Place; to: Place; lasts: number }
   | { kind: 'treads'; at: Place; far: number; met: number }
   | { kind: 'touches'; ability: string; who: string }

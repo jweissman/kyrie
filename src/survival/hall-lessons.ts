@@ -1,7 +1,7 @@
 import type { Family } from '../rules/spell-family';
 import type { CharmName, SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
-import { HallArms } from './hall-arms';
+import { HallArts } from './hall-arts';
 import type { Offered, SpellId } from './hall-types';
 
 // One thing that can be chosen: where it goes, what stands there, what it does; and all of that shortly, for the end.
@@ -91,7 +91,7 @@ export class HallLessons {
       return { slot: at, name, says: (spell ? of.on[spell] : of.alone[slot])!,
         short: `${of.name} ${spell ? `on ${name}` : `as ${at.toLowerCase()}`}` };
     }) : spells.map(id => {
-      const { name, says } = HallArms.is(id) ? HallArms.told(id, again) : this.all[id];
+      const { name, says } = HallArts.is(id) ? HallArts.told(id, again) : this.all[id];
       return { name, says, short: name };
     });
   }
