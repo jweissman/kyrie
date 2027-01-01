@@ -27,10 +27,13 @@ export class ArenaGround {
   // What of that is too heavy to be shoved: the same rounds again while none of it has moved.
   heavy?: () => readonly Round[];
   private hard?: { rounds: readonly Round[]; held: readonly number[] };
-  constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] }) {
+  // stand: those who stand there for good.
+  constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] },
+    stand: readonly Round[] = []) {
     const by = fine / ArenaGround.coarse, coarse = new Uint8Array(wide * tall * ArenaGround.coarse ** 2);
     [this.wide, this.tall, this.fine] = [wide * fine, tall * fine, fine];
     this.step = Runs.laid(step, this.wide * this.tall);
+    for (const one of stand) { this.filled(one); }
     this.across = wide * ArenaGround.coarse;
     this.some = new Uint8Array(wide * tall);
     for (let y = 0; y < this.tall; y++) {
@@ -43,6 +46,14 @@ export class ArenaGround {
     }
     this.reach = new Reach({ wide: this.across, tall: tall * ArenaGround.coarse, fine: ArenaGround.coarse,
       step: coarse }, 1);
+  }
+  private filled([x, y, far]: Round): void {
+    const { fine, wide } = this;
+    for (let j = Math.floor((y - far) * fine); j <= (y + far) * fine; j++) {
+      for (let i = Math.floor((x - far) * fine); i <= (x + far) * fine; i++) {
+        if (Math.hypot((i + 0.5) / fine - x, (j + 0.5) / fine - y) < far) { this.step[j * wide + i] = 1; }
+      }
+    }
   }
   private stops(i: number, j: number): boolean {
     return i < 0 || j < 0 || i >= this.wide || j >= this.tall || this.step[j * this.wide + i] === 1;

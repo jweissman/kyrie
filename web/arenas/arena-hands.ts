@@ -3,9 +3,10 @@ import type { ArenaView } from './arena-view';
 
 interface Finger { at: Point; id: number }
 // What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
-// that the picture has been moved by hand; a blow struck; and whatever is stood by put to its use.
+// that the picture has been moved by hand; a blow struck; whatever is stood by put to its use;
+// and what is carried read again.
 interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void;
-  strike(): void; use(): void; frames(): void; effects(): void }
+  strike(): void; use(): void; again(): void; frames(): void; effects(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
 // fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is; and whoever
@@ -142,6 +143,7 @@ export class ArenaHands {
     }
     if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); this.told.strike(); return; }
     if (e.code === 'KeyE') { if (!e.repeat) { this.told.use(); } return; }
+    if (e.code === 'KeyR' && !e.repeat) { this.told.again(); }
     if (e.code === 'KeyF') { this.told.frames(); }
     if (e.code === 'KeyX' && !e.repeat) { this.told.effects(); }
     if (!times) { return; }

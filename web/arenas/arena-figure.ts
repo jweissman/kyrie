@@ -12,7 +12,9 @@ const inks = { cloth: '#8a6f4d', shade: '#5f4a33', dim: '#43341f', belt: '#33261
 // hold, which may be changed at any time.
 export interface Bearing { facing: number; gone: number; pace: number; swing?: number; lies?: number; look?: Look;
   casts?: Casting; light?: boolean }
-export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' | 'staff' | 'sword' };
+export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' | 'staff' | 'sword';
+  // To the feet; and what is worn over it, by its colour.
+  robe?: boolean; cloak?: string };
 interface Casting { aim: number; up: number }
 // A hand held up, and whether it is before the body.
 interface Raised { hand: Spot; before: boolean }
@@ -46,7 +48,8 @@ export class ArenaFigure {
   }
   // At a point of the canvas, so many of its points to a square.
   static draw(on: CanvasRenderingContext2D, [x, y]: Spot, unit: number, bearing: Bearing): void {
-    const { facing, gone, pace, swing = 0, lies = 0, casts, light, look: { holds, ...own } = {} } = bearing;
+    const { facing, gone, pace, swing = 0, lies = 0, casts, light, look = {} } = bearing;
+    const { holds, robe, cloak, ...own } = look;
     const ink: Inks = { ...inks, ...own };
     const gait = ArenaGait.of(pace), ahead: Spot = [Math.cos(facing), Math.sin(facing)], going = Math.min(1, pace * 4);
     const rise = ArenaGait.rise(gone, gait) * going, [side, front] = ahead;
@@ -72,7 +75,7 @@ export class ArenaFigure {
     const last = held ? sides.map((s, i) => s.left ? held.before : over[i]!)
       : casts ? sides.map((s, i) => s.left ? Math.sin(casts.aim) > -0.3 : over[i]!) : over;
     for (const before of [false, true]) {
-      if (before) { this.body(on, ink, 0.68 + 0.32 * Math.abs(front)); }
+      if (before) { this.body(on, ink, 0.68 + 0.32 * Math.abs(front), { robe, cloak, front }); }
       for (const [i, s] of sides.entries()) {
         if (last[i] !== before) { continue; }
         this.arm(limbs, s, { back: -steps[i]!.ahead * going, ...!s.left ? { swing, holds } : { casts, held } });
@@ -161,9 +164,12 @@ export class ArenaFigure {
     this.limb(on, [near, to, to], [0.085, 'round'], '#5d4229');
   }
   // broad: how much of their breadth is seen, all of it from before or behind.
-  private static body(on: CanvasRenderingContext2D, ink: Inks, broad: number): void {
+  private static body(on: CanvasRenderingContext2D, ink: Inks, broad: number,
+    { robe, cloak, front }: { robe?: boolean | undefined; cloak?: string | undefined; front: number }): void {
     on.save();
     on.scale(broad, 1);
+    if (cloak && front >= 0) { this.cloak(on, cloak); }
+    if (robe) { this.skirt(on, ink); }
     this.shape(on, ink.cloth, () => {
       on.moveTo(-0.17, -1.0); on.quadraticCurveTo(0, -1.07, 0.17, -1.0); on.lineTo(0.25, -0.38);
       on.quadraticCurveTo(0, -0.29, -0.25, -0.38); on.closePath();
@@ -172,7 +178,23 @@ export class ArenaFigure {
       on.moveTo(0.06, -1.03); on.lineTo(0.17, -1.0); on.lineTo(0.25, -0.38); on.lineTo(0.1, -0.34); on.closePath();
     });
     this.shape(on, ink.belt, () => { on.rect(-0.215, -0.66, 0.43, 0.055); });
+    if (cloak && front < 0) { this.cloak(on, cloak); }
     on.restore();
+  }
+  private static skirt(on: CanvasRenderingContext2D, ink: Inks): void {
+    this.shape(on, ink.cloth, () => {
+      on.moveTo(-0.22, -0.6); on.lineTo(0.22, -0.6); on.lineTo(0.29, -0.06);
+      on.quadraticCurveTo(0, 0.04, -0.29, -0.06); on.closePath();
+    }, true);
+    this.shape(on, ink.shade, () => {
+      on.moveTo(0.1, -0.6); on.lineTo(0.22, -0.6); on.lineTo(0.29, -0.06); on.lineTo(0.14, -0.01); on.closePath();
+    });
+  }
+  private static cloak(on: CanvasRenderingContext2D, cloak: string): void {
+    this.shape(on, cloak, () => {
+      on.moveTo(-0.19, -1.03); on.quadraticCurveTo(0, -1.09, 0.19, -1.03); on.lineTo(0.35, -0.12);
+      on.quadraticCurveTo(0, -0.02, -0.35, -0.12); on.closePath();
+    }, true);
   }
   private static head(on: CanvasRenderingContext2D, ink: Inks, [side, front]: Spot): void {
     this.shape(on, ink.hair, () => { on.arc(0, -1.2, 0.165, 0, 7); }, true);

@@ -6,16 +6,20 @@ import { ArenaPlain } from './arena-plain';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
-import type { Arena, Errand, Held, Standing, WayTo } from './arena-types';
+import { ArenaMessenger } from './arena-messenger';
+import { ArenaTalks } from './arena-talks';
+import type { Arena, Errand, Held, Messenger, Standing, WayTo } from './arena-types';
 import { ArenaUses, type Act } from './arena-uses';
 import { ArenaView } from './arena-view';
 import { ArenaWords } from './arena-words';
 
 // What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
 // over its picture; whoever would draw it before the plain painter does; the arena that is shown first, by its kind;
-// and what else may be gone to from here, a page of its own each, told which arena it was left from.
+// and what else may be gone to from here, told which arena it was left from; on: of one that is gone about in now.
+// game: the letters of the king's messenger, where those are carried; an arena's name is then left for it (opens).
 export interface Given { leave(): void; acted(act: Act): void; rules?: Rules; first?: string;
-  places?: readonly { name: string; goes(from?: string): void }[];
+  places?: readonly { name: string; on?: boolean; goes(from?: string): void }[];
+  game?: Messenger | undefined; opens?(kind: string): void;
   painters?: readonly (() => ArenaPainter)[] }
 
 // The page behind the title's sword (DR-686, OR-14119): the arenas there are, one of them drawn large, somebody who
@@ -46,19 +50,30 @@ export class ArenaPage {
     this.choice.setAttribute('aria-label', 'The arenas');
     away.classList.add('arena-away');
     this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })),
-      ...(given.places ?? []).map(p => this.button(p.name, () => { p.goes(this.shown?.kind); })));
+      ...(given.places ?? []).map(p => this.placed(p)));
     page.append(frame, this.choice, this.card, away);
     this.view = new ArenaView(frame, this.moved.bind(this),
       [...given.painters ?? [], ArenaPage.plain]);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
-      use: this.use.bind(this), frames: this.view.measured.bind(this.view),
+      use: this.use.bind(this), again: this.again.bind(this), frames: this.view.measured.bind(this.view),
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
     // A site built without its pictures has none to show, and says so.
     const first = arenas.find(a => a.kind === given.first) ?? arenas[0];
     if (first) { void this.show(first); } else { this.say('No arena has been drawn here.', []); }
   }
+  private placed({ name, on, goes }: NonNullable<Given['places']>[number]): HTMLButtonElement {
+    const b = this.button(name, () => {
+      if (!on) { goes(this.shown?.kind); return; }
+      this.words();
+      this.view.whole();
+      this.frame.focus();
+    });
+    b.setAttribute('aria-pressed', String(!!on));
+    return b;
+  }
+  get game(): Messenger | undefined { return this.given.game; }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private button(label: string, press: () => void): HTMLButtonElement {
     const b = document.createElement('button');
@@ -86,7 +101,7 @@ export class ArenaPage {
     for (const [i, a] of this.arenas.entries()) {
       const named = this.choice.children[i] as HTMLElement;
       named.hidden = !!a.later && !this.plays[a.kind];
-      named.setAttribute('aria-pressed', String(a === play.arena));
+      named.setAttribute('aria-pressed', String(!this.game && a === play.arena));
     }
   }
   private async passes(play: ArenaPlay, way: string): Promise<void> {
@@ -102,6 +117,21 @@ export class ArenaPage {
     this.reads(errand.thing, { title: errand.title, says: errand.after });
     this.view.wake();
   }
+  // A letter given or had, and what is said with it.
+  letter(act: Extract<Act, { does: 'letter' }>): void {
+    this.person.letter(act);
+    this.reads(act.thing, act.held);
+    this.view.wake();
+  }
+  // What is carried, read again.
+  private again(): void {
+    const letter = ArenaTalks.carried(this.person, this.game);
+    if (!letter) { return; }
+    this.saying('The letter you carry', [letter.cover, letter.way]);
+    [this.byKeys, this.rereads] = [true, true];
+  }
+  // Whether that is being read, as it is until they walk on, whatever they stand by.
+  private rereads = false;
   // Made somebody of a class.
   becomes(of: string): void {
     this.person.becomes(of);
@@ -131,6 +161,7 @@ export class ArenaPage {
   // Its name pressed: what it asks said again, and the whole of it seen, or whoever walks there again.
   private named(arena: Arena): void {
     if (this.passing) { return; }
+    if (this.game) { this.given.opens?.(arena.kind); return; }
     if (arena !== this.shown) { void this.show(arena); return; }
     this.words();
     this.view.whole();
@@ -139,10 +170,15 @@ export class ArenaPage {
   // or as the picture is moved. The corner is otherwise the walker's own: who they are, in a line.
   private static readonly lasting = 7000;
   private words(): void {
-    const { shown } = this;
+    const { shown, game, person } = this;
     if (!shown) { return; }
+    const first = game && !person.had(game.letters[0]!.id);
+    if (!game) { this.saying(shown.name, [shown.asks]); }
+    else { this.saying(first ? ArenaMessenger.named : shown.name, first ? [game.first] : []); }
+  }
+  private saying(title: string, lines: readonly string[]): void {
     this.view.point();
-    this.say(shown.name, [shown.asks]);
+    this.say(title, lines);
     this.fold(false);
     clearTimeout(this.until);
     this.until = window.setTimeout(this.rest.bind(this), ArenaPage.lasting);
@@ -151,6 +187,8 @@ export class ArenaPage {
   private rest(): void {
     clearTimeout(this.until);
     this.until = 0;
+    const letter = ArenaTalks.carried(this.person, this.game);
+    if (letter) { this.say(letter.cover, [], { verb: 'Read it again', key: 'R', quiet: true }); return; }
     this.say(this.person.name, [this.life], { quiet: true });
   }
   // On a phone the card is its title alone while the picture is gone about, and open for what is pressed (arenas.css).
@@ -212,8 +250,10 @@ export class ArenaPage {
   private beside(): void { this.told(this.play?.faced); }
   // What is looked at is outlined and said; where nothing is, the arena itself.
   private told(at?: Standing): void {
+    this.rereads &&= this.byKeys && !this.play?.walk.moving;
+    if (this.rereads) { return; }
     const { shown } = this;
-    this.view.point(at);
+    this.view.point(this.play?.folk.ringed(at));
     // The arena's own words stand their while with nothing pointed at.
     if (!at) { if (!this.until) { this.rest(); } return; }
     clearTimeout(this.until);
@@ -231,9 +271,9 @@ export class ArenaPage {
       { verb: play?.beside(at.name) ? use?.verb : undefined });
   }
   private said = '';
-  // verb: what E does there. Whoever is hurt has that said under anything else.
+  // verb: what E does there, or another key. Whoever is hurt has that said under anything else.
   private say(title: string, lines: readonly string[],
-    { verb, quiet = false }: { verb?: string; quiet?: boolean } = {}): void {
+    { verb, key = 'E', quiet = false }: { verb?: string; key?: string; quiet?: boolean } = {}): void {
     const { person } = this, hurt = !quiet && person.left < person.figures.hp;
     const said = [title, ...lines, verb, hurt && this.life].join('\n');
     if (said === this.said) { return; }
@@ -241,8 +281,13 @@ export class ArenaPage {
     this.card.toggleAttribute('data-quiet', quiet);
     const head = document.createElement('h1');
     head.textContent = title;
-    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [ArenaPage.line(verb, 'arena-use')] : [],
+    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [ArenaPage.used(verb, key)] : [],
       ...hurt ? [ArenaPage.line(`${person.name}, ${this.life}`, 'arena-life')] : []);
+  }
+  private static used(verb: string, key: string): HTMLElement {
+    const line = this.line(verb, 'arena-use');
+    line.dataset['key'] = key;
+    return line;
   }
   private static line(text: string, kind = ''): HTMLElement {
     return Object.assign(document.createElement('p'), { textContent: text, className: kind });

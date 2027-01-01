@@ -1,6 +1,6 @@
 import type { Cast, Crowd } from '../../effects/figure-sheet';
 import type { Stood } from '../arena-painter';
-import { Callings } from './callings';
+import { Callings, type Dressed } from './callings';
 import { FigureCrowd, type Sight, type Somebody } from './figure-crowd';
 import { FigureMesh } from './figure-mesh';
 import { Looks, type Look } from './inks';
@@ -18,7 +18,10 @@ export class FigurePlayed implements Crowd {
   private readonly worn = new Map<string, Worn>();
   private crowd?: FigureCrowd;
   private making?: Promise<void>;
-  constructor(private readonly gl: WebGL2RenderingContext) {}
+  // others: whoever else stands there and goes nowhere, each in their own clothes, by the name they are told by
+  // (Body.of).
+  constructor(private readonly gl: WebGL2RenderingContext,
+    private readonly others: Readonly<Record<string, Dressed>> = {}) {}
   // The mesh, then every calling's movements, one to a turn of the page's, and the card's programs last: until then
   // nobody is drawn here.
   async ahead(wait: () => Promise<unknown>, onto: (drawn: () => void) => void): Promise<void> {
@@ -44,11 +47,15 @@ export class FigurePlayed implements Crowd {
   }
   // Everybody there may be: a person of each calling, and a rat.
   private all(): Record<string, Omit<Worn, 'n'>> {
-    const { poses } = this, people = Object.entries(Callings.drawn).map(([calling, { wears }]) => {
+    const { poses, others } = this;
+    const people = Object.entries(Callings.drawn).map(([calling, { wears }]) => {
       const { look, stance } = Callings.dressed(calling, wears);
       return [calling, { look, played: new PersonPlayed(poses, stance) }] as const;
     });
-    return { ...Object.fromEntries(people), rat: { look: FigurePlayed.rat, played: new RatPoses(poses) } };
+    const stand = Object.entries(others).map(([of, { look, stance }]) =>
+      [of, { look, played: new PersonPlayed(poses, stance, ['stand']) }] as const);
+    return { ...Object.fromEntries([...people, ...stand]),
+      rat: { look: FigurePlayed.rat, played: new RatPoses(poses) } };
   }
   private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
     skin: [150, 116, 104], eye: [13, 10, 9] } };

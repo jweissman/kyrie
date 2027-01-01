@@ -43,6 +43,11 @@ export class ArenaPerson {
     if (errand.within) { this.flame = errand; } else if (this.flame?.id === id) { this.flame = undefined; }
     if (wakes) { this.woken.add(wakes); }
   }
+  // A letter out of their hand, and the next into it.
+  letter({ gives, takes }: { gives?: string; takes?: string }): void {
+    if (gives) { this.bag.set(gives, 'given'); }
+    if (takes) { this.bag.set(takes, 'carried'); }
+  }
   // The flame that is in their hand, by where it was taken; and that gone out, with nothing given for it.
   flame?: Errand | undefined;
   out(): void { if (this.flame) { this.bag.delete(this.flame.id); this.flame = undefined; } }

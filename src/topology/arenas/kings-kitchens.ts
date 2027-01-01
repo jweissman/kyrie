@@ -90,7 +90,7 @@ export class KingsKitchens {
     for (const x of [44, 45, 46, 50, 51]) { d.thing('barrel', [x, 24], there); }
     for (const x of [41, 42]) { d.thing('urn', [x, 24], there); }
     d.thing('bench', [42, 22], { ...there, size: [3, 1] }).thing('crate', [54, 22], there).thing('crate', [54, 23], there);
-    d.thing('lantern', [39, 19], there);
+    d.thing('lantern', [39, 19], there).thing('lantern', [54, 19], there);
   }
   // Casks on their trestles, and the cups.
   private static buttery(d: ArenaDraft): void {

@@ -40,6 +40,17 @@ export interface Errand { id: string; does: 'takes' | 'gives'; thing: string; at
 // A hole in a wall, by its name, and where its mouth is: what is said of it open, and stopped by something loose that
 // stands before it, and then of that (src/world/holes.ts).
 export interface Hole { thing: string; at: Point; title: string; says: string; stopped: string; by: string }
+// Somebody who stands there (src/world/messenger.ts): where, and which way they face at their work; what they wear, by
+// a name; what is seen of them, and what they say; the same once they have had their letter; and how the hall is come
+// to from there, and whoever there is a shorter way to than by it.
+export interface Person { id: string; name: string; room: string; at: Point; facing: number; wears: string;
+  about: string; says: string; after?: string; out?: string; near?: Readonly<Record<string, string>> }
+// A letter, whose hand it is had from and whose it is given into: what is on its cover, the way to whoever it is for
+// from the hall, and what they say on reading it. And all that the king's messenger carries, where that begins and
+// ends, and what anybody says before the first is had (first).
+export interface Letter { id: string; from: string; to: string; cover: string; way: string; answer: readonly string[] }
+export interface Messenger { begins: { place: string; before: string }; first: string; letters: readonly Letter[];
+  ends: { place: string; way: string; title: string; says: string } }
 // A gate as it stands open, laid over its picture for whoever has what opens it (key); or what has been lit, once that
 // has been given there (fire), with the light it throws.
 export interface Open { key: string; piece: Single; fire?: Fire }
@@ -72,10 +83,12 @@ export interface Arena {
   overhead?: readonly Overhead[]; below?: Below; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;
-  errands?: readonly Errand[]; holes?: readonly Hole[]; opened?: readonly Open[]; roosts?: readonly Roost[];
+  errands?: readonly Errand[]; holes?: readonly Hole[]; people?: readonly Person[];
+  opened?: readonly Open[]; roosts?: readonly Roost[];
   // It is not among those offered by name until it has been come to.
   later?: true;
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
-  start: { at: Point }; wide: number; tall: number; fine: number; step: number[];
+  // facing: as a way's, and south if it is not said.
+  start: { at: Point; facing?: number }; wide: number; tall: number; fine: number; step: number[];
 }

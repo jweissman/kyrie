@@ -104,7 +104,8 @@ export class ArenaPlain implements ArenaPainter {
     const before = this.before(at, [wide + 0.3, tall, wide + 0.4, 0.5]);
     on.save();
     for (const p of before) { marks.off(p, points); }
-    if (ring) { ArenaFigure.shadow(on, put, unit); }
+    // A rat has its own in its picture.
+    if (one.body?.of !== 'rat') { ArenaFigure.shadow(on, put, unit); }
     if (ring) { marks.ring(at, points, { part: ring.part }); }
     this.hand.onto(on, one);
     on.restore();

@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import type { Bird } from './arena-birds';
+import { ArenaDress } from './arena-dress';
 import { ArenaFigure } from './arena-figure';
 import { ArenaFlames } from './arena-flames';
 import type { ArenaLens } from './arena-lens';
@@ -35,6 +36,14 @@ export class ArenaStanding {
     const out: Stood[] = [{ id: 'walker', at, put: this.put(at, points), unit, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
       draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
         gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light } }];
+    for (const f of play.folk.all) {
+      const { person: { id, at: stands, wears } } = f;
+      if (!this.sees(stands, size)) { continue; }
+      const how = { facing: play.facingOf(f), gone: 0, pace: 0 };
+      out.push({ id: `person-${id}`, at: stands, put: this.put(stands, points), unit, tall: ArenaFigure.tall,
+        wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, { ...how, look: ArenaDress.flat(wears) }),
+        body: { of: wears, ...how } });
+    }
     for (const r of play.rats.about) {
       const { at: now, gone } = play.ratAt(r), how = { facing: r.facing, gone, dead: r.doing === 'fallen' };
       if (!this.sees(now, size)) { continue; }

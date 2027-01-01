@@ -5,6 +5,7 @@ import { ArenaBlows, type Figures } from './arena-blows';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
 import { ArenaFlames } from './arena-flames';
+import { ArenaFolk, type Folk } from './arena-folk';
 import { ArenaGround } from './arena-ground';
 import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
@@ -23,6 +24,7 @@ export class ArenaPlay {
   readonly rats: ArenaRats;
   readonly loose: ArenaLoose;
   readonly birds: ArenaBirds;
+  readonly folk: ArenaFolk;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
   // A way that they have gone on to, and are not yet through.
@@ -45,7 +47,8 @@ export class ArenaPlay {
   private static readonly held = 3;
   constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
     const { rules: { rat } } = person;
-    this.ground = new ArenaGround(arena);
+    this.ground = new ArenaGround(arena, ArenaFolk.rounds(arena));
+    this.folk = new ArenaFolk(arena);
     this.ways = new ArenaLeads(arena, person.had.bind(person));
     this.been = new ArenaBeen(arena, person.been(arena.kind));
     this.flames = new ArenaFlames(arena, person);
@@ -60,7 +63,7 @@ export class ArenaPlay {
   enters(way?: string): void {
     const by = this.arena.spawns?.find(w => w.id === way);
     this.walk.set(by?.at ?? this.arena.start.at);
-    this.walk.facing = by ? by.facing * Math.PI / 2 : Math.PI / 2;
+    this.walk.facing = by ? by.facing * Math.PI / 2 : (this.arena.start.facing ?? 1) * Math.PI / 2;
     [this.wakes, this.leads, this.swing, this.lain, this.stood] = [undefined, undefined, 0, 0, 0];
     this.ways.from(way);
   }
@@ -68,7 +71,8 @@ export class ArenaPlay {
   get left(): number { return this.person.left; }
   // Whether anything there moves, or may at any time.
   get moving(): boolean {
-    return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir;
+    return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir
+      || this.folk.turning;
   }
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
@@ -98,6 +102,7 @@ export class ArenaPlay {
     if (this.lain) { this.lies(); } else { walk.tick(); }
     this.been.at(walk.at);
     this.flames.at(walk.at);
+    this.folk.tick(walk.at);
     this.loose.shoved(walk.at, walk.heads);
     this.stood = walk.pace > 0.05 ? 0 : this.stood + 1;
     if (!this.lain) { this.leads ??= this.ways.at(walk.at, this.stood > 2); }
@@ -148,6 +153,7 @@ export class ArenaPlay {
   thingAt({ at, was, before, turn }: Thing): { at: Point; turn: number } {
     return { at: this.partly(was, at), turn: before + (turn - before) * this.part };
   }
+  facingOf({ was, facing }: Folk): number { return was + (facing - was) * this.part; }
   birdAt({ at, was, up, rose }: Bird): { at: Point; up: number } {
     return { at: this.partly(was, at), up: rose + (up - rose) * this.part };
   }
@@ -170,14 +176,17 @@ export class ArenaPlay {
   private pointable(): readonly Standing[] {
     const { pointed = [], loose = [] } = this.arena, was = new Set(loose.map(l => l.name));
     const now = new Map(this.loose.all.map(t => [t.name, t]));
-    return pointed.flatMap(p => {
+    return [...this.folk.pointed, ...pointed.flatMap(p => {
       const t = now.get(p.name);
       return t ? [ArenaThings.outline(t, p)] : was.has(p.name) ? [] : [p];
-    });
+    })];
   }
   thing(name: string): Thing | undefined { return this.loose.all.find(t => t.name === name); }
-  // What is hard by them and before them.
-  get faced(): Standing | undefined { return ArenaPicked.by(this.pointed, this.walk.at, this.walk.facing); }
+  // What is hard by them and before them: somebody, sooner than anything that stands about.
+  get faced(): Standing | undefined {
+    const { walk: { at, facing } } = this;
+    return ArenaPicked.by(this.folk.pointed, at, facing) ?? ArenaPicked.by(this.pointed, at, facing);
+  }
   // Whether they stand by a thing, whichever way they face.
   beside(name: string): boolean { return ArenaPicked.close(this.pointed.find(p => p.name === name), this.walk.at); }
 }

@@ -20,12 +20,15 @@ export class PersonPlayed implements Played {
   private static readonly blow = ArenaBlows.long / ArenaWalk.ticks;
   // The same with a light in the left hand, whatever else is on that arm.
   private readonly lit: Stance;
-  constructor(private readonly poses: Poses, private readonly stance: Stance) {
+  // moves: what is reckoned before it is wanted: all that there is, but of one who only stands.
+  constructor(private readonly poses: Poses, private readonly stance: Stance,
+    private readonly moves?: readonly Move[]) {
     this.lit = stance.replace(/\w+$/, 'light') as Stance;
   }
   async ready(wait: () => Promise<unknown>): Promise<void> {
-    const { poses, stance } = this;
-    for (const move of Moves.all) { await wait(); poses.at(move, 0, stance); }
+    const { poses, stance, moves } = this;
+    for (const move of moves ?? Moves.all) { await wait(); poses.at(move, 0, stance); }
+    if (moves) { return; }
     for (const deed of ['strike', 'fall'] as const) { await wait(); poses.once(deed, 0, stance); }
   }
   // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so

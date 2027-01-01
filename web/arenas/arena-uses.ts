@@ -1,25 +1,31 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaPerson } from './arena-person';
-import type { Arena, Crystal, Errand, Held, Standing, Way, WayTo } from './arena-types';
+import { ArenaTalks } from './arena-talks';
+import type { Arena, Crystal, Errand, Held, Messenger, Standing, Way, WayTo } from './arena-types';
 
 // What comes of an act, which the page names and hands out and never does itself (DR-691, DR-693): a way gone through;
 // and somebody waking who had fallen. thing: what was pressed, by its name. to: where that leads.
 export type Act = { does: 'through'; thing: string; to: WayTo } | { does: 'wakes'; to: WayTo }
   | { does: 'become'; thing: string; of: string } | { does: 'read'; thing: string; held: Held }
-  | { does: 'errand'; errand: Errand };
+  | { does: 'errand'; errand: Errand }
+  // A letter given into somebody's hand, and the next had from it, or either alone; and what is said then (held).
+  | { does: 'letter'; thing: string; gives?: string; takes?: string; held: Held };
 // What can be done with a thing by whoever stands at it: the word for it, what is said of it before, and the act it is.
 // Without an act it can only be looked at.
 export interface Use { title?: string; verb?: string; lines: readonly string[]; act?: Act }
 
 // Who asks, and what arenas there are to go to.
 // stops: what stands hard against a place, by its name.
-interface Asking { arenas: readonly Arena[]; person: ArenaPerson; stops?(at: Point): string | undefined }
+// game: of the king's messenger, what there is to carry.
+interface Asking { arenas: readonly Arena[]; person: ArenaPerson; game?: Messenger | undefined;
+  stops?(at: Point): string | undefined }
 
 // What is to be done with what stands in an arena, read from the arena's own record.
 export class ArenaUses {
-  static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [], holes = [] }: Arena,
+  static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [], holes = [], people = [] }: Arena,
     asking: Asking): Use | undefined {
-    const { arenas, person } = asking;
+    const { arenas, person } = asking, who = at.kind === 'person' && people.find(p => at.name === `person/${p.id}`);
+    if (who) { return ArenaTalks.of(who, person, asking.game); }
     for (const { thing, at: mouth, title, says, stopped, by } of holes) {
       const before = asking.stops?.(mouth);
       if (thing === at.name) { return { title, lines: [before ? stopped : says] }; }

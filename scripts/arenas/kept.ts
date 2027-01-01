@@ -7,6 +7,7 @@ import { ArenaTiles } from './arena-tiles';
 import { DoveDrawn } from './dove-drawn';
 import { FlameDrawn } from './flame-drawn';
 import { LetterDrawn } from './letter-drawn';
+import { Messenger } from '../../src/world/messenger';
 import { Pictures } from './pictures';
 import { SeenBelow, type Flat } from './seen-below';
 import { ArenaTellings } from './arena-told';
@@ -57,7 +58,7 @@ export class ArenasKept {
       sheets.push(JSON.stringify({ ...told, ...kinds, ...goes && { below } }));
     }
     await Bun.write(join(made, 'arenas.js'), `self.kyrieArenas=[${sheets.join(',')}];\nself.kyrieRules=${
-      JSON.stringify(await ArenaRules.all())};`);
+      JSON.stringify(await ArenaRules.all())};\nself.kyrieMessenger=${JSON.stringify(Messenger.told)};`);
   }
   // Drawn apart and moved to its place whole, so that a build cut short leaves no half of one; those of older digests
   // go.
