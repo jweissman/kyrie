@@ -500,6 +500,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A row that opens a list shows that list** (OR-14236), and a list turned to shows something of its own first (OR-9020). A strong-box whose stamps could
   not be found on its page had stopped a blind play.
 - **A blind player whose life ends begins another as anybody does**, by the ending's own rows; until now their tool had shown them two shut doors.
+- **An aim that counts says its count** (OR-8040): "Earn your living · 3 of 20", on the resting scene, by the party and in the Notes.
+- **The gatehouse has its portcullis** (OR-14183), drawn up in the outer arch under the winch room; and a walk of flags round its court.
+- The cartographer has a page of its own with an example that a spec runs, and no file of the runtime reads a disk (OR-14097).
 
 ## Next to land
 
