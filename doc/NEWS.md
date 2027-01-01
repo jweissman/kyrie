@@ -582,6 +582,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - The hall is smoother late in a run: at the sixteenth level the middle of the page's work in a frame is about half of what it was. Its rats
   bound, draw back to bite and are flung by a blow. Two places of Dun Rierdan are drawn and can be walked, the Salt Quay and a
   court of the king's house, and the city has a plan (doc/design/2027-01-01-the-form-of-the-city.md).
+- Burning Hands is two jets, held and swept, and a magic missile strikes hard and small, with no fog. Under the hall's tree whoever plays is found at once.
+  The engine side of walking about in a life stands, with a herring-wife to speak with on the Salt Quay; it is not drawn yet.
 
 ## Next to land
 
