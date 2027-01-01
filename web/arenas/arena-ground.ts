@@ -17,6 +17,8 @@ export class ArenaGround {
   private readonly step: Uint8Array;
   private readonly reach: Reach;
   private readonly across: number;
+  // What else stands on the floor for now: where it puts a body that would be at a place (ArenaLoose).
+  else?: (at: [number, number], wide: number) => [number, number];
   constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine' | 'step'>) {
     const by = fine / ArenaGround.coarse, coarse = new Uint8Array(wide * tall * ArenaGround.coarse ** 2);
     [this.wide, this.tall, this.fine] = [wide * fine, tall * fine, fine];
@@ -36,8 +38,14 @@ export class ArenaGround {
   }
   // Where a body stands that would be at a place: put out of whatever stops it, by the shortest way, so that it goes
   // along a wall and round a pillar and never sticks to either.
-  stood([x, y]: Point): [number, number] {
-    const { fine } = this, round = ArenaGround.round * fine;
+  // wide: how wide the body is, from its middle.
+  stood(at: Point, wide = ArenaGround.round): [number, number] {
+    const out = this.off(at, wide);
+    return this.else ? this.off(this.else(out, wide), wide) : out;
+  }
+  // By the floor's own walls alone.
+  off([x, y]: Point, wide: number): [number, number] {
+    const { fine } = this, round = wide * fine;
     let at: [number, number] = [x * fine, y * fine];
     for (let i = 0; i < 4; i++) {
       const next = this.put(at, round);
@@ -71,6 +79,50 @@ export class ArenaGround {
       }
     }
     return undefined;
+  }
+  // Whether something small could go straight from one place to another.
+  clear([x, y]: Point, [tx, ty]: Point): boolean {
+    const many = Math.ceil(Math.hypot(tx - x, ty - y) * 4);
+    for (let i = 1; i < many; i++) {
+      const part = i / many;
+      if (this.stops(Math.floor((x + (tx - x) * part) * this.fine), Math.floor((y + (ty - y) * part) * this.fine))) {
+        return false;
+      }
+    }
+    return true;
+  }
+  // Places at the foot of whatever stops a body, one to a square, that can be come to from a place.
+  walls(from: Point): Point[] {
+    const far = this.reach.from(this.near(from) ?? from), out: Point[] = [], { coarse } = ArenaGround;
+    for (let y = 0; y < this.tall / this.fine; y++) {
+      for (let x = 0; x < this.across / coarse; x++) {
+        for (let n = 0; n < coarse * coarse; n++) {
+          const at: Point = [x + (n % coarse + 0.5) / coarse, y + (Math.floor(n / coarse) + 0.5) / coarse];
+          if (!this.footed(at) || !this.comes(at, far)) { continue; }
+          out.push(at);
+          break;
+        }
+      }
+    }
+    return out;
+  }
+  // Whether a place is open, with something that stops a body hard by it.
+  private footed([x, y]: Point): boolean {
+    const [i, j] = [Math.floor(x * this.fine), Math.floor(y * this.fine)], by = Math.ceil(this.fine / 4);
+    return !this.stops(i, j) && (this.stops(i - by, j) || this.stops(i + by, j) || this.stops(i, j - by)
+      || this.stops(i, j + by));
+  }
+  // Whether a wall goes along the head of a place, its face to be seen, so wide that there could be a hole in it.
+  faced([x, y]: Point): boolean {
+    return [-0.9, 0, 0.9].every(dx => [0.7, 1.5].every(up =>
+      this.stops(Math.floor((x + dx) * this.fine), Math.floor((y - up) * this.fine))));
+  }
+  // Whether somebody can come within half a square or so of a place, by how far each point is from where they start.
+  private comes([x, y]: Point, far: ArrayLike<number>): boolean {
+    for (const [dx, dy] of [[0, 0], [0.6, 0], [-0.6, 0], [0, 0.6], [0, -0.6]] as const) {
+      if ((far[this.point([x + dx, y + dy])] ?? -1) >= 0) { return true; }
+    }
+    return false;
   }
   private point([x, y]: Point): number { return this.reach.point([x, y]); }
   private middle(s: number): [number, number] {

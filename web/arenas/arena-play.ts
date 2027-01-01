@@ -1,0 +1,146 @@
+import type { Point } from 'kyr-cartographer';
+import { ArenaBlows, type Figures } from './arena-blows';
+import { ArenaDraws } from './arena-draws';
+import type { Bearing } from './arena-figure';
+import { ArenaGround } from './arena-ground';
+import { ArenaLoose } from './arena-loose';
+import { ArenaPicked } from './arena-picked';
+import { ArenaRats, type Rat } from './arena-rats';
+import { ArenaThings, type Thing } from './arena-things';
+import type { Arena, Standing, WayTo } from './arena-types';
+import { ArenaWalk } from './arena-walk';
+
+// The figures of whoever walks there, and of what they meet, by name (data/sources/srd35, by scripts/arenas/kept.ts).
+export type Rules = Readonly<Record<string, Figures>>;
+
+// What goes on in an arena, with nothing drawn (OR-14145): somebody who walks, strikes, is hurt and falls, the rats
+// there, and all that is loose, on ticks of one length and by draws from a key, so that the same presses make the same
+// end.
+export class ArenaPlay {
+  static readonly walker: Figures = { hp: 4, ac: 10, hit: 0, die: 6, plus: 0 };
+  readonly walk: ArenaWalk;
+  readonly rats: ArenaRats;
+  readonly loose: ArenaLoose;
+  readonly figures: Figures;
+  left: number;
+  // Where they wake, once they have fallen and lain, if that is elsewhere.
+  wakes?: WayTo;
+  // How many rats they have killed.
+  killed = 0;
+  private readonly ground: ArenaGround;
+  private readonly draws: ArenaDraws;
+  private spare = 0;
+  private stood = 0;
+  private ticks = 0;
+  // How many ticks into a swing they are, and how many they have lain.
+  private swing = 0;
+  private lain = 0;
+  // How many ticks all of it stands still yet, a blow having met something: two of them, by which it is felt.
+  private holds = 0;
+  private static readonly held = 3;
+  constructor(readonly arena: Arena, rules: Rules = {}) {
+    this.ground = new ArenaGround(arena);
+    this.draws = new ArenaDraws(`${arena.kind} ${arena.key}`);
+    this.figures = rules.commoner ?? ArenaPlay.walker;
+    this.left = this.figures.hp;
+    this.rats = new ArenaRats(this.ground, this.draws, rules.rat ?? ArenaPlay.walker,
+      { many: rules.rat ? arena.rats ?? 0 : 0, from: arena.start.at });
+    this.loose = new ArenaLoose(arena, this.ground, this.draws);
+    this.walk = new ArenaWalk(this.ground, arena.start.at);
+  }
+  // Come in by a way of it, facing in; or where one comes in first.
+  enters(way?: string): void {
+    const by = this.arena.spawns?.find(w => w.id === way);
+    this.walk.set(by?.at ?? this.arena.start.at);
+    this.walk.facing = by ? by.facing * Math.PI / 2 : Math.PI / 2;
+    [this.wakes, this.swing, this.lain, this.stood] = [undefined, 0, 0, 0];
+  }
+  // Whether anything there moves, or may at any time.
+  get moving(): boolean { return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0; }
+  // Whether whoever walks there does anything.
+  get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
+  get down(): boolean { return this.lain > 0; }
+  head(to: Point): void { this.walk.head(this.down ? [0, 0] : to); }
+  to(place: Point): Point | undefined { return this.down ? undefined : this.walk.to(place); }
+  // Turned to face a place.
+  turns([x, y]: Point): void { if (!this.down) { this.walk.facing = Math.atan2(y - this.walk.at[1], x - this.walk.at[0]); } }
+  // A blow before them, begun now: not a second before the first is done, and none by somebody lying down.
+  strike(): void { if (!this.swing && !this.down) { this.swing = 1; } }
+  on(ms: number): void {
+    this.spare += ms;
+    for (const each = 1000 / ArenaWalk.ticks; this.spare >= each; this.spare -= each) { this.tick(); }
+  }
+  tick(): void {
+    const { walk } = this;
+    if (this.holds && --this.holds) { return; }
+    this.ticks++;
+    if (this.lain) { this.lies(); } else { walk.tick(); }
+    this.loose.shoved(walk.at, walk.heads);
+    this.stood = walk.pace > 0.05 ? 0 : this.stood + 1;
+    if (this.swing) { this.swung(); }
+    this.loose.on(this.flown.bind(this));
+    const harm = this.rats.on({ at: walk.at, runs: walk.pace > 0.4, stood: this.stood, figures: this.figures });
+    if (harm && !this.lain) { this.hurt(harm); }
+  }
+  private swung(): void {
+    if (this.swing === ArenaBlows.lands) {
+      const { at, facing } = this.walk;
+      const { met, dead } = this.rats.struck(at, facing, this.figures);
+      this.killed += dead;
+      if (this.loose.struck(at, facing, this.figures) || met) { this.holds = ArenaPlay.held; }
+      this.stood = 0;
+    }
+    this.swing = this.swing === ArenaBlows.long ? 0 : this.swing + 1;
+  }
+  // What flies into a rat hurts it by its weight and its pace.
+  private flown(t: Thing, pace: number): void {
+    if (t.up > 0.4 || pace * t.weight < 2) { return; }
+    this.killed += this.rats.flown(t.at, t.round, this.draws.die(6, 'flown', t.name, this.ticks));
+  }
+  private hurt(harm: number): void {
+    this.left = Math.max(0, this.left - harm);
+    if (!this.left) { [this.lain, this.swing] = [1, 0]; this.walk.head([0, 0]); this.walk.stop(); }
+  }
+  // They lie a while, and wake where the arena says, as whole as they were. Nothing is lost by it.
+  private static readonly lying = 55;
+  private lies(): void {
+    if (this.lain++ < ArenaPlay.lying) { return; }
+    this.left = this.figures.hp;
+    if (this.arena.wakes) { this.wakes = this.arena.wakes; } else { this.enters(); }
+  }
+  // How they are drawn, so much of the way from the last tick but one to the last: where they go, and how far into a
+  // blow.
+  private get part(): number { return this.holds ? 1 : this.spare * ArenaWalk.ticks / 1000; }
+  get bearing(): Bearing & { at: Point } {
+    const drawn = this.walk.between(this.part), swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;
+    return { ...drawn, facing: this.walk.facing, swing, lies: Math.min(1, this.lain / 8), look: { holds: 'cudgel' } };
+  }
+  ratAt({ at, was, before, gone }: Rat): { at: Point; gone: number } {
+    return { at: this.partly(was, at), gone: before + (gone - before) * this.part };
+  }
+  thingAt({ at, was, before, turn }: Thing): { at: Point; turn: number } {
+    return { at: this.partly(was, at), turn: before + (turn - before) * this.part };
+  }
+  private partly(was: Point, at: Point): Point {
+    return [was[0] + (at[0] - was[0]) * this.part, was[1] + (at[1] - was[1]) * this.part];
+  }
+  // Whether a rat is about at a place, near enough to be struck.
+  ratBy(at: Point): boolean {
+    return this.rats.about.some(({ at: r, doing }) => doing !== 'fallen' && ArenaRats.far(r, at) < 0.7
+      && ArenaRats.far(r, this.walk.at) < ArenaBlows.reach + 0.4);
+  }
+  // All that can be pointed at, as it is now: what is loose where it lies, and nothing of what is broken.
+  get pointed(): readonly Standing[] {
+    const { pointed = [], loose = [] } = this.arena, was = new Set(loose.map(l => l.name));
+    const now = new Map(this.loose.all.map(t => [t.name, t]));
+    return pointed.flatMap(p => {
+      const t = now.get(p.name);
+      return t ? [ArenaThings.outline(t, p)] : was.has(p.name) ? [] : [p];
+    });
+  }
+  thing(name: string): Thing | undefined { return this.loose.all.find(t => t.name === name); }
+  // What is hard by them and before them.
+  get faced(): Standing | undefined { return ArenaPicked.by(this.pointed, this.walk.at, this.walk.facing); }
+  // Whether they stand by a thing, whichever way they face.
+  beside(name: string): boolean { return ArenaPicked.close(this.pointed.find(p => p.name === name), this.walk.at); }
+}

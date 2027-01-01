@@ -8,7 +8,7 @@ export class ArenaWalk {
   // Ticks to a second; squares walked in one; and how much of the way to its new pace a body gets in a tick,
   // which is most of it in a tenth of a second.
   static readonly ticks = 30;
-  static pace = 6.75;
+  static readonly full = 6.75;
   private static readonly gather = 0.7;
   at: [number, number];
   facing = Math.PI / 2;
@@ -20,7 +20,6 @@ export class ArenaWalk {
   private going: [number, number] = [0, 0];
   private heading: Point = [0, 0];
   private way: Point[] = [];
-  private spare = 0;
   // The side by which they last went round something, 1 to the right of their way and -1 to the left.
   private side = 1;
   constructor(private readonly ground: ArenaGround, start: Point) { this.at = ground.stood(start); this.was = this.at; }
@@ -34,7 +33,7 @@ export class ArenaWalk {
       || this.was[0] !== this.at[0] || this.was[1] !== this.at[1];
   }
   tick(): void {
-    const [x, y] = this.wanted(), { gather } = ArenaWalk, each = ArenaWalk.pace / ArenaWalk.ticks;
+    const [x, y] = this.wanted(), { gather } = ArenaWalk, each = ArenaWalk.full / ArenaWalk.ticks;
     [this.was, this.before, this.paced] = [this.at, this.gone, Math.hypot(...this.going)];
     this.going = [this.going[0] + (x - this.going[0]) * gather, this.going[1] + (y - this.going[1]) * gather];
     if (!x && !y && Math.hypot(...this.going) < 0.05) { this.going = [0, 0]; return; }
@@ -58,7 +57,7 @@ export class ArenaWalk {
   }
   // Which way, and how much of their pace: by the keys, or to the next corner of the way, slower at the end of it.
   private wanted(): Point {
-    const long = Math.hypot(...this.heading as [number, number]), each = ArenaWalk.pace / ArenaWalk.ticks;
+    const long = Math.hypot(...this.heading as [number, number]), each = ArenaWalk.full / ArenaWalk.ticks;
     if (long) { return [this.heading[0] / long, this.heading[1] / long]; }
     while (this.way.length) {
       const [next] = this.way, dx = next![0] - this.at[0], dy = next![1] - this.at[1], far = Math.hypot(dx, dy);
@@ -69,15 +68,21 @@ export class ArenaWalk {
     }
     return [0, 0];
   }
-  // So many milliseconds on.
-  on(ms: number): void {
-    this.spare += ms;
-    for (const each = 1000 / ArenaWalk.ticks; this.spare >= each; this.spare -= each) { this.tick(); }
-  }
-  // Where they are drawn, between two ticks; how far they have gone; and how much of their pace they are at.
-  get drawn(): { at: [number, number]; gone: number; pace: number } {
-    const part = this.spare * ArenaWalk.ticks / 1000, [[x, y], [bx, by]] = [this.at, this.was];
+  // Where they are drawn, so much of the way from the last tick but one to the last; how far they have gone; and how
+  // much of their pace they are at.
+  between(part: number): { at: [number, number]; gone: number; pace: number } {
+    const [[x, y], [bx, by]] = [this.at, this.was];
     return { at: [bx + (x - bx) * part, by + (y - by) * part], gone: this.before + (this.gone - this.before) * part,
-      pace: Math.min(1, this.paced + (Math.hypot(...this.going) - this.paced) * part) };
+      pace: Math.min(1, this.paced + (this.pace - this.paced) * part) };
   }
+  // How much of their full pace they are at.
+  get pace(): number { return Math.hypot(...this.going); }
+  // Which way they press on, and how hard, whatever stops them.
+  get heads(): Point {
+    const each = ArenaWalk.full / ArenaWalk.ticks;
+    return [this.going[0] * each, this.going[1] * each];
+  }
+  // Stopped where they are; and set down at another place.
+  stop(): void { [this.going, this.way] = [[0, 0], []]; }
+  set(at: Point): void { this.stop(); this.at = this.ground.stood(at); this.was = this.at; }
 }

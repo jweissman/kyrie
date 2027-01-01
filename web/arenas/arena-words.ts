@@ -19,4 +19,6 @@ export class ArenaWords {
     const words = this.plain(kind);
     return words.charAt(0).toUpperCase() + words.slice(1);
   }
+  // How whole somebody or something is.
+  static left(left: number, of: number): string { return left ? `${left} of ${of} hit points` : 'Fallen'; }
 }
