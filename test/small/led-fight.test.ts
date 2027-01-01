@@ -90,6 +90,12 @@ describe('the fights the page leads into', () => {
       'What is left of the workings lies past more than the company can take as it stands: more hands, or more seasoning, '
         + 'first. Look for either at Holm.']);
   }, 60000);
+  // Shut under the mill, Aud was told of a hand at the edge of the woods, and the one act there was had no row.
+  it('are led at a risk where the company is shut in, whoever outside would go along', async () => {
+    const { t } = await at(adit('bear. Numbers 3', hob).replace('between mouth and adit.', 'between mouth and adit one way.'));
+    expect([gold(t), t.glance.acts.map(a => a.label), t.glance.continuance?.said])
+      .toEqual([[], ['To the low hall'], 'Your aim\'s way on is to the low hall, at a risk.']);
+  }, 60000);
   // "Your aim's way on is to to the last hall — risk the pressure plate — you go first, at a risk."
   it('are led at a risk in a sentence, whether the row is a way or a deed', () => {
     expect([Guarded.risky('To the last hall — risk the plate', false), Guarded.risky('Break the wall down', false)])

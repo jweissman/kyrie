@@ -350,8 +350,12 @@ export class AimMeanwhile {
   }
   // Whether anything is led in the aim's place, or to be done here (instead), over what stands (told): never the step
   // it is in place of, nor another act upon the same way (calling out what is in there).
-  static elsewhere(instead: Said, told: Said, step: Candidate): boolean {
-    return instead.continuance.kind === 'gilded' || instead.continuance.said !== told.continuance.said
+  // Nor is somebody named who would go along, and no row led toward them, anything in its place (whoever): shut under the
+  // mill with Kell on the ladder, Aud was told of Richenda at the edge of the woods, and of nothing she could do.
+  static elsewhere(aim: AimCase, { instead, told, step }: { instead: Said; told: Said; step: Candidate }): boolean {
+    const { said = '' } = told.continuance;
+    return instead.continuance.kind === 'gilded'
+      || ![said, this.whoever(aim, said)].includes(instead.continuance.said ?? '')
       || instead.acts.some(a => a.choice !== step.choice && (!step.exit || a.exit !== step.exit)
         && (a.why === 'spoils' || this.goes(a)));
   }
