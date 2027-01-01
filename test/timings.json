@@ -3273,6 +3273,7 @@
     "test/hall-things.test.ts": 1700,
     "test/beasts.test.ts": 1900,
     "test/city-ward.test.ts": 1700,
-    "test/places.test.ts": 2900
+    "test/places.test.ts": 2900,
+    "test/dive-run.test.ts": 5260
   }
 }
