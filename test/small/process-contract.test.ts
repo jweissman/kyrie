@@ -12,7 +12,7 @@ const facts: Record<keyof ProcessView, true> = { id: true, kind: true, phase: tr
   repeats: true, placed: true, standing: true, parts: true, installation: true, takes: true };
 const waits: Record<keyof ProcessWaits, true> = { calls: true, left: true, facts: true, searched: true, learned: true,
   reached: true, barred: true, teachers: true, coin: true, short: true, due: true, opens: true, comes: true,
-  lapses: true, through: true, supply: true, fetched: true, chain: true };
+  lapses: true, through: true, supply: true, fetched: true, chain: true, every: true };
 const called = (p: ProcessView) => p.waitsOn.calls.map(c => `${c.name}(${c.args.join(', ')})`);
 const offered = (t: Tiny, p: ProcessView) => t.campaign.offered().filter(a => p.advancedBy(a))
   .map(a => a.schema ?? a.id);
