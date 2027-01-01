@@ -19,9 +19,7 @@ export class ArenaLens {
   sharpest = Infinity;
   // How long, in milliseconds, it takes to go most of the way: when asked nearer or further, when let go, and to
   // somebody who walks.
-  static readonly slow = { zoom: 80, coast: 160, follow: 150 };
-  // How far from the middle whoever is followed may go before the view goes after them, as a part of its shorter side.
-  private static readonly slack = 0.08;
+  static readonly slow = { zoom: 80, coast: 160, follow: 70 };
   // How much of a hand's going past an edge is given.
   private static readonly give = 0.35;
   // How many points of the screen there are to one of the page's; and whether all is at rest, when the floor's corner
@@ -168,6 +166,7 @@ export class ArenaLens {
   step(ms: number): boolean {
     const { aim } = this;
     if (this.follow && !this.way?.walks) { this.way = undefined; return this.after(this.follow, ms); }
+    this.had = undefined;
     if (this.way) {
       if (this.follow) { this.way.to.at = this.kept(this.follow, this.way.to.scale); }
       return this.glided(ms);
@@ -184,24 +183,30 @@ export class ArenaLens {
     this.at = [to[0] + left[0] * (1 - part), to[1] + left[1] * (1 - part)];
     return true;
   }
-  // The next frame while somebody is followed: sized about them, and gone after once they are past the slack; never so
-  // held to the picture that they would leave the view.
+  // The next frame while somebody is followed: sized about them, and with them step for step, as in the hall's run.
+  // What the view was off them by when it began to follow is made good by itself, and is never waited for (the owner, 1
+  // January: "feels very soupy"; they went 91 points before it stirred, and it was a seventh of a second behind them).
   private after(who: Point, ms: number): boolean {
-    const { aim } = this, was = [this.scale, ...this.at];
-    const off = [(who[0] - this.at[0]) * this.scale, (who[1] - this.at[1]) * this.scale] as const;
+    const { aim } = this, was = [this.scale, ...this.at], from = this.about(this.had ?? who);
+    const off = this.at.map((a, i) => (a - from[i]!) * (1 - this.eased(ms, ArenaLens.slow.follow)));
     if (aim) {
       this.scale *= (aim.scale / this.scale) ** this.eased(ms, aim.slow);
       if (Math.abs(Math.log(aim.scale / this.scale)) < 5e-4) { this.scale = aim.scale; this.aim = undefined; }
     }
-    const far = Math.hypot(...off), past = far - Math.min(this.size[0], this.size[1]) * ArenaLens.slack;
-    const part = past > 0 ? 1 - past / far * this.eased(ms, ArenaLens.slow.follow) : 1;
+    const to = this.about(who);
+    this.had = [...who];
+    this.at = to.map((a, i) => a + (Math.abs(off[i]!) * this.scale < 0.1 ? 0 : off[i]!)) as Both;
+    return !!this.aim || [this.scale, ...this.at].some((n, i) => Math.abs(n - was[i]!) > 1e-4);
+  }
+  // Where whoever is followed was in the last frame, while they are.
+  private had?: Point | undefined;
+  // Over somebody, and within the picture; but never so held to it that they would leave the view.
+  private about(who: Point): Both {
     const room = Math.min(80, this.scale * 1.5);
-    const at = this.kept([who[0] - off[0] * part / this.scale, who[1] - off[1] * part / this.scale], this.scale);
-    this.at = at.map((a, i) => {
+    return this.kept(who, this.scale).map((a, i) => {
       const most = Math.max(0, this.size[i]! / 2 - room) / this.scale;
       return Math.max(who[i]! - most, Math.min(who[i]! + most, a));
     }) as Both;
-    return !!this.aim || [this.scale, ...this.at].some((n, i) => Math.abs(n - was[i]!) > 1e-4);
   }
   // How much of the way it goes in so many milliseconds: all of it for one who asks for less motion.
   private eased(ms: number, slow: number): number { return this.still ? 1 : 1 - Math.exp(-ms / slow); }
