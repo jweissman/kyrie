@@ -5974,7 +5974,8 @@ taken back:
   - the mathematician: the moon's floor walked backward, from the full moon round to the full;
   - the shadow-walker: from the door to the throne, and never once in the light of a fire;
   - the dancer: the star's eight points trodden, no step like the last, without standing still;
-  - the seer: to stand at the pool till the water is quite still, and then not to move when what is in it does;
+  - the mystic (the books' psion): to stand still, in the moon's pool or at its rim. The water settles, and the stars in it come out one by
+    one; a step puts them out. Their stone on the star is there from the first, and dark, and this is what wakes it;
   - the keeper of the grove: to be under the tree when a leaf falls, and let it light on them;
   - the keeper of the flame: every brazier tended in one visit, the coldest first.
 - **The mathematician's is made first,** for it needs only the floor and the feet.

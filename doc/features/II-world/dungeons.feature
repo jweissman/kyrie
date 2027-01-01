@@ -1711,6 +1711,7 @@ Feature: Dungeons and sites
       values: what is trodden, in which order, what answers. A lit phase is a light of the hall's own field. Acceptance: twelve in
       their order back from the full moon raise the stone, from any way in to the ring; a wrong one puts out all, and may be the first of
       the next; clockwise does nothing; the page says no word of it; it is told once, on a shelf or a tomb of the castle; then a
-      second secret is added with no new code but its values
+      second secret, the mystic's (to stand still in the moon's pool or at its rim, till its stars are out), is added with no new code
+      but its values
     Status: open (31 Dec)
     When: M22-gamma, Game and World, after OR-14149
