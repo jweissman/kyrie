@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import type { Choice } from '../../src/presentation/choice-list';
+import { ReaderApp } from '../../web/reader/reader-app';
 import { LevelEarned } from '../support/level-earned';
 import { Tiny } from '../support/tiny';
 
@@ -43,6 +45,11 @@ describe('a company told that what is left is beyond it', () => {
     expect(said).not.toMatch(/night under a roof/);
     expect(t.gold).toEqual([]);
     expect(t.glance.acts[0]).toMatchObject({ exit: 'exit:t__kennel' });
+    // Whoever walks the page's gold reads there that it stops with a word, and by which row it goes on (OR-14089).
+    expect(ReaderApp.frontier(t.glance)).toEqual({ risked: t.glance.acts[0]!.choice });
+    // By the row as it is drawn: the way it came by is the page's own way back.
+    const back = { id: 'place:came', command: t.glance.acts[0]!.command } as Choice;
+    expect(ReaderApp.frontier(t.glance, [back])).toEqual({ risked: 'place:came' });
   });
   it('is not told so where it knows the way out, though to no town', async () => {
     const t = await at(barrow.replace('is shaft between mouth and pit one way', 'is path between mouth and pit'));
