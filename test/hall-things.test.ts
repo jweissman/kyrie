@@ -44,7 +44,7 @@ test('what is found is worn where it is the better, and else is kept', () => {
   expect(worn()).toContain('round_shield');
 });
 test('a shield wears out as the books have it, a suit of wood is gone with one blow, and each can be found again', () => {
-  const run = new HallRun('one', ground, HallRoom), { start } = HallRoom, { fighter } = run.fight.player;
+  const run = new HallRun('three', ground, HallRoom), { start } = HallRoom, { fighter } = run.fight.player;
   const has = (of: string): boolean => run.pack.things.some(i => i.definition === of && i.equipped);
   for (const [id, of] of ['suit_of_wood', 'round_shield'].entries()) { run.things.lying.push({ id, of, at: start }); }
   run.on(start);
