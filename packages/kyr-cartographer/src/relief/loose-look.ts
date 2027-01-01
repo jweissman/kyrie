@@ -21,8 +21,9 @@ export class LooseLook {
     // Told from the middle of its foot, which is not always that of the squares it takes.
     const at = [-x - a / 2, -y - b / 2, w, h] as const, lamps: { bright: number; reach: number }[] = [];
     const strip = Turned.strip({ unit, turns, reach: this.reach(at), high: PointedAt.high(plan, look) },
-      (on, lies) => {
-        for (const { bright, reach } of Things.one({ ...plan, from: [0, 0] }, { ...look, at }, { on, lies, cold })) {
+      (on, lies, turn) => {
+        for (const { bright, reach } of Things.one({ ...plan, from: [0, 0] }, { ...look, at },
+          { on, lies, cold, turn })) {
           lamps.push({ bright, reach });
         }
       });

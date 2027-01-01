@@ -12,12 +12,16 @@ export class Solid {
   protected lift = 0;
   protected centre?: readonly [number, number];
   constructor(protected readonly it: Placed, protected readonly by: ThingBrush) {
-    this.surface = new Surface(by.on, it.box, Math.max(1.9, Math.min(it.box[2], it.box[3]) * 1.3));
+    const { unit, from: { left, top }, wide, tall } = by.on;
+    const bounds = by.turn === undefined ? it.box : [left, top, wide / unit, tall / unit] as const;
+    const high = by.turn === undefined ? Math.max(1.9, Math.min(it.box[2], it.box[3]) * 1.3) : 0;
+    this.surface = new Surface(by.on, bounds, high);
     this.count = by.on.unit < 16 ? 12 : by.on.unit < 32 ? 20 : 32;
   }
   finish(): void { this.surface.finish(); }
   protected point(x: number, y: number, z: number): Vertex {
-    const c = Math.cos(this.angle) * this.scale / 100, s = Math.sin(this.angle) * this.scale / 100;
+    const angle = this.angle + (this.by.turn ?? 0);
+    const c = Math.cos(angle) * this.scale / 100, s = Math.sin(angle) * this.scale / 100;
     const cx = this.centre?.[0] ?? this.it.cx, cy = this.centre?.[1] ?? this.it.cy;
     return this.surface.point(cx + x * c - y * s, cy + x * s + y * c, this.lift + z * this.scale / 100);
   }

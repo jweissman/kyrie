@@ -8,6 +8,7 @@ import { Devotions } from './devotions';
 import { Fittings } from './fittings';
 import { Grown } from './grown';
 import { Housed } from './housed';
+import { Joinery } from './joinery';
 import { PropPainter } from './prop-painter';
 import { Sights } from './sights';
 import { Statues } from './statues';
@@ -64,8 +65,10 @@ export class Things {
       new StillLife(placed, this.by).paint(kind); return;
     }
     if (kind === 'sunthrone') { Throne.paint(placed, this.by); return; }
-    if (Fittings.paint(kind, placed, this.by) || Devotions.paint(kind, placed, this.by)
-      || Cellarage.paint(kind, placed, this.by)) { return; }
+    if (laid === 'crocks') { this.stocked(placed); return; }
+    if (kind === 'table' && laid) { this.board(placed); new TableLaid(placed, this.by).lay(laid); return; }
+    if (Joinery.paint(kind, placed, this.by) || Fittings.paint(kind, placed, this.by)
+      || Devotions.paint(kind, placed, this.by) || Cellarage.paint(kind, placed, this.by)) { return; }
     if (prop) {
       new PropPainter(this.by, placed).paint(prop, kind);
       this.by.on.profile(at, Fittings.depth(kind));
@@ -73,10 +76,9 @@ export class Things {
     }
     if (Grown.paint(kind, placed, this.by) || Housed.paint(kind, placed, this.by)
       || Sights.paint(kind, placed, this.by)) { return; }
-    if (laid === 'crocks') { this.stocked(placed); return; }
-    if (laid) { this.board(placed); new TableLaid(placed, this.by).lay(laid); return; }
-    if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.wooden(kind, placed)
-      && !this.kept(kind, placed)) { this.left(kind, placed); }
+    if (!this.stony(kind, placed) && !this.lit(kind, placed) && !this.kept(kind, placed)) {
+      this.left(kind, placed);
+    }
   }
   // A colour of cut stone, as it is in this building: one told as a record is of a stone of its own, its pillars too.
   private hewn([r, g, b]: Colour): Colour {
@@ -190,47 +192,6 @@ export class Things {
         : [[x + w * q / 3, y + 0.16], [x + w * q / 3, y + h - 0.16]], 0.03, { colour: dark, dark: 0.6 });
     }
   }
-  private wooden(kind: StructureThing, placed: Placed): boolean {
-    const { wood, dark } = Things, { box, cx, cy, across, dice } = placed, [x, y, w, h] = box;
-    switch (kind) {
-      case 'table': this.board(placed); this.set(box, dice); return true;
-      case 'bench': this.by.box(box, wood, 0.26, across ? [0.1, 0.32, 0.1, 0.32] : [0.32, 0.1, 0.32, 0.1]); return true;
-      case 'stool': this.by.round(cx, cy, 0.2, wood, 0.3); return true;
-      case 'crate':
-        this.by.box(box, dark, 0.48, 0.14, 0.02); this.by.box(box, wood, 0.5, 0.2, 0.02);
-        this.by.on.line([[x + 0.22, y + 0.22], [x + w - 0.22, y + h - 0.22]], 0.06, { colour: dark, dark: 0.8 });
-        return true;
-      case 'barrel':
-        this.by.on.round(cx, cy, 0.31, { colour: dark, high: 0.56 }); this.by.round(cx, cy, 0.25, [130, 92, 58], 0.54);
-        this.by.on.line([[cx - 0.22, cy], [cx + 0.22, cy]], 0.03, { colour: dark, dark: 0.7 });
-        return true;
-      case 'shelf': this.shelf(box, across, dice); return true;
-      case 'rack': this.rack(box, across); return true;
-      default: return false;
-    }
-  }
-  // What was left on a table.
-  private set([x, y, w, h]: Box, dice: Dice): void {
-    for (let i = 0; i < Math.round(w * h * 1.4); i++) {
-      const at = [x + 0.35 + (w - 0.7) * dice.next(), y + 0.35 + (h - 0.7) * dice.next()] as const, what = dice.next();
-      if (what < 0.4) { this.by.round(...at, 0.15, [148, 142, 128], 0.52); this.by.round(...at, 0.1, [112, 105, 93],
-        0.52); }
-      else if (what < 0.7) {
-        this.by.round(...at, 0.075, [148, 112, 62], 0.66); this.by.round(...at, 0.045, [50, 22, 20], 0.66);
-      }
-      else { this.by.box([at[0] - 0.13, at[1] - 0.1, 0.26, 0.2], [172, 160, 132], 0.5, 0, 0); }
-    }
-  }
-  private shelf([x, y, w, h]: Box, across: boolean, dice: Dice): void {
-    const long = across ? w : h, n = Math.floor(long * 5.5), backs: Colour[] = [[118, 60, 46], [76, 84, 69],
-      [132, 106, 66], [80, 69, 84], [146, 131, 103]];
-    this.by.box([x, y, w, h], Things.dark, 0.78, 0.1, 0.02);
-    for (let i = 0; i < n; i++) {
-      const off = 0.15 + (long - 0.3) * i / n, wide = (long - 0.3) / n * 0.82, high = 0.76 + 0.08 * dice.next();
-      this.by.box(across ? [x + off, y + 0.2, wide, 0.55] : [x + 0.2, y + off, 0.55, wide],
-        backs[Math.floor(dice.next() * 5)]!, high, 0, 0);
-    }
-  }
   // A shelf of jars, with the plates in piles among them.
   private stocked({ box: [x, y, w, h], across, dice }: Placed): void {
     const long = across ? w : h, n = Math.floor(long * 2.7), step = (long - 0.3) / n;
@@ -243,17 +204,6 @@ export class Things {
       const r = step * (plates ? 0.48 : 0.4), high = plates ? 0.7 : 0.8 + 0.08 * dice.next();
       this.by.round(...at, r, clay, high);
       this.by.round(...at, r * (plates ? 0.66 : 0.5), ThingBrush.of3(clay, plates ? 0.86 : 0.42), high);
-    }
-  }
-  private rack([x, y, w, h]: Box, across: boolean): void {
-    this.by.box([x, y, w, h], Things.dark, 0.5, 0.26, 0.02);
-    for (let i = 0; i < 6; i++) {
-      const off = 0.2 + i * (Math.max(w, h) - 0.4) / 5;
-      this.by.box(across ? [x + off - 0.03, y + 0.12, 0.06, 0.76] : [x + 0.12, y + off - 0.03, 0.76, 0.06],
-        [126, 97, 66],
-        0.62, 0, 0);
-      this.by.box(across ? [x + off - 0.06, y + 0.1, 0.12, 0.2] : [x + 0.1, y + off - 0.06, 0.2, 0.12], [152, 154, 158],
-        0.68, 0, 0);
     }
   }
   private kept(kind: StructureThing, { box, cx, cy, across, facing }: Placed): boolean {
@@ -269,10 +219,6 @@ export class Things {
       case 'urn':
         this.by.on.round(cx, cy, 0.25, { colour: [130, 87, 61], high: 0.5, to: 0.3 });
         this.by.round(cx, cy, 0.14, [120, 80, 56], 0.54); this.by.round(cx, cy, 0.09, [46, 30, 23], 0.54);
-        return true;
-      case 'chest':
-        this.by.box([x, y + 0.14, 1, 0.72], [134, 93, 49], 0.4);
-        this.by.box([x + 0.43, y + 0.22, 0.14, 0.56], [198, 164, 92], 0.43, 0, 0);
         return true;
       default: return false;
     }

@@ -5794,6 +5794,12 @@ The [review of the fittings](architecture/mission-22/beta/asks/2026-12-31-prop-r
 outlines in a furnished room. The vessels of a shrine stand on their own feet or hang from a support.
 A loose object keeps its form on a worktable. A carving may flatten the same device into an inlay.
 
+In the [review of the shelves](architecture/mission-22/beta/asks/2027-01-01-prop-joinery.md), the owner asked
+for the structure of the small things too. Posts and boards leave openings of a known size. A book stands
+inside one, a roll rests in another, and a bird can enter a third. A loose case costs a fresh projection for
+each turn of its sheet, so the spaces stay open when it moves. The little vocabulary belongs to the model
+builder and adds nothing to the language of a room.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different

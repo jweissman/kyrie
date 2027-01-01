@@ -15,8 +15,8 @@ interface Stood { thing: PlanFixture; row: number }
 // nearer hides it: so its edge is as smooth as a wall's.
 export class Standing {
   private static readonly kinds: ReadonlySet<StructureThing> = new Set<StructureThing>(['greatfire', 'brazier',
-    'statue', 'idol', 'greatthrone', 'sunthrone', 'throne', 'fallen', 'obelisk', 'altar', 'anvil', 'tomb', 'pillar', 'stool',
-    'crate', 'barrel', 'urn', 'candles', 'bench', 'shelf', 'bier', 'chest', 'table', 'books', 'gem', 'basin']);
+    'statue', 'idol', 'greatthrone', 'sunthrone', 'throne', 'fallen', 'obelisk', 'altar', 'anvil', 'tomb', 'pillar',
+    'urn', 'candles', 'bier', 'table', 'gem', 'basin']);
   // The points of the floor that are under them.
   readonly under: Uint8Array;
   private readonly by = new Map<number, Stood[]>();
@@ -30,6 +30,7 @@ export class Standing {
     if (!sheet.how.close) { return; }
     for (const thing of plan.fixtures) {
       const [x, y, w, h] = thing.at;
+      if (thing.kind === 'table' && !thing.laid) { continue; }
       if (!Standing.kinds.has(thing.kind) || x + w < left - 1 || y + h < top - 1
         || x > left + across + 1 || y > top + down + 3) { continue; }
       const row = this.laid(plan, thing);

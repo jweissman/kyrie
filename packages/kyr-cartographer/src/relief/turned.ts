@@ -13,7 +13,7 @@ export interface Strip { wide: number; tall: number; rgba: Uint8ClampedArray<Arr
 // light: the light it is painted in, where that is not as much as falls anywhere.
 export interface TurnedAsked { unit: number; turns?: number; reach: number; high: number; light?: Colour }
 // What paints it from over it, its middle at the corner that squares are told from.
-export type TurnedPaint = (on: Brush, lies: Brush) => void;
+export type TurnedPaint = (on: Brush, lies: Brush, turn?: number) => void;
 
 type Frame = readonly [left: number, top: number, wide: number, tall: number];
 
@@ -67,7 +67,8 @@ export class Turned {
     const of = new Turned(asked, paint), { fine } = this, { turns = 1, unit } = asked, [left, top, w, h] = of.frame;
     const wide = w / fine, tall = h / fine, rgba = new Uint8ClampedArray(wide * turns * tall * 2 * 4);
     for (let i = 0; i < turns; i++) {
-      const on = of.turned(i / turns * 2 * Math.PI);
+      const angle = i / turns * 2 * Math.PI;
+      const on = of.from.surfaces ? of.projected(angle, paint) : of.turned(angle);
       for (const [row, all] of [this.stood(on, asked), of.shadow(on)].entries()) {
         this.small(all, w, rgba, [row * tall * wide * turns + i * wide, wide * turns]);
       }
@@ -90,6 +91,26 @@ export class Turned {
         out[q + 3] = much / 4 * 255;
       }
     }
+  }
+  // Turning the height field of a shelf would close every opening. Project the same faces afresh,
+  // using the whole frame for a diagonal and the heights alone for the shadow.
+  private projected(angle: number, paint: TurnedPaint): Brush {
+    const { by: unit, frame: [left, top, w, h] } = this;
+    const on = new Brush(w, h, { unit, left: -left / unit, top: -top / unit });
+    paint(on, new Brush(1, 1, on.from), angle);
+    for (let s = 0; s < on.high.length; s++) { if (on.high[s]) { on.paint[s * 4 + 3] = 1; } }
+    return on;
+  }
+  private static faces({ wide, tall, surfaces }: Brush, light?: Colour): Float32Array {
+    const out = new Float32Array(wide * tall * 4);
+    for (const row of surfaces!.values()) {
+      for (let i = 0; i < row.length; i += 6) {
+        const p = (row[i + 1]! * wide + row[i]!) * 4;
+        for (let j = 0; j < 3; j++) { out[p + j] = row[i + 2 + j]! * (light?.[j] ?? this.bright); }
+        out[p + 3] = 1;
+      }
+    }
+    return out;
   }
   // Its colours and heights as they lie when it is turned so far.
   private turned(turn: number): Brush {
@@ -117,6 +138,7 @@ export class Turned {
   // Stood up the page as it is on a floor (Raised), with nothing about it. ox, oy: where in it this begins.
   private static stood(on: Brush, { light }: TurnedAsked,
     [ox, oy]: readonly [number, number] = [0, 0]): Float32Array {
+    if (on.surfaces) { return this.faces(on, light); }
     const { wide, tall, unit, paint, high, glow } = on, feet = Turned.feet(on), out = new Float32Array(wide * tall * 4);
     const { bright } = Turned, lit = light ?? [bright, bright, bright], grain = Grain.of(unit / 4, 11);
     const reach = Math.max(1, Math.round(unit / 8)), top = new Int32Array(wide).fill(tall);

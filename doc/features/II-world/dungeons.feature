@@ -1837,6 +1837,16 @@ Feature: Dungeons and sites
     In: the fittings of a great place
     Test: tells the work of each room by the tools drawn in it
 
+  Scenario: Books stand inside the shelves of long and short cases
+    Spec: test/structures-drawn.test.ts
+    In: the fittings of a great place
+    Test: files the books in three rows below the cap of each case
+
+  Scenario: The open case keeps its shadow as it turns
+    Spec: test/floors-loose.test.ts
+    In: what is loose on a floor
+    Test: keeps the shelf open between its boards and turns the whole case with its shadow
+
   Scenario: A worktable for each profession and a carving for each ancestry
     Spec: test/structures-drawn.test.ts
     In: the patterns of a great place

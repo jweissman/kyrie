@@ -49,6 +49,27 @@ describe('what is loose on a floor', () => {
     expect(bench!.broken.length).toBeGreaterThan(1);
     expect(bench!.broken.reduce((sum, b) => sum + b.weight, 0)).toBeLessThan(100);
   });
+  it('keeps the shelf open between its boards and turns the whole case with its shadow', () => {
+    const look = { kind: 'shelf', at: [0, 0, 2, 1], facing: 1 } as const;
+    const { wide, size: [w, h], turns, rgba, foot: [x, y], unit } = LooseLook.of(Cellar.plan, look, { unit: 48 }).strip;
+    const alpha = (u: number, v: number) => rgba[(v * wide + u) * 4 + 3]!;
+    for (let i = 0; i < turns; i++) {
+      const pixels = [0, h].map(top => {
+        let n = 0;
+        for (let v = top; v < top + h; v++) {
+          for (let u = i * w; u < (i + 1) * w; u++) { if (alpha(u, v)) { n++; } }
+        }
+        return n;
+      });
+      expect(Math.min(...pixels)).toBeGreaterThan(unit * unit / 4);
+    }
+    // A sightline through each row between two uprights. The cap and the three boards span the full bay.
+    const holes = Array.from({ length: Math.round(unit * 1.35) }, (_, v) => {
+      for (let u = x + 3; u < x + unit * 0.8; u++) { if (!alpha(u, y - v)) { return ' '; } }
+      return '#';
+    }).join('');
+    expect(holes.trim().split(/ +/)).toHaveLength(4);
+  });
 });
 describe('a fire on a floor', () => {
   it('is told of, with its coals, for whoever draws its flame', () => {

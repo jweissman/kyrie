@@ -20,6 +20,19 @@ class Kept {
     return [...readdirSync(this.at).sort().map(f => JSON.parse(readFileSync(new URL(f, this.at), 'utf8')) as Structure),
       ...Structures.all()];
   }
+  static bindings(things: PlanRelief['things']): { top: number; rows: Set<number> } {
+    const rows = new Set<number>();
+    let top = Infinity;
+    for (const row of things.surfaces!.values()) {
+      for (let i = 0; i < row.length; i += 6) {
+        const v = row[i + 1]!, red = row[i + 2]!, green = row[i + 3]!, blue = row[i + 4]!;
+        top = Math.min(top, v);
+        // A green or plum binding is distinct from the wood, even in shade.
+        if (green > red || blue > green) { rows.add(v); }
+      }
+    }
+    return { top, rows };
+  }
 }
 describe('a building of any outline', () => {
   for (const record of Kept.all()) {
@@ -78,6 +91,18 @@ describe('the fittings of a great place', () => {
           .some(at => things.high.subarray(at, at + w * unit).some(v => v > 0));
         expect(painted, kind).toBe(true);
       }
+    }
+  });
+  it('files the books in three rows below the cap of each case', () => {
+    const plan = room('library'), [x, y] = plan.rooms[0]!.at, unit = 40;
+    for (const width of [1, 2, 7]) {
+      const at = [x + 1, y + 2, width, 1] as const;
+      const fixtures = [{ kind: 'shelf' as const, at, facing: 1 as const, room: 'library' }];
+      const { things } = new PlanRelief({ ...plan, fixtures }, unit);
+      const { top, rows } = Kept.bindings(things);
+      expect(Math.min(...rows) - top).toBeGreaterThan(unit / 4);
+      const bands = [...rows].sort((a, b) => a - b).filter((v, i, all) => !i || v - all[i - 1]! > 2);
+      expect(bands).toHaveLength(3);
     }
   });
   it('leaves the space between the tripod legs open even in a bay wider than the telescope', () => {

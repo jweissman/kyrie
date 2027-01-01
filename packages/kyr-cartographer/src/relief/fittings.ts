@@ -18,9 +18,9 @@ export class Fittings extends Workshop {
   };
   static depth(kind: StructureThing): ProfileDepth { return this.depths[kind] ?? [0.1, 0.3, 0.12]; }
   private static readonly pieces = ['millstone', 'sacks', 'skep', 'well', 'printingpress', 'orrery', 'breadoven', 'coldoven',
-    'telescope', 'hay', 'manger', 'trough', 'nestboxes', 'handcart', 'sawbench', 'bellows', 'grindstone',
+    'telescope', 'hay', 'manger', 'trough', 'handcart', 'sawbench', 'bellows', 'grindstone',
     'quintain', 'shields', 'kneadingboard', 'washstand', 'herbbed', 'dryingrack', 'alembic', 'phials',
-    'pew', 'lectern', 'writingdesk', 'scrollrack', 'sundial', 'font', 'vestments', 'anvil'] as const;
+    'pew', 'lectern', 'writingdesk', 'sundial', 'font', 'vestments', 'anvil'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush): boolean {
     const piece = this.pieces.find(p => p === kind);
     if (!piece) { return false; }
@@ -70,17 +70,6 @@ export class Fittings extends Workshop {
       for (const y of [-32, 32]) { this.rod(pine, 4, [15 * i, y, 50], [15 * i, 0, 31]); }
       this.orb(i % 2 ? straw : pine, 14 * i, 0, 48, 13, 24, 14 + i % 3 * 3);
     }
-  }
-  private nestboxes(): void {
-    this.block(dark, 0, -7, 0, 87, 42, 101);
-    for (const z of [8, 38, 68]) {
-      this.block(pine, 0, 5, z, 92, 44, 4);
-      for (const x of [-28, 0, 28]) {
-        this.block(oak, x, 14, z + 4, 26, 6, 25);
-        this.rod([41, 32, 26], 9, [x, 17, z + 16], [x, 19, z + 16]);
-      }
-    }
-    this.block(oak, 0, -4, 101, 94, 54, 6);
   }
   private handcart(): void {
     for (const y of [-40, 40]) {
@@ -214,14 +203,6 @@ export class Fittings extends Workshop {
     this.turn(iron, x, -5, 48, 10, 61, 8, 61, 0);
     this.rod(straw, 1.6, [x, -5, 59], [x + 13, -17, 96]);
     this.orb(paper, x + 10, -14, 87, 4, 4, 13);
-  }
-  private scrollrack(): void {
-    this.block(dark, 0, 0, 0, 173, 44, 47);
-    for (let j = -3; j <= 3; j++) {
-      const x = j * 23, h = 72 + j % 2 * 9;
-      this.turn(paper, x, 0, 47, 9, h, 9, h, 4, h - 6, 4);
-      this.turn(red, x, 0, 54, 10, 58, 10);
-    }
   }
   private sundial(): void {
     this.turn(stone, 0, 0, 0, 30, 9, 30, 15, 15, 58, 15, 66, 36, 70, 36, 70, 0);

@@ -8,7 +8,8 @@ export interface Lamp { x: number; y: number; bright: number; reach: number; fir
   bare?: true; steady?: true }
 // Where things are painted: what stands, and what is flat on the floor. cold: every fire is down to its coals, and no
 // flame is painted.
-export interface ThingPaint { on: Brush; lies: Brush; cold?: boolean | undefined }
+export interface ThingPaint { on: Brush; lies: Brush; cold?: boolean | undefined;
+  turn?: number | undefined }
 
 type Box = readonly [x: number, y: number, w: number, h: number];
 // Where a thing stands, its middle, whether it lies across the page, the side its back is to, and chance for it alone;
@@ -24,7 +25,10 @@ export class ThingBrush {
   readonly on: Brush;
   readonly lies: Brush;
   readonly cold: boolean;
-  constructor({ on, lies, cold = false }: ThingPaint) {
+  // A loose solid turns about the middle of its foot, the origin of the strip.
+  readonly turn: number | undefined;
+  constructor({ on, lies, cold = false, turn }: ThingPaint) {
+    this.turn = turn;
     this.on = on; this.lies = lies; this.cold = cold; this.fine = Math.min(1, Math.max(0.4, on.unit / 16));
   }
   static of3([r, g, b]: Colour, by: number): Colour { return [r * by, g * by, b * by]; }
