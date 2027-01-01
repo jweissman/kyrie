@@ -17,6 +17,7 @@ import type { Sheet } from './sheet';
 export class Rooted {
   private static readonly earth: Colour = [66, 50, 38];
   private static readonly day: Colour = [1.25, 1.05, 0.66];
+  private static readonly about = 3;
   private readonly light: { lamps: Coarse; day: readonly { light: Coarse; colour: Colour }[] };
   private constructor(private readonly rgba: Uint8ClampedArray, private readonly of: PlanRelief,
     private readonly laid: Laid, private readonly at: Point) {
@@ -25,11 +26,15 @@ export class Rooted {
       day: moon.map(({ field, colour }) => ({ light: new Coarse(field, unit / 4, wide), colour })) };
   }
   static over(rgba: Uint8ClampedArray, of: PlanRelief): void {
-    const { plan: { shapes }, sheet: { wide, tall, unit, from } } = of;
+    const { plan: { shapes }, sheet: { wide, tall, unit, from }, seen: [left, top, across, down] } = of;
+    // No farther about what is seen of it than a root's shadow falls and the earth by it goes.
+    const { about } = Rooted, [l0, t0] = [Math.max(0, left - from.left - about), Math.max(0, top - from.top - about)];
+    const [r, f] = [Math.min(wide / unit, left + across - from.left + about),
+      Math.min(tall / unit, top + down - from.top + about)];
     for (const tree of shapes?.trees ?? []) {
       const [x, y] = tree.at, far = Math.ceil(0.58 * Math.max(tree.crown[0], tree.crown[1]));
-      const l = Math.max(0, Math.floor(x - far - from.left)), t = Math.max(0, Math.floor(y - far - from.top));
-      const w = Math.min(wide / unit, x + far - from.left) - l, h = Math.min(tall / unit, y + far - from.top) - t;
+      const l = Math.max(l0, Math.floor(x - far - from.left)), t = Math.max(t0, Math.floor(y - far - from.top));
+      const w = Math.min(r, x + far - from.left) - l, h = Math.min(f, y + far - from.top) - t;
       if (w <= 0 || h <= 0) { continue; }
       const laid = { wide: Math.floor(w * unit), tall: Math.floor(h * unit), unit, left: from.left + l,
         top: from.top + t };
@@ -94,7 +99,8 @@ export class Rooted {
       for (let x = 0; x < wide; x++, s++) {
         const solid = limbs.rgba[s * 4 + 3]!, soft = near.at[s]!;
         const leaf = down[s * 4 + 3]! && !this.hidden((y + ay) * sheet.wide + x + ax) ? down[s * 4 + 3]! : 0;
-        const p = ((y + ay) * sheet.wide + x + ax) * 4, [u, v] = [this.laid.left + x / unit, this.laid.top + y / unit];
+        const p = ((y + ay) * sheet.wide + x + ax) * 4;
+        const u = this.laid.left + x / unit, v = this.laid.top + y / unit;
         // All that is under the crown is in its shade, whatever stands there; it falls a little to the right and down.
         const dim = Rooted.under(over, u, v);
         for (let k = 0; k < 3; k++) { rgba[p + k] = rgba[p + k]! * dim; }
@@ -122,8 +128,9 @@ export class Rooted {
   private lit(x: number, out: number[]): void {
     const { light: { lamps, day }, of: { sheet: { stone: { air, lamp } } } } = this;
     for (let k = 0; k < 3; k++) {
-      const all = air[k]! + lamps.row[x]! * lamp[k]!
-        + day.reduce((sum, { light: { row }, colour }) => sum + row[x]! * colour[k]!, 0);
+      let sun = 0;
+      for (let i = 0; i < day.length; i++) { sun += day[i]!.light.row[x]! * day[i]!.colour[k as 0]; }
+      const all = air[k]! + lamps.row[x]! * lamp[k]! + sun;
       out[k] = all <= 1 ? all : 1 + 0.75 * (all - 1) / (all - 0.1);
     }
   }
@@ -143,9 +150,9 @@ export class Rooted {
         const [t0, f] = [Math.floor(Math.min(a[1], b[1]) - reach), Math.min(tall, Math.max(a[1], b[1]) + reach)];
         for (let y = Math.max(0, t0); y < f; y++) {
           for (let x = Math.max(0, l); x < r; x++) {
-            const [px, py] = [x + 0.5 - a[0], y + 0.5 - a[1]], t = (px * dx + py * dy) / (long * long);
+            const px = x + 0.5 - a[0], py = y + 0.5 - a[1], t = (px * dx + py * dy) / (long * long);
             if (t < 0 || t >= 1) { continue; }
-            const [u, v] = [(x / unit + left - ox) * 3, (y / unit + top - oy) * 3];
+            const u = (x / unit + left - ox) * 3, v = (y / unit + top - oy) * 3;
             const wave = (chance.field(u, v, { across: 1 }) - 0.5) * 0.3 * unit;
             const side = (px * dy - py * dx) / long + wave, off = Math.abs(side) / reach, s = y * wide + x;
             if (off >= 1 || last.at[s]) { continue; }

@@ -50,10 +50,13 @@ export class Walls {
       for (let s = 0; s < this.pier.length; s++) { if (this.pier[s] && open.at[s]! <= 0.5) { this.high[s] = high; } }
     }
   }
-  // What its rooms have of a kind, in points of the picture.
+  // What its rooms have of a kind, in points of the picture; told no finer than can be held alike wherever the picture
+  // begins, so that an edge down the middle of a row of points falls to the same side of it in every part.
   private laid({ plan, unit, from }: Sheet, kind: 'piers' | 'wells'): Point[][] {
+    const by = unit * 1024;
     return plan.rooms.flatMap(r => r[kind] ?? []).map(line =>
-      line.map(([x, y]): Point => [(x - from.left) * unit, (y - from.top) * unit]));
+      line.map(([x, y]): Point => [Math.round((x - from.left) * by) / 1024,
+        Math.round((y - from.top) * by) / 1024]));
   }
   // The back wall alone can stand to its full height. Keep doorways open and taper the stone
   // beside the glass into the ordinary wall, within the clear space checked by StructureWindows.
@@ -84,7 +87,13 @@ export class Walls {
     for (const line of wells) {
       Scan.each(line, [wide, deep.length / wide], (from, to) => { deep.fill(1, from, to); });
     }
-    if (pier) { for (let s = 0; s < deep.length; s++) { if (pier[s]) { deep[s] = 0; before[s] = 0; } } }
+    if (pier) {
+      // So do the points that its edge only touches: cut low, they would take a bite out of its top.
+      for (let s = 0; s < deep.length; s++) {
+        if (!pier[s]) { continue; }
+        deep[s] = 0; before.fill(0, Math.max(0, s - 1), s + 2); before[s - wide] = 0; before[s + wide] = 0;
+      }
+    }
     for (let s = 0; s < deep.length; s++) {
       if (far[s]! > 0 && !deep[s]) { band[s] = 1; set[s] = before[s] ? top * Walls.cut : top; }
     }

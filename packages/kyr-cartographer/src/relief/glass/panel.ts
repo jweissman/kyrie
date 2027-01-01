@@ -61,14 +61,13 @@ export class Panel {
       return;
     }
     const last = this.soft.length - 1, n = Math.min(last, Math.floor(step)), t = n === last ? 0 : step - n;
-    this.soften([x, y], n, out, much * (1 - t));
-    if (t) { this.soften([x, y], n + 1, out, much * t); }
-  }
-  private soften([x, y]: readonly [number, number], n: number, out: Rgb, much: number): void {
-    const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, row = this.wide * 3, at = this.soft[n]!;
-    const a = much * (1 - u) * (1 - v), b = much * u * (1 - v), c = much * (1 - u) * v, d = much * u * v;
-    for (let k = 0, s = j * row + i * 3; k < 3; k++, s++) {
-      out[k]! += at[s]! * a + at[s + 3]! * b + at[s + row]! * c + at[s + row + 3]! * d;
+    const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, row = wide * 3, from = j * row + i * 3;
+    for (let m = n; m <= (t ? n + 1 : n); m++) {
+      const by = much * (m === n ? 1 - t : t), at = this.soft[m]!;
+      const p = by * (1 - u) * (1 - v), q = by * u * (1 - v), r = by * (1 - u) * v, d = by * u * v;
+      for (let k = 0, s = from; k < 3; k++, s++) {
+        out[k]! += at[s]! * p + at[s + 3]! * q + at[s + row]! * r + at[s + row + 3]! * d;
+      }
     }
   }
   // How far within its glass a point is, in squares, and less than nothing without.

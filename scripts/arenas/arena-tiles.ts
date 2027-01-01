@@ -7,6 +7,7 @@ import { ArenaBook } from './arena-book';
 import { LooseTiles } from './loose-tiles';
 import { Mosaic } from './mosaic';
 import { SeenBelow } from './seen-below';
+import { TileHands } from './tile-hands';
 import { TilePart, type Painted, type PartAsked } from './tile-part';
 
 interface Done extends PartAsked { wide: number; tall: number; rgba: Uint8ClampedArray<ArrayBuffer> }
@@ -18,19 +19,20 @@ interface Done extends PartAsked { wide: number; tall: number; rgba: Uint8Clampe
 // (LooseTiles). One that a stair goes up from has a picture of how it is seen from over it (SeenBelow). A building kept
 // as a record can be written so too, by its file; it has no ways in for foes, and nowhere to start.
 export class ArenaTiles {
-  // hands: how many paint at once; each needs near a gigabyte.
-  static async write(folder: string, what: string, key: string, hands = 4): Promise<void> {
+  // most: how many may paint at once, if there is the memory for so many (TileHands).
+  static async write(folder: string, what: string, key: string, most = TileHands.most): Promise<void> {
     const { plan, sheet } = what.endsWith('.json') ? await this.kept(what) : this.arena(what, key), { kind } = sheet;
     const from = performance.now(), over = Overhead.of(plan), to = `${folder}/${kind}`;
     // Tiles of a floor that was here before are not left among its own.
     rmSync(to, { recursive: true, force: true });
+    const hands = TileHands.of(most);
     await this.painted({ what, key, to }, hands, ['', ...over.length ? Overhead.layers : []]);
     const overhead = over.map(({ layers, ...one }) => ({ ...one,
       layers: layers.map(layer => ({ path: `/${layer}`, tiles: this.written(`${to}/${layer}`) })) }));
     const below = await SeenBelow.write(plan, to);
     await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: TilePart.how, ...below && { below },
       ...await LooseTiles.write(plan, folder, kind), ...overhead.length && { overhead } }));
-    console.log(`${to}: ${this.written(to).length} tiles in ${Math.round((performance.now() - from) / 1000)} s`);
+    console.log(`${to}: ${this.written(to).length} tiles in ${Math.round((performance.now() - from) / 1000)} s by ${hands} at once`);
   }
   // The names of all the tiles in a folder, by their size.
   private static written(folder: string): string[] {
@@ -46,29 +48,27 @@ export class ArenaTiles {
     return { plan, sheet: ArenaSheets.sheet({ key: id, kind: id, name: kind, asks: record.principle, plan, spawns: [],
       start: [0, 0] }) };
   }
-  // Painted once, a part at a time, at the largest size, and made smaller from that, so that the three are one picture.
+  // Painted once, a part at a time, at the largest size, and made smaller from that, so that the three are one picture:
+  // the smallest is put together here, and each part is cut at the others where it is painted.
   private static async painted(asked: Painted, hands: number, layers: readonly PartAsked['layer'][]): Promise<void> {
-    const all = await TilePart.of(asked), [, , wide, tall] = all.box, { by, most } = TilePart, half = most / 2;
-    const whole = new Map(layers.map(layer => [layer, new Mosaic(wide * half, tall * half)] as const));
-    const left: PartAsked[] = [];
+    const all = await TilePart.of(asked), [, , wide, tall] = all.box, { by, most } = TilePart, small = most / 4;
+    const whole = new Map<PartAsked['layer'], Mosaic>(), left: PartAsked[] = [];
     // What is over the floor comes last, since a tree is grown for it by every hand that paints it.
     for (const layer of layers) {
+      TilePart.folders(asked.to, layer);
       for (let y = 0; y < tall; y += by) { for (let x = 0; x < wide; x += by) { left.push({ at: [x, y], layer }); } }
     }
     await Promise.all(Array.from({ length: Math.min(hands, left.length) }, () => this.hand(asked, left,
       ({ at: [x, y], layer, wide: w, tall: h, rgba }) => {
-        if (w) {
-          whole.get(layer)!.put(new Mosaic(w, h, rgba), [x * half, y * half], [half, half, by * half, by * half]);
-        }
+        if (!w) { return; }
+        if (!whole.has(layer)) { whole.set(layer, new Mosaic(wide * small, tall * small)); }
+        whole.get(layer)!.put(new Mosaic(w, h, rgba), [x * small, y * small], [small, small, by * small, by * small]);
       })));
-    for (const [layer, mosaic] of whole) {
-      await all.cut(mosaic, [layer, half], [0, 0, wide, tall]);
-      await all.cut(mosaic.half(), [layer, half / 2], [0, 0, wide, tall]);
-    }
+    for (const [layer, mosaic] of whole) { await all.cut(mosaic, [layer, small], [0, 0, wide, tall]); }
   }
   // One that paints: it takes the next part that is left, until there is none.
   private static hand(asked: Painted, left: PartAsked[], done: (part: Done) => void): Promise<void> {
-    const worker = new Worker(new URL('./tile-worker.ts', import.meta.url), { workerData: asked });
+    const worker = new Worker(new URL('./tile-worker.ts', import.meta.url), { workerData: asked, smol: true } as WorkerOptions);
     return new Promise<void>((resolve, reject) => {
       worker.on('error', reject);
       worker.on('message', (part: Done) => { done(part); this.next(worker, left, resolve); });

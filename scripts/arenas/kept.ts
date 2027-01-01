@@ -15,9 +15,6 @@ export class ArenasKept {
   // Those shown, in the order they are offered.
   static readonly shown = [{ kind: 'hall-of-the-tree', key: 'one' }, { kind: 'great-hall', key: 'one' },
     { kind: 'under-the-hall', key: 'one' }] as const;
-  // How many paint at once. The hall of the tree holds 2.9 GB with one, in 311 s, and 5.9 GB with three, in 130 s:
-  // more than is safe where other work goes on beside it (31 December).
-  private static readonly hands = 2;
   private static readonly from = ['packages/kyr-cartographer/src', 'scripts/arenas'];
   private static readonly sheets = 'src/topology/arenas/arena-sheets.ts';
   static async digest(told: unknown, root = this.root): Promise<string> {
@@ -50,7 +47,7 @@ export class ArenasKept {
     if (await Bun.file(join(at, `${kind}.json`)).exists()) { return at; }
     const part = `${at}.part-${process.pid}`;
     await mkdir(part, { recursive: true });
-    await ArenaTiles.write(part, kind, key, this.hands);
+    await ArenaTiles.write(part, kind, key);
     for (const old of (await readdir(this.dir)).filter(f => /-[0-9a-f]{16}$/.test(f) && f.startsWith(`${name}-`))) {
       await rm(join(this.dir, old), { recursive: true });
     }

@@ -40,6 +40,8 @@ export class Raised {
   private readonly lit: Row;
   private readonly wallLit: Row;
   private readonly beam: Rgb = [0, 0, 0];
+  // The place on the floor in hand, in squares.
+  private readonly spot: [number, number] = [0, 0];
   // The highest row of each column that is solid all the way down. A suspended part occupies only the
   // pixels it has painted. Their alpha is already set when the floor or wall behind them comes to be drawn.
   private readonly top: Int32Array;
@@ -52,6 +54,11 @@ export class Raised {
   private readonly dark: number;
   // And how far off there is no wall nor anything in it.
   private readonly band: number;
+  // The columns that are worked out, from the first to before the last; and how far about what is seen they go, in
+  // squares, which is as far as a thing that stands at its edge takes its light from.
+  private readonly from: number;
+  private readonly to: number;
+  private static readonly about = 5;
   // sun: how much of it there is outside, for a room that coloured glass lights.
   constructor(private readonly of: PlanRelief, here: Field, private readonly sun = 1) {
     const { sheet: { wide, tall, unit, wall }, lamps, wallLamps, small } = of, by = unit / 4;
@@ -70,7 +77,12 @@ export class Raised {
     this.turned = of.shade.feet; this.dark = Math.floor(Walls.seen * unit) - 1;
     this.band = Math.ceil(unit * Math.max(0.5, wall.thick)) + 1;
     this.standing = new Standing(of.sheet, of.seen);
-    for (let y = tall - 1; y >= 0; y--) { this.row(y); }
+    // Whatever stands is drawn up the page and not aside: so nothing that is off to a side of what is seen, or over it,
+    // is worth the pains.
+    const [left, top, across] = of.seen, { from } = of.sheet, near = Raised.about;
+    this.from = Math.max(0, (left - from.left - near) * unit);
+    this.to = Math.min(wide, (left + across - from.left + near) * unit);
+    for (let y = tall - 1, last = Math.max(0, (top - from.top - near) * unit); y >= last; y--) { this.row(y); }
     Blaze.over(this.rgba, of.sheet, of.fires);
     this.standing.over(this.rgba);
     for (const { open, mouth, stopped, squares } of of.plan.ways) {
@@ -109,7 +121,7 @@ export class Raised {
     const close = this.light.close.read(y);
     cast.read(y);
     this.standing.draw(y, this.top, x => this.on(x));
-    for (let x = 0, s = y * wide; x < wide; x++, s++) {
+    for (let x = this.from, s = y * wide + x; x < this.to; x++, s++) {
       if (walls.far.at[s]! >= this.dark && !(land && (land.solid[s]! > 0 || things.paint[s * 4 + 3]))) { continue; }
       const last = this.rgba[s * 4 + 3] ? y - 1 : y;
       if (last === y && y < this.top[x]!) {
@@ -129,7 +141,8 @@ export class Raised {
   // held: how much of the strongest light it takes no more of, as wood does, so that it stays wood.
   private shone(q: number, colour: Colour, much: number, [x, y, high, more, held = 0]: readonly number[]): void {
     const { rgba, beam, of: { glass, sheet: { unit } } } = this;
-    beam.fill(0); glass!.fallen([(x! + 0.5) / unit, (y! + 0.5) / unit], high! / unit / Raised.over, beam, more);
+    this.spot[0] = (x! + 0.5) / unit; this.spot[1] = (y! + 0.5) / unit; beam.fill(0);
+    glass!.fallen(this.spot, high! / unit / Raised.over, beam, more);
     if (beam[0] + beam[1] + beam[2] < 0.002) { return; }
     GlassLight.fuller(beam);
     const most = Math.max(beam[0], beam[1], beam[2]) * much;
@@ -157,7 +170,7 @@ export class Raised {
     const { at: floor } = open, { at: cast } = shade.cast, { band, rooms } = this;
     rooms.read(y);
     for (const { light: moon } of this.moon) { moon.read(y); }
-    for (let x = 0, s = y * wide; x < wide; x++, s++) {
+    for (let x = this.from, s = y * wide + x; x < this.to; x++, s++) {
       // The floor has its own light, a wall what comes to it, and a thing the more of the two.
       const thing = this.of.things.high[s]! > 0, under = floor[s]! > 0;
       if (!under && !high[s] && far[s]! > band && !(land && thing)) { continue; }
@@ -182,7 +195,7 @@ export class Raised {
     const { lantern } = Raised, { mask, pool, round, shaded } = glass, { wide, unit, stone: { lamp } } = sheet;
     const { lamps, here, wallLamps, wallHere } = light, { air: dim } = glass;
     if (!glass.read(y)) { return; }
-    for (let x = 0, s = y * wide; x < wide; x++, s++) {
+    for (let x = this.from, s = y * wide + x; x < this.to; x++, s++) {
       const much = mask[x]!;
       if (much < 0.004) { continue; }
       const tall = things.high[s]!, bare = !walls.high[s] && !tall;

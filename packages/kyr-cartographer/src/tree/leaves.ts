@@ -142,7 +142,7 @@ export class Leaves {
     const bright = light * (0.82 + 0.36 * own), fold = 0.16 * Math.sign(c * 0.75 - s * 0.6 || 1), fair = unit > 20;
     for (let y = Math.max(0, Math.floor(cy - r)); y <= Math.min(tall - 1, cy + r); y++) {
       for (let x = Math.max(0, Math.floor(cx - r)); x <= Math.min(wide - 1, cx + r); x++) {
-        const [px, py] = [x + 0.5 - cx, y + 0.5 - cy], on = (px * c + py * s) / r, off = py * c - px * s;
+        const px = x + 0.5 - cx, py = y + 0.5 - cy, on = (px * c + py * s) / r, off = py * c - px * s;
         const edge = half * (1 - on * on) * (1 - 0.3 * on);
         const much = Math.min(1, Math.max(0, edge - Math.abs(off) + 0.5)) * Math.min(1, (half / 0.7));
         if (much <= 0 || on < -1 || on > 1) { continue; }
