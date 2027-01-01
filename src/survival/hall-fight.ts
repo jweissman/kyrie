@@ -1,4 +1,5 @@
 import type { ArenaAbility } from 'kyr-lang';
+import { HallArcher } from './hall-archer';
 import { HallArms } from './hall-arms';
 import { HallBeliefs } from './hall-beliefs';
 import { HallBites } from './hall-bites';
@@ -20,9 +21,10 @@ import { HallShooters } from './hall-shooters';
 import { HallShots } from './hall-shots';
 import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
-import type { Falls, Passing, Target } from './hall-standing';
+import type { Armed, Arms, Falls, Passing, Target } from './hall-standing';
 import { HallThrown } from './hall-thrown';
-import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
+import type { Body, Bolt, Calling, Ground, Hand, Happening, Place, Receipt, Signature, Slot,
+  SpellId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
 // by themselves at whoever is nearest (HallShots), and foes who come on (HallCrowd) and strike. It goes by ticks of one
@@ -52,7 +54,7 @@ export class HallFight {
   private readonly jars: HallJars | undefined;
   private readonly cold = new HallCold(this.say.bind(this));
   // What they fight with who have no spells.
-  readonly arms?: HallArms;
+  readonly arms?: Arms;
   private went: Place = [0, 1];
   private goes = false;
   private readonly going = new HallGoing();
@@ -63,7 +65,7 @@ export class HallFight {
   // sparks: where each lies, for those who gather them. armed: whoever plays fights with what is in their hand.
   constructor(key: string, private readonly ground: Ground, readonly player: Body, { foes, slots, signature,
     sparks = HallFight.none, jars, armed }: { foes: readonly Body[]; slots: readonly Slot[]; signature?: Signature;
-    sparks?: () => readonly Place[]; jars?: HallJars; armed?: boolean }) {
+    sparks?: () => readonly Place[]; jars?: HallJars; armed?: Calling }) {
     this.jars = jars;
     this.foes = [...foes];
     this.crowd = new HallCrowd(ground);
@@ -93,8 +95,9 @@ export class HallFight {
     this.slots = new HallSlots(around);
     this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
     if (armed) {
-      this.arms = new HallArms({ ...around, strikes: this.hews.bind(this), flies: this.thrown.has.bind(this.thrown),
-        heaves: this.thrown.throws.bind(this.thrown) });
+      const own = { ...around, strikes: this.hews.bind(this), flies: this.thrown.has.bind(this.thrown),
+        heaves: this.thrown.throws.bind(this.thrown) };
+      this.arms = armed === 'ranger' ? new HallArcher(own) : new HallArms(own);
     }
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
@@ -240,6 +243,7 @@ export class HallFight {
     if (what.kind === 'bursts') { this.breaks(what.at, what.far); }
     if (what.kind === 'smites') { this.breaks(what.at, 1); }
     if (what.kind === 'treads') { this.breaks(what.at, what.far); }
+    if (what.kind === 'sticks') { this.breaks(what.at, 0.3); }
   }
   private breaks(at: Place, far: number, way?: Place): void { this.jars?.breaks(at, far, this.say.bind(this), way); }
   private lands({ id, ability, times = 1, back, toward, force = 1 }: Bolt, foe: Body): void {
@@ -249,11 +253,11 @@ export class HallFight {
       this.told({ with: ability, way, bolt: id, back });
     }
   }
-  // A stroke of whoever fights with arms has come to somebody.
-  private hews(on: Body, { when, way, back, act = 'melee', force = 1 }: { when: string; way: Place; back: number;
-    act?: string; force?: number }): void {
+  // A stroke of whoever fights with arms, or an arrow, has come to somebody.
+  private hews(on: Body, { when, way, back, act = 'melee', force = 1, with: by = 'stroke' }:
+  Parameters<Armed['strikes']>[1]): void {
     this.rules.does(this.player.fighter, this.rules.weaker(act, force), on.fighter.id, when);
-    this.told({ with: 'stroke', way, back });
+    this.told({ with: by, way, back });
   }
   // All who are so near to whoever plays are thrown back, by a level.
   flings(near: number, back: number): void {

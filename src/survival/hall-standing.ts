@@ -1,5 +1,5 @@
 import type { Thrust } from './hall-thrown';
-import type { Body, Ground, Happening, Place, SpellId } from './hall-types';
+import type { ArmId, Body, Ground, Happening, Place, SpellId } from './hall-types';
 
 // When a spell comes to somebody: a word of its own for this casting, with how much of its force, from where, and
 // how many squares it throws them back, besides what the blow itself does.
@@ -35,8 +35,15 @@ export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // theirs than a plain one (act), or with so much of its force; to have somebody
 // thrown; and whether one is thrown already, or lies for it.
 export interface Armed extends Around {
-  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string; force?: number }): void;
+  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string; force?: number;
+    with?: string }): void;
   heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean }
+// Those who fight with what is in their hand, and not with spells, as the fight has them: what they have learned
+// (holds); whom they have hold of; how much of a blow tells on them, and whether one comes to nothing (turns); their
+// signature let go, toward a place; and one of the foes down.
+export interface Arms { holds(arms: readonly ArmId[]): void; readonly held: Body | undefined;
+  readonly harm: number; turns(by: Body): boolean; signed(toward: Place, tick: number): void;
+  fallen(body: Body, tick: number): void; on(tick: number): void }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
 // (Body.to), and does the rest by itself. whom: whom a foe goes for; those: all whom it could, whoever plays
 // the first of them. strikes: a blow that has met somebody, for the rules to settle,

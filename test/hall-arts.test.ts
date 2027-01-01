@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { HallArms } from '../src/survival/hall-arms';
+import { HallArts } from '../src/survival/hall-arts';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallSelf } from '../src/survival/hall-self';
@@ -15,7 +15,7 @@ const straw = (at: Place, kind: Body['kind'] = 'rat'): Body => {
 };
 const begun = (foes: readonly Body[], ...arms: ArmId[]): HallFight => {
   const you = HallCast.you([0, 0], 'warrior');
-  const fight = new HallFight('one', open, you, { foes, slots: [], armed: true });
+  const fight = new HallFight('one', open, you, { foes, slots: [], armed: 'warrior' });
   new HallSelf(you, 'warrior').reads();
   Object.assign(you.fighter, { hp: 9000, maxHp: 9000 });
   fight.arms!.holds(arms);
@@ -80,11 +80,11 @@ describe('an art of arms', () => {
     expect(fight.arms!.turns(straw([1, 0]))).toBe(false);
   });
   test('of the three ways one is taken, and each art can be learned twice', () => {
-    expect(HallArms.lessons([])).toEqual(['planted', 'headlong', 'seize']);
-    expect(HallArms.lessons(['planted'])).toEqual(['planted', 'sweep', 'parry']);
-    expect(HallArms.lessons(['planted', 'parry', 'parry'])).toEqual(['planted', 'sweep']);
-    for (const id of HallArms.ids) {
-      for (const had of [[], [id]]) { expect(HallArms.told(id, had).says.split(' ').length).toBeLessThanOrEqual(9); }
+    expect(HallArts.lessons([])).toEqual(['planted', 'headlong', 'seize']);
+    expect(HallArts.lessons(['planted'])).toEqual(['planted', 'sweep', 'parry']);
+    expect(HallArts.lessons(['planted', 'parry', 'parry'])).toEqual(['planted', 'sweep']);
+    for (const id of (Object.keys(HallArts.all) as ArmId[])) {
+      for (const had of [[], [id]]) { expect(HallArts.told(id, had).says.split(' ').length).toBeLessThanOrEqual(9); }
     }
   });
   test('whoever leaps is off the floor, goes where they said, and walks on from there', () => {
