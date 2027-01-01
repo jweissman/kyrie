@@ -63,4 +63,7 @@ describe('the ledger the budget is spent by', () => {
   it('holds the whole of them to its ratchet, which only falls', () => {
     expect(SmallLane.whole()).toBeLessThanOrEqual(kept['small.whole'].value);
   });
+  it('is lowered by a landing to the sum and two seconds over, and never raised (OR-14223)', () => {
+    expect([500, 510, 511, 512, 513].map(whole => SmallLane.held(512, whole))).toEqual([502, 512, 512, 512, 513]);
+  });
 });

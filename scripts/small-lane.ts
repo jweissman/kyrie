@@ -111,6 +111,9 @@ export class SmallLane {
   static whole(warm = TestFor.warm()): number {
     return Math.round(Object.values(warm).reduce((n, ms) => n + ms, 0) / 1000);
   }
+  // What a landing lowers that ratchet to: the sum and two seconds over, so that a mend that comes after the seconds
+  // saved brings a spec of its own (DR-708); never above what is held already, and a sum over it as it is, refused.
+  static held(was: number, whole = this.whole()): number { return whole > was ? whole : Math.min(was, whole + 2); }
   private static said(lane: Lane, warm: Readonly<Record<string, number>>): string {
     const [run, left] = [lane.run, lane.left].map(specs => Math.round(this.sum(specs, warm) / 1000));
     return `test:small: ${lane.run.length} specs, ${run} s of the ledger's${lane.left.length
