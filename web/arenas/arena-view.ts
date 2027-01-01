@@ -229,12 +229,14 @@ export class ArenaView {
     const floor = tiles.laid(lens, size, points), who = standing.who(points, size);
     const open = opened.laid(lens, size, points);
     const [{ at }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
+    const birds = standing.birds(size, still), { high } = ArenaStanding;
     const above = over.laid({ lens, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     return { more: floor.more || open.more || above.more, frame: { view: lens, points, size, still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: [...floor.tiles, ...open.tiles, ...below.laid()], over: above.tiles,
-      things: [...who, ...standing.loose(size), ...standing.crystals(size), ...standing.letters(size)]
-        .sort((a, b) => a.at[1] - b.at[1]),
+      things: [...who, ...standing.loose(size), ...standing.crystals(size), ...standing.letters(size),
+        ...birds.filter(b => b.up <= high)]
+        .sort((a, b) => a.at[1] - b.at[1]), aloft: birds.filter(b => b.up > high),
       rings: [{ at, wide: 0.55, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at, facing, part: swing } } } };
   }

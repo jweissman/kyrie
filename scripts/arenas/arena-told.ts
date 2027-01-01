@@ -31,9 +31,12 @@ export class ArenaTellings {
       rats: this.rats[kind] ?? 0, wakes: this.wakes, held: this.held(sheet),
       spawns: kind === this.wakes.arena ? [...told, ...this.throne(pointed)] : told };
   }
-  // The picture of a letter, which any arena may have one of.
+  // The pictures of a letter and of a dove, which any arena may have.
   static readonly letter = 'letter.webp';
-  static pictured({ size, unit, foot, turns }: Strip): object { return { file: this.letter, size, unit, foot, turns }; }
+  static readonly dove = 'dove.webp';
+  static pictured({ size, unit, foot, turns }: Strip, file = this.letter): object {
+    return { file, size, unit, foot, turns };
+  }
   private static errands({ kind, pointed }: Pick<ArenaSheet, 'kind' | 'pointed'>): ErrandTold[] {
     return pointed.filter(p => p.what === 'thing').flatMap(p => {
       const errand = Errands.of(kind, p.kind), [x, y, , tall] = p.at;

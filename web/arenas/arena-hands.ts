@@ -9,7 +9,8 @@ interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point):
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
 // fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is; and whoever
-// is there is walked by the arrows, or by W, A, S and D, strikes by the space bar, and uses what is before them by E.
+// is there is walked by the arrows, or by W, A, S and D, slowly with Shift held, strikes by the space bar, and uses
+// what is before them by E.
 export class ArenaHands {
   private readonly down: Finger[] = [];
   // Whether what is under the hand has been dragged, so that letting go is no press; and how it was last going, in
@@ -26,6 +27,9 @@ export class ArenaHands {
   private static readonly ways: Readonly<Record<string, Point>> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0],
     ArrowUp: [0, -1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] };
   private readonly held = new Set<string>();
+  // With Shift held they walk, at so much of their full pace.
+  private static readonly walks = 0.34;
+  private slow = false;
   private static readonly keys: Readonly<Record<string, number>> = { '+': 1.35, '=': 1.35, '-': 1 / 1.35, _: 1 / 1.35 };
   constructor(private readonly view: ArenaView, private readonly told: Told) {
     const { box } = view;
@@ -35,7 +39,7 @@ export class ArenaHands {
     box.addEventListener('pointerleave', () => { this.over = undefined; });
     box.addEventListener('wheel', this.wheeled.bind(this), { passive: false });
     window.addEventListener('keydown', this.keyed.bind(this));
-    window.addEventListener('keyup', e => { if (this.held.delete(e.code)) { this.headed(); } });
+    window.addEventListener('keyup', e => { if (this.held.delete(e.code) || this.paced(e)) { this.headed(); } });
     window.addEventListener('blur', () => { this.held.clear(); this.headed(); });
   }
   // What the hand is over is looked at again, the view having moved under it.
@@ -115,11 +119,20 @@ export class ArenaHands {
   // The way the keys held down now ask for, told again to whoever walks there.
   headed(): void {
     const ways = [...this.held].map(k => ArenaHands.ways[k]!);
-    this.told.walk([Math.sign(ways.reduce((n, w) => n + w[0], 0)), Math.sign(ways.reduce((n, w) => n + w[1], 0))]);
+    const [x, y] = [0, 1].map(i => Math.sign(ways.reduce((n, w) => n + w[i]!, 0))) as [number, number];
+    const by = this.slow ? ArenaHands.walks / (Math.hypot(x, y) || 1) : 1;
+    this.told.walk([x * by, y * by]);
+  }
+  // Whether Shift has gone down or up, while a way is asked for.
+  private paced({ shiftKey }: KeyboardEvent): boolean {
+    const turned = shiftKey !== this.slow;
+    this.slow = shiftKey;
+    return turned && this.held.size > 0;
   }
   private keyed(e: KeyboardEvent): void {
     const times = ArenaHands.keys[e.key], { box, lens } = this.view;
     if (e.altKey || e.ctrlKey || e.metaKey) { return; }
+    if (this.paced(e)) { this.headed(); }
     if (e.code in ArenaHands.ways) {
       e.preventDefault();
       if (!e.repeat) { this.view.frames.presses.heard(e.timeStamp); }

@@ -1,7 +1,7 @@
 import { Chance, type Box, type Fire, type Point, type Prop, type Side, type Structure, type StructureFixture,
   type StructureMark, type StructureCut, type StructureRoom, type StructureSpan, type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
-import type { Arena, ComeTo, Crystal, Phase, Pool, Spawn } from './arena-types';
+import type { Arena, ComeTo, Crystal, Phase, Pool, Roost, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
@@ -18,6 +18,7 @@ export class ArenaDraft {
   private readonly phases: Phase[] = [];
   private readonly water: Pool[] = [];
   private readonly told: ComeTo[] = [];
+  private readonly roosts: Roost[] = [];
   private readonly piers = new Map<string, Line[]>();
   private readonly ways: StructureWay[] = [];
   private readonly marks: StructureMark[] = [];
@@ -149,6 +150,8 @@ export class ArenaDraft {
     this.told.push({ name, ...to, ...fire && { fire: { name: `${name}/${fire.kind}`, ...fire } } });
     return this;
   }
+  // Birds come down there, and so many sleep there at first.
+  roost(at: Point, reach: number, many = 0): this { this.roosts.push({ at, reach, many }); return this; }
   // An arch from the middle of one pier to that of another.
   span(from: Point, to: Point, how: Span): this { this.spans.push({ from, to, ...how }); return this; }
   // A phase of the moon in its ring, which whoever is about may walk over.
@@ -247,6 +250,7 @@ export class ArenaDraft {
       ...this.crystals.length && { crystals: this.crystals },
       ...this.phases.length && { phases: this.phases },
       ...this.water.length && { water: this.water },
+      ...this.roosts.length && { roosts: this.roosts },
       ...this.told.length && { comes: this.told }, ...stops && { stops } };
   }
 }

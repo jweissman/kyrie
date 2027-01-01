@@ -16,15 +16,16 @@ export class ArenaWings {
       this.moved(part, StructureJoined.point(at, from)))];
     return { ...parts[0]!, record, from, spawns: parts.flatMap(p => p.spawns),
       crystals: parts.flatMap(p => p.crystals ?? []), phases: parts.flatMap(p => p.phases ?? []),
-      water: parts.flatMap(p => p.water ?? []), comes: parts.flatMap(p => p.comes ?? []) };
+      water: parts.flatMap(p => p.water ?? []), comes: parts.flatMap(p => p.comes ?? []),
+      roosts: parts.flatMap(p => p.roosts ?? []) };
   }
   private static moved(arena: Arena, by: Point): Arena {
-    const { start, spawns, crystals = [], phases = [], water = [], comes = [] } = arena;
+    const { start, spawns, crystals = [], phases = [], water = [], comes = [], roosts = [] } = arena;
     const [to, box, line] = [StructureJoined.point, StructureJoined.box, StructureJoined.line];
     return { ...arena, start: to(start, by),
       spawns: spawns.map(s => ({ ...this.at(s, by), ...s.through && { through: box(s.through, by) } })),
       crystals: crystals.map(c => ({ ...this.at(c, by), stand: to(c.stand, by) })),
-      phases: phases.map(p => this.at(p, by)),
+      phases: phases.map(p => this.at(p, by)), roosts: roosts.map(r => this.at(r, by)),
       water: water.map(w => ({ ...w, at: line(w.at, by), seen: line(w.seen, by) })),
       comes: comes.map(c => ({ ...this.at(c, by), ...c.fire && { fire: this.at(c.fire, by) } })) };
   }

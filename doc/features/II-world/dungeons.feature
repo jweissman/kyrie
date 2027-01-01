@@ -1724,6 +1724,12 @@ Feature: Dungeons and sites
     In: the king's letter
     Test: is left at the riders' stone, which says then that it is on its way, and the gate is open still
 
+  Scenario: Birds asleep in the forecourt shift for one who walks by, and go up over the arches before one who runs
+    Spec: test/arena-birds.test.ts
+    In: the birds of an arena
+    Test: only shift for one who walks through them, and go up before one who runs, or strikes
+    Test: go over the arches, are some twenty seconds in the air, and sleep again together at another place
+
   Scenario: The telescope stands on three legs, with daylight between them
     Spec: test/structures-drawn.test.ts
     In: the fittings of a great place

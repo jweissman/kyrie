@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaBeen } from './arena-been';
+import { ArenaBirds, type Bird } from './arena-birds';
 import { ArenaBlows, type Figures } from './arena-blows';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
@@ -20,6 +21,7 @@ export class ArenaPlay {
   readonly walk: ArenaWalk;
   readonly rats: ArenaRats;
   readonly loose: ArenaLoose;
+  readonly birds: ArenaBirds;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
   // A way that they have gone on to, and are not yet through.
@@ -48,6 +50,7 @@ export class ArenaPlay {
     this.rats = new ArenaRats(this.ground, this.draws, rat ?? ArenaPerson.nobody,
       { many: rat ? arena.rats ?? 0 : 0, from: arena.start.at });
     this.loose = new ArenaLoose(arena, this.ground, this.draws);
+    this.birds = new ArenaBirds(arena.roosts ?? [], this.ground, this.draws);
     this.walk = new ArenaWalk(this.ground, arena.start.at);
   }
   // Come in by a way of it, facing in; or where one comes in first.
@@ -61,7 +64,9 @@ export class ArenaPlay {
   get figures(): Figures { return this.person.figures; }
   get left(): number { return this.person.left; }
   // Whether anything there moves, or may at any time.
-  get moving(): boolean { return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0; }
+  get moving(): boolean {
+    return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir;
+  }
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
   get down(): boolean { return this.lain > 0; }
@@ -94,6 +99,7 @@ export class ArenaPlay {
     if (!this.lain) { this.leads ??= this.ways.at(walk.at, this.stood > 2); }
     if (this.swing) { this.swung(); }
     this.loose.on(this.flown.bind(this));
+    this.birds.on({ at: walk.at, pace: walk.pace, strikes: this.swing === ArenaBlows.lands });
     const harm = this.rats.on({ at: walk.at, runs: walk.pace > 0.4, stood: this.stood, figures: this.figures });
     if (harm && !this.lain) { this.hurt(harm); }
   }
@@ -136,6 +142,9 @@ export class ArenaPlay {
   }
   thingAt({ at, was, before, turn }: Thing): { at: Point; turn: number } {
     return { at: this.partly(was, at), turn: before + (turn - before) * this.part };
+  }
+  birdAt({ at, was, up, rose }: Bird): { at: Point; up: number } {
+    return { at: this.partly(was, at), up: rose + (up - rose) * this.part };
   }
   private partly(was: Point, at: Point): Point {
     return [was[0] + (at[0] - was[0]) * this.part, was[1] + (at[1] - was[1]) * this.part];
