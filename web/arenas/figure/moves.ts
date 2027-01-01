@@ -34,8 +34,9 @@ export class Moves {
   }
   private static going(part: number, runs: boolean): Pose {
     const feet = [0, 0.5].map(off => this.foot(runs ? this.runs : this.walks, part + off)) as [FootPose, FootPose];
-    // The arms go against the feet, and the shoulders against the hips.
-    const apart = (feet[1].ahead - feet[0].ahead) / (runs ? 50 : 40),
+    // The arms go against the feet, and the shoulders against the hips: in a run, as far as a robe's sleeve has room
+    // to under a cloak.
+    const apart = (feet[1].ahead - feet[0].ahead) / (runs ? 54 : 40),
       bob = Math.cos((part - (runs ? 0.09 : 0.02)) * 4 * Math.PI);
     
     return { down: runs ? 5.6 + 1.8 * bob : 2 + bob, lean: runs ? 0.24 : 0.03, twist: -apart * (runs ? 0.3 : 0.16),
