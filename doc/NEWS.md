@@ -608,6 +608,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The page and its engine are a little lighter,** each by about a tenth of a megabyte: they carried notes on 1,600 paintings that only the tool which files them reads.
 - The net of light in the hall's pools no longer goes first when a screen falls behind: it costs next to nothing, and was missed.
 - In the castle the view goes with whoever walks from the first frame; it was up to four tenths of a second behind at a turn. From the hand to the eye, and every frame, now has a budget (DR-744).
+- **Mirror images deceive** (OR-14387): a foe that strikes picks one of them, and is right once in as many as there are; one that is struck goes out, and a crowd parts to get at them.
+- **Nine more spells** in the hall, each with its own way and picture, so that a run to level 20 no longer runs out of new ones.
+- **The nova finds its foes** (OR-14388): its ring harms and throws as it passes, and then a missile rises for each who is in reach and comes down on that one. Of a hundred, 94 and
+  more strike; it had been 5 to 12 in 36.
+- **No wall is a safe place behind a narrow door** (OR-14366): who waits there too long with no way to you climbs, and comes down from the gallery in your own room. Seen in
+  the air before they land. A wing is still the better place to stand, though no longer for good.
+- **The Salt Quay has four storeys with somebody on each** (OR-14373): a raker's lamp in the cellars, the Wives' tally with one stroke missing, the page Orrin on the Row, and the Lapwing's master.
 
 ## Next to land
 
