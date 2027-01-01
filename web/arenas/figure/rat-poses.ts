@@ -12,29 +12,35 @@ type Moved = readonly number[];
 // swung forward.
 interface Held { root?: Moved; back: number; head: number; sway: readonly [number, number]; legs: readonly number[] }
 
-// A rat as it goes: it runs in bounds, its back bending and its tail after it; it stands and smells the air; and dead
-// it lies on its side.
+// A rat as it goes: it runs in bounds, its back bending and its tail after it; it stands and smells the air; struck, it
+// shrinks back and comes on again; and dead it lies on its side.
 export class RatPoses implements Played {
   private static readonly moments = { run: 12, still: 8, fall: 6 } as const;
   // How many squares it covers in a bound, and in how many seconds it has smelt about.
   private static readonly bound = 1.25;
   private static readonly smells = 2.6;
+  // By what part of being hurt it has shrunk as far back as it will.
+  private static readonly shrinks = 0.22;
   constructor(private readonly poses: Poses) {}
   async ready(wait: () => Promise<unknown>): Promise<void> {
-    for (const [pace, lies] of [[1, 0], [0, 0], [0, 1]] as const) {
+    for (const [pace, lies, hurt] of [[1, 0, 0], [0, 0, 0.5], [0, 1, 0]] as const) {
       await wait();
-      this.pose({ of: 'rat', facing: 0, gone: 0, pace, lies }, 0);
+      this.pose({ of: 'rat', facing: 0, gone: 0, pace, lies, hurt }, 0);
     }
   }
-  pose({ gone, pace, lies = 0 }: Body, seconds: number): Between {
-    const { poses } = this, { moments, run, still, falls } = RatPoses;
+  pose({ gone, pace, hurt = 0, lies = 0 }: Body, seconds: number): Between {
+    const { poses } = this, { moments, run, still, falls, hurts, shrinks } = RatPoses;
     if (lies) { return poses.through('rat fall', [moments.fall, lies], falls); }
-    return pace ? poses.round('rat run', [moments.run, gone / RatPoses.bound], run)
+    const goes = pace ? poses.round('rat run', [moments.run, gone / RatPoses.bound], run)
       : poses.round('rat still', [moments.still, seconds / RatPoses.smells], still);
+    if (hurt <= 0 || hurt >= 1) { return goes; }
+    // Whatever it was at, it goes so far from that to this, quickly, and comes slowly back.
+    const u = hurt < shrinks ? hurt / shrinks : (1 - hurt) / (1 - shrinks);
+    return [goes[goes[2] < 0.5 ? 0 : 1], poses.round('rat hurt', [1, 0], hurts)[0], u * u * (3 - 2 * u)];
   }
   private static run(this: void, part: number): Float32Array {
     const t = part * 2 * Math.PI, s = Math.sin(t), { body, turned } = RatPoses;
-    const up = 2 * Math.max(0, Math.sin(t + 0.9));
+    const up = 0.3 + 2 * Math.max(0, Math.sin(t + 0.9));
     return body({ root: turned([0, 0, 0], {}, [0, 0, up]), back: 0.2 * s, head: -0.14 * s, sway: [0.3, t],
       legs: [t, t + 0.5, t + 2.7, t + 3.2].map(at => 0.95 * Math.sin(at)) });
   }
@@ -42,6 +48,11 @@ export class RatPoses implements Played {
     const t = part * 2 * Math.PI;
     return RatPoses.body({ back: 0.02 * Math.sin(t), head: 0.1 + 0.1 * Math.sin(t) * Math.cos(2 * t),
       sway: [0.1, t], legs: [0, 0, 0, 0] });
+  }
+  // Back on its haunches, its head down and its tail up and aside.
+  private static hurts(this: void): Float32Array {
+    return RatPoses.body({ root: RatPoses.turned([-6, 0, 0], { aside: 0.3 }, [-7, 0, 2.6]), back: -0.2, head: -0.35,
+      sway: [0.55, 1.2], legs: [0.5, 0.35, 0.75, 0.6] });
   }
   private static falls(this: void, part: number): Float32Array {
     const root = RatPoses.turned([0, 0, 8], { over: part * 1.4 }, [0, 0, 1.2 * part]);

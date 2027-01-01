@@ -9,6 +9,8 @@ export const moments: Readonly<Record<string, Moment>> = {
   linger: { seconds: 2.5, size: [1.5, 1.5], strong: [0.95, 0.95] },
   // Of a bolt: it breaks where it lands, widening as it goes out.
   breaks: { seconds: 0.36, size: [0.3, 1], strong: [0.9, 0] },
+  // Of dust out of a coat: out at once, and then it thins.
+  puffs: { seconds: 0.5, size: [0.3, 1], strong: [1, 0] },
   fade: { seconds: 1.4, size: [1.5, 1.7], strong: [0.95, 0] },
 };
 

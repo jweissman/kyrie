@@ -14,8 +14,10 @@ export interface Stood { id: string; at: Point; put: [number, number]; unit: num
   body?: Body;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
 // A body in the round, for a painter that can have it drawn so: who it is, by the name its clothes go by; which way it
-// faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or down.
-export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; lies?: number }
+// faces; how many double steps it has gone, and at how much of its full pace; and how far through a blow, or through
+// being hurt by one (a rat alone as yet), or down.
+export interface Body { of: string; facing: number; gone: number; pace: number; swing?: number; hurt?: number;
+  lies?: number }
 // Something loose: where on its picture it is, and its shadow (cut, shade), and where in either of those the middle of
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that

@@ -2042,6 +2042,15 @@ Feature: Fights that cost
     Status: closed (31 Dec): web/effects/spell-marks.ts, handed on by a thing's mark or a frame's marks (arena-painter.ts). Twenty
       in the air cost 1.5 ms of script a frame. With effects off a page's own picture of a bolt is drawn
 
+  @OR-14152 @P2
+  Scenario: A rat that is struck shrinks back and comes on, and dust flies from its coat the way the blow went
+    Spec: test/small/figure-mesh.test.ts
+    In: the joints as they go
+    Test: a rat has fewer than two hundred and fifty faces, and is on the floor as it runs, smells about, is hurt and lies dead
+    Sources: OR-14152: a blow that lands is seen on whoever it met, and never as gore (DR-589)
+    Status: closed (1 Jan): how far through it a body is (Body.hurt, arena-painter.ts), and web/effects/blow-marks.ts for
+      the dust, which gives no light. Nobody but a rat shrinks from a blow as yet
+
   @OR-14114 @P1 @requirement
   Scenario: Ten fights of a first evening are watched press by press, and what a fight asks of a player is said
     Wanted: "normal combat really needs a rethink"; "The normal condition of combat should be forward progression" | the

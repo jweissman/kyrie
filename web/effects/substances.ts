@@ -11,6 +11,9 @@ export const substances: Readonly<Record<string, Substance>> = {
   smoke: { colours: [[52, 48, 52], [64, 60, 64], [80, 75, 78], [98, 92, 94]], strong: 0.26, hides: 1,
     rises: 8, widens: 1.9, sways: 1.3, starts: 0.45,
     grain: { size: 1.3, long: 1.5, ragged: 0.8, speed: 0.5 } },
+  // Beaten out of a coat, or off a floor.
+  dust: { colours: [[92, 82, 72], [122, 110, 97], [150, 137, 121], [176, 163, 146]], strong: 0.9, hides: 1,
+    rises: 0.3, widens: 1.3, sways: 0.1, grain: { size: 0.62, long: 1, ragged: 1.7, speed: 0.3, gaps: 0.5 } },
   embers: { colours: [[190, 54, 10], [255, 120, 30], [255, 178, 80], [255, 236, 190]], strong: 1, hides: 0.4, least: 3,
     rises: 4.6, widens: 1.5, sways: 0.7, grain: { size: 0.5, long: 1, ragged: 0, speed: 0.8, loose: 1 } },
   mist: { colours: [[150, 160, 180], [172, 181, 198], [194, 202, 215], [214, 220, 230]], strong: 0.5, hides: 1,
