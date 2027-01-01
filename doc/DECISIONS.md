@@ -6927,3 +6927,28 @@ The owner, 1 January: "We should really put the whole turn under a budget so we 
 Trade-off: today the late hall is over it, at 14 to 16 ms on the page's thread, of which the painter has ten. Until that is mended, new effects wait on it, and the ones that are made already come in.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-whole-turn-under-a-budget.md). Adds to: DR-015, DR-286. Rows: OR-14392, OR-14393.
+
+### DR-745 · Foes come in waves that each ask one thing, with a breath between; and one of them is a captain with a spear, who fights · 2027-01-01 · active
+The owner, 1 January: "a really fast/aggressive adversary, who jumps into combat, deals area damage to you and starts doing spear attacks (he backs into defensive posture and throws if you aggress.)"; "more variety in the enemy waves and to
+get some proper prep time between them". The lead's calls, which can be taken back:
+
+- **The captain** leaps, thrusts, gives ground, throws, and runs for the spear, by what whoever plays does; each is seen before it comes, and leaves an opening ([the spear, and the waves](design/2027-01-01-the-spear-and-the-waves.md)).
+- **Eight waves,** each with a face and a question. No two alike follow one another.
+- **A breath of twenty seconds,** later eight: gold comes in, levels are chosen, things are put on and set down, and the hall tells what comes next. Whoever is ready knocks at a door.
+- **Levels are chosen in the breath,** and no longer stop the fight, but for the first two.
+
+Trade-off: a breath can take the frenzy out of a run (DR-729). So as many foes come in the same time as before, and the slope is measured again with it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-spear-and-the-breath-between-waves.md). Adds to: DR-729, DR-737. Rows: OR-14394, OR-14396.
+
+### DR-746 · The city is furnished from whole plans, by who lives there, and its districts differ by how they build · 2027-01-01 · active
+The owner, 1 January, of the branch rooms-city-0101: "it supports what we need to make the cityscape plausible but should hopefully also improve feel broadly if we integrate carefully". The lead's calls, which can be taken back:
+
+- **The branch comes in whole** and by itself, before whatever is built on it.
+- **Whole plans are used, and not single props:** a frontage, a recess, a court, a civic hall, turned together with the space that it keeps free.
+- **Each district builds in one tradition,** and a stranger's house in it is seen to be a stranger's: river merchants about the market, the coastal poor on the Row, the imperial in the King's Court.
+- **The Salt Quay is the first to use it,** then the market basin, then the rooms under the palace.
+
+Trade-off: what Cities has drawn for the quay already is set against these plans piece by piece, and the better one stays.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-spear-and-the-breath-between-waves.md). Adds to: DR-734, DR-738. Row: OR-14397.
