@@ -572,6 +572,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   with it (OR-14325). No place that is offered has such floors yet.
 - **Fireball in the hall** (OR-14319), from the fifth level: gathered at the hand, thrown into the thickest of them, a fire that holds people in it,
   throws and blackens them, and leaves smoke, embers and a scorch.
+- **Whoever is played runs as a person does** (DR-720, OR-14327): a foot that is down stays on its place, the knee comes through bent, the body
+  leans into a start and a turn and is brought up by a foot, and staff and sword are held in the fist. A key is answered as soon as it was.
 
 ## Next to land
 

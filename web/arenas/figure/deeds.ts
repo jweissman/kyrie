@@ -1,6 +1,6 @@
 import { Bones } from './bones';
 import type { Pose } from './joints';
-import { Moves, type Move } from './moves';
+import type { Move } from './moves';
 import { Stances, type Stance } from './stances';
 import type { V } from './space';
 
@@ -35,7 +35,7 @@ export class Deeds {
   }
   private static readonly tall = 118;
   private static casts(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
-    const pose = Stances.of(stance, move, Moves.of(move, step)), [left, right] = pose.arms, still = move === 'stand';
+    const pose = Stances.at(stance, move, step), [left, right] = pose.arms, still = move === 'stand';
     const [x, y, z, twist, lean, given] = this.reached(part)
       .slice(1) as [number, number, number, number, number, number];
     return { ...pose, down: (pose.down ?? 0) + (still ? 3 * given : 0), lean: (pose.lean ?? 0) + lean,
@@ -54,7 +54,7 @@ export class Deeds {
     return Bones.of(does([move, step]), [does([move, step - 0.05]), does([move, step - 0.09])]);
   }
   private static strikes(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
-    const { blow } = this, pose = Stances.of(stance, move, Moves.of(move, step)), [left, right] = pose.arms;
+    const { blow } = this, pose = Stances.at(stance, move, step), [left, right] = pose.arms;
     const i = Math.max(1, blow.findIndex(([when]) => when >= part)), [a, b] = [blow[i - 1]!, blow[i]!];
     const t = (part - a[0]) / (b[0] - a[0]), ease = t * t * (3 - 2 * t);
     const [round, high, out, given] = [1, 2, 3, 4].map(k => a[k]! + (b[k]! - a[k]!) * ease) as
@@ -74,14 +74,14 @@ export class Deeds {
   }
   // Struck: the chest gone back and turned from it, the head down, the left arm come up before them, and a foot behind.
   static hurt(stance: Stance): Float32Array {
-    const pose = Stances.of(stance, 'stand', Moves.of('stand', 0)), [left, right] = pose.arms;
+    const pose = Stances.at(stance, 'stand', 0), [left, right] = pose.arms;
     return Bones.of({ ...pose, down: 8, lean: -0.42, twist: 0.5, nod: 0.42, look: -0.35,
       arms: [{ ...left, to: [-6, 20, 78], by: 0.85 }, { ...right, out: 0.5, by: 0.5 }],
       feet: [{ ahead: 9, up: 0, wide: 2 }, { ahead: -15, up: 0, wide: 4 }] });
   }
   // The body as it stands, gone over backward about its heels, and its back come to lie on the floor.
   private static falls(stance: Stance, part: number): Float32Array {
-    const pose = Stances.of(stance, 'stand', Moves.of('stand', 0));
+    const pose = Stances.at(stance, 'stand', 0);
     const rows = Bones.of({ ...pose, nod: 0.1, down: 2 + 9 * part * (1 - part) * 4 });
     const over = part * part * Math.PI / 2, [c, s] = [Math.cos(over), Math.sin(over)];
     for (let bone = 0; bone < Bones.many; bone++) {

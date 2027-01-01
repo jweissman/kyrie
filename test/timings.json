@@ -3277,6 +3277,7 @@
     "test/places.test.ts": 2900,
     "test/hall-news.test.ts": 2000,
     "test/hall-harms.test.ts": 1500,
-    "test/hall-fireball.test.ts": 3500
+    "test/hall-fireball.test.ts": 3500,
+    "test/figure-borne.test.ts": 600
   }
 }

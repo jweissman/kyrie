@@ -1,4 +1,5 @@
 import { ArenaGait, type Gait } from './arena-gait';
+import type { Carriage } from './figure/carriage';
 import { LightHeld } from './figure/light-held';
 
 type Spot = readonly [number, number];
@@ -9,9 +10,9 @@ const inks = { cloth: '#8a6f4d', shade: '#5f4a33', dim: '#43341f', belt: '#33261
 // of their full pace they are at, from 0, standing, to 1. swing: how far they are through a blow. lies: how far they
 // have gone down. casts: their left arm held out at what a spell of theirs goes to, by the compass, and how far it is
 // up. light: whether they hold one up in their left. look: their clothes, by the colour of each, and what they
-// hold, which may be changed at any time.
+// hold, which may be changed at any time. borne: how their weight comes after them, where they are drawn so.
 export interface Bearing { facing: number; gone: number; pace: number; swing?: number; lies?: number; look?: Look;
-  casts?: Casting; light?: boolean }
+  casts?: Casting; light?: boolean; borne?: Carriage }
 export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' | 'staff' | 'sword' };
 interface Casting { aim: number; up: number }
 // A hand held up, and whether it is before the body.
