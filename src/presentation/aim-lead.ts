@@ -328,15 +328,22 @@ export class AimLeading {
     const recall = CompanyRecall.of(campaign), about = new Set([...named].map(id => CompanyRecall.where(campaign, id)));
     const open = !recall.been(legs!.at(-1)!.to) || !!KnownWays.first(campaign, here,
       id => levels.has(AimSought.level(byId, id) ?? '') && (!recall.been(id) || about.has(id)), { able: true });
-    return open && !this.returned(campaign, legs!, site!) ? { aim, source: 'beyond', next: [first] } : undefined;
+    // A room there it has been in that holds what the aim names is gone back to, wherever the rest lies.
+    const kept = [...about].some(id => !!id && byId.get(id)?.space?.kind === 'room' && recall.been(id)
+      && levels.has(AimSought.level(byId, id) ?? ''));
+    return open && !this.returned(campaign, legs!, site!, kept) ? { aim, source: 'beyond', next: [first] } : undefined;
   }
   // Whether, come by a way to a room it has been in, the rest of the site would be led straight back along it: all that
   // is left of that level past a fight the company could fall in, a quiet room of this one still unseen. Between the
   // two ends of a shaft a warrior had been led down for the aim's level and up for the ore pass, twice (OR-13610).
+  // Or led back to here round another way, where that one is a drop: from the head of a shaft to the top of an ore
+  // chute for the level at its foot, and back from the top, a spring of this level unseen, over and over (OR-14172).
   private static returned(campaign: CampaignView, legs: readonly { from: string; to: string }[],
-    site: string): boolean {
+    site: string, kept: boolean): boolean {
     const { from, to } = legs.at(-1)!;
-    return CompanyRecall.of(campaign).been(to) && SiteRest.way({ campaign }, to, site)?.[0] === from;
+    if (!CompanyRecall.of(campaign).been(to)) { return false; }
+    const rest = SiteRest.way({ campaign }, to, site);
+    return rest?.[0] === from || !kept && !!rest?.includes(legs[0]!.from);
   }
   // In the place it is gone to by, at what it is toward (where the company knows it to be: OR-881), or on the way
   // from the one to the other; or gone in by it (AimSought.comeTo).

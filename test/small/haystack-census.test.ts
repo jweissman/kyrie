@@ -34,6 +34,9 @@ ${'A sentence of it. '.repeat(80)}`;
       '{\n  "gold.coin": 9,\n  "horizons.rules": 24,\n  "layers.a -> b": 1\n}');
     expect(told.map(r => [r.name, r.value, r.direction, r.held, r.line])).toEqual([['horizons.rules', 23, 'lower', 24, 3],
       ['layers.a -> b', 0, 'lower', 1, 4], ['layers.c -> d', 1, 'lower', 0, 1]]);
+    // One that came to nothing and has no line is told of at none, and comes back as a rise (canon-reads, 31 December).
+    const [back, none] = HeldNumbers.beside({ 'layers.c -> d': 1 }, {}, '', ['layers.c -> d', 'layers.e -> f']);
+    expect([back, none].map(r => [r!.name, r!.value, r!.held])).toEqual([['layers.c -> d', 1, 0], ['layers.e -> f', 0, 0]]);
   });
   it('holds a row and a ruling once named for ever, and a name made of a title for as long as the title stands', () => {
     const of = (...items: string[]): Census => ({ items, pins: [], capabilities: [] });
