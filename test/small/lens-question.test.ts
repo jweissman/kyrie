@@ -172,7 +172,8 @@ describe('a fight\'s hand', () => {
     const rows = (spells: Choice[]) => FightHand.of([section('strike', [move('strike')]), section('spells', spells)]).levels.spells!
       .map(p => p.rows.map(r => r.id));
     expect(rows(shut(3))).toEqual([['s0', 's1', 's2', FightHand.back.id]]);
-    expect(rows(shut(4))).toEqual([['s0', 's1', 's2', FightHand.more], ['s3', FightHand.back.id]]);
+    // Nor another page of it, where nothing could be done either (OR-14284).
+    expect(rows(shut(4))).toEqual([['s0', 's1', 's2', FightHand.back.id]]);
     expect(rows([...shut(3), move('light')])).toEqual([['s0', 's1', 's2', 'light']]);
   });
 });

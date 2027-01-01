@@ -33,7 +33,8 @@ export interface Choice {
   asks?: Asked;
   // cast: the spell cast for it, by whom and what it spends (Act.cast), which its note says too.
   note?: string; cast?: CastSaid; about?: string; risk?: boolean; minutes?: number; disabled?: string; gutters?: string;
-  roused?: string;
+  // idle: a fight's act that would do nothing in it now (FightIdle).
+  roused?: string; idle?: true;
   // What it is called standing alone, out of its group (see Act.alone); what it is said as apart from the words
   // joined before it by a dash, a way's or a group's ("Look at the corn-store padlock" of "To the old corn-store — look
   // at the corn-store padlock"), set where the engine joins them, never cut out of the label (OR-5201).
@@ -454,7 +455,7 @@ export class ChoiceList {
     const scope = ends ? `${a.odds === undefined ? '' : a.odds >= 1 ? 'sure, now · ' : `${this.odds(a.odds)} · `}${ends}` : a.targets.length ? ''
       : ({ party: 'the whole company', allies: 'every ally', enemies: 'every foe', all: 'everyone' } as Record<string, string>)[a.scope] ?? '';
     const note = [a.id === `company_${c.company?.order}` ? 'Current order' : '', FightPace.plain(a.id, c), a.turns, cost, a.gist, scope].filter(Boolean).join(' · ');
-    const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...FightPace.short(a.id, c), ...a.rank === undefined ? {} : { rank: a.rank }, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
+    const base = { id: `ability:${a.id}`, ...FightStakes.row(a), ...FightPace.short(a.id, c), ...a.rank === undefined ? {} : { rank: a.rank }, ...a.idle ? { idle: true as const } : {}, label: a.name, tone, about: a.id === 'flee' && c.grind ? `${c.grind} ${a.text}` : a.text,
       ...(note || a.step ? { note: [a.step?.leads, note].filter(Boolean).join(' · ') } : {}), ...SpellSchools.field([Metamagic.original(a.id)]) };
     if (!a.targets.length) { return { ...base, command: `${a.id}>` }; }
     const apart = BlowAsked.of(c, a.targets);

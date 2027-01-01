@@ -16,12 +16,13 @@ import { ZxCompany, type ZxOurs } from './zx-company';
 // each region stands is the grid's (ZxGrids.field), never its words': lighting a row or telling a line moves no box.
 // The painting shows only in the cells outside them.
 export interface ZxFieldParts {
-  foes: ZxFighter[]; log: { text: string; kind?: string }[]; company?: ZxFighter[];
+  // over: of a fight that has ended, how many rows there are to go on by.
+  over?: number; foes: ZxFighter[]; log: { text: string; kind?: string }[]; company?: ZxFighter[];
 }
 export class ZxField {
   // aimed: the fighter the lit row is aimed at, as the engine's row says it; children: the actions' own.
   static View({ grid, field, aimed, children }: { grid: ZxGrid; field: ZxFieldParts; aimed?: string; children: ReactNode }) {
-    const ours = field.company ?? [], at = ZxGrids.field(grid, ours.length);
+    const ours = field.company ?? [], at = ZxGrids.field(grid, ours.length, field.over);
     const stand = ZxStand.foes(field.foes, at.foes);
     const foes = useRef<HTMLUListElement>(null);
     Scrolled.useCue(foes, field.foes.map(f => [f.id, f.at, f.harm, ...f.marks].join(' ')).join());

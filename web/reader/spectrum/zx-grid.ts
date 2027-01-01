@@ -129,14 +129,16 @@ export class ZxGrids {
   // screen's (DR-631), and the telling and the rows the rest. The company is drawn as they are: at a desk at the
   // telling's right, from its head down, as wide as one of them or, past three, as the actions; on a phone over the
   // actions.
-  // ours: how many they are.
-  static field(grid: ZxGrid, ours = 1): ZxField {
+  // ours: how many they are. over: of a fight that has ended, how many rows there are to go on by: on a phone the rest
+  // of the actions' room is the telling's, whose end had lain under its fold below a hand's breadth of nothing
+  // (OR-14282).
+  static field(grid: ZxGrid, ours = 1, over = 0): ZxField {
     const { cols, rows } = grid;
     if (grid.phone) {
       // The company as high as their ranks of two are, on the lowest phones by smaller figures. Elsewhere the actions
       // have nine rows at the least: the heading, why the fight was handed back in two lines, three rows, and what the
       // lit one costs in two (eight, at 390 by 844 and one pixel to one, had cut the last of it).
-      const low = rows < 32, actions = Math.max(low ? 6 : 9, Math.round(rows * 0.28));
+      const low = rows < 32, actions = over ? Math.min(6, 3 + over) : Math.max(low ? 6 : 9, Math.round(rows * 0.28));
       const stand = Math.min(6, ZxGrids.ranks(ours, 2) - (low ? 1 : 0));
       const foes = Math.min(ZxGrids.foes, Math.max(4, rows - 6 - actions - stand));
       const log = rows - 3 - actions - stand - foes;

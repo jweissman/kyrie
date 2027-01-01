@@ -136,7 +136,7 @@ but seen.
 
 ### Seen beside
 
-All but the 99 are mended since, in this order, as OR-14280, OR-14281 and OR-14282.
+All but the 99 are mended since, in this order, as OR-14284, OR-14281 and OR-14282.
 
 - "More spells…" in a fight opens two pages of spells that cannot be cast, some of them beyond the mage's level. From
   the second the one open row is "Back", which goes to the first, whose one open row goes to the second. Only Escape

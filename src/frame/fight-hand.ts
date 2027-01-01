@@ -116,8 +116,7 @@ export class FightHand {
   // is no row of it, but on a page with nothing on it to press, which keeps a row's room for it (DR-540).
   private static paged(title: string, rows: Choice[], turns: Record<string, string> = {}, first = this.back):
     HandPage[] {
-    const cut = QuestionPages.counted(rows, '').map(p => p.rows), last = cut.at(-1) ?? [], act = this.room - 1;
-    if (last.length > act && last.every(c => c.disabled)) { cut.splice(-1, 1, last.slice(0, act), last.slice(act)); }
+    const cut = this.cut(rows);
     return cut.map((shown, n) => {
       const more = n < cut.length - 1, back = n ? this.back : first;
       return { title, back, to: this.within(turns, shown), rows: [...shown, ...more ? [{ id: this.more,
@@ -125,12 +124,22 @@ export class FightHand {
         note: `${n + 1} of ${cut.length}` }] : shown.every(c => c.disabled) ? [back] : []] };
     });
   }
+  // Cut after the last that can be pressed, what cannot filling the room left on its page and no page of its own: a
+  // mage out of spells had two pages of them, each leading only to the other (OR-14284). Where nothing can, one page
+  // says why, its way back the fourth.
+  private static cut(rows: Choice[]): Choice[][] {
+    const open = rows.findLastIndex(c => !c.disabled) + 1;
+    if (!open) { return rows.length ? [rows.slice(0, this.room - 1)] : []; }
+    const cut = QuestionPages.counted(rows.slice(0, open), '').map(p => p.rows), last = cut.pop()!;
+    return [...cut, [...last, ...rows.slice(open, open + this.room - last.length)]];
+  }
   private static within(turns: Record<string, string>, rows: Choice[]): Record<string, string> {
     return Object.fromEntries(rows.flatMap(r => turns[r.id] ? [[r.id, turns[r.id]!]] : []));
   }
-  // The moves of the fighter's own that can be used now, what would do most first (Choice.rank).
+  // The moves of the fighter's own that can be used now, what would do most first (Choice.rank); none that does nothing
+  // in a fight (idle).
   private static own(sections: Section[]): Choice[] {
-    return ['abilities', 'spells', 'carried'].flatMap(id => this.moves(sections, [], id)).filter(m => !m.disabled)
+    return ['abilities', 'spells', 'carried'].flatMap(id => this.moves(sections, [], id)).filter(m => !m.disabled && !m.idle)
       .sort((a, b) => (b.rank ?? 0) - (a.rank ?? 0));
   }
   private static choices(sections: Section[], id: string): Choice[] {
