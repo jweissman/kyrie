@@ -1160,6 +1160,39 @@ Try `["peristyle", "roundel"]` on the roof of a keep. A rose too small to read d
 A pair that would block a door, stair or passage drops out together. Round rooms and rooms with a cut or a hole
 keep their own floor treatments.
 
+### Setting out open ground
+
+Use `"lies": "ground"` for the local surface, including shingle by the sea and gravel under the hill.
+Use `"grass"` for a kept lawn. The same room can stand in different lands.
+
+```json
+{
+  "name": "the crossing", "was": "garden", "open": true, "size": [13, 17],
+  "lies": "ground", "forms": ["pass", "grove", "brook"], "pieces": []
+}
+```
+
+- A `pass` sets outcrops on opposite sides at different distances down the room.
+- A `grove` puts trees in the other corners. Below ground, calcite grows in their place.
+  Both need seven squares across and eight down. A plant can grow in the lee of a larger one only if that one fits.
+- A `bank` plants irises and bulrushes at the edges of a pond. Give the pond `"laid": ["pool"]`.
+- A `brook` needs seven squares across and ten down. It seeks a clear strip across the room and leaves
+  the approach to its bridge free. It yields to an architectural floor treatment or a stair in the way.
+  The stream stops feet. Planks carry them over and the two handrails stop a step off either edge.
+
+| Land | Outcrop | Low planting |
+| --- | --- | --- |
+| Forest | `tor` | `bracken` |
+| Desert | `hoodoo` | `pricklypear` |
+| Snow | `serac` | `heather` |
+| Ash | `basalt` | `fireweed` |
+| Shore | `tidepool` | `bulrush` |
+| Under | `flowstone` | `glowcaps` |
+
+For a single specimen, search the inventory for `landforms` or `wild plants` and the land.
+An outcrop takes two squares each way, a tuft one. The high rocks give cover. A tide pool,
+prickly pear and bamboo stop feet but let shots through. The other plants in the table let both through.
+
 ### Choosing a map prop
 
 Run `bun scripts/props.ts mechanical forge` to see fittings with both terms, or search for `forest`,

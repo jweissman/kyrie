@@ -1,3 +1,4 @@
+import { landscapes } from 'kyr-cartographer';
 import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
 import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
 import patterns from '../../data/generation/prop-patterns.json';
@@ -51,7 +52,34 @@ export class Inventory {
     if (!use) { throw new Error(`Missing use for ${id}`); }
     return { id, group, subject, use, rooms: [], tags: [], value: {}, source: this.plain, size: [1, 1] };
   }
+  private static outdoors(kind: StructureThing, subject: Subject): Item | undefined {
+    if (kind === 'handrail') {
+      const rooms = Object.keys(this.roles).filter(k => this.roles[k]!.forms?.includes('brook'));
+      return { ...this.entry(kind, 'fixture', subject), kind, rooms, size: [3, 1], tags: ['brook', 'bridge'],
+        source: 'stands.json · forms', value: { kind, how: 'walls', across: 3, along: 1 } };
+    }
+    const places = Object.entries(landscapes);
+    const rock = places.filter(([, l]) => l.rock === kind);
+    const low = places.filter(([, l]) => l.low === kind);
+    const bank = kind === 'iris' || kind === 'bulrush';
+    if (!rock.length && !low.length && !bank && kind !== 'bamboo') { return; }
+    const size = rock.length ? 2 : 1;
+    const forms: string[] = [];
+    if (rock.length) { forms.push('pass'); }
+    if (low.length || kind === landscapes.under.rock) { forms.push('grove'); }
+    if (low.length) { forms.push('pass'); }
+    if (bank || kind === 'glowcaps') { forms.push('brook'); }
+    if (bank) { forms.push('bank'); }
+    const rooms = Object.entries(this.roles).filter(([, r]) => r.forms?.some(s => forms.includes(s))
+      || r.pieces.some(p => p.kind === kind)).map(([room]) => room);
+    const tags = [...rock, ...low].map(([land]) => land);
+    return { ...this.entry(kind, 'fixture', subject), kind, size: [size, size], rooms, tags: [...tags, ...forms],
+      source: forms.length ? 'landscapes.ts · forms' : this.plain, cycle: rock.length ? 'landforms' : 'wild plants',
+      value: { kind, how: 'walls', across: size, along: size } };
+  }
   private static basic(kind: StructureThing, subject: Subject, laid?: StructureLaid): Item {
+    const outside = this.outdoors(kind, subject);
+    if (outside) { return outside; }
     const asks = Object.entries(this.roles).flatMap(([room, role]) =>
       role.pieces.filter(p => p.kind === kind && (!laid || p.laid === laid)).map(piece => ({ room, piece })));
     const cycle = Object.keys(this.table.fixtureCycles).find(k => this.table.fixtureCycles[k]!.kinds.includes(kind));

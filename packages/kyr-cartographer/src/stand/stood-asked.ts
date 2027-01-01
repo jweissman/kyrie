@@ -8,14 +8,14 @@ import type { StandRoom, StandWay } from './stand-types';
 // altar of a church, its own tiles.
 export type Laid = 'cross' | 'trodden' | 'pool' | 'carpet' | 'chancel';
 // A room's supports, clear walks and floor laid out together, before its furniture.
-export type RoomForm = 'aisle' | 'peristyle' | 'dais' | 'roundel';
+export type RoomForm = 'aisle' | 'peristyle' | 'dais' | 'roundel' | 'pass' | 'grove' | 'bank' | 'brook';
 export interface AskedStandRoom extends StandRoom {
   forms?: readonly RoomForm[];
   glazing?: Glazing; hanging?: Hanging; name: string; alike?: string; was: StructureUse; finish?: StructureFinish;
   // Which floor it is on: 0 is the ground, -1 is under it.
   floor?: number;
   // What open ground is; whether its ways to what is like it have no doors in them; and what stands in it.
-  lies?: 'grass' | 'earth' | 'path'; arched?: true; laid?: readonly Laid[]; pieces: readonly Piece[];
+  lies?: 'ground' | 'grass' | 'earth' | 'path'; arched?: true; laid?: readonly Laid[]; pieces: readonly Piece[];
 }
 export interface AskedStandWay extends StandWay { name: string; crawl?: true; state?: NonNullable<StructureWay['state']>; seen?: string }
 // A way that goes down out of the whole place through the floor of a room, and comes to no other: a crawl under the

@@ -19,7 +19,7 @@ type Wides = Record<'great' | 'mid' | 'bend', Coarse>;
 export class Terrain {
   static readonly night: Colour = [0.74, 0.76, 0.84];
   private static readonly earth: Colour = [112, 88, 60];
-  private static readonly of: Record<Exclude<StructureLand, 'under'>, Look> = {
+  private static readonly of: Record<StructureLand | 'beach', Look> = {
     forest: { low: [52, 68, 40], high: [92, 104, 58], tufts: 2.6, grass: [[38, 58, 32], [134, 146, 82]], stones: 0.12,
       stone: [118, 118, 108] },
     desert: { low: [128, 98, 62], high: [166, 132, 86], tufts: 0.1, grass: [[92, 78, 44], [158, 138, 84]], stones: 0.34,
@@ -28,13 +28,17 @@ export class Terrain {
       stones: 0.16, stone: [96, 104, 116] },
     ash: { low: [38, 35, 37], high: [62, 56, 56], tufts: 0, grass: [[0, 0, 0], [0, 0, 0]], stones: 0.7,
       stone: [84, 76, 76] },
+    under: { low: [51, 44, 48], high: [99, 81, 70], tufts: 0, grass: [[0, 0, 0], [0, 0, 0]], stones: 0.94,
+      stone: [126, 111, 96] },
+    beach: { low: [108, 103, 83], high: [192, 171, 123], tufts: 0.3, grass: [[83, 88, 55], [174, 157, 84]],
+      stones: 0.68, stone: [131, 122, 104] },
     shore: { low: [20, 48, 58], high: [36, 72, 80], tufts: 0, grass: [[0, 0, 0], [0, 0, 0]], stones: 0,
       stone: [0, 0, 0] } };
   private readonly look: Look;
-  private constructor(private readonly sheet: Sheet, private readonly name: Exclude<StructureLand, 'under'>,
+  private constructor(private readonly sheet: Sheet, private readonly name: StructureLand | 'beach',
     private readonly rgb: Float32Array) { this.look = Terrain.of[name]; }
   // Laid on the picture of a land, wherever that is seen.
-  static lay(sheet: Sheet, name: Exclude<StructureLand, 'under'>, [rgb, solid]: readonly [Float32Array, Float32Array]): void {
+  static lay(sheet: Sheet, name: StructureLand | 'beach', [rgb, solid]: readonly [Float32Array, Float32Array]): void {
     const terrain = new Terrain(sheet, name, rgb), { wide, tall, unit } = sheet, { night } = this;
     const wides: Wides = { great: terrain.wide(11, 1), mid: terrain.wide(3.4, 2), bend: terrain.wide(6, 3) };
     const trod = new Coarse(terrain.trodden(), unit / 4, wide), over = terrain.scattered(solid);

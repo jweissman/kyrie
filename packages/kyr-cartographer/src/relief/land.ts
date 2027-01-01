@@ -58,9 +58,12 @@ export class Land {
     }
   }
   // The land itself, laid where a building has no floor: before the light, which falls on it as on any floor.
-  bare(rgb: Float32Array): void {
-    const { sheet, sheet: { ground, unit, wide, tall, stone: { air } } } = this;
+  static bare(sheet: Sheet, rgb: Float32Array, land?: Land): void {
+    const { ground, unit, wide, tall, stone: { air } } = sheet;
     if (!ground) { return; }
+    // The sea lies beyond the shore. On the walkable side of its edge is shingle.
+    const floor = !land || land.name === 'shore' ? new Float32Array(rgb.length) : land.rgb;
+    if (floor !== land?.rgb) { Terrain.lay(sheet, land ? 'beach' : 'under', [floor, sheet.open.at]); }
     const near = new Coarse(ground, unit / 4, wide), ragged = Grain.of(unit * 0.8, 29), row = sheet.row();
     for (let y = 0, s = 0; y < tall; y++) {
       const by = near.read(y);
@@ -69,7 +72,7 @@ export class Land {
         const much = Math.min(1, Math.max(0, (by[x]! - 0.5 + (row[x]! - 0.5) * 0.5) * 7 + 0.5));
         if (by[x]! < 0.02 || much <= 0) { continue; }
         for (let i = 0; i < 3; i++) {
-          rgb[s * 3 + i] = rgb[s * 3 + i]! * (1 - much) + this.rgb[s * 3 + i]! / air[i]! * much;
+          rgb[s * 3 + i] = rgb[s * 3 + i]! * (1 - much) + floor[s * 3 + i]! / air[i]! * much;
         }
       }
     }

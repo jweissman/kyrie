@@ -29,7 +29,9 @@ export class Things {
     this.by = new ThingBrush(to);
   }
   // What takes long to paint, and lights nothing.
-  private static readonly great: ReadonlySet<PlanFixture['kind']> = new Set<PlanFixture['kind']>(['canopy', 'statue', 'figure', 'effigy']);
+  private static readonly great: ReadonlySet<PlanFixture['kind']> = new Set<PlanFixture['kind']>([
+    'canopy', 'statue', 'figure', 'effigy', 'basalt', 'serac', 'tor', 'hoodoo', 'tidepool', 'flowstone',
+    'heather', 'bracken', 'bulrush', 'pricklypear', 'bamboo', 'iris', 'fireweed']);
   static of(plan: FloorPlan, to: ThingPaint): Lamp[] {
     const { on } = to, things = new Things(to, Stones.of(plan).face);
     for (const f of plan.fixtures) {

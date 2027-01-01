@@ -6,7 +6,7 @@ import type { Finish } from './finishes';
 import { Grain } from './grain';
 import { Lamplight } from './light';
 import type { Wet } from './marks';
-import type { Land } from './land';
+import { Land } from './land';
 import type { Sheet } from './sheet';
 import { Turf } from './turf';
 import { Waters } from './waters';
@@ -34,7 +34,7 @@ export class FloorStone {
   // land: of a building in the open, what is there where it has no floor.
   static of(sheet: Sheet, lies: Brush, wet?: Readonly<Record<Wet, Field>>, land?: Land): Float32Array {
     const stone = new FloorStone(sheet);
-    stone.laid(); land?.bare(stone.rgb);
+    stone.laid(); Land.bare(sheet, stone.rgb, land);
     Turf.lay(sheet, stone.rgb);
     if (sheet.plan.floor.includes('water')) { stone.water(); }
     for (const kind of ['water', 'lava', 'ice'] as const) {

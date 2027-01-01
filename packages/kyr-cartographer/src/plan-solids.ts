@@ -13,6 +13,9 @@ export class PlanSolids {
   // How far a foot is kept from any wall.
   static readonly margin = 0.08;
   static readonly high: Partial<Record<StructureThing, number>> = { pillar: 0.75, tomb: 0.35, bier: 0.2, altar: 0.45,
+    tor: 1.18, hoodoo: 1.64, serac: 1.51, basalt: 1.55, tidepool: 0.4, flowstone: 1.32,
+    handrail: 0.81, bracken: 0.56, pricklypear: 1.1, heather: 0.45, fireweed: 1.05, iris: 0.92,
+    bulrush: 0.99, glowcaps: 0.92, bamboo: 1.42,
     statue: 0.8, brazier: 0.4, bench: 0.15, pew: 0.4, table: 0.3, stool: 0.2, bed: 0.175, shelf: 0.7, crate: 0.4,
     fruitstall: 1.7, silkstall: 1.7, spicestall: 1.7, balance: 1.34, spinningwheel: 1.3, windlass: 0.97,
     settle: 1, daybed: 0.78, foldingbench: 0.44, cedartub: 0.68, laver: 0.96, ewer: 1.28,
@@ -36,6 +39,7 @@ export class PlanSolids {
     settle: [0.14, 0.12, 0.14, 0.14], daybed: [0.1, 0.12, 0.16, 0.1], foldingbench: [0.14, 0.13, 0.14, 0.13],
     ewer: [0.16, 0.49, 0.16, 0.49], laver: [0.24, 0.24, 0.24, 0.24],
     bed: [0.175, 0.1, 0.175, 0.1],
+    handrail: [0.04, 0.78, 0.04, 0.02],
     shelf: [0.1, 0.1, 0.1, 0.5], crate: [0.175, 0.175, 0.175, 0.175], rack: [0.1, 0.1, 0.1, 0.6],
     anvil: [0.1, 0.35, 0.1, 0.35], hearth: [0.1, 0.1, 0.1, 0.35], chest: [0.1, 0.225, 0.1, 0.225],
     fire: [0.1, 0.1, 0.1, 0.1], throne: [0.65, 0.1, 0.65, 0.325], rubble: [0.1, 0.1, 0.1, 0.1],

@@ -15,6 +15,7 @@ interface Spot { across: number; down: number; wide: number; deep: number; facin
 // of the room down, evenly to both sides of its middle; none before a door, and none so that a door cannot be come to
 // from another.
 export class Stage {
+  private readonly water: Box[] = [];
   private readonly held = new Set<number>();
   // Where nothing stands but what one sits on: about a table; and the straight way between two doors that face.
   private readonly ring = new Set<number>();
@@ -82,6 +83,25 @@ export class Stage {
       const [pair] = this.spots(piece);
       if (this.pair(piece.kind, pair!.map(s => ({ ...s, down: s.down + off })))) { return; }
     }
+  }
+  // Keep the banks apart from the crossing. Nothing may stand in the water or on the boards.
+  channel(down: number, deep: number, bank: number): boolean {
+    const strip = this.local([0, down, this.wide, deep]);
+    const water = [0, this.wide - bank].map(x => this.local([x, down, bank, deep]));
+    if (!this.empty(strip) || !this.passes(water)) { return false; }
+    for (const side of water) { this.water.push(side); }
+    this.why = { by: 'record' };
+    this.put('handrail', this.local([bank - 1, down, 1, deep]), this.turned(0));
+    this.put('handrail', this.local([this.wide - bank, down, 1, deep]), this.turned(2));
+    this.hold(this.squares(strip));
+    this.keep([bank, down - 1, this.wide - bank * 2, deep + 2]);
+    return true;
+  }
+  // A group grows from its first plant. Where there is no room, leave the whole group out.
+  plant(kind: StructureThing, x: number, y: number, size = 1): boolean {
+    this.why = { by: 'record' };
+    const spot: Spot = { across: x, down: y, wide: size, deep: size, facing: 1 };
+    return this.spare(kind, this.box(spot)) && this.pair(kind, [spot]);
   }
   // A bay of a form takes the same tests for walls, stairs and passage as the furniture.
   bay(kind: 'pillar' | 'candlestand', a: Point, b: Point): void {
@@ -211,7 +231,7 @@ export class Stage {
   }
   // Whether every door can still be come to from every other, and most of the floor is still floor.
   private passes(more: readonly Box[]): boolean {
-    const all = [...this.fixtures.map(f => f.at), ...more];
+    const all = [...this.water, ...this.fixtures.map(f => f.at), ...more];
     return new Set(all.flatMap(at => this.squares(at))).size <= this.own.size * 0.45
       && Stage.crossed({ doors: this.doors, own: this.own, ground: this.ground }, all);
   }

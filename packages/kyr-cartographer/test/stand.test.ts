@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanChecks, PlanKnown, PlanTurn, PlanWalked, StructurePlan, StructureStood, StructureWalked,
+import { landscapes, PlanRelief, PlanStops, Reach, type StructureLand,
+  PlanChecks, PlanKnown, PlanTurn, PlanWalked, StructurePlan, StructureStood, StructureWalked,
   type AskedStandRoom, type AskedStandWay, type Box, type Point, type RoomForm, type StandAsked,
   type Structure } from '../src/index';
 
@@ -139,5 +140,60 @@ describe('forms within a room', () => {
     expect(StructurePlan.of(stood).shapes!.marks).toEqual(StructurePlan.of(House.stood).shapes!.marks);
     const below = StructurePlan.of(stood, { floor: -1 });
     expect(below.shapes!.marks.filter(m => m.lies === 'inlay' && m.at.length === 3)).toHaveLength(16);
+  });
+});
+
+describe('planting open ground', () => {
+  it('leaves a passage between the outcrops of each land and keeps the crossing open when turned', () => {
+    for (const land of Object.keys(landscapes) as StructureLand[]) {
+      const room: AskedStandRoom = { id: 'one', name: 'the crossing', was: 'garden', size: [13, 17],
+        open: true, lies: 'ground', forms: ['pass', 'grove', 'brook'],
+        pieces: [{ kind: 'bench', how: 'walls', across: 2, n: 3 }] };
+      const asked = { ...House.asked, land, rooms: [room], ways: [] };
+      const record = StructureStood.of(asked)!;
+      expect(StructureStood.of(asked)).toEqual(record);
+      expect(House.wrong(record)).toEqual([]);
+      const kinds = record.fixtures.filter(f => f.room === 'one').map(f => f.kind);
+      expect(kinds).toContain(landscapes[land].rock);
+      expect(kinds).toContain(landscapes[land].low);
+      let plan = StructurePlan.of(record);
+      for (let turn = 0; turn < 4; turn++) {
+        const [x, y, w, h] = plan.rooms[0]!.at;
+        const near: Point = w < h ? [x + w / 2, y + 3] : [x + 3, y + h / 2];
+        const far: Point = [x * 2 + w - near[0], y * 2 + h - near[1]];
+        const reach = new Reach(PlanStops.of(plan), 1);
+        expect(reach.from(near)[reach.point(far)]).toBeGreaterThan(0);
+        const shapes = plan.shapes!, marks = shapes.marks.filter(m => m.lies !== 'planks');
+        const wet = PlanStops.of({ ...plan, shapes: { ...shapes, marks } });
+        expect(new Reach(wet, 1).from(near)[reach.point(far)]).toBe(-1);
+        plan = PlanTurn.of(plan);
+      }
+    }
+  });
+  it('stops a shot at the high rock and leaves a way through flowering ground cover', () => {
+    const plan = StructurePlan.of(House.hall([])), [x, y] = plan.rooms[0]!.at;
+    for (const { rock, low } of Object.values(landscapes)) {
+      const fixtures = [{ kind: rock, facing: 1 as const, at: [x + 1, y + 2, 2, 2] as const },
+        { kind: low, facing: 1 as const, at: [x + 5, y + 2, 1, 1] as const }];
+      const { step, bolt, fine, wide } = PlanStops.of({ ...plan, fixtures });
+      const a = ((y + 3) * wide + x + 2) * fine, b = ((y + 2.5) * wide + x + 5.5) * fine;
+      expect([step[a], bolt[a]]).toEqual([1, rock === 'tidepool' ? 0 : 1]);
+      expect([step[b], bolt[b]]).toEqual([low === 'pricklypear' ? 1 : 0, 0]);
+    }
+  });
+});
+
+describe('drawing open ground', () => {
+  it('gives each outcrop and plant a distinct silhouette at map scale', () => {
+    const plan = StructurePlan.of(House.hall([])), [x, y] = plan.rooms[0]!.at;
+    const subjects = [...Object.values(landscapes).flatMap(l => [l.rock, l.low]), 'iris', 'bamboo'] as const;
+    const seen = new Set<number | bigint>();
+    for (const kind of subjects) {
+      const fixtures = [{ kind, facing: 1 as const, room: 'hall', at: [x + 4, y + 4, 2, 2] as const }];
+      const { things } = new PlanRelief({ ...plan, fixtures }, 12);
+      expect(things.surfaces!.size).toBeGreaterThan(0);
+      seen.add(Bun.hash(things.high));
+    }
+    expect(seen.size).toBe(subjects.length);
   });
 });

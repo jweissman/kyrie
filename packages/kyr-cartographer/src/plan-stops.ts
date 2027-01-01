@@ -21,6 +21,9 @@ export class PlanStops {
   static readonly fine = 8;
   // What is not told of here stops a step, and lets a bolt over it.
   private static readonly by: NonNullable<StopsAsked['stops']> = { water: 'step', lava: 'step', web: 'nothing',
+    tor: 'both', hoodoo: 'both', serac: 'both', basalt: 'both', flowstone: 'both', tidepool: 'step',
+    bracken: 'nothing', heather: 'nothing', fireweed: 'nothing', iris: 'nothing', bulrush: 'nothing',
+    glowcaps: 'nothing', pricklypear: 'step', bamboo: 'step',
     roots: 'nothing', bones: 'nothing', rubble: 'nothing', mushroom: 'nothing', flowers: 'nothing', lily: 'nothing',
     armour: 'both', koi: 'nothing', rathole: 'nothing', pillar: 'both', statue: 'both', shelf: 'both', rack: 'both', hearth: 'both', spike: 'both',
     tree: 'both', cypress: 'both', fir: 'both', palm: 'both', blossom: 'both', willow: 'both', oldtree: 'both',

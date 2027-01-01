@@ -1852,6 +1852,21 @@ Feature: Dungeons and sites
     In: windows in working rooms
     Test: lets light between the slats and through the stars of the pierced screen
 
+  Scenario: A rock and the plants in its lee have their own shapes
+    Spec: packages/kyr-cartographer/test/stand.test.ts
+    In: drawing open ground
+    Test: gives each outcrop and plant a distinct silhouette at map scale
+
+  Scenario: A brook divides the ground until the boards are laid
+    Spec: packages/kyr-cartographer/test/stand.test.ts
+    In: planting open ground
+    Test: leaves a passage between the outcrops of each land and keeps the crossing open when turned
+
+  Scenario: A thicket and a high outcrop give different cover
+    Spec: packages/kyr-cartographer/test/stand.test.ts
+    In: planting open ground
+    Test: stops a shot at the high rock and leaves a way through flowering ground cover
+
   Scenario: A procession has a clear way to the dais whichever way the hall stands
     Spec: packages/kyr-cartographer/test/stand.test.ts
     In: forms within a room

@@ -5800,6 +5800,10 @@ In the [gardens](architecture/mission-22/beta/asks/2026-12-31-vegetation.md), th
 The ground shows between the limbs. A crown casts its own shadow along the same ray as the walls. The finer
 sprays cost more faces at close range, so they fall away on a small map while the limbs keep their places.
 
+[On open ground](architecture/mission-22/beta/asks/2027-01-01-landforms.md) the land supplies the rock and the
+plants at its foot. Standing stone breaks a shot, and low planting can be walked through. A brook cuts the floor.
+The boards across it give the way back, and its rails fit the same way the rails of a table do.
+
 The [review of the fittings](architecture/mission-22/beta/asks/2026-12-31-prop-review.md) starts with their
 outlines in a furnished room. The vessels of a shrine stand on their own feet or hang from a support.
 A loose object keeps its form on a worktable. A carving may flatten the same device into an inlay.

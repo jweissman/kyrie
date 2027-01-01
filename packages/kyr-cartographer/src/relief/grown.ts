@@ -1,4 +1,6 @@
 import type { Colour } from './brush';
+import { Outcrops } from './outcrops';
+import { WildPlants } from './wild-plants';
 import { Garden } from './garden';
 import type { StructureThing } from '../structure-types';
 import { Trees } from './trees';
@@ -20,6 +22,10 @@ export class Grown {
       return true;
     }
     switch (kind) {
+      case 'tor': case 'hoodoo': case 'serac': case 'basalt': case 'tidepool': case 'flowstone':
+        new Outcrops(it, by).paint(kind); return true;
+      case 'heather': case 'bracken': case 'fireweed': case 'bulrush': case 'iris': case 'bamboo':
+      case 'glowcaps': case 'pricklypear': new WildPlants(it, by).paint(kind); return true;
       case 'hedge': case 'plant': case 'flowers': new Garden(it, by).paint(kind); return true;
       case 'lily': case 'koi': grown.afloat(kind); return true;
       default: return false;

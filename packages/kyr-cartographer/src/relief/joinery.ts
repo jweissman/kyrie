@@ -15,7 +15,7 @@ interface Bay { outside: boolean; left: number; width: number; floor: number; he
 // Uprights, boards and the clear space between them. A fitting supplies the contents of each opening.
 // The long axis follows the run of squares, even on plans that give the end as the facing.
 export class Joinery extends Solid {
-  private static readonly pieces = ['shelf', 'scrollrack', 'nestboxes', 'rack', 'seat', 'stool',
+  private static readonly pieces = ['handrail', 'shelf', 'scrollrack', 'nestboxes', 'rack', 'seat', 'stool',
     'chest', 'crate', 'barrel'] as const;
   static paint(kind: StructureThing, it: Placed, by: ThingBrush, crockery = false): boolean {
     const name = kind === 'bench' ? 'seat' : kind, piece = this.pieces.find(p => p === name);
@@ -31,6 +31,25 @@ export class Joinery extends Solid {
     else { f[piece](width); }
     f.finish();
     return true;
+  }
+  // Posts on the two abutments and between them, with a pegged rail and a low stringer.
+  private handrail(width: number): void {
+    const half = width / 2 - 9, bays = Math.max(1, Math.ceil(half / 105));
+    for (let i = 0; i <= bays; i++) {
+      const x = half * (2 * i / bays - 1);
+      this.block(dark, x, 0, 0, 18, 18, 13);
+      this.block(oak, x, 0, 13, 14, 14, 60);
+      this.block(iron, x, 0, 62, 15, 15, 5);
+      this.block(edge, x, 0, 73, 19, 19, 8, 3);
+      this.orb(brass, x, 0, 81, 3);
+      if (i === bays) { continue; }
+      const right = x + 2 * half / bays;
+      const [left, , span] = Sockets.between({ at: [x + 7, 0], side: 0, wide: 8, seat: 4 },
+        { at: [right - 7, 0], side: 2, wide: 8, seat: 4 });
+      this.block(dark, left + span / 2, 0, 7, span, 13, 15);
+      this.block(oak, left + span / 2, 0, 55, span, 8, 10);
+      this.block(edge, left + span / 2, 0, 65, span, 10, 4, 1);
+    }
   }
   private posts(width: number, depth: number, height: number, size: number): void {
     for (const x of [(size - width) / 2, (width - size) / 2]) {

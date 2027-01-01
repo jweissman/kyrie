@@ -1,3 +1,4 @@
+import type { Landform, WildPlant } from './landscapes';
 import type { Motif, Prop } from './prop-patterns';
 import type { StoryName } from './relief/glass/story';
 import type { GreatTree } from './tree/tree-grown';
@@ -133,12 +134,12 @@ export interface StructureMark {
 }
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
-export type StructureThing = FixtureKind | 'chair' | 'armour' | 'wayside'
+export type StructureThing = FixtureKind | Landform | WildPlant | 'chair' | 'armour' | 'wayside'
   | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
   | 'pew' | 'highaltar' | 'kneeler' | 'graveslab' | 'candlestand' | 'oillamp' | 'litlamp'
   | 'coldoven' | 'rathole' | 'spilt' | 'drain'
   | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
-  | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
+  | 'handrail' | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
   | 'millstone' | 'sacks' | 'hay' | 'manger' | 'trough' | 'nestboxes' | 'handcart' | 'logs' | 'sawbench'
   | 'bellows' | 'grindstone' | 'quintain' | 'shields' | 'well' | 'breadoven' | 'kneadingboard' | 'washstand'

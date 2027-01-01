@@ -7,6 +7,7 @@ import { Stage } from '../stage';
 import { StructurePlan } from '../structure-plan';
 import type { Structure, StructureFixture, StructureMark } from '../structure-types';
 import type { AskedStandRoom, StoodStair } from './stood-asked';
+import { Planting } from './planting';
 import { RoomForms } from './room-forms';
 import { StoodRooms } from './stood-rooms';
 
@@ -28,9 +29,13 @@ export class StoodFurnished {
         stage.hold(ground.squares(StoodRooms.kept(s)));
       }
       if (forms) {
-        for (const mark of RoomForms.lay(stage, room, forms, entered)) {
-          marks.push(floor ? { ...mark, floor } : mark);
+        const local = chance.about(room.id);
+        let laid = RoomForms.lay(stage, room, forms, entered);
+        if (room.shape === 'square' && !room.hole) {
+          if (forms.includes('brook') && !laid.length) { laid = Planting.brook(stage, local, record.land); }
+          Planting.lay(stage, forms, record.land, local);
         }
+        for (const mark of laid) { marks.push(floor ? { ...mark, floor } : mark); }
       }
       for (const piece of pieces) { stage.set(entered ? this.aside(piece) : piece); }
       return stage.opened().map((f): StructureFixture => ({ ...f, room: room.id }));
