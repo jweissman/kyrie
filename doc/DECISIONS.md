@@ -6542,6 +6542,9 @@ lead's calls, which can be taken back:
   blow; the floor and its dark; what is picked up; then the other spells. In the town: a wall and its windows, a roof, paving, water, a stair,
   a lamp, and a person going by.
 - **What two things share is kept** as a shape or a substance, and both are drawn by it. So care given to one is given to the next.
+- **Force before finish.** What the owner found powerful in Fireball was its dynamics, so care goes there first: a drawing-in, a launch the body
+  answers, a blow that pushes and holds, things flung, light that leaps and dies slowly. It goes by what was done: a graze is small, a kill is
+  large, and the many stay quiet so that the one is strong. Nothing flickers, and no hold delays the player's own walking.
 - **Fewer things at once.** No element is added in the rough while one that is looked at more is still rough.
 
 Trade-off: fewer new things in a day, and the count of things made says nothing of how near we are.
