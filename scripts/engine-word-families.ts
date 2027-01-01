@@ -44,6 +44,8 @@ export class EngineWordFamilies {
     'command-grammar': { class: 'protocol', why: 'a command taken apart by its form, name(arguments), whatever its name' },
     'world-query': { class: 'query', why: 'a world query by a relation\'s name (world.test(ModuleWriter.call(…))), no '
       + 'read of words' },
+    'own-state': { class: 'query', why: 'whether a state is one written under the thing\'s own id, and so never meant to be '
+      + 'read: an id compared with an id, and no word of either' },
     'namespace': { class: 'protocol', why: 'whose installation a thing is, by its namespace (<id>__), and a shared '
       + 'thing by having none: read in src/campaign alone, the layer that writes it (ModuleNamespace); anywhere else it '
       + 'is a kind by its name' },
@@ -130,6 +132,7 @@ export class EngineWordFamilies {
     ['src/presentation/patience.ts', /ModuleWriter\.call/, 'world-query'],
     ['src/presentation/place-facets.ts', /travel:/, 'requests'],
     ['src/presentation/player-view.ts', /ModuleWriter\.call/, 'world-query'],
+    ['src/presentation/player-view.ts', /state\.startsWith/, 'own-state'],
     ['src/presentation/player-view.ts', /\\\{\[\^\}\]\*\\\(/, 'shaping'],
     ['src/presentation/player-view.ts', /PlayerView\.slot\.test/, 'word-review'],
     ['src/presentation/player-view.ts', /\[a-z0-9_\]\+\$/, 'shaping'],

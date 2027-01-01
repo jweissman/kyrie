@@ -54,7 +54,7 @@ export class Interruption {
     // kept in the dark broken off by what came to it had been told as a light giving out (Half the Hive's friction 15,
     // HTH-15): what came is told instead, as it is seen or heard there.
     if (!watch.dark && this.dark(world, player)) {
-      return 'Your light gives out, and there is no going on with it in the dark.';
+      return this.unlit;
     }
     // In the dark, what came is what is heard of it, not its name.
     const names = [...this.present(world, player)].filter(id => !watch.present.has(id));
@@ -109,9 +109,12 @@ export class Interruption {
   static readonly unrested = 'Your rest is broken.';
   // And so does a search: a room gone over in front of somebody who warned the company off had told the warning alone,
   // and they were taken for what was found (OR-14243).
+  // But for the light gone, which says by itself that there is no going on.
   static cutShort(action: Operator, why: string): string {
-    return this.rests(action) ? `${this.unrested} ${why}` : this.searches(action) ? `Your search is broken off. ${why}` : why;
+    return this.rests(action) ? `${this.unrested} ${why}`
+      : this.searches(action) && why !== this.unlit ? `Your search is broken off. ${why}` : why;
   }
+  private static readonly unlit = 'Your light gives out, and there is no going on with it in the dark.';
   private static searches(action: Operator): boolean { return action.resolve?.name === 'rummage'; }
   // Whether an act is a rest, which mends nothing where it is broken off, whenever its price was paid.
   static rests(action: Operator): boolean { return action.resolve?.name === 'recover'; }

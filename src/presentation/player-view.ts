@@ -456,8 +456,8 @@ export class PlayerView {
     // words ("The steward wears a big iron key on his belt") is told by them, not again by its id beside the thing's
     // name ("worn", which the M16 free play read under the key: PRE-07).
     // Nor one no words were given to, by the thing's own id: "… s1 ud porch stair head dwellers holding" (OR-14242).
-    const name = state ? ObservationText.entity(world, state)?.name : undefined, own = name?.replace(/_[^_]*$/, '');
-    if (name && (this.described(world).has(`${id}__${name}`) || `_${id}`.endsWith(`_${own}`))) { return undefined; }
+    const name = state && !state.startsWith(`${id}_`) ? ObservationText.entity(world, state)?.name : undefined;
+    if (name && this.described(world).has(`${id}__${name}`)) { return undefined; }
     return name && /^[a-z0-9_]+$/.test(name) ? name.replace(/_/g, ' ') : name;
   }
   private static readonly descriptions = new WeakMap<object, Set<string>>();

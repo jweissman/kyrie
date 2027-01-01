@@ -61,11 +61,13 @@ export class RefusalReading {
   }
   // Why it cannot be had, in the world's terms where the company knows them (OR-9899: Myriil's store had said only
   // "Myriil will not serve you" while the journal said why): a fact taught by whatever set the refusal, known; else
-  // "Mother Jago will not serve you." A reason that is only what somebody has against the like of the company says
-  // first that they refuse: "Ziven keeps a drawer of unpaid notes, and every one has a crest on it." had stood alone
-  // over a counter shut from end to end, and nobody had read it for the reason (OR-14240).
+  // "Mother Jago will not serve you." Where they have soured on the like of the company, the reason is only what
+  // they have against it, and that they refuse goes first: "Ziven keeps a drawer of unpaid notes, and every one has a
+  // crest on it." had stood alone over a counter shut from end to end, and nobody read it for the reason (OR-14240).
   static why(campaign: CampaignView, r: Refused): string {
-    if (r.reason && / will not /.test(r.reason)) { return r.reason; }
+    const w = campaign.world, { playerActor = 'party' } = campaign;
+    const soured = w.relates('soured') && w.test(ModuleWriter.call('soured', r.host, playerActor));
+    if (r.reason && !soured) { return r.reason; }
     // By the name they go by, not with what they are ("Joan", not "Joan, the landlady of the Bell").
     const name = CompanySenses.label(campaign, r.host);
     return `${name.charAt(0).toUpperCase()}${name.slice(1)} will not serve you.${r.reason ? ` ${r.reason}` : ''}`;
