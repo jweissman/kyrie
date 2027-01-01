@@ -18,6 +18,11 @@ export class HallSparks {
     const lit = what.kind === 'comes' && this.all.get(what.spark);
     if (lit && what.kind === 'comes') { Object.assign(lit, { comes: true, to: what.to }); }
   }
+  // How high it is: it leaps out of whoever fell, and comes down again.
+  static up({ since, comes }: Lit): number {
+    const s = Math.min(1, since / 420);
+    return 0.18 + (comes ? 0 : 0.75 * 4 * s * (1 - s));
+  }
   static size({ since }: Lit): number { return Math.min(1, since / this.grows); }
   // So many milliseconds on, for whoever plays at a place. where: where a foe is that one goes to, while it is
   // up, as one lies again once its foe has fallen; had: it has it.

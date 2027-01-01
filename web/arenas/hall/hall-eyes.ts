@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
-import { HallRats, type Rat } from './hall-rats';
+import { HallFalls } from './hall-falls';
+import type { Rat } from './hall-rats';
 
 // One eye of a foe: where it is over the floor, how high, and how large, in squares.
 export interface Eye { at: Point; up: number; wide: number }
@@ -13,11 +14,12 @@ export class HallEyes {
     slinger: { ahead: 0.05, aside: 0.06, up: 0.86, wide: 0.034 },
     ogre: { ahead: 0.1, aside: 0.13, up: 2.42, wide: 0.06 } } as const;
   // Of those within a part of the floor, by its two corners.
-  static of(all: ReadonlyMap<number, Rat>, [left, top]: Point, [right, under]: Point): Eye[] {
+  static of(all: ReadonlyMap<number, Rat>, [[left, top], [right, under]]: readonly [Point, Point],
+    still: boolean): Eye[] {
     const out: Eye[] = [];
     for (const rat of all.values()) {
       if (rat.dead !== undefined) { continue; }
-      const at = HallRats.seen(rat), { ahead, aside, up, wide } = HallEyes.is[rat.kind];
+      const at = HallFalls.at(rat, still), { ahead, aside, up, wide } = HallEyes.is[rat.kind];
       const [x, y] = [Math.cos(rat.facing), Math.sin(rat.facing)];
       if (at[0] < left || at[0] > right || at[1] < top || at[1] > under + up) { continue; }
       if (rat.kind !== 'rat' && y < -0.3) { continue; }

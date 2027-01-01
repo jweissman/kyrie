@@ -8,6 +8,7 @@ import { ArenaPainters } from '../arena-painters';
 import { ArenaPlain } from '../arena-plain';
 import { ArenaRests } from '../arena-rests';
 import { ArenaSpared } from '../arena-spared';
+import { HallFalls } from './hall-falls';
 import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
 import { HallLights } from './hall-lights';
@@ -132,7 +133,8 @@ export class HallPage {
     lens.scale = Math.abs(lens.scale / nearer - 1) < 0.002 ? nearer : lens.scale + (nearer - lens.scale) * part;
     lens.resting = lens.scale === nearer;
     const unit = lens.scale * lens.points;
-    lens.at = [Math.round(at[0] * unit) / unit, Math.round(at[1] * unit) / unit];
+    const [aside, down] = HallFalls.shakes(this.play.rats.all, at, this.still);
+    lens.at = [Math.round(at[0] * unit + aside) / unit, Math.round(at[1] * unit + down) / unit];
     // What is seen, told only once the view is at rest, and not on every frame of its coming nearer.
     const [wide, tall] = this.page.size;
     if (lens.resting) { this.play.shows([Math.floor(wide / 2 / nearer), Math.floor(tall / 2 / nearer)]); }

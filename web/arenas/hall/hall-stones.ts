@@ -41,7 +41,7 @@ export class HallStones {
       on.stroke();
     });
   }
-  private static up({ gone }: Flying): number {
+  static up({ gone }: Flying): number {
     const { from, to } = HallStones.high;
     return from + (to - from) * Math.min(1, gone / 8);
   }

@@ -4,9 +4,10 @@ import { BlowMarks } from '../../effects/blow-marks';
 import { SpellMarks } from '../../effects/spell-marks';
 import { HallArc } from './hall-arc';
 import type { Shown } from './hall-bolts';
+import { HallFalls } from './hall-falls';
 import { HallGlows } from './hall-glows';
 import type { HallPlay } from './hall-play';
-import { HallRats, type Rat } from './hall-rats';
+import type { Rat } from './hall-rats';
 import { HallSparks } from './hall-sparks';
 
 // What a painter of effects is told of a run besides who is there: how a bolt flies and breaks, and how a blow is taken
@@ -48,7 +49,7 @@ export class HallMarks {
     return struck && dead === undefined ? Math.min(1, struck.since / this.shrinks) : 0;
   }
   static all({ bolts, rats }: Pick<HallPlay, 'bolts' | 'rats'>, still: boolean): Effect[] {
-    const out: (Effect | undefined)[] = [], { rests, seen } = this;
+    const out: (Effect | undefined)[] = HallFalls.lights(rats.all, still), { rests, seen } = this;
     for (const { id, at, up, since } of bolts.broken) {
       const broke = { key: `bolt/${id}`, of: 'arcane', at, up, since: still ? rests : since / 1000 };
       out.push(SpellMarks.burst(broke));
@@ -57,7 +58,7 @@ export class HallMarks {
     for (const [n, rat] of rats.all) {
       if (!rat.struck || rat.struck.since > seen) { continue; }
       const { since, way } = rat.struck;
-      out.push(BlowMarks.puff({ key: `rat-${n}`, at: HallRats.seen(rat), up: 0.16, way, wide: 0.5,
+      out.push(BlowMarks.puff({ key: `rat-${n}`, at: HallFalls.at(rat, still), up: 0.16, way, wide: 0.5,
         since: still ? rests : since / 1000 }));
     }
     return out.filter(one => one !== undefined);
