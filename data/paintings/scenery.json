@@ -211,7 +211,7 @@
     "howe__well": "scene-cistern",
     "pentrice__nave": "scene-cathedral",
     "pentrice__salt_cellars": ["scene-undercroft", "scene-undercroft-dark"],
-    "pentrice__lapwing": ["scene-boat-sheds", "scene-boat-sheds-rain"],
+    "pentrice__lapwing": ["scene-harbor-town", "scene-harbor-dusk", "scene-harbor-rain", "scene-town-waterside-fog", "scene-boat-sheds"],
     "gaunt__minster_nave": "scene-cathedral",
     "leftoff__road": ["scene-valley-road", "scene-country-lane-dusk", "scene-great-oak-view-rain", "scene-great-oak-view-fog"],
     "leftoff__chapel": ["scene-churchyard", "scene-village-lane", "scene-great-oak-dusk", "scene-town-waterside-rain", "scene-town-waterside-fog"],
