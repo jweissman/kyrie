@@ -2,10 +2,13 @@ import type { Box, Rgb } from './effect-types';
 
 // Corners told once and kept by the card, to be drawn as often as is wanted.
 export interface Kept { buffer: WebGLBuffer; long: number }
-interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null> }
+// known: that it has been asked whether it was made, which the page stands still for until it is.
+interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; known: boolean }
 // A picture that is drawn on and then read from: the light of the floor, or mist, at a part of the canvas's size.
 export interface Target { picture: WebGLTexture; frame: WebGLFramebuffer; wide: number; tall: number }
 type Shown = HTMLCanvasElement | ImageBitmap;
+// A program by its two texts: how each point is coloured, and how its corners are placed where not as the card's are.
+export interface Shaders { source: string; corners?: string }
 
 // The graphics card, as all that is drawn on a canvas speaks to it: its programs, each made once when it is first asked
 // for; its pictures; and what is told of each corner, four numbers to a name. Without such a card it cannot be made.
@@ -120,14 +123,35 @@ export class GlCard {
     return at.get(name)!;
   }
   private program(source: string, corners: string): Program {
+    const program = this.begun(source, corners);
+    if (!program.known) { this.linked(program); }
+    return program;
+  }
+  // Programs made before any picture wants them, one at a time, while the page goes on; and each used once, for a card
+  // does the last of its making at its first use. wait: until the page has had its turn.
+  async ahead(all: readonly Shaders[], wait: () => Promise<unknown>): Promise<void> {
+    const { gl } = this, asked = gl.getExtension('KHR_parallel_shader_compile') as
+      { COMPLETION_STATUS_KHR: number } | null, blank = this.picture(new Uint8Array(1), [1, 1]);
+    for (const { source, corners = this.corners } of all) {
+      const program = this.begun(source, corners);
+      if (program.known) { continue; }
+      do { await wait(); } while (asked && !program.known && !gl.isContextLost()
+        && !gl.getProgramParameter(program.made, asked.COMPLETION_STATUS_KHR));
+      if (gl.isContextLost()) { return; }
+      this.use(source, {}, { blank }, corners);
+      this.draw(new Float32Array(12 * this.each.length));
+    }
+    gl.deleteTexture(blank);
+  }
+  private begun(source: string, corners: string): Program {
     const by = this.programs.get(corners) ?? new Map<string, Program>(), has = by.get(source);
     if (has) { return has; }
-    const made = this.linked(source, corners);
-    by.set(source, made);
+    const program = { made: this.compiled(source, corners), at: new Map<string, null>(), known: false };
+    by.set(source, program);
     this.programs.set(corners, by);
-    return made;
+    return program;
   }
-  private linked(source: string, corners: string): Program {
+  private compiled(source: string, corners: string): WebGLProgram {
     const { gl, each } = this;
     const made = gl.createProgram();
     for (const [kind, text] of [[gl.VERTEX_SHADER, corners], [gl.FRAGMENT_SHADER, source]] as const) {
@@ -136,10 +160,14 @@ export class GlCard {
     }
     for (const [i, name] of each.entries()) { gl.bindAttribLocation(made, i, name); }
     gl.linkProgram(made);
+    return made;
+  }
+  private linked(program: Program): void {
+    const { gl } = this, { made } = program;
     if (!gl.getProgramParameter(made, gl.LINK_STATUS)) {
       const said = gl.getAttachedShaders(made)!.map(s => gl.getShaderInfoLog(s));
       throw new Error(`The shader of the floor: ${said.join(' ')}`);
     }
-    return { made, at: new Map() };
+    program.known = true;
   }
 }
