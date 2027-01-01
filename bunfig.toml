@@ -16,4 +16,4 @@ smol = true
 # temporary folders its specs made (test/support/temp-let-go).
 preload = ["./src/boot/made-first.ts", "./src/boot/preload.ts", "./test/support/declared-strict.ts",
   "./test/support/lean-caches.ts",
-  "./test/support/hosts-let-go.ts", "./test/support/temp-let-go.ts"]
+  "./test/support/hosts-let-go.ts", "./test/support/temp-let-go.ts", "./scripts/census/aim-beside-watch.ts"]
