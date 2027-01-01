@@ -135,8 +135,10 @@ export class StructureStood {
       ...yards.length && { yards: yards.map(y => ({ outline: StoodLines.about(y.squares), by: y.by })) },
       fixtures: [] };
     const [x, y, w, h] = at.get(first)!;
-    return { ...record, fixtures: [...levels.flatMap(({ floor, rooms: stand }) =>
-      StoodFurnished.of(record, floor, { asked: rooms, stand, stairs })),
+    const furnished = levels.map(({ floor, rooms: stand }) =>
+      StoodFurnished.of(record, floor, { asked: rooms, stand, stairs }));
+    return { ...record, marks: [...record.marks, ...furnished.flatMap(l => l.marks)],
+      fixtures: [...furnished.flatMap(l => l.fixtures),
       ...yards.filter(y => this.lies(y.by) === 'grass').flatMap(yard => StoodGreen.yard(yard.squares, id)),
       ...StoodGreen.land(StructurePlan.of(record), id, [x + w / 2, y + h])] };
   }

@@ -22,8 +22,8 @@ export class Stage {
   private readonly line: readonly Point[];
   private readonly own: ReadonlySet<number>;
   // How far across the room is, and how far down from its head.
-  private readonly wide: number;
-  private readonly long: number;
+  readonly wide: number;
+  readonly long: number;
   // How much of a square whoever stands in it leaves free on each side.
   private static readonly about = 0.2;
   private why: Why = { by: 'use' };
@@ -83,6 +83,12 @@ export class Stage {
       if (this.pair(piece.kind, pair!.map(s => ({ ...s, down: s.down + off })))) { return; }
     }
   }
+  // A bay of a form takes the same tests for walls, stairs and passage as the furniture.
+  bay(kind: 'pillar' | 'candlestand', a: Point, b: Point): void {
+    this.why = { by: 'record' };
+    this.pair(kind, [a, b].map(([across, down]) => ({ across, down, wide: 1, deep: 1, facing: 1 })));
+  }
+  keep(box: Box): void { this.hold(this.squares(this.local(box))); }
   // Both of a pair, or neither: one alone looks a mistake.
   private pair(kind: StructureThing, pair: readonly Spot[]): boolean {
     const boxes = pair.map(spot => ({ at: this.box(spot), facing: this.turned(spot.facing) }));
@@ -250,8 +256,9 @@ export class Stage {
     }
     return doors.every(d => reached.has(d));
   }
+  private box({ across, down, wide, deep }: Spot): Box { return this.local([across, down, wide, deep]); }
   // From how the room is seen from its head to how the plan is.
-  private box({ across, down, wide, deep }: Spot): Box {
+  local([across, down, wide, deep]: Box): Box {
     const [x, y, w, h] = this.room.at;
     switch (this.room.head) {
       case 3: return [x + across, y + down, wide, deep];

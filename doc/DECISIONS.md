@@ -5393,6 +5393,11 @@ be taken back:
 design](design/2026-12-30-a-pattern-language-for-architecture.md). Adds to: DR-267, DR-665, DR-669. Rows: OR-13990, OR-13991,
 OR-13993.
 
+[Within a room](architecture/mission-22/beta/asks/2027-01-01-room-forms.md), the role can give a few forms in
+`stands.json`. A form sets out a walk, a floor or a pair of supports from the head of the room. The builder fits
+them together before it sets the furniture. Each pair must leave a way through. The plan that goes to the players
+has the same marks and fixtures as a plan laid out by hand.
+
 ### DR-671 · What a room gives and wants is written down, and a place can be read by it · 2026-12-30 · active
 
 The owner's paste, 30 December: "the player has learned something about the generative architectural logic of the world". The

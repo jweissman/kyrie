@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'bun:test';
-import { PlanChecks, PlanWalked, StructurePlan, StructureStood, StructureWalked, type AskedStandRoom,
-  type AskedStandWay, type Box, type Point, type StandAsked, type Structure } from '../src/index';
+import { PlanChecks, PlanKnown, PlanTurn, PlanWalked, StructurePlan, StructureStood, StructureWalked,
+  type AskedStandRoom, type AskedStandWay, type Box, type Point, type RoomForm, type StandAsked,
+  type Structure } from '../src/index';
 
 // A small house of brothers: a gate, four walks about a garth, a church with a crypt under it, a hall and two cells.
 class House {
@@ -28,6 +29,11 @@ class House {
       this.way('south', 'hall'), this.way('hall', 'kitchen'), this.way('north', 'cell'), this.way('west', 'cave')] };
   static readonly stood = StructureStood.of(this.asked)!;
   static floors({ rooms }: Structure): number[] { return [...new Set(rooms.map(r => r.floor ?? 0))]; }
+  static hall(forms: RoomForm[], size: Point = [14, 9]): Structure {
+    const room: AskedStandRoom = { id: 'hall', name: 'the hall', was: 'hall', size, forms,
+      pieces: [{ kind: 'throne', how: 'head' }, { kind: 'bench', how: 'walls', across: 2, n: 4 }] };
+    return StructureStood.of({ ...House.asked, rooms: [room], ways: [] })!;
+  }
   static wrong(structure: Structure): string[] {
     return [...StructureWalked.wrong(structure), ...this.floors(structure).flatMap(floor => {
       const plan = StructurePlan.of(structure, { floor });
@@ -79,5 +85,59 @@ describe('a place stood up from its rooms and what joins them', () => {
   it('is none, where a room cannot be come to', () => {
     const ways = asked.ways.filter(w => w.b !== 'cell');
     expect(() => StructureStood.of({ ...asked, ways })).toThrow('There is no way to cell');
+  });
+});
+
+describe('forms within a room', () => {
+  it('sets out the same hall from its head in either direction and keeps its approach open', () => {
+    for (const size of [[14, 9], [9, 14]] as const) {
+      const record = House.hall(['aisle', 'dais'], size);
+      expect(House.wrong(record)).toEqual([]);
+      const plan = StructurePlan.of(record), [x, y, w, h] = plan.rooms[0]!.at;
+      const posts = plan.fixtures.filter(f => f.kind === 'pillar');
+      expect(posts.length).toBeGreaterThanOrEqual(4);
+      expect(posts.length % 2).toBe(0);
+      expect(record.marks.some(m => m.lies === 'steps')).toBe(true);
+      expect(plan.fixtures.filter(f => f.kind === 'candlestand')).toHaveLength(2);
+      for (const { kind, at: [a, b, u, v] } of plan.fixtures.filter(f => f.room === 'hall')) {
+        if (kind === 'throne') { continue; }
+        expect(w > h ? b + v <= y + 4 || b >= y + 5 : a + u <= x + 4 || a >= x + 5).toBe(true);
+      }
+      const turned = PlanTurn.of(plan), step = record.marks.find(m => m.lies === 'steps')!;
+      expect(turned.shapes!.marks.find(m => m.lies === 'steps')!.tone).toBe((step.tone! + 1) % 4);
+    }
+  });
+  it('composes the forms once, with a walk around the court and no marks in an unknown room', () => {
+    const record = House.hall(['roundel', 'peristyle']), plan = StructurePlan.of(record);
+    expect(House.hall(['peristyle', 'roundel', 'peristyle'])).toEqual(record);
+    expect(House.wrong(record)).toEqual([]);
+    const [x, y, w, h] = plan.rooms[0]!.at;
+    for (const { at: [a, b, u, v] } of plan.fixtures.filter(f => f.room === 'hall')) {
+      expect(a > x && b > y && a + u < x + w && b + v < y + h).toBe(true);
+    }
+    expect(record.marks.filter(m => m.lies === 'inlay' && m.at.length === 3)).toHaveLength(16);
+    const none = new Set<string>();
+    const blank = PlanKnown.of(plan, { rooms: none, ways: none, leaving: none });
+    expect([blank.fixtures.filter(f => f.room), blank.shapes!.marks]).toEqual([[], []]);
+    const small = House.hall([], [4, 4]);
+    expect(small).toBeDefined();
+    expect(House.hall(['aisle', 'dais', 'peristyle', 'roundel'], [4, 4])).toEqual(small);
+  });
+  it('shares the colonnade with the aisle when all four forms meet', () => {
+    const hall = House.hall(['peristyle', 'roundel', 'dais', 'aisle']);
+    expect(House.wrong(hall)).toEqual([]);
+    const posts = hall.fixtures.filter(f => f.kind === 'pillar');
+    const [x, y, w, h] = StructurePlan.of(hall).rooms[0]!.at;
+    expect(posts.length).toBeGreaterThanOrEqual(4);
+    for (const { at: [a, b] } of posts) {
+      expect(w > h ? [y + 1, y + h - 2] : [x + 1, x + w - 2]).toContain(w > h ? b : a);
+    }
+  });
+  it('keeps the inlay on the floor of the crypt', () => {
+    const rooms = House.asked.rooms.map((r): AskedStandRoom => r.id === 'crypt' ? { ...r, forms: ['roundel'] } : r);
+    const stood = StructureStood.of({ ...House.asked, rooms })!;
+    expect(StructurePlan.of(stood).shapes!.marks).toEqual(StructurePlan.of(House.stood).shapes!.marks);
+    const below = StructurePlan.of(stood, { floor: -1 });
+    expect(below.shapes!.marks.filter(m => m.lies === 'inlay' && m.at.length === 3)).toHaveLength(16);
   });
 });

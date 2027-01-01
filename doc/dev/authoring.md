@@ -1100,6 +1100,32 @@ An adventure branch writes what its author needed and the engine lacked in `doc/
 ([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)), which integration carries into the
 registers ([doc/adventures/README.md](../adventures/README.md)).
 
+### Giving a room a form
+
+Decide where people walk and where they stop. On a rectangular room in `data/generation/stands.json`, give
+`forms` alongside `pieces`. A speaker at the head of a hall needs a place to stand and a way to reach it.
+
+```json
+{
+  "name": "the hearing room", "was": "hall", "size": [13, 7], "finish": "boards",
+  "forms": ["aisle", "dais"],
+  "pieces": [{"kind": "lectern", "how": "head"}, {"kind": "bench", "how": "ranks", "across": 2}]
+}
+```
+
+| Form | Use it to | Room needed, across and down from the head |
+| --- | --- | --- |
+| `aisle` | Lead a procession between columns. On a rough floor porters have flagstones in place of a runner. | 5 by 7 |
+| `dais` | Draw attention to a speaker or a high seat with a tiled landing, steps and two lights. | 5 by 6, with no entrance in the middle of the head |
+| `peristyle` | Walk in the shade around a garden. Leave a square clear between the columns and the walls. | 7 by 7 |
+| `roundel` | Mark a meeting place with an eight-point wind rose. Leave the middle free of furniture. | A clear diameter of three squares inside the borders and beyond any steps |
+
+Order and repetition make no difference. An aisle through a peristyle borrows its columns and opens both ends.
+Try `["peristyle", "roundel"]` on the roof of a keep. A rose too small to read drops out. For a clear walk use
+`rows` to tuck flowers or braziers between the columns. Pieces against the walls have nowhere to stand there.
+A pair that would block a door, stair or passage drops out together. Round rooms and rooms with a cut or a hole
+keep their own floor treatments.
+
 ### Choosing a map prop
 
 Run `bun scripts/props.ts mechanical forge` to see fittings with both terms, or search for `forest`,

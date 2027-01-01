@@ -1852,6 +1852,21 @@ Feature: Dungeons and sites
     In: windows in working rooms
     Test: lets light between the slats and through the stars of the pierced screen
 
+  Scenario: A procession has a clear way to the dais whichever way the hall stands
+    Spec: packages/kyr-cartographer/test/stand.test.ts
+    In: forms within a room
+    Test: sets out the same hall from its head in either direction and keeps its approach open
+
+  Scenario: A court has a clear walk around its columns and its wind rose is discovered with it
+    Spec: packages/kyr-cartographer/test/stand.test.ts
+    In: forms within a room
+    Test: composes the forms once, with a walk around the court and no marks in an unknown room
+
+  Scenario: An undercroft has a stone path and the moot hall a runner to the high seat
+    Spec: test/structures-drawn.test.ts
+    In: the patterns of a great place
+    Test: gives six rooms their own approaches, walks and centres
+
   Scenario: The market, machinery, seats and baths can be picked by cycle and turned with the room
     Spec: test/structures-drawn.test.ts
     In: furnishing a room

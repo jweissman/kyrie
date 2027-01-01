@@ -108,7 +108,7 @@ export class StructurePlan {
   // How the floor lies: as whole as the building is, and worn along the ways through it.
   private lying(rooms: readonly PlanRoom[], ways: readonly PlanWay[]): Lying[] {
     const { ground, record: { worn = 0, marks, from: [ox, oy] = [0, 0] } } = this, out = new Array<Lying>(ground.width * ground.height).fill('');
-    const laid = StructurePlan.reached(marks.filter(m => !m.line).map(m => m.at));
+    const laid = StructurePlan.reached(marks.filter(m => !m.line && (m.floor ?? 0) === this.floor).map(m => m.at));
     const { wear } = StructurePlan;
     for (const s of [...rooms, ...ways].flatMap(r => r.squares)) {
       const [x, y] = this.middle(s), low = wear.field(x - ox, y - oy, { across: 3.5, which: 1 });

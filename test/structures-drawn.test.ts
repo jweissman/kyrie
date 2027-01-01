@@ -18,6 +18,14 @@ import { PlanWarm } from '../web/reader/plans/plan-warm';
 // Buildings of every kind there is a drawing for (DR-665, OR-13976): eleven kept from the first trial of them, each
 // made by a rule of its own, an abbey stood up (OR-13878), and those the world has.
 class Kept {
+  static readonly table = patterns as unknown as PropTable;
+  static readonly book = new PropBook(Kept.table);
+  static readonly roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
+  static stood(role: string, land: Structure['land'] = 'forest', key = 'courts'): Structure {
+    const as = { id: key, kind: 'abbey', principle: 'one', seed: 4, land, theme: 'manor' } as const;
+    const places = [{ id: 'one', depth: 0, role }];
+    return StructureStood.of(StoodPlaces.asked({ entry: 'one', places, ways: [] }, Kept.roles, as, Kept.book))!;
+  }
   private static readonly at = new URL('../packages/kyr-cartographer/test/structures/', import.meta.url);
   static all(): Structure[] {
     return [...readdirSync(this.at).sort().map(f => JSON.parse(readFileSync(new URL(f, this.at), 'utf8')) as Structure),
@@ -220,7 +228,22 @@ describe('the fittings of a great place', () => {
 });
 
 describe('the patterns of a great place', () => {
-  const table = patterns as unknown as PropTable, book = new PropBook(table);
+  const { table, book, stood } = Kept;
+  it('gives six rooms their own approaches, walks and centres', () => {
+    const hall = stood('moot'), store = stood('undercroft');
+    expect(hall.marks.map(m => m.lies)).toEqual(expect.arrayContaining(['carpet', 'steps']));
+    expect(store.marks.some(m => m.lies === 'slabs')).toBe(true);
+    expect(store.marks.some(m => m.lies === 'carpet')).toBe(false);
+    expect(stood('lecture').marks.some(m => m.lies === 'steps')).toBe(true);
+    const gate = stood('gatehall'), roof = stood('leads'), garden = stood('court');
+    for (const room of [gate, roof]) {
+      expect(room.marks.filter(m => m.lies === 'inlay' && m.at.length === 3)).toHaveLength(16);
+    }
+    for (const room of [hall, store, garden, roof]) {
+      expect(room.fixtures.filter(f => f.kind === 'pillar').length).toBeGreaterThanOrEqual(4);
+      expect(PlanWalked.wrong(StructurePlan.of(room))).toEqual([]);
+    }
+  });
   it('gives every profession a different pair of tools and every ancestry a different carving', () => {
     const jobs = [...Object.keys(professions), ...Object.keys(backgrounds)];
     expect(Object.keys(table.professions).sort()).toEqual(jobs.sort());
@@ -310,13 +333,7 @@ describe('the patterns of a great place', () => {
 });
 
 describe('furnishing a room', () => {
-  const table = patterns as unknown as PropTable, book = new PropBook(table);
-  const roles = StoodPlaces.roles(stands as unknown as StandTable, 'abbey');
-  const stood = (role: string, land: Structure['land'] = 'forest', key = 'courts') => {
-    const as = { id: key, kind: 'abbey', principle: 'one', seed: 4, land, theme: 'manor' } as const;
-    const places = [{ id: 'one', depth: 0, role }];
-    return StructureStood.of(StoodPlaces.asked({ entry: 'one', places, ways: [] }, roles, as, book))!;
-  };
+  const { table, book, stood } = Kept;
   it('keeps the green bed inside six pockets and above the feet as the billiard table turns', () => {
     const plan = StructurePlan.of(stood('library', 'under')), [x, y] = plan.rooms[0]!.at, unit = 24;
     for (const facing of [0, 1, 2, 3] as const) {

@@ -7,7 +7,10 @@ import type { StandRoom, StandWay } from './stand-types';
 // trodden from the doors that are gone through, to the middle; a pool; a carpet up the middle of a hall; and before the
 // altar of a church, its own tiles.
 export type Laid = 'cross' | 'trodden' | 'pool' | 'carpet' | 'chancel';
+// A room's supports, clear walks and floor laid out together, before its furniture.
+export type RoomForm = 'aisle' | 'peristyle' | 'dais' | 'roundel';
 export interface AskedStandRoom extends StandRoom {
+  forms?: readonly RoomForm[];
   glazing?: Glazing; hanging?: Hanging; name: string; alike?: string; was: StructureUse; finish?: StructureFinish;
   // Which floor it is on: 0 is the ground, -1 is under it.
   floor?: number;
