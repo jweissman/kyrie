@@ -11,7 +11,10 @@ import type { CombatEvent, Fighter } from '../src/model';
 import { CombatPresenter } from '../src/presentation/combat-presenter';
 import { WearTold } from '../src/presentation/wear-told';
 import { Fighting } from '../src/rules/fighting';
+import { HallCast } from '../src/survival/hall-cast';
+import { HallNames } from '../src/survival/hall-names';
 import { HallRules } from '../src/survival/hall-rules';
+import { HallSelf } from '../src/survival/hall-self';
 
 // A shield is a thing that wears out as the books have things break, by its hardness and hit points (OR-14307, DR-710):
 // in the hall, and nowhere else yet. A suit of wood takes one blow and is gone; and Shield, the spell, is a ward of so
@@ -100,6 +103,25 @@ describe('a shield that was struck', () => {
       'It breaks after 9 more, of 15 points of harm. A blow it turns does it 5 less harm than it would do you, but never less than 1.',
       'Broken: it guards nothing until it is mended.']);
     expect(WearTold.says(catalog.get('plate'))).toBeUndefined();
+  });
+});
+
+describe('a run in the hall', () => {
+  it('keeps what is left of a shield, and is rid of a suit of wood, through a level and a look in the pack', () => {
+    const you = HallCast.you([0, 0]), self = new HallSelf(you), { pack } = self, { fighter } = you;
+    for (const definition of ['round_shield', 'suit_of_wood']) {
+      Items.take(pack.store, HallNames.you, { id: definition, definition });
+      expect(pack.wears(definition)).toBeUndefined();
+    }
+    self.reads();
+    fighter.equipment.bearing!.hits = 6; (fighter.spent ??= []).push('suit_of_wood');
+    self.rises();
+    expect([fighter.equipment.bearing?.hits, fighter.equipment.spares]).toEqual([6, undefined]);
+    fighter.equipment.bearing!.hits = 0;
+    self.rests(); self.reads();
+    expect(pack.things.filter(i => ['round_shield', 'suit_of_wood'].includes(i.definition)))
+      .toEqual([{ id: 'round_shield', definition: 'round_shield', equipped: false, hits: 0 }]);
+    expect(fighter.equipment.shield).toBeUndefined();
   });
 });
 
