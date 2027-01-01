@@ -25,11 +25,13 @@ export interface Rat { was: Point; at: Point; since: number; facing: number; gon
   smote?: Blow; has?: number;
   large?: number; crouches?: number; snaps?: number; held?: boolean; hung?: number; dead?: number; struck?: Hit;
   burns?: number; alight?: number; quenched?: number; lick?: Point; flies?: Flies; waits?: boolean;
-  deep?: number; chilled?: number; cracked?: number; acid?: number }
+  deep?: number; chilled?: number; cracked?: number; acid?: number;
+  leapt?: { since: number; from: Point; at: Point; lasts: number } }
 // burns: how long since a great fire came upon it. alight, quenched: how long since it caught fire, and since it
 // burnt out (HallBurning); and lick: where the one was that it caught it of. waits: it is thrown, and the bolt
 // that does it is not seen to have come yet. deep, chilled: how deep the cold in it is, and since when; cracked: how
-// long since it was broken; and acid: since acid last told on it.
+// long since it was broken; and acid: since acid last told on it. leapt: it comes
+// down from a gallery (HallLeaps), from there to here.
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
 // when it lies, and since when it gets up.
 export interface Flies { since: number; way: Point; far: number; lasts: number; from: Point; lies?: number;
@@ -88,7 +90,7 @@ export class HallRats {
   falls(id: string): void {
     const rat = this.all.get(HallNames.number(id));
     if (rat && rat.dead === undefined) { Object.assign(rat, { dead: 0, was: HallRats.seen(rat),
-      at: HallRats.seen(rat) }); }
+      at: HallRats.seen(rat), leapt: undefined }); }
   }
   // It is thrown, or it will be as soon as a bolt is seen to come.
   waits(id: string): void {
@@ -101,6 +103,16 @@ export class HallRats {
     delete rat.waits;
     for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses'] as const) { delete rat[what]; }
     rat.flies = { since: 0, way, far, lasts: lasts * 1000, from: HallRats.seen(rat) };
+    delete rat.leapt;
+  }
+  // One comes down from the gallery: it is at the foot of the wall for the rules, and on its way there for the eye.
+  private static leaps(rat: Rat, { from, at, lasts }: Extract<Happening, { kind: 'leaps' }>): void {
+    Object.assign(rat, { was: at, at, leapt: { since: 0, from, at, lasts: lasts * 1000 },
+      facing: Math.atan2(at[1] - from[1], at[0] - from[0]) });
+  }
+  // It is low on the floor as it lands.
+  private static lands(rat: Rat, ms: number): void {
+    if (rat.leapt && (rat.leapt.since += ms) > rat.leapt.lasts) { delete rat.leapt; rat.crouches = HallRats.crouches; }
   }
   // What the rules say that one does, besides to go.
   does(r: Happening): void {
@@ -111,6 +123,7 @@ export class HallRats {
       if (r.kind === 'drops') { rat.flies.lies ??= 0; }
       if (r.kind === 'rises') { rat.flies.rises ??= 0; }
     }
+    if (r.kind === 'leaps') { HallRats.leaps(rat, r); }
     if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else { rat.crouches = HallRats.crouches; } }
     if (r.kind === 'swings' && rat.crouches) { HallRats.snap(rat); }
     if (r.kind === 'catches') {
@@ -187,7 +200,11 @@ export class HallRats {
     const turn = Math.atan2(dy, dx) - rat.facing;
     rat.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-ms / 70));
   }
-  static seen({ was, at, since }: Rat): Point {
+  static seen({ was, at, since, leapt }: Rat): Point {
+    if (leapt) {
+      const { from: [x, y], at: to, lasts } = leapt, s = Math.min(1, leapt.since / lasts);
+      return [x + (to[0] - x) * s, y + (to[1] - y) * s];
+    }
     const part = Math.min(1, since / this.each);
     return [was[0] + (at[0] - was[0]) * part, was[1] + (at[1] - was[1]) * part];
   }
@@ -209,6 +226,7 @@ export class HallRats {
         if (rat[fire] !== undefined) { rat[fire] += ms; }
       }
       HallRats.flying(rat, ms);
+      HallRats.lands(rat, ms);
       if (rat.dead !== undefined) {
         rat.dead += ms;
         rat.since += ms;

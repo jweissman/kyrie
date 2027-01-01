@@ -2500,8 +2500,10 @@ Feature: Fights that cost
       Who aims, with what is offered and no plan (1 January): 7 of 21 won, at 702 to 713 s, with the first last crowd, and 5 of the 12 that were played to the
       end with that crowd doubled. Who circles falls at 128 to 327 s, the middle at 206, and none wins.
       A wing was a safe place (20 seeds, who circles, stopped at 420 s): in the chapel 14 stood at the end, in the round hall 5, the middle there 255 s. A dead
-      ogre is wider than the chapel's door, and stood in it with all the others behind. Now it stoops, and the lesser run past it (test/hall-floor.test.ts);
-      the same seeds are to be asked again
+      ogre is wider than the chapel's door, and stood in it with all the others behind. Now it stoops, and the lesser run past it (test/hall-floor.test.ts).
+      That alone did not mend it (17 stood in the chapel, 6 in the round hall): a narrow way holds many behind it. So those who wait there too long come down from
+      the gallery at the walls of that very room (test/hall-leaps.test.ts, test/hall-leapt.test.ts). The same seeds: in the round hall none stands, the middle
+      230 s; in the chapel 12 of 20 yet, and in two of those all 145 were held somewhere else for the last two minutes. So a wing is a better place yet
     When: M22-beta, Game
 
   @OR-14367 @P1 @requirement
