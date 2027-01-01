@@ -81,6 +81,11 @@ export class HallThings {
     this.people(figure, { how: [seconds % 6400, pale, edge / wide, edge / tall] },
       net && { net });
   }
+  // Those whom something hides, faintly through it, and only there (DR-733): with the card set to draw what is hidden.
+  through(all: readonly Placed[], hall: Hall): void {
+    for (const p of all) { this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.45 }); }
+    this.people(figure, { how: [0, 0, 0, 0] });
+  }
   // A small light among them, as it is.
   private glow({ from, to }: Placed, deep: number): void {
     const { told } = this;
@@ -93,13 +98,13 @@ export class HallThings {
   }
   private figure({ one: { at, row = at[1], tall, unit, pale, seen, burnt }, from, to, feet, square }: Placed,
     { fires, seconds, deep, light = this.light }: Hall,
-    { sunk, near }: { sunk: number; near: number }): void {
+    { sunk, near, hidden }: { sunk: number; near: number; hidden?: number }): void {
     const { dim, warm } = light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const { told } = this, [wide, high] = [to[2] - to[0], to[3] - to[1]];
     told.fill(0);
     told[2] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : dim;
-    told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(row);
+    told[3] = hidden ? -1 : line; told[4] = hidden ?? 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(row);
     for (const [i, { from: [fx, fy], strong, colour }] of warm.entries()) {
       const n = 6 + i * 4;
       told[n] = fx; told[n + 1] = fy; told[n + 2] = strong; told[n + 3] = GlCard.packed(colour);

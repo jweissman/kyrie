@@ -109,7 +109,7 @@ export class HallPainter implements ArenaPainter {
     const net = HallLedger.gone('net', spared) ? undefined : this.net;
     const light = frame.storeys && this.storeys.light(frame, fires);
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena),
-      ...light && { light } };
+      ...light && { light }, ...frame.opens && { opens: frame.opens } };
     clock.at('under');
     card.onto(undefined, this.standing.ground);
     if (frame.storeys) { this.storeys.under(frame, hall); }

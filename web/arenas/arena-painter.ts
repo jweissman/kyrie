@@ -74,6 +74,9 @@ export interface Frame { view: Pick<ArenaLens, 'scale' | 'view' | 'put'>; points
   dusk?: number;
   // How many of the painter's effects are done without, the first to go first (ArenaSpared): none, if it is not said.
   spared?: number;
+  // About whom the floor is opened (DR-733): what hangs over them is let through there, so many squares each way, and
+  // what is dark of the floor is paler, roots as all else, so that bodies are found on it at once.
+  opens?: { at: Point; reach: number };
   // Only what is still: no fire's light, no flames, no mist.
   quiet?: true }
 // What a part of the picture costs in the middle frame of the last hundred or so, in milliseconds: of the page's own

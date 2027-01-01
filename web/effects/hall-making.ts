@@ -2,7 +2,7 @@ import type { Arena } from '../arenas/arena-types';
 import { effect, light } from './effect-shader';
 import type { FigureSheet } from './figure-sheet';
 import type { GlCard, Shaders } from './gl-card';
-import { figure, mark, mirror, picture, pictures, shade, shine, standing, storeyed } from './hall-shader';
+import { figure, mark, mirror, opened, picture, pictures, shade, shine, standing, storeyed } from './hall-shader';
 import { type Beyond, PoolPainter } from './pool-painter';
 import { PiecePainter } from './spells/piece-painter';
 import { thrown } from './thrown-shader';
@@ -25,7 +25,7 @@ type Wait = () => Promise<unknown>;
 // the one in the round (OR-14311).
 export class HallMaking {
   private static readonly first: readonly Shaders[] = [{ source: shine, corners: standing },
-    ...[pictures, shine, picture, figure, shade, mark, light].map(source => ({ source }))];
+    ...[pictures, shine, picture, opened, figure, shade, mark, light].map(source => ({ source }))];
   // How many frames go by from one to the next, so that the hand is not held for all of them together.
   private static readonly breath = 4;
   private frames = 0;

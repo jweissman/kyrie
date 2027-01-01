@@ -47,6 +47,18 @@ const shown = `void main() {
 export const picture = `${lit} uniform sampler2D shown; uniform vec4 sky;
 vec4 own() { return texture2D(shown, at); }
 ${shown}`;
+// The same of a floor, or of what hangs over it, about whoever plays. open: where they are on the canvas; how far
+// about them it is open; and how: of what hangs over it so much less is left there, or if it is under 0, so much of
+// what the floor wants of a middle grey is given to its dark places.
+export const opened = `${lit} uniform sampler2D shown; uniform vec4 sky, open;
+vec4 own() {
+  vec4 c = texture2D(shown, at);
+  float near = 1.0 - smoothstep(0.35, 1.0, length(gl_FragCoord.xy - open.xy) / open.z);
+  if (open.w > 0.0) { return c * (1.0 - open.w * near); }
+  c.rgb += max(vec3(0.0), vec3(0.3, 0.285, 0.28) * c.a - c.rgb) * -open.w * near;
+  return c;
+}
+${shown}`;
 
 // A tile of a storey. form: how much of it there is; and how much of the fires' light it has. fog: its colour, and how
 // much of it there is between the eye and the storey. hole: where whoever plays is beneath it, on the canvas; how far
