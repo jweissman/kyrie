@@ -15,6 +15,7 @@ import { HallRats } from './hall-rats';
 import { HallRoom, type Room } from './hall-room';
 import type { HallRules, Heard } from './hall-rules';
 import { HallSparks } from './hall-sparks';
+import { HallSound } from './hall-sound';
 import { HallSpells } from './hall-spells';
 import { HandWalk } from './hand-walk';
 
@@ -31,6 +32,7 @@ export class HallPlay {
   readonly hurts = new HallHurts();
   readonly blows = new HallBlowsSeen();
   readonly feel = new HallFeel();
+  readonly sound = new HallSound();
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
     yours: this.feel.gold.bind(this.feel) };
   readonly balls = new HallBalls();
@@ -182,12 +184,13 @@ export class HallPlay {
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
     this.feel.told(r, this.walk.at);
+    this.sound.told(r, this.rats, this.walk.at);
     if (r.kind === 'hurls') {
       Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });
     }
     this.balls.told(r);
     this.spells.told(r);
-    this.stones.told(r);
+    this.stones.told(r, this.walk.facing);
     this.found.told(r);
     this.rats.does(r);
     this.sparks.told(r);

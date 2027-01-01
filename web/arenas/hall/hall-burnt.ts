@@ -9,8 +9,8 @@ import type { Rat } from './hall-rats';
 // off; flames lick about them for a while; and some smoke goes up.
 export class HallBurnt {
   // How tall each kind is for a flame, in squares.
-  private static readonly tall = { rat: 0.42, slinger: 0.9, ogre: 2.3, goblin: 0.9, wolf: 0.75, zombie: 1.2,
-    gnoll: 1.3 } as const;
+  private static readonly tall = { rat: 0.42, slinger: 0.9, trapper: 0.9, archer: 0.9, ogre: 2.3, goblin: 0.9,
+    wolf: 0.75, zombie: 1.2, gnoll: 1.3 } as const;
   // How black they are at the most, and when that begins to wear off and has, in seconds.
   private static readonly soot = { most: 0.74, from: 5, to: 9 } as const;
   static sooty({ burns }: Rat): number {

@@ -3,7 +3,7 @@ import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallBlows } from '../src/survival/hall-blows';
-import { HallSlingers } from '../src/survival/hall-slingers';
+import { HallShooters } from '../src/survival/hall-shooters';
 import { HallSpace } from '../src/survival/hall-space';
 import { HallSparks } from '../src/survival/hall-sparks';
 import type { Body, FoeKind, Ground, Place, Receipt } from '../src/survival/hall-types';
@@ -41,8 +41,8 @@ describe('a kobold with a sling', () => {
   test('whirls for most of a second before it lets go, and the stone goes where whoever plays was then', () => {
     const fight = begun([comes('slinger', [8, 0])]), all = played(fight, 3);
     const [whirls] = of(all, 'whirls'), [throws] = of(all, 'throws');
-    expect(throws!.tick - whirls!.tick).toBe(Math.round(HallSlingers.whirls * HallClock.ticks));
-    expect(throws).toMatchObject({ way: [-1, 0] });
+    expect(throws!.tick - whirls!.tick).toBe(Math.round(HallShooters.of.slinger!.ready * HallClock.ticks));
+    expect(throws).toMatchObject({ way: [-1, 0], what: 'stone', far: 11 });
     expect(met(all)).toBe(1);
   });
   test('misses whoever steps aside once the stone is in the air', () => {
@@ -76,6 +76,32 @@ describe('a kobold with a sling', () => {
   test('does not throw through a wall, and a wall stops what it has thrown', () => {
     const shut: Ground = { stood: at => at, clear: () => false }, kobold = comes('slinger', [8, 0]);
     expect(of(played(begun([kobold], { ground: shut }), 3), 'whirls')).toEqual([]);
+  });
+});
+
+// OR-14334: what is shot is an arrow or a stone, and is told of until it is at rest.
+describe('whoever has a short bow', () => {
+  const box: Ground = { stood: at => at, clear: (from, to) => (from[0] > -1) === (to[0] > -1) };
+  test('draws it for as long as is told before the arrow goes, and it hurts as a small bow of the books does', () => {
+    for (const kind of ['archer', 'trapper'] as const) {
+      const foe = comes(kind, [8, 0]), all = played(begun([foe]), 3), { ready } = HallShooters.of[kind]!;
+      const [draws] = of(all, 'draws'), [throws] = of(all, 'throws');
+      expect(throws!.tick - draws!.tick).toBe(Math.round(ready * HallClock.ticks));
+      expect([throws!.what, foe.fighter.equipment!.weapon!.id, foe.fighter.equipment!.weapon!.damage])
+        .toEqual(['arrow', 'shortbow/small', '1d3']);
+    }
+  });
+  test('leaves its arrow in the floor behind one who stepped aside, or in a wall, or in whoever it harmed', () => {
+    const aside = (tick: number): Place => [0, tick > 29 ? 3 : 0], ends = (at: Place, ground = open): string[] => {
+      const fight = new HallFight('one', ground, HallCast.you([0, 0]), { foes: [comes('archer', at)], slots: [] });
+      return of(played(fight, 1.7, aside), 'breaks').map(b => b.in);
+    };
+    expect([ends([8, 0]), ends([8, 0], box)]).toEqual([['floor'], ['wall']]);
+    const you = HallCast.you([0, 0]), foes = [comes('archer', [8, 0])];
+    const all = played(new HallFight('one', open, you, { foes, slots: [] }), 20);
+    const harmed = of(all, 'harms').filter(h => h.who === you.fighter.id).length;
+    expect(harmed).toBeGreaterThan(0);
+    expect(of(all, 'breaks').filter(b => b.in === 'body')).toHaveLength(harmed);
   });
 });
 
@@ -127,7 +153,7 @@ describe('the other foes on the page', () => {
     rats.on(200, [0, 0]);
     expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([200,
       { at: [1, 0], wide: 1.25, since: 200, up: 600 }]);
-    rats.does({ kind: 'throws', stone: 1, who: 'slinger-8', at: [8, 0], way: [-1, 0] });
+    rats.does({ kind: 'throws', stone: 1, who: 'slinger-8', at: [8, 0], way: [-1, 0], what: 'stone', far: 11 });
     rats.does({ kind: 'smites', who: 'ogre-7', at: [1, 0] });
     expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([undefined, undefined]);
     rats.on(HallRats.smites + 1, [0, 0]);
@@ -149,11 +175,27 @@ describe('the other foes on the page', () => {
   });
   test('a stone is seen to go as the rules have it, and to end where they say', () => {
     const all = new HallFlights();
-    all.told({ kind: 'throws', stone: 3, who: 'slinger-8', at: [8, 0], way: [-1, 0] });
+    all.told({ kind: 'throws', stone: 3, who: 'slinger-8', at: [8, 0], way: [-1, 0], what: 'stone', far: 11 });
     for (let i = 0; i < 30; i++) { all.on(1000 / 60); }
     expect(all.all.get(3)!.at[0]).toBeCloseTo(1.5);
-    all.told({ kind: 'breaks', stone: 3, at: [1, 0] });
+    all.told({ kind: 'breaks', stone: 3, at: [1, 0], in: 'floor' });
     for (let i = 0; i < 6; i++) { all.on(1000 / 60); }
     expect(all.all.size).toBe(0);
+  });
+  test('an arrow goes up and comes down, and is left in what it met for a while', () => {
+    const arcs = [0, 4, 10].map(gone => HallFlights.arc({ gone, far: 10 }));
+    expect([arcs[1]!.up > arcs[0]!.up, arcs[2]!.up, arcs[0]!.climbs > 0, arcs[2]!.climbs < 0]).toEqual([true, 0, true,
+      true]);
+    for (const [where, up] of [['floor', 0], ['body', 0.3]] as const) {
+      const all = new HallFlights(), lasts = HallFlights.lasts.arrow[where];
+      all.told({ kind: 'throws', stone: 1, who: 'archer-8', at: [8, 0], way: [-1, 0], what: 'arrow', far: 10 });
+      all.told({ kind: 'breaks', stone: 1, at: [0, 0], in: where });
+      for (let i = 0; i < 40; i++) { all.on(1000 / 60); }
+      const [down] = all.down;
+      expect([all.all.size, down!.in, down!.up >= up, down!.turned === undefined]).toEqual([0, where, true,
+        where === 'floor']);
+      all.on(lasts);
+      expect(all.down).toEqual([]);
+    }
   });
 });

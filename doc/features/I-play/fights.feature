@@ -2196,7 +2196,7 @@ Feature: Fights that cost
       In the hall alone, a bite of a single point leaves no wound that bleeds; the rules of the game are as they were
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: most who stand are down in three quarters of a minute, none in ten seconds, and the run is then over
+    Test: most who stand are down in a minute and a quarter, none in a quarter of one, and the run is then over
     Status: closed (31 Dec, loop-1231): src/survival/hall-run; the numbers are scripts/survival/hall-runs.ts's, a thousand to a hand.
       Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
       who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.
@@ -2309,13 +2309,16 @@ Feature: Fights that cost
       over the pale floor, the dark star and beneath the tree, each of four ways, with the effects off and on. With them on, the mage had
       been black for as long as flames went straight across or down: a light that reaches nowhere was divided by nought
 
-  @OR-14334 @P1 @requirement
+  @OR-14334 @P1
   Scenario: Plain foes in the hall shoot plain arrows and sling plain stones
-    Wanted: "they need to be mundane arrows" | the owner, 1 January (asks/2027-01-01-the-hall-played-on-friday.md; DR-725)
-    How: a bow in the hand, seen drawn; an arrow that points where it flies, on an arc over its shadow, and sticks where it lands. Acceptance: no
-      light, trail or colour on a shot from whoever casts no spells; one can see who is about to shoot, and step aside
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/hall-foes.test.ts
+    Test: draws it for as long as is told before the arrow goes, and it hurts as a small bow of the books does
+    Sources: OR-14334 (the owner, 1 January): "they need to be mundane arrows" (asks/2027-01-01-the-hall-played-on-friday.md; DR-725)
+    Spec: test/hall-foes.test.ts
+    Test: leaves its arrow in the floor behind one who stepped aside, or in a wall, or in whoever it harmed
+    Spec: test/hall-foes.test.ts
+    Test: an arrow goes up and comes down, and is left in what it met for a while
+    Status: closed (1 Jan, hall-runs-0101): src/survival/hall-shooters, web/arenas/hall/hall-flights and hall-shafts, and web/arenas/beasts/two-bow
 
   @OR-14335 @P1 @requirement
   Scenario: The Shield spell is known for a shield at first sight, and for a spent one when it bursts
@@ -2453,7 +2456,7 @@ Feature: Fights that cost
       squares, and all in view at a level. No card makes anybody quicker
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: whoever stands has a rat at their heels in five seconds, and is down in three quarters of a minute
+    Test: whoever stands has a rat at their heels in five seconds, and is down in a minute
     Spec: test/hall-run.test.ts
     In: a run in the hall
     Test: dire rats come only after a while, each with five hit points, and are more of them by and by
@@ -2571,14 +2574,14 @@ Feature: Fights that cost
   @OR-14332 @P1
   Scenario: A foe is seen in the dark before it bites, and what whoever plays does and takes is felt
     Spec: test/small/hall-feel.test.ts
-    Test: a foe is lighter the nearer it is, and lightest as it gathers itself to bite; and its eyes are larger
+    Test: a foe is lighter the nearer it is, and lightest as it gathers itself to bite
     Sources: OR-14332 (the lead, 1 January): rats "hard to see in the dark until hit"; gold, a level, being hurt and the ring let go "felt as
       well as seen; the ring most"
     Spec: test/small/hall-feel.test.ts
     Test: the ring let go pushes the view back from where it went, holds the foes three frames, and goes out over the floor
     Spec: test/small/hall-feel.test.ts
     Test: a blow pushes the view the way that it went, the further the harder it was, and a wound does not
-    Status: closed (1 Jan, hall-runs-0101): web/arenas/hall/hall-feel and hall-eyes
+    Status: closed (1 Jan, hall-runs-0101): web/arenas/hall/hall-feel and hall-pale
 
   @OR-14333 @P2
   Scenario: Every blow in the hall is told in one record, by which it can be drawn

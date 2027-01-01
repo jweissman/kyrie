@@ -17,7 +17,7 @@ export class HallDarts implements Mind {
     waits: { least: 4, more: 5 }, quicker: 2.1, past: 1.2 } as const;
   private static readonly wolf = { off: { least: 2.5, most: 8 }, crouches: 0.4, darts: 0.5,
     waits: { least: 1.5, more: 2 }, quicker: 2.2, past: 3 } as const;
-  private readonly turns = new HallTurns(0.9, 0.72);
+  private readonly turns = new HallTurns(1.35, 0.72);
   private readonly does = new WeakMap<Body, { until: number; to?: Place }>();
   constructor(private readonly nerves: Nerves) {}
   on(all: readonly Body[], tick: number): void {

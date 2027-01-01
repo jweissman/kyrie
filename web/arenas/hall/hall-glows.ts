@@ -3,12 +3,8 @@ import type { Box } from '../arena-types';
 import type { Thing } from '../arena-painter';
 import { HallArc } from './hall-arc';
 import type { HallBolts, Shown } from './hall-bolts';
-import { HallDangers } from './hall-dangers';
-import type { Eye } from './hall-eyes';
 import type { Left } from './hall-falls';
-import type { HallFlights } from './hall-flights';
 import { HallMarks } from './hall-marks';
-import { HallStones } from './hall-stones';
 
 // The mage's missiles as things upon one sheet (OR-14296): a head, a trail of lights that bends as its path does, what
 // it throws on the floor beneath it, and how it breaks. A painter of effects has the same as effects (Thing.mark), and
@@ -39,10 +35,6 @@ export class HallGlows {
   ward([x, y]: Point): Thing {
     return { ...this.thing({ at: [x, y + 0.02], up: 0.62 }, HallGlows.box(3, 0), 1, false), glows: true };
   }
-  // The picture of an eye is half as much again as the eye, for its glow.
-  eyes(all: readonly Eye[]): Thing[] {
-    return all.map(eye => ({ ...this.thing(eye, HallGlows.box(4, 0), eye.wide * 1.9, false), glows: true }));
-  }
   // Gold, by its own light: what it throws on the floor is told apart from it (HallMarks.golds).
   gold(at: Point, size: number, up: number): Thing {
     return { ...this.thing({ at, up }, HallGlows.box(5, 0), 0.42 * Math.max(0.1, size), false), glows: true };
@@ -52,11 +44,6 @@ export class HallGlows {
     const step = Math.floor(part * HallGlows.is.steps), scorch = this.thing({ at, up: 0 }, HallGlows.none, 1.5);
     return [{ ...scorch, shade: HallGlows.box(step, 2) },
       ...bits.map(bit => ({ ...this.thing(bit, HallGlows.box(2, 0), bit.wide * 2, false), glows: true as const }))];
-  }
-  // The hot line behind each stone of a sling.
-  hot({ all }: HallFlights): Thing[] {
-    return [...all.values()].flatMap(stone => HallDangers.line(stone).map(({ at, part }) =>
-      ({ ...this.thing({ at, up: HallStones.up(stone) }, HallGlows.box(6, 0), 0.5 * part, false), glows: true })));
   }
   // For a painter of effects the picture stands for nothing at all.
   private static unseen({ id, at }: Pick<Shown, 'id' | 'at'>): Pick<Thing, 'mark'> {
@@ -125,12 +112,8 @@ export class HallGlows {
         on.stroke();
       }
     });
-    this.at(on, [4, 0], () => { this.glow(on, 60, [[0, '#fff6de'], [0.3, '#ffd08a'], [0.46, 'rgba(255, 130, 40, .7)'],
-      [1, 'rgba(230, 70, 10, 0)']]); });
     this.at(on, [5, 0], () => { this.glow(on, 60, [[0, '#fffbe6'], [0.2, '#ffe08a'], [0.34, 'rgba(250, 184, 66, .85)'],
       [0.5, 'rgba(232, 156, 56, .16)'], [1, 'rgba(220, 120, 20, 0)']]); });
-    this.at(on, [6, 0], () => { this.glow(on, 60, [[0, 'rgba(255, 214, 160, .95)'], [0.3, 'rgba(255, 92, 44, .75)'],
-      [1, 'rgba(200, 24, 8, 0)']]); });
     for (let n = 0; n < steps; n++) {
       this.at(on, [n, 1], () => { this.breaks(on, n / steps); });
       this.at(on, [n, 2], () => { this.scorch(on, n / steps); });

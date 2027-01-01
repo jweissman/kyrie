@@ -20,7 +20,8 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
 // come after whoever plays.
-export type FoeKind = 'rat' | 'slinger' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll';
+export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll';
+export type Missile = 'stone' | 'arrow';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
   to?: Place | 'stays' }
@@ -54,10 +55,11 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. gathers,
 // hurls, bursts: a ball of fire is gathered in the hand, is thrown, for so many seconds, and has come down. whirls,
-// throws, breaks: a sling, and its stone. raises, smites: a club is up, and has come down. signs: the
-// signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose, and how
-// many stood about them. rules:
-// what the rules say of it, as in any fight of the game. from: of whom a bolt has gone on, or leapt. learns: a spell.
+// draws, throws, breaks: a sling or a bow, and its stone or its arrow (what), which comes down so far off, if nothing
+// stops it, and is then in the floor, in what it met, or in whoever it harmed. raises, smites: a club is up, and has
+// come down. signs: the signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound,
+// and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game. from: of
+// whom a bolt has gone on, or leapt. learns: a spell.
 // lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
 // is about to spring, or to bite. harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length
 // of one, and nowhere for a wound; how many points it took, of how many they had, and at the most have; whether they
@@ -79,8 +81,9 @@ export type Happening =
   | { kind: 'bursts'; ball: number; at: Place; far: number }
   | { kind: 'crouches'; who: string }
   | { kind: 'whirls'; who: string }
-  | { kind: 'throws'; stone: number; who: string; at: Place; way: Place }
-  | { kind: 'breaks'; stone: number; at: Place }
+  | { kind: 'draws'; who: string }
+  | { kind: 'throws'; stone: number; who: string; at: Place; way: Place; what: Missile; far: number }
+  | { kind: 'breaks'; stone: number; at: Place; in: 'floor' | 'wall' | 'body' }
   | { kind: 'raises'; who: string; at: Place; wide: number }
   | { kind: 'smites'; who: string; at: Place }
   | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;

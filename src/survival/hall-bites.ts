@@ -10,7 +10,7 @@ export class HallBites implements Mind {
   // For how long it is seen to before it bites, and how long it rests after one that met nobody, in seconds; and how
   // much further its teeth go than it stood when it began, in squares.
   private static readonly takes = { gathers: 0.25, misses: 0.4, past: 0.1 } as const;
-  private readonly turns = new HallTurns(0.45, 0.8);
+  private readonly turns = new HallTurns(0.68, 0.8);
   private readonly does = new WeakMap<Body, { from: number; until?: number }>();
   constructor(private readonly nerves: Nerves, private readonly rested: (foe: Body) => boolean) {}
   static has(kind?: FoeKind): boolean { return !kind || kind === 'rat' || kind === 'wolf'; }

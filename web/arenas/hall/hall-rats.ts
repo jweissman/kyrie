@@ -13,13 +13,15 @@ export interface Blow { at: Point; wide: number; since: number; up: number }
 // and how far it has run; for how long it has stood; for how long it has lain dead; and how long since it was last
 // struck, and which way the blow went; all in milliseconds.
 // held: whether a web has a hold on it. large: how large it is, as a part of a common rat.
-// crouches: for how many milliseconds more it is low on the floor, before it darts.
+// crouches: for how many milliseconds more it is low on the floor, before it bites or darts; snaps: for how many it has
+// been at that.
 // kind: what it is, as the other foes go and stand and fall as a rat does (HallFoes): one that whirls a sling, for so
-// long; one whose club is up, over a place, or has come down there; a wolf that springs or bites, for so long; and how
-// many sparks it has.
+// long; one that draws a bow, and one that has let it go; one whose club is up, over a place, or has come down there;
+// a wolf that springs or bites, for so long; and how many sparks it has.
 export interface Rat { was: Point; at: Point; since: number; facing: number; gone: number; stood: number;
-  kind: FoeKind; bites?: number; whirls?: number; raised?: Blow; smote?: Blow; has?: number;
-  large?: number; crouches?: number; held?: boolean; dead?: number; struck?: Hit;
+  kind: FoeKind; bites?: number; whirls?: number; draws?: number; looses?: number; raised?: Blow;
+  smote?: Blow; has?: number;
+  large?: number; crouches?: number; snaps?: number; held?: boolean; dead?: number; struck?: Hit;
   burns?: number }
 // burns: how long since a great fire came upon it.
 // How one was struck last, and how long since (Dealt).
@@ -35,7 +37,7 @@ export class HallRats {
   // stops by turns.
   private static readonly takes = { falling: 260, standing: 130 } as const;
   static is(id: string): boolean { return id !== HallNames.you; }
-  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'ogre', 'goblin', 'wolf', 'zombie', 'gnoll'];
+  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'trapper', 'archer', 'ogre', 'goblin', 'wolf', 'zombie', 'gnoll'];
   clear(): void { this.all.clear(); }
   // What is told of one to the page: its number, across and down, whether a web holds it and whether it is a dire rat,
   // and its kind.
@@ -76,8 +78,14 @@ export class HallRats {
     const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
     if (!rat) { return; }
     if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else { rat.crouches = HallRats.crouches; } }
+    if (r.kind === 'swings' && rat.crouches) { HallRats.snap(rat); }
     if (r.kind === 'whirls') { rat.whirls = 0; }
-    if (r.kind === 'throws') { delete rat.whirls; }
+    if (r.kind === 'draws') { rat.draws = 0; }
+    if (r.kind === 'throws') {
+      if (rat.draws !== undefined) { rat.looses = 0; }
+      delete rat.whirls;
+      delete rat.draws;
+    }
     if (r.kind === 'raises') { rat.raised = { at: r.at, wide: r.wide, since: 0, up: HallRats.up(rat.kind) }; }
     if (r.kind === 'smites') {
       [rat.smote, rat.raised] = [{ at: r.at, wide: rat.raised?.wide ?? 1, since: 0, up: 0 }, undefined];
@@ -92,18 +100,29 @@ export class HallRats {
   }
   // So much longer at what it does; and one that stands looks at whoever plays.
   private passes(rat: Rat, ms: number, you?: Point): void {
-    if (rat.crouches && (rat.crouches -= ms) <= 0) { delete rat.crouches; }
+    if (rat.crouches && (rat.crouches -= ms) <= 0) { HallRats.snap(rat); }
+    if (rat.snaps !== undefined && (rat.snaps += ms) > HallRats.snaps) { delete rat.snaps; }
     if (rat.bites !== undefined && (rat.bites += ms) > HallRats.bites) { delete rat.bites; }
     if (rat.whirls !== undefined) { rat.whirls += ms; }
+    if (rat.draws !== undefined) { rat.draws += ms; }
+    if (rat.looses !== undefined && (rat.looses += ms) > HallRats.looses) { delete rat.looses; }
     if (rat.raised) { rat.raised.since += ms; }
     if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
     if (rat.kind !== 'rat' && you && !HallRats.runs(rat)) {
       HallRats.turns(rat, [you[0] - rat.at[0], you[1] - rat.at[1]], ms);
     }
   }
+  private static snap(rat: Rat): void {
+    delete rat.crouches;
+    rat.snaps = 0;
+  }
   static readonly smites = 420;
   // For how long a rat is seen to gather itself.
   static readonly crouches = 300;
+  // For how long a rat is at its bite, or its spring, and at coming back from it.
+  static readonly snaps = 380;
+  // For how long a bow comes down again, once it is let go.
+  static readonly looses = 300;
   // For how long a wolf is at its spring, or its bite.
   static readonly bites = 520;
   private static readonly dire = 1.6;
