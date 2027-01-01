@@ -11,6 +11,7 @@ import { HallPlay } from './hall-play';
 import { HallRoom } from './hall-room';
 import type { HallRules } from './hall-rules';
 import { HallScene } from './hall-scene';
+import { HallWords } from './hall-words';
 
 // The plain hall on the page (OR-13983). In every frame the hand is read first, whoever it walks is moved, and the view
 // with them, and only then is anything else thought of (OR-14205): they stand always at the middle of it, and the floor
@@ -24,7 +25,7 @@ export class HallPage {
   private readonly scene: HallScene;
   private readonly painters: ArenaPainters;
   private readonly frames: ArenaFrames;
-  private readonly card = document.createElement('section');
+  private readonly words: HallWords;
   private readonly rests = new ArenaRests();
   private last = 0;
   // How many points of the page there are to a square, as it is, and as it is going to be.
@@ -35,7 +36,6 @@ export class HallPage {
   // others: whoever else can draw it, asked for by X; it begins with the plain painter, always (ArenaPainters).
   constructor(readonly box: HTMLElement, private readonly rules: HallRules,
     others: readonly (() => ArenaPainter)[] = []) {
-    this.card.className = 'arena-card';
     this.page = new ArenaCanvas(box, this.sized.bind(this));
     this.frames = new ArenaFrames(box);
     this.play = new HallPlay(rules);
@@ -43,18 +43,26 @@ export class HallPage {
     this.painters = new ArenaPainters([...others, HallPage.plain], this.taken.bind(this));
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this) });
-    box.after(this.card, this.choice());
+    this.words = new HallWords({ takes: this.play.takes.bind(this.play), begins: this.begins.bind(this) });
+    box.after(this.words.box);
     this.page.fit();
     this.sized();
     requestAnimationFrame(this.drawn.bind(this));
   }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private taken({ canvas }: ArenaPainter): void { this.box.prepend(canvas); }
+  private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
+  // Every effect on, or off again, once all that it needs is ready; the play goes on meanwhile.
+  private async turned(): Promise<void> {
+    await this.painters.ready({ arena: this.scene.arena, canvas: this.page.dots }, HallPage.waits);
+    this.painters.turned();
+  }
   private square(view: Point): Point { return this.lens.square(view); }
   private stands(): Point { return this.play.walk.at; }
   private other(key: string): void {
     if (key === 'KeyF') { this.frames.turned(); }
-    if (key === 'KeyX') { this.painters.turned(); }
+    if (key === 'KeyX') { void this.turned(); }
+    this.words.key(key);
   }
   // Fewer squares on a phone.
   private sized(): void {
@@ -95,38 +103,10 @@ export class HallPage {
     const [wide, tall] = this.page.size;
     if (lens.resting) { this.play.shows([Math.floor(wide / 2 / nearer), Math.floor(tall / 2 / nearer)]); }
   }
-  // How many rats there may be, each offered by a button.
-  private static readonly many = [[0, 'The straw alone'], [30, 'Thirty rats'], [100, 'A hundred rats']] as const;
-  private choice(): HTMLElement {
-    const choice = Object.assign(document.createElement('nav'), { className: 'arena-choice' });
-    choice.setAttribute('aria-label', 'What is in the hall');
-    for (const [rats, textContent] of HallPage.many) {
-      const b = Object.assign(document.createElement('button'), { type: 'button', textContent });
-      b.addEventListener('click', this.opens.bind(this, rats, choice, b));
-      b.setAttribute('aria-pressed', String(!rats));
-      choice.append(b);
-    }
-    return choice;
-  }
-  private opens(rats: number, choice: HTMLElement, pressed: HTMLElement): void {
-    for (const b of choice.children) { b.setAttribute('aria-pressed', String(b === pressed)); }
-    this.rats = rats;
-    this.play.opens(rats);
-    // Or the space bar would press it again, and not strike.
-    pressed.blur();
-  }
-  private rats = 0;
-  private said = '';
+  private begins(): void { this.play.opens(crypto.randomUUID().slice(0, 8)); }
   private says(): void {
-    const { rules: { none, hp }, play: { straw, walk, ground, left, done: { met, harm, fell, downs } } } = this;
-    const lines = this.rats ? [hp && `${left || hp} of ${hp} hit points`, `${fell} fallen`,
-      downs && `Brought down ${downs === 1 ? 'once' : `${downs} times`}, and whole again`]
-      : ['Magic missile goes off by itself, once a second.', met && `The straw has taken ${harm} in ${met}.`,
-        !ground.clear(walk.at, straw.at) && 'A wall is in its way.'];
-    if (none) { lines.push('The rules are not to be had here, and nothing goes off.'); }
-    const said = lines.filter(Boolean).map(String);
-    if (this.said === (this.said = said.join('\n'))) { return; }
-    this.card.replaceChildren(Object.assign(document.createElement('h1'), { textContent: 'A mage' }),
-      ...said.map(textContent => Object.assign(document.createElement('p'), { textContent })));
+    const { rules: { none, you }, play: { offers, taken, over, done: { fell }, learned, hurts: { edge } } } = this;
+    this.words.says({ none, you, offers, taken, over, fell, edge,
+      knows: learned.walked > 2 && (learned.fan || HallWords.touch) });
   }
 }

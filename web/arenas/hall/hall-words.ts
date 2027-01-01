@@ -1,0 +1,106 @@
+import { HallCards } from '../../../src/survival/hall-cards';
+import { HallClock } from '../../../src/survival/hall-clock';
+import type { CardId, Happening, Standing } from '../../../src/survival/hall-types';
+
+// What there is to say of a run: how whoever plays stands, what is offered and was taken, how many have fallen, and
+// whether it is over, or there are no rules to be had. edge: how red the edge of the page is, for what they have just
+// lost; knows: that they know how to go about, and need not be told.
+export interface Saying { you?: Standing; offers?: readonly CardId[]; taken: readonly CardId[]; fell: number;
+  edge: number; knows: boolean; over?: Extract<Happening, { kind: 'ends' }>; none: boolean }
+// What can be asked of the run by its words: one of the cards, and another run.
+interface Asks { takes(which: number): void; begins(): void }
+
+// The words over the hall (OR-14055). While it is played they are hit points, level and time and nothing else; at a
+// level, three cards; and at the end, how it went, and another run.
+export class HallWords {
+  readonly box = document.createElement('div');
+  private readonly line = HallWords.made('p', 'hall-line');
+  private readonly life = HallWords.made('i', 'hall-life');
+  private readonly sparks = HallWords.made('i', 'hall-sparks');
+  private readonly edge = HallWords.made('div', 'hall-edge');
+  private readonly how = HallWords.made('p', 'hall-how', HallWords.ways());
+  private readonly told = HallWords.made('section', 'hall-told');
+  // What is laid over the hall now, and since when: a press that was meant for the hall is not taken for an answer.
+  private laid: 'none' | 'cards' | 'end' | 'away' = 'none';
+  private since = 0;
+  private static readonly waits = { none: 0, away: 0, cards: 250, end: 700 } as const;
+  constructor(private readonly asks: Asks) {
+    this.box.className = 'hall-words';
+    this.told.hidden = true;
+    this.told.setAttribute('role', 'dialog');
+    this.box.append(this.edge, this.how, this.sparks, this.line, this.life, this.told);
+    this.box.addEventListener('contextmenu', e => { e.preventDefault(); });
+  }
+  private static made(tag: string, className: string, textContent = ''): HTMLElement {
+    return Object.assign(document.createElement(tag), { className, textContent });
+  }
+  // By keys as by the mouse: 1, 2 or 3 for a card, and Enter for another run.
+  key(code: string): void {
+    const which = ['1', '2', '3'].indexOf(code.replace(/^(Digit|Numpad)/, ''));
+    if (this.laid === 'cards' && which >= 0) { this.takes(which); }
+    if (this.laid === 'end' && /Enter$/.test(code)) { this.begins(); }
+  }
+  private get early(): boolean { return performance.now() - this.since < HallWords.waits[this.laid]; }
+  private takes(which: number): void { if (!this.early) { this.asks.takes(which); } }
+  private begins(): void { if (!this.early) { this.asks.begins(); } }
+  static time(tick: number): string {
+    const all = Math.floor(tick / HallClock.ticks);
+    return `${Math.floor(all / 60)}:${String(all % 60).padStart(2, '0')}`;
+  }
+  says(how: Saying): void {
+    const { you } = how, line = you ? [`${you.hp} of ${you.of} hit points${you.bleeds ? ', bleeding' : ''}`,
+      `Level ${you.level}`, HallWords.time(you.tick)].join('   ') : '';
+    if (this.line.textContent !== line) { this.line.textContent = line; }
+    if (you) {
+      HallWords.part(this.life, you.hp / you.of);
+      HallWords.part(this.sparks, you.got / you.needs);
+    }
+    const edge = how.edge.toFixed(2);
+    if (this.edge.style.opacity !== edge) { this.edge.style.opacity = edge; }
+    const laid = how.none ? 'away' : how.over ? 'end' : how.offers ? 'cards' : 'none';
+    if (laid !== this.laid) { this.lays(laid, how); }
+    this.how.hidden = how.knows || laid !== 'none';
+  }
+  static get touch(): boolean { return matchMedia('(pointer: coarse)').matches; }
+  // How to go about, said at the start and until it has been done. By touch there is no fan yet.
+  private static ways(): string {
+    return this.touch ? 'Touch the floor to walk. Missiles go off by themselves.'
+      : 'WASD or the right button to walk. Missiles go off by themselves. Q or the middle button for the fan.';
+  }
+  private static part(bar: HTMLElement, part: number): void {
+    const by = `scaleX(${Math.min(1, part).toFixed(3)})`;
+    if (bar.style.transform !== by) { bar.style.transform = by; }
+  }
+  private lays(laid: HallWords['laid'], how: Saying): void {
+    [this.laid, this.since] = [laid, performance.now()];
+    this.told.hidden = laid === 'none';
+    this.told.dataset.laid = laid;
+    if (laid === 'cards') { this.told.replaceChildren(...how.offers!.map(this.card.bind(this))); }
+    if (laid === 'end') { this.told.replaceChildren(...this.end(how)); }
+    if (laid === 'away') {
+      this.told.replaceChildren(HallWords.made('p', '', 'The rules are not to be had here. You can walk about.'));
+    }
+  }
+  private card(id: CardId, n: number): HTMLElement {
+    const { name, says, key } = HallCards.all[id], card = HallWords.made('button', 'hall-card');
+    card.append(HallWords.made('kbd', '', String(n + 1)), HallWords.made('b', '', name), HallWords.made('span', '', says));
+    if (key) { card.append(HallWords.made('kbd', 'hall-key', key)); }
+    card.addEventListener('click', this.takes.bind(this, n));
+    return card;
+  }
+  // What brought them down. Whoever is in the hall is known by the first word of their name.
+  private static killed({ by, who = '' }: NonNullable<Saying['over']>): string {
+    const whose = who.startsWith('rat') ? 'a rat' : 'a foe';
+    return by === 'wound' ? `You bled to death of ${whose}'s bite.` : `The bite of ${whose} killed you.`;
+  }
+  private end({ you, fell, taken, over }: Saying): HTMLElement[] {
+    const many = new Map<string, number>(), again = HallWords.made('button', 'hall-again', 'Again');
+    for (const id of taken) { const { name } = HallCards.all[id]; many.set(name, (many.get(name) ?? 0) + 1); }
+    const chosen = [...many].map(([name, n]) => n > 1 ? `${name}, ${n} times` : name).join('. ');
+    again.addEventListener('click', this.begins.bind(this));
+    return [HallWords.made('h1', '', 'You are down'), HallWords.made('p', '', HallWords.killed(over!)),
+      HallWords.made('p', '', `You lasted ${HallWords.time(you!.tick)}, and came to level ${you!.level}.`),
+      HallWords.made('p', '', `${fell} ${fell === 1 ? 'rat' : 'rats'} fell.`),
+      ...chosen ? [HallWords.made('p', '', `Chosen: ${chosen}.`)] : [], again];
+  }
+}

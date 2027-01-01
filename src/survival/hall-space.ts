@@ -2,6 +2,8 @@ import type { Place } from './hall-types';
 
 // Distances and ways between places, in squares.
 export class HallSpace {
+  // How far off a blow lands, past the width of both.
+  static readonly blow = 0.6;
   static far(a: Place, b: Place): number { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
   // So far from one place toward another.
   static toward(from: Place, to: Place, by: number): Place {

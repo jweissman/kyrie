@@ -216,7 +216,7 @@ export class SiteBuild {
         KYRIE_ABILITIES: JSON.stringify(JSON.stringify(CanonRuntime.arena())),
         KYRIE_ATLAS: JSON.stringify(BuiltAtlas.written()) } });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Hall build failed'); }
-    await cp(join(from, 'index.html'), join(to, 'index.html'));
+    for (const file of ['index.html', 'hall.css']) { await cp(join(from, file), join(to, file)); }
   }
   // An author's preview: the reader unminified, with the campaign's directories, and a page that reloads itself when
   // the preview server says it has built again.

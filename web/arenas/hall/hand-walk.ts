@@ -6,13 +6,15 @@ import type { ArenaGround } from '../arena-ground';
 // one that has them further on, and at their full pace (OR-14205). Nothing of where they are is eased; only the turn of
 // their body and the swing of their limbs take a moment, as a body's do.
 export class HandWalk {
-  // Squares in a second.
+  // Squares in a second, for one who has chosen no quicker legs.
   static readonly full = 6.75;
   // How long, in milliseconds, a body takes to turn most of the way, and its limbs to be at their new pace.
   private static readonly turns = 28;
   private static readonly limbs = 45;
   // No more than so far at a time, or a wall would be gone through.
   private static readonly step = 0.2;
+  // Squares in a second, for now.
+  full = HandWalk.full;
   at: [number, number];
   facing = Math.PI / 2;
   // How many double steps they have taken; and how much of their full pace their limbs are at.
@@ -32,7 +34,7 @@ export class HandWalk {
   // So many milliseconds on: as they are headed by hand (so much across and down), which ends any way they were on; or
   // else along their way. Whether they went.
   on(ms: number, heading?: Point): boolean {
-    const from = this.at, far = HandWalk.full * ms / 1000;
+    const from = this.at, far = this.full * ms / 1000;
     if (heading) { this.way = []; }
     if (heading?.some(Boolean)) { this.goes(heading, far); } else { this.along(far); }
     const went = Math.hypot(this.at[0] - from[0], this.at[1] - from[1]), pace = Math.min(1, went / (far || 1));

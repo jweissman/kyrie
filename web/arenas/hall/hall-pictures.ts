@@ -45,6 +45,38 @@ export class HallPictures {
   static flat(ink: string): HTMLCanvasElement {
     return this.canvas(8, 8, on => { on.fillStyle = ink; on.fillRect(0, 0, 8, 8); });
   }
+  // The ten digits in a row, of a blow and under it of a wound, each with a dark edge, and an empty place for the
+  // shadow that none has.
+  static readonly digit = { size: [24, 32], unit: 52, foot: [12, 16], none: [240, 0, 24, 32] } as const;
+  static digits(): HTMLCanvasElement {
+    const [w, h] = this.digit.size;
+    return this.canvas(w * 11, h * 2, on => {
+      Object.assign(on, { font: '600 27px Georgia, serif', textAlign: 'center', textBaseline: 'middle', lineWidth: 5,
+        lineJoin: 'round', strokeStyle: '#120b0b' });
+      for (const [row, ink] of ['#ffd9cc', '#ff8f80'].entries()) {
+        on.fillStyle = ink;
+        for (let n = 0; n < 10; n++) {
+          on.strokeText(String(n), (n + 0.5) * w, (row + 0.5) * h);
+          on.fillText(String(n), (n + 0.5) * w, (row + 0.5) * h);
+        }
+      }
+    });
+  }
+  // A spark and its shadow.
+  static readonly spark = { size: [16, 16], unit: 48, foot: [8, 8] } satisfies Partial<Strip>;
+  static sparks(): HTMLCanvasElement {
+    return this.canvas(32, 16, on => {
+      const light = on.createRadialGradient(8, 8, 0, 8, 8, 8);
+      for (const [at, ink] of [[0, '#fff6dc'], [0.3, '#f0c66a'], [0.55, 'rgba(224, 160, 60, .5)'],
+        [1, 'rgba(224, 160, 60, 0)']] as const) { light.addColorStop(at, ink); }
+      on.fillStyle = light;
+      on.fillRect(0, 0, 16, 16);
+      on.fillStyle = 'rgba(8, 8, 12, .4)';
+      on.beginPath();
+      on.ellipse(24, 8, 4, 2.2, 0, 0, 7);
+      on.fill();
+    });
+  }
   static bolts(): HTMLCanvasElement {
     return this.canvas(64, 32, on => {
       const light = on.createRadialGradient(16, 16, 0, 16, 16, 15);

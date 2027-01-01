@@ -9,27 +9,42 @@ export interface Ground { stood(at: Place, round: number): Place; clear(from: Pl
   readonly size?: Place }
 // Somebody in the hall: what the rules know of them; where they stand, and how wide they are, from their middle; and
 // how far they go in a second. lane: how far to a side of the common way it keeps, across and down, so that many do not
-// go in file. mends: a figure for practice, which is whole again when it is down.
+// go in file. wards: how many blows yet do nothing to it. reach:
+// how far off its own blow lands, past the width of both, where that is less than most have (HallSpace.blow).
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
-  mends?: true }
+  wards?: number; reach?: number }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
-// squares; and how far it flies in a second.
-export interface Slot { ability: string; every: number; reach: number; pace: number }
+// squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
+export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number }
 // A spell let go by the hand and not by itself: so many bolts of it at once, over so much of a turn.
 export interface Signature extends Slot { many: number; spread: number }
+// How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
+// the next and how many it needs; how fast they go; how many blows yet do nothing to them; and whether they bleed.
+export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
+  pace: number; wards: number; bleeds: boolean }
+// What a level is a choice of (HallCards).
+export type CardId = 'missile' | 'wait' | 'reach' | 'shield' | 'legs' | 'fan' | 'rest' | 'whole';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
-export interface Hand { strikes?: true; signs?: Place; sees?: Place }
+// takes: which of the cards that are offered.
+export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
 // A bolt goes after somebody (to), or straight on (toward).
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number }
 // What happened in a tick, for whoever draws it. signs: the signature let go, and how many seconds until the next.
-// rules: what the rules say of it, as in any fight of the game.
+// ends: by a blow or a wound, and whose. rules: what the rules say of it, as in any fight of the game.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place }
   | { kind: 'signs'; rests: number }
   | { kind: 'lands'; bolt: number; on: string; at: Place }
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
-  | { kind: 'swings' | 'falls' | 'mends'; who: string }
+  | { kind: 'swings'; who: string }
+  | { kind: 'falls'; who: string; at: Place }
+  | { kind: 'wards'; who: string; left: number }
+  | { kind: 'leaves'; spark: number; at: Place }
+  | { kind: 'comes'; spark: number }
+  | { kind: 'level'; level: number; cards: readonly CardId[] }
+  | { kind: 'takes'; card: CardId }
+  | { kind: 'ends'; by: 'wound' | 'blow'; who?: string }
   | { kind: 'rules'; event: CombatEvent };
 export type Receipt = Happening & { tick: number };

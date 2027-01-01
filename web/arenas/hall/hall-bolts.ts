@@ -2,8 +2,8 @@ import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 
 type Loosed = Extract<Happening, { kind: 'looses' }>;
-// How a bolt ends, once the rules have said so: where; on whom, with the harm it did; and who fell by it.
-export interface End { at: Point; on?: string; harm: number; fell: string[] }
+// How a bolt ends, once the rules have said so: where; on whom; and who fell by it.
+export interface End { at: Point; on?: string; fell: string[] }
 // A bolt as the page shows it: where it is, and how high; after whom it goes, or which way.
 export interface Shown { id: number; at: Point; up: number; to?: string; toward?: Point; ends?: End }
 
@@ -25,16 +25,16 @@ export class HallBolts {
     if (bolt) { bolt.ends = ends; }
     return ends;
   }
-  // So many milliseconds on. What came of those that have come to their end, and which way each was going.
-  on(ms: number): { ends: End; way: Point }[] {
-    const over: { ends: End; way: Point }[] = [], far = HallBolts.pace * ms / 1000;
+  // So many milliseconds on. What came of those that have come to their end.
+  on(ms: number): { ends: End }[] {
+    const over: { ends: End }[] = [], far = HallBolts.pace * ms / 1000;
     for (const bolt of this.all) {
       const { ends } = bolt, to = ends?.at ?? (bolt.to !== undefined && this.where(bolt.to)) ?? undefined;
       const [dx, dy] = to ? [to[0] - bolt.at[0], to[1] - bolt.at[1]] : bolt.toward ?? [0, 0], off = Math.hypot(dx, dy);
       const by = to ? Math.min(off, far) : far, way: Point = off ? [dx / off, dy / off] : [0, 0];
       bolt.at = [bolt.at[0] + way[0] * by, bolt.at[1] + way[1] * by];
       bolt.up += (HallBolts.chest - bolt.up) * Math.min(1, to && off ? by / off : far / 6);
-      if (ends && off - by < 0.01) { over.push({ ends, way }); this.all = this.all.filter(b => b !== bolt); }
+      if (ends && off - by < 0.01) { over.push({ ends }); this.all = this.all.filter(b => b !== bolt); }
     }
     return over;
   }

@@ -11,8 +11,6 @@ import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Sl
 // rules settle the rest (HallRules). The same key, and the same hand, make the same end.
 export class HallFight {
   static readonly ticks = HallClock.ticks;
-  // How far off a blow lands, past the width of both.
-  private static readonly blow = 0.6;
   foes: Body[];
   tick = 0;
   private readonly rules: HallRules;
@@ -60,7 +58,8 @@ export class HallFight {
   // Whether one body is near enough to another to strike it, and has rested a round since its last blow.
   private near(by: Body, on: Body): boolean {
     return this.tick >= (this.rested[by.fighter.id] ?? 0)
-      && HallSpace.far(by.at, on.at) - by.round - on.round <= HallFight.blow && this.ground.clear(by.at, on.at);
+      && HallSpace.far(by.at, on.at) - by.round - on.round <= (by.reach ?? HallSpace.blow)
+      && this.ground.clear(by.at, on.at);
   }
   // A blow of the hand, at the nearest. It can be struck at nobody, and is not wasted.
   private struck(): void {
@@ -74,24 +73,20 @@ export class HallFight {
   private strikes(by: Body, on: Body): void {
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
+    if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return; }
     this.rules.does(by.fighter, 'melee', on.fighter.id, this.tick);
     this.told();
   }
-  // What the rules have just said is told, and whoever is down by it has fallen, or is whole again.
+  // What the rules have just said is told, and whoever is down by it has fallen.
   private told(): void {
     for (const event of this.rules.taken()) { this.say({ kind: 'rules', event }); }
     const { player } = this;
-    for (const { fighter, mends } of [player, ...this.foes].filter(b => !HallRules.up(b.fighter))) {
-      if (mends) {
-        Object.assign(fighter, { hp: fighter.maxHp, statuses: [], nonlethal: 0 });
-        this.say({ kind: 'mends', who: fighter.id });
-        continue;
-      }
+    for (const { fighter, at } of [player, ...this.foes].filter(b => !HallRules.up(b.fighter))) {
       if (fighter !== player.fighter) {
         this.foes = this.foes.filter(b => b.fighter !== fighter);
         this.rules.leaves(fighter);
       }
-      this.say({ kind: 'falls', who: fighter.id });
+      this.say({ kind: 'falls', who: fighter.id, at });
     }
   }
 }

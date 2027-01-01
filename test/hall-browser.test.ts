@@ -6,8 +6,7 @@ import type { Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
-interface Hall { play: { walk: { at: readonly [number, number]; goal?: unknown }; done: { met: number } };
-  rules: { reach?: number } }
+interface Hall { play: { walk: { at: readonly [number, number]; goal?: unknown } } }
 
 // The plain hall played by the mouse alone, and by the keys alone (OR-14206, DR-703).
 describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
@@ -15,11 +14,9 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
   const server = Bun.serve({ port: 0, fetch: async r => SiteBuild.serve(site, r) });
   const at = async (): Promise<readonly [number, number]> =>
     page.evaluate(() => (window as unknown as { kyrieHall: Hall }).kyrieHall.play.walk.at);
-  const met = async (): Promise<number> =>
-    page.evaluate(() => (window as unknown as { kyrieHall: Hall }).kyrieHall.play.done.met);
-  const opened = async (): Promise<void> => {
+  const opened = async (key = 'one'): Promise<void> => {
     page = await browser.newPage({ viewport: { width: 1120, height: 800 } });
-    await page.goto(`http://localhost:${server.port}/arenas/hall/index.html`);
+    await page.goto(`http://localhost:${server.port}/arenas/hall/index.html?key=${key}`);
     await page.waitForFunction(() => 'kyrieHall' in window);
   };
   beforeAll(async () => {
@@ -63,22 +60,26 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     expect(kept).toEqual([false, false, false]);
     await page.close();
   }, 30000);
-  test('a bolt goes off by itself, and the straw is struck by the mouse from across the floor, and by the keys',
+  test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
-    await opened();
-    await page.waitForFunction(() => (window as unknown as { kyrieHall: Hall }).kyrieHall.play.done.met > 0, null,
-      { timeout: 15000 });
-    await page.mouse.click(560, 400 - 6 * 40 - 20);
-    await page.waitForTimeout(1500);
-    expect((await at())[1]).toBeWithin(14.5, 15.5);
-    const before = await met();
-    await page.keyboard.press('Space');
-    await page.waitForTimeout(950);
-    expect(await met()).toBeGreaterThan(before);
-    await page.keyboard.down('KeyS');
-    await page.waitForTimeout(500);
-    await page.keyboard.up('KeyS');
-    expect((await at())[1]).toBeGreaterThan(17);
+    await opened('k94');
+    const told = page.locator('.hall-told'), line = page.locator('.hall-line');
+    await page.waitForFunction(() => /^5 of 5 hit points/.test(document.querySelector('.hall-line')!.textContent!));
+    for (let i = 0; i < 400 && await told.getAttribute('data-laid') !== 'end'; i++) {
+      if (await told.getAttribute('data-laid') === 'cards') {
+        expect(await told.locator('button').count()).toBe(3);
+        const at = await line.textContent();
+        await page.waitForTimeout(300);
+        expect(await line.textContent()).toBe(at);
+        await page.keyboard.press('1');
+      }
+      await page.waitForTimeout(250);
+    }
+    expect(await told.innerText()).toMatch(/rat.*killed you|bled to death/);
+    await page.waitForTimeout(700);
+    await page.keyboard.press('Enter');
+    await page.waitForFunction(() => /0:0[1-3]$/.test(document.querySelector('.hall-line')!.textContent!));
+    expect(await told.isVisible()).toBe(false);
     await page.close();
-  }, 40000);
+  }, 120000);
 });

@@ -2110,3 +2110,23 @@ Feature: Fights that cost
     Test: a hundred come on round the walls, and none stands in another or for ever behind a wall
     Status: closed (31 Dec, practice-1231): one field of ways, found again when the player has come to another part of the floor (HallWays);
       bodies put off one another by squares (HallCrowd); a hundred in the practice hall (arenas/hall) take some 0.7 ms of a tick of 33
+
+  @OR-14055 @P1 @requirement
+  Scenario: A run in the hall begins with a few rats, and ends when whoever plays is down
+    Wanted: "the critical path to the survivor game so we can go about it in a structured way" | the owner, 31 December
+      (asks/2026-12-31-the-path-to-the-survival-game.md; DR-683)
+    How: five rats at first, and a few more in each ten seconds than in the last, from out of sight; the books' hit points, and nobody made
+      whole; a spark from each that falls, which comes from two squares off; a level for enough of them, by a table of ours, at which all
+      stands still for a choice of three cards; the end told, and one press for another run. Acceptance: of a thousand runs with no page,
+      the middle one of a hand that keeps its distance lasts three to five minutes; most of a hand's that stands are over inside one; no
+      kind of hand is down before twenty seconds in more than one of ten; what the page plays is the same when played back with no page
+    Calls: each can be taken back. A rat is half as quick as the mage, as the books have them, and bites only who it touches. A level gives
+      hit points and no more missiles, which are a card. The longer reach is for sparks, since a missile already goes off as far as is seen.
+      In the hall alone, a bite of a single point leaves no wound that bleeds; the rules of the game are as they were
+    Spec: test/hall-run.test.ts
+    In: a run in the hall
+    Test: most who stand are dead inside a minute and none at once; none is made whole, and the run is then over
+    Status: closed (31 Dec, loop-1231): src/survival/hall-run; the numbers are scripts/survival/hall-runs.ts's, a thousand to a hand.
+      Whoever keeps a distance lasts 211 s in the middle of them (139 to 291 for the middle half), one who goes in a circle 115 s, and one
+      who stands 51 s, 719 of those inside a minute; one of all three thousand is down before 20 s.
+      The page is held to the same run by test/hall-replay

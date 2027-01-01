@@ -26,7 +26,7 @@ export class HallCrowd {
     this.ways?.lead(at);
     const from = going.map(foe => foe.at);
     for (const foe of going) {
-      const far = HallSpace.far(foe.at, at) - round - foe.round - HallCrowd.close;
+      const far = HallSpace.far(foe.at, at) - round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
       if (far <= 0) { continue; }
       const by = foe.pace / HallClock.ticks * (this.free.get(foe) ?? 1);
       foe.at = HallSpace.toward(foe.at, this.next(foe, at), Math.min(by, far));

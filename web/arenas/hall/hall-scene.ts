@@ -4,11 +4,12 @@ import type { ArenaLens } from '../arena-lens';
 import type { Frame, Picture, Stood, Thing, Tile } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import type { Box } from '../arena-types';
+import { HallHurts } from './hall-hurts';
 import { HallPictures } from './hall-pictures';
 import type { HallPlay } from './hall-play';
 import { HallRats } from './hall-rats';
 import { HallRoom } from './hall-room';
-import { HallStraw } from './hall-straw';
+import { HallSparks } from './hall-sparks';
 
 // How the page is just now: its size, its canvas's, and how many points of that there are to one of the page's.
 export interface Page { size: [number, number]; canvas: readonly [number, number]; points: number; seconds: number;
@@ -19,9 +20,11 @@ interface Made { unit: number; floor: Picture; rats: HTMLCanvasElement }
 // The plain hall as it is told to a painter of arenas, in the same plain values as any other (Frame), so that the bare
 // painter and the full one can each draw it, and neither is known to the play.
 export class HallScene {
-  private readonly arena = HallRoom.arena();
+  readonly arena = HallRoom.arena();
   private readonly look: Look;
   private readonly bolt = HallPictures.bolts();
+  private readonly spark = HallPictures.sparks();
+  private readonly digits = HallPictures.digits();
   private readonly walls: readonly Tile[];
   private made?: Made;
   constructor(private readonly play: HallPlay, private readonly lens: ArenaLens) {
@@ -69,19 +72,36 @@ export class HallScene {
     return [this.lens.put(x) * points, this.lens.put(y) * points];
   }
   private stood(points: number): Stood[] {
-    const { play: { walk, straw, swing, arm, aim }, lens, look } = this, unit = lens.scale * points;
+    const { play: { walk, swing, arm, aim }, lens, look } = this, unit = lens.scale * points;
     const bearing = { facing: walk.facing, gone: walk.gone, pace: walk.pace, swing, look,
       ...arm && { casts: { aim, up: arm } } };
-    const rocks = HallStraw.rocks(straw.knocked, straw.since);
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
-      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing) },
-    { id: 'straw', at: straw.at, put: this.put(straw.at, points), unit, tall: HallStraw.tall, wide: HallStraw.wide,
-      draw: HallStraw.as.bind(HallStraw, [Math.cos(straw.toward) * rocks, Math.sin(straw.toward) * rocks]) }];
+      wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing) }];
+  }
+  private sparks([wide, tall]: readonly [number, number]): Thing[] {
+    const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
+    const out: Thing[] = [], [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
+    for (const lit of all.values()) {
+      const [x, y] = lit.at;
+      if (x < l || x > r || y < t || y > b) { continue; }
+      // Small as it comes, and so more points to a square.
+      out.push({ key: 'hall/spark', picture: this.spark, cut: [0, 0, w, h], shade: [w, 0, w, h], foot,
+        unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15 });
+    }
+    return out;
   }
   private bolts(): Thing[] {
     const { size, unit, foot } = HallPictures.bolt, [w, h] = size;
     return this.play.bolts.all.map(({ at, up }) => ({ key: 'hall/bolt', picture: this.bolt, cut: [0, 0, w, h],
       shade: [w, 0, w, h], foot, unit, at, up, wide: 0.2 }) satisfies Thing);
+  }
+  // What they have lost of late, over whatever else is there.
+  private hurts(): Thing[] {
+    const { digits: picture, play: { hurts: { all }, walk: { at: [x, y] } } } = this;
+    const { size: [w, h], unit, foot, none } = HallPictures.digit;
+    return all.flatMap(hurt => hurt.digits.map((n, i) => ({ key: 'hall/digits', picture,
+      cut: [n * w, hurt.wound ? h : 0, w, h], shade: [...none], foot, unit, up: HallHurts.up(hurt), wide: 0.2,
+      at: [x + hurt.aside + (i - (hurt.digits.length - 1) / 2) * 0.3, y] }) satisfies Thing));
   }
   private rats([wide, tall]: readonly [number, number], { unit, rats: picture }: Made): Thing[] {
     const { lens, play: { rats: { all } } } = this, { ways, steps, whole } = HallPictures.rat, out: Thing[] = [];
@@ -96,10 +116,14 @@ export class HallScene {
     return out;
   }
   frame({ size, canvas, points, seconds, still }: Page): Frame {
-    const { play: { walk, swing, ready }, lens, arena } = this, made = this.pictures(points), who = this.stood(points);
-    const things = [...this.rats(size, made), ...who, ...this.bolts()].sort((a, b) => a.at[1] - b.at[1]);
+    const { play: { walk, swing, ready, wards }, lens, arena } = this, made = this.pictures(points);
+    const who = this.stood(points), things = [...this.rats(size, made), ...this.sparks(size), ...who, ...this.bolts()]
+      .sort((a, b) => a.at[1] - b.at[1]);
+    for (const lost of this.hurts()) { things.push(lost); }
     return { view: lens, points, seconds, still, size, arena, who, canvas, tiles: this.tiles(size, made), over: [],
       things, rings: [{ at: walk.at, wide: 0.55, through: 0.6, part: ready },
+        // The blows that a shield has yet to stop, as so much of a wider ring.
+        ...wards ? [{ at: walk.at, wide: 0.78, part: Math.min(1, wards / 6) }] : [],
         ...walk.goal ? [{ at: walk.goal, wide: 0.3 }] : []], holes: [],
       ...swing && { swing: { at: walk.at, facing: walk.facing, part: swing } } };
   }

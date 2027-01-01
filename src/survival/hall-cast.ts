@@ -1,43 +1,37 @@
 import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
 import { ItemCatalog } from '../item-catalog';
+import type { Fighter } from '../model';
 import { SpellRange } from '../rules/spell-range';
 import { HallNames } from './hall-names';
-import { HallFight } from './hall-fight';
-import type { Body, Ground, Place, Signature, Slot } from './hall-types';
+import type { Body, Place, Signature, Slot } from './hall-types';
 
-// Where everybody is at first: whoever plays; a figure of straw; and the doors that foes come in by.
-export interface Places { start: Place; straw: Place; doors: readonly Place[] }
-
-// Who is in the practice hall (OR-13983): a mage with one spell that goes off by itself and a signature, who is whole
-// again when they are down; and a figure of straw that only takes blows. And so many rats, if they are asked for, each
-// that falls followed by another.
+// Who is in the hall, by the books (OR-13983): a mage with one spell that goes off by itself and a signature; and the
+// rats.
 export class HallCast {
   // How far a bolt flies in a second, in squares; and the signature: how many bolts, over how much of a turn, and how
   // many seconds to the next.
   private static readonly pace = 18;
   private static readonly fan = { many: 5, spread: 0.7, every: 10 } as const;
-  // How many ticks there are between one that comes in by a door and the next.
-  private static readonly apart = 3;
-  readonly fight: HallFight;
-  private born = 0;
-  constructor(key: string, ground: Ground, private readonly places: Places, private readonly rats = 0) {
-    const you = HallCast.body(HallNames.you, { classId: 'mage', raceId: 'human' }, places.start,
-      { round: 0.42, pace: 6.75, mends: true });
-    const straw = HallCast.body(HallNames.straw, { raceId: 'golem' }, places.straw,
-      { round: 0.35, pace: 0, mends: true });
-    const slot = HallCast.slot('magic_missile', you.fighter.level);
-    this.fight = new HallFight(key, ground, you, { foes: [straw], slots: [slot],
-      signature: { ...slot, ...HallCast.fan } satisfies Signature });
-  }
-  // One more in, if there are fewer than were asked for. To be asked at every tick, before it is fought.
-  fills(): void {
-    const { fight, rats, places: { doors } } = this;
-    if (fight.tick % HallCast.apart || fight.foes.length > rats) { return; }
+  // The books have a human go thirty feet in a round and a rat fifteen. The hall's round is played at a run, and both
+  // go further in it than that, by as much. A rat has no reach by them, and bites only who it has come up against.
+  static readonly mage = { round: 0.42, pace: 6.75 } as const;
+  static readonly rat = { round: 0.25, pace: 3.4, reach: 0.2 } as const;
+  private static readonly kind = { classId: 'mage', raceId: 'human' } as const;
+  // A rat as the books have it, made once: each that comes in is that one again, under its own name.
+  private static one?: Fighter;
+  static you(at: Place): Body { return { at, ...this.mage, fighter: this.fighter(HallNames.you, this.kind) }; }
+  static foe(n: number, at: Place): Body {
     // By the golden turn, so that the lanes of any few that come in together lie well apart.
-    const n = this.born++, turn = n * 2.39996, far = 0.4 + (n * 0.618 % 1) * 0.9;
-    fight.enters(HallCast.body(`rat-${n}`, { raceId: 'rat' }, doors[n % doors.length]!,
-      { round: 0.25, pace: 3.4, lane: [Math.cos(turn) * far, Math.sin(turn) * far] }));
+    const turn = n * 2.39996, far = 0.4 + (n * 0.618 % 1) * 0.9;
+    const fighter = { ...structuredClone(this.one ??= this.fighter('rat', { raceId: 'rat' })), id: `rat-${n}` };
+    return { at, ...this.rat, lane: [Math.cos(turn) * far, Math.sin(turn) * far], fighter };
+  }
+  // The most hit points that whoever plays has at a level.
+  static hp(level: number): number { return this.fighter(HallNames.you, { ...this.kind, level }).maxHp; }
+  static spells(): { slot: Slot; signature: Signature } {
+    const slot = { ...this.slot('magic_missile', 1), many: 1 };
+    return { slot, signature: { ...slot, ...this.fan } };
   }
   // A spell that goes off once a round as far as the rules let one of a level cast it.
   static slot(ability: string, level: number): Slot {
@@ -45,10 +39,8 @@ export class HallCast {
     if (!reach) { throw new Error(`${ability} goes nowhere by itself`); }
     return { ability, every: 1, reach, pace: this.pace };
   }
-  private static body(id: string, kind: CreatureGenerationContext, at: Place, more: Omit<Body,
-    'fighter' | 'at'>): Body {
+  private static fighter(id: string, kind: CreatureGenerationContext): Fighter {
     const creature = new Content(`hall:${id}`).createCreature(ItemCatalog.canon, id, kind);
-    return { at, ...more,
-      fighter: CombatProjection.fighter(ItemCatalog.canon, creature, id === HallNames.you ? 'fighters' : 'goblins') };
+    return CombatProjection.fighter(ItemCatalog.canon, creature, id === HallNames.you ? 'fighters' : 'goblins');
   }
 }
