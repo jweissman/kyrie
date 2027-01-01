@@ -2,10 +2,10 @@ import { Blocks } from './blocks';
 import { type Cell, EffectPlan, type Layer } from './effect-plan';
 import { corners, effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
-import type { Box, Point, Rgb, Substance, View } from './effect-types';
+import { GlPrograms } from './gl-programs';
+import type { Box, Point, Substance, View } from './effect-types';
 
 export interface Seen { view: View; walkers: readonly Point[] }
-interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null> }
 // A substance to be drawn wherever it is on the sheet, all at once: six corners to each place.
 interface Batch { what: Substance; lights: boolean; corners: number[] }
 
@@ -17,26 +17,21 @@ export class EffectPainter {
   // canvas would copy the whole of that again.
   readonly taken = document.createElement('canvas');
   private readonly on = this.taken.getContext('2d')!;
-  private readonly sheet = document.createElement('canvas');
-  private readonly gl = this.sheet.getContext('webgl', { alpha: true, antialias: false, depth: false,
-    premultipliedAlpha: true })!;
-  private readonly programs = new Map<string, Program>();
   private static readonly wide = 1024;
   // How many of the canvas's points there are to one of the light's.
   private static readonly coarse = 4;
   // What each corner is told (effect-shader's attributes), four numbers each.
   private static readonly each = ['place', 'shape', 'turn', 'own', 'stands'];
-  constructor(private readonly light: FireLight) {
-    this.sheet.addEventListener('webglcontextlost', e => {
-      e.preventDefault(); this.programs.clear(); this.round = undefined;
-    });
-  }
+  private readonly card = new GlPrograms(corners, EffectPainter.each, () => { this.round = undefined; });
+  constructor(private readonly light: FireLight) {}
   // How far each light goes every way about it, a row to each; the first is no light's.
   private readonly rows = new Map<string, number>();
   private holes: number[] = [];
   private known = '';
   private round?: WebGLTexture;
-  get able(): boolean { return !!this.gl && !this.gl.isContextLost(); }
+  get able(): boolean { return this.card.able; }
+  private get gl(): WebGLRenderingContext { return this.card.gl; }
+  private get sheet(): HTMLCanvasElement { return this.card.sheet; }
   // Where on the sheet each cell's picture is, and where the light of all of them is, for the whole of the view.
   // walkers: where those who walk there stand, about whom a mist parts.
   paint(cells: readonly Cell[], lights: readonly Cell[], seen: Seen): { places: Map<Cell, Box>; lit: Box } {
@@ -166,53 +161,20 @@ export class EffectPainter {
       to.push(of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, 0);
     }
   }
-  private static part(c: Rgb): number[] { return c.map(n => n / 255); }
   private batch({ what, lights, corners: all }: Batch): void {
-    const { gl } = this, { rises, widens, sways, starts = 0, grain, strong, hides } = what;
-    const program = this.program(lights ? light : effect);
-    gl.useProgram(program.made);
+    const { rises, widens, sways, starts = 0, grain, strong, hides, shy = 0 } = what, { part } = GlPrograms;
     if (lights) {
-      gl.uniform4fv(this.at(program, 'light'), [...EffectPainter.part(what.light!.colour), 0]);
+      this.card.use(light, { light: [...part(what.light!.colour), 0] });
     } else {
-      gl.uniform3fv(this.at(program, 'colours'), what.colours.flatMap(c => EffectPainter.part(c)));
-      gl.uniform4fv(this.at(program, 'body'), [rises, widens, sways, starts]);
-      gl.uniform4fv(this.at(program, 'grain'), [grain.size, grain.long, grain.ragged, 0]);
-      gl.uniform4fv(this.at(program, 'last'), [grain.aside ?? 0, grain.gaps ?? 0, what.shy ?? 0, 0]);
-      if (what.shy) { gl.uniform4fv(this.at(program, 'holes'), this.holes); }
-      gl.uniform4fv(this.at(program, 'more'), [grain.loose ?? 0, grain.sharp ?? 0, strong, hides]);
+      this.card.use(effect, {
+        colours: what.colours.flatMap(c => [...part(c), 0]),
+        body: [rises, widens, sways, starts],
+        grain: [grain.size, grain.long, grain.ragged, 0],
+        last: [grain.aside ?? 0, grain.gaps ?? 0, shy, 0],
+        more: [grain.loose ?? 0, grain.sharp ?? 0, strong, hides],
+        ...shy ? { holes: this.holes } : {},
+      });
     }
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(all), gl.STREAM_DRAW);
-    gl.drawArrays(gl.TRIANGLES, 0, all.length / (4 * EffectPainter.each.length));
-  }
-  private at({ made, at }: Program, name: string): WebGLUniformLocation | null {
-    if (!at.has(name)) { at.set(name, this.gl.getUniformLocation(made, name)); }
-    return at.get(name)!;
-  }
-  private program(source: string): Program {
-    const has = this.programs.get(source), { gl } = this, { each } = EffectPainter;
-    if (has) { return has; }
-    const made = gl.createProgram();
-    for (const [kind, text] of [[gl.VERTEX_SHADER, corners], [gl.FRAGMENT_SHADER, source]] as const) {
-      const shader = gl.createShader(kind)!;
-      gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(made, shader);
-    }
-    for (const [i, name] of each.entries()) { gl.bindAttribLocation(made, i, name); }
-    gl.linkProgram(made);
-    if (!gl.getProgramParameter(made, gl.LINK_STATUS) && !gl.isContextLost()) {
-      const said = gl.getAttachedShaders(made)!.map(s => gl.getShaderInfoLog(s));
-      throw new Error(`The effects' shader: ${said.join(' ')}`);
-    }
-    if (!this.programs.size) { this.buffer(); }
-    const program = { made, at: new Map() };
-    this.programs.set(source, program);
-    return program;
-  }
-  // The one buffer that every batch is told by.
-  private buffer(): void {
-    const { gl } = this, { each } = EffectPainter;
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    for (const i of each.keys()) {
-      gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, 4, gl.FLOAT, false, each.length * 16, i * 16);
-    }
+    this.card.draw(all);
   }
 }

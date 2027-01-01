@@ -38,6 +38,7 @@ The guides. Each is current, checked against the code, and lists the older notes
 | [design/VISION.md](design/VISION.md) | the owner's creative vision |
 | [design/DOCTRINE.md](design/DOCTRINE.md) | the aesthetic doctrine: a world that repays attention, and the question every design answers |
 | [design/menu-items.md](design/menu-items.md) | the menu action item's specification |
+| [design/effects-language.md](design/effects-language.md) | fires, mist, water and every kind of harm, as substances in shapes through moments |
 | [design/foundations.md](design/foundations.md) | the one design system from the title to the fight |
 | [imbar/14-bible.md](imbar/14-bible.md) | Imbar's series bible: the canon's rulings (the canon itself is data/imbar/) |
 | [adventures/](adventures/) | each authored adventure's README and friction (the adventure itself is its data) |
