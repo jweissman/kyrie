@@ -76,7 +76,7 @@ export class HallFight {
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
-      gives: this.gives.bind(this) });
+      gives: this.gives.bind(this), alight: this.alight.bind(this) });
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
   }
@@ -112,7 +112,7 @@ export class HallFight {
     for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
-    this.slots.leads(able, this.tick);
+    this.slots.leads(sane, this.tick);
     this.crowd.comes(able, this.player);
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
@@ -168,6 +168,7 @@ export class HallFight {
     this.rules.drinks(this.player.fighter, what, this.tick);
     this.told();
   }
+  private alight(foe: Body): boolean { return this.burning.has(foe); }
   private kindles(on: Body, when: string): void {
     this.rules.kindles(this.player.fighter, on.fighter, when);
     this.told({ with: 'burning' });

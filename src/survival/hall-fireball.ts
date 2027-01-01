@@ -28,6 +28,10 @@ export class HallFireball implements Stands {
   private static readonly back = { past: 1.5, less: 0.7 } as const;
   // How large each is of two that are thrown at once; and one that goes on from where another burst.
   private static readonly lesser = 0.72;
+  // One that goes off again: after how many ticks, upon how many at the most, and how far about.
+  private static readonly flare = { least: 5, most: 6, far: 1.9 } as const;
+  // Who was burning as the last one burst.
+  private lit = new Set<string>();
   private ready = 0;
   private many = 0;
   // From which tick it lies in the hand, gathered; and those that fly.
@@ -102,6 +106,7 @@ export class HallFireball implements Stands {
   private bursts(ball: Thrown, tick: number): void {
     const { around, cast: { path } } = this, { id, to, far, force } = ball, back = HallFireball.back;
     this.flies = this.flies.filter(b => b !== ball);
+    this.lit = new Set(around.foes().filter(f => around.alight(f)).map(f => f.fighter.id));
     around.say({ kind: 'bursts', ball: id, at: to, far });
     for (const foe of around.foes()) {
       const off = HallSpace.far(foe.at, to);
@@ -120,8 +125,19 @@ export class HallFireball implements Stands {
     around.fire(to, far);
     this.goesOn(ball, tick);
   }
-  private goesOn({ to, far, on, force }: Thrown, tick: number): void {
-    const next = Charms.next(on, force), had: Place[] = [to];
+  // Where it is to spring on it goes off again upon each who was burning already; and where nobody was, it is thrown
+  // on, at the next of them.
+  private flares({ id, to, far }: Thrown, tick: number, next: NonNullable<ReturnType<typeof Charms.next>>): boolean {
+    const { least, most, far: wide } = HallFireball.flare;
+    const all = this.around.foes().filter(f => this.lit.has(f.fighter.id) && HallSpace.far(f.at, to) < far * 1.5);
+    for (const [n, { at }] of all.slice(0, most).entries()) {
+      this.flies.push({ id: id * 100 + n, to: at, far: wide, at: tick + least + n * 2, force: next.force, on: [] });
+    }
+    return all.length > 0;
+  }
+  private goesOn(ball: Thrown, tick: number): void {
+    const { to, far, on, force } = ball, next = Charms.next(on, force), had: Place[] = [to];
+    if (next?.does === 'springs' && this.flares(ball, tick, next)) { return; }
     for (let n = 0; n < (next?.many ?? 0); n++) {
       const all = this.around.foes().filter(f => HallSpace.far(f.at, to) < far * 2.5).map(f => f.at);
       const one = this.thickest(all, 1, had);

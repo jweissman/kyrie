@@ -9,16 +9,20 @@ import type { Body } from './hall-types';
 // it comes from, and takes it. It stands for a moment and takes whatever else comes from there, and not from behind;
 // and then it is a while before there is another.
 //
-// One that returns gives each blow back to whoever struck it, and stands for longer with each: so it is well fed by a
-// crowd that strikes, and falls where nobody does. One with an echo lets go, as it falls, all that it took, at once.
+// One that returns gives each blow back to whoever struck it and to those at their side, and throws them off; and with
+// each it stands for longer, and closes further about whoever has it. So it is well fed by a crowd that strikes, and
+// falls where nobody does. One with an echo lets go, as it falls, all that it took, at once.
 // A club breaks it, and it is then twice as long before there is another.
 export class HallWard implements Stands {
   // How many seconds it stands, and rests after; and how far to either side of it a blow still falls on it.
   // fed: how much longer it stands for each blow that it gives back, and most, for how long at all; soon: how long it
-  // rests where it has let go of what it took.
-  private static readonly is = { stands: 1.6, rests: 5, covers: 1.35, fed: 0.3, most: 6, soon: 2 } as const;
+  // rests where it has let go of what it took; closes: how much further to either side it covers for each.
+  private static readonly is = { stands: 1.6, rests: 5, covers: 1.35, fed: 0.3, most: 6, soon: 2,
+    closes: 0.15 } as const;
   // Of what it lets go: how far, in squares; how many squares it throws whoever it meets; and how many blows it is at
   // the least, and how many of them are the whole of one on each.
+  // Of a blow that goes back: how near to whoever struck it it still falls on others, and how far they are thrown.
+  private static readonly back = { near: 1.2, far: 1.8 } as const;
   private static readonly out = { far: 3.4, back: 3, least: 3, whole: 6 } as const;
   // Which way each pane is from whoever plays, in turns of a circle; and until when they stand.
   private panes: number[] = [];
@@ -57,13 +61,14 @@ export class HallWard implements Stands {
       if (this.tick < this.ready) { return false; }
       this.stands(way);
     }
-    const pane = this.panes.findIndex(p => HallWard.off(way, p) <= HallWard.is.covers);
+    const pane = this.panes.findIndex((p, n) => HallWard.off(way, p) <= this.covers(n));
     if (pane < 0) { return false; }
     const heavy = by.kind === 'ogre';
     if (!heavy) { this.fed(by, pane); }
-    this.around.say({ kind: 'turned', who, from, pane, way: this.panes[pane]!, until: heavy ? this.tick : this.until });
+    this.around.say({ kind: 'turned', who, from, pane, way: this.panes[pane]!, covers: this.covers(pane),
+      until: heavy ? this.tick : this.until });
     if (heavy) {
-      this.around.say({ kind: 'shatters', who, pane, way: this.panes[pane]! });
+      this.around.say({ kind: 'cracks', who, pane, way: this.panes[pane]! });
       this.falls(2 * HallWard.is.rests);
     }
     return true;
@@ -75,6 +80,11 @@ export class HallWard implements Stands {
     this.until = tick + Math.round(HallWard.is.stands * (cast.large + cast.stays / 4) * HallClock.ticks);
     this.laid();
   }
+  // How far to either side of its middle a pane takes a blow.
+  private covers(pane: number): number {
+    const { covers, closes } = HallWard.is;
+    return this.cast.path === 'returns' ? Math.min(Math.PI, covers + closes * this.took[pane]!) : covers;
+  }
   // How far one way is from another, in turns of a circle.
   private static off(a: number, b: number): number { return Math.abs(Math.atan2(Math.sin(a - b), Math.cos(a - b))); }
   // A blow that a pane has taken: what is grafted on the spell makes something of it.
@@ -85,12 +95,17 @@ export class HallWard implements Stands {
     if (path !== 'returns') { return; }
     this.until = Math.min(this.from + most * HallClock.ticks, this.until + Math.round(fed * HallClock.ticks));
     around.say({ kind: 'returns', who: by.fighter.id, from: at, to: by.at });
-    around.gives(by, by, { when: `back:${tick}`, force });
+    const { near, far } = HallWard.back;
+    for (const foe of around.foes().filter(f => f === by || HallSpace.far(f.at, by.at) < near)) {
+      around.gives(by, foe, { when: `back:${tick}:${by.fighter.id}`, force, from: at });
+      HallCrowd.flings(foe, HallSpace.way(at, foe.at), far);
+    }
   }
   // All that it took goes out again at once, all round, on whoever is near; whether it did, after which it is not so
   // long before there is another.
   private lets(): boolean {
-    const { around, around: { player: { at }, ground }, worst, tick } = this, { far, back, least, whole } = HallWard.out;
+    const { around, around: { player: { at }, ground }, worst, tick } = this;
+    const { far, back, least, whole } = HallWard.out;
     const blows = this.took.reduce((a, b) => a + b, 0);
     if (!this.cast.again || !worst || blows < least) { return false; }
     around.say({ kind: 'gives', at, far, blows });

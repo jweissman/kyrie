@@ -9,12 +9,12 @@ export interface Falls { when: string; force?: number; from?: Place; back?: numb
 // what the rules say of whoever is in a web as it burns; fire: that there is fire at a place, so far about it. casters:
 // from where a spell goes off, which is whoever plays, and any double of theirs. self: of a spell on whoever plays.
 // sees: how far whoever plays sees, across and down. level: of whoever plays. gives: to have a foe's own blow fall on
-// one of them, whoever struck it among them.
+// one of them, whoever struck it among them. alight: whether one burns.
 export interface Around { ground: Ground; player: Body; way(): Place; back(): Place; foes(): readonly Body[];
   say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void; ignites(on: Body, when: string): void;
   fire(at: Place, far: number): void; casters(): readonly Place[];
   self(ability: string, when: string): void; sees(): Place; level(): number;
-  gives(by: Body, on: Body, how: Falls): void }
+  gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.
 // ends: it stands there no more. again: it goes off now, however lately it did.
