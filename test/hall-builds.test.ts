@@ -3,6 +3,7 @@ import type { Charmed } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
+import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt, SpellId } from '../src/survival/hall-types';
 
 // What makes three ways of a mage unlike one another (OR-14348, DR-733), each by two things that are good for each
@@ -89,22 +90,12 @@ describe('many of oneself', () => {
     fight.foes = [];
     expect(of(played(fight, 5), 'joins').length).toBeGreaterThan(0);
   });
-  test('they stand off on every side and look outward, and the crowd parts to go at them', () => {
-    const rats = [0, 1, 2, 3, 4, 5].map(n => lasts(HallCast.foe(many++, [6 * Math.cos(n), 6 * Math.sin(n)])));
-    const fight = begun(rats, [], { slots });
-    fight.on([0, 0]);
-    const likenesses = fight.slots.likenesses.filter(l => l.id.startsWith('image'));
-    expect(likenesses.length).toBeGreaterThan(1);
-    for (const { at: [x, y], faces } of likenesses) {
-      expect([Math.hypot(x, y) > 2, Math.abs(Math.cos(faces!) * Math.hypot(x, y) - x) < 0.01]).toEqual([true, true]);
-    }
-    played(fight, 0.2);
-    expect(new Set(fight.foes.map(f => String(f.to))).size).toBeGreaterThan(1);
-  });
-  test('a wolf goes by the nose: no image takes its blow, and it runs after no likeness', () => {
-    const fight = begun([lasts(HallCast.comes('wolf', many++, [1.2, 0]))], [], { slots });
-    const all = played(fight, 5);
-    expect(of(all, 'swings').length).toBeGreaterThan(2);
-    expect([of(all, 'steps'), fight.slots.likenesses.length > 0]).toEqual([[], true]);
+  test('a likeness that runs off has some of them after it, and some go for whoever plays yet', () => {
+    const rats = Array.from({ length: 30 }, (_, n) => lasts(HallCast.foe(many++, [5 * Math.cos(n), 5 * Math.sin(n)])));
+    const fight = begun(rats, [], { slots: { area: 'fork' } });
+    played(fight, 1.6);
+    const ends = fight.slots.likenesses.map(l => l.at), led = fight.foes.filter(f => ends.some(at =>
+      HallSpace.far(f.at, at) < HallSpace.far(f.at, [0, 0]))).length;
+    expect([led > 3, fight.foes.length - led > 3]).toEqual([true, true]);
   });
 });

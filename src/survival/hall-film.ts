@@ -48,6 +48,7 @@ export class HallFilm {
     grease: { goes: 0, foes: HallFilm.ahead, across: 13, lasts: 3.4 },
     shatter: { goes: 0, foes: HallFilm.ahead, slow: 0.3, across: 13 },
     ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
+    aura: { goes: 1.2, foes: [...this.sides, ...this.crowds], across: 15, lasts: 3.6 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds], slow: 0.5, signs: 0.3, across: 12 },
   };
   private readonly fight: HallFight;
@@ -97,9 +98,9 @@ export class HallFilm {
   get corpses(): readonly Body[] { return this.fight.corpses; }
   get at(): Place { return this.fight.player.at; }
   get standing(): Standing {
-    const { fight: { tick, slots: { balls, panes, likenesses, images }, player: { fighter, pace } } } = this;
+    const { fight: { tick, slots: { balls, panes, likenesses }, player: { fighter, pace } } } = this;
     return { tick, hp: fighter.hp, of: fighter.maxHp, level: 1, got: 0, needs: 1, pace, ready: 0, bleeds: false,
-      balls, panes, likenesses, images };
+      balls, panes, likenesses };
   }
   // The next tick of it.
   on(): readonly Receipt[] {

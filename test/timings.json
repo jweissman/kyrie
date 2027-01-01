@@ -3301,6 +3301,7 @@
     "test/hall-levels.test.ts": 2500,
     "test/hall-slope-runs.test.ts": 95000,
     "test/storeys-counted.test.ts": 4000,
-    "test/hall-spells-many.test.ts": 900
+    "test/hall-spells-many.test.ts": 900,
+    "test/hall-images.test.ts": 2600
   }
 }
