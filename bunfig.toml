@@ -13,7 +13,8 @@ smol = true
 # And every read of a relation no module declares fails the spec that makes it (MT-25; a read that may name another
 # module's relation says so: DeclaredReads.optional). And a spec worker keeps its caches lean (test/support/lean-caches),
 # lets go of every engine host a spec asked anything of as it ends (test/support/hosts-let-go), and gives back the
-# temporary folders its specs made (test/support/temp-let-go).
+# temporary folders its specs made (test/support/temp-let-go). And the page's copy of data/ is written again where a
+# rebase left it behind, as it is first asked for (test/support/fresh-copy).
 preload = ["./src/boot/made-first.ts", "./src/boot/preload.ts", "./test/support/declared-strict.ts",
-  "./test/support/lean-caches.ts",
+  "./test/support/fresh-copy.ts", "./test/support/lean-caches.ts",
   "./test/support/hosts-let-go.ts", "./test/support/temp-let-go.ts"]
