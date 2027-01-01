@@ -47,9 +47,12 @@ export class StructureWalked {
   private static ground({ rooms, ways, breaches, fixtures }: WalkedStructure, size: Point): Uint8Array {
     const ground = new Uint8Array(size[0] * size[1]);
     for (const room of rooms) {
+      const cut = RoomCut.of(room);
+      if (!cut.length) { this.lay(room.outline, ground, 1, size); continue; }
+      // What is cut out of the one room may be another's.
       const own = new Uint8Array(ground.length);
       this.lay(room.outline, own, 1, size);
-      for (const line of RoomCut.of(room)) { this.lay(line, own, 0, size); }
+      for (const line of cut) { this.lay(line, own, 0, size); }
       for (let s = 0; s < own.length; s++) { if (own[s]) { ground[s] = 1; } }
     }
     const through = [...ways.flatMap(w => w.state === 'fallen' || w.down !== undefined ? [] : w.mouth),

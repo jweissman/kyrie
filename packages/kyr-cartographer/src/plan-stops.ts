@@ -30,12 +30,18 @@ export class PlanStops {
   readonly tall: number;
   readonly step: Uint8Array;
   readonly bolt: Uint8Array;
+  // bare: the same floor's, found already, with nothing standing on it.
   private constructor(plan: FloorPlan, readonly fine: number,
-    private readonly stops: NonNullable<StopsAsked['stops']>) {
+    private readonly stops: NonNullable<StopsAsked['stops']>, bare?: PlanStops) {
+    if (bare) {
+      this.wide = bare.wide; this.tall = bare.tall; this.step = bare.step.slice(); this.bolt = bare.bolt.slice();
+      return;
+    }
     const sheet = new Sheet(plan, fine, { left: 0, top: 0, across: plan.width, down: plan.height });
     const { open, within, wide, tall } = sheet, low = LowWalls.of(sheet);
     this.wide = wide; this.tall = tall;
-    this.step = Uint8Array.from(open.at, v => v > 0.5 ? 0 : 1);
+    this.step = new Uint8Array(wide * tall);
+    for (let s = 0; s < this.step.length; s++) { if (!(open.at[s]! > 0.5)) { this.step[s] = 1; } }
     if (!plan.shapes && plan.made !== 'built') { this.worn(plan); }
     // With no walls, what is about a floor is lower than it is, and a bolt goes over.
     this.bolt = plan.shapes?.wall === 0 ? new Uint8Array(wide * tall) : this.step.slice();
@@ -63,7 +69,6 @@ export class PlanStops {
     for (const l of plan.leaving.filter(one => one.inside && one.by === 'stair' && one.mouth)) { this.kerbed(l); }
     this.lying(plan.shapes?.marks ?? []);
     for (const tree of plan.shapes?.trees ?? []) { this.rooted(TreeRoots.of(tree)); }
-    this.stand(plan);
   }
   // Over a wall that is looked over a bolt goes too.
   private lowered(low: LowWalls): void {
@@ -82,7 +87,19 @@ export class PlanStops {
     return this;
   }
   static of(plan: FloorPlan, { fine = this.fine, stops }: StopsAsked = {}): PlanStops {
-    return new PlanStops(plan, fine, { ...this.by, ...stops });
+    const by = { ...this.by, ...stops }, { had } = this;
+    const bare = had?.stops.fine === fine && this.same(had.plan, plan) && this.same(had.stops.stops, by) ? had.stops
+      : new PlanStops(plan, fine, by);
+    this.had = { plan, stops: bare };
+    return new PlanStops(plan, fine, by, bare).stand(plan);
+  }
+  // The floor last asked of, with nothing standing on it: the walls of a place are found once for all that is asked of
+  // it with one thing or another there, which for a great hall is the most of a second each time.
+  private static had?: { plan: FloorPlan; stops: PlanStops };
+  // Whether two are made of the same parts, whatever stands on them.
+  private static same<T extends object>(a: T, b: T): boolean {
+    const parts = new Set([...Object.keys(a), ...Object.keys(b)]) as Set<keyof T>;
+    return [...parts].every(part => part === 'fixtures' || a[part] === b[part]);
   }
   private of(kind: StructureThing | StructureMark['lies']): Stop | undefined { return this.stops[kind]; }
   // A way through rock that was cut or worn is a square wide with an uneven edge to it: a body goes along it all the

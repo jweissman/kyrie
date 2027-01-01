@@ -95,25 +95,39 @@ export class TreeGrown implements Wood {
     return cell;
   }
   private static empty(): (number[] | undefined)[] { return new Array<number[] | undefined>(1 << 19).fill(undefined); }
-  // The nearest of some of the wood to a place, as far as it is seen from there.
+  // The nearest of some of the wood to a place, as far as it is seen from there; the first of two that are as near. A
+  // cube that is all farther off than some wood in the place's own is passed over, and nothing in it looked at.
   private nearest([x, y, z]: Place, sees: number, cells: readonly (number[] | undefined)[]): number {
     const { size } = TreeGrown, { at } = this;
     const i0 = Math.floor((x - sees) / size), i1 = Math.floor((x + sees) / size), j0 = Math.floor((y - sees) / size),
       j1 = Math.floor((y + sees) / size), k0 = Math.floor((z - sees) / size), k1 = Math.floor((z + sees) / size);
-    let best = -1, least = sees * sees;
+    let best = -1, least = sees * sees, known = least;
+    const own = cells[TreeGrown.cell(Math.floor(x / size), Math.floor(y / size), Math.floor(z / size))];
+    for (let n = 0; own && n < own.length; n++) { known = Math.min(known, TreeGrown.off(at[own[n]!]!, x, y, z)); }
     for (let i = i0; i <= i1; i++) {
+      const a = TreeGrown.gap(x, i);
       for (let j = j0; j <= j1; j++) {
+        const b = a + TreeGrown.gap(y, j);
+        if (b > known) { continue; }
         for (let k = k0; k <= k1; k++) {
+          if (b + TreeGrown.gap(z, k) > known) { continue; }
           const there = cells[TreeGrown.cell(i, j, k)];
-          if (!there) { continue; }
-          for (const own of there) {
-            const [a, b, c] = at[own]!, far = (a - x) ** 2 + (b - y) ** 2 + (c - z) ** 2;
-            if (far < least) { least = far; best = own; }
+          for (let n = 0; there && n < there.length; n++) {
+            const far = TreeGrown.off(at[there[n]!]!, x, y, z);
+            if (far < least) { least = far; best = there[n]!; known = Math.min(known, far); }
           }
         }
       }
     }
     return best;
+  }
+  private static off(p: Place, x: number, y: number, z: number): number {
+    return (p[0] - x) ** 2 + (p[1] - y) ** 2 + (p[2] - z) ** 2;
+  }
+  // How far off the nearest side of a cube is, one way, times itself.
+  private static gap(x: number, i: number): number {
+    const low = i * this.size, off = x < low ? low - x : Math.max(0, x - low - this.size);
+    return off * off;
   }
   private grow(light: Place[], { sees, takes, step, turns }: Growth): void {
     this.cells = TreeGrown.empty(); this.fresh = TreeGrown.empty();

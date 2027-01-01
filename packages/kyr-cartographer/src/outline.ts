@@ -14,14 +14,14 @@ export class Outline {
   // Every edge between a point that is covered and one that is not, followed round with what is covered on the right.
   private static loops(on: Uint8Array, wide: number): Point[][] {
     const across = wide + 1, tall = on.length / wide, next = new Map<number, number[]>(), out: Point[][] = [];
-    for (let y = 0; y < tall; y++) {
-      for (let x = 0; x < wide; x++) {
-        if (!this.is(on, wide, x, y)) { continue; }
+    for (let y = 0, p = 0; y < tall; y++) {
+      for (let x = 0; x < wide; x++, p++) {
+        if (on[p] !== 1) { continue; }
         const s = y * across + x;
-        for (const [i, j, from, to] of [[x, y - 1, s, s + 1], [x + 1, y, s + 1, s + across + 1],
-          [x, y + 1, s + across + 1, s + across], [x - 1, y, s + across, s]] as const) {
-          if (!this.is(on, wide, i, j)) { next.set(from, [...next.get(from) ?? [], to]); }
-        }
+        if (y === 0 || on[p - wide] !== 1) { this.edge(next, s, s + 1); }
+        if (x === wide - 1 || on[p + 1] !== 1) { this.edge(next, s + 1, s + across + 1); }
+        if (on[p + wide] !== 1) { this.edge(next, s + across + 1, s + across); }
+        if (x === 0 || on[p - 1] !== 1) { this.edge(next, s + across, s); }
       }
     }
     for (const [from] of next) {
@@ -34,8 +34,9 @@ export class Outline {
     }
     return out;
   }
-  private static is(on: Uint8Array, wide: number, x: number, y: number): boolean {
-    return x >= 0 && y >= 0 && x < wide && y * wide < on.length && on[y * wide + x] === 1;
+  private static edge(next: Map<number, number[]>, from: number, to: number): void {
+    const had = next.get(from);
+    if (had) { had.push(to); } else { next.set(from, [to]); }
   }
   // How much a line goes round; less than nothing where it is about a gap.
   private static size(line: readonly Point[]): number {
