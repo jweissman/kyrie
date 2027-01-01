@@ -13,7 +13,7 @@ import { HallRoom } from '../web/arenas/hall/hall-room';
 // (DR-737, OR-14366).
 const harm = (by: string, what: string): Happening =>
   ({ kind: 'harms', who: 'rat-1', by, with: what, harm: 3, had: 3, most: 3, kills: true });
-const turned: Happening = { kind: 'turned', who: 'rat-1', from: [0, 0], pane: 0, way: 0, until: 0 };
+const turned: Happening = { kind: 'turned', who: 'rat-1', from: [0, 0], pane: 0, way: 0, covers: 1, until: 0 };
 // The kinds that come for one who does this in every tick of some seconds.
 const answer = (does: readonly Happening[], level = 24, { goes = 0, many = 0, here = 0 } = {}): readonly string[] => {
   const answers = new HallAnswers(), you = HallCast.you([0, 0]);

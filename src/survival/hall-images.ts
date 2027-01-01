@@ -16,6 +16,11 @@ export class HallImages implements Stands {
     this.had = many;
     return Math.max(0, had - many);
   }
+  // One has been caught, and is no more.
+  spends(): void {
+    const one = this.around.player.fighter.statuses.find(s => s.id === HallImages.is.status);
+    if (one?.images) { one.images--; }
+  }
   // One more, of those that stand there; or all of them anew, where none does.
   joins(tick: number): void {
     const one = this.around.player.fighter.statuses.find(s => s.id === HallImages.is.status);
