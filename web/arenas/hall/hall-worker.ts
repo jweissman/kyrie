@@ -2,6 +2,7 @@
 import { Kyrie } from '../../../src/Kyrie';
 import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told';
 import { HallRun } from '../../../src/survival/hall-run';
+import type { Happening } from '../../../src/survival/hall-types';
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
@@ -26,13 +27,17 @@ class HallWorker {
     if (!run) { return; }
     if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run);
-    HallWorker.say({ receipts, you: run.standing, rats }, [rats.buffer]);
+    const found = receipts.flatMap(r => r.kind === 'finds' ? [HallWorker.found(r)] : []);
+    HallWorker.say({ receipts, you: run.standing, rats, ...found.length && { found } }, [rats.buffer]);
+  }
+  // What was found, and what it does, in the words its card has for it.
+  private static found({ name, of, use }: Extract<Happening, { kind: 'finds' }>): string {
+    return `${name}. ${this.telling!.says(of, true).replace(/\.$/, '')}.${use === 'kept' ? ' It is kept in the pack.' : ''}`;
   }
   // The things of whoever plays, by the game's own acts; and the fight has whatever that has changed.
   private static packed(run: HallRun, asked: PackAsked | 'shown'): void {
     const { telling } = this, not = asked === 'shown' ? undefined : telling!.does(asked);
     run.dressed();
-    telling!.many = run.fan;
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
   }
   private static rats({ fight: { foes } }: HallRun): Float32Array<ArrayBuffer> {

@@ -2,7 +2,6 @@ import { expect, test } from 'bun:test';
 import { Items } from '../src/campaign/items';
 import { ItemCatalog } from '../src/item-catalog';
 import { HallCast } from '../src/survival/hall-cast';
-import { HallClock } from '../src/survival/hall-clock';
 import { HallNames } from '../src/survival/hall-names';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSelf } from '../src/survival/hall-self';
@@ -52,14 +51,15 @@ test('there is no level past the last of the books, however many sparks come', (
   expect(last).toBe(20);
   expect([HallRun.needs(last - 1) < Infinity, HallRun.needs(last)]).toEqual([true, Infinity]);
 });
-test('the pack shows the hit points of the fight, and the slots what is cast from each, the missile\'s first', () => {
+test('the pack shows the hit points of the fight, and a spell that is put in a slot goes off in it', () => {
   const run = begun();
   run.fight.player.fighter.hp = 3;
   expect(run.pack.creature.state.hp).toBe(3);
-  expect(run.spells).toEqual(['magic_missile', undefined, undefined, undefined]);
-  run.fight.slots.takes('sphere');
-  expect(run.spells).toEqual(['magic_missile', 'flaming_sphere', undefined, undefined]);
-  for (let i = 0; i < HallClock.ticks; i++) { run.on(HallRoom.start); }
+  expect(run.pack.sockets.map(s => s.spell)).toEqual(['magic_missile', undefined, undefined, undefined]);
+  Items.take(run.pack.store, HallNames.you, { id: 'horn', definition: 'rams_horn' });
+  run.pack.sets('horn', 0);
+  run.dressed();
+  expect(run.fight.player.fighter.shots).toEqual({ magic_missile: { back: 3 } });
 });
 test('what is found and not put on is counted for the page, and nothing that they came with', () => {
   const run = begun(), things = (): number | undefined => { run.dressed(); return run.standing.things; };
@@ -69,13 +69,20 @@ test('what is found and not put on is counted for the page, and nothing that the
   run.pack.wears('boots_of_speed');
   expect(things()).toBeUndefined();
 });
-test('the spells of the hall stand in the creature\'s own places, and a charm stays in its socket', () => {
+test('a spell that is learned stands in the first place that is free, goes off there, and is over once it is put out', () => {
   const run = begun();
   given(run, 'long_needle');
   run.dressed();
   expect(run.pack.sets('long_needle', 0)).toBeUndefined();
-  run.fight.slots.takes('sphere');
+  const { self } = run as unknown as { self: HallSelf };
+  const standing = (): string[] => [...run.fight.slots.standing.keys()];
+  for (let i = 0; i < 2; i++) { self.rises(); }
+  self.learns('flaming_sphere');
   run.dressed();
   expect(run.pack.sockets).toEqual([{ spell: 'magic_missile', charm: 'long_needle' }, { spell: 'flaming_sphere' }, {}, {}]);
-  expect(run.pack.stands('flaming_sphere', 2)).toBe('In the hall the spells stay where they are');
+  expect([standing(), run.pack.stands('flaming_sphere', 2)]).toEqual([['flaming_sphere'], undefined]);
+  run.dressed();
+  expect([standing(), run.pack.stands('flaming_sphere')]).toEqual([['flaming_sphere'], undefined]);
+  run.dressed();
+  expect(standing()).toEqual([]);
 });

@@ -4,17 +4,18 @@ import { HallClock } from '../../src/survival/hall-clock';
 import { HallNames } from '../../src/survival/hall-names';
 import { HallRun } from '../../src/survival/hall-run';
 import { HallSpace } from '../../src/survival/hall-space';
-import type { CardId, SpellId } from '../../src/survival/hall-types';
+import type { SpellId } from '../../src/survival/hall-types';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import { HallRoom, type Floor } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
 import { HallHand, type Plays } from './hall-hand';
 
 // So many runs of the survival game with no page, by a simple hand (OR-14055): how long each lasts, how many fall, what
-// level is come to and what each card was worth. bun scripts/survival/hall-runs.ts <stands|circles|keeps> [runs] [from]
-// [kind of arena] [spell]. spell: hands, sphere or web, to begin with that and to take no other; none, to take none.
+// level is come to and what each spell was worth. bun scripts/survival/hall-runs.ts <stands|circles|keeps> [runs]
+// [from] [kind of arena] [spell]. spell: by its name in the rules, to begin with that and to take no other; none, to
+// take none.
 interface Ended { seconds: number; fell: number; level: number; most: number; hundred?: number;
-  taken: readonly CardId[]; by?: string; hurts: Readonly<Record<string, number>>;
+  taken: readonly string[]; by?: string; hurts: Readonly<Record<string, number>>;
   // How many fell in each minute; the longest that nobody was near, once the first had come, and when that was; all in
   // seconds (OR-14292).
   minutes: readonly number[]; alone: number; first: number }
@@ -28,7 +29,7 @@ export class HallRuns {
     this.room = kind ? HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one'))) : HallRoom.room();
     this.ground = HallRoom.ground(this.room);
   }
-  private static readonly spells: readonly SpellId[] = ['hands', 'sphere', 'web'];
+  private static readonly spells: readonly SpellId[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield'];
   // How near somebody is who is near, in squares.
   private static readonly near = 4;
   static met(run: HallRun): boolean {
@@ -40,7 +41,7 @@ export class HallRuns {
     const hand = new HallHand(plays, run, ground, room.start);
     if (room.indoors) { hand.home = room.start; }
     if (spell) { hand.leaves = this.spells; }
-    for (const one of this.spells) { if (one === spell) { run.fight.slots.takes(one); } }
+    if (spell) { run.fight.slots.holds([spell]); }
     const draws = new HallDraws(`${key}:hand`);
     const hurts: Record<string, number> = {};
     const minutes: number[] = [];
@@ -60,7 +61,7 @@ export class HallRuns {
       if (most >= 100) { hundred ??= run.fight.tick / HallClock.ticks; }
     }
     return { seconds: run.fight.tick / HallClock.ticks, fell: run.fell, level: run.level, most, hundred,
-      taken: run.taken, by, hurts, minutes, alone, first };
+      taken: run.pack.things.flatMap(i => i.id.startsWith('found') ? [i.definition] : []), by, hurts, minutes, alone, first };
   }
   private static part(of: readonly number[], part: number): number {
     return [...of].sort((a, b) => a - b)[Math.min(of.length - 1, Math.floor(of.length * part))]!;

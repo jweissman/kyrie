@@ -1,4 +1,3 @@
-import { HallCards, type Kit } from './hall-cards';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallFight } from './hall-fight';
@@ -7,14 +6,17 @@ import type { HallPack } from './hall-pack';
 import { HallRules } from './hall-rules';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
-import { HallSlots } from './hall-slots';
 import { HallSparks } from './hall-sparks';
+import { HallThings, type Lying } from './hall-things';
 import { HallTide } from './hall-tide';
-import type { Body, CardId, Ground, Hall, Hand, Happening, Place, Receipt, Standing } from './hall-types';
+import type { Body, Ground, Hall, Hand, Happening, Place,
+  Receipt, Signature, Slot, SpellId, Standing,
+  Use } from './hall-types';
 
 // A run in the hall (OR-14055), from its beginning to its end, with nothing drawn: a few foes and then more, a spark
-// from each that falls, a level for enough of them and a choice of three cards at it, and the end when whoever plays is
-// down. All of it stands still while a card is chosen. The same key and the same hand make the same run.
+// from each that falls, and now and then a thing; a level of the books for enough of them, with a spell to choose where
+// the books have them learn one; and the end when whoever plays is down. All of it stands still while a spell is
+// chosen. The same key and the same hand make the same run.
 export class HallRun {
   readonly fight: HallFight;
   readonly sparks: HallSparks;
@@ -22,10 +24,11 @@ export class HallRun {
   // How many sparks have come since the last level.
   got = 0;
   fell = 0;
-  // The cards that are offered now, and those that were taken.
-  offers?: readonly CardId[];
-  readonly taken: CardId[] = [];
-  private readonly kit: Kit;
+  // The spells that are offered now.
+  offers?: readonly SpellId[];
+  readonly things: HallThings;
+  private readonly missile: Slot;
+  private readonly storm: Signature;
   private readonly self: HallSelf;
   // The signature, when it last went off, and for how many ticks after that nothing that falls fills it: it would else
   // pay for itself.
@@ -44,19 +47,17 @@ export class HallRun {
     this.draws = new HallDraws(key);
     this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
-    this.kit = { missile: slot, signature, you, sparks: this.sparks, slots: this.fight.slots };
+    this.things = new HallThings(ground, this.draws, this.say.bind(this));
+    [this.missile, this.storm] = [slot, signature];
   }
   // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still.
   // What is put on or taken off there tells in the fight once it has been read again (dressed).
   get pack(): HallPack { this.self.rests(); return this.self.pack; }
-  dressed(): void { this.self.reads(); this.self.rests(); this.self.stands(this.spells); }
-  // How many bolts their signature is now.
-  get fan(): number { return this.kit.signature.many; }
-  // Their four spell slots: what is cast from each, the missile's first, and nothing from one that is empty.
-  get spells(): readonly (string | undefined)[] {
-    const { kit: { missile, slots: { standing } } } = this;
-    const all = [missile.ability, ...[...standing.values()].map(s => s.ability)];
-    return Array.from({ length: HallSlots.most }, (_, n) => all[n]);
+  // A spell that is put in another of their slots, or out of them all, goes off by itself there or no more.
+  dressed(): void {
+    this.self.reads();
+    this.self.rests();
+    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell));
   }
   private lie(): readonly Place[] { return this.sparks.lying.map(s => s.at); }
   // How many sparks make the next level, by a table of our own; and no number does past the books' last.
@@ -67,12 +68,13 @@ export class HallRun {
   get over(): boolean { return this.fight.over; }
   get standing(): Standing {
     const { level, got, needs, fight: { tick, slots: { ball }, player } } = this;
-    const { fighter, pace, slow = 1, wards = 0 } = player;
-    return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow, wards,
-      ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter), ...ball && { ball },
+    const { fighter, pace, slow = 1 } = player;
+    return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
+      ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
+      warded: this.fight.slots.standing.has('force_shield'), ...ball && { ball },
       ...this.self.found && { things: this.self.found } };
   }
-  // The next tick, as a fight has it. While cards are offered nothing goes on but the taking of one.
+  // The next tick, as a fight has it. While spells are offered nothing goes on but the choice of one.
   on(at: Place, hand: Hand = {}): readonly Receipt[] {
     this.receipts = [];
     if (this.over) { return []; }
@@ -104,6 +106,7 @@ export class HallRun {
     const gold = this.sparks.on(at);
     this.got += gold;
     this.signature.fills(gold, this.level);
+    this.things.on(at, this.picks.bind(this));
     if (this.got >= this.needs) { this.rises(); }
     return this.receipts;
   }
@@ -119,6 +122,7 @@ export class HallRun {
   }
   // The stronger leave more, and whatever they had gathered.
   private leaves(foe: Body, at: Place): void {
+    this.things.falls(at, HallRun.worth(foe), { always: foe.kind === 'ogre', has: this.self.has.bind(this.self) });
     for (let n = HallRun.worth(foe) + this.sparks.had(foe); n > 0; n--) { this.sparks.leaves(at, n); }
   }
   private static worth({ kind, great }: Body): number { return this.left[kind ?? (great ? 'great' : 'rat')]; }
@@ -131,25 +135,35 @@ export class HallRun {
     const who = last?.kind === 'rules' && last.event.type === 'damage' ? last.event.actor : undefined;
     return who === HallRules.wound ? { by: 'wound', who: statuses.find(s => s.id === who)?.by } : { by: 'blow', who };
   }
-  // A level: the books' hit points for it, and three cards.
+  // A thing is put to use as it is picked up. A potion is for one who has been hurt, and lies on until then.
+  private picks({ id, of }: Lying): boolean {
+    const { self, self: { pack: { catalog } }, fight } = this, { fighter } = fight.player;
+    const { use, name } = catalog.get(of);
+    if (use && fighter.hp >= fighter.maxHp) { return false; }
+    let done: Use = 'drunk';
+    if (use) { fight.drinks(catalog.use(of)!); } else { done = self.finds(`found-${id}`, of); }
+    this.say({ kind: 'finds', thing: id, of, name, use: done });
+    return true;
+  }
+  // A level: what the books give for it.
   private rises(): void {
-    const { kit } = this;
     this.got -= this.needs;
     this.fight.level = ++this.level;
     this.self.rises();
     this.signature.rises(this.level);
-    kit.signature.times = HallCast.missiles(this.level);
-    kit.missile.many! += HallCast.missiles(this.level) - HallCast.missiles(this.level - 1);
-    this.offers = HallCards.deal(kit, this.draws, this.level);
+    this.storm.times = HallCast.missiles(this.level);
+    this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
-    this.say({ kind: 'level', level: this.level, cards: this.offers });
+    const { lessons } = this.self;
+    if (lessons.length) { this.offers = lessons; }
+    this.say({ kind: 'level', level: this.level, spells: lessons });
   }
   private takes(which?: number): void {
-    const card = which === undefined ? undefined : this.offers?.[which];
-    if (!card) { return; }
-    HallCards.takes(card, this.kit);
-    this.taken.push(card);
+    const spell = which === undefined ? undefined : this.offers?.[which];
+    if (!spell) { return; }
+    this.self.learns(spell);
+    this.dressed();
     this.offers = undefined;
-    this.say({ kind: 'takes', card });
+    this.say({ kind: 'learns', spell });
   }
 }

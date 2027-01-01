@@ -1,16 +1,15 @@
 import { describe, expect, test } from 'bun:test';
 import { HallHand, type Plays } from '../scripts/survival/hall-hand';
-import { HallCards, type Kit } from '../src/survival/hall-cards';
 import { HallCast } from '../src/survival/hall-cast';
 import type { CombatEvent, Fighter } from '../src/model';
 import { HallDraws } from '../src/survival/hall-draws';
-import { HallFight } from '../src/survival/hall-fight';
 import { HallRules } from '../src/survival/hall-rules';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallRun } from '../src/survival/hall-run';
+import { HallSelf } from '../src/survival/hall-self';
 import { HallSpace } from '../src/survival/hall-space';
 import { HallTide } from '../src/survival/hall-tide';
-import type { CardId, Receipt } from '../src/survival/hall-types';
+import type { Receipt } from '../src/survival/hall-types';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
@@ -85,41 +84,31 @@ describe('a run in the hall', () => {
     expect(all.some(r => r.kind === 'comes' && r.spark === spark.id)).toBe(true);
     expect(run.got).toBeGreaterThan(got);
   });
-  test('a level has the hit points of the books, and all stands still until one of three cards is taken', () => {
+  test('at a level the books have a mage learn a spell, and all stands still until one is chosen', () => {
     const run = levelled(), { fight, offers } = run, { tick, foes } = fight, were = foes.map(f => f.at);
-    expect([run.level, fight.player.fighter.maxHp]).toEqual([2, HallCast.hp(2)]);
-    expect(new Set(offers).size).toBe(3);
+    expect([run.level, fight.player.fighter.maxHp]).toEqual([2, run.pack.creature.base.maxHp]);
+    expect(offers).toEqual(['burning_hands', 'force_shield']);
     for (let i = 0; i < 60; i++) { expect(run.on([5, 5])).toEqual([]); }
     expect([fight.tick, fight.foes.map(f => f.at)]).toEqual([tick, were]);
     expect(run.on([5, 5], { takes: 3 })).toEqual([]);
-    expect(run.on([5, 5], { takes: 1 })).toEqual([{ kind: 'takes', card: offers![1]!, tick }]);
-    expect([run.taken, run.offers]).toEqual([[offers![1]!], undefined]);
+    expect(run.on([5, 5], { takes: 1 })).toEqual([{ kind: 'learns', spell: 'force_shield', tick }]);
+    expect([run.offers, run.pack.sockets[1], run.pack.creature.state.learnedAbilities.includes('force_shield')])
+      .toEqual([undefined, { spell: 'force_shield' }, true]);
     run.on([5, 5]);
-    expect(fight.tick).toBe(tick + 1);
+    expect([fight.tick, run.standing.warded]).toEqual([tick + 1, true]);
   });
-  test('each level has whoever plays a hundredth of their first pace quicker, and no card does', () => {
-    const run = levelled(), { fight: { player }, kit } = run as unknown as { fight: HallFight; kit: Kit };
-    expect(player.pace).toBeCloseTo(6.75 * 1.01, 9);
-    expect(HallCast.pace(11, player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
-    for (const card of Object.keys(HallCards.all) as CardId[]) { HallCards.takes(card, kit); }
-    expect(player.pace).toBeCloseTo(6.75 * 1.01, 9);
-  });
-  test('each card does what it says, and one that has gone as far as it goes is not offered', () => {
-    const you = HallCast.you([0, 0]), { signature, slot } = HallCast.spells();
-    const { slots } = new HallFight('one', ground, you, { foes: [], slots: [slot] });
-    const kit = { missile: slot, signature, you, sparks: { reach: 5 }, slots }, first = signature.many;
-    you.fighter.hp = 1;
-    for (const card of Object.keys(HallCards.all) as CardId[]) {
-      expect(HallCards.open(card, kit, 3)).toBe(true);
-      HallCards.takes(card, kit);
-    }
-    expect([[...slots.standing.keys()], signature.many - first]).toEqual([['hands', 'sphere', 'web'], 4]);
-    expect([slot.many, you.wards, kit.sparks.reach, you.fighter.hp]).toEqual([2, 3, 7, you.fighter.maxHp]);
-    for (const id of ['hands', 'sphere', 'web', 'whole'] as const) { expect(HallCards.open(id, kit, 9)).toBe(false); }
-    for (const id of ['reach', 'fan'] as const) {
-      for (let i = 0; i < 12 && HallCards.open(id, kit, 3); i++) { HallCards.takes(id, kit); }
-      expect(HallCards.open(id, kit, 3), id).toBe(false);
-    }
+  test('a level has whoever plays a hundredth of their first pace quicker, and no spell of the second circle before the third', () => {
+    const { self, run } = ((): { self: HallSelf; run: HallRun } => {
+      const one = levelled();
+      return { self: (one as unknown as { self: HallSelf }).self, run: one };
+    })();
+    expect(run.fight.player.pace).toBeCloseTo(6.75 * 1.01, 9);
+    expect(HallCast.pace(11, run.fight.player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
+    expect(self.lessons).toEqual(['burning_hands', 'force_shield']);
+    self.rises();
+    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web']);
+    for (const spell of ['burning_hands', 'web', 'force_shield'] as const) { self.rises(); self.learns(spell); }
+    expect(self.lessons).toEqual([]);
   });
   test('a common rat does a single point and leaves no wound, and what bites harder may', () => {
     const bitten = (more?: { damage: string; damageBonus: number }): { you: Fighter; said: CombatEvent[] } => {
