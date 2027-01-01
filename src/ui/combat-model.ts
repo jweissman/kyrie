@@ -23,7 +23,7 @@ import { Images } from '../rules/images';
 import { Pools, type Stands } from '../rules/pools';
 import type { BattleState, CombatEvent, Fighter } from '../model';
 import { type ArenaAbility, ItemNames, SecondPerson } from 'kyr-lang';
-import { CombatChoices } from './combat-choices'; import { FightAnswers } from './fight-answers';
+import { CombatChoices } from './combat-choices'; import { FightAnswers } from './fight-answers'; import { FightIdle } from './fight-idle';
 import { Unusable } from './unusable';
 import { CombatPresenter } from '../presentation/combat-presenter';
 import { CombatTelling } from './combat-telling';
@@ -79,7 +79,7 @@ export class CombatModel {
         cooldown: c.ability.cooldown ?? 0, scope: c.scope,
         ...this.gist(c.ability, actor),
         ...FightAnswers.said(answers.get(c.ability.id)!), ...Figures.row(state, actor!, c),
-        rank: Math.max(...c.commands.map(command => Tactics.score(state, command))),
+        rank: Math.max(...c.commands.map(command => Tactics.score(state, command))), ...FightIdle.row(state, c),
         ...(c.ability.spell ? { spell: { level: Metamagic.slot(c.ability),
           ready: actor ? Spellcasting.casts(actor, c.ability) : 0 } } : {}),
         targets: c.requiresTarget ? c.commands.map(cmd => ({

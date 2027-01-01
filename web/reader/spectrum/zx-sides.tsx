@@ -87,7 +87,7 @@ export class ZxSides {
     // What they are, once of those alike: three grave-robbers, "human thief" under each, had pushed what they mean to
     // do out of the region's foot.
     const first = (f: CombatantRow) => combat.foes.find(x => x.line === f.line && !FightTold.out(x)) === f;
-    return { foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), dark: !!frame.screen.dark,
+    return { ...combat.outcome ? { over: combat.onward?.length ?? 1 } : {}, foes: combat.foes.map(f => ZxSides.foe(f, { kind: first(f), dark: !!frame.screen.dark,
       ...ZxSides.hit(struck.get(f.id), `${combat.turn}:${last?.n}:${f.id}`) })),
       company: combat.allies.map(a => ZxSides.ours(a, ZxSides.hit(struck.get(a.id), `${combat.turn}:${last?.n}:${a.id}`))),
       log: threshold ? ZxSides.first([...at('told'), ...at('stands'), ...at('end')]) : [...at('told'), ...at('stands'),

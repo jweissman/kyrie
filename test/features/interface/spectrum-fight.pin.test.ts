@@ -129,6 +129,19 @@ describe('Interface › The fight in the Spectrum, broken apart', () => {
       expect(few).toHaveLength(4);
     }
   });
+  // On a phone the end of how a fight ended had lain under the telling's fold, below nine cells of which the one row,
+  // "Go on", took two (OR-14282).
+  it('gives the telling of a fight that has ended the room that its rows no longer need, on a phone', () => {
+    const phone = ZxGrids.of(390, 844, 3), during = ZxGrids.field(phone, 2), after = ZxGrids.field(phone, 2, 1);
+    expect([after.foes, after.company]).toEqual([during.foes, during.company]);
+    expect(after.log.height).toBe(during.log.height + 7);
+    expect(after.actions.top + after.actions.height).toBeLessThan(after.log.top);
+    const ended = { ...Fight.screen(), outcome: 'fighters' as const };
+    const [now, then] = [Fight.screen(), ended].map(c => Fight.regions(Fight.html(c, [390, 844, 3])));
+    expect(then).not.toEqual(now!);
+    const desk = ZxGrids.of(1280, 800, 1);
+    expect(ZxGrids.field(desk, 2, 1)).toEqual(ZxGrids.field(desk, 2));
+  });
   it('draws the foes, the actions and the log each from the engine\'s rows', () => {
     const combat = Fight.screen(), html = Fight.html(combat), app = Fight.app(combat);
     // The foes: the fight's own, in its order, each a name, a bar of how hurt it is, and its conditions.

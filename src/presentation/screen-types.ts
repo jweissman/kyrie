@@ -582,6 +582,8 @@ export interface CombatScreen {
     spell?: { level: number; ready: number };
     // How much good it would do now, as the game's own tactics weigh it: the best of its uses.
     rank?: number;
+    // That it would do nothing in the fight, now (FightIdle).
+    idle?: true;
     // Each target, with how it takes the ability's damage, and for a blow, the chance it lands; and of one gathering a
     // heavy blow, which it is and the chance this breaks it. harm: what it will likely cost them where it lands, the
     // least and the most of its dice through their own defenses (HarmAhead), before what stands in front of their hit
