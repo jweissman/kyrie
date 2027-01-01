@@ -34,10 +34,12 @@ export interface Pool { name: string; at: readonly Point[]; seen: readonly Point
 export interface Held { title: string; says: readonly string[]; books?: readonly { title: string; note?: string }[] }
 // Something that is taken by hand from one thing and given at another (DR-689): which thing, by its name; where on that
 // it lies, in squares; what it is called; and what is said of it there before and after, and the word for doing it.
+// within: of a flame, the rooms that it lives in; wakes: the calling whose crystal wakes at it (src/world/errands.ts).
 export interface Errand { id: string; does: 'takes' | 'gives'; thing: string; at: Point; title: string; says: string;
-  verb: string; after: readonly string[] }
-// A gate as it stands open, laid over its picture for whoever has what opens it (key).
-export interface Open { way: string; key: string; piece: Single }
+  verb: string; after: readonly string[]; within?: readonly string[]; wakes?: string }
+// A gate as it stands open, laid over its picture for whoever has what opens it (key); or what has been lit, once that
+// has been given there (fire), with the light it throws.
+export interface Open { key: string; piece: Single; fire?: Fire }
 // Where birds come down: its middle, how far about that they are, and how many sleep there at first.
 export interface Roost { at: Point; reach: number; many: number }
 // A crystal that makes whoever takes it somebody (DR-691). name: as it is pointed at. of: the class it is for; cut:

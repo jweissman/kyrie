@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import type { Bird } from './arena-birds';
 import { ArenaFigure } from './arena-figure';
+import { ArenaFlames } from './arena-flames';
 import type { ArenaLens } from './arena-lens';
 import type { ArenaPainter, Stood, Thing } from './arena-painter';
 import type { ArenaPlay } from './arena-play';
@@ -82,16 +83,25 @@ export class ArenaStanding {
     const picture = letter && this.strips.of(letter.file);
     if (!picture) { return []; }
     const { size: [wide, tall], foot, unit, file } = letter;
-    return errands.filter(e => e.does === 'takes' && !person.did(e) && this.sees(e.at, size, 4)).map(({ at }): Thing =>
+    return errands.filter(e => e.does === 'takes' && !e.within && !person.did(e) && this.sees(e.at, size, 4)).map(({ at }): Thing =>
       ({ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit, at, up: 0,
         wide: 0.3 }));
+  }
+  // The flame that whoever walks there has in their hand.
+  flame(): Thing[] {
+    const { bearing: { at, facing }, flames, arena: { kinds: { flame } = {} } } = this.play;
+    const picture = flames.lit && flame && this.strips.of(flame.file);
+    if (!picture) { return []; }
+    const { size: [wide, tall], foot, unit, file } = flame;
+    return [{ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit,
+      at: ArenaFlames.hand(at, facing), up: ArenaFlames.high, wide: 0.1 }];
   }
   // The crystals in view, each on its stand with its shadow; and over it its light alone, where it is awake and whoever
   // walks there has not taken it.
   crystals(size: Both): Thing[] {
     const { arena: { kinds = {}, crystals = [] }, person } = this.play;
     return crystals.filter(c => this.sees(c.at, size, 4)).flatMap(({ of, cut, at, reach }) => {
-      const kind = kinds[`gem-${cut}`], lit = person.can(of) && person.of !== of;
+      const kind = kinds[`gem-${cut}`], lit = (person.can(of) || person.woken.has(of)) && person.of !== of;
       return [kind, lit ? kind?.lit : undefined].flatMap((look): Thing[] => {
         const picture = look && this.strips.of(look.file);
         if (!picture) { return []; }

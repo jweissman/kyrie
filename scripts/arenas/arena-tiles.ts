@@ -34,7 +34,7 @@ export class ArenaTiles {
       ...layers && { layers: layers.map(layer => ({ path: `/${layer}`, tiles: this.written(`${to}/${layer}`) })) },
       ...piece && { piece: { box: piece, ...await this.piece(plan, one.of, `/arch-${i}`, to) } } })));
     const below = await SeenBelow.write({ ...sheet, plan }, { mosaic, box: sheet.box }, to), tiles = this.written(to);
-    const opened = await Opened.write(plan, sheet.spawns, to);
+    const opened = await Opened.write(plan, sheet, to);
     await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: { ...TilePart.how,
       ...tiles.length < this.most(sheet.box) && { tiles } }, ...below && { below },
       ...await LooseTiles.write(plan, folder, kind), ...overhead.length && { overhead },

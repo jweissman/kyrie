@@ -18,7 +18,7 @@ export class ArenaUses {
   static of(at: Standing, { spawns = [], crystals = [], held = {}, errands = [] }: Arena,
     { arenas, person }: Asking): Use | undefined {
     const errand = errands.find(e => e.thing === at.name);
-    if (errand && !(errand.does === 'takes' && person.did(errand))) { return this.errand(errand, person); }
+    if (errand && (errand.within || !(errand.does === 'takes' && person.did(errand)))) { return this.errand(errand, person); }
     const crystal = crystals.find(c => c.name === at.name);
     if (crystal) { return this.crystal(crystal, person); }
     const holds = held[at.name];
@@ -40,7 +40,9 @@ export class ArenaUses {
   }
   // A crystal says whose it is; one asleep, that it is; and one awake, what it brings.
   private static crystal({ name, of }: Crystal, person: ArenaPerson): Use {
-    if (!person.can(of)) { return { title: `The ${of}'s crystal`, lines: ['It is dark yet.'] }; }
+    if (!person.can(of)) {
+      return { title: `The ${of}'s crystal`, lines: [person.woken.has(of) ? 'It has woken.' : 'It is dark yet.'] };
+    }
     const says = person.rules[of]?.says;
     if (person.of === of) { return { title: `The ${of}'s crystal`, lines: ['Its light has gone into you.'] }; }
     return { title: `The ${of}'s crystal`, verb: 'Take its light', lines: says ? [says] : [], act: { does: 'become', thing: name, of } };

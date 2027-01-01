@@ -1,7 +1,7 @@
-import { Chance, type Box, type Fire, type Point, type Prop, type Side, type Structure, type StructureFixture,
+import { Chance, type Box, type Point, type Prop, type Side, type Structure, type StructureFixture,
   type StructureMark, type StructureCut, type StructureLaid, type StructureRoom, type StructureSpan, type StructureThing, type StructureWay } from 'kyr-cartographer';
 import { ArenaLinks } from './arena-links';
-import type { Arena, ComeTo, Crystal, Phase, Pool, Roost, Spawn } from './arena-types';
+import type { Arena, Crystal, Phase, Pool, Roost, Spawn } from './arena-types';
 
 type Line = readonly Point[];
 type Look = Pick<Structure, 'theme' | 'land'> & Partial<Pick<Structure,
@@ -17,7 +17,6 @@ export class ArenaDraft {
   private readonly crystals: Crystal[] = [];
   private readonly phases: Phase[] = [];
   private readonly water: Pool[] = [];
-  private readonly told: ComeTo[] = [];
   private readonly roosts: Roost[] = [];
   private readonly piers = new Map<string, Line[]>();
   private readonly ways: StructureWay[] = [];
@@ -144,12 +143,6 @@ export class ArenaDraft {
       stand: ArenaDraft.near([x - dx / far * 1.4, y - dy / far * 1.4]) });
     return this;
   }
-  // Something there that answers whoever comes so near: what it does, and the fire that it lights, if it does.
-  comes(id: string, to: Omit<ComeTo, 'name' | 'fire'>, fire?: Omit<Fire, 'name'>): this {
-    const name = `${this.rooms[0]!.id}/${id}`;
-    this.told.push({ name, ...to, ...fire && { fire: { name: `${name}/${fire.kind}`, ...fire } } });
-    return this;
-  }
   // Birds come down there, and so many sleep there at first.
   roost(at: Point, reach: number, many = 0): this { this.roosts.push({ at, reach, many }); return this; }
   // An arch from the middle of one pier to that of another.
@@ -269,6 +262,6 @@ export class ArenaDraft {
       ...this.phases.length && { phases: this.phases },
       ...this.water.length && { water: this.water },
       ...this.roosts.length && { roosts: this.roosts },
-      ...this.told.length && { comes: this.told }, ...stops && { stops } };
+      ...stops && { stops } };
   }
 }

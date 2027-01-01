@@ -113,7 +113,7 @@ export interface StructureMark {
 // What only a building kept as a record has standing in it or about it: what grows; what a house has, and what a
 // workshop; and what is a sight in itself.
 export type StructureThing = FixtureKind | 'worktable' | 'inlay' | 'effigy' | 'canopy' | 'instrument' | 'shrinework' | 'find'
-  | 'pew' | 'highaltar' | 'kneeler' | 'graveslab'
+  | 'pew' | 'highaltar' | 'kneeler' | 'graveslab' | 'candlestand' | 'oillamp' | 'litlamp'
   | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
   | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'

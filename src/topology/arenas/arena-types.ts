@@ -18,10 +18,6 @@ export interface Crystal { name: string; of: string; cut: StructureCut; at: Poin
   facing: Side }
 // A phase of the moon laid in its floor: nth of the month from none, its middle, and how far its ring goes from that.
 export interface Phase { name: string; nth: number; at: Point; reach: number }
-// A place that something answers to whoever comes as far as, and that they need do nothing else in: within so much of
-// its middle. wakes: the calling whose crystal is lit by it. fire: what takes light there, which was out until then,
-// and is painted so; told as those that burn are (Fire).
-export interface ComeTo { name: string; at: Point; reach: number; wakes?: string; fire?: Fire }
 // Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it
 // is drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
@@ -33,7 +29,6 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   crystals?: readonly Crystal[];
   phases?: readonly Phase[];
   water?: readonly Pool[];
-  comes?: readonly ComeTo[];
   roosts?: readonly Roost[];
   // Where the corner that it is all told from is, when something is built on to the north or the west of it: a place
   // less this stays what it was, whatever is built on after.

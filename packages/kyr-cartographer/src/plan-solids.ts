@@ -20,7 +20,8 @@ export class PlanSolids {
     breadoven: 0.8, kneadingboard: 0.46, washstand: 0.48, skep: 0.55, herbbed: 0.24, dryingrack: 0.83,
     alembic: 0.88, phials: 0.8, lectern: 0.66, writingdesk: 0.5, scrollrack: 0.72, printingpress: 0.96,
     telescope: 0.65, sundial: 0.54, font: 0.64, vestments: 0.74, worktable: 0.42, inlay: 0.4,
-    effigy: 0.92, canopy: 1.2, instrument: 0.8, shrinework: 0.58, find: 0.08, highaltar: 0.52, kneeler: 0.6 };
+    effigy: 0.92, canopy: 1.2, instrument: 0.8, shrinework: 0.58, find: 0.08, highaltar: 0.52, kneeler: 0.6,
+    candlestand: 0.9, oillamp: 1, litlamp: 1 };
   // What a thing leaves clear of its squares, seen from its back: on its left, behind it, on its right, before it.
   private static readonly apart: Partial<Record<StructureThing, readonly [number, number, number, number]>> = {
     tomb: [0.15, 0.125, 0.15, 0.125], bier: [0.1, 0.1, 0.1, 0.1], altar: [0.1, 0.15, 0.1, 0.15],
@@ -34,7 +35,7 @@ export class PlanSolids {
   // Of what is round, how far it reaches from its middle, its plinth with it.
   private static readonly round: Partial<Record<StructureThing, number>> = { pillar: 0.38, statue: 0.38, barrel: 0.3,
     brazier: 0.28, stool: 0.19, urn: 0.23, plant: 0.3, cypress: 0.3, tree: 0.3, fir: 0.3, palm: 0.3, candles: 0.2,
-    font: 0.37, sundial: 0.39, skep: 0.38, gem: 0.44 };
+    font: 0.37, sundial: 0.39, skep: 0.38, gem: 0.44, candlestand: 0.22, oillamp: 0.26, litlamp: 0.26 };
   static is(kind: StructureThing): boolean { return this.round[kind] !== undefined || kind === 'greatfire' || kind === 'basin'; }
   // What is not told of leaves a little all round it.
   private static readonly little = [0.1, 0.1, 0.1, 0.1] as const;

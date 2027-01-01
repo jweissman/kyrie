@@ -41,9 +41,9 @@ describe('the king\'s letter', () => {
     const { hall } = Letter, person = new ArenaPerson(), use = Letter.use(hall, person, 'highaltar');
     expect([use.verb, use.act?.does]).toEqual(['Take the letter', 'errand']);
     expect(use.lines.join(' ')).toMatch(/warden of the city.*great gate.*whoever carries this/);
-    // The cleric's lamp there answers to whoever comes near, and is nothing that is pressed.
-    const { thing } = hall.errands![0]!, [{ comes = [] }] = Letter.laid as [typeof Letter.laid[number]];
-    expect(comes.map(c => [c.wakes, thing.startsWith(c.name)])).toEqual([['cleric', true]]);
+    // The lamp that wakes the cleric's crystal is another thing, with a press of its own (test/kings-chapel).
+    const { thing } = hall.errands!.find(e => e.id === 'kings_letter')!, lamp = hall.errands!.find(e => e.wakes)!;
+    expect([lamp.wakes, lamp.thing === thing]).toEqual(['cleric', false]);
     expect(hall.crystals!.some(c => c.name === thing)).toBe(false);
     Letter.does(use, person);
     expect([person.carries('kings_letter'), Letter.use(hall, person, 'highaltar')]).toEqual([true, undefined as never]);
