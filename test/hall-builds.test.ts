@@ -57,6 +57,22 @@ describe('a shield that gives back', () => {
     expect(Math.max(...turned.map(t => t.covers))).toBeGreaterThan(turned[0]!.covers);
     expect(of(all, 'gives')[0]!.blows).toBeGreaterThan(2);
   });
+  test('throws whoever struck off with their own blow, and clears a ring about one as it goes', () => {
+    const rats = Array.from({ length: 24 }, (_, n) => lasts(HallCast.foe(many++,
+      [2 * Math.cos(n) * (1 + n / 24), 2 * Math.sin(n) * (1 + n / 24)])));
+    const fight = begun(rats, ['force_shield'], { grafts }, 'force_shield'), near = (): number =>
+      fight.foes.filter(f => Math.hypot(...f.at) < 3).length;
+    let all: readonly Receipt[] = [], most = 0;
+    const threw = new Set<string>();
+    for (let n = 0; !of(all, 'gives').length && n < 12 * HallClock.ticks; n++) {
+      all = fight.on([0, 0]);
+      most = Math.max(most, near());
+      for (const { who } of of(all, 'returns')) { if (of(all, 'flies').some(f => f.who === who)) { threw.add(who); } }
+    }
+    expect([of(all, 'gives').length, threw.size > 3]).toEqual([1, true]);
+    played(fight, 0.4);
+    expect(near()).toBeLessThan(most / 2);
+  });
   test('is broken by a club, and is long in coming again', () => {
     const all = played(begun([lasts(HallCast.comes('ogre', many++, [1.5, 0]))], ['force_shield'], { grafts }), 8);
     const [broken] = of(all, 'cracks'), then = of(all, 'turned').filter(t => t.tick > broken!.tick);
@@ -73,10 +89,22 @@ describe('many of oneself', () => {
     fight.foes = [];
     expect(of(played(fight, 5), 'joins').length).toBeGreaterThan(0);
   });
+  test('they stand off on every side and look outward, and the crowd parts to go at them', () => {
+    const rats = [0, 1, 2, 3, 4, 5].map(n => lasts(HallCast.foe(many++, [6 * Math.cos(n), 6 * Math.sin(n)])));
+    const fight = begun(rats, [], { slots });
+    fight.on([0, 0]);
+    const likenesses = fight.slots.likenesses.filter(l => l.id.startsWith('image'));
+    expect(likenesses.length).toBeGreaterThan(1);
+    for (const { at: [x, y], faces } of likenesses) {
+      expect([Math.hypot(x, y) > 2, Math.abs(Math.cos(faces!) * Math.hypot(x, y) - x) < 0.01]).toEqual([true, true]);
+    }
+    played(fight, 0.2);
+    expect(new Set(fight.foes.map(f => String(f.to))).size).toBeGreaterThan(1);
+  });
   test('a wolf goes by the nose: no image takes its blow, and it runs after no likeness', () => {
     const fight = begun([lasts(HallCast.comes('wolf', many++, [1.2, 0]))], [], { slots });
     const all = played(fight, 5);
     expect(of(all, 'swings').length).toBeGreaterThan(2);
-    expect([of(all, 'steps'), fight.slots.images > 0]).toEqual([[], true]);
+    expect([of(all, 'steps'), fight.slots.likenesses.length > 0]).toEqual([[], true]);
   });
 });
