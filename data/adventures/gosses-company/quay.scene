@@ -21,6 +21,7 @@ Ebba is told: sailTold(party)
 the Lapwing is home: lapwingHome(party)
 it is light on the quay: hour(clock) >= 6 and hour(clock) < 18
 word went by the rope: sentByRope(party)
+the rope will serve: knows(party, rope_pulls) and hour(clock) >= 6 and hour(clock) < 18
 the catch is told: catchTold(party)
 the catch is counted: catchCounted(party)
 you are the Herring King: herringKing(party)
@@ -37,7 +38,8 @@ the boat plank: a passage from the salt cellars to the lapwing, 1 minute, open w
 ## Aims
 
 sail_watched: Look for the Lapwing's brown sail from the roof of the Tower of Lamps.; when the watch is promised and not the sail is seen; toward lamp_roof
-sail_told: Tell Ebba Garrow that the Lapwing is coming home.; when the sail is seen and not Ebba is told; toward salt_quay
+sail_told: Tell Ebba Garrow that the Lapwing is coming home.; when the sail is seen and not Ebba is told and not the rope will serve; toward salt_quay
+sail_sent: Send word down the rope to Ebba Garrow that the Lapwing is coming home.; when the sail is seen and not Ebba is told and the rope will serve; toward playhouse_row
 
 ---
 PERSON herring_wife: Ebba Garrow, at salt_quay
