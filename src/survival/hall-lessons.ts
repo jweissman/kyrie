@@ -41,7 +41,7 @@ export class HallLessons {
   static readonly charms: Readonly<Partial<Record<CharmName, { name: string; alone: Partial<Record<SlotName, string>>;
     on: Partial<Record<SpellId, string>> }>>> = {
       fork: { name: 'Fork',
-        alone: { area: 'Two likenesses run out, and draw them off.', aura: 'Mirror images stand about you.',
+        alone: { area: 'Two likenesses run out, and draw them off.', aura: 'Images stand about you. Each foe takes one for you.',
           reaction: 'Who stands nearest shares each blow with you.', signature: 'For a while two of you cast.' },
         on: { magic_missile: 'Each missile parts in two where it strikes.', burning_hands: 'Flames go out behind you too.',
           flaming_sphere: 'The ball parts in two where it strikes.', force_shield: 'A second shield stands behind you.',

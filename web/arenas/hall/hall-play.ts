@@ -159,7 +159,7 @@ export class HallPlay {
     if (this.finds && (this.finds.since += ms) > HallPlay.told) { this.finds = undefined; }
     sparks.on(ms, walk.at, this.gathers);
     this.spells.on(ms, rules.you?.balls);
-    this.selves.on(ms, rules.you);
+    this.selves.on(ms, walk, rules.you);
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(held);
     this.balls.on(held);

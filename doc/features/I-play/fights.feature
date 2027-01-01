@@ -2592,13 +2592,15 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14387 @P1 @requirement
+  @OR-14387 @P1
   Scenario: Foes are deceived by mirror images, and go for one of them by chance
-    Wanted: "it should actually mess with their pathing (ie only one in n chance to pick the right target)" | the owner, 1 January (asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
-    How: each foe draws which of them it believes in, goes to that one and strikes it; once that one has burst it draws again.
-      Acceptance: over a hundred foes and three images, about one in four goes for whoever plays; the crowd is seen to part; the same with images as an aura alone and with likenesses
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/hall-images.test.ts
+    In: whom a foe takes for whoever plays
+    Test: with three images, of a hundred foes about one in four comes for whoever plays
+    Sources: OR-14387: "it should actually mess with their pathing (ie only one in n chance to pick the right target)" (the owner, 1 January;
+      asks/2027-01-01-images-that-deceive-and-a-nova-that-hits.md; DR-743)
+    Calls: each can be taken back. A blow at whoever plays is stopped by no image, as the draw has been made already. What comes down, or is
+      shot, bursts whichever of them it meets, and not the one alone that it was meant for. Wolves are deceived too
 
   @OR-14388 @P1 @requirement
   Scenario: Every missile that follows the nova has somebody to go to
