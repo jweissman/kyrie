@@ -30,16 +30,20 @@ export interface Held { title: string; says: readonly string[]; books?: readonly
 // which of the pictures it is (gem- and this, among the kinds); reach: how far its foot goes from its middle.
 export interface Crystal { name: string; of: string; cut: string; at: Point; reach: number }
 // What hangs over the floor: the floor that is beneath it, by its line; and its layers, the lowest first, each in the
-// tiles that have anything on them.
+// tiles that have anything on them. piece: of one small enough to be one picture, as an arch is: where that lies, in
+// squares, and its file at each size.
 export interface Overhead { of: string; beneath: readonly Point[];
-  layers: readonly { path: string; tiles: readonly string[] }[] }
+  layers?: readonly { path: string; tiles: readonly string[] }[]; piece?: Single }
+export interface Single { box: Box; path: string; units: readonly number[] }
+// tiles: those there are, where there is nothing on the rest.
+export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
 // kept at, the fewest first, each half the next; how many points of it a tile is, each way, and how many more it has
 // on every side, by which it lies over the next; and all that can be pointed at in it, the nearest first.
 // step: where a body is stopped, in runs over the whole of its squares, so many points to each (fine).
 export interface Arena {
   key: string; kind: string; name: string; asks: string;
-  box: [number, number, number, number]; picture: { units: number[]; tile: number; over: number }; pointed?: Standing[];
+  box: [number, number, number, number]; picture: Kept; pointed?: Standing[];
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
   overhead?: readonly Overhead[]; crystals?: readonly Crystal[];

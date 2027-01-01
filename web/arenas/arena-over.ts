@@ -1,21 +1,24 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaLens } from './arena-lens';
 import type { ArenaPainter, Tile } from './arena-painter';
+import { ArenaPiece } from './arena-piece';
 import { ArenaTiles } from './arena-tiles';
 import type { Arena } from './arena-types';
 
-interface Hung { beneath: readonly Point[]; layers: readonly { tiles: ArenaTiles; least: number }[]; part: number;
-  under: boolean }
+interface Hung { beneath: readonly Point[]; layers: readonly { tiles: ArenaTiles | ArenaPiece; least: number }[];
+  part: number; under: boolean }
 // How an arena is seen: its lens, the view's size, and the canvas's points to one of the page's.
 interface Seen { lens: ArenaLens; size: readonly [number, number]; points: number }
 
 // What hangs over the floor of an arena, as a great tree's crown does: drawn after all that is under it, and thinned
 // while somebody walks beneath it or it is pointed beneath. The nearer the eye a layer is, the less of it is left.
 export class ArenaOver {
-  // What is left of each layer with somebody under it, the lowest first: a faint net of boughs, and nearly no leaves.
+  // What is left of each layer with somebody under it, the lowest first: a faint net of boughs, and nearly no leaves;
+  // and of an arch, as much as says where it goes over.
   // How long it takes to thin, in milliseconds; and how far out from under it somebody is before it closes again, in
   // squares.
   private static readonly least = [0.28, 0.07];
+  private static readonly stone = 0.16;
   private static readonly slow = 250;
   private static readonly slack = 0.8;
   // How much of the pictures' room each layer may have.
@@ -24,9 +27,10 @@ export class ArenaOver {
   constructor(arena: Arena, how: { ceiling: number; painter: ArenaPainter; wake(): void; room(): boolean;
     wait(): Promise<unknown> }) {
     const ceiling = how.ceiling * ArenaOver.room;
-    this.all = (arena.overhead ?? []).map(({ beneath, layers }) => ({ beneath, part: 1, under: false,
-      layers: layers.map((l, i) => ({ least: ArenaOver.least[i] ?? ArenaOver.least.at(-1)!,
-        tiles: new ArenaTiles(arena, { ...how, ...l, ceiling }) })) }));
+    this.all = (arena.overhead ?? []).map(({ beneath, layers = [], piece }) => ({ beneath, part: 1, under: false,
+      layers: [...piece ? [{ least: ArenaOver.stone, tiles: new ArenaPiece(arena, piece, how) }] : [],
+        ...layers.map((l, i) => ({ least: ArenaOver.least[i] ?? ArenaOver.least.at(-1)!,
+          tiles: new ArenaTiles(arena, { ...how, ...l, ceiling }) }))] }));
   }
   private get layers(): Hung['layers'] { return this.all.flatMap(h => h.layers); }
   get bytes(): number { return this.layers.reduce((n, { tiles }) => n + tiles.bytes, 0); }
