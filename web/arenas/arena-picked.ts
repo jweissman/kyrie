@@ -15,7 +15,8 @@ export class ArenaPicked {
   }
   private static room<T extends Pointed>(all: readonly T[], at: Point): T | undefined {
     const rooms = all.filter(p => p.what === 'room');
-    return rooms.length > 1 ? this.one(rooms, at) : undefined;
+    // One with no name of its own has nothing to say.
+    return rooms.length > 1 ? this.one(rooms.filter(p => p.kind !== 'plain'), at) : undefined;
   }
   // The one of them that answers, as it was given.
   private static one<T extends Pointed>(all: readonly T[], at: Point): T | undefined {

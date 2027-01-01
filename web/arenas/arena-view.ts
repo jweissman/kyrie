@@ -71,7 +71,8 @@ export class ArenaView {
   }
   // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters).
   turned(): void {
-    if (this.painters.turned() && this.shown) { void this.set(this.shown.standing.play).then(this.wake.bind(this)); }
+    if (this.painters.turned() && this.shown) { void this.set(this.shown.standing.play); }
+    this.wake();
   }
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> {
@@ -124,7 +125,8 @@ export class ArenaView {
   }
   private drawing(): string {
     const { dots: [wide, tall] } = this.page;
-    return `${wide} by ${tall} points, ${this.painters.now.name}`;
+    return `${wide} by ${tall} points, ${this.painters.now.name}${
+      this.painters.alone ? ', no card to be had' : ''}`;
   }
   // Told to the painter; one that fails is done without from then on, and the next has its own pictures made, the arena
   // being seen from where it was. Whether another frame is wanted.
