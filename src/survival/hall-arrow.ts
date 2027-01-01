@@ -15,7 +15,7 @@ interface Flies extends Sent { id: number; to: Body; from: Place }
 export class HallArrow extends HallRested implements Stands {
   private static readonly reach = 10;
   private static readonly every = 3;
-  private static readonly pace = 15;
+  private static readonly pace = 11;
   private static readonly springs = 5;
   private readonly aim: HallAim;
   private readonly later = new HallLater(0.5);

@@ -195,7 +195,7 @@ export class HallScene {
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
     const cold = { ...HallChilled.pieces(rats.all, still, view), lights: [] };
-    const casts = FireParts.both(cold, play.casts.shown(at, rats, still));
+    const casts = FireParts.both(cold, play.casts.shown(rats, still));
     const shown = [jets, seen, burning, casts, play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f))]
