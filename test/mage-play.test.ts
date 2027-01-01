@@ -12,6 +12,7 @@ import { GeneratedWorld } from './support/generated';
 import type { CreatureGenerationContext } from '../src/content';
 import { ModuleWriter, type Change } from 'kyr-lang';
 import { Played } from './support/played';
+import { Wounded } from './support/wounded';
 
 // What a mage's first afternoon in cov7's king-barrow found. Tharash, a warrior, saw off three beetles that "were no
 // match for you" while they bit Wenna, at seven hit points, down; her conjured light went out as she fell; she died
@@ -111,10 +112,12 @@ describe('a mage in the king-barrow', () => {
     expect(event.voiced?.map(v => v.text)).toContain('The elders break off talking to hear you.');
   }, 60000);
   // Against the barrow's dead, a fight a lone mage loses: the beetles had been that fight until she could cast what she
-  // knows (OP-05, 15 November), and she now beats them.
+  // knows (OP-05, 15 November), and she now beats them. She comes to them on her last hit point: whole, she beat them
+  // too by the one seed's dice, once a turn nobody chose cast nothing of a slot (OR-14105).
   it('says where one fell, and what struck them, when no one is left', async () => {
     const s = await Barrow.start([Barrow.mage], 'a1');
     GeneratedWorld.put(s, 'w4_end');
+    Wounded.company(s.campaign, () => 1);
     await Barrow.take(s, /^Attack the barrow-dead$/);
     expect(s.campaign.running).toBe(false);
     const [fell, , struck] = Obituary.of(s.campaign).lines;
