@@ -1,8 +1,10 @@
 import { CombatProjection } from '../combat-projection';
 import { Content, type CreatureGenerationContext } from '../content';
+import { Effects } from '../effects';
 import { ItemCatalog } from '../item-catalog';
 import type { Fighter } from '../model';
 import { Expressions } from '../rules/expressions';
+import { Pace } from '../rules/pace';
 import { SpellRange } from '../rules/spell-range';
 import { HallNames } from './hall-names';
 import type { Body, FoeKind, Place, Signature, Slot } from './hall-types';
@@ -22,6 +24,8 @@ export class HallCast {
   // and bites only who it has come up against.
   static readonly mage = { round: 0.42, pace: 6.75 } as const;
   static readonly rat = { round: 0.25, pace: 5.6, reach: 0.2 } as const;
+  // The books' dire rat, half as large again, with the hit points for a second missile.
+  private static readonly dire = { round: 0.38, great: true } as const;
   // A kobold with a stone in its sling goes slower than a rat, and so can be gone to. The dead ogre is slower than
   // either, which is the hall's own rule: by the books it does but one thing in a round, and goes far in it.
   static readonly slinger = { round: 0.3, pace: 5 } as const;
@@ -29,12 +33,15 @@ export class HallCast {
   private static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // A rat as the books have it, made once: each that comes in is that one again, under its own name.
   private static one?: Fighter;
+  private static other?: Fighter;
   static you(at: Place): Body { return { at, ...this.mage, fighter: this.fighter(HallNames.you, this.kind) }; }
-  static foe(n: number, at: Place): Body {
+  static foe(n: number, at: Place, dire = false): Body {
     // By the golden turn, so that the lanes of any few that come in together lie well apart.
     const turn = n * 2.39996, far = 0.4 + (n * 0.618 % 1) * 0.9;
-    const fighter = { ...structuredClone(this.one ??= this.fighter('rat', { raceId: 'rat' })), id: `rat-${n}` };
-    return { at, ...this.rat, lane: [Math.cos(turn) * far, Math.sin(turn) * far], fighter };
+    const one = dire ? this.other ??= this.fighter('rat', { raceId: 'rat/dire' })
+      : this.one ??= this.fighter('rat', { raceId: 'rat' });
+    return { at, ...this.rat, ...dire && this.dire, lane: [Math.cos(turn) * far, Math.sin(turn) * far],
+      fighter: { ...structuredClone(one), id: `rat-${n}` } };
   }
   // Any other by its kind: a kobold of the books with a sling of its size for its spear; and an ogre's body that walks.
   static comes(kind: FoeKind, n: number, at: Place): Body {
@@ -49,9 +56,10 @@ export class HallCast {
     Object.assign(one.equipment!, { weapon: { id: 'sling/small', name: 'small sling', ...weapon, attackBonus: 3 } });
     return one;
   }
-  // How far whoever plays runs in a second at a level: a hundredth of what they began with more for each, added and
-  // not multiplied. It stands here only until the engine reads it of a creature, with what they wear (DR-710).
-  static pace(level: number): number { return this.mage.pace * (1 + 0.01 * (level - 1)); }
+  // How far whoever plays runs in a second at a level, by the engine's one rule of a pace and what they wear (DR-710).
+  static pace(level: number, fighter: Fighter): number {
+    return this.mage.pace * Pace.of({ level, modifiers: Effects.modifiers(fighter) });
+  }
   // How many missiles go off at once at a level, as the books' own spell counts them: one, and then another for every
   // two levels past the first, to five.
   static missiles(level: number): number {

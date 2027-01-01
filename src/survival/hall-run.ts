@@ -54,8 +54,8 @@ export class HallRun {
     const { fight, tide } = this;
     this.sees = hand.sees ?? this.sees;
     for (let n = tide.many(fight.tick, fight.foes.length); n > 0; n--) {
-      const { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
-      this.enters(HallCast.foe(born, door));
+      const dire = tide.dire(fight.tick), { n: born, at: door } = tide.place(at, this.sees, HallCast.rat.round);
+      this.enters(HallCast.foe(born, door, dire));
     }
     for (const kind of tide.others(fight.tick, k => fight.foes.filter(f => f.kind === k).length)) {
       const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round);
@@ -81,9 +81,9 @@ export class HallRun {
   }
   // The stronger leave more, and whatever they had gathered.
   private leaves(foe: Body, at: Place): void {
-    for (let n = HallRun.left[foe.kind ?? 'rat'] + this.sparks.had(foe); n > 0; n--) { this.sparks.leaves(at, n); }
+    for (let n = HallRun.left[foe.kind ?? (foe.great ? 'great' : 'rat')] + this.sparks.had(foe); n > 0; n--) { this.sparks.leaves(at, n); }
   }
-  private static readonly left = { rat: 1, slinger: 2, ogre: 8 } as const;
+  private static readonly left = { rat: 1, great: 2, slinger: 2, ogre: 8 } as const;
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
   // What brought whoever plays down: the last harm that was done to them, and whose it was.
   private ended(): { by: 'wound' | 'blow'; who?: string } {
@@ -100,7 +100,7 @@ export class HallRun {
     const more = HallCast.hp(this.level) - fighter.maxHp;
     fighter.maxHp += more;
     fighter.hp += more;
-    kit.you.pace = HallCast.pace(this.level);
+    kit.you.pace = HallCast.pace(this.level, fighter);
     kit.missile.many! += HallCast.missiles(this.level) - HallCast.missiles(this.level - 1);
     this.offers = HallCards.deal(kit, this.draws, this.level);
     this.sparks.calls(this.fight.player.at, this.sees);

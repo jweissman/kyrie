@@ -12,7 +12,7 @@ export class HallDarts implements Mind {
   private static readonly off = { least: 2.2, most: 5.5 } as const;
   private static readonly crouches = 0.3;
   private static readonly darts = 0.4;
-  private static readonly waits = { least: 2, more: 3 } as const;
+  private static readonly waits = { least: 4, more: 5 } as const;
   private static readonly quicker = 2.1;
   // How far past them it goes.
   private static readonly past = 1.2;
