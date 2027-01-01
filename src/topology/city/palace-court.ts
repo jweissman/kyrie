@@ -18,7 +18,7 @@ export class PalaceCourt {
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
-    const [x, y] = this.at, ward = new Ward([28, 18], { from: 2 });
+    const [x, y] = this.at, ward = new Ward([28, 18], { 0: 'paving' });
     ward.level(0, ['court', 'the court'], [[3, 6, 23, 7], [11, 0, 4, 6], [11, 13, 4, 5]])
       .level(1, ['terrace', 'the terrace'], [[3, 3, 23, 3], [16, 6, 6, 2]])
       .stair('terrace_stair', 1, [18, 6, 4, 2], 0);

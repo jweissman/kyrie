@@ -19,7 +19,7 @@ export class HarbourBay {
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
-    const [x, y] = this.at, ward = new Ward([19, 20], { laid: { 0: 'setts', 1: 'boards' }, from: 2 });
+    const [x, y] = this.at, ward = new Ward([19, 20], { 0: 'setts', 1: 'boards' });
     ward.level(0, ['quay', 'the quay'], [[1, 8, 17, 5], [5, 6, 1, 2]])
       .level(1, ['gallery', 'the gallery'], [[1, 6, 17, 3], [9, 9, 6, 2]])
       .stair('stair', 1, [11, 9, 4, 2], 0);
