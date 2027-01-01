@@ -89,7 +89,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.waitForFunction(() => /^The ring is full/.test(document.querySelector('.hall-how')!.textContent!));
     await page.close();
   }, 30000);
-  // As many cards as the books have a mage learn of (test/hall-run): two at the second level.
+  // The second level gives a charm, and there is a card for each of the five slots that it can go to.
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
     await opened('k45');
@@ -106,7 +106,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
       }
       await page.waitForTimeout(250);
     }
-    expect(cards[0]).toBe(2);
+    expect(cards[0]).toBe(5);
     expect(await told.innerText()).toMatch(/killed you|bled to death/);
     await page.waitForTimeout(700);
     await page.keyboard.press('Enter');
