@@ -72,8 +72,11 @@ export class SolidPainter {
     this.onto(this.glass, () => { this.solids(scene, { ...told, flip: [place.water, 1, up, 0] }); });
     this.full = this.sized(this.full, [wide, tall]);
     this.onto(this.full, () => {
+      // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
       this.nearest(scene, told);
+      gl.depthFunc(gl.EQUAL);
       this.solids(scene, told);
+      gl.depthFunc(gl.LEQUAL);
       this.programs!.water.use(told, { ...scene.pictures, glass: [gl.TEXTURE_2D, this.glass!.laid.picture] });
       scene.drawWater();
     });

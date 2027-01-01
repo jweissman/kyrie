@@ -8,6 +8,7 @@ import { LookbookSite } from '../src/cli/lookbook-site';
 import { ArenasKept } from './arenas/kept';
 import { FeatureMapPage } from './feature-map-page';
 import { LightNet } from './light-net';
+import { SolidLights } from './solid-lights';
 
 const out = resolve(SiteBuild.root, process.env.KYRIE_SITE_DIR ?? 'out/site');
 const size = await SiteBuild.site(out);
@@ -19,6 +20,7 @@ await writeFile(resolve(out, 'lookbook/feature-map.html'), FeatureMapPage.html()
 // The arenas behind the title's sword (OR-14119), drawn once and kept until what they are drawn from changes.
 await ArenasKept.put(out);
 await LightNet.put(out);
+await SolidLights.put(out, ArenasKept.shown);
 // The worlds the page's New Game draws first, made ahead (EngineAhead, OR-2711), unless KYRIE_AHEAD=0: a cache the
 // page does without.
 if (process.env.KYRIE_AHEAD !== '0' && !process.argv.includes('--serve')) {
