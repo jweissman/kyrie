@@ -1535,6 +1535,16 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14332 @P3 @requirement
+  Scenario: A place can be looked at from the eyes of whoever stands in it
+    Wanted: "what the world would look like from the character's perspective" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md)
+    How: a tiny experiment, when the finished bay of the quay stands (DR-724): the same record, solids and lights of the one engine, with the eye
+      put at the head's height, looking the way the figure faces. To learn: what the drawing leaves out because it is never seen from above
+      (ceilings, undersides, far walls), what it costs on the card, and whether it makes one want to stay. Acceptance: one key goes into it
+      and out again in the bay, and the owner has looked about; then it is kept or dropped
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14331 @P1 @requirement
   Scenario: The upper floors of a city are places laid out for themselves, and no wall is pulled up from a footprint
     Wanted: "_construct_ the vertical space using layers" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-723)

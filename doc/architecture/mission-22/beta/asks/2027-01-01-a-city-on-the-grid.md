@@ -63,3 +63,9 @@ And after walking in it:
 > I didn't see the z-ordering object issue in actual play but things still looks _very_ rough overall here to me
 
 Ruled on in DR-724.
+
+And of making one small corner first, and of another eye:
+
+> Yes, agree zooming in would help. I do find myself wondering what the world would look like from the character's perspective so maybe worth a tiny experiment along those lines at some point
+
+Ruled on in DR-724; the other eye is a wanted row in the dungeons' features.
