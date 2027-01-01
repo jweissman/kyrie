@@ -27,7 +27,7 @@ export class GlCard {
     private readonly each: readonly string[]) {
     const gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: true,
       powerPreference: 'high-performance' });
-    if (!gl) { throw new Error('There is no WebGL here.'); }
+    if (!gl) { throw new Error('It has no WebGL 2, or it is turned off.'); }
     [this.gl, this.clock] = [gl, new HallClock(gl)];
     this.told = gl.createBuffer()!;
     for (const i of each.keys()) { gl.enableVertexAttribArray(i); }
