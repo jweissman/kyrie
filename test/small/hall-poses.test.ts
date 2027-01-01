@@ -57,11 +57,13 @@ describe('the few ways that a foe is drawn in', () => {
   test('are thrown by a blow and come back, and by their last one further, and then are gone', () => {
     const struck = (since: number, dead?: number): Rat => one({ struck: { since, way: [1, 0], hard: 1, share: 1,
       with: 'melee', kills: false, last: false }, ...dead !== undefined && { dead } });
-    const out = [0, 90, 260, 900].map(since => HallFalls.at(struck(since), false)[0] - 3);
-    expect([out[0], out[1]! > 0.2, out[2], out[3]]).toEqual([0, true, 0, 0]);
+    const out = [0, 90, 340, 900].map(since => HallFalls.at(struck(since), false)[0] - 3);
+    // Held for a frame or two before they go.
+    expect([out[0], out[1]! > 0.2, out[2]! < 0.12, out[3]]).toEqual([0, true, true, 0]);
     expect(HallFalls.at(struck(900, 900), false)[0] - 3).toBeGreaterThan(out[1]!);
-    const burnt = [0, 300, 700, 1200].map(dead => Math.round(HallFalls.burnt(struck(dead, dead)) * 10));
-    expect(burnt).toEqual([0, 0, 4, 10]);
+    // Ash in their own shape, which has crumbled away three seconds after.
+    const burnt = [0, 400, 1700, 3000].map(dead => Math.round(HallFalls.burnt(struck(dead, dead)) * 10));
+    expect(burnt).toEqual([0, 0, 5, 10]);
     // For whoever asks for less motion it is where it stood, no paler, and nothing shakes.
     expect([HallFalls.at(struck(90), true), HallFalls.pale(struck(20), true)]).toEqual([[3, 4], 0]);
     const ogre = one({ kind: 'ogre', smote: { at: [3, 4], wide: 1, since: 40, up: 600 } }), all = new Map([[1, ogre]]);

@@ -62,8 +62,10 @@ export class PersonPlayed implements Played {
   // At their full pace, or at none, they are between two moments of one movement; and else so much in the one and so
   // much in the other, by the nearest moment of each.
   private does(body: Body, stance: Stance, seconds: number): Between {
-    const { gone, pace, swing = 0, cast = 0, looses, spreads } = body, { poses } = this, { run, walk } = PersonPlayed.paces;
-    if (!swing && !cast && (spreads || looses && looses.since < Deeds.flung)) { return this.lives(body, stance, seconds); }
+    const { gone, pace, swing = 0, cast = 0, looses, spreads } = body, { poses } = this,
+      { run, walk } = PersonPlayed.paces;
+    if (!swing && !cast && (spreads || looses && looses.since < Deeds.flung)) {
+      return this.lives(body, stance, seconds); }
     const [deed, part] = swing ? ['strike', swing] as const : ['cast', cast] as const;
     if (part) {
       return pace < walk ? poses.once(deed, part, stance)

@@ -18,9 +18,9 @@ void main() {
   gl_FragColor = vec4(c * a + vec3(0.42, 0.2, 1.0) * glow * (1.0 - a), a + glow * 0.22 * (1.0 - a)) * form.x;
 }`;
 
-// What it has flown through, as a ribbon along its own way: at.x across it, at.y from 0 at its end to 1 at the head. Two
-// threads are twined about a third. form: how much of it there is; how far it has come, which the twining goes by; and
-// how long the ribbon is.
+// What it has flown through, as a ribbon along its own way: at.x across it, at.y from 0 at its end to 1 at the head.
+// Two threads are twined about a third. form: how much of it there is; how far it has come, which the twining goes by;
+// and how long the ribbon is.
 export const forceTrail = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
 float thread(float d, float w) { return exp(-d * d / (w * w)); }
 void main() {

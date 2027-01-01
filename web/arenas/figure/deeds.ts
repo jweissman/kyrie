@@ -35,11 +35,12 @@ export class Deeds {
     return [right / tall, before / tall, high / tall];
   }
   private static readonly tall = 118;
-  // A bolt let go by the left hand, in whatever they are at: when, in seconds; how far out toward it the hand is, and how
-  // high; how far the chest goes after it and how far it leans; and how much of the arm is given to it. It is drawn in,
-  // flung out, thrown back a little by what has left it, and let down.
+  // A bolt let go by the left hand, in whatever they are at: when, in seconds; how far out toward it the hand is, and
+  // how high; how far the chest goes after it and how far it leans; and how much of the arm is given to it. It is
+  // drawn in, flung out, thrown back a little by what has left it, and let down.
   private static readonly flings: readonly (readonly [when: number, out: number, high: number, twist: number,
-    lean: number, given: number])[] = [[0, 25, 84, 0, 0, 0], [0.06, 13, 91, -0.3, -0.07, 1], [0.1, 40, 87, 0.3, 0.12, 1],
+    lean: number, given: number])[] = [[0, 25, 84, 0, 0, 0], [0.06, 13, 91, -0.3, -0.07, 1],
+    [0.1, 40, 87, 0.3, 0.12, 1],
     [0.165, 28, 97, -0.02, -0.06, 1], [0.28, 33, 88, 0.08, 0.02, 1], [0.52, 25, 74, 0, 0, 0]];
   // For how long an arm is at it.
   static readonly flung = 0.52;
@@ -52,7 +53,8 @@ export class Deeds {
   // How far out the arm is, from 0 to 1, so long since.
   static given(how: Pick<Loosing, 'since' | 'was'>): number { return how.since >= this.flung ? 0 : this.fling(how)[5]!; }
   // Toward what is behind them it goes only as far round as an arm and a chest do.
-  private static round(aim: number): number { return Math.max(-2.4, Math.min(1.9, Math.atan2(Math.sin(aim), Math.cos(aim)))); }
+  private static round(aim: number): number { return Math.max(-2.4,
+    Math.min(1.9, Math.atan2(Math.sin(aim), Math.cos(aim)))); }
   // Where that hand is, as of a casting (hand). aim: from the way that they face.
   static flinging(aim: number, how: Pick<Loosing, 'since' | 'was'>): V {
     const [, out, high] = this.fling(how) as [number, number, number], turn = this.round(aim), { tall } = this;
@@ -62,17 +64,20 @@ export class Deeds {
   static spread(side: number): V { const { tall } = this; return [side * 9 / tall, 38 / tall, 80 / tall]; }
   static spreads(pose: Pose, given: number): Pose {
     const [left, right] = pose.arms, { tall } = this, [x, y, z] = this.spread(1);
-    const to = (side: number): V => [side * x * tall, y * tall, z * tall], more = 1 - given;
-    return { ...pose, lean: (pose.lean ?? 0) + 0.2 * given, twist: (pose.twist ?? 0) * more, down: (pose.down ?? 0) + 2 * given,
-      arms: [{ ...left, to: to(-1), by: Math.max(given, left.to ? left.by ?? 1 : 0) },
-        { ...right, to: to(1), by: Math.max(given, right.to ? right.by ?? 1 : 0) }] };
+    const more = 1 - given;
+    return { ...pose, lean: (pose.lean ?? 0) + 0.2 * given, twist: (pose.twist ?? 0) * more,
+      down: (pose.down ?? 0) + 2 * given,
+      arms: [{ ...left, to: [-x * tall, y * tall, z * tall], by: Math.max(given, left.to ? left.by ?? 1 : 0) },
+        { ...right, to: [x * tall, y * tall, z * tall], by: Math.max(given, right.to ? right.by ?? 1 : 0) }] };
   }
   static looses(pose: Pose, aim: number, how: Pick<Loosing, 'since' | 'was'>): Pose {
     const [, , , twist, lean, given] = this.fling(how) as [number, number, number, number, number, number];
     const [left, right] = pose.arms, turn = this.round(aim), [x, y, z] = this.flinging(aim, how), { tall } = this;
     return { ...pose, lean: (pose.lean ?? 0) + lean * given,
-      twist: (pose.twist ?? 0) * (1 - given) + (turn * 0.42 + twist) * given, look: (pose.look ?? 0) + turn * 0.3 * given,
-      arms: [{ ...left, to: [x * tall, y * tall, z * tall], by: Math.max(given, left.by ?? (left.to ? 1 : 0)) }, right] };
+      twist: (pose.twist ?? 0) * (1 - given) + (turn * 0.42 + twist) * given,
+      look: (pose.look ?? 0) + turn * 0.3 * given,
+      arms: [{ ...left, to: [x * tall, y * tall, z * tall], by: Math.max(given, left.by ?? (left.to ? 1 : 0)) },
+        right] };
   }
   private static casts(stance: Stance, part: number, [move, step]: readonly [Move, number] = ['stand', 0]): Pose {
     const pose = Stances.at(stance, move, step), [left, right] = pose.arms, still = move === 'stand';

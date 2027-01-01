@@ -25,7 +25,8 @@ export class HallJets {
   // level: of whoever plays; their flames are the greater for it.
   told(r: Happening, level = 1): void {
     if (r.kind === 'fans') {
-      this.all.push({ id: ++this.many, since: 0, lasts: r.lasts ?? 0.4, far: r.far, large: HallTaken.grown(level), aimed: [], burnt: [] });
+      this.all.push({ id: ++this.many, since: 0, lasts: r.lasts ?? 0.4, far: r.far, large: HallTaken.grown(level),
+        aimed: [], burnt: [] });
     }
   }
   on(ms: number, at: Point, facing: number): void {
@@ -33,8 +34,8 @@ export class HallJets {
       one.since += ms / 1000;
       const { since, lasts, aimed, burnt, far } = one, { runs } = BurningHands.times, { kept, marks } = HallJets;
       if (since > lasts + runs) { continue; }
-      const way: Point = [Math.cos(facing), Math.sin(facing)], hands = [-1, 1].map(side => HallJets.hand(at, facing, side));
-      aimed.push({ t: since, hands: hands as [Held, Held], way });
+      const way: Point = [Math.cos(facing), Math.sin(facing)];
+      aimed.push({ t: since, hands: [HallJets.hand(at, facing, -1), HallJets.hand(at, facing, 1)], way });
       while (aimed[1] && aimed[1].t < since - kept) { aimed.shift(); }
       if (since > 0.4 && since < lasts + 0.2 && since - (burnt.at(-1)?.t ?? 0) > marks) {
         const off = far * (0.55 + 0.42 * (burnt.length * 0.618 % 1));
@@ -59,7 +60,8 @@ export class HallJets {
     for (const { id, since, ...how } of this.all) {
       const at = how.aimed.at(-1)?.hands[0].at ?? [0, 0], among = [...rats.values()].flatMap(rat => {
         const on = HallFalls.at(rat, still), { round } = HallTaken.of[rat.kind];
-        return rat.dead === undefined && Math.hypot(on[0] - at[0], on[1] - at[1]) < how.far + 1 ? [{ at: on, round }] : [];
+        const near = Math.hypot(on[0] - at[0], on[1] - at[1]) < how.far + 1;
+        return rat.dead === undefined && near ? [{ at: on, round }] : [];
       });
       const one: Jets = { key: `jets/${id}`, ...how, among };
       out = FireParts.both(out, still ? BurningHands.still(one, since) : BurningHands.at(one, since));
