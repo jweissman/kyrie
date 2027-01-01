@@ -3,9 +3,12 @@ import { type Cell, EffectPlan, type Layer } from './effect-plan';
 import { corners, effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
 import { GlPrograms } from './gl-programs';
+import { PoolPainter, type Surface } from './pool-painter';
 import type { Box, Point, Substance, View } from './effect-types';
 
-export interface Seen { view: View; walkers: readonly Point[] }
+export interface Seen { view: View; walkers: readonly Point[]; surfaces: readonly Surface[] }
+// Where on the sheet each picture is, and where the light of all of them is, for the whole of the view.
+export interface Painted { places: Map<Cell | Surface, Box>; lit: Box }
 // A substance to be drawn wherever it is on the sheet, all at once: six corners to each place.
 interface Batch { what: Substance; lights: boolean; corners: number[] }
 
@@ -22,7 +25,10 @@ export class EffectPainter {
   private static readonly coarse = 4;
   // What each corner is told (effect-shader's attributes), four numbers each.
   private static readonly each = ['place', 'shape', 'turn', 'own', 'stands'];
-  private readonly card = new GlPrograms(corners, EffectPainter.each, () => { this.round = undefined; });
+  private readonly card = new GlPrograms(corners, EffectPainter.each, () => {
+    this.round = undefined; this.pools.forget();
+  });
+  private readonly pools = new PoolPainter(this.card);
   constructor(private readonly light: FireLight) {}
   // How far each light goes every way about it, a row to each; the first is no light's.
   private readonly rows = new Map<string, number>();
@@ -32,14 +38,15 @@ export class EffectPainter {
   get able(): boolean { return this.card.able; }
   private get gl(): WebGLRenderingContext { return this.card.gl; }
   private get sheet(): HTMLCanvasElement { return this.card.sheet; }
-  // Where on the sheet each cell's picture is, and where the light of all of them is, for the whole of the view.
-  // walkers: where those who walk there stand, about whom a mist parts.
-  paint(cells: readonly Cell[], lights: readonly Cell[], seen: Seen): { places: Map<Cell, Box>; lit: Box } {
-    const { view, walkers } = seen;
+  // walkers: where those who walk there stand, about whom a mist parts. surfaces: the still water in view, which is
+  // drawn last, by the light of all the rest.
+  paint(cells: readonly Cell[], lights: readonly Cell[], seen: Seen): Painted {
+    const { view, walkers, surfaces } = seen;
     this.holes = EffectPainter.parted(lights, walkers);
     const { gl } = this, { coarse, wide } = EffectPainter, by = Math.max(coarse, view.wide / wide);
     const lit: Box = [0, 0, Math.ceil(view.wide / by), Math.ceil(view.tall / by)];
-    const { places, tall } = EffectPainter.places(cells, lit[3] + 2);
+    const { places, tall } = EffectPainter.places([...cells.map(c => [c, c.made] as const),
+      ...surfaces.map(s => [s, PoolPainter.made(s, view)] as const)], lit[3] + 2);
     this.sized(tall);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.enable(gl.SCISSOR_TEST); gl.scissor(0, this.sheet.height - lit[3], lit[2], lit[3]);
@@ -53,7 +60,9 @@ export class EffectPainter {
     }), true);
     gl.disable(gl.SCISSOR_TEST);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    this.drawn([...places], false);
+    if (surfaces.length) { this.pools.keep(lit); }
+    this.drawn(cells.map(c => [c, places.get(c)!]), false);
+    for (const s of surfaces) { this.pools.draw(s, places.get(s)!, view); }
     this.on.globalCompositeOperation = 'copy';
     this.on.drawImage(this.sheet, 0, 0, wide, tall, 0, 0, wide, tall);
     this.spared(view, lit, by);
@@ -84,7 +93,7 @@ export class EffectPainter {
   private cut(lights: readonly Cell[]): void {
     const { ways, most } = FireLight, all = lights.slice(0, most - 1).map(c => c.of);
     const known = all.map(e => `${e.key}@${e.at.join()}`).join(' ');
-    if (known === this.known && this.round) { return; }
+    if (known === this.known && this.round) { this.gl.bindTexture(this.gl.TEXTURE_2D, this.round); return; }
     this.known = known;
     this.rows.clear();
     const rows = new Uint8Array(ways * most).fill(255);
@@ -101,10 +110,7 @@ export class EffectPainter {
     this.round ??= gl.createTexture()!;
     gl.bindTexture(gl.TEXTURE_2D, this.round);
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.LUMINANCE, wide, tall, 0, gl.LUMINANCE, gl.UNSIGNED_BYTE, rows);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.NEAREST], [gl.TEXTURE_MAG_FILTER, gl.NEAREST],
-      [gl.TEXTURE_WRAP_S, gl.REPEAT], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]] as const) {
-      gl.texParameteri(gl.TEXTURE_2D, k, v);
-    }
+    this.card.held(gl.NEAREST, [gl.REPEAT, gl.CLAMP_TO_EDGE]);
   }
   private sized(tall: number): void {
     const { sheet, taken, gl } = this, { wide } = EffectPainter;
@@ -122,13 +128,13 @@ export class EffectPainter {
     return Array.from({ length: 8 }, (_, i) => [...about, ...fires][i] ?? [0, 0, 0, 0]).flat();
   }
   // In rows, the tallest first, each picture with a clear point about it.
-  private static places(cells: readonly Cell[], top: number): { places: Map<Cell, Box>; tall: number } {
-    const places = new Map<Cell, Box>();
+  private static places(all: readonly (readonly [Cell | Surface, Point])[], top: number):
+  { places: Map<Cell | Surface, Box>; tall: number } {
+    const places = new Map<Cell | Surface, Box>();
     let [x, y, row] = [0, top, 0];
-    for (const cell of [...cells].sort((a, b) => b.made[1] - a.made[1])) {
-      const [w, h] = cell.made;
+    for (const [one, [w, h]] of [...all].sort((a, b) => b[1][1] - a[1][1])) {
       if (x + w > EffectPainter.wide) { [x, y, row] = [0, y + row + 2, 0]; }
-      places.set(cell, [x, y, w, h]);
+      places.set(one, [x, y, w, h]);
       x += w + 2; row = Math.max(row, h);
     }
     return { places, tall: y + row };
