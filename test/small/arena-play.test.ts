@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { Runs, type Point } from 'kyr-cartographer';
-import { ArenaPlay, type Rules } from '../../web/arenas/arena-play';
+import { ArenaPerson, type Rules } from '../../web/arenas/arena-person';
+import { ArenaPlay } from '../../web/arenas/arena-play';
 import type { Arena, Loose } from '../../web/arenas/arena-types';
 import { ArenaUses } from '../../web/arenas/arena-uses';
 
@@ -29,7 +30,7 @@ class Hall {
   }
   // A while of walking about and striking, the same each time.
   static played(arena: Arena): ArenaPlay {
-    const play = new ArenaPlay(arena, this.rules);
+    const play = new ArenaPlay(arena, new ArenaPerson(this.rules));
     for (let i = 0; i < 400; i++) {
       if (i % 40 === 0) { play.head([[1, 0], [0, 1], [-1, 0], [0, -1]][i / 40 % 4] as [number, number]); }
       if (i % 15 === 0) { play.strike(); }
@@ -50,7 +51,7 @@ describe('what goes on in an arena', () => {
     expect(Hall.told(Hall.played(arena))).toEqual(Hall.told(Hall.played(arena)));
   });
   test('rats come out, keep by the walls, and run from whoever comes at them', () => {
-    const play = Hall.ran(new ArenaPlay(Hall.of({ rats: 8 }), Hall.rules), 200), out = play.rats.about;
+    const play = Hall.ran(new ArenaPlay(Hall.of({ rats: 8 }), new ArenaPerson(Hall.rules)), 200), out = play.rats.about;
     expect(out.length).toBeGreaterThan(4);
     for (const { at: [x, y] } of out) { expect(Math.min(x - 2, 28 - x, y - 2, 18 - y)).toBeLessThan(6); }
     const rat = out.find(r => far(r.at, play.walk.at) > 5)!;
@@ -63,14 +64,14 @@ describe('what goes on in an arena', () => {
     expect(['flees', 'home', 'still', 'bites']).toContain(rat.doing);
   });
   test('whoever stands among rats is bitten at last, falls, and wakes whole where the arena says', () => {
-    const play = new ArenaPlay(Hall.of({ rats: 8, wakes: { arena: 'hall', way: 'throne' } }), Hall.rules);
+    const play = new ArenaPlay(Hall.of({ rats: 8, wakes: { arena: 'hall', way: 'throne' } }), new ArenaPerson(Hall.rules));
     for (let i = 0; i < 20_000 && !play.down; i++) { play.tick(); }
     expect([play.left, play.down]).toEqual([0, true]);
     for (let i = 0; i < 100 && !play.wakes; i++) { play.tick(); }
     expect([play.wakes, play.left]).toEqual([{ arena: 'hall', way: 'throne' }, 4]);
   });
   test('a barrel struck flies off, comes to rest inside the walls, and is then gone through no more', () => {
-    const play = new ArenaPlay(Hall.of({ loose: [Hall.barrel('a', [16, 10]), Hall.barrel('b', [20, 3])] }), Hall.rules);
+    const play = new ArenaPlay(Hall.of({ loose: [Hall.barrel('a', [16, 10]), Hall.barrel('b', [20, 3])] }), new ArenaPerson(Hall.rules));
     play.turns([16, 10]);
     play.strike();
     Hall.ran(play, 90);
@@ -81,7 +82,7 @@ describe('what goes on in an arena', () => {
   test('a clay urn breaks to pieces that are neither pointed at nor in the way', () => {
     const lies = [0.3, 0.1] as const, piece = { file: '', size: [1, 1], unit: 48, foot: [0, 0], turns: 16, lies, high: 0.1, weight: 2 } as const;
     const play = new ArenaPlay(Hall.of({ loose: [Hall.barrel('urn', [16, 10], 'clay', 15)],
-      kinds: { barrel: { file: '', size: [1, 1], unit: 48, foot: [0, 0], turns: 1, broken: [piece, piece] } } }), Hall.rules);
+      kinds: { barrel: { file: '', size: [1, 1], unit: 48, foot: [0, 0], turns: 1, broken: [piece, piece] } } }), new ArenaPerson(Hall.rules));
     for (let i = 0; i < 30 && play.thing('urn'); i++) {
       play.walk.set([play.thing('urn')!.at[0] - 1, play.thing('urn')!.at[1]]);
       play.turns(play.thing('urn')!.at);
@@ -94,13 +95,27 @@ describe('what goes on in an arena', () => {
     const gate = { name: 'north', what: 'way', kind: 'passage', at: [14, 1, 2, 2], outline: [], of: 'north' } as const;
     const arena = Hall.of({ pointed: [gate as never], spawns: [
       { id: 'north', at: [15, 3], facing: 1, through: [13, 1, 4, 3], to: { arena: 'cellar', way: 'up' } }] });
-    const play = new ArenaPlay(arena, Hall.rules), cellar = Hall.of({ kind: 'cellar', name: 'The cellar' });
+    const play = new ArenaPlay(arena, new ArenaPerson(Hall.rules)), cellar = Hall.of({ kind: 'cellar', name: 'The cellar' });
     play.head([0, -1]);
     Hall.ran(play, 80);
     expect([play.wakes, play.faced?.name]).toEqual([undefined, 'north']);
-    expect(ArenaUses.of(play.faced!, arena, [cellar])).toEqual({ verb: 'Go through', lines: ['To the cellar'],
+    expect(ArenaUses.of(play.faced!, arena, { arenas: [cellar], person: play.person })).toEqual({ verb: 'Go through', lines: ['To the cellar'],
       act: { does: 'through', thing: 'north', to: { arena: 'cellar', way: 'up' } } });
     play.enters('north');
     expect([play.walk.at, play.walk.facing]).toEqual([[15, 3], Math.PI / 2]);
+  });
+  test('a crystal awake makes whoever takes it somebody, and one whose class cannot be played yet is dark', () => {
+    const crystals = [{ name: 'a', of: 'mage', cut: 'spire', at: [16, 10], reach: 0.4 },
+      { name: 'b', of: 'thief', cut: 'fan', at: [3, 3], reach: 0.4 }] as const;
+    const mage = { hp: 4, ac: 10, hit: -1, die: 6, plus: -1, holds: 'staff', says: 'A staff, and one spell' } as const;
+    const person = new ArenaPerson({ ...Hall.rules, mage }), arena = Hall.of({ crystals });
+    const [awake, dark] = crystals.map(c => ArenaUses.of({ ...c, what: 'thing', kind: 'gem' } as never, arena, { arenas: [], person }));
+    expect(awake).toMatchObject({ verb: 'Take its light', lines: ['A staff, and one spell'],
+      act: { does: 'become', thing: 'a', of: 'mage' } });
+    expect([dark?.verb, dark?.act, dark?.lines]).toEqual([undefined, undefined, ['It is dark yet.']]);
+    person.becomes('thief');
+    expect(person.of).toBe('commoner');
+    person.becomes('mage');
+    expect([person.name, person.figures.die, person.look.holds]).toEqual(['A mage', 6, 'staff']);
   });
 });
