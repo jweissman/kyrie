@@ -568,6 +568,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A run in the hall goes on giving something new** (OR-14330), about every half minute; bites are seen coming, foes take turns and are in the
   round, and rats show their eyes in the dark (OR-14332). What one does and takes is felt (OR-14333). A press made while the lights are still
   being drawn goes where it was made.
+- **Whoever is played is seen under any number of floors** (OR-14324), through one opening in all of them, and a stair is climbed evenly, the view
+  with it (OR-14325). No place that is offered has such floors yet.
 
 ## Next to land
 
