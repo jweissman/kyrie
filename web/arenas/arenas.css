@@ -4,7 +4,9 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arenas { position: fixed; inset: 0; font: 400 15px/1.45 var(--told); }
 .arena-frame { position: absolute; inset: 0; overflow: hidden; touch-action: none; cursor: grab; }
 .arena-frame:active { cursor: grabbing; }
-.arena-frame canvas { display: block; width: 100%; height: 100%; }
+.arena-frame canvas { display: block; width: 100%; height: 100%; transition: opacity .25s; }
+.arena-frame[data-away] canvas { opacity: 0; }
+.arena-frame:focus { outline: none; }
 .arenas button { font: 500 15px/1.2 var(--do); color: var(--dim); background: none; border: 0; padding: 0 14px;
   min-height: 44px; text-align: left; cursor: pointer; }
 .arenas button:is(:hover, [aria-pressed="true"]) { color: var(--ivory); }
@@ -21,6 +23,11 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
 .arena-card[data-quiet] { width: auto; padding: 8px 14px; }
 .arena-card[data-quiet] h1 { font-size: 15px; color: var(--dim); }
 .arena-card p { margin: 4px 0 0; color: var(--dim); }
+.arena-card .arena-use { color: var(--ivory); font: 500 15px/1.3 var(--do); margin-top: 8px; }
+.arena-card .arena-use::before { content: "E"; display: inline-block; min-width: 20px; margin-right: 8px; text-align: center;
+  border: 1px solid var(--accent-line); border-radius: 3px; }
+.arena-card .arena-life { margin-top: 8px; }
+@media (pointer: coarse) { .arena-card .arena-use::before { content: none; } }
 @media (max-width: 599px) {
   .arena-choice { left: 12px; right: 76px; top: max(12px, env(safe-area-inset-top)); flex-direction: row; overflow-x: auto; }
   .arena-choice button { white-space: nowrap; }
@@ -28,5 +35,5 @@ html, body { margin: 0; height: 100%; background: var(--ground); color: var(--iv
   .arena-card { left: 12px; right: 12px; width: auto; bottom: max(12px, env(safe-area-inset-bottom)); }
   .arena-card:is([data-folded], [data-quiet]) { right: auto; padding: 8px 14px; }
   .arena-card[data-folded] h1 { font-size: 16px; }
-  .arena-card[data-folded] p { display: none; }
+  .arena-card[data-folded] p:not(.arena-use, .arena-life) { display: none; }
 }

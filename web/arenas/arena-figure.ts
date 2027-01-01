@@ -1,9 +1,16 @@
 import { ArenaGait, type Gait } from './arena-gait';
 
 type Spot = readonly [number, number];
+const inks = { cloth: '#8a6f4d', shade: '#5f4a33', dim: '#43341f', belt: '#33261a', hose: '#4a443c',
+  far: '#28241f', shoe: '#1f1a16', skin: '#c99a73', hair: '#40291a', edge: 'rgba(12, 10, 9, .8)', shadow: 'rgba(8, 8, 12, .5)' } as const;
 // How somebody stands or goes: facing, by the compass of the page; how many double steps they have gone; and how much
-// of their full pace they are at, from 0, standing, to 1.
-export interface Bearing { facing: number; gone: number; pace: number }
+// of their full pace they are at, from 0, standing, to 1. swing: how far they are through a blow. lies: how far they
+// have gone down. look: their clothes, by the colour of each, and what they hold, which may be changed at any time.
+export interface Bearing { facing: number; gone: number; pace: number; swing?: number; lies?: number; look?: Look }
+export type Look = Partial<Record<keyof typeof inks, string>> & { holds?: 'cudgel' };
+type Inks = Record<keyof typeof inks, string>;
+// The canvas, which way they face, how they go, and their colours.
+type Limbs = readonly [CanvasRenderingContext2D, Spot, Gait, Inks];
 // A side of the body: its left or its right, where it lies from the middle of them, and whether it is the far one.
 interface Side { left: boolean; out: Spot; far: boolean }
 
@@ -13,8 +20,6 @@ export class ArenaFigure {
   // How tall and how wide they stand in the picture, in squares, from the middle of their feet.
   static readonly tall = 1.42;
   static readonly wide = 0.42;
-  private static readonly ink = { cloth: '#8a6f4d', shade: '#5f4a33', dim: '#43341f', belt: '#33261a', hose: '#4a443c',
-    far: '#28241f', shoe: '#1f1a16', skin: '#c99a73', hair: '#40291a', edge: 'rgba(12, 10, 9, .8)', shadow: 'rgba(8, 8, 12, .5)' } as const;
   // The length of a thigh, of a shin, and of either half of an arm; and how much of a step up or down the page is
   // seen, where it runs along the leg and only makes it look longer.
   private static readonly long = { thigh: 0.23, shin: 0.23, arm: 0.19 } as const;
@@ -24,7 +29,7 @@ export class ArenaFigure {
     on.save();
     on.translate(x, y);
     on.scale(unit, unit);
-    this.shape(on, this.ink.shadow, () => { on.ellipse(0.3, 0.15, 0.5, 0.16, 0.5, 0, 7); });
+    this.shape(on, inks.shadow, () => { on.ellipse(0.3, 0.15, 0.5, 0.16, 0.5, 0, 7); });
     on.restore();
   }
   // The same with how they stand or go told first, to be handed on with that in it (Stood.draw).
@@ -32,17 +37,20 @@ export class ArenaFigure {
     this.draw(on, put, unit, bearing);
   }
   // At a point of the canvas, so many of its points to a square.
-  static draw(on: CanvasRenderingContext2D, [x, y]: Spot, unit: number, { facing, gone, pace }: Bearing): void {
+  static draw(on: CanvasRenderingContext2D, [x, y]: Spot, unit: number, bearing: Bearing): void {
+    const { facing, gone, pace, swing = 0, lies = 0, look: { holds, ...own } = {} } = bearing, ink: Inks = { ...inks, ...own };
     const gait = ArenaGait.of(pace), ahead: Spot = [Math.cos(facing), Math.sin(facing)], going = Math.min(1, pace * 4);
     const rise = ArenaGait.rise(gone, gait) * going, [side, front] = ahead;
     // The limbs of the side turned from the eye are drawn first, darker and a little higher, so that left and right are
     // told apart as they pass.
     const sides = [true, false].map(left => ({ left, out: left ? [front, -side] as const : [-front, side] as const }))
       .sort((a, b) => a.out[1] - b.out[1]).map((s, i): Side => ({ ...s, far: !i && Math.abs(side) > 0.35 }));
-    const steps = sides.map(s => ArenaGait.foot(gone, gait, s.left)), limbs = [on, ahead, gait] as const;
+    const steps = sides.map(s => ArenaGait.foot(gone, gait, s.left)), limbs = [on, ahead, gait, ink] as const;
     on.save();
     on.translate(x, y);
     on.scale(unit, unit);
+    // Down on their side, about their feet.
+    if (lies) { on.rotate(lies * Math.PI / 2 * (side < 0 ? -1 : 1)); }
     for (const [i, s] of sides.entries()) {
       this.leg(limbs, s, { ahead: steps[i]!.ahead * going, up: steps[i]!.up * going }, rise);
     }
@@ -50,10 +58,14 @@ export class ArenaFigure {
     const lean = 0.13 * gait.jog * going;
     on.transform(1, 0, -lean * side, 1 - lean * front * 0.15, -lean * side * 0.45, -rise);
     const over = this.over(side, front);
-    for (const [i, s] of sides.entries()) { if (!over[i]) { this.arm(limbs, s, -steps[i]!.ahead * going); } }
-    this.body(on, 0.68 + 0.32 * Math.abs(front));
-    for (const [i, s] of sides.entries()) { if (over[i]) { this.arm(limbs, s, -steps[i]!.ahead * going); } }
-    this.head(on, side, front);
+    for (const before of [false, true]) {
+      if (before) { this.body(on, ink, 0.68 + 0.32 * Math.abs(front)); }
+      for (const [i, s] of sides.entries()) {
+        if (over[i] !== before) { continue; }
+        this.arm(limbs, s, { back: -steps[i]!.ahead * going, ...!s.left && { swing, holds } });
+      }
+    }
+    this.head(on, ink, [side, front]);
     on.restore();
   }
   // Which arms are drawn over the body, the further one told first: going across at all, the nearer alone; straight
@@ -63,10 +75,10 @@ export class ArenaFigure {
   }
   // A leg by its hip, its knee, which bends the way they face, and its ankle; and the shoe over it, its sole on the
   // foot's own place and its toe where they face.
-  private static leg([on, [side, front]]: readonly [CanvasRenderingContext2D, Spot, Gait], { out, far }: Side,
+  private static leg([on, [side, front], , ink]: Limbs, { out, far }: Side,
     { ahead, up }: { ahead: number; up: number }, rise: number): void {
     // back: how much higher on the page the far side's leg stands, its hip as well as its foot.
-    const { ink, long: { thigh, shin } } = this, back = out[1] * 0.05 - (far ? 0.02 : 0);
+    const { thigh, shin } = this.long, back = out[1] * 0.05 - (far ? 0.02 : 0);
     const hip: Spot = [out[0] * 0.09 * (0.6 + 0.4 * Math.abs(front)), -0.5 - rise + back];
     const foot: Spot = [out[0] * 0.1 + ahead * side, back + ahead * front * this.along - up];
     const ankle: Spot = [foot[0] - side * 0.02, foot[1] - 0.075], [dx, dy] = [ankle[0] - hip[0], ankle[1] - hip[1]];
@@ -83,19 +95,37 @@ export class ArenaFigure {
     });
   }
   // An arm swung against the leg of its side: hanging at a walk, bent and close at a jog.
-  private static arm([on, [side, front], { jog }]: readonly [CanvasRenderingContext2D, Spot, Gait], { out, far }: Side,
-    swing: number): void {
-    const { ink, long: { arm } } = this, up = swing * 2, fore = up + 0.15 + 1.1 * jog, seen = 0.35;
+  private static arm([on, [side, front], { jog }, ink]: Limbs, { out, far }: Side,
+    { back, swing = 0, holds }: { back: number; swing?: number; holds?: 'cudgel' }): void {
+    const { arm } = this.long, up = back * 2, fore = up + 0.15 + 1.1 * jog, seen = 0.35;
     const from: Spot = [out[0] * 0.19, -0.93];
+    if (swing) { this.blow([on, [side, front], ink], from, swing, holds); return; }
     const elbow: Spot = [from[0] + Math.sin(up) * arm * side + out[0] * 0.04, from[1] + Math.cos(up) * arm];
     const hand: Spot = [elbow[0] + Math.sin(fore) * arm * side - out[0] * 0.05 * jog,
       elbow[1] + Math.cos(fore) * arm + Math.sin(fore) * arm * front * seen];
+    // What is held hangs from the hand, a little before them.
+    if (holds) { this.held(on, hand, [side * 0.16, 0.27 + front * 0.06]); }
     this.limb(on, [from, elbow, hand], [0.115, 'round'], far || out[1] < 0 ? ink.dim : ink.shade);
     this.shape(on, ink.skin, () => { on.arc(...hand, 0.05, 0, 7); });
   }
+  // The arm that strikes, going round before them from their right to their left, held out and low.
+  private static blow([on, [side, front], ink]: readonly [CanvasRenderingContext2D, Spot, Inks], from: Spot, swing: number,
+    holds?: 'cudgel'): void {
+    const turn = Math.atan2(front, side) + 1.5 - 3 * Math.min(1, swing * 1.6), { arm } = this.long;
+    const to: Spot = [Math.cos(turn), Math.sin(turn) * 0.6];
+    const elbow: Spot = [from[0] + to[0] * arm, from[1] + to[1] * arm + 0.08];
+    const hand: Spot = [elbow[0] + to[0] * arm, elbow[1] + to[1] * arm + 0.04];
+    if (holds) { this.held(on, hand, [to[0] * 0.5, to[1] * 0.5 + 0.03]); }
+    this.limb(on, [from, elbow, hand], [0.115, 'round'], ink.shade);
+    this.shape(on, ink.skin, () => { on.arc(...hand, 0.05, 0, 7); });
+  }
+  private static held(on: CanvasRenderingContext2D, hand: Spot, [dx, dy]: Spot): void {
+    const to: Spot = [hand[0] + dx, hand[1] + dy], near: Spot = [hand[0] + dx * 0.55, hand[1] + dy * 0.55];
+    this.limb(on, [hand, near, to], [0.055, 'round'], '#4b3420');
+    this.limb(on, [near, to, to], [0.085, 'round'], '#5d4229');
+  }
   // broad: how much of their breadth is seen, all of it from before or behind.
-  private static body(on: CanvasRenderingContext2D, broad: number): void {
-    const { ink } = this;
+  private static body(on: CanvasRenderingContext2D, ink: Inks, broad: number): void {
     on.save();
     on.scale(broad, 1);
     this.shape(on, ink.cloth, () => {
@@ -108,8 +138,7 @@ export class ArenaFigure {
     this.shape(on, ink.belt, () => { on.rect(-0.215, -0.66, 0.43, 0.055); });
     on.restore();
   }
-  private static head(on: CanvasRenderingContext2D, side: number, front: number): void {
-    const { ink } = this;
+  private static head(on: CanvasRenderingContext2D, ink: Inks, [side, front]: Spot): void {
     this.shape(on, ink.hair, () => { on.arc(0, -1.2, 0.165, 0, 7); }, true);
     // The face, where it is turned to be seen: under the hair, and round to the side they go.
     if (front > -0.5) {
@@ -122,7 +151,7 @@ export class ArenaFigure {
     path();
     on.fillStyle = fill;
     on.fill();
-    if (edged) { Object.assign(on, { strokeStyle: this.ink.edge, lineWidth: 0.025, lineJoin: 'round' }); on.stroke(); }
+    if (edged) { Object.assign(on, { strokeStyle: inks.edge, lineWidth: 0.025, lineJoin: 'round' }); on.stroke(); }
   }
   // A limb by its three joints.
   private static limb(on: CanvasRenderingContext2D, [from, bend, to]: readonly [Spot, Spot, Spot],

@@ -3,8 +3,8 @@ import type { ArenaLens } from './arena-lens';
 import type { Arena } from './arena-types';
 
 // Somebody on the floor as a layer is told of them: where, in squares; where that is on the canvas, already on a whole
-// point of it at rest; how many of its points there are to a square; and their own drawing, for any canvas.
-export interface Stood { id: string; at: Point; put: [number, number]; unit: number;
+// point of it at rest; how many of its points there are to a square; and their own drawing, for any canvas. tall, wide: how high they stand, and how far to either side, in squares.
+export interface Stood { id: string; at: Point; put: [number, number]; unit: number; tall: number; wide: number;
   draw(this: void, on: CanvasRenderingContext2D, put: readonly [number, number], unit: number): void }
 // What a layer is told on every frame. points: the canvas's to one of the page's. seconds: since the page began, or the
 // same always for one who asks for less motion (still). who: all that stand there, the nearest the eye last.

@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import { ArenaBlows } from './arena-blows';
 import type { ArenaLens } from './arena-lens';
 
 // What is drawn over an arena's picture and is no part of it: the outline of what is pointed at, a ring at the feet of
@@ -53,5 +54,19 @@ export class ArenaMarks {
       on.stroke();
     }
     on.globalAlpha = 1;
+  }
+  // How far a blow goes round before whoever strikes: a band on the floor as far off as it reaches, laid down as it
+  // goes and paling.
+  swept(at: Point, points: number, { facing, swing }: { facing: number; swing: number }): void {
+    const { on, lens: { scale } } = this, [x, y] = this.lens.view(at), { reach, wide } = ArenaBlows, unit = scale * points;
+    const from = facing + wide, to = from - 2 * wide * Math.min(1, swing * 1.9);
+    on.save();
+    on.beginPath();
+    on.arc(x * points, y * points, reach * unit, from, to, true);
+    on.arc(x * points, y * points, reach * unit * 0.72, to, from);
+    on.closePath();
+    Object.assign(on, { fillStyle: this.ink.line, globalAlpha: 0.34 * (1 - swing) });
+    on.fill();
+    on.restore();
   }
 }
