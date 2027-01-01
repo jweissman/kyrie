@@ -31,7 +31,8 @@ export class FigureLight {
   }
   // A corner as the light sees it: where on its sheet, and how near the light.
   seen(corner: number): V {
-    const { corners } = this.solids, s = corner * Solids.wide + 6, at: V = [corners[s]!, corners[s + 1]!, corners[s + 2]!];
+    const { corners } = this.solids, s = corner * Solids.wide + 6,
+      at: V = [corners[s]!, corners[s + 1]!, corners[s + 2]!];
     return [Space.dot(at, FigureLight.across) * this.by + this.size / 2,
       Space.dot(at, FigureLight.down) * this.by + this.size * 0.55, Space.dot(at, FigureLight.to)];
   }
@@ -63,7 +64,8 @@ export class FigureLight {
     return out;
   }
   // Softened along one way, points being so far apart there.
-  private static soft(from: Float32Array, [wide, tall]: readonly [number, number], step: number, by: number): Float32Array {
+  private static soft(from: Float32Array, [wide, tall]: readonly [number, number], step: number,
+    by: number): Float32Array {
     const out = new Float32Array(from.length), r = Math.max(1, Math.round(by)), long = step === 1 ? wide : tall;
     for (let s = 0; s < from.length; s++) {
       const at = step === 1 ? s % wide : Math.floor(s / wide);

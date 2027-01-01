@@ -16,7 +16,8 @@ uniform vec3 fall;
 uniform float black;
 out vec3 colour, turned;
 mat3x4 bone(int row, int n) {
-  return mat3x4(texelFetch(poses, ivec2(n * 3, row), 0), texelFetch(poses, ivec2(n * 3 + 1, row), 0), texelFetch(poses, ivec2(n * 3 + 2, row), 0));
+  return mat3x4(texelFetch(poses, ivec2(n * 3, row), 0), texelFetch(poses, ivec2(n * 3 + 1, row), 0),
+    texelFetch(poses, ivec2(n * 3 + 2, row), 0));
 }
 mat3x4 at(int row) {
   mat3x4 first = bone(row, int(hung.x));
@@ -60,9 +61,12 @@ out vec4 shown;
 void main() {
   if (shade.a > 0.) { shown = vec4(shade.rgb * shade.a, shade.a); return; }
   vec3 n = normalize(turned);
-  float toward = dot(n, vec3(0, .7546, .6562));
-  if (toward < 0.) { n = -n; }
+  // What is seen is turned to the eye, whatever its corners are; and from within, the other way.
+  if (!gl_FrontFacing) { n = -n; }
+  const vec3 eye = vec3(0, .7546, .6562);
+  float toward = dot(n, eye);
+  if (toward < 0.) { n = normalize(n - eye * toward); }
   float faces = dot(n, vec3(-.63, -.1, .97));
   float by = faces > 0. ? .69 + .43 * min(faces, 1.25) : .69 + .5 * max(-.53, faces);
-  shown = vec4(colour * by * (.7 + .3 * smoothstep(0., .45, abs(toward))) * (toward < -.15 ? .62 : 1.), 1);
+  shown = vec4(colour * by * (.7 + .3 * smoothstep(0., .45, max(0., toward))) * (gl_FrontFacing ? 1. : .62), 1);
 }`;

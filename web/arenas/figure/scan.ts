@@ -9,8 +9,10 @@ export class Scan {
     const [ax, ay, bx, by, cx, cy] = Scan.at as unknown as [number, number, number, number, number, number];
     const ux = bx - ax, uy = by - ay, vx = cx - ax, vy = cy - ay, all = ux * vy - uy * vx;
     if (Math.abs(all) < 1e-6) { return; }
-    const l = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)), r = Math.min(wide - 1, Math.floor(Math.max(ax, bx, cx) - 0.5));
-    const t = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)), e = Math.min(tall - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
+    const l = Math.max(0, Math.ceil(Math.min(ax, bx, cx) - 0.5)),
+      r = Math.min(wide - 1, Math.floor(Math.max(ax, bx, cx) - 0.5));
+    const t = Math.max(0, Math.ceil(Math.min(ay, by, cy) - 0.5)),
+      e = Math.min(tall - 1, Math.floor(Math.max(ay, by, cy) - 0.5));
     const stepB = vy / all, stepC = -uy / all, x = l + 0.5 - ax;
     for (let j = t; j <= e; j++) {
       const y = j + 0.5 - ay;
