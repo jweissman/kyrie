@@ -1,28 +1,20 @@
 import type { Point } from 'kyr-cartographer';
 import { BlowMarks } from '../../effects/blow-marks';
 import type { Effect } from '../../effects/effect-types';
-import { HallBeasts } from './hall-beasts';
-import type { Flying, HallFlights } from './hall-flights';
 import type { Blow, Rat } from './hall-rats';
 
-// What is about to hurt whoever plays, told by light before it does (OR-14296): all of it is red, as the eyes of the
-// foes are, and nothing of the mage's own is. A sling is hotter the longer it whirls, a stone leaves a hot line behind
-// it, and where a club shall fall a ring closes until it does.
+// What is about to hurt whoever plays, told by light before it does (OR-14296), where a club shall fall: a red ring
+// closes until it does. What is shot has no light: whoever shoots is seen to make ready (OR-14334).
 export class HallDangers {
   // For how long the dust of a blow is seen, in milliseconds; and how many clouds of it go out.
   private static readonly lasts = { dust: 480, clouds: 8 } as const;
-  static marks(foes: ReadonlyMap<number, Rat>, { all }: HallFlights, still: boolean): Effect[] {
+  static marks(foes: ReadonlyMap<number, Rat>, still: boolean): Effect[] {
     const out: Effect[] = [];
     for (const [n, rat] of foes) {
       if (rat.dead !== undefined) { continue; }
-      if (rat.whirls !== undefined) {
-        const part = Math.min(1, rat.whirls / HallBeasts.whirls);
-        out.push(HallDangers.light(`whirl/${n}`, rat.at, { reach: 1.7, strong: 0.15 + 0.6 * part }));
-      }
       if (rat.raised) { HallDangers.raised(n, rat.raised, out); }
       if (rat.smote) { HallDangers.smote(n, rat.smote, { still, out }); }
     }
-    for (const [n, { at }] of all) { out.push(HallDangers.light(`stone/${n}`, at, { reach: 1.5, strong: 0.7 })); }
     return out;
   }
   private static light(key: string, at: Point, { reach, strong }: { reach: number; strong: number }): Effect {
@@ -46,10 +38,5 @@ export class HallDangers {
         up: 0.1, way, wide: 0.8, since: still ? 0.12 : since / 1000 });
       if (cloud) { out.push(cloud); }
     }
-  }
-  // Where the hot line behind a stone is, from it backwards, and how much of it each part is.
-  static line({ at: [x, y], way, gone }: Flying): { at: Point; part: number }[] {
-    return [0.16, 0.34, 0.54, 0.76, 1].filter(far => far < gone).map((far, i) =>
-      ({ at: [x - way[0] * far, y - way[1] * far], part: 1 - i * 0.17 }));
   }
 }

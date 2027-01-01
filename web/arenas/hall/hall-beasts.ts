@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import { HallSlingers } from '../../../src/survival/hall-slingers';
+import { HallShooters } from '../../../src/survival/hall-shooters';
 import type { Body, Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
@@ -12,8 +12,8 @@ import { HallRats, type Rat } from './hall-rats';
 // through whatever the rules have it do, so that its club is up for as long as the red of it closes on the floor, and
 // is down as that is whole.
 export class HallBeasts {
-  static readonly of = { slinger: 'slinger', ogre: 'ogre', goblin: 'goblin', wolf: 'wolf', zombie: 'dead',
-    gnoll: 'gnoll' } as const;
+  static readonly of = { slinger: 'slinger', trapper: 'trapper', archer: 'archer', ogre: 'ogre', goblin: 'goblin',
+    wolf: 'wolf', zombie: 'dead', gnoll: 'gnoll' } as const;
   static readonly names: readonly string[] = Object.values(HallBeasts.of);
   // Those that walk, with how much of a full pace.
   private static readonly walks = 0.5;
@@ -23,9 +23,11 @@ export class HallBeasts {
     const { kind } = rat;
     if (kind === 'rat') { return undefined; }
     const slow = kind === 'ogre' || kind === 'zombie', swing = HallBeasts.swing(rat), hurt = HallMarks.hurt(rat);
+    const draws = HallBeasts.draws(rat);
     return { of: HallBeasts.of[kind], facing: HallFalls.facing(rat, still), gone: rat.gone,
       pace: HallRats.runs(rat) ? slow ? HallBeasts.walks : 1 : 0, lies: HallRats.down(rat), swing,
-      ...rat.whirls !== undefined && { whirls: rat.whirls / 1000 }, ...!still && !swing && { hurt } };
+      ...rat.whirls !== undefined && { whirls: rat.whirls / 1000 }, ...draws !== undefined && { draws },
+      ...!still && !swing && { hurt } };
   }
   // How far through its blow one is: drawn back, held there, and home as the blow falls.
   static swing({ raised, smote, bites }: Rat): number {
@@ -37,6 +39,11 @@ export class HallBeasts {
     }
     return smote ? home + (1 - home) * Math.min(1, smote.since / HallRats.smites) : 0;
   }
+  // The same the other way about: for how long one has been at it that is so far through it.
+  static drawing(kind: Rat['kind'], part: number): Pick<Rat, 'draws' | 'looses'> {
+    return part > 1 ? { looses: (part - 1) * HallRats.looses }
+      : { draws: part * 1000 * (HallShooters.shoots(kind)?.ready ?? 1) };
+  }
   static room(kind: keyof typeof HallBeasts.of): Pick<Stood, 'tall' | 'wide'> {
     return BeastMade.room(Beasts.all[HallBeasts.of[kind]]);
   }
@@ -47,6 +54,20 @@ export class HallBeasts {
       return { at: [x + Math.cos(turn) * out, y + 0.3] as const, up: 1.25 + Math.sin(turn) * out * 1.2 };
     });
   }
-  // For how long a sling goes round, in milliseconds.
-  static readonly whirls = HallSlingers.whirls * 1000;
+  // A rat: how it goes, or lies; the crouch before its bite, and that; and which way it was struck from. who: whether
+  // it is a dire one.
+  static rat(rat: Rat, still: boolean): Body {
+    const { crouches, snaps, struck, gone, large = 1 } = rat;
+    return { of: 'rat', who: large > 1 ? 1 : 0, facing: HallFalls.facing(rat, still), gone,
+      pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
+      ...!still && { hurt: crouches ? 0.5 : HallMarks.hurt(rat) }, 
+      ...crouches && { gathers: 1 - crouches / HallRats.crouches },
+      ...snaps !== undefined && { bites: snaps / HallRats.snaps },
+      ...struck && { from: Math.atan2(-struck.way[1], -struck.way[0]) } };
+  }
+  // How far a bow is drawn, to 1, and from there to 2 how far it is let down.
+  static draws({ kind, draws, looses }: Rat): number | undefined {
+    return draws === undefined ? looses === undefined ? undefined : 1 + looses / HallRats.looses
+      : Math.min(0.999, draws / 1000 / (HallShooters.shoots(kind)?.ready ?? 1));
+  }
 }

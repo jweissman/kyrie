@@ -22,7 +22,9 @@ export interface Goes { readonly strides: readonly [walk: number,
   run(part: number): Float32Array; strike(part: number): Float32Array; hurt(): Float32Array;
   falls(part: number): Float32Array;
   // Of one with a sling alone: it goes round over its head.
-  readonly whirl?: (part: number) => Float32Array }
+  readonly whirl?: (part: number) => Float32Array;
+  // And of one with a bow: it is drawn, and let go.
+  readonly draws?: (part: number) => Float32Array; readonly looses?: (part: number) => Float32Array }
 
 // Any beast, made from its kind of body and its measures (DR-714).
 export class BeastMade {

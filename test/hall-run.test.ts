@@ -51,11 +51,11 @@ describe('a run in the hall', () => {
     const part = HallCast.rat.pace / HallCast.mage.pace, later = HallTide.quickens(180 * HallClock.ticks);
     expect([part > 0.8, part < 1, part * later > 1, HallTide.quickens(0)]).toEqual([true, true, true, 1]);
   });
-  test('whoever stands has a rat at their heels in five seconds, and is down in three quarters of a minute', () => {
+  test('whoever stands has a rat at their heels in five seconds, and is down in a minute', () => {
     const at = HallRoom.start;
     const heels = played('stands', 'one', r => r.fight.foes.some(f => HallSpace.far(f.at, at) < 4));
     expect(heels.run.fight.tick).toBeLessThan(5 * HallClock.ticks);
-    expect(played('stands', 'one', () => false).run.fight.tick).toBeLessThan(45 * HallClock.ticks);
+    expect(played('stands', 'one', () => false).run.fight.tick).toBeLessThan(60 * HallClock.ticks);
   });
   test('dire rats come only after a while, each with five hit points, and are more of them by and by', () => {
     const tide = new HallTide(new HallDraws('one'), ground, HallRoom), part = (second: number): number => {
@@ -128,14 +128,16 @@ describe('a run in the hall', () => {
     expect([single, HallRules.bleeds(light.you), told(light)]).toEqual([true, false, 0]);
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
-  test('most who stand are down in three quarters of a minute, none in ten seconds, and the run is then over', () => {
+  test('most who stand are down in a minute and a quarter, none in a quarter of one, and the run is then over', () => {
     const all = Array.from({ length: 12 }, (_, i) => played('stands', `run-${i}`, () => false));
     const long = all.map(({ run }) => run.fight.tick / HallClock.ticks);
-    expect(long.filter(s => s < 45).length).toBeGreaterThan(6);
-    expect(long.filter(s => s < 10)).toEqual([]);
+    // It was three quarters of a minute until the first two minutes were made kinder (OR-14330): fewer shoot, turns to
+    // strike are further apart for a minute, and a level makes whoever plays whole. Who only stands still falls.
+    expect(long.filter(s => s < 75).length).toBeGreaterThan(6);
+    expect(long.filter(s => s < 15)).toEqual([]);
     for (const { run, all: receipts } of all) {
       expect(receipts.filter(r => r.kind === 'ends')).toMatchObject([{ by: 'blow',
-        who: expect.stringMatching(/^(rat|slinger|ogre)-/) }]);
+        who: expect.stringMatching(/^(rat|slinger|trapper|ogre|goblin)-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });
       expect(run.on([1, 1])).toEqual([]);
     }

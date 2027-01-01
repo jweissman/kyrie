@@ -7,8 +7,8 @@ import { HallDarts } from './hall-darts';
 import { HallHarms, type Struck } from './hall-harms';
 import { HallOgres } from './hall-ogres';
 import { HallRules } from './hall-rules';
+import { HallShooters } from './hall-shooters';
 import { HallShots } from './hall-shots';
-import { HallSlingers } from './hall-slingers';
 import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot } from './hall-types';
@@ -29,7 +29,7 @@ export class HallFight {
   readonly slots: HallSlots;
   level = 1;
   // The foes that have a mind of their own.
-  readonly slingers: HallSlingers;
+  readonly shooters: HallShooters;
   readonly blows: HallBlows;
   private readonly ogres: HallOgres;
   private readonly darts: HallDarts;
@@ -52,7 +52,7 @@ export class HallFight {
     const nerves = { ground, player, say: this.say.bind(this), strikes: this.strikes.bind(this),
       sees: this.seen.bind(this) };
     this.darts = new HallDarts(nerves);
-    this.slingers = new HallSlingers(nerves);
+    this.shooters = new HallShooters(nerves);
     this.blows = new HallBlows(nerves);
     this.ogres = new HallOgres(nerves, this.blows, sparks);
     this.bites = new HallBites(nerves, this.ready.bind(this));
@@ -83,7 +83,7 @@ export class HallFight {
     if (strikes) { this.struck(); }
     this.shots.flies();
     const able = this.foes.filter(f => HallRules.able(f.fighter));
-    for (const mind of [this.darts, this.slingers, this.blows, this.ogres]) {
+    for (const mind of [this.darts, this.shooters, this.blows, this.ogres]) {
       if (!this.over) { mind.on(able, this.tick); }
     }
     this.crowd.comes(able, this.player);
@@ -158,14 +158,16 @@ export class HallFight {
     const { player } = this, foe = HallRules.able(player.fighter) && this.shots.nearest(player.at, Infinity);
     if (foe && this.near(player, foe)) { this.strikes(player, foe); }
   }
-  private strikes(by: Body, on: Body): void {
+  private strikes(by: Body, on: Body): boolean {
     // Of two stones that come in the same tick the first may be the end of them.
-    if (!HallRules.up(on.fighter)) { return; }
+    if (!HallRules.up(on.fighter)) { return false; }
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
-    if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return; }
+    if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return false; }
+    const { hp } = on.fighter;
     this.rules.does(by.fighter, 'melee', on.fighter.id, this.tick);
     this.told({ with: 'melee', way: HallFight.way(by.at, on.at) });
+    return on.fighter.hp < hp;
   }
   // What the rules have just said is told, and whoever is down by it has fallen.
   // how: of a blow, what it was struck with, and which way.

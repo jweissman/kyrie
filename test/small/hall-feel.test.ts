@@ -1,8 +1,8 @@
 import { expect, test } from 'bun:test';
 import type { Harms } from '../../src/survival/hall-types';
 import { HallBlowsSeen } from '../../web/arenas/hall/hall-blows-seen';
-import { HallEyes } from '../../web/arenas/hall/hall-eyes';
 import { HallFeel } from '../../web/arenas/hall/hall-feel';
+import { HallPale } from '../../web/arenas/hall/hall-pale';
 import type { Rat } from '../../web/arenas/hall/hall-rats';
 
 // What whoever plays does and takes is felt (OR-14332), each as a function of how long since and of nothing else.
@@ -45,13 +45,11 @@ test('for whoever asks for less motion nothing is pushed, and no ring goes out',
   const feel = felt(signed);
   expect([feel.pushes(true), feel.rings([5, 5], true), feel.marks([5, 5]).length]).toEqual([[0, 0], [], 1]);
 });
-test('a foe is lighter the nearer it is, and lightest as it gathers itself to bite; and its eyes are larger', () => {
+test('a foe is lighter the nearer it is, and lightest as it gathers itself to bite', () => {
   const one = (more: Partial<Rat>): Rat => ({ kind: 'rat', was: [0, 0], at: [0, 0], since: 0, facing: 0, gone: 0,
     stood: 0, ...more });
-  const [far, near, gathers] = [HallEyes.pale(one({}), [14, 0]), HallEyes.pale(one({}), [2, 0]),
-    HallEyes.pale(one({ crouches: 100 }), [2, 0])];
+  const [far, near, gathers] = [HallPale.of(one({}), [14, 0]), HallPale.of(one({}), [2, 0]),
+    HallPale.of(one({ crouches: 100 }), [2, 0])];
   expect([far > 0.1, near > far * 1.5, gathers > near + 0.2, gathers < 0.9]).toEqual([true, true, true, true]);
-  const eyes = (rat: Rat): number => HallEyes.of(new Map([[1, rat]]), [[-9, -9], [9, 9]], false)[0]!.wide;
-  expect(eyes(one({ crouches: 100 }))).toBeGreaterThan(eyes(one({})) * 1.5);
-  expect(HallEyes.pale(one({ dead: 900 }), [2, 0])).toBe(0);
+  expect(HallPale.of(one({ dead: 900 }), [2, 0])).toBe(0);
 });

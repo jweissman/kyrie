@@ -9,9 +9,11 @@ export class HallBands {
   // at once; and whether they come from all sides and not by the nearest doors.
   private static readonly all: Readonly<Record<Exclude<FoeKind, 'rat'>, { from: number; every: number; band: number;
     most: number; about?: true }>> = {
-      slinger: { from: 20, every: 9, band: 1, most: 4 },
+      slinger: { from: 30, every: 14, band: 1, most: 2 },
+      trapper: { from: 60, every: 18, band: 1, most: 2 },
       ogre: { from: 45, every: 25, band: 1, most: 2 },
       goblin: { from: 75, every: 14, band: 6, most: 12 },
+      archer: { from: 100, every: 20, band: 2, most: 4 },
       wolf: { from: 135, every: 15, band: 5, most: 10, about: true },
       zombie: { from: 195, every: 30, band: 22, most: 30, about: true },
       gnoll: { from: 255, every: 10, band: 3, most: 9 },

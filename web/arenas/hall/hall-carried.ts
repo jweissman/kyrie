@@ -1,5 +1,6 @@
 import { PackPage } from '../pack/pack-page';
 import type { HallRules } from './hall-rules';
+import type { HallSound } from './hall-sound';
 
 // What whoever plays wears and carries, opened over the hall while it stands still (OR-14294): the pack's own page, and
 // what it asks is asked of the run's own rules. stops: that the hall is to stand, or to go on from where it stood.
@@ -11,18 +12,30 @@ export class HallCarried {
   // Whether it was ever opened with something found in it, so that the key need not be said any more.
   known = false;
   // leaves: out of the hall, and the run with it, which is only ever pressed for here.
-  constructor(private readonly rules: HallRules, private readonly on: { stops(still: boolean): void; leaves(): void }) {
+  constructor(private readonly rules: HallRules, private readonly on: { stops(still: boolean): void; leaves(): void;
+    sound: HallSound }) {
     const ways = document.createElement('nav'), root = document.createElement('div');
     this.box.className = 'hall-things';
     this.box.hidden = true;
     this.box.setAttribute('aria-label', 'What you wear and carry');
     root.className = 'pack-page';
     ways.className = 'hall-ways';
-    ways.append(HallCarried.way('Back to the hall', this.shut.bind(this)), HallCarried.way('Leave the hall', on.leaves));
+    ways.append(HallCarried.way('Back to the hall', this.shut.bind(this)), HallCarried.way('Leave the hall', on.leaves),
+      this.sounds(on.sound));
     this.box.append(root, ways);
     document.body.append(this.box);
     this.page = new PackPage(root, rules.packs.bind(rules), this.box);
     rules.packed = this.told.bind(this);
+  }
+  // The one line there is of the sound: whether it is on, and its key.
+  private sounds(sound: HallSound): HTMLElement {
+    const way = HallCarried.way('', sound.turned.bind(sound));
+    sound.shown = HallCarried.says.bind(this, way, sound);
+    sound.shown();
+    return way;
+  }
+  private static says(way: HTMLElement, { isOn }: HallSound): void {
+    way.textContent = `Sound is ${isOn ? 'on' : 'off'} (M)`;
   }
   private static way(textContent: string, goes: () => void): HTMLElement {
     const way = Object.assign(document.createElement('button'), { type: 'button', textContent });
