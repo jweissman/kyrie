@@ -87,8 +87,8 @@ describe('what stands in the slots', () => {
       .toBeGreaterThanOrEqual(5);
   });
   test('each is offered from the level at which the books let a mage cast it, and no more than there are slots for', () => {
-    const { slots, player: you } = begun([], []), { signature } = HallCast.spells();
-    const kit = { signature, you, sparks: { reach: 2 }, slots };
+    const { slots, player: you } = begun([], []), { slot: missile, signature } = HallCast.spells();
+    const kit = { missile, signature, you, sparks: { reach: 2 }, slots };
     const offered = (level: number): SpellId[] =>
       (['hands', 'sphere', 'web'] as const).filter(s => HallCards.open(s, kit, level));
     expect([offered(1), offered(2), offered(3)]).toEqual([['hands'], ['hands'], ['hands', 'sphere', 'web']]);

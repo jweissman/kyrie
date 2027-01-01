@@ -2292,3 +2292,30 @@ Feature: Fights that cost
       hundred rats, six kobolds and three ogres the target for a key is met: nine in ten are on the screen in 28 ms, with the effects off and
       on, where 33 is asked (the middle 25 and 19), at a load under 6. At a load of 13 it was not met, with 42 ms. What the two cost is
       their pictures, sent to the card anew in each frame: the page's work in a frame is 7.4 ms in the middle with the effects on, and 3.0 off
+
+  @OR-14292 @P1
+  Scenario: The hall is quick: something is at the mage's heels at once, and they fall faster than can be counted
+    Spec: test/hall-run.test.ts
+    In: a run in the hall
+    Test: the first rats are nearly as quick as whoever plays, and those who come later are quicker
+    Sources: OR-14292 (the owner, 1 January; DR-709): "The enemies should be much faster; this all needs to be way more exciting?"; "you
+      should absorb gold from a larger radius". The 10% card: "an insane bump, that should be gradual"
+    Calls: each can be taken back. Rats run at 5.6 squares a second where the mage has 6.75, crouch for a moment and dart at twice that;
+      whoever comes in later is quicker, by up to two fifths. Five are there at first and the many come from then on, 110 at once at the
+      most until a frame costs less. Missiles go off three in a second, at what is within seven squares, and grow in number by the books.
+      From a minute and a half on the books' dire rats are among them: without them one who had lived so long never fell. Gold comes from five
+      squares, and all in view at a level. No card makes anybody quicker
+    Spec: test/hall-run.test.ts
+    In: a run in the hall
+    Test: whoever stands has a rat at their heels within five seconds, and is down inside three quarters of a minute
+    Spec: test/hall-run.test.ts
+    In: a run in the hall
+    Test: dire rats come only after a while, a missile does not always fell one, and they are more of them by and by
+    Spec: test/hall-darts.test.ts
+    Test: a rat crouches still for a moment before it darts, and then goes quicker than whoever plays
+    Spec: test/hall-darts.test.ts
+    Test: all the gold in view comes in when it is called, and none beyond
+    Status: closed (1 Jan, hall-25-0101): src/survival/hall-darts, hall-tide, hall-sparks. In the hall of the tree, 24 runs each, the middle one
+      who runs in a circle fells 351 in the first minute, where it was 52, and lasts 223 s; one who stands is down at 30 s, and none in the
+      first ten, in either hall. Not met: one who stands there has a rat within four squares at 10 s in the middle, where five were asked;
+      one who moves has it at 2. The two hands that only keep away last half a minute, where they had three minutes and more
