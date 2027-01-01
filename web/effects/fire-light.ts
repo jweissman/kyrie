@@ -45,7 +45,7 @@ export class FireLight {
     for (const of of fires) {
       const { light, grain } = substances[of.substance]!, reach = EffectPlan.reaches(of);
       const dx = (x - of.at[0]) / reach, dy = (y - of.at[1]) / reach, far = Math.hypot(dx, dy);
-      if (!light || far >= 1) { continue; }
+      if (!light || !reach || far >= 1) { continue; }
       const own = EffectPlan.own(`${of.key}/${of.substance}`), up = EffectPlan.up(seconds, grain.speed);
       const { wavers } = light, [lx, ly] = wavers ? FireLight.lean(own, up) : [0, 0];
       const whole = wavers ? 1 + wavers * 0.45 * Noise.at(up * 0.4, own[0]) : 1;

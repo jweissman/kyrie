@@ -39,10 +39,11 @@ export interface Moment { seconds: number; size: Point; strong: Point; goes?: bo
 
 // An effect at a place: at, in squares of the floor; high, how far above it; size, its radius in squares; toward, in
 // radians, for a long one; strong, how much of it there is, from 0 to 1, which is the whole; reach, how far
-// its light goes, in squares, and bright, how strongly, where they are not its substance's own.
+// its light goes, in squares, and bright, how strongly, where they are not its substance's own; and long, how long it
+// is, or how far out if it is a ring, in sizes, where that is not its shape's own.
 export interface Effect {
   key: string; at: Point; substance: string; shape: string; size: number; high?: number;
-  toward?: number; strong?: number; reach?: number; bright?: number;
+  toward?: number; strong?: number; reach?: number; bright?: number; long?: number;
 }
 
 // What a canvas shows: where the floor's first corner falls on it, its points to a square, and its size.
