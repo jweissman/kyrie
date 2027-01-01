@@ -29,7 +29,7 @@ const fight = async (): Promise<Frame> => {
   const t = await Tiny.start(`
       Place cellar "the cellar" is room indoors.
       Person band "the rats" at cellar { Role "rats". Species rat. Numbers 2. Level 1. Lair cellar. }
-      Company party "You" of 1 at cellar.`, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
+      Company party "You" of 1 at cellar.`, { horizon: ['conflict'], party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
   const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
   (host as unknown as { session: PlaySession }).session = t.session;
   void host.handle({ kind: 'perform', command: 'attack(t__band)' });

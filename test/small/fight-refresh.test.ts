@@ -17,7 +17,7 @@ const cellar = `
   Company party "You" of 1 at cellar.`;
 describe('a fight\'s frame sent again', () => {
   it('keeps the cursor on its row by id, and is no refresh where the moment moved', async () => {
-    const t = await Tiny.start(cellar, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage',
+    const t = await Tiny.start(cellar, { horizon: ['conflict'], party: [{ name: 'Ilse', raceId: 'human', classId: 'mage',
       rolled: { strength: 8, dexterity: 13, constitution: 14, intelligence: 16, wisdom: 12, charisma: 10 } }] });
     const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
     (host as unknown as { session: PlaySession }).session = t.session;

@@ -9,7 +9,7 @@ import type { Battle } from '../../src/battle';
 // engine says so (CombatScreen.stage 'portraits') and the page gives them most of the stage's left side, large; the
 // hint is the engine's, every client alike, never the page's guess from its cards.
 const fight = async (kyr: string): Promise<Frame> => {
-  const t = await Tiny.start(kyr, { party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
+  const t = await Tiny.start(kyr, { horizon: ['conflict'], party: [{ name: 'Ilse', raceId: 'human', classId: 'mage' }] });
   const posts: Frame[] = [], host = new EngineHost(m => { if (m.kind === 'frame') { posts.push(m.frame); } });
   (host as unknown as { session: PlaySession }).session = t.session;
   void host.handle({ kind: 'perform', command: 'attack(t__band)' });
