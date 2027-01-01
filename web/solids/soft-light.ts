@@ -6,9 +6,11 @@ type Three = [number, number, number];
 // small box of its air how open it is to the sky, and from which side; how much of the lamp's light comes back to it
 // from whatever that falls on; and how much of that reaches it straight.
 export class SoftLight {
-  // How large the boxes are by which the solids are known, and those that the light is kept for, in squares.
-  private static readonly fine = 0.125;
-  static readonly each = 0.25;
+  // How large the boxes are that the light is kept for, in squares; those that the solids are known by are half so.
+  private static readonly usual = 0.25;
+  static each({ each = SoftLight.usual }: Pick<SolidPlace, 'each'>): number { return each; }
+  private readonly each: number;
+  private readonly fine: number;
   private static readonly ways = 42;
   private readonly solid: Uint8Array;
   private readonly many: Three;
@@ -16,16 +18,17 @@ export class SoftLight {
   private readonly lit: Float32Array;
   private readonly within: Uint8Array;
   constructor(private readonly place: SolidPlace) {
-    [this.many, this.size] = [SoftLight.size(place, SoftLight.fine), SoftLight.size(place)];
+    this.each = SoftLight.each(place); this.fine = this.each / 2;
+    [this.many, this.size] = [SoftLight.size(place, this.fine), SoftLight.size(place)];
     const [a, b, c] = this.many, whole = this.size[0] * this.size[1] * this.size[2];
     [this.solid, this.lit, this.within] = [new Uint8Array(a * b * c), new Float32Array(whole), new Uint8Array(whole)];
     this.filled();
   }
-  static size({ lo, hi }: Pick<SolidPlace, 'lo' | 'hi'>, each = SoftLight.each): Three {
+  static size({ lo, hi, each: own }: Pick<SolidPlace, 'lo' | 'hi' | 'each'>, each = own ?? SoftLight.usual): Three {
     return [0, 1, 2].map(i => Math.round((hi[i]! - lo[i]!) / each)) as Three;
   }
   private filled(): void {
-    const { place: { solids: { bodies }, lo }, many, solid } = this, { fine } = SoftLight;
+    const { place: { solids: { bodies }, lo }, many, solid, fine } = this;
     for (const body of bodies) {
       const { lo: low, hi: high } = body;
       const from = lo.map((v, i) => Math.max(0, Math.floor((low[i]! - v) / fine))) as Three;
@@ -42,12 +45,21 @@ export class SoftLight {
   }
   // 1 in a solid, 0 in the air, and 2 out of the place.
   private at(x: number, y: number, z: number): number {
-    const { many, place: { lo }, solid } = this, { fine } = SoftLight;
+    const { many, place: { lo }, solid, fine } = this;
     const [i, j, k] = [Math.floor((x - lo[0]) / fine), Math.floor((y - lo[1]) / fine), Math.floor((z - lo[2]) / fine)];
     return i < 0 || j < 0 || k < 0 || i >= many[0] || j >= many[1] || k >= many[2] ? 2
       : solid[i + many[0] * (j + many[1] * k)]!;
   }
+  // By day, nearly nothing of it is lost on the way, and a part of it comes back.
+  private sunned([x, y, z]: V): number {
+    const [a, b, c] = this.place.lamp, { fine } = this;
+    for (let far = fine * 1.5; ; far += fine * 0.9) {
+      const met = this.at(x + a * far, y + b * far, z + c * far);
+      if (met) { return met === 1 ? 0 : 0.25; }
+    }
+  }
   private straight([x, y, z]: V): number {
+    if (this.place.day) { return this.sunned([x, y, z]); }
     const [a, b, c] = this.place.lamp, far = Math.hypot(a - x, b - y, c - z), many = Math.ceil(far / 0.12);
     for (let i = 1; i < many; i++) {
       const t = i / many;
@@ -56,12 +68,12 @@ export class SoftLight {
     return 1 / (0.35 + far * far);
   }
   private cell(x: number, y: number, z: number): number {
-    const { size: [w, h, d], place: { lo } } = this, { each } = SoftLight;
+    const { size: [w, h, d], place: { lo }, each } = this;
     const [i, j, k] = [Math.floor((x - lo[0]) / each), Math.floor((y - lo[1]) / each), Math.floor((z - lo[2]) / each)];
     return i < 0 || j < 0 || k < 0 || i >= w || j >= h || k >= d ? -1 : i + w * (j + h * k);
   }
   private middle(c: number): V {
-    const { size: [w, h], place: { lo } } = this, { each } = SoftLight;
+    const { size: [w, h], place: { lo }, each } = this;
     return [lo[0] + (c % w + 0.5) * each, lo[1] + (Math.floor(c / w) % h + 0.5) * each,
       lo[2] + (Math.floor(c / w / h) + 0.5) * each];
   }
@@ -79,12 +91,12 @@ export class SoftLight {
   }
   // The lamp's light where a line first meets a solid; less than nothing where it goes out of the place.
   private met([x, y, z]: V, [a, b, c]: V): number {
-    for (let s = 0, far = 0; s < 44; s++) {
-      far += s < 8 ? 0.14 : 0.24;
+    for (let s = 0, far = 0, by = this.each * 4; s < 44; s++) {
+      far += (s < 8 ? 0.14 : 0.24) * by;
       const at = this.at(x + a * far, y + b * far, z + c * far);
       if (at === 2) { return -1; }
       if (at) {
-        const back = far - 0.25, q = this.cell(x + a * back, y + b * back, z + c * back);
+        const back = far - this.each, q = this.cell(x + a * back, y + b * back, z + c * back);
         return q < 0 ? 0 : this.lit[q]!;
       }
     }

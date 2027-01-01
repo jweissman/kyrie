@@ -25,7 +25,7 @@ export class SolidScene {
     this.pictures = { open: [gl.TEXTURE_3D, this.box(light.subarray(0, whole), size, [gl.RGBA8, gl.RGBA])],
       back: [gl.TEXTURE_3D, this.box(light.subarray(whole), size, [gl.RG8, gl.RG])],
       grain: [gl.TEXTURE_3D, this.box(SolidGrain.made(), cube, [gl.R8, gl.RED], true)],
-      dark: [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
+      dark: place.day ? [gl.TEXTURE_2D, this.sunned(lamp)] : [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     this.back();
   }
@@ -68,14 +68,48 @@ export class SolidScene {
     }
     return made;
   }
+  // Every way that the sun goes, by where that is on a picture of what it sees.
+  get sun(): readonly number[] { return this.along ??= SolidScene.from(this.place); }
+  private along?: readonly number[];
+  private sunned(by: SolidProgram): WebGLTexture {
+    const { gl } = this.card, made = gl.createTexture(), wide = 2048, frame = gl.createFramebuffer();
+    gl.bindTexture(gl.TEXTURE_2D, made);
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, wide, wide);
+    this.asked(gl.TEXTURE_2D);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.drawBuffers([gl.NONE]);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, made, 0);
+    gl.viewport(0, 0, wide, wide);
+    gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
+    gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindVertexArray(this.faces);
+    by.use({ to: this.sun });
+    gl.drawElements(gl.TRIANGLES, this.place.solids.casting, gl.UNSIGNED_INT, 0);
+    gl.deleteFramebuffer(frame);
+    return made;
+  }
+  // As wide as the whole place is from there.
+  private static from({ lamp, lo, hi }: SolidPlace): number[] {
+    const back = Ways.unit(lamp), aside = Ways.unit(Ways.cross([0, 0, 1], back)), up = Ways.cross(back, aside);
+    const rows = [aside, up, [-back[0], -back[1], -back[2]] as V].map(way => {
+      const [least, most] = [0, 1, 2].reduce(([a, b], i) => {
+        const [p, q] = [lo[i]! * way[i]!, hi[i]! * way[i]!];
+        return [a + Math.min(p, q), b + Math.max(p, q)];
+      }, [0, 0] as [number, number]);
+      return { way: way.map(n => n * 2 / (most - least)), off: -(most + least) / (most - least) };
+    });
+    return [...[0, 1, 2].flatMap(i => [...rows.map(r => r.way[i]!), 0]), ...rows.map(r => r.off), 1];
+  }
+  private asked(kind: number): void {
+    const { gl } = this.card;
+    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
+      [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]] as const) {
+      gl.texParameteri(kind, k, v);
+    }
+  }
   private seen(by: SolidProgram): WebGLTexture {
     const { gl } = this.card, made = gl.createTexture(), { sees } = SolidScene, { lamp, solids } = this.place;
     gl.bindTexture(gl.TEXTURE_CUBE_MAP, made);
     gl.texStorage2D(gl.TEXTURE_CUBE_MAP, 1, gl.DEPTH_COMPONENT24, sees, sees);
-    for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR],
-      [gl.TEXTURE_COMPARE_MODE, gl.COMPARE_REF_TO_TEXTURE], [gl.TEXTURE_COMPARE_FUNC, gl.LEQUAL]] as const) {
-      gl.texParameteri(gl.TEXTURE_CUBE_MAP, k, v);
-    }
+    this.asked(gl.TEXTURE_CUBE_MAP);
     const frame = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.drawBuffers([gl.NONE]);
     gl.viewport(0, 0, sees, sees);

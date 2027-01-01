@@ -39,12 +39,18 @@ float corded(vec2 q) {
   vec2 p = q * vec2(11., 9.); p = vec2(p.x + p.y, p.x - p.y); vec2 d = abs(fract(p) - .5), f = fwidth(p);
   vec2 on = smoothstep(.5 - .045 - f, .5 - .045 + f * .3, d); return max(on.x, on.y);
 }`;
+// And of water that falls, which is in strings, each coming down by itself. q: about it, how high, and how far out; on a
+// sheet of it, across and down.
+const falls = `float falling(vec3 q) {
+  float a = q.x * 41., run = q.z > 0. ? q.y : -q.y, s = sin(a * 1.7) * 1.3 + sin(a * 2.9 + 1.) + sin(a * .61 + 2.);
+  return clamp(.52 + .2 * s + .3 * sin(run * 9. + when.x * 11. + 3. * sin(a * 2.3)), 0., 1.);
+}`;
 // Only how near they are, before anything is coloured, so that each point of the canvas is coloured once.
 export const solidNear = `#version 300 es
 precision highp float; precision highp int; in vec3 at, q; flat in int kind; flat in float keeps;
-uniform vec4 flip; out vec4 colour; ${opened}
+uniform vec4 flip, when; out vec4 colour; ${opened}${falls}
 void main() {
-  float s = stays() * (${Kinds.is('net')} ? corded(q.xy) : 1.);
+  float s = stays() * (${Kinds.is('net')} ? corded(q.xy) : ${Kinds.is('fall')} ? falling(q) : 1.);
   // Each point of the page is asked a little otherwise, or what is half open would be seen in rings.
   float by = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5;
   colour = vec4(s + by * .25 * step(.004, s) * step(s, .996));
@@ -56,22 +62,42 @@ float noise(vec3 p) { return texture(grain, p / 32.).r; }
 float seen(float px, float size) { return 1. - smoothstep(size * .25, size * .7, px); }`;
 // The light of a place. open: how open each box of air is to the sky, and from which side; back: what of the lamp's
 // light comes back to it. dark: what the lamp sees first, every way. lo, span: the box of the place. lamp: where, and
-// how bright.
-export const lights = `uniform highp sampler3D open, back; uniform highp samplerCubeShadow dark;
-uniform vec4 lo, span, lamp, when;
+// how bright; by day, which way the sun is. fallen: how much of it comes to a place, and from where (L).
+const spread = `float turn = 6.283 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));`;
+const lampLit = `uniform highp samplerCubeShadow dark;
 const vec3 lampInk = vec3(1., .5, .19), skyInk = vec3(.25, .33, .5), none = vec3(.0016, .0022, .004);
-const vec3 V = vec3(0., .7546, .6562);
 float shaded(vec3 p, vec3 n) {
   vec3 d = p + n * .035 - lamp.xyz; float far = length(d);
   vec3 w = d / far, a = normalize(cross(w, vec3(.31, .2, .93))), b = cross(w, a);
-  float s = 0., turn = 6.283 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));
+  float s = 0.; ${spread}
   for (int i = 0; i < 6; i++) {
     float t = turn + float(i) * 2.4, r = sqrt((float(i) + .5) / 6.) * (.012 + .016 * far);
     s += texture(dark, vec4(d + (a * cos(t) + b * sin(t)) * r, (far - .05) / 30.));
   }
   return s / 6.;
 }
+float fallen(vec3 p, vec3 n, out vec3 L) {
+  L = lamp.xyz - p; float off = length(L); L /= off;
+  return lamp.w / (.25 + off * off) * smoothstep(11., 2., off) * shaded(p, n);
+}`;
+// A low sun, and the whole sky.
+const sunLit = `uniform highp sampler2DShadow dark; uniform mat4 sun;
+const vec3 lampInk = vec3(1., .74, .46), skyInk = vec3(.52, .66, .95), none = vec3(.0016, .0022, .004);
+float shaded(vec3 p, vec3 n) {
+  vec3 at = (sun * vec4(p + n * .07, 1.)).xyz * .5 + .5; float s = 0.; ${spread}
+  for (int i = 0; i < 5; i++) {
+    float t = turn + float(i) * 2.4, r = sqrt((float(i) + .5) / 5.) * .0011;
+    s += texture(dark, vec3(at.xy + vec2(cos(t), sin(t)) * r, at.z - .0012));
+  }
+  return s / 5.;
+}
+float fallen(vec3 p, vec3 n, out vec3 L) {
+  L = lamp.xyz; return dot(n, L) > -.1 ? lamp.w * shaded(p, n) : 0.;
+}`;
+const inPlace = `uniform highp sampler3D open, back; uniform vec4 lo, span, lamp, when;
+const vec3 V = vec3(0., .7546, .6562);
 float faded(vec3 p) { return smoothstep(1.1, 4.2, p.x - lo.x) * smoothstep(-.8, -4., p.x - lo.x - span.x); }`;
+export const lights = inPlace + lampLit;
 
 // How far from flat each stuff is, at a place in its piece.
 const roughness = `float rough(vec3 p) {
@@ -80,7 +106,7 @@ const roughness = `float rough(vec3 p) {
       + .3 * noise(p * 2.2);
   }
   if (${Kinds.is('clay')}) { return .5 * noise(vec3(1., 1., 26.) * p) * seen(px, .04) + .6 * noise(p * 4.); }
-  if (${Kinds.is('iron', 'flame', 'gold', 'cloth', 'net', 'pool')}) { return 0.; }
+  if (${Kinds.is('iron', 'flame', 'gold', 'cloth', 'net', 'pool', 'fall', 'pane')}) { return 0.; }
   return noise(p * 2.7) * 1.2 + noise(p * 7.1 + 3.) * .55 * seen(px, .14) + noise(p * 19. + 7.) * .3 * seen(px, .05)
     - .35 * smoothstep(.72, .95, noise(p * 6.3 + 31.)) * seen(px, .12);
 }`;
@@ -142,6 +168,9 @@ void coloured(vec3 p) {
   else if (${Kinds.is('clay')}) { fired(); } else if (${Kinds.is('iron')}) { ink = vec3(.035) * (.7 + .6 * mid); gloss = .5; }
   else if (${Kinds.is('pool')}) { ink = vec3(.012, .03, .032); wet = 1.; }
   else if (${Kinds.is('cloth')}) { clothed(); }
+  else if (${Kinds.is('fall')}) { ink = vec3(.62, .72, .78); gloss = .9; }
+  else if (${Kinds.is('pane')}) { ink = vec3(.03, .035, .045) * (.7 + .6 * mid); gloss = .9; }
+  else if (${Kinds.is('slate')}) { ink = mix(vec3(.075, .09, .12), vec3(.12, .125, .14), own) * (.7 + .6 * mid); gloss = .3; }
   else if (${Kinds.is('gold')}) { ink = vec3(.5, .31, .08) * (.7 + .5 * mid); gloss = .8; }
   else if (${Kinds.is('scale')}) { ink = mix(vec3(.3, .34, .38), vec3(.1, .14, .17), smoothstep(.2, .9, N.z)); gloss = .7; }
   else if (${Kinds.is('sack')}) { ink = vec3(.34, .29, .2) * (.65 + .5 * mid + .2 * noise(at * 30.)); }
@@ -153,11 +182,11 @@ void coloured(vec3 p) {
 }`;
 // bent: the way a face is seen to go, for its roughness. In the picture that is made, what a point has last is how far
 // off it is for whoever stands there (HallPainter.deep): by its row, and for what is stood on, past them.
-export const solid = `#version 300 es
+class SolidInks { static by(light: string): string { return `#version 300 es
 precision highp float; precision highp int;
 in vec3 at, n, q; flat in int kind; flat in float own, shade; in float edge; out vec4 colour;
 uniform vec4 flip, eye;
-${grain}${lights}
+${grain}${inPlace}${light}
 uniform vec4 rows;
 float px, h, broad, mid, worn, wet = 0., gloss = .12, damp; vec3 N, ink;
 ${roughness}${stone}${others}
@@ -186,24 +215,26 @@ void main() {
   broad = noise(p * .9); mid = noise(p * 3.1 + 9.); worn = clamp(edge * (.5 + mid), 0., 1.);
   damp = noise(at * .55 + 4.) * .6 + noise(at * 1.7) * .4;
   coloured(p);
-  vec3 w = (at + N * .2 - lo.xyz) / span.xyz, L = lamp.xyz - at;
+  vec3 w = (at + N * .2 - lo.xyz) / span.xyz, L;
   vec4 o = texture(open, w); float k = texture(back, w).r;
   float air = max(0., o.a * .75 + 3. * dot(o.rgb - .502, bent)); air = mix(air, air * air, .25);
-  float off = length(L); L /= off;
-  float fall = lamp.w / (.25 + off * off) * smoothstep(11., 2., off) * shaded(at, N);
+  float fall = fallen(at, N, L);
   vec3 c = ink * (skyInk * air * .9 + lampInk * (fall * max(0., dot(bent, L) * .92 + .08) + k * k * lamp.w * 1.5));
   float sharp = mix(gloss * 60. + 6., 130., wet);
   float spec = pow(max(0., dot(mix(bent, N, min(1., wet * 1.1)), normalize(L + V))), sharp) * (sharp + 8.) / 25.;
   c += lampInk * spec * mix(gloss * .1, .28, wet) * fall + skyInk * air * wet * .07 * (1. - .5 * N.z);
   if (${Kinds.is('flame')}) { float core = clamp(dot(N, V), 0., 1.);
     c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
-  colour = vec4(mix(none, c, faded(at) * smoothstep(6.4, 4.4, at.z)
+  colour = vec4(mix(none, c, faded(at) * smoothstep(-.6, -2.6, at.z - lo.z - span.z)
     * smoothstep(-.1, -2.4, at.y - lo.y - span.y)), far());
-}`;
-// What the lamp sees, and how far off it is.
+}`; } }
+export const solid = SolidInks.by(lampLit), sunned = SolidInks.by(sunLit);
+// What the lamp sees, and how far off it is; and what the sun does.
 export const lampCorners = `#version 300 es
 precision highp float; layout(location=0) in vec3 place; uniform mat4 to; out vec3 at;
 void main() { at = place; gl_Position = to * vec4(place, 1); }`;
 export const lampSees = `#version 300 es
 precision highp float; in vec3 at; uniform vec4 lamp; out vec4 colour;
 void main() { gl_FragDepth = length(at - lamp.xyz) / 30.; colour = vec4(1); }`;
+export const sunSees = `#version 300 es
+precision highp float; out vec4 colour; void main() { colour = vec4(1); }`;

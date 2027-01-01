@@ -2,7 +2,7 @@ export type V = readonly [x: number, y: number, z: number];
 export type U = readonly [number, number];
 // What solids are of, by the number that the card knows each by: its place among them.
 export const stuffs = ['wet', 'paving', 'wall', 'wood', 'clay', 'iron', 'flame', 'dirt', 'pool', 'leaf',
-  'cloth', 'net', 'salt', 'gold', 'scale', 'sack'] as const;
+  'cloth', 'net', 'salt', 'gold', 'scale', 'sack', 'fall', 'pane', 'slate'] as const;
 export type SolidStuff = (typeof stuffs)[number];
 // What is to be known of a solid besides its faces: whether a place is in it.
 export interface Body { lo: V; hi: V; has(x: number, y: number, z: number): boolean }
@@ -22,6 +22,9 @@ export interface Turned { shade?: number; sides?: number; lean?: U; cast?: boole
 export interface Hung { many: U; at: (this: void, across: number, down: number) => V; out: V; stuff: SolidStuff;
   shade?: number }
 // A place made of solids: those; where its lamp is, and how bright; how high its water lies, and from which row it is
-// open; the row of the wall that damp comes up at (foot); and the box that all of it is in.
+// open; the row of the wall that damp comes up at (foot); and the box that all of it is in. day: whether it is lit by
+// the sun, and lamp is then the way to that; each: how large the boxes are that its light is kept for, in squares, where
+// it is large.
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
-  bodies: readonly Body[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V }
+  bodies: readonly Body[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
+  day?: true; each?: number }
