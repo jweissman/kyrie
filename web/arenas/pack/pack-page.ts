@@ -29,7 +29,8 @@ export class PackPage {
   }
   hears({ told, not }: PackSaid): void {
     const at = (document.activeElement as HTMLElement | null)?.closest<HTMLElement>('[data-nav]');
-    const { cell, thing, number } = at?.dataset ?? {};
+    const { cell, thing, number } = at?.dataset ?? {}, { held, press } = this, ghost = held ? this.ghost : undefined;
+    if (ghost) { this.ghost = undefined; }
     this.lets();
     this.told = told;
     this.root.replaceChildren(...PackDrawn.page(told));
@@ -37,7 +38,14 @@ export class PackPage {
     const keys = [thing && `[data-thing="${thing}"]`, cell && `[data-cell="${cell}"]`, number && `[data-number="${number}"]`];
     const back = keys.filter(k => !!k).map(k => this.root.querySelector<HTMLElement>(k as string)).find(el => !!el);
     back?.focus({ preventScroll: true });
+    // An answer to what was asked before takes nothing out of the hand.
+    if (held && this.thing(held)) { this.holds(held, ghost); } else { ghost?.remove(); }
+    this.press = press;
     if (not) { this.say([PackDrawn.line(not)]); }
+  }
+  private holds(id: string, ghost?: HTMLElement): void {
+    this.lifts(id);
+    this.ghost = ghost;
   }
   private thing(id?: string): PackThing | undefined { return id ? this.told?.things[id] : undefined; }
   private worn(id: string): boolean { return !this.told?.pack.includes(id); }
@@ -73,10 +81,11 @@ export class PackPage {
     if (id && e.button === 0 && e.pointerType !== 'touch') { this.press = { id, x: e.clientX, y: e.clientY }; }
   }
   private move(e: PointerEvent): void {
-    const { press } = this;
-    const gone = press && !this.ghost ? Math.hypot(e.clientX - press.x, e.clientY - press.y) : 0;
+    const { press } = this, drags = !!this.held && !!this.ghost;
+    const gone = press && !drags ? Math.hypot(e.clientX - press.x, e.clientY - press.y) : 0;
     if (press && gone > PackPage.far) { this.drags(press.id); }
-    if (!this.ghost) { return; }
+    // What was let go waits where it is for the engine's answer.
+    if (!this.held || !this.ghost) { return; }
     this.ghost.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
     this.aims(PackPage.on(document.elementFromPoint(e.clientX, e.clientY), '[data-cell]'));
   }
@@ -116,7 +125,7 @@ export class PackPage {
   }
   private up(e: PointerEvent): void {
     this.press = undefined;
-    if (this.ghost) { this.puts(document.elementFromPoint(e.clientX, e.clientY)); }
+    if (this.held && this.ghost) { this.puts(document.elementFromPoint(e.clientX, e.clientY)); }
   }
   // Let go somewhere: the engine is asked, where that is a place for it.
   private puts(on: Element | null): void {
