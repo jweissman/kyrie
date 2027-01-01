@@ -153,7 +153,8 @@ export class HallScene {
     const stones = this.stones.things(play.stones).map(t => lit ? { ...t, glows: true as const } : t);
     const things = [...this.rats(page, made), ...this.sparks(page), ...who, ...lights?.eyes ?? [],
       ...this.glows.things(play.bolts, still, lit), ...this.foes(page), ...stones,
-      ...play.found.things(), ...play.warded ? [this.glows.ward(at)] : [],
+      ...play.found.things(), ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
+      ...play.warded ? [this.glows.ward(at)] : [],
       ...this.fires.things(play.spells, at), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }

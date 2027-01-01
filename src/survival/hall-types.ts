@@ -56,7 +56,8 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // throws, breaks: a sling, and its stone. raises, smites: a club is up, and has come down. signs: the
 // signature let go. passes: a bolt has come to somebody, and goes on. ends: by a blow or a wound, and whose. rules:
 // what the rules say of it, as in any fight of the game. from: of whom a bolt has gone on, or leapt. learns: a spell.
-// lies, finds: a thing of the catalogue (of) is left, and is picked up. crouches: a rat is about to spring.
+// lies, finds: a thing of the catalogue (of) is left, and what it is worth in gold; and is picked up. crouches: a rat
+// is about to spring.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -81,7 +82,7 @@ export type Happening =
   | { kind: 'comes'; spark: number; to?: string }
   | { kind: 'level'; level: number; spells: readonly SpellId[] }
   | { kind: 'learns'; spell: SpellId }
-  | { kind: 'lies'; thing: number; of: string; at: Place }
+  | { kind: 'lies'; thing: number; of: string; name: string; value: number; at: Place }
   | { kind: 'finds'; thing: number; of: string; name: string; use: Use }
   | { kind: 'ends'; by: 'wound' | 'blow'; who?: string }
   | { kind: 'rules'; event: CombatEvent };

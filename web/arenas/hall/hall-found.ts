@@ -7,11 +7,13 @@ import type { Box } from '../arena-types';
 type Draws = (on: CanvasRenderingContext2D) => void;
 // What one is coloured with, of the two kinds that there are more than one of.
 interface Inks { of: string; edge: string; more?: string }
-// A thing of the catalogue that lies on the floor: where, which, and how many milliseconds it has lain there.
-interface Lies { at: Point; of: string; since: number }
+// A thing of the catalogue that lies on the floor: where, which, how far its light goes, in squares, and how many
+// milliseconds it has lain there.
+interface Lies { at: Point; of: string; far: number; since: number }
 
 // The things that the fallen leave, as the page shows them (OR-14318): each by a picture of what it is, large enough to
-// be known from across the floor, in a small light of its own. A thing that has no picture here lies there as a sack.
+// be known from across the floor, in a light of its own that is seen from across the hall. A thing that has no picture
+// here lies there as a sack.
 export class HallFound {
   readonly all = new Map<number, Lies>();
   // The pictures are made once, side by side: so many points to each, and to a square; and below each its shadow.
@@ -21,9 +23,11 @@ export class HallFound {
   private sheet?: HTMLCanvasElement;
   clear(): void { this.all.clear(); }
   told(r: Happening): void {
-    if (r.kind === 'lies') { this.all.set(r.thing, { at: r.at, of: r.of, since: 0 }); }
+    if (r.kind === 'lies') { this.all.set(r.thing, { at: r.at, of: r.of, far: HallFound.far(r.value), since: 0 }); }
     if (r.kind === 'finds') { this.all.delete(r.thing); }
   }
+  // The more it is worth the further it is seen from: a potion lights three squares, and boots six.
+  static far(value: number): number { return 2 + 1.3 * Math.log10(Math.max(1, value)); }
   on(ms: number): void { for (const one of this.all.values()) { one.since += ms; } }
   things(): Thing[] {
     const { one, unit } = HallFound.is, sheet = this.sheet ??= HallFound.drawn();
@@ -33,10 +37,11 @@ export class HallFound {
         unit: unit / Math.min(1, 0.3 + since / HallFound.grows), at, up: 0.06, wide: 0.4, glows: true };
     });
   }
+  get places(): Point[] { return Array.from(this.all.values(), ({ at }) => [at[0], at[1] - 0.05]); }
   // What each throws on the floor about it, for a painter that has lights.
   marks(): Effect[] {
-    return Array.from(this.all, ([id, { at }]): Effect => ({ key: `found/${id}`, at, substance: 'radiance', shape: 'none',
-      size: 1, reach: 2.4, bright: 0.5 }));
+    return Array.from(this.all, ([id, { at, far }]): Effect => ({ key: `found/${id}`, at, substance: 'gold', shape: 'none',
+      size: 1, reach: far, bright: 1.5 }));
   }
   private static place(of: string): number { return Math.max(0, Object.keys(this.pictures).indexOf(of)); }
   private static drawn(): HTMLCanvasElement {
