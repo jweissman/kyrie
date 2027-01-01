@@ -12,14 +12,13 @@ export class Quads {
   constructor(private readonly card: GlCard) {}
   get none(): boolean { return !this.long; }
   // to: the box on the canvas; from: its picture's, at the same corners; told: the sixteen numbers that are the same
-  // for all of it.
-  add([l, t, r, b]: Box, [u, v, u2, v2]: Box, told: readonly number[]): void {
+  // for all of it. There being hundreds of them, nothing is made here.
+  add(to: Box, from: Box, told: readonly number[]): void {
     this.room();
-    const { width, height } = this.card.canvas, [x, x2] = [l / width * 2 - 1, r / width * 2 - 1];
-    const [y, y2] = [1 - t / height * 2, 1 - b / height * 2];
-    const { all } = this;
-    for (const [a, b] of GlCard.six) {
-      const at = this.long;
+    const { all, card: { canvas: { width, height } } } = this, x = to[0] / width * 2 - 1, x2 = to[2] / width * 2 - 1;
+    const y = 1 - to[1] / height * 2, y2 = 1 - to[3] / height * 2, u = from[0], v = from[1], u2 = from[2], v2 = from[3];
+    for (const corner of GlCard.six) {
+      const at = this.long, a = corner[0], b = corner[1];
       all[at] = a ? x2 : x; all[at + 1] = b ? y2 : y; all[at + 2] = a ? u2 : u; all[at + 3] = b ? v2 : v;
       for (let i = 0; i < 16; i++) { all[at + 4 + i] = told[i]!; }
       this.long += Quads.corner;

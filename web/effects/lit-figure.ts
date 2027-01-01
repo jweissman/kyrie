@@ -22,11 +22,17 @@ export class LitFigure {
   private readonly light: FireLight;
   constructor(private readonly blocks: Blocks) { this.light = new FireLight(blocks); }
   // How far they are in the shade of something between them and the sun, from 0 to 1, by a few points about their feet.
-  shaded([x, y]: Point): number {
-    const spots: Point[] = [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.18], [0, -0.18]], { sun: [sx, sy] } = LitFigure;
+  // Asked for their shadow and again for themselves, of the same place.
+  shaded(at: Point): number {
+    const known = this.shades.get(at);
+    if (known !== undefined) { return known; }
+    const { sun: [sx, sy], spots } = LitFigure, [x, y] = at;
     const dark = spots.filter(([a, b]) => !this.blocks.clear([x + a, y + b], [x + a - sx * 1.6, y + b - sy * 1.6]));
+    this.shades.set(at, dark.length / spots.length);
     return dark.length / spots.length;
   }
+  private readonly shades = new WeakMap<Point, number>();
+  private static readonly spots: readonly Point[] = [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.18], [0, -0.18]];
   // The sun's, and those of the nearest three fires: more than that are none.
   shadows(there: There, fires: readonly Effect[]): Shadow[] {
     const { sun: [sx, sy], dark, fall } = LitFigure, long = Math.hypot(sx, sy), light = 1 - this.shaded(there.at);

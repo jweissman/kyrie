@@ -20,16 +20,29 @@ void main() {
   at = vec2(p.x, place.z * onto.y + onto.w) * 0.5 + 0.5; gl_Position = vec4(p, place.w, 1.0);
 }`;
 
-// A picture of the page's own. form: how much of it there is; whether it is to be lit here; and how much of the fires'
-// light it has. stood: where that is read.
-export const picture = `${lit} uniform sampler2D shown; uniform vec4 sky;
+// What lies on the floor, told once in squares of it: place, a point of it and how far off it is.
+export const lying = `attribute vec4 place; varying vec2 at; varying vec4 form, turned, self, stood; uniform vec4 onto;
 void main() {
-  vec4 c = texture2D(shown, at);
-  c.rgb *= mix(vec3(1.0), sky.rgb * (1.0 + form.z * lying(stood.xy)), form.y);
-  gl_FragColor = c * form.x;
+  at = place.xy; form = turned = self = stood = vec4(0.0);
+  gl_Position = vec4(place.xy * onto.xy + onto.zw, place.w, 1.0);
 }`;
 
-// So many things, each of its own picture, in one go. turned: which of the pictures is its own; the rest as above.
+// A picture of the page's own. form: how much of it there is; whether it is to be lit here; and how much of the fires'
+// light it has. stood: where that is read; or in every point's own place (z), by how much of the view one is.
+const shown = `void main() {
+  vec4 c = own();
+  if (form.y > 0.0) {
+    vec2 read = stood.z > 0.5 ? gl_FragCoord.xy * stood.xy : stood.xy;
+    c.rgb *= sky.rgb * (1.0 + form.z * lying(read));
+  }
+  gl_FragColor = c * form.x;
+}`;
+export const picture = `${lit} uniform sampler2D shown; uniform vec4 sky;
+vec4 own() { return texture2D(shown, at); }
+${shown}`;
+
+// So many of them in one go, each of its own picture. turned: which that is. For things, which are small: over all of
+// the view, to ask which costs a card eight times what the tiles do.
 export const most = 12;
 export const pictures = `${lit} uniform sampler2D ${Array.from({ length: most }, (_, i) => `s${i}`).join(', ')};
 uniform vec4 sky;
@@ -37,11 +50,7 @@ vec4 own() {
 ${Array.from({ length: most }, (_, i) => `  if (turned.x < ${i}.5) { return texture2D(s${i}, at); }`).join('\n')}
   return vec4(0.0);
 }
-void main() {
-  vec4 c = own();
-  c.rgb *= mix(vec3(1.0), sky.rgb * (1.0 + form.z * lying(stood.xy)), form.y);
-  gl_FragColor = c * form.x;
-}`;
+${shown}`;
 
 // Somebody. form: how much darker they are; how far down their picture the water comes, and how much of them is seen
 // under it. turned, self: a fire, which way it is, how strong, and nothing. stood: where on them this is, from their

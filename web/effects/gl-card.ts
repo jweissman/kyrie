@@ -3,7 +3,10 @@ import type { Box, Rgb } from './effect-types';
 // Corners told once and kept by the card, to be drawn as often as is wanted.
 export interface Kept { buffer: WebGLBuffer; long: number }
 // known: that it has been asked whether it was made, which the page stands still for until it is.
-interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; known: boolean }
+// told: what each of its values was last, and the number each picture of it goes by, which it keeps.
+interface Program { made: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; known: boolean;
+  told: Map<string, Values | number> }
+type Values = readonly number[] | Float32Array;
 // A picture that is drawn on and then read from: the light of the floor, or mist, at a part of the canvas's size.
 export interface Target { picture: WebGLTexture; frame: WebGLFramebuffer; wide: number; tall: number }
 type Shown = HTMLCanvasElement | ImageBitmap;
@@ -31,16 +34,22 @@ export class GlCard {
   held(): void { if (this.gl.isContextLost()) { throw new Error('The WebGL context is lost.'); } }
   static part(c: Rgb): number[] { return [...c.map(n => n / 255), 0]; }
   // Takes up a program, and hands it its values, four numbers to each or to each of a row; and its pictures.
-  // corners: how its corners are placed, where not as the card's others are.
-  use(source: string, values: Readonly<Record<string, readonly number[]>>,
+  // corners: how its corners are placed, where not as the card's others are. Values in the same array as the last time
+  // are the same values, and are not told again.
+  use(source: string, values: Readonly<Record<string, Values>>,
     pictures: Readonly<Record<string, WebGLTexture>> = {}, corners = this.corners): void {
     const { gl } = this, program = this.program(source, corners);
     gl.useProgram(program.made);
-    for (const [name, all] of Object.entries(values)) { gl.uniform4fv(this.at(program, name), all); }
-    for (const [i, [name, picture]] of Object.entries(pictures).entries()) {
+    for (const name in values) {
+      const all = values[name]!;
+      if (program.told.get(name) !== all) { gl.uniform4fv(this.at(program, name), all); program.told.set(name, all); }
+    }
+    let i = 0;
+    for (const name in pictures) {
       gl.activeTexture(gl.TEXTURE0 + i);
-      gl.bindTexture(gl.TEXTURE_2D, picture);
-      gl.uniform1i(this.at(program, name), i);
+      gl.bindTexture(gl.TEXTURE_2D, pictures[name]!);
+      if (program.told.get(name) !== i) { gl.uniform1i(this.at(program, name), i); program.told.set(name, i); }
+      i++;
     }
     gl.activeTexture(gl.TEXTURE0);
   }
@@ -146,7 +155,8 @@ export class GlCard {
   private begun(source: string, corners: string): Program {
     const by = this.programs.get(corners) ?? new Map<string, Program>(), has = by.get(source);
     if (has) { return has; }
-    const program = { made: this.compiled(source, corners), at: new Map<string, null>(), known: false };
+    const program = { made: this.compiled(source, corners), at: new Map<string, null>(), known: false,
+      told: new Map<string, number>() };
     by.set(source, program);
     this.programs.set(corners, by);
     return program;

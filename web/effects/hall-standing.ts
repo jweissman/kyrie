@@ -4,7 +4,7 @@ import type { EffectPainter } from './effect-painter';
 import type { Cell } from './effect-plan';
 import type { Point } from './effect-types';
 import type { Placed } from './figure-sheet';
-import type { GlCard } from './gl-card';
+import { GlCard, type Kept } from './gl-card';
 import type { HallMarks } from './hall-marks';
 import { picture } from './hall-shader';
 import type { Hall, HallThings } from './hall-things';
@@ -56,22 +56,32 @@ export class HallStanding {
       { deep, sunk: pools.pools.sunk.bind(pools.pools) });
     gl.depthFunc(gl.LEQUAL);
   }
-  private misted({ view: { wide, tall }, sky, field }: Hall, shown: WebGLTexture): void {
-    const { card } = this, told = [1, 1, 0.5, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+  // The whole of the view, as far off as the mist.
+  private whole?: Kept;
+  private misted({ sky, field }: Hall, shown: WebGLTexture): void {
+    const { card } = this;
+    this.whole ??= card.keep(GlCard.six.flatMap(([a, b]) => [a * 2 - 1, b * 2 - 1, a, b, 1, 1, 0.5,
+      ...Array<number>(9).fill(0), a, b, 0, HallStanding.deeps.marks]));
     card.use(picture, { sky }, { shown, field });
-    card.draw(card.box([0, 0, wide, tall], (a, b) => [a, 1 - b, ...told, a, 1 - b, 0, HallStanding.deeps.marks]));
+    card.again(this.whole);
   }
   // Whatever is just behind a flame, before it; then the flames, all at once; and then the rest, the nearest last.
   private stood(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With): void {
-    const fires = by.flames.map(c => c.of.at), { behind } = HallStanding;
-    const [far, near] = [true, false].map(is => ({ loose: loose.filter(t => behind(fires, t.at) === is),
-      people: people.filter(p => behind(fires, p.one.at) === is) }));
-    this.mingled(hall, far!, by);
+    const far = { loose: [] as Thing[], people: [] as Placed[] };
+    const near = { loose: [] as Thing[], people: [] as Placed[] };
+    for (const t of loose) { (HallStanding.behind(by.flames, t.at) ? far : near).loose.push(t); }
+    for (const p of people) { (HallStanding.behind(by.flames, p.one.at) ? far : near).people.push(p); }
+    this.mingled(hall, far, by);
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    this.mingled(hall, near!, by);
+    this.mingled(hall, near, by);
   }
-  private static behind(this: void, fires: readonly Point[], [x, y]: Point): boolean {
-    return fires.some(([fx, fy]) => Math.abs(x - fx) < 3 && y < fy && y > fy - 6);
+  // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.
+  private static behind(flames: readonly Cell[], at: Point): boolean {
+    for (const { of: { at: fire } } of flames) {
+      const under = fire[1] - at[1];
+      if (under > 0 && under < 6 && Math.abs(at[0] - fire[0]) < 3) { return true; }
+    }
+    return false;
   }
   private mingled(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] },
     { things, pools }: With): void {

@@ -69,9 +69,13 @@ export class Blocks {
   }
   // Whether nothing stands between two points.
   clear(a: Point, b: Point): boolean {
-    return this.all.every(({ foot, box: [l, t, r, d] }) => Math.max(a[0], b[0]) < l || Math.min(a[0], b[0]) > r
-      || Math.max(a[1], b[1]) < t || Math.min(a[1], b[1]) > d
-      || foot.every((p, i) => !Blocks.cross([a, b], [p, foot[(i + 1) % foot.length]!])));
+    const [left, right] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
+    const [top, under] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
+    for (const { foot, box } of this.all) {
+      if (right < box[0] || left > box[2] || under < box[1] || top > box[3]) { continue; }
+      if (foot.some((p, i) => Blocks.cross([a, b], [p, foot[(i + 1) % foot.length]!]))) { return false; }
+    }
+    return true;
   }
   private static cross([a, b]: readonly [Point, Point], [c, d]: readonly [Point, Point]): boolean {
     return Blocks.side(a, b, c) * Blocks.side(a, b, d) < 0 && Blocks.side(c, d, a) * Blocks.side(c, d, b) < 0;
