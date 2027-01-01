@@ -21,6 +21,9 @@ describe('the town answering its dungeon', () => {
       const kinds = purpose.ore ? [purpose.ore.kind] : Object.values(purpose.valuables ?? {}).flat().map(v => v.id);
       expect(kinds.length).toBeGreaterThan(0);
       for (const k of kinds) { expect(shown).toContain(`itemKind(?o, ${k})`); }
+      // Of several things it may be, it says that it is what was sold: a token just sold, called "what you brought up",
+      // had been read as the stone still to be brought (OR-14262).
+      if (!purpose.ore) { expect(shown).toContain('ou sold'); }
       const from = lines.findIndex(l => l.includes('Topic x_below_told with k')), below = lines.slice(from, from + 4).join('\n');
       expect(below).toContain(`been(actor, ${layout.levels[1]!.rooms[0]!.id})`);
       expect(below).toContain('at(actor, inn) once {');

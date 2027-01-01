@@ -3,6 +3,7 @@ import { Tiny } from '../support/tiny';
 import { ToldWalk } from '../support/told-walk';
 import { DeepRooms } from '../../src/world/deep/deep-rooms';
 import type { DeepPurpose } from '../../src/world/deep/deep-purposes';
+import { FourWords } from '../../src/frame/four-words';
 import { RowDepth } from '../../src/frame/row-depth';
 import barrow from '../../data/generation/deep/barrow.json';
 import deep from '../../data/generation/deep/deep.json';
@@ -59,6 +60,11 @@ describe('a device a site sets in a room', () => {
     expect(rows.map(a => [RowDepth.intent(a.label), !!a.risk])).toEqual([['Draw the fuse', true],
       ['Pelt the blasting charge from afar', false]]);
     expect(t.glance.offer!.primary.map(o => o.command)).not.toContain('t__hall_device_draw');
+  });
+  it('is called by the act its row does, and never a look at it, where the menu holds no row for it (OR-14263)', async () => {
+    const { t } = await start(charge), menu = { choices: [], scene: { subjects: [], near: [], far: [], you: [] } };
+    expect(FourWords.titles({ glance: t.glance, screen: t.screen, menu: menu as never }).get('t__hall_device#look'))
+      .toBe('Pelt the blasting charge from afar');
   });
   it('or is set off from outside, to no harm', async () => {
     const { t, walk } = await start(charge), was = hp(t);

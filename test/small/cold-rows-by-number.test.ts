@@ -30,3 +30,14 @@ it('takes a row by its number, and an aim by its own, and says where there is no
     .toEqual([{ act: 'attack(beetle)' }, { act: 'wait' }, { follow: 'lamp' }]);
   expect(show('pick', '9')).toEqual(['No row 9: the page has 1 to 2, and 3 to 5 under more, and aims a1 to a1.']);
 });
+// News that only stays where it was is no news told again: three judges had read one find of coins as three (OR-14264).
+it('marks what stood on the page before the move apart from what is new, after a move as in the whole log', () => {
+  const log = join(mkdtempSync(join(tmpdir(), 'cold-')), 'out.jsonl');
+  const said = (n: number, ...lines: string[]) =>
+    JSON.stringify({ turn: n, scene: { lines }, offer: { primary: [], rest: [] } });
+  writeFileSync(log, `${said(1, 'You take eight coin.')}\n${said(2, 'You take eight coin.', 'The door will not lift.')}\n`);
+  const lines = (...args: string[]) => Bun.spawnSync(['python3', 'scripts/cold-play/show.py', log, ...args]).stdout.toString()
+    .split('\n').map(l => l.trim()).filter(l => /^[>=] /.test(l));
+  expect(lines()).toEqual(['> You take eight coin.', '= You take eight coin.', '> The door will not lift.']);
+  expect(lines('after', '1')).toEqual(['= You take eight coin.', '> The door will not lift.']);
+});

@@ -12,7 +12,7 @@ n=$(wc -l < "$dir/out.jsonl")
 echo "$move" >> "$dir/lines.txt"
 for _ in $(seq 1 900); do
   m=$(wc -l < "$dir/out.jsonl")
-  if [ "$m" -gt "$n" ]; then sleep 0.1; tail -n +$((n + 1)) "$dir/out.jsonl" | python3 "$dir/show.py" $2; exit 0; fi
+  if [ "$m" -gt "$n" ]; then sleep 0.1; python3 "$dir/show.py" "$dir/out.jsonl" after "$n" $2; exit 0; fi
   sleep 0.2
 done
 echo TIMEOUT

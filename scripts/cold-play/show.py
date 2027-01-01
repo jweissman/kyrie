@@ -3,6 +3,7 @@ import sys,json
 #   show.py <out.jsonl>               every turn so far (a path, since a sandbox may refuse a redirect); stdin without one
 #   show.py <out.jsonl> more          the last turn's folded rows, by number
 #   show.py <out.jsonl> pick <n|aN>   the move that takes row n, or follows aim N, as the runner reads it (send.sh)
+#   show.py <out.jsonl> after <n>     the turns after the first n, as send.sh prints what came of a move
 #   show.py … full                    the folded rows with every turn, and each row's id
 args=sys.argv[1:]
 path=next((a for a in args if a.endswith(".jsonl")),None)
@@ -25,6 +26,9 @@ def folded(d):
     if packing(a) and not full: hid+=1
     else: print("  %3d  %s%s"%(n,words(a),"   ["+a["id"]+"]" if full else ""))
   if hid: print("  (and %d rows that put one thing in one pack)"%hid)
+# What the page said before and still says (the log alone is read from the top: news that only stayed where it was had been
+# read as told again, three times of one find of coins: OR-14264). Nothing is left out.
+stood=set()
 def turn(d):
   print("== turn",d.get("turn"),d.get("moment"),"| at",d.get("at"),"|",d.get("you"),*(["| purse",d["purse"]] if d.get("purse") is not None else []))
   if d.get("did"): print("  (you pressed: %s)"%d["did"])
@@ -33,7 +37,8 @@ def turn(d):
   for a in rows(d)[0]:
     at=next((i for i in reversed(range(len(lines))) if a["label"] and lines[i].startswith(a["label"])),None)
     if at is not None: beside[a["id"]]=lines.pop(at)[len(a["label"]):].strip(" ·")
-  for x in lines: print("  >",x)
+  for x in lines: print("  =" if x in stood else "  >",x)
+  stood.clear(); stood.update(lines)
   for k in d:
     # The runner's instruments (what an act changed, what still holds) are the measures', never the player's (CL-61).
     if k not in ("turn","moment","scene","offer","purse","you","aim","aims","at","changed","kept","did"): print("  ["+k+"]",json.dumps(d[k],ensure_ascii=False)[:1500])
@@ -56,4 +61,7 @@ def pick(d,what):
 if "pick" in args: print(pick(last(list(read())),args[args.index("pick")+1]))
 elif "more" in args: folded(last(list(read())))
 else:
-  for d in read(): turn(d)
+  after=int(args[args.index("after")+1]) if "after" in args else 0
+  for n,d in enumerate(read(),1):
+    if n>after: turn(d)
+    else: stood.clear(); stood.update(d.get("scene",{}).get("lines",[]))

@@ -518,6 +518,13 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   them stops the bleeding.
 - **A trader who refuses says so**, and how to be served (OR-14240); and whoever lies dying under the church can be sat down by at once (OR-14241).
   A search that somebody breaks off says that it was (OR-14243).
+- **The king's library**: by the hall's north-east door, a low gallery to a warm room of bays with a fire, a round room, the stacks,
+  and the old library below them, whose own door comes out in the hall. Whoever clicks a far place is led round what is too heavy to shove.
+- **Burning Hands is a fan** (OR-14261), bright at the hands and as wide as what it burns; the ball lights the floor, and a rat in a web is
+  wound in threads.
+- **A walk no longer ends in a stop** (OR-14214): half a second here after X, now under a tenth, with up to four figures in view.
+- **A way to a fight beyond the company tells of it** (OR-14238): feet, claws, wings or mail behind the door, and tracks by a light.
+- **A row is called by the act that it does** (OR-14263): "Look at a blasting charge" had set it off.
 
 ## Next to land
 
