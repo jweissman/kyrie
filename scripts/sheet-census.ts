@@ -76,7 +76,9 @@ export class SheetCensus {
       out[`auto:${s}`] = `${(c.traits ?? []).some(t => Traits.of(t)?.automaticChecks?.includes(s))}`;
     }
     // (What the readings above are made of is read through them: a perk's toHit as the blow it lands.)
-    const covered = new Set(['initiative', 'attributes', 'saves', 'saveVersusAll', 'toHit', 'ac', 'hide', 'force']);
+    // Nor their pace on foot: nothing the sheet is for goes by it yet, and it is not promised there (OR-14305).
+    const covered = new Set(['initiative', 'attributes', 'saves', 'saveVersusAll', 'toHit', 'ac', 'hide', 'force',
+      'pace']);
     for (const [k, v] of Object.entries(m)) { if (!covered.has(k)) { out[`mod:${k}`] = JSON.stringify(v); } }
     return out;
   }

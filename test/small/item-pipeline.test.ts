@@ -32,7 +32,9 @@ describe('the things of the catalog, defined to integrated', () => {
       expect(of(id)).toContain('useful');
     }
     expect(readings.find(r => r.id === 'box')!.tiers).toEqual([]);
-    expect(readings.filter(r => !r.named.length && !r.tiers.length).map(r => r.id)).toEqual([]);
+    // Everything has its place but the two that are worn in the hall alone as yet, neither sold nor found (OR-14301).
+    expect(readings.filter(r => !r.named.length && !r.tiers.length).map(r => r.id))
+      .toEqual(['greater_boots_of_speed', 'cloak_of_swiftness']);
   });
   it("reads the owner's examples as they stand", () => {
     // Sold and named, and nothing in the rules does anything with them.

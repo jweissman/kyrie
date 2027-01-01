@@ -1066,6 +1066,7 @@
     "test/small/own-hex-engine.test.ts": 96,
     "test/small/own-hex.test.ts": 67,
     "test/small/owned-names.test.ts": 62,
+    "test/small/pace.test.ts": 5,
     "test/small/pack-alight.test.ts": 222,
     "test/small/pack-scripts.test.ts": 20,
     "test/small/page-acts.test.ts": 5,
