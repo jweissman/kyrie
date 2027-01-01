@@ -62,13 +62,24 @@ export class NearLane {
     try {
       const shares = TestFor.shares(chosen.map(({ spec, ms }) => ({ spec, ms, near: 0 })), this.processes);
       const failed = (await Promise.all(shares.map((specs, i) => this.failed(specs, join(dir, `${i}.xml`))))).flat();
-      const alone = await Promise.all([...new Set(failed)].map((spec, i) => this.failed([spec], join(dir, `alone-${i}.xml`))));
-      const red = alone.flat(), before = red.length ? await this.before(red, since, dir) : [];
+      const red = await this.alone([...new Set(failed)], join(dir, 'alone'));
+      const before = red.length ? await this.before(red, since, dir) : [];
       const mine = red.filter(s => !before.includes(s)), said = [['only beside others', failed.filter(s => !red.includes(s))],
         ['before this too', before], ['by this', mine]] as const;
       for (const [how, specs] of said) { if (specs.length) { this.say(`Failed ${how}: ${specs.join(', ')}.`); } }
       return mine.length ? 1 : 0;
     } finally { rmSync(dir, { recursive: true, force: true }); }
+  }
+  // Each in a process of its own, and no more of those at once than there are shares: sixteen begun together took 41 s
+  // over a test of two, which was then counted as failed by its time alone (batch 84, 1 January).
+  private static async alone(specs: readonly string[], report: string, cwd?: string): Promise<string[]> {
+    const red: string[] = [], left = specs.map((spec, i) => ({ spec, as: `${report}-${i}.xml` }));
+    await Promise.all(Array.from({ length: this.processes }, async () => {
+      for (let next = left.shift(); next; next = left.shift()) {
+        red.push(...await this.failed([next.spec], next.as, cwd));
+      }
+    }));
+    return red;
   }
   // Those of these that fail at the commit it came upon: a tree of that commit by itself, and its own packages.
   private static async before(specs: readonly string[], since: string, dir: string): Promise<string[]> {
@@ -76,8 +87,7 @@ export class NearLane {
     try {
       if (!this.done('.', 'git', 'worktree', 'add', '--quiet', '--detach', tree, there)
         || !this.done(tree, 'bun', 'install', '--frozen-lockfile')) { return []; }
-      const were = specs.filter(s => existsSync(join(tree, s)));
-      return (await Promise.all(were.map((s, i) => this.failed([s], join(dir, `before-${i}.xml`), tree)))).flat();
+      return await this.alone(specs.filter(s => existsSync(join(tree, s))), join(dir, 'before'), tree);
     } finally { this.done('.', 'git', 'worktree', 'remove', '--force', tree); }
   }
   private static done(cwd: string, ...command: string[]): boolean { return Bun.spawnSync(command, { cwd }).success; }
