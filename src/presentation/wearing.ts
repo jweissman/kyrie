@@ -1,6 +1,6 @@
 import { Delta } from 'kyr-lang';
 import { CatalogContext } from '../item-catalog';
-import { Services } from '../record/services';
+import { Services } from '../record';
 import type { Choice } from './choice-list';
 import type { GlancePage } from './glance-page';
 import { LedUnchosen } from './led-unchosen';
