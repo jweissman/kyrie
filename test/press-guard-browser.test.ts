@@ -125,15 +125,17 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('a press is taken once, on its own s
     await page.goto(`file://${join(site, 'mono.html')}?world=kite&render=spectrum`);
     await MonoBrowser.scripted(page, 'kite');
     const light = () => page.locator('.zx-row.lit').getAttribute('data-n');
-    const rows = () => page.locator('.zx-row').allInnerTexts();
     // Someone spoken to, asked and left, and the place again: a row then stands under the hand.
     let under: string | null = null;
     for (let n = 0; n < 6 && !Number(under); n++) {
       await Sent.over(page, 'li:last-child > .zx-row'); await page.waitForTimeout(100);
-      const box = (await page.locator('li:last-child > .zx-row').boundingBox())!, before = await rows();
+      const box = (await page.locator('li:last-child > .zx-row').boundingBox())!;
+      expect(await page.evaluate(() => document.documentElement.dataset.still)).toBeUndefined();
       const at = [box.x + box.width / 2, box.y + box.height / 2] as const;
       await page.keyboard.press('1');
-      while ((await rows()).join() === before.join()) { await page.waitForTimeout(100); }
+      // Answered: by the page's own word that the screen changed (PressGuard.rest), never by its rows, which someone
+      // asked to go on may leave as they were: three rows had been waited on for five minutes (OR-14171).
+      await page.waitForFunction(() => document.documentElement.dataset.still !== undefined, null, { timeout: 30000 });
       await Sent.idle(page); await page.waitForTimeout(200);
       under = await page.evaluate(([x, y]) => document.elementFromPoint(x, y)?.closest('.zx-row')
         ?.getAttribute('data-n') ?? null, at);
