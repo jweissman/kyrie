@@ -1,6 +1,7 @@
-import type { Point, Side, Structure, StructureFixture, StructureMark, StructureMass, StructureRoom, StructureSpan,
-  StructureThing, StructureWay } from 'kyr-cartographer';
+import type { Point, Side, Structure, StructureFinish, StructureFixture, StructureMark, StructureMass, StructureRoom,
+  StructureSpan, StructureThing, StructureWay } from 'kyr-cartographer';
 import { Squares, type Rect } from './squares';
+import { WardEdges } from './ward-edges';
 
 type Look = Partial<Omit<StructureMass, 'id' | 'outline' | 'from' | 'to'>>;
 interface Level { name: string; id: string; floored: Rect[]; open: Rect[] }
@@ -21,7 +22,11 @@ export class Ward {
   private readonly stairs: { id: string; upper: number; at: Rect; down: Side }[] = [];
   private readonly ends: { floor: number; at: Rect }[] = [];
   private readonly things: { kind: StructureThing; floor: number; at: Rect; facing: Side }[] = [];
-  constructor(private readonly size: Point) {}
+  // laid: what its floors are laid in, each by its number, of a ward whose low walls stand only where there is a drop
+  // (WardEdges); one of them that is not told is of its own stone's flags. With none, every floor is of setts, and has
+  // a low wall about all of it.
+  constructor(private readonly size: Point,
+    private readonly laid?: Readonly<Record<number, StructureFinish | undefined>>) {}
   // A floor: what it is called, where it is gone on, and where it is open to what is under it.
   level(floor: number, [id, name]: readonly [string, string], floored: readonly Rect[],
     open: readonly Rect[] = []): this {
@@ -39,7 +44,7 @@ export class Ward {
   }
   span(floor: number, [from, to]: readonly [Point, Point], wide: number): this {
     this.spans.push({ from, to, wide, floor, foot: Ward.storey - 2.2, rise: 1.3, over: 0.9,
-      parapet: Ward.parapet, ends: 0.6 });
+      ...!this.laid && { parapet: Ward.parapet }, ends: 0.6 });
     return this;
   }
   mark(floor: number, at: Rect, mark: Omit<StructureMark, 'at' | 'floor'>): this {
@@ -63,11 +68,12 @@ export class Ward {
   static box([x, y, w, h]: Rect): Point[] { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
   // As one record. look: what the whole of it is made in.
   record({ id, principle, theme, land }: Pick<Structure, 'id' | 'principle' | 'theme' | 'land'>): Structure {
-    const { size, masses, spans, marks } = this, rooms = [...this.levels].flatMap(([floor, level]) => this.rooms(floor,
+    const { size, spans, marks } = this, rooms = [...this.levels].flatMap(([floor, level]) => this.rooms(floor,
       level));
     return { id, kind: 'ward', principle, land, theme, made: 'built', size, wall: 1.6, thick: 0.6, foot: 1,
       storeys: [...this.levels.keys()].sort((a, b) => a - b).map(floor => ({ floor, up: floor * Ward.storey })),
-      rooms: rooms.map(r => r.room), ways: this.ways(rooms), masses, spans, marks, fixtures: this.fixtures(rooms) };
+      rooms: rooms.map(r => r.room), ways: this.ways(rooms), masses: [...this.masses, ...this.edges()], spans, marks,
+        fixtures: this.fixtures(rooms) };
   }
   private rooms(floor: number, { id, name, floored, open }: Level): { room: StructureRoom; on: Squares }[] {
     // What is built and goes up past a floor is not walked on there.
@@ -80,7 +86,7 @@ export class Ward {
     const { size, size: [wide, tall] } = this;
     const not = [...through, [0, 0, wide, 1], [0, tall - 1, wide, 1], [0, 0, 1, tall], [wide - 1, 0, 1, tall]] as const;
     const walked = new Squares(size, floored).less(not), drops = new Squares(size, open).less([...floored, ...not]);
-    const all = new Squares(size, [...floored, ...open]).less(not);
+    const all = new Squares(size, [...floored, ...open]).less(not), finish = this.laid ? this.laid[floor] : 'setts';
     return all.pieces().map((on, i) => {
       const { outline, within } = on.lines();
       const wells = drops.pieces().map(d => d.lines().outline).filter(([at]) => on.has(...Ward.near(at!)));
@@ -89,8 +95,15 @@ export class Ward {
       return { on: walked, room: { id: i ? `${id}_${i + 1}` : id, name, was: 'plain', ...floor && { floor }, outline,
         sky: true,
         ...piers.length && { piers }, ...wells.length + voids.length && { wells: [...wells, ...voids] },
-        wall: floor ? Ward.parapet : 0, finish: 'setts' } };
+        wall: floor && !this.laid ? Ward.parapet : 0, ...finish && { finish } } };
     });
+  }
+  // The low walls of a floor, where there is a drop past it.
+  private edges(): StructureMass[] {
+    const { size, masses, stairs, laid } = this;
+    return !laid ? [] : [...this.levels].flatMap(([floor, { floored }]) => floor < 0 ? [] : WardEdges.of(
+      { size, floored, up: floor * Ward.storey, masses, stairs: stairs.filter(s => s.upper === floor).map(s => s.at) }))
+      .map((m, i) => ({ id: `edge_${i + 1}`, ...m }));
   }
   private static near([x, y]: Point): [number, number] { return [Math.floor(x), Math.floor(y)]; }
   private static in([x, y, w, h]: Rect, [u, v]: Point): boolean { return u >= x && v >= y && u < x + w && v < y + h; }

@@ -52,14 +52,19 @@ export class WardBuilt<Mesh extends Faces> {
     return (n ^ n >>> 13) & 255;
   }
   // How it is built, by what is told of it: how steep its roof is goes by how wide it is.
-  private static built({ ground, outline, from, to, roof, along, stuff, cover = stuff === 'stone' ? 'slate' : 'tile' }:
-  StructureMass): BuiltMass {
-    if (ground) { return { outline, foot: from, high: to - from, rise: 0, roof: 'none', walls: 'rubble', covered: 'earth',
+  private static built({ ground, blind, outline, from, to, roof, along, stuff,
+    cover = stuff === 'stone' ? 'slate' : 'tile' }: StructureMass): BuiltMass {
+    if (ground) { return { outline, foot: from, high: to - from, rise: 0, roof: 'none', walls: 'rubble',
+      covered: 'earth',
       storeys: 1, windows: 'none' }; }
+    const walls = stuff === 'stone' ? 'ashlar' : stuff;
+    if (blind) { return { outline, foot: from, high: to - from, rise: 0, roof: 'none', walls, covered: walls,
+      storeys: 1,
+      windows: 'none' }; }
     const high = to - from, turned = along === undefined ? {} : { along: along / 4 };
     const { half } = BuiltRoofs.ridge({ outline, ...turned });
     const rise = { gable: half * 1.05, hip: half * 0.9, flat: 0.4, spire: 3 + half * 3.2 }[roof];
-    return { outline, foot: from, high, rise, roof, ...turned, walls: stuff === 'stone' ? 'ashlar' : stuff, covered: cover,
+    return { outline, foot: from, high, rise, roof, ...turned, walls, covered: cover,
       storeys: Math.max(1, Math.round(high / 2)), windows: 'small' };
   }
   // One or two to a house, near the ends of its ridge.
