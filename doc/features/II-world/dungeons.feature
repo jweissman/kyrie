@@ -1751,3 +1751,13 @@ Feature: Dungeons and sites
       triangles, the middle and the late frames. Acceptance: at 2560 by 1440 on the owner's kind of card, a hundred dressed people in the
       hall with its fires, no more than one frame in a hundred late at the screen's own rate; the numbers are written here for that card,
       for a phone, and for a machine with no card; a spec holds the count of triangles of each body and each thing worn
+
+  @OR-14198 @P2 @requirement
+  Scenario: Somebody wades into the pool, is seen to the knee through the water, and rings go out from them
+    Wanted: "objects need to interact with water (at least appear partially submerged and cause ripples when moving?)" | the owner,
+      31 December (asks/2026-12-31-things-in-water.md; DR-701)
+    How: on the one surface, where a figure and a crate have a depth: what is under the water's height is tinted by how far under it is.
+      One coarse sheet of heights is pushed by whatever moves and is read by the reflection and the light. Acceptance: a leg, a crate and
+      a pillar are each cut at the water's line; rings go out from a walker, cross, turn back from the rim and go round a pillar; a still
+      pool is not worked out at all; a light crate floats and a heavy one sinks; the stars of the moon's pool go out when anybody moves
+      in it; half a millisecond a frame on the owner's kind of card, and measured with a hundred people wading

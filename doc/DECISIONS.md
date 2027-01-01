@@ -6073,3 +6073,25 @@ Trade-off: a hall whose things can be moved can be shut against its own maker. S
 pull.
 
 [The ask](architecture/mission-22/beta/asks/2026-12-31-taking-hold.md). Adds to: DR-692, DR-697, DR-045. Rows: OR-14196.
+
+### DR-701 · What stands in water is cut by it, and what moves in it is told by the water · 2026-12-31 · active
+
+The owner, 31 December: "objects need to interact with water (at least appear partially submerged and cause ripples when moving?)". The
+lead's calls, which can be taken back:
+
+- **Water has a height and a bed.** What is above its face is drawn as it is. What is under is seen through it, dimmer and greener the
+  deeper it is, a little bent, and lost where the water is deep or dark. Where the two meet there is a thin bright line.
+- **There is one sheet of ripples in a place,** as there is one wind (DR-695). Whatever moves in the water pushes it: a leg, a crate, a
+  stone thrown, a drop from the roof. Rings go out, turn back from a wall, go round a pillar and die away. Nothing has rings of its own.
+- **The ripples are what breaks the light.** The reflection, the fires' streaks and the stars in the moon's pool all read the one sheet. So
+  the mystic's stillness (DR-696) is a true one: a friend who wades past puts out the stars.
+- **Light things float and heavy ones sink,** by the weight they already have for taking hold of (DR-700). A crate pushed in rides low, can
+  be towed, and bears somebody over. A stone goes to the bottom and is something to step on.
+- **Water is felt by whoever goes in.** To the knee it slows them, by the books' price for a shallow bog; deeper, they swim. They come out
+  wet, and leave wet prints for a while.
+- **Still water costs nothing.** The sheet is worked out only where something moves, coarse, and within a half of a thousandth of a second.
+
+Trade-off: a coarse sheet has broad rings and no spray. A splash is a substance of the effects' own, laid over it.
+
+[The ask](architecture/mission-22/beta/asks/2026-12-31-things-in-water.md). Adds to: DR-692, DR-695, DR-696, DR-700. Rows: OR-14198,
+OR-14181.
