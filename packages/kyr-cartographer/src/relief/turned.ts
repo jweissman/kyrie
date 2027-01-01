@@ -1,3 +1,4 @@
+import type { Box } from '../plan-types';
 import { Brush, type Colour } from './brush';
 import { Field } from './field';
 import { Grain } from './grain';
@@ -26,47 +27,67 @@ export class Turned {
   private readonly from: Brush;
   private readonly by: number;
   private readonly frame: Frame;
-  private constructor(private readonly asked: TurnedAsked, paint: TurnedPaint) {
-    const { unit, reach, high } = asked, by = this.by = unit * Turned.fine, half = Math.ceil(reach * by) + 2;
+  private constructor(asked: TurnedAsked, paint: TurnedPaint) {
+    const { unit, reach } = asked, by = this.by = unit * Turned.fine, half = Math.ceil(reach * by) + 2;
     const laid = { unit: by, left: -half / by, top: -half / by };
     this.from = new Brush(2 * half, 2 * half, laid, true);
     paint(this.from, new Brush(2 * half, 2 * half, laid));
-    // Room for its height over it, and for its shadow to the right and below.
+    this.frame = Turned.framed(asked);
+  }
+  // Room for its height over it, and for its shadow to the right and below.
+  private static framed({ unit, reach, high }: TurnedAsked): Frame {
     const [side, right, top, foot] = [0, 0.45, 1, 0.75].map(up =>
       Math.ceil((reach + up * high + 0.12) * unit) * Turned.fine) as [number, number, number, number];
-    this.frame = [side, top, side + right, top + foot];
+    return [side, top, side + right, top + foot];
   }
-  // As it was painted and no more.
-  static one(asked: TurnedAsked, paint: TurnedPaint): Pick<Strip, 'wide' | 'size' | 'rgba' | 'foot'> {
-    const of = new Turned(asked, paint), { fine } = this, [left, top, w, h] = of.frame, wide = w / fine;
-    const rgba = new Uint8ClampedArray(wide * h / fine * 4);
-    this.small(of.stood(of.turned(0)), w, (x, y, p) => { rgba.set(p, (y * wide + x) * 4); });
-    return { wide, size: [wide, h / fine], rgba, foot: [left / fine, top / fine] };
+  // As it was painted and no more. seen: so much of it as is looked at, in squares from its middle: a pool a whole hall
+  // across is not drawn twice as large for one corner of it.
+  static one(asked: TurnedAsked, paint: TurnedPaint, [x, y, w, h]: Box): Pick<Strip, 'wide' | 'size' | 'rgba' | 'foot'> {
+    const { unit, high } = asked, { fine } = this, [left, top, across, down] = this.framed(asked), by = unit * fine;
+    // A little more about it, for what is beside a point; and under it as far as what stands there comes up.
+    const [l, r] = [x - 1, x + w + 1].map(v => this.within(v * unit, left, across)) as [number, number];
+    const [t, f] = [y - 1, y + h + high + 1].map(v => this.within(v * unit, top, down)) as [number, number];
+    const foot = [left / fine - l, top / fine - t] as const;
+    const size = [r - l, f - t] as const, rgba = new Uint8ClampedArray(size[0] * size[1] * 4);
+    const laid = { unit: by, left: -foot[0] / unit, top: -foot[1] / unit };
+    const on = new Brush(size[0] * fine, size[1] * fine, laid, true);
+    paint(on, new Brush(1, 1, { unit: by, left: 0, top: 0 }));
+    for (let s = 0; s < on.high.length; s++) {
+      if (on.paint[s * 4 + 3]! > 0.5) { on.paint[s * 4 + 3] = 1; continue; }
+      on.paint[s * 4 + 3] = 0; on.high[s] = 0; on.glow[s] = 0;
+    }
+    this.small(this.stood(on, asked, [l * fine, t * fine]), on.wide, rgba, [0, size[0]]);
+    return { wide: size[0], size, rgba, foot };
+  }
+  // A place on the picture of a thing, told from its middle, or the edge of that picture where it is off it.
+  private static within(v: number, from: number, most: number): number {
+    return Math.min(most / this.fine, Math.max(0, Math.round(v) + from / this.fine));
   }
   static strip(asked: TurnedAsked, paint: TurnedPaint): Strip {
     const of = new Turned(asked, paint), { fine } = this, { turns = 1, unit } = asked, [left, top, w, h] = of.frame;
     const wide = w / fine, tall = h / fine, rgba = new Uint8ClampedArray(wide * turns * tall * 2 * 4);
     for (let i = 0; i < turns; i++) {
       const on = of.turned(i / turns * 2 * Math.PI);
-      for (const [row, all] of [of.stood(on), of.shadow(on)].entries()) {
-        this.small(all, w, (x, y, p) => {
-          const q = ((row * tall + y) * wide * turns + i * wide + x) * 4;
-          rgba.set(p, q);
-        });
+      for (const [row, all] of [this.stood(on, asked), of.shadow(on)].entries()) {
+        this.small(all, w, rgba, [row * tall * wide * turns + i * wide, wide * turns]);
       }
     }
     return { wide: wide * turns, tall: tall * 2, rgba, unit, size: [wide, tall], foot: [left / fine, top / fine],
       turns };
   }
-  private static small(all: Float32Array, w: number, put: (x: number, y: number, p: readonly number[]) => void): void {
-    const h = all.length / 4 / w;
-    for (let y = 0; y < h; y += 2) {
-      for (let x = 0; x < w; x += 2) {
-        const at = [y * w + x, y * w + x + 1, (y + 1) * w + x, (y + 1) * w + x + 1].map(s => s * 4);
-        const much = at.reduce((n, s) => n + all[s + 3]!, 0);
+  // Made smaller and put in a picture so many points wide, from one point of it on.
+  private static small(all: Float32Array, w: number, out: Uint8ClampedArray,
+    [from, wide]: readonly [number, number]): void {
+    for (let y = 0, s = 0; s < all.length / 4; y++, s += w) {
+      for (let x = 0; x < w / 2; x++, s += 2) {
+        const a = s * 4, b = a + 4, c = a + w * 4, d = c + 4;
+        const i = all[a + 3]!, j = all[b + 3]!, k = all[c + 3]!, l = all[d + 3]!;
+        const much = i + j + k + l, q = (from + y * wide + x) * 4;
         if (!much) { continue; }
-        put(x / 2, y / 2, [...[0, 1, 2].map(k => at.reduce((n, s) => n + all[s + k]! * all[s + 3]!, 0) / much),
-          much / 4 * 255]);
+        for (let n = 0; n < 3; n++) {
+          out[q + n] = (all[a + n]! * i + all[b + n]! * j + all[c + n]! * k + all[d + n]! * l) / much;
+        }
+        out[q + 3] = much / 4 * 255;
       }
     }
   }
@@ -93,10 +114,11 @@ export class Turned {
     }
     return foot.blurred(unit * 0.14, 1);
   }
-  // Stood up the page as it is on a floor (Raised), with nothing about it.
-  private stood(on: Brush): Float32Array {
+  // Stood up the page as it is on a floor (Raised), with nothing about it. ox, oy: where in it this begins.
+  private static stood(on: Brush, { light }: TurnedAsked,
+    [ox, oy]: readonly [number, number] = [0, 0]): Float32Array {
     const { wide, tall, unit, paint, high, glow } = on, feet = Turned.feet(on), out = new Float32Array(wide * tall * 4);
-    const { bright } = Turned, { light: lit = [bright, bright, bright] } = this.asked, grain = Grain.of(unit / 4, 11);
+    const { bright } = Turned, lit = light ?? [bright, bright, bright], grain = Grain.of(unit / 4, 11);
     const reach = Math.max(1, Math.round(unit / 8)), top = new Int32Array(wide).fill(tall);
     for (let y = tall - 1; y >= 0; y--) {
       for (let x = reach; x < wide - reach; x++) {
@@ -105,7 +127,7 @@ export class Turned {
         const side = Math.min(1, Math.max(-1, (feet.at[s + reach]! - feet.at[s - reach]!) * 1.2));
         const under = paint[p + wide * 4 + 3] ? high[s + wide]! * Raised.over : up;
         const slope = Math.min(unit / 4, Math.ceil(Math.max(0, up - under))), from = Math.max(0, y - up);
-        const rough = 0.94 + 0.14 * grain.point(x, y);
+        const rough = 0.94 + 0.14 * grain.point(x + ox, y + oy);
         for (let k = Math.min(y, top[x]! - 1); k >= from; k--) {
           const tone = glow[s] ? 1 - 0.3 * (k - from) / up : Raised.toned(k - from, { side, slope, high: up, rough });
           for (let i = 0; i < 3; i++) {

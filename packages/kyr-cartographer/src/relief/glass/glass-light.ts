@@ -39,6 +39,8 @@ export class GlassLight {
   private readonly lit: Lit[] = [];
   // How high over the floor the rays pass that were stopped by what stands before a point, in squares.
   private readonly over: Field;
+  // A place in the panel in hand: one pair for all the millions that are looked at, and not one for each.
+  private readonly onto: [number, number] = [0, 0];
   private constructor(private readonly sheet: Sheet, things: Brush, windows: readonly PlanWindow[]) {
     const { unit, wide, from: { across, down } } = sheet;
     // Its light on the floor is worked out at a quarter of the points, or fewer, and read smoothly between them.
@@ -84,6 +86,8 @@ export class GlassLight {
     const ids = new Set(windows.filter(w => w.stained).map(w => w.room));
     for (const s of rooms.filter(r => ids.has(r.id)).flatMap(r => r.squares)) {
       const x = (s % width - left) * 4, y = (Math.floor(s / width) - top) * 4;
+      // Nothing of a room that is off to the left: a row filled up to less than nothing is filled from its other end.
+      if (x + 8 <= 0) { continue; }
       for (let j = Math.max(0, y - 3); j < Math.min(out.tall, y + 7); j++) {
         out.at.fill(1, j * out.wide + Math.max(0, x - 4), j * out.wide + Math.min(out.wide, x + 8));
       }
@@ -107,6 +111,7 @@ export class GlassLight {
   }
   private fill(pool: readonly Field[], fine: number): void {
     const { from: { across, down } } = this.sheet, rgb: Rgb = [0, 0, 0], wide = across * fine;
+    const at: [number, number] = [0, 0];
     for (const { window: { wide: w, side }, x, y } of this.lit) {
       // Only so far as its rays go.
       const long = 3.1 / Shade.falls, half = w / 2 + 0.5, back = side === 3;
@@ -116,7 +121,8 @@ export class GlassLight {
         for (let i = Math.max(0, Math.floor(left * fine)); i < right * fine; i++) {
           const s = j * wide + i;
           if (pool[0]!.at[s]! + pool[1]!.at[s]! + pool[2]!.at[s]! > 0) { continue; }
-          rgb.fill(0); this.work.rays++; this.fallen([(i + 0.5) / fine, (j + 0.5) / fine], 0, rgb);
+          rgb.fill(0); this.work.rays++; at[0] = (i + 0.5) / fine; at[1] = (j + 0.5) / fine;
+          this.fallen(at, 0, rgb);
           GlassLight.fuller(rgb);
           for (let k = 0; k < 3; k++) { pool[k]!.at[s] = rgb[k]!; }
         }
@@ -126,14 +132,15 @@ export class GlassLight {
   // The light of every window at a point of the picture, in squares, so high over the floor; added to out.
   // more: how much softer it is than on a floor.
   fallen([x, y]: Point, high: number, out: Rgb, more = 0): void {
-    const { strong } = GlassLight, { falls } = Shade, past = this.stopped(x * 8 - 0.5, y * 8 - 0.5);
+    const { onto } = this, { strong } = GlassLight, { falls } = Shade, past = this.stopped(x * 8 - 0.5, y * 8 - 0.5);
     const open = 1 - Math.min(1, Math.max(0, (past - high - 0.02) * 4));
     if (open <= 0) { return; }
     for (const { panel, window: { side }, x: wx, y: wy } of this.lit) {
       const far = side === 3 ? y - wy : (x - wx) / Shade.aside;
       if (far < 0) { continue; }
       const along = side === 3 ? x - wx - far * Shade.aside : y - wy - far, step = Math.min(4, 0.2 + far * 0.72 + more);
-      panel.read([side === 3 ? along : -along, far * falls + high], step, out, open * strong * (1 - 0.045 * far));
+      onto[0] = side === 3 ? along : -along; onto[1] = far * falls + high;
+      panel.read(onto, step, out, open * strong * (1 - 0.045 * far));
     }
   }
   // How high the rays pass there that come over whatever stands before it.

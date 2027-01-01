@@ -20,10 +20,11 @@ export class Standing {
   // The points of the floor that are under them.
   readonly under: Uint8Array;
   private readonly by = new Map<number, Stood[]>();
-  // Where each is seen, a point of the picture and then its colour and how solid it is, the nearest first.
-  private readonly seen: [at: number, r: number, g: number, b: number, a: number][] = [];
+  // Where each is seen, five numbers to a point: which of the picture's that is, its colour and how solid it is; the
+  // nearest first.
+  private readonly seen: number[] = [];
   // part: so much of it as is to be seen (PlanRelief); what stands off that is not worth the pains.
-  constructor(private readonly sheet: Sheet, part: Box) {
+  constructor(private readonly sheet: Sheet, private readonly part: Box) {
     const { plan, wide, tall } = sheet, [left, top, across, down] = part;
     this.under = new Uint8Array(wide * tall);
     if (!sheet.how.close) { return; }
@@ -44,7 +45,7 @@ export class Standing {
     const [left, top] = [Math.round((x - from.left) * unit), Math.round((y - from.top) * unit)];
     let row = 0;
     for (let s = 0; s < on.high.length; s++) {
-      const [i, j] = [left + s % on.wide, top + Math.floor(s / on.wide)];
+      const i = left + s % on.wide, j = top + Math.floor(s / on.wide);
       if (!on.paint[s * 4 + 3] || i < 0 || j < 0 || i >= wide || j >= tall) { continue; }
       under[j * wide + i] = 1;
       if (on.paint[s * 4 + 3]! > 0.5) { row = j; }
@@ -64,23 +65,24 @@ export class Standing {
         ? CutStone.drawn({ cut, unit, face: Stones.of(plan).face, light: lit }).dark
         : Turned.one({ unit, reach: Math.hypot(w, h) / 2, high: 2, light: lit }, (on, lies) => {
           Things.one(about, { ...thing, at: own }, { on, lies, cold: sheet.how.cold });
-        });
+        }, [this.part[0] - cx, this.part[1] - cy, this.part[2], this.part[3]]);
       const [left, up] = [middle - foot[0], Math.round((cy - from.top) * unit) - foot[1]];
       for (let j = 0, p = 0; j < down; j++) {
         for (let i = 0; i < across; i++, p += 4) {
-          const [u, v] = [left + i, up + j];
+          const u = left + i, v = up + j;
           if (!rgba[p + 3] || u < 0 || v < 0 || u >= wide || v >= tall || v >= top[u]!) { continue; }
-          this.seen.push([v * wide + u, rgba[p]!, rgba[p + 1]!, rgba[p + 2]!, rgba[p + 3]! / 255]);
+          this.seen.push(v * wide + u, rgba[p]!, rgba[p + 1]!, rgba[p + 2]!, rgba[p + 3]! / 255);
         }
       }
     }
   }
   // Laid on the picture, the farthest first.
   over(rgba: Uint8ClampedArray): void {
-    for (const [at, r, g, b, a] of this.seen.reverse()) {
-      const p = at * 4;
-      rgba[p] = rgba[p]! * (1 - a) + r * a; rgba[p + 1] = rgba[p + 1]! * (1 - a) + g * a;
-      rgba[p + 2] = rgba[p + 2]! * (1 - a) + b * a; rgba[p + 3] = Math.max(rgba[p + 3]!, a * 255);
+    const { seen } = this;
+    for (let i = seen.length - 5; i >= 0; i -= 5) {
+      const p = seen[i]! * 4, a = seen[i + 4]!;
+      for (let k = 0; k < 3; k++) { rgba[p + k] = rgba[p + k]! * (1 - a) + seen[i + 1 + k]! * a; }
+      rgba[p + 3] = Math.max(rgba[p + 3]!, a * 255);
     }
   }
 }

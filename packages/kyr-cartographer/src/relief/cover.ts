@@ -21,8 +21,12 @@ export class Cover {
   y(y: number): number { return (y - this.from.top) * this.from.unit; }
   shape(points: readonly Point[], put: (y: number, low: number, most: number) => void): void {
     const line = points.map(([x, y]) => [this.x(x), this.y(y)] as const);
-    let [top, foot] = [Infinity, -Infinity];
-    for (const [, y] of line) { top = Math.min(top, y); foot = Math.max(foot, y); }
+    let [top, foot, left, right] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (const [x, y] of line) {
+      top = Math.min(top, y); foot = Math.max(foot, y); left = Math.min(left, x); right = Math.max(right, x);
+    }
+    // Most of what a floor has lies to one side of a part of it.
+    if (right <= 0 || left >= this.wide) { return; }
     this.lay([top, foot], Scan.row.bind(Scan, line), put);
   }
   // put: a row, and the first and the last point of it that is gone over.

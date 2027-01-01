@@ -83,7 +83,7 @@ export class Limbs {
   private shaded(x: number, y: number, z: number): number {
     const { over, across, laid: { unit } } = this, { fine, slab, slabs } = Limbs;
     const k = Math.min(slabs, Math.floor(z / slab + 1)), at = over[k]!, u = x / unit * fine, v = y / unit * fine;
-    const [i, j] = [Math.min(across - 2, Math.floor(u)), Math.floor(v)], [p, q] = [u - i, v - j], s = j * across + i;
+    const i = Math.min(across - 2, Math.floor(u)), j = Math.floor(v), p = u - i, q = v - j, s = j * across + i;
     const a = at[s]! + (at[s + 1]! - at[s]!) * p;
     const b = (at[s + across] ?? 0) + ((at[s + across + 1] ?? 0) - (at[s + across] ?? 0)) * p;
     return Math.exp(-0.85 * (a + (b - a) * q));
@@ -118,7 +118,7 @@ export class Limbs {
     const [lx, ly, lz] = Limbs.light;
     for (let y = Math.max(0, Math.floor(Math.min(ay, by) - r)); y <= Math.min(tall - 1, Math.max(ay, by) + r); y++) {
       for (let x = Math.max(0, Math.floor(Math.min(ax, bx) - r)); x <= Math.min(wide - 1, Math.max(ax, bx) + r); x++) {
-        const [px, py] = [x + 0.5 - ax, y + 0.5 - ay], on = (px * dx + py * dy) / (long * long);
+        const px = x + 0.5 - ax, py = y + 0.5 - ay, on = (px * dx + py * dy) / (long * long);
         const t = Math.min(1, Math.max(0, on));
         const off = Math.hypot(px - dx * t, py - dy * t), real = ra + (rb - ra) * t, own = Math.max(0.42, real);
         // What is thinner than a point is not drawn as wide as one, but fainter.
@@ -137,13 +137,15 @@ export class Limbs {
         const bark = own < 1.6 ? 0.5 : this.barked(begun + (done - begun) * on,
           Math.asin(Math.max(-1, Math.min(1, side))) * wood, wood);
         const covers = much * Math.min(1, over) * solid * Math.min(1, z * unit * 0.4 + 0.5);
-        this.put(s, [had <= 0.99 && z < high[s]!, covers, z],
+        this.put(s, had <= 0.99 && z < high[s]! ? -covers : covers, z,
           (0.14 + 0.95 * lit) * (0.5 + 0.9 * bark) * this.shaded(x, y, z) * (0.5 + 0.052 * z));
       }
     }
   }
-  private put(s: number, [behind, much, z]: readonly [boolean, number, number], tone: number): void {
-    const { rgba, high } = this, p = s * 4, was = rgba[p + 3]!, own = behind ? much * (1 - was) : much;
+  // covers: how much of the point it covers, less than nothing where it is behind what is there.
+  private put(s: number, covers: number, z: number, tone: number): void {
+    const { rgba, high } = this, p = s * 4, was = rgba[p + 3]!, behind = covers < 0, much = Math.abs(covers);
+    const own = behind ? much * (1 - was) : much;
     const had = behind ? was : was * (1 - much);
     const all = had + own, light = Limbs.bark;
     if (all <= 0) { return; }
@@ -170,9 +172,8 @@ export class Limbs {
     return Math.min(1, Math.max(0, 0.5 + (Math.abs(a - 0.5) - 0.2) * 0.9 + (b - 0.5) * 0.45 - 0.62 * crack));
   }
   static uneven(x: number, y: number): number {
-    const [i, j] = [Math.floor(x), Math.floor(y)], [u, v] = [x - i, y - j], s = u * u * (3 - 2 * u);
-    const t = v * v * (3 - 2 * v);
-    const [a, b, c, d] = [this.hash(i, j), this.hash(i + 1, j), this.hash(i, j + 1), this.hash(i + 1, j + 1)];
+    const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, s = u * u * (3 - 2 * u), t = v * v * (3 - 2 * v);
+    const a = this.hash(i, j), b = this.hash(i + 1, j), c = this.hash(i, j + 1), d = this.hash(i + 1, j + 1);
     return a + (b - a) * s + (c + (d - c) * s - a - (b - a) * s) * t;
   }
   private static hash(i: number, j: number): number {
