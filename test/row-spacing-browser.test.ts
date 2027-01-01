@@ -56,6 +56,20 @@ class Rows {
     return page.locator('[data-menu] .choice-row:visible').evaluateAll(rows =>
       [...new Set(rows.map(r => Math.round((r as HTMLElement).offsetHeight)))]);
   }
+  // The room between a full stop and a capital T, as a part of the letters' size, in what a place tells.
+  static async stop(page: Page): Promise<number> {
+    return page.locator('.told-col').first().evaluate(told => {
+      const wide = (text: string) => {
+        const s = Object.assign(document.createElement('span'), { textContent: text });
+        s.style.cssText = 'position: absolute; white-space: pre;';
+        told.append(s);
+        const w = s.getBoundingClientRect().width;
+        s.remove();
+        return w;
+      };
+      return (wide('sell. The') - wide('sell.') - wide('The')) / parseFloat(getComputedStyle(told).fontSize);
+    });
+  }
   static async to(page: Page, d: MonoDriver, place: string) {
     await LensPages.way(page, s => d.click(s), place);
   }
@@ -92,6 +106,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the rows of a menu', () => {
     uneven.push(...await Rows.uneven(page, 'the green'));
     // By a mouse a row of one line is 32 px, and one that wraps has more; in a window as narrow as a phone, 48.
     expect((await Rows.heights(page)).toSorted((a, b) => a - b)[0]).toBe(width > 600 ? 32 : 48);
+    // Two sentences stand apart: on a plain screen the room between them had been two pixels (OR-14068).
+    expect(await Rows.stop(page)).toBeGreaterThan(0.15);
     await Rail.open(page, 'go');
     uneven.push(...await Rows.uneven(page, 'the places lens'));
     await d.key('Escape');
