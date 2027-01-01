@@ -35,7 +35,10 @@ describe('the rooms of the Mint', () => {
   it('tell the court whole though the alarm is told first, the rope hand and the signet with it', async () => {
     const t = await start('town_taproom');
     await play(t, 'go(t__mint_road', 'go(t__mint_enter');
-    expect(t.glance.sight?.text).toContain('One hand holds a frayed end of cart rope, and another wears a signet');
+    // What breathes in the next room is told beside them (DR-707), and the glance keeps the court's first sentence.
+    expect(t.leaf.glanced!.situation.join(' '))
+      .toContain('One hand holds a frayed end of cart rope, and another wears a signet');
+    expect(t.glance.life?.text).toContain('breathes out and never breathes in');
     expect(told(t)).toContain('The living are in the Court');
     expect(told(t)).not.toContain('Orders by the door');
     await play(t, '1_try0');
