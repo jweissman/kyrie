@@ -6,6 +6,8 @@ import { CompanySitters } from '../src/paintings/company-sitters';
 import { Likeness } from '../src/paintings/likeness';
 import { Sittings } from '../src/paintings/sittings';
 import type { PlaySession } from '../src/session/play-session';
+import { Pursuit } from '../src/session/pursuit';
+import { ScreenModel } from '../src/ui/screen-model';
 import { VillageFolk } from '../src/world/village-folk';
 import { FirstHour } from './support/first-hour';
 import '../src/ui/portraits';
@@ -227,6 +229,12 @@ describe('the bell that the trader\'s old cat came home without', () => {
     const light = Met.rows(await m.talk(`${t}_merchant`)).find(r => r.label === 'Say you wanted more light');
     if (light) { await m.act(light.id); }
     expect(await said(`${t}_merchant`, /about the cat's bare neck/)).toContain('she came home without it.');
+    // It was only asked about: it is none of the company's aims until it is chosen, and nothing leads to it (OR-14246).
+    const listed = () => ScreenModel.build(m.s.campaign);
+    const asked = listed().askedAfter?.find(a => /cat.s bell/.test(a.text));
+    expect([asked?.text, listed().aims?.some(a => a.id === asked?.id) ?? false]).toEqual([expect.stringContaining('Look for the cat’s bell'), false]);
+    Pursuit.follow(m.s.campaign, asked!.id);
+    expect(listed().aims?.find(a => a.followed)?.id).toBe(asked!.id);
     m.to('wood_wallow');
     const row = Met.rows(m.r.said('look')).find(r => /^Search quietly for the cat's bell/.test(r.label));
     expect(row?.note).toMatch(/^fail, and you fight/);

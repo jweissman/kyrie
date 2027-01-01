@@ -19,7 +19,9 @@ Module bell_and_cat "The bell the cat came home without" {
     Says "'She had a bell,' says {keeper}. 'My brother followed her to {water} in the dark, and she came home without it. He did not come home.'".
     On discuss { Assert knows(actor, brother_lost). Assert knows(actor, track). }
   }
-  Objective find_bell when knows(party, brother_lost) and not found(water) until found(water) toward water "Look for the cat's bell at {water}.".
+  // Asked after, it is kept beside what the company means to do, and is an aim once it is chosen (DR-541): it had stood
+  // in front of the way down, for a company that had only asked about a cat (OR-14246).
+  Objective find_bell when seeks(party, brother_lost) and not found(water) until found(water) toward water "Look for the cat's bell at {water}.".
   Objective bring_bell after find_bell when found(water) and not given(home) until given(home) toward home "Take the bell back to {keeper}.".
   // With the beast at home it is a thing to be done quietly, and the row says what a noise would bring (OR-14109).
   Query beast_in() means at(beast, water) and able(beast).
