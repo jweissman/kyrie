@@ -49,6 +49,11 @@ describe('the aim followed, at rest', () => {
       .toBe('Free the miller from Morrow · 1 of 3 done');
     expect(AimSaid.resting(screen([{ id: 'a', text: 'Earn your living.', followed: true }]))).toBe('Earn your living');
   });
+  it('is said with what it counts toward the number it ends at', () => {
+    const aim = { id: 'a', text: 'Earn your living.', followed: true, tally: { done: 5, of: 20 } };
+    expect(AimSaid.resting(screen([aim]))).toBe('Earn your living · 5 of 20');
+    expect(AimSaid.roomy(screen([aim]))).toEqual({ text: 'Earn your living.', parts: '5 of 20' });
+  });
   it('is nothing where no aim is followed', () => {
     expect(AimSaid.resting(screen([{ id: 'a', text: 'Earn your living.' }]))).toBeUndefined();
     expect(AimSaid.resting(screen(undefined))).toBeUndefined();

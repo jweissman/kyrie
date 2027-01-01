@@ -10,7 +10,7 @@ import { ProcessStanding } from './process-standing';
 import { ProcessSteps } from './process-steps';
 import { ProcessSupplies } from './process-supplies';
 import type { ProcessEntry, ProcessIncident, ProcessKind, ProcessNames, ProcessPart, ProcessSource, ProcessStep,
-  ProcessTarget, ProcessView, ProcessWait } from './process-view';
+  ProcessTally, ProcessTarget, ProcessView, ProcessWait } from './process-view';
 import { ProcessWaiting } from './process-waiting';
 
 // A process read of one world (ProcessView): made where it is asked for and let go with it, each part of it worked out
@@ -86,6 +86,7 @@ export class Process implements ProcessView {
   get placed(): boolean { return ProcessStanding.rules(this.at, this.of).length > 0; }
   standing(place: string, day = false): boolean { return ProcessStanding.at(this.at, this.of, place, day); }
   get parts(): readonly ProcessPart[] { return ProcessParts.of(this.at, this.of); }
+  get tally(): ProcessTally | undefined { return ProcessParts.tally(this.at, this.of); }
   private get situations(): SemanticRecord[] {
     return this.record ? [this.record] : ProcessRecords.beside(this.at.module, this.of);
   }

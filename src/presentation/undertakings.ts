@@ -185,12 +185,14 @@ export class Undertakings {
   private static asked(campaign: CampaignView, facts: readonly string[]) {
     return CompanyKnowledge.asked(campaign, campaign.playerActor ?? 'party', new Set(facts));
   }
-  // Which parts of it are done, where it is made of parts (ProcessView.parts: the Notes tell them under it, OR-468).
+  // Which parts of it are done, where it is made of parts (ProcessView.parts: the Notes tell them under it, OR-468);
+  // and how much of what it counts is done, where it ends at a number (ProcessView.tally).
   private static parts(campaign: CampaignView, def: Objective | undefined, world: CampaignView['world']) {
     const byId = EntityIndex.of(campaign.module.entities).byId;
-    const parts = def ? Processes.of(campaign, def).parts.map(({ id, done }) =>
-      ({ text: ObservationText.render(byId.get(id)?.name ?? id, world), done })) : [];
-    return parts.length ? { parts } : {};
+    const view = def && Processes.of(campaign, def), tally = view?.tally;
+    const parts = view?.parts.map(({ id, done }) =>
+      ({ text: ObservationText.render(byId.get(id)?.name ?? id, world), done })) ?? [];
+    return { ...parts.length ? { parts } : {}, ...tally ? { tally } : {} };
   }
   // The leads spent: stale, nothing left to ask of them (every job on the notice paid).
   static spent(w: CampaignView['world']): Set<string> {

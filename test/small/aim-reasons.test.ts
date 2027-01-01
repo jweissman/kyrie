@@ -4,6 +4,8 @@ import { Tiny } from '../support/tiny';
 import { GoldBreach } from '../support/gold-breach';
 import { AimAside } from '../../src/presentation/aim-aside';
 import { SiteRest } from '../../src/presentation/site-rest';
+import { AimSaid } from '../../src/presentation/aim-said';
+import { Notebook } from '../../src/frame/notebook';
 import { AimWaits } from '../../src/presentation/aim-waits';
 
 // An aim that cannot lead says the reason its stand gives, and leads to what would meet it (OR-10378). Counted over
@@ -60,6 +62,17 @@ describe('work to be had at certain hours', () => {
     change(t, 'assert', 'dark');
     expect(gold(t)).toEqual(['To the inn, for a bed']);
     expect(t.glance.need).toContain(AimWaits.light);
+  }, 30000);
+  // At 5 of 20 nothing had told the player whether it was done (OR-8040).
+  it('says how far along it is, where it ends at a number, in the corner and in the Notes', async () => {
+    const until = town.replace('when wages(party) < 20 toward', 'when able(party) until wages(party) >= 20 toward');
+    for (const source of [town, until]) {
+      const t = await Tiny.start(source, { horizon: ['services', 'needs'], follow: 'living' });
+      expect(AimSaid.resting(t.screen)).toBe('Earn your living · 0 of 20');
+      await t.play('To the store', 'Hire on at the store');
+      expect(AimSaid.resting(t.screen)).toBe('Earn your living · 3 of 20');
+      expect(Notebook.of(t.screen).groups.flatMap(g => g.notes.flatMap(n => n.facts.map(f => f.text)))).toContain('So far, 3 of 20.');
+    }
   }, 30000);
   it('says who it waits for, where they are not there', async () => {
     const t = await living();
