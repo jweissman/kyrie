@@ -21,7 +21,7 @@ export class ArenaOver {
   // How much of the pictures' room each layer may have.
   private static readonly room = 0.2;
   private readonly all: readonly Hung[];
-  constructor(arena: Arena, how: { ceiling: number; painter: ArenaPainter; wake(): void }) {
+  constructor(arena: Arena, how: { ceiling: number; painter: ArenaPainter; wake(): void; room(): boolean }) {
     const ceiling = how.ceiling * ArenaOver.room;
     this.all = (arena.overhead ?? []).map(({ beneath, layers }) => ({ beneath, part: 1, under: false,
       layers: layers.map((l, i) => ({ least: ArenaOver.least[i] ?? ArenaOver.least.at(-1)!,

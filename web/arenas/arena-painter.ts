@@ -40,6 +40,9 @@ export interface ArenaPainter {
   ahead?(what: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void>;
   // Whether another frame is wanted, nothing else having changed. One that throws is done without from then on.
   paint(frame: Frame): boolean;
+  // A picture that will be wanted, handed over before it is, one to a frame: sent as it is first drawn, a whole row of
+  // them would come into view at once.
+  takes?(key: string, picture: Picture): void;
   // The picture of a key is let go.
   dropped?(key: string): void;
   drop(): void;

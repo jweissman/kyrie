@@ -7,18 +7,22 @@ interface Tile { unit: number; x: number; y: number; at: string; far: number }
 interface Held { picture: Picture; bytes: number; since: number; used: number }
 
 // ceiling: how many bytes of picture may be held, the smallest size and what is in view apart. painter: whoever draws
+// them. room: whether a picture may be handed to them in this frame, asked by every layer, and answered yes to one of
 // them. path, tiles: of a layer of the picture, where it is kept, and the tiles there are of it.
-interface Tiled { ceiling: number; painter: ArenaPainter; wake(): void; path?: string; tiles?: readonly string[] }
+interface Tiled {
+  ceiling: number; painter: ArenaPainter; wake(): void; room(): boolean; path?: string; tiles?: readonly string[];
+}
 
 // An arena's picture, kept in tiles at a few sizes and told of as a lens sees them. The smallest size is held whole, so
 // that no part of the floor is ever blank; the size wanted is laid over it, tile by tile as they come, those nearest
 // the middle of the view first. Each comes in softly over the ones before it, which are taken away only when it has.
 export class ArenaTiles {
-  // How long a tile takes to come in, in milliseconds; how many are asked for at a time, and handed to the page's
-  // painter in one frame, which is when a picture costs it.
+  // How long a tile takes to come in, in milliseconds; how many are on their way at a time, one more being asked for in
+  // a frame; and how many are handed over together before there is anything to see. A picture costs the page half a
+  // millisecond or more as it is handed to whoever draws it, and ten that came into view together 15 (31 December).
   static readonly slow = 140;
   private static readonly asked = 6;
-  private static readonly taken = 1;
+  private static readonly together = 2;
   private readonly held = new Map<string, Held>();
   private readonly coming = new Set<string>();
   private readonly failed = new Map<string, number>();
@@ -43,7 +47,10 @@ export class ArenaTiles {
   async ready(): Promise<void> {
     const [least] = this.arena.picture.units, [left, top, wide, tall] = this.arena.box;
     await Promise.all(this.within(least!, [left, top, left + wide, top + tall]).map(async t => this.fetched(t)));
-    this.took(performance.now(), Infinity);
+    while (this.come.length && !this.over) {
+      for (let i = 0; i < ArenaTiles.together; i++) { this.took(performance.now()); }
+      await new Promise(done => { setTimeout(done); });
+    }
   }
   // The smallest size of an arena that may be come to next, asked for so that it is there when it is wanted.
   static warm({ kind, box: [, , wide, tall], picture: { units: [least], tile } }: Arena): void {
@@ -109,12 +116,15 @@ export class ArenaTiles {
     await image.decode();
     return image;
   }
-  private took(now: number, most = ArenaTiles.taken): void {
-    const { tile, over } = this.arena.picture, long = tile + 2 * over;
-    for (const { at, image } of this.come.splice(0, most)) {
-      const picture = image instanceof ImageBitmap ? image : this.drawn(image, long);
-      this.held.set(at, { picture, bytes: ArenaTiles.bytes(picture), since: now, used: now });
-    }
+  // One that has come, the nearest the middle of the view, is handed over before it is drawn.
+  private took(now: number): void {
+    const { tile, over } = this.arena.picture, { come } = this;
+    const near = [...this.wanted, ...this.ahead].find(t => come.some(c => c.at === t.at));
+    const [next] = come.splice(near ? come.findIndex(c => c.at === near.at) : 0, 1);
+    if (!next) { return; }
+    const { at, image } = next, picture = image instanceof ImageBitmap ? image : this.drawn(image, tile + 2 * over);
+    this.held.set(at, { picture, bytes: ArenaTiles.bytes(picture), since: now, used: now });
+    this.how.painter.takes?.(`${this.path}/${at}`, picture);
   }
   private drawn(image: HTMLImageElement, long: number): HTMLCanvasElement {
     const spare = this.spares.pop() ?? Object.assign(document.createElement('canvas'), { width: long, height: long });
@@ -132,7 +142,7 @@ export class ArenaTiles {
       if (this.coming.size >= ArenaTiles.asked) { return; }
       if (i >= this.wanted.length && this.bytes + (coming + 1) * one > this.how.ceiling) { return; }
       if (this.held.has(t.at) || this.coming.has(t.at) || (this.failed.get(t.at) ?? 0) > 2) { continue; }
-      if (!this.come.some(c => c.at === t.at)) { void this.fetched(t); }
+      if (!this.come.some(c => c.at === t.at)) { void this.fetched(t); return; }
     }
   }
   // Those longest out of use let go, but never of the smallest size.
@@ -153,7 +163,7 @@ export class ArenaTiles {
     const seen = [l, t, r, b] as const;
     const { units } = this.arena.picture, unit = this.unit(lens.scale * points), going = this.unit(lens.going * points);
     this.now = now;
-    this.took(now);
+    if (this.come.length && this.how.room()) { this.took(now); }
     // What is in view as it is drawn now, and what will be where the view is going.
     const next = lens.ahead, below = units[Math.max(0, units.indexOf(going) - 1)]!;
     this.wanted = [...going === unit ? [] : this.within(going, next), ...this.within(unit, seen)];

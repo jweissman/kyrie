@@ -22,6 +22,7 @@ export class ArenaStrips {
       if (this.over) { return; }
       this.held.set(file, this.painter.bitmaps ? await createImageBitmap(image, { premultiplyAlpha: 'premultiply' })
         : ArenaStrips.drawn(image));
+      this.painter.takes?.(file, this.held.get(file)!);
       this.wake();
     }
   }
