@@ -2228,3 +2228,34 @@ Feature: Incremental computation
       than thirty import the class, and the layers' check holds it there
     Status: open (31 Dec)
     When: M22-gamma, Instruments, after OR-14209
+
+  @OR-14211 @P2 @requirement
+  Scenario: What a creature has that the world may ask of is a list of sources, each in a file of its own
+    Wanted: "preserve whatever the fixes are, but ... make them churn a lot less by virtue of structure" | the owner, 31 December
+      (asks/2026-12-31-logic-centres.md; DR-704)
+    How: perks, feats, burden, calling, condition and the rest each say what of a creature they read and what relations they write;
+      creature-facts.ts goes down the list, and reads again only the sources that a change touches. Acceptance: the worlds of ninety led lives
+      the same to the byte; the reading no slower; the last ten changes, tried again on the new shape, leave creature-facts.ts alone
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments; the first of them, as the smallest proof of the shape
+
+  @OR-14212 @P2 @requirement
+  Scenario: What is made ahead of the player has one owner, who alone says when it is taken up
+    Wanted: "preserve whatever the fixes are, but ... make them churn a lot less by virtue of structure" | the owner, 31 December
+      (asks/2026-12-31-logic-centres.md; DR-704)
+    How: what is held, what has come and what is taken up are three states of one thing, changed in one place; a session, a campaign and the
+      page ask it and keep nothing of their own. Acceptance: every order of arriving, pressing and leaving that the specs have met is tried in
+      a fragment with no world; no press waits that did not before; and play-session.ts and campaign.ts do not name what is held
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments, after OR-14211
+
+  @OR-14213 @P3 @requirement
+  Scenario: A census walks by what a row is for, and a likeness is chosen by an order of named reasons
+    Wanted: "preserve whatever the fixes are, but ... make them churn a lot less by virtue of structure" | the owner, 31 December
+      (asks/2026-12-31-logic-centres.md; DR-704)
+    How: the walks of atlas-census.ts and continuity-census.ts take a row by its kind and its subject, never by its words or its place on the
+      page; what the continuity census excuses is said where the consequence is declared; sittings.ts asks an order of reasons as AimOrder is
+      asked. Acceptance: the censuses count what they did; a row renamed or moved on the page breaks neither; every face of the kept lives
+      stays the same
+    Status: open (31 Dec)
+    When: M22-gamma, Instruments

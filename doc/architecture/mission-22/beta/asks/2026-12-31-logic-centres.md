@@ -25,3 +25,19 @@ In 30 days 400 commits touched the files of the aim, 324 of them naming a row. B
 78 of 508 and 269 of 1525: from one in eighteen to one in six. Of glance.ts's 126 commits, 77 changed six lines or fewer.
 
 Ruled on in DR-704. Rows: OR-14208, OR-14209, OR-14210.
+
+## The longer list, the same night
+
+> Here's the broader list of components with 2+ defects against them -- ofc we should preserve whatever the fixes are, but -- ideally just make
+> them churn a lot less by virtue of stucture somehow
+
+With it came campaign, glance and affordances again, and six more. What was found of those, over the same 30 days:
+
+| File | Commits | Why it changes |
+|---|---|---|
+| src/session/play-session.ts | 69 | it has a part in everything; 11 of pending-placements.ts's 30 changed it too, about what is made ahead and when |
+| src/campaign/pending-placements.ts | 30 | the same concern: what is held back, and the moment it is taken up |
+| src/campaign/creature-facts.ts | 31 | a new thing that a creature can have is a new branch in one class |
+| src/paintings/sittings.ts | 25 | one more reason why this likeness and not that; 10 of 25 with the list of pictures |
+| scripts/atlas-census.ts | 24 | 16 of 24 were six lines or fewer: the walk knows the game's rows by heart, and the game moves |
+| scripts/continuity-census.ts | 23 | 11 of 23 with the list of what is excused (consequence-policy.ts) |

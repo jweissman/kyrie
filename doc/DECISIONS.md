@@ -6202,7 +6202,16 @@ which can be taken back:
 - **Campaign last.** It is small and 184 files read it. Each is to ask for the view it needs and not for the whole, as CampaignView begins.
 - **No case is added meanwhile without saying why the search could not have had it.** That reason is what the search learns next.
 
+- **No fix is lost.** Before a centre is taken apart, each defect mended in it has a spec that fails when its mend is taken out, tried and not
+  supposed. Where there is none it is written first, against the old code.
+- **The longer list is three shapes** (the owner, the same night). Things of one kind, each a branch: a list of sources, each in its own file
+  (creature-facts.ts, and the likenesses of sittings.ts as an order of named reasons). One concern kept in three places: one owner (what is
+  made ahead and when it is taken up, which play-session.ts, pending-placements.ts and campaign.ts share). A walk that knows the game by
+  heart: one that asks the page what it offers and goes by what a row is for (the two censuses).
+- **Whether it worked is counted:** a centre's share of all the commits to the sources, four weeks before and four after. A file made small whose
+  neighbours now change as much has not been mended, as Glance had not.
+
 It is done when a new shape of story needs no change to the files of the aim. Trade-off: some weeks with two answers kept, and a search that can
 be wrong everywhere at once where a case was wrong in one place; so the old one is not taken away until the led lives are as good.
 
-[The ask](architecture/mission-22/beta/asks/2026-12-31-logic-centres.md). Adds to: DR-387, DR-429. Rows: OR-14208, OR-14209, OR-14210.
+[The ask](architecture/mission-22/beta/asks/2026-12-31-logic-centres.md). Adds to: DR-387, DR-429. Rows: OR-14208 to OR-14213.
