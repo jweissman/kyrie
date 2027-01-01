@@ -510,6 +510,14 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   the truth of somebody's death (OR-14235). Two of these had stopped a blind play or spoiled it.
 - **A night waited out is no sleep, and says so** (OR-7991): whoever sits up till morning is told that they are weary still.
 - **Doves sleep on the star of the king's forecourt**: they step aside for one who walks and go up over the arches from one who runs. Shift walks.
+- **Spells for the survival game** (OR-14055): a run has four slots. Magic missiles go off by themselves, and a level offers Burning Hands, a Flaming Sphere or a
+  Web. Each is best for another way of moving, and fire burns webs. It is played from the sword on the title, and it is Friday.
+- **The king's second letter** (DR-689): it was never sent, and lies on the old throne under his hall. It opens the road down the hill to the gatehouse, which is now
+  three floors to walk, and ends on the captain's table.
+- **With a companion down there is always something to be done** (OR-14239): where a try at their wounds fails and no healer is in reach, an hour beside
+  them stops the bleeding.
+- **A trader who refuses says so**, and how to be served (OR-14240); and whoever lies dying under the church can be sat down by at once (OR-14241).
+  A search that somebody breaks off says that it was (OR-14243).
 
 ## Next to land
 

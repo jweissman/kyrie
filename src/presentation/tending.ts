@@ -88,7 +88,8 @@ export class Tending {
     if (!recipient) { return undefined; }
     const by = screen.party.find(m => act.hand ? m.id === act.hand : m.hp > 0);
     return { recipient, ...by ? { by } : {}, what: this.binding, choice: { id: `mend:${act.command!}`, label: this.binding, tone: 'company',
-      command: act.command!, does: act.does!, ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
+      command: act.command!, does: act.does!,
+      ...act.minutes ? { minutes: act.minutes } : {}, ...act.about ? { about: act.about } : {},
       ...act.disabled ? { disabled: act.disabled } : {} } };
   }
   private static readonly binding = 'Bind the wounds';

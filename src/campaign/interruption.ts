@@ -107,9 +107,12 @@ export class Interruption {
   // A rest broken off says so before what broke it, for what it did not mend (careful-reader-v3-4, P104: broken by the
   // hanging, a rest had left one hit point and no word why).
   static readonly unrested = 'Your rest is broken.';
+  // And so does a search: a room gone over in front of somebody who warned the company off had told the warning alone,
+  // and they were taken for what was found (OR-14243).
   static cutShort(action: Operator, why: string): string {
-    return this.rests(action) ? `${this.unrested} ${why}` : why;
+    return this.rests(action) ? `${this.unrested} ${why}` : this.searches(action) ? `Your search is broken off. ${why}` : why;
   }
+  private static searches(action: Operator): boolean { return action.resolve?.name === 'rummage'; }
   // Whether an act is a rest, which mends nothing where it is broken off, whenever its price was paid.
   static rests(action: Operator): boolean { return action.resolve?.name === 'recover'; }
   // What broke off a long activity is what is told; the time it ran is the clock's to say.
