@@ -22,7 +22,6 @@ precision highp float;
 layout(location=0) in vec3 place; layout(location=1) in vec3 way; layout(location=2) in vec3 on;
 layout(location=3) in vec4 info;
 invariant gl_Position;
-invariant gl_Position;
 out vec3 at, n, q; flat out int kind; flat out float own, shade, keeps; out float edge;
 ${seeing}
 void main() {
@@ -33,7 +32,7 @@ void main() {
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
 // whoever plays, all from the solids' own first.
 const opened = `uniform vec4 well, rows; ${wells}
-float stays() { return max(keeps * step(.02, flip.z), 
+float stays() { return max(keeps * step(.02, flip.z),
   left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy)); }
 // How much there is of a net at a place on it: its cords, which are as thin as they are seen.
 float corded(vec2 q) {
@@ -44,7 +43,12 @@ float corded(vec2 q) {
 export const solidNear = `#version 300 es
 precision highp float; precision highp int; in vec3 at, q; flat in int kind; flat in float keeps;
 uniform vec4 flip; out vec4 colour; ${opened}
-void main() { colour = vec4(stays() * (${Kinds.is('net')} ? corded(q.xy) : 1.)); }`;
+void main() {
+  float s = stays() * (${Kinds.is('net')} ? corded(q.xy) : 1.);
+  // Each point of the page is asked a little otherwise, or what is half open would be seen in rings.
+  float by = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))) - .5;
+  colour = vec4(s + by * .25 * step(.004, s) * step(s, .996));
+}`;
 
 // The picture of noise, in three ways, that every stuff has its unevenness from.
 export const grain = `uniform highp sampler3D grain;

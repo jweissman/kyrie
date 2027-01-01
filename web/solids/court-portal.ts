@@ -1,5 +1,5 @@
 import { court } from './court-measures';
-import type { Line } from './solid-types';
+import type { Line, V } from './solid-types';
 import type { Solids } from './solids';
 
 // The King's Tower door, which is the greatest thing in his court: four tall columns before the arch, and on them what
@@ -53,9 +53,11 @@ export class CourtPortal {
       const y = side < 0 ? wall + 0.34 : far + 0.1;
       const from = x + side * (out + 1.08) - wide / 2;
       of.beam([from - 0.12, y, 3.42], [from + wide + 0.12, y, 3.42], [0.06, 0.06], { stuff: 'gold', round: 0 });
-      of.hung({ many: [14, 16], out: [0, 1, 0], stuff: 'cloth', shade: 1.25, at: (across, down) =>
-        [from + across * wide,
-        y + 0.05 + 0.05 * Math.sin(across * 13 + side) * (0.3 + down), 3.4 - down * 2.5] });
+      of.hung({ many: [14, 16], out: [0, 1, 0], stuff: 'cloth', shade: 1.25,
+        at: CourtPortal.banner.bind(undefined, [from, y, side]) });
     }
+  }
+  private static banner(this: void, [x, y, side]: V, across: number, down: number): V {
+    return [x + across * 1.05, y + 0.05 + 0.05 * Math.sin(across * 13 + side) * (0.3 + down), 3.4 - down * 2.5];
   }
 }
