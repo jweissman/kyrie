@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kyrie · Prop inventory</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;max-width:1440px;padding:28px;color:#f4ebda;background:#101618;font:15px/1.48 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal 42px/1.14 Georgia,serif}h2{font-size:27px}
+small,label{font-size:12px;color:#c2ccc6}header small{color:#e0b678;text-transform:uppercase;letter-spacing:.2em}
+header,nav,.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header,.bar{justify-content:space-between}
+button,input,select{border-radius:6px;font:inherit;color:inherit;background:#202a2d;padding:8px 12px;border:1px solid #394346;min-width:0}
+button,select,summary{cursor:pointer}button:hover,button.on,button[aria-pressed=true]{border-color:#e0b678;color:#ffdaa0;background:#323330}
+:focus-visible{outline:2px solid #f3ca8f;outline-offset:2px}
+main{margin-top:20px}details{border-block:1px solid #384346;padding:14px 0;margin:10px 0 20px}
+summary{font:22px Georgia,serif;color:#edd4ae}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;margin:10px 0}
+th,td{font-weight:400;text-align:center;padding:3px}tr th:first-child{text-align:left;width:32%}th small{display:block}
+td button{width:100%;font-variant-numeric:tabular-nums;padding:6px;background:#1e2b2d}
+td button.empty{color:#e4b889;background:#2b2320}th:not(:first-child),.cap{text-transform:capitalize}
+#tools{display:grid;gap:10px;grid-template-columns:1.55fr repeat(4,1fr);margin:14px 0}
+input,select{width:100%;display:block;font-size:15px;margin-top:4px;color:#f3ead9}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;margin:16px 0}
+.card{padding:0 0 10px;overflow:hidden;text-align:left;position:relative;align-self:stretch;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover}.card b,.card small{display:block;padding:0 10px;overflow-wrap:anywhere}
+.card b{margin-top:8px;font-weight:540}.card span{position:absolute;top:7px;right:7px;background:#101617eb;padding:3px 8px;border-radius:4px}
+.bar em{font-style:normal;color:#f1c381}#more{display:block;margin:10px auto}
+dialog{background:#182225;color:inherit;max-width:min(460px,96vw);border:1px solid #6a6555;border-radius:10px;padding:20px}
+dialog::backdrop{background:#05090cd9}dialog img{width:124px;display:block;border-radius:6px;margin-bottom:15px}
+textarea{font:14px/1.5 monospace;display:block;width:100%;color:#e7cfaa;background:#101618;border:0;padding:10px;margin:8px 0 14px}
+p{color:#c7d0cb}#filters{padding-bottom:6px}#filters button{font-size:14px}
+#empty{padding:25px 0}#empty button{margin:8px 0}#how{max-width:84ch;margin:12px 0}
+[hidden]{display:none!important}
+@media(max-width:790px){body{padding:14px}h1{font-size:32px}#tools{grid-template-columns:1fr 1fr}#tools label:first-child{grid-column:1/-1}
+th small{display:none}th,td button{font-size:13px}td,th{padding:2px}#filters{gap:5px}#filters button{padding:7px}
+#grid{grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:8px}td button{padding:6px 3px}}
+</style></head><body>
+<header><div><small>Kyrie &nbsp; / &nbsp; Builder’s collection</small><h1>Prop inventory</h1></div>
+<button id="saved">Shortlist · 0</button></header>
+<details open><summary>Furnishings by place</summary>
+<p id="how">Distinct kinds / total placements, including grounds. Select a cell to inspect the pieces.
+Use the sample filter to look for alternatives. A zero opens the unused fittings for that role.</p>
+<div class="scroll"><table><thead id="head"></thead><tbody id="places"></tbody></table></div>
+<small>Each kind counts once per sample under its primary use. The palace is a reference plan. The city is a snapshot of one market and gatehouse pair. Wall treatments, patterns and small drawings are outside this count.</small>
+<p id="advice" style="margin:10px 0 0">Start with the city market. Twenty of its 31 fittings are braziers. Try a weighing bench, a stall with an awning and a public seat. The manor already has the models for a working kitchen and stillroom. Search for <b>breadoven</b>, <b>kneadingboard</b> and <b>alembic</b>.</p>
+</details>
+<main>
+<nav id="filters" aria-label="Primary use"></nav>
+<div id="tools">
+<label>Search inventory<input id="q" type="search" placeholder="e.g. library, elf, hammer"></label>
+<label>Collection<select id="group"></select></label>
+<label>Theme<select id="theme"></select></label>
+<label>Room request<select id="room"></select></label>
+<label>Sample<select id="sample"></select></label>
+</div>
+<div class="bar"><span id="count" aria-live="polite"></span><nav><button id="copyList" hidden>Copy selection</button><button id="reset">Reset filters</button></nav></div>
+<div id="grid"></div><p id="empty" hidden>No matches. Try a broader theme or reset the filters.</p>
+<button id="more">Show more</button>
+</main>
+<dialog id="detail" aria-labelledby="name">
+<div class="bar"><img id="large" alt=""><button id="close">Close</button></div>
+<h2 id="name"></h2><p id="tags"></p><p id="requested"></p><p id="seen"></p>
+<label id="source" for="snippet"></label><textarea id="snippet" readonly rows="5"></textarea>
+<div class="bar"><button id="copy">Copy JSON</button><button id="pin"></button></div>
+</dialog>
+<script>
+const {items,samples,pictures}=INVENTORY_DATA;
+const el=id=>document.getElementById(id), uses=Object.keys(samples[0].cells), saved=new Set();
+const groups={fixture:'Fixtures',pattern:'Patterns',setting:'Table & shelf',cut:'Stone cuts',window:'Windows',
+ hanging:'Hangings',profession:'Trade benches',ancestry:'Ancestry panels',motif:'Small drawings',part:'Pattern parts'};
+let use='',pinned=false,limit=48,current,results=[];
+function node(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+function option(id,value,text){el(id).add(new Option(text,value))}
+function distinct(values){return [...new Set(values)].sort()}
+function label(r){return r.id.replace(/^(profession|ancestry)\//,'').replace(/[-_]/g,' ')}
+function count(r,i){return r.group==='fixture'?samples[i].cells[r.use].kinds[r.id]||0:0}
+function init(){
+ option('group','','All collections');Object.entries(groups).forEach(([k,v])=>option('group',k,v));
+ option('theme','','All themes');distinct(items.map(r=>r.subject)).forEach(k=>option('theme',k,k));
+ option('room','','All rooms');distinct(items.flatMap(r=>r.rooms)).forEach(k=>option('room',k,k));
+ option('sample','','All entries');option('sample','unused','Absent from all four');
+ const header=node('tr','');for(const k of ['Sample',...uses])header.append(node('th',k));el('head').append(header);
+ samples.forEach((s,i)=>{
+   const row=node('tr',''),title=node('th',s.name);title.append(node('small',s.source));row.append(title);
+   option('sample','in'+i,'In '+s.name);option('sample','out'+i,'Absent · '+s.name);
+   for(const k of uses){
+     const c=s.cells[k],td=node('td',''),b=node('button',Object.keys(c.kinds).length+' / '+c.copies);
+     b.classList.toggle('empty',!c.copies);
+     b.setAttribute('aria-label',s.name+' '+k+' · '+(c.copies?'show placed':'show unused')+' fixtures');
+     b.onclick=()=>{clear();use=k;el('sample').value=(c.copies?'in':'out')+i;refresh();el('filters').scrollIntoView()};
+     td.append(b);row.append(td);
+   }
+   el('places').append(row);
+ });
+ for(const k of ['',...uses]){
+   const b=node('button',k||'All uses');b.className='cap';b.onclick=()=>{use=k;refresh()};el('filters').append(b)
+ }
+}
+function clear(){pinned=false;use='';for(const k of ['q','group','theme','room','sample'])el(k).value=''}
+function matches(r,i,terms){
+ if(pinned&&!saved.has(i)||use&&use!==r.use)return false;
+ const g=el('group').value,t=el('theme').value,room=el('room').value,s=el('sample').value;
+ if(g&&r.group!==g||t&&r.subject!==t||room&&!r.rooms.includes(room))return false;
+ if(s){
+   if(r.group!=='fixture')return false;
+   if(s==='unused'?samples.some((_,idx)=>count(r,idx)):!!count(r,+s.slice(-1))!==s.startsWith('in'))return false;
+ }
+ const words=[label(r),r.id,r.kind,r.group,r.subject,r.cycle,r.use,...r.tags,...r.rooms].join(' ').toLowerCase();
+ return terms.every(t=>words.includes(t))
+}
+function refresh(){
+ const terms=el('q').value.toLowerCase().trim().split(/\s+/);
+ results=items.map((_,i)=>i).filter(i=>matches(items[i],i,terms));
+ el('count').textContent=results.length+' of '+items.length+' entries'+(el('sample').value?' · fixtures only':'');
+ el('saved').textContent=(pinned?'Show all':'Shortlist')+' · '+saved.size;
+ el('saved').setAttribute('aria-pressed',pinned);el('copyList').hidden=!pinned||!results.length;
+ Array.from(el('filters').children).forEach((b,i)=>b.setAttribute('aria-pressed',(uses[i-1]||'')===use));
+ el('empty').textContent=pinned&&!saved.size?'Open any card to start a shortlist.':'No matches. Try a broader theme or reset the filters.';
+ el('empty').hidden=results.length>0;el('grid').replaceChildren();limit=0;more()
+}
+function more(){
+ for(const i of results.slice(limit,limit+48)){
+   const r=items[i],b=node('button',''),img=node('img','');img.src='data:image/png;base64,'+pictures[i];
+   img.alt='';img.loading='lazy';b.className='card';b.onclick=()=>inspect(i);
+   b.append(img,node('b',label(r)),node('small',groups[r.group]+' · '+r.subject));
+   const sample=el('sample').value,n=sample.startsWith('in')?count(r,+sample.slice(-1)):0;
+   if(n||saved.has(i))b.append(node('span',(saved.has(i)?'★ ':'')+(n?'× '+n:'')));
+   el('grid').append(b)
+ }
+ limit+=48;el('more').hidden=limit>=results.length
+}
+function inspect(i){
+ current=i;const r=items[i];el('name').textContent=r.id;el('large').src='data:image/png;base64,'+pictures[i];
+ el('tags').textContent=[groups[r.group],r.kind,r.use,r.subject,r.cycle,...r.tags].filter(Boolean).join(' · ');
+ el('requested').textContent=r.rooms.length?'Requested by '+r.rooms.join(', '):'';
+ el('seen').textContent=r.group==='fixture'?samples.map((s,j)=>s.name+' × '+count(r,j)).join(' · '):'';
+ el('source').textContent=r.source;el('snippet').value=JSON.stringify(r.value,null,2);
+ el('pin').textContent=saved.has(i)?'Remove from shortlist':'Add to shortlist';el('copy').textContent='Copy JSON';
+ el('detail').showModal()
+}
+async function copy(b,txt){
+ try{await navigator.clipboard.writeText(txt);b.textContent='Copied';setTimeout(()=>b.textContent=b.id==='copy'?'Copy JSON':'Copy selection',1200)}
+ catch{if(b.id==='copy'){el('snippet').select()}else{window.prompt('Copy the selected records',txt)}}
+}
+el('close').onclick=()=>el('detail').close();
+el('pin').onclick=()=>{saved.has(current)?saved.delete(current):saved.add(current);el('detail').close();const n=limit;refresh();while(limit<n&&limit<results.length)more()};
+el('saved').onclick=()=>{const was=pinned;clear();pinned=!was;refresh()};
+el('copy').onclick=()=>copy(el('copy'),el('snippet').value);
+el('copyList').onclick=()=>copy(el('copyList'),JSON.stringify(results.map(i=>({id:items[i].id,source:items[i].source,value:items[i].value})),null,2));
+el('reset').onclick=()=>{clear();refresh()};el('more').onclick=more;
+for(const k of ['q','theme','room'])el(k).oninput=refresh;
+el('sample').onchange=()=>{el('group').value=el('sample').value?'fixture':'';refresh()};
+el('group').onchange=()=>{if(el('group').value!=='fixture')el('sample').value='';refresh()};
+init();refresh();
+</script>
+</body></html>

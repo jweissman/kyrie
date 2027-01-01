@@ -1,0 +1,1 @@
+Maybe consider a little inventory and tagging items by function or theme or other broad categories so they're easy to select; and then maybe we could analyze a few terrain types (stately home, temple, palace, city quarter) and verticals (functional, comfort, mechanical, decoration) and see if there are places where we could use a content push

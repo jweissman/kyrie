@@ -1100,6 +1100,22 @@ An adventure branch writes what its author needed and the engine lacked in `doc/
 ([extending.md](../../packages/kyr-lang/doc/user-guide/introduction/extending.md)), which integration carries into the
 registers ([doc/adventures/README.md](../adventures/README.md)).
 
+### Choosing a map prop
+
+Run `bun scripts/props.ts mechanical forge` to see fittings with both terms, or search for `forest`,
+`seating`, `library`, `profession/smith` or a drawing such as `hammer`. Use `json` for the whole inventory
+and `report` for a comparison of [four places](../design/2027-01-01-prop-inventory.md).
+
+For a visual picker, run `scripts/machine/heavy.sh bun scripts/props.ts html > /tmp/kyrie-prop-inventory.html`.
+Open the file locally. Choose a card to copy its JSON or keep several on a shortlist until the page closes.
+Each snippet names its destination. Adjust position and footprint to fit. A room request includes possible
+choices of a cycle, even ones that might be crowded out. The sample filter counts actual floor fixtures.
+For a named pattern use the room list in `prop-patterns.json`. A small drawing or a pattern part is a layer
+inside a recipe. A cut needs a fixture with a position and facing. A hanging needs a clear wall.
+
+For new kinds, give the fitting a subject in `scripts/props/tags.ts`. This is a builder's search aid.
+The world determines the actions available to the player.
+
 ### Composing a map prop
 
 Write a named pattern in `data/generation/prop-patterns.json`. A part is a motif from

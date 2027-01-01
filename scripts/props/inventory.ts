@@ -1,0 +1,113 @@
+import type { Glazing, Hanging, Point, StructureLand, StructureCut, StructureLaid, StructureThing } from 'kyr-cartographer';
+import { motifs } from '../../packages/kyr-cartographer/src/relief/motifs';
+import patterns from '../../data/generation/prop-patterns.json';
+import stands from '../../data/generation/stands.json';
+import { PropBook, type PropTable } from '../../src/topology/prop-book';
+import type { StandTable } from '../../src/topology/stood-places';
+import { cycles, drawings, fittings, subjects, wayside, type Subject, type Use } from './tags';
+
+type Group = 'fixture' | 'pattern' | 'setting' | 'cut' | 'profession' | 'ancestry' | 'window' | 'hanging' | 'part' | 'motif';
+export interface Item {
+  id: string; group: Group; kind?: StructureThing; use: Use; subject: Subject; cycle?: string;
+  tags: readonly string[]; rooms: string[]; source: string; value: object; size: Point;
+}
+
+const settings = { chart: 'study', letter: 'study', volumes: 'study', game: 'leisure', loaves: 'food',
+  roots: 'food', cups: 'food', crocks: 'storage' } satisfies Record<StructureLaid, Subject>;
+const sizes: Partial<Record<StructureThing, Point>> = {
+  sofa: [2, 1], statue: [2, 2], tree: [2, 2], fir: [2, 2], figure: [2, 2], table: [2, 1],
+  pipe: [3, 1], greatthrone: [2, 2], sunthrone: [3, 3], greatfire: [3, 3], basin: [2, 2], billiard: [3, 2],
+  piano: [2, 2], turbine: [2, 2], machine: [2, 2], cage: [2, 2], idol: [2, 2], bell: [2, 2], coffin: [1, 2],
+  crystal: [2, 2], iceform: [2, 2], coldoven: [2, 2], bier: [1, 2], willow: [2, 2], highaltar: [3, 1],
+};
+
+// Read the actual cycles and the rooms asking for them. A possible choice is different from a placed fixture.
+export class Inventory {
+  private static readonly table = patterns as unknown as PropTable;
+  static readonly book = new PropBook(this.table);
+  private static readonly roles = (stands as unknown as StandTable).roles;
+  private static readonly patterns = 'prop-patterns.json · rooms';
+  private static readonly plain = 'stands.json · pieces';
+  static all(): Item[] {
+    const base = (Object.keys(fittings) as (keyof typeof fittings)[]).map(id => this.basic(id, fittings[id]));
+    const laid = (Object.keys(settings) as StructureLaid[]).map(id =>
+      this.basic(id === 'crocks' ? 'shelf' : 'table', settings[id], id));
+    const cuts: StructureCut[] = ['spire', 'block', 'blades', 'fan', 'thicket', 'hourglass', 'round', 'lozenge'];
+    const gems = cuts.map((id): Item => ({ ...this.entry(id, 'cut', 'jewels'), kind: 'gem',
+      source: 'StructureFixture', value: { kind: 'gem', cut: id } }));
+    const named = Object.keys(this.table.patterns).map(id => this.named(id));
+    return [...base, ...named, ...laid, ...gems, ...this.walls(), ...this.pairs('ancestry'), ...this.pairs('profession'),
+      ...this.drawings()];
+  }
+  // Small drawings can be used on a bench, panel or hanging. They are not loose treasure in a room.
+  private static drawings(): Item[] {
+    return Object.entries(motifs).filter(([, strokes]) => Array.isArray(strokes)).map(([id]) => ({
+      ...this.entry(id, 'motif', drawings[id]!), kind: 'find', source: 'prop-patterns.json · patterns', value: [id],
+      tags: Object.entries(this.table.classes).filter(([, pair]) => pair.includes(id)).map(([role]) => role),
+    }));
+  }
+  private static entry(id: string, group: Group, subject: Subject): Item {
+    const use = (Object.keys(subjects) as Use[]).find(k => (subjects[k] as readonly string[]).includes(subject));
+    if (!use) { throw new Error(`Missing use for ${id}`); }
+    return { id, group, subject, use, rooms: [], tags: [], value: {}, source: this.plain, size: [1, 1] };
+  }
+  private static basic(kind: StructureThing, subject: Subject, laid?: StructureLaid): Item {
+    const asks = Object.entries(this.roles).flatMap(([room, role]) =>
+      role.pieces.filter(p => p.kind === kind && (!laid || p.laid === laid)).map(piece => ({ room, piece })));
+    const piece = asks[0]?.piece;
+    const size: Point = laid ? kind === 'shelf' ? [2, 1] : [5, 2] :
+      sizes[kind] ?? [piece?.across ?? 1, piece?.along ?? 1];
+    return { ...this.entry(laid ?? kind, laid ? 'setting' : 'fixture', subject), kind, size,
+      rooms: [...new Set(asks.map(a => a.room))], value: { kind, how: piece?.how ?? 'walls', across: size[0],
+        along: size[1], ...laid && { laid } } };
+  }
+  private static pairs(group: 'ancestry' | 'profession'): Item[] {
+    const panel = group === 'ancestry', cycle = panel ? 'ancestries' : 'professions';
+    return Object.entries(this.table[cycle]).map(([name, tags]) =>
+      this.pick({ ...this.entry(`${group}/${name}`, group, panel ? 'heraldry' : 'trade'),
+        kind: panel ? 'inlay' : 'worktable', cycle, tags }));
+  }
+  private static named(id: string): Item {
+    const cycle = Object.keys(this.table.cycles).find(k => this.table.cycles[k]!.includes(id));
+    const tags = this.table.patterns[id]!.map(p => p[0]);
+    const single: Record<string, [StructureThing, Subject]> = { sentinel: ['effigy', 'sculpture'],
+      'bank-willow': ['canopy', 'garden'], 'moon-wheel': ['instrument', 'instruments'], equator: ['instrument', 'instruments'] };
+    const type = cycle ? cycles[cycle] ?? ['wayside' as const, wayside[id]!] : single[id];
+    if (!type) {
+      if (!['furnace', 'pedestal', 'plinth'].includes(id)) { throw new Error(`Unclassified pattern ${id}`); }
+      return { ...this.entry(id, 'part', id === 'furnace' ? 'production' : 'architecture'), tags, source: 'prop-patterns.json · patterns', value: [id] };
+    }
+    const [kind, subject] = type;
+    return this.pick({ ...this.entry(id, 'pattern', subject), kind, cycle, tags });
+  }
+  private static pick(item: Item): Item {
+    const { id, kind, cycle } = item;
+    const asks = Object.entries(this.table.rooms).flatMap(([room, picks]) => picks
+      .filter(p => p.pick === cycle || p.pick === id).map(piece => ({ room, piece })));
+    const rooms = asks.map(a => a.room), piece = asks[0]?.piece;
+    const size: Point = [piece?.across ?? (kind === 'table' || id === 'equator' ? 2 : 1),
+      piece?.along ?? (id === 'equator' ? 2 : 1)];
+    if (kind === 'chair' || kind === 'table' || kind === 'wayside') {
+      for (const [role, { pieces }] of Object.entries(this.roles)) {
+        const land = kind === 'wayside' ? cycle as StructureLand : 'forest';
+        if (this.book.pieces(role, pieces, 'inventory', land).some(p => kind === 'wayside' ? p.prop?.name === id : p.kind === kind)) {
+          rooms.push(role);
+        }
+      }
+    }
+    return { ...item, size, rooms, source: this.patterns, value: { kind, pick: id, how: piece?.how ?? 'walls',
+      across: size[0], along: size[1], after: piece?.after ?? 0 } };
+  }
+  private static walls(): Item[] {
+    const glass: Glazing[] = ['astrolabe', 'arbour', 'shutters', 'lattice', 'quarries'];
+    const cloth: Hanging['cut'][] = ['banner', 'pennants', 'drape'];
+    const rooms = Object.entries(this.roles);
+    const windows = glass.map((id): Item => ({ ...this.entry(id, 'window', 'glass'),
+      rooms: rooms.filter(([, r]) => r.glazing === id).map(([role]) => role),
+      source: 'stands.json · role', value: { glazing: id } }));
+    const hangings = cloth.map((id): Item => ({ ...this.entry(id, 'hanging', 'heraldry'),
+      rooms: rooms.filter(([role]) => this.book.hanging(role, 'inventory', 'forest')?.cut === id).map(([role]) => role),
+      source: 'StructureRoom · hanging', value: { cut: id, colour: [29, 115, 85], devices: ['moon', 'leaf'] } }));
+    return [...windows, ...hangings];
+  }
+}

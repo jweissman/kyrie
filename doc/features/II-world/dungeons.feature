@@ -1852,6 +1852,16 @@ Feature: Dungeons and sites
     In: windows in working rooms
     Test: lets light between the slats and through the stars of the pierced screen
 
+  Scenario: A builder can choose a fitting by its use, subject and room
+    Spec: test/structures-drawn.test.ts
+    In: a builder choosing a map prop
+    Test: gives each selection a subject, a source and a usable recipe
+
+  Scenario: The inventory distinguishes repeated fittings from different kinds in a place
+    Spec: test/structures-drawn.test.ts
+    In: a builder choosing a map prop
+    Test: counts one kind for repeated placements and keeps the variants off the floor tally
+
   Scenario: Books stand inside the shelves of long and short cases
     Spec: test/structures-drawn.test.ts
     In: the fittings of a great place

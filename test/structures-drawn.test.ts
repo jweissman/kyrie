@@ -11,6 +11,8 @@ import { PropBook, type PropTable } from '../src/topology/prop-book';
 import stands from '../data/generation/stands.json';
 import { StoodPlaces, type StandTable } from '../src/topology/stood-places';
 import { Structures } from '../src/topology/structures';
+import { Inventory } from '../scripts/props/inventory';
+import { Places } from '../scripts/props/places';
 import { PlanWarm } from '../web/reader/plans/plan-warm';
 
 // Buildings of every kind there is a drawing for (DR-665, OR-13976): eleven kept from the first trial of them, each
@@ -412,5 +414,35 @@ describe('furnishing a room', () => {
     expect(PlanTurn.of(plan).shapes!.hangings).toContainEqual({ ...cloth, at: [plan.height - y, x], side: 0 });
     const hidden = PlanKnown.of(plan, { rooms: new Set(), ways: new Set(), leaving: new Set() });
     expect(hidden.shapes!.hangings).toEqual([]);
+  });
+});
+
+describe('a builder choosing a map prop', () => {
+  const items = Inventory.all();
+  it('gives each selection a subject, a source and a usable recipe', () => {
+    const picks = items.filter(i => 'pick' in i.value);
+    const book = new PropBook(patterns as unknown as PropTable);
+    expect(new Set(items.map(i => i.group + '/' + i.id)).size).toBe(items.length);
+    expect(items.filter(i => !i.subject || !i.source || !i.use || !i.id)).toEqual([]);
+    expect(picks.filter(i => book.patterns.of(i.id).parts.length === 0)).toEqual([]);
+    expect(items.filter(i => i.group === 'profession').length).toBe(Object.keys(patterns.professions).length);
+    expect(items.find(i => i.id === 'profession/smith')?.rooms).toContain('forge');
+    expect(items.find(i => i.id === 'eel-pot')?.cycle).toBe('shore');
+    expect(items.find(i => i.id === 'quarries')?.rooms).toContain('library');
+    expect(items.find(i => i.id === 'blue-fan')?.rooms).toContain('library');
+    expect(items.find(i => i.id === 'alembic')).toMatchObject({ use: 'mechanical', subject: 'production' });
+    const pick = items.find(i => i.id === 'walnut-inlay')!;
+    const table = { ...patterns, rooms: { study: [pick.value] } } as unknown as PropTable;
+    expect(new PropBook(table).pieces('study', [], 'key')[0]?.prop?.name).toBe(pick.id);
+  });
+  it('counts one kind for repeated placements and keeps the variants off the floor tally', () => {
+    const samples = Places.of(items);
+    expect(samples.map(s => s.name)).toEqual(['Stately home', 'Temples', 'Palace', 'City quarter']);
+    const home = samples[0]!, { fixtures } = Structures.all().find(s => s.id === 'manor')!;
+    const cells = Object.values(home.cells), ids = cells.flatMap(c => Object.keys(c.kinds));
+    expect(ids.sort()).toEqual([...new Set(fixtures.map(f => f.kind))].sort());
+    expect(cells.reduce((n, c) => n + c.copies, 0)).toBe(fixtures.length);
+    expect(home.cells.comfort.kinds.stool).toBe(fixtures.filter(f => f.kind === 'stool').length);
+    expect(Places.of(items.filter(i => i.group === 'fixture'))).toEqual(samples);
   });
 });

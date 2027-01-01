@@ -1,0 +1,23 @@
+import '../src/boot/preload';
+import { Inventory } from './props/inventory';
+import { Plates } from './props/plates';
+import { Places } from './props/places';
+
+const items = Inventory.all();
+const [command, ...terms] = process.argv.slice(2);
+if (command === 'html') {
+  const page = await Bun.file(new URL('./props/catalog.html', import.meta.url)).text();
+  const data = JSON.stringify({ items, samples: Places.of(items), pictures: Plates.of(items) });
+  await Bun.write(Bun.stdout, page.replace('INVENTORY_DATA', () => data.replaceAll('<', '\\u003c')));
+} else if (command === 'report') {
+  console.log(Places.report(items));
+} else if (command === 'json') {
+  console.log(JSON.stringify({ items, samples: Places.of(items) }));
+} else {
+  for (const item of items) {
+    const words = [item.id, item.kind, item.group, item.use, item.subject, item.cycle, ...item.rooms, ...item.tags];
+    if ([command, ...terms].every(t => !t || words.join(' ').toLowerCase().includes(t.toLowerCase()))) {
+      console.log([item.id, item.use, item.subject, item.source, JSON.stringify(item.value)].join('\t'));
+    }
+  }
+}

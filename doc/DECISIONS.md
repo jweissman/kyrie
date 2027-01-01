@@ -5815,6 +5815,10 @@ the room. Let their construction distinguish them there. Poles project from a bi
 rests on stone, the strings of a bow span open air. A tool can be worked in the round on the bench
 and in low relief on a panel.
 
+In the [inventory](architecture/mission-22/beta/asks/2027-01-01-prop-inventory.md), a builder chooses
+by use and subject. Count kinds and placements separately in [the comparison](design/2027-01-01-prop-inventory.md).
+A whole profession's worth of tools can dress a single bench. The inventory gives no new power to a fitting.
+
 ### DR-688 · An effect is a substance in a shape through its moments, and the braziers burn first · 2026-12-31 · active
 
 The owner, 31 December: "take what we have of the embers and start designing a simple pattern language for expressing different
