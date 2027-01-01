@@ -13,7 +13,8 @@ import { HallRats, type Rat } from './hall-rats';
 // is down as that is whole.
 export class HallBeasts {
   static readonly of = { slinger: 'slinger', trapper: 'trapper', archer: 'archer', ogre: 'ogre', goblin: 'goblin',
-    wolf: 'wolf', zombie: 'dead', gnoll: 'gnoll' } as const;
+    wolf: 'wolf', zombie: 'dead', gnoll: 'gnoll',
+    adept: 'adept' } as const;
   static readonly names: readonly string[] = Object.values(HallBeasts.of);
   // Those that walk, with how much of a full pace.
   private static readonly walks = 0.5;
@@ -23,15 +24,18 @@ export class HallBeasts {
     const { kind } = rat;
     if (kind === 'rat') { return undefined; }
     const slow = kind === 'ogre' || kind === 'zombie', swing = HallBeasts.swing(rat), hurt = HallMarks.hurt(rat);
-    const draws = HallBeasts.draws(rat);
+    const draws = kind === 'adept' ? undefined : HallBeasts.draws(rat);
     return { of: HallBeasts.of[kind], facing: HallFalls.facing(rat, still), gone: rat.gone,
       pace: HallRats.runs(rat) ? slow ? HallBeasts.walks : 1 : 0, lies: HallRats.down(rat), swing,
       ...rat.whirls !== undefined && { whirls: rat.whirls / 1000 }, ...draws !== undefined && { draws },
       ...!still && !swing && { hurt } };
   }
   // How far through its blow one is: drawn back, held there, and home as the blow falls.
-  static swing({ raised, smote, bites }: Rat): number {
-    const { blow: { back, home } } = BeastPlayed, { up } = HallBeasts;
+  static swing(rat: Rat): number {
+    const { raised, smote, bites } = rat, { blow: { back, home } } = BeastPlayed, { up } = HallBeasts;
+    // An adept has its staff up while a spell gathers at the head of it, and brings it down to let that go.
+    const casts = rat.kind === 'adept' ? HallBeasts.draws(rat) : undefined;
+    if (casts !== undefined) { return casts < 1 ? back * Math.max(0.01, Math.min(1, casts * 3)) : back + (1 - back) * (casts - 1); }
     const since = raised ? raised.since / raised.up : bites === undefined ? undefined : bites / HallRats.bites;
     if (since !== undefined) {
       return since < up.back ? back * Math.max(0.01, since / up.back)

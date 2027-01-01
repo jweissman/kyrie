@@ -3,10 +3,11 @@ import { HallDecoys } from './hall-decoys';
 import { HallDouble } from './hall-double';
 import { HallFireball } from './hall-fireball';
 import { HallFlames } from './hall-flames';
+import { HallGlobe } from './hall-globe';
 import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
 import { HallSphere } from './hall-sphere';
-import type { Around, Stands } from './hall-standing';
+import type { Around, Passing, Stands } from './hall-standing';
 import type { Body, Likeness, Place, Rolling, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
@@ -49,6 +50,7 @@ export class HallSlots {
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast);
       case 'field': return new HallWeb(around);
+      case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around) : new HallWard(id, around, cast);
       case 'ball': return new HallFireball(id, around, cast);
       default: return new HallWard(id, around, cast);
     }
@@ -93,6 +95,8 @@ export class HallSlots {
   apart(by: Body): Body['fighter']['statuses'] {
     return by.kind === 'wolf' ? this.of(HallImages)?.apart() ?? [] : [];
   }
+  // Where a spell of somebody's dies on its way, if there is a globe to stop it.
+  stops(spell: Passing): Place | undefined { return this.of(HallGlobe)?.stops(spell); }
   leads(all: readonly Body[], tick: number): void { this.of(HallDecoys)?.leads(all, tick); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }

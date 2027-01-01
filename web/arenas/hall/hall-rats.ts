@@ -39,7 +39,8 @@ export class HallRats {
   // stops by turns.
   private static readonly takes = { falling: 260, standing: 130 } as const;
   static is(id: string): boolean { return id !== HallNames.you; }
-  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'trapper', 'archer', 'ogre', 'goblin', 'wolf', 'zombie', 'gnoll'];
+  private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'trapper', 'archer', 'ogre', 'goblin', 'wolf', 'zombie',
+    'gnoll', 'adept'];
   clear(): void { this.all.clear(); }
   // What is told of one to the page: its number, across and down, whether a web holds it and whether it is a dire rat,
   // and its kind.

@@ -29,7 +29,7 @@ export class Peoples {
   private static readonly held: Readonly<Record<Arms, readonly [as: string, drawn: string, part: string]>> = {
     blade: ['longsword', 'sword', 'sword'], club: ['club', 'club', 'club'], axe: ['club', 'club', 'axe'],
     hammer: ['club', 'club', 'hammer'], spear: ['staff', 'staff', 'spear'], sling: ['', '', ''],
-    bow: ['', '', ''] };
+    staff: ['staff', 'staff', ''], bow: ['', '', ''] };
   // Those who may be in a crowd, by the names that they go by there; and how many of each are made, no two alike.
   static readonly met = told.met as Readonly<Record<string, Omit<Member, 'n'> & { people: string }>>;
   static readonly many = 6;

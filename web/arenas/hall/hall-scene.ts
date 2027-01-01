@@ -1,6 +1,8 @@
 import type { Point } from 'kyr-cartographer';
 import type { Effect } from '../../effects/effect-types';
 import { FireParts, type Shown } from '../../effects/spells/fire-parts';
+import { Globe } from '../../effects/spells/globe';
+import { GlobePlain } from '../../effects/spells/globe-plain';
 import { Ward } from '../../effects/spells/ward';
 import { WardPlain } from '../../effects/spells/ward-plain';
 import { ArenaFigure, type Look } from '../arena-figure';
@@ -15,6 +17,7 @@ import { HallBeasts } from './hall-beasts';
 import { HallFoes } from './hall-foes';
 import type { HallFloor } from './hall-floor';
 import { HallGlows } from './hall-glows';
+import { HallHex } from './hall-hex';
 import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
 import { HallPale } from './hall-pale';
@@ -186,10 +189,21 @@ export class HallScene {
     const jets = FireParts.both(HallTaken.shown(play, still), play.jets.shown(rats.all, still));
     const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
       lights: HallBurnt.lights(rats.all, still) };
-    const shown = [jets, seen, burning, ...play.shield.shown(at, still).map(w => Ward.at(w))]
+    const shown = [jets, seen, burning, play.hexes.shown(rats.all, still),
+      ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w))]
       .reduce((all, one) => FireParts.both(all, one));
     const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
+  }
+  // A globe, the side of it behind whoever plays and the one before them; and the spells of foes.
+  private globes({ points, still }: Page): Stood[] {
+    const { play: { globe, hexes, walk: { at } }, lens } = this, unit = lens.scale * points;
+    return [...globe.shown(at, still).flatMap(one => [-1, 1].map((side): Stood => ({ id: `${one.key}/${side}`,
+      at: [at[0], at[1] + side * one.far], put: this.put(at, points), unit, tall: one.far * 2.4, wide: one.far * 2.2,
+      draw: GlobePlain.draw.bind(undefined, one, side) }))),
+    ...[...hexes.all.values()].filter(h => h.over === undefined).map((h): Stood => ({ id: h.key, at: h.at,
+      put: this.put(h.at, points), unit, tall: 1, wide: 0.5,
+      draw: HallHex.plain.bind(undefined, HallHex.colour(h.ability)) }))];
   }
   // The panes of a shield of force, for a painter without effects, each in its own place among those who stand there.
   private shields({ points, still }: Page): Stood[] {
@@ -212,7 +226,7 @@ export class HallScene {
     const things = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
       ...play.found.things(), ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
-      ...lit ? [] : this.shields(page), ...this.alike(points),
+      ...lit ? [] : [...this.shields(page), ...this.globes(page)], ...this.alike(points),
       ...this.glows.shares(at, play.selves),
       ...this.fires.things(play.spells, at, lit), ...floor.things]
       .sort((a, b) => a.at[1] - b.at[1]);
