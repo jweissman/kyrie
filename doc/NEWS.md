@@ -600,6 +600,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - In the hall the view no longer lurches after a level's films, by which everybody could turn into black boxes for the rest of a run; and a dead ogre stoops through a narrow door, where it stood for good.
 - Two people who are heard in two places are told of as two (OR-14391).
 - The net of light in the hall's pools no longer goes first when a screen falls behind: it costs next to nothing, and was missed.
+- In the castle the view goes with whoever walks from the first frame; it was up to four tenths of a second behind at a turn. From the hand to the eye, and every frame, now has a budget (DR-744).
 
 ## Next to land
 
