@@ -461,6 +461,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A push is checked for what it could have broken** (OR-14222, DR-706): a fourth job beside the three runs the specs that name what its data changed.
 - **The survival game in the round** (OR-14056): with X the mage and the rats are solid, the bolts light what they go by, and a rat that is struck
   shrinks back. A wall no longer hides the number of what was lost.
+- **A long arcade goes south from the great hall to the gate** (OR-14201): out of the hall's south end, under the night, a road between two rows of
+  arches with a court on either hand, a round forecourt with the old star, and the gatehouse across the end. The arches are drawn over whoever
+  walks beneath them. The gate is shut as yet.
+- **A net of light on the bed of the water** (OR-14215), blue from the sky and amber from a fire; whoever wades breaks it. And what each part of the
+  hall costs to draw is kept in one ledger, shown under F.
+- **"Rats in the hall" stands behind the sword** (OR-14056), among the arenas: the survival game is begun from the title, and Escape comes back.
 
 ## Next to land
 
