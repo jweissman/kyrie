@@ -434,6 +434,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   moon's month about it, a throne and a chapel behind it, reached by the sword on the title. It opens with its effects off: X puts on the fires,
   their light, the mist, the water and the leaves, and F says how evenly it is drawn and how soon a key is shown. From a key to the screen it
   takes half of what the plain hall took, effects on or off, by turns in one browser on one machine.
+- **The hall makes its effects ready before X is pressed** (OR-14214): what the card must make for them is made while the page rests, and a picture
+  is sent to the card one to a frame, so that the first press of X is no longer a second's stop.
 
 ## Next to land
 
