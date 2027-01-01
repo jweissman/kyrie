@@ -114,7 +114,7 @@ export class Undertaken {
     return this.kind === 'favour' ? !this.ends.length || this.ends.some(e => c.world.test(e))
       : !Undertakings.held(c).some(o => this.own(o.id));
   }
-  // Whether its own aim is met, as the record has it and the page says it ("Your aim is met: now find the bottom of the
+  // Whether its own aim is met, as the record has it and the page says it ("… is met. Now find the bottom of the
   // barrow"), and the page has gone on to the next part of it, which is an undertaking of its own from then (Held takes
   // it up in its turn): the first level's far side come to, it had been written left there for the bottom still to
   // find, and the bottom then held to again (OR-12931). Never one led on for the same end ("Your aim now: You have the

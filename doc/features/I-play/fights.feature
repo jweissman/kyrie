@@ -1874,6 +1874,18 @@ Feature: Fights that cost
       spent is OR-13506 (DR-564)
     When: M22-beta, Game
 
+  @OR-14219 @P1 @requirement
+  Scenario: One who gets by the first foe meets another danger within twenty presses
+    Wanted: A careful hand had the bone-house beetle on the way at press 8, "Should be won", and got by it with a stone
+      thrown past, as the page offered. Then the vault (5 presses), the sale of what was in it (9), a hand hired (5),
+      the boy in the crypt and his sister told (11), the voice (4) and the way down (9), and the eels, the next foe of
+      any kind, at press 52 | careful of batch 67's plays, 31 December, its turns read one by one; the impatient player
+      fought at press 6, the wanderer at 25
+    How: another worth a fight, or the same one again, on the way that the gold leads; none put in anybody's way in the
+      village
+    Status: open (31 Dec)
+    When: M22-beta, Game
+
   @OR-13506 @P2 @requirement
   Scenario: A fight put to the player spends something
     Wanted: Of the 17 fights put to a warrior in the site's four countries, nine ended with no wound, no spell and nothing

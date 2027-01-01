@@ -95,8 +95,8 @@ export interface ActionFeedback {
   // the words of what the place showed before it (PlayerSnapshot.observations): what a life's first page showed is
   // not told again where the first act teaches by it (TaughtSigns).
   closed?: string; shown?: string[];
-  // The aim followed, met by it (AimMet): on, the aim followed now in its place, in its words.
-  met?: { on?: string };
+  // The aim followed, met by it (AimMet): on, the aim followed now in its place, in its words; which, the one met.
+  met?: { on?: string; which?: string };
   // The aim followed, gone without being met (its story gone on to the next), and the one followed in its place.
   turned?: { on: string };
   // What a word with somebody gave it to do, not followed (AimMet.given), each in its words.
