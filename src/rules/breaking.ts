@@ -36,11 +36,14 @@ export class Breaking {
   }
   // What is wrong in how the catalogue has a kind of armour, or how it breaks: every suit that was made by hands and
   // guards at all breaks.
-  static unfit({ armor, breaks, category }: Pick<ItemKind, 'armor' | 'breaks' | 'category'>): string[] {
+  static unfit({ armor, breaks, category, spares, slot, modifiers, hooks }: ItemKind): string[] {
     const made = category === 'armor' && !!armor && armor.type !== 'inherent' && armor.ac > 0;
     return [...armor && !Number.isInteger(armor.ac) ? ['armour needs an integer ac'] : [],
       ...made && !breaks ? ['a suit of armour needs a hardness and hit points'] : [],
       ...breaks && !(Number.isSafeInteger(breaks.hardness) && breaks.hardness >= 0
-        && Number.isSafeInteger(breaks.hits) && breaks.hits > 0) ? ['what breaks needs a hardness and hit points'] : []];
+        && Number.isSafeInteger(breaks.hits) && breaks.hits > 0) ? ['what breaks needs a hardness and hit points'] : [],
+      // It is gone at a blow, and whatever else it gave would have to go with it.
+      ...spares && (!slot || armor || breaks || modifiers || hooks) ? ['what takes one blow is worn, and gives nothing else']
+        : []];
   }
 }

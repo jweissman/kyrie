@@ -146,7 +146,7 @@ export class CanonRuntime {
       ...i.grants?.ability ? { ability: i.grants.ability } : {},
       ...i.modifiers ? { modifiers: i.modifiers } : {}, ...i.hooks ? { hooks: i.hooks } : {},
       ...i.weapon ? { weapon: i.weapon } : {}, ...i.armor ? { armor: i.armor } : {},
-      ...i.breaks ? { breaks: i.breaks } : {},
+      ...i.breaks ? { breaks: i.breaks } : {}, ...i.spares ? { spares: true } : {},
       ...i.use ? { use: i.use } : {}, ...i.casterLevel !== undefined ? { casterLevel: i.casterLevel } : {},
       ...i.fuel ? { fuel: i.fuel } : {}, ...i.food ? { food: true } : {},
       ...i.charts ? { charts: true } : {},
