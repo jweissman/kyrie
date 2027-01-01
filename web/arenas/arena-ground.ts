@@ -1,6 +1,9 @@
 import { Reach, Runs, type Point } from 'kyr-cartographer';
 import type { Arena } from './arena-types';
 
+// A round on a floor: its middle, and how far it goes from that.
+export type Round = readonly [x: number, y: number, far: number];
+
 // The floor of an arena as it is walked on: where a body is stopped, and the way from one place to another. Nothing of
 // it is drawn, so that a walk can be gone through again with no page.
 export class ArenaGround {
@@ -21,6 +24,9 @@ export class ArenaGround {
   private readonly across: number;
   // What else stands on the floor for now: where it puts a body that would be at a place (ArenaLoose).
   else?: (at: [number, number], wide: number) => [number, number];
+  // What of that is too heavy to be shoved: the same rounds again while none of it has moved.
+  heavy?: () => readonly Round[];
+  private hard?: { rounds: readonly Round[]; held: readonly number[] };
   constructor({ wide, tall, fine, step }: Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] }) {
     const by = fine / ArenaGround.coarse, coarse = new Uint8Array(wide * tall * ArenaGround.coarse ** 2);
     [this.wide, this.tall, this.fine] = [wide * fine, tall * fine, fine];
@@ -161,8 +167,32 @@ export class ArenaGround {
     return best;
   }
   // The way from one place to another, corner by corner, the last of them the place itself; nothing where there is
-  // none.
+  // none. It goes round whatever is too heavy to be shoved, unless that shuts it, and then up against that.
   way(from: Point, to: Point): Point[] {
+    const { fits } = this.reach, held = this.held();
+    for (const s of held) { fits[s] = 0; }
+    const round = this.found(from, to);
+    for (const s of held) { fits[s] = 1; }
+    return round.length ? round : this.found(from, to);
+  }
+  // The points where a body could stand but for what is heavy.
+  private held(): readonly number[] {
+    const rounds = this.heavy?.() ?? [];
+    if (this.hard?.rounds === rounds) { return this.hard.held; }
+    const { reach: { fits } } = this, { coarse, round } = ArenaGround, held = new Set<number>();
+    for (const [x, y, far] of rounds) {
+      const want = far + round, n = Math.ceil(want * coarse) + 1, middle = this.point([x, y]);
+      for (let j = -n; j <= n; j++) {
+        for (let i = -n; i <= n; i++) {
+          const s = middle + j * this.across + i, [mx, my] = this.middle(s);
+          if (fits[s] && Math.hypot(mx - x, my - y) < want) { held.add(s); }
+        }
+      }
+    }
+    this.hard = { rounds, held: [...held] };
+    return this.hard.held;
+  }
+  private found(from: Point, to: Point): Point[] {
     const start = this.near(from, 2), end = this.near(to);
     if (!start || !end) { return []; }
     const far = this.reach.from(end), steps = [1, -1, this.across, -this.across, 1 + this.across, 1 - this.across,

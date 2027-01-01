@@ -1,7 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import { ArenaBlows, type Figures } from './arena-blows';
 import type { ArenaDraws } from './arena-draws';
-import type { ArenaGround } from './arena-ground';
+import type { ArenaGround, Round } from './arena-ground';
 import { ArenaThings, type Thing } from './arena-things';
 import type { Arena } from './arena-types';
 
@@ -22,6 +22,8 @@ export class ArenaLoose {
   private static readonly drag = 0.85;
   private static readonly springs = 0.4;
   private static readonly falls = 0.022;
+  // The heaviest that is shoved, in pounds.
+  private static readonly light = 45;
   // How hard a knock is before it does harm, in squares a tick.
   private static readonly knock = 0.16;
   all: Thing[];
@@ -31,6 +33,7 @@ export class ArenaLoose {
   constructor(private readonly arena: Arena, private readonly ground: ArenaGround, private readonly draws: ArenaDraws) {
     this.all = (arena.loose ?? []).map(l => ArenaThings.of(l));
     ground.else = this.out.bind(this);
+    ground.heavy = this.heavy.bind(this);
   }
   get awake(): Thing[] { return this.all.filter(t => t.awake); }
   // Where a body that would be at a place is put by what stands there; broken pieces are walked over.
@@ -48,12 +51,23 @@ export class ArenaLoose {
     }
     return [x, y];
   }
+  // Whatever is no piece and is not shoved along by whoever walks against it.
+  private heavy(): readonly Round[] {
+    const { all, stirred, lay } = this;
+    if (lay?.all === all && lay.stirred === stirred) { return lay.rounds; }
+    const rounds = all.filter(t => t.weight > ArenaLoose.light && t.piece === undefined)
+      .flatMap(t => ArenaThings.feet(t).map(([x, y]): Round => [x, y, t.round]));
+    this.lay = { all, stirred, rounds };
+    return rounds;
+  }
+  // The same rounds for as long as nothing has moved or been broken.
+  private lay?: { all: readonly Thing[]; stirred: number; rounds: readonly Round[] };
   // Whoever walks against something light shoves it along.
   shoved(at: Point, [dx, dy]: Point): void {
     const pace = Math.hypot(dx, dy);
     if (pace < 0.03) { return; }
     for (const t of this.all) {
-      if (t.weight > 45 || t.piece !== undefined || this.gap(t, at) > 0.5) { continue; }
+      if (t.weight > ArenaLoose.light || t.piece !== undefined || this.gap(t, at) > 0.5) { continue; }
       if ((t.at[0] - at[0]) * dx + (t.at[1] - at[1]) * dy <= 0) { continue; }
       const by = 0.5 / (1 + t.weight / 20);
       this.sent(t, [dx * by, dy * by], (this.draws.of('shove', t.name, this.tick) - 0.5) * 0.05);
