@@ -18,9 +18,14 @@ export interface Jets { key: string; aimed: readonly Aimed[]; far: number; lasts
 export class BurningHands {
   // For how long it is gathered; how long what leaves a hand is on its way; for how long the floor smoulders; and the
   // whole of it after the hands are let down.
-  static readonly times = { gathers: 0.16, runs: 0.52, smoulders: 3.4 } as const;
-  private static readonly slows = 4.6;
+  static readonly times = { gathers: 0.16, runs: 0.34, smoulders: 3.4 } as const;
+  private static readonly slows = 4.2;
   private static readonly nodes = 12;
+  private static readonly carried = 0.85;
+  // How far past the rules' own reach the last of it is thrown, where it is pieces alone.
+  private static readonly past = 1.32;
+  // How far one goes that its program is made for, in squares.
+  private static readonly usual = 3;
   // How far out something is, so long after it left the hand, in parts of the whole.
   private static out(age: number): number {
     const { slows, times: { runs } } = this;
@@ -41,9 +46,12 @@ export class BurningHands {
   }
   // Where what left one of the hands so long ago is now. side: -1 for the left.
   private static place({ aimed, far }: Jets, t: number, { age, side }: { age: number; side: number }): Held {
-    const { hands, way: [x, y] } = this.when(aimed, t - age), { at, up } = hands[side < 0 ? 0 : 1], out = this.out(age);
+    const n = side < 0 ? 0 : 1, { hands, way: [x, y] } = this.when(aimed, t - age), out = this.out(age);
+    // They go with whoever runs as they send them out, as what is thrown by a runner does.
+    const { up } = hands[n], at = this.mixed(hands[n].at, this.when(aimed, t).hands[n].at, this.carried);
     // They draw together, and then part a little.
-    const go = far * 1.08 * out, aside = side * (0.1 * Math.min(1, out * 4) + 0.62 * out ** 1.6);
+    const go = far * this.past * out, aside = side * (0.1 * Math.min(1, out * 4)
+      + 0.62 * (far / this.usual) ** 1.7 * out ** 1.5);
     // Down to the floor by the middle of its way, and up again as it slows and rolls.
     return { at: [at[0] + x * go - y * aside, at[1] + y * go + x * aside],
       up: up + (0.34 - up) * F.soft(out / 0.6) + 0.75 * F.soft((out - 0.68) / 0.32) ** 1.5 };
@@ -58,7 +66,7 @@ export class BurningHands {
     }
     const on = F.soft((t - gathers * 0.6) / 0.16) * (1 - F.soft((t - lasts) / 0.5));
     const waver = 1 + 0.1 * Math.sin(t * 19) * Math.sin(t * 7.3 + 1);
-    for (const [i, age] of [0.05, 0.16, 0.36].entries()) {
+    for (const [i, age] of [0.03, 0.1, 0.24].entries()) {
       const { at } = this.place(one, t, { age: Math.min(age, t), side: 0.01 });
       if (on > 0.01) { lights.push(F.light(`${one.key}/${i}`, at, 2.1 + 0.9 * i, (0.9 + 0.35 * i) * on * waver)); }
     }
@@ -76,35 +84,38 @@ export class BurningHands {
     const [near, last] = [Math.max(0, t - lasts), Math.min(since, runs)];
     if (last - near < 0.02) { return []; }
     const ages = Array.from({ length: nodes + 1 }, (_, i) => near + (last - near) * (i / nodes) ** 1.35);
-    const line = ages.map(age => this.place(one, t, { age, side })), whole = far * 1.08;
+    const line = ages.map(age => this.place(one, t, { age, side })), { usual } = this, whole = usual * this.past;
+    // All is told to the card as of one that goes the usual way, so that a longer one is larger in every part.
+    const more = far / usual * (1 + (large - 1) * 0.25);
     const went = ages.map(age => whole * this.out(age)), [a, b] = F.own(`${key}/${side}`), out: Piece[] = [];
     const long = Math.max(0.3, went.at(-1)! / (last < runs ? 0.9 : 1)), met = this.met(one, line, went);
     for (let i = 0; i < nodes; i += 3) {
       const part = line.slice(i, i + 4), [from, to] = [went[i]!, went[i + 3]!];
       const row = part.reduce((n, p) => n + p.at[1], 0) / 4;
       out.push({ of: 'fireJet', at: part[0]!.at, up: part[0]!.up, row: row + 0.12, box: [0, 0, 0, 0], line: part,
-        turns: [line[i - 1], line[i + 4]], wides: [this.wide(from) * one.large, this.wide(to) * one.large],
+        turns: [line[i - 1], line[i + 4]], wides: [this.wide(from) * more, this.wide(to) * more],
         form: [from, to, 1.12 * (1 - 0.5 * F.soft((t - lasts) / runs)), t * 7.5],
-        turned: [...met[0]!, long], stood: met[1]!, self: [a, b, near ? went[0]! : 0, large] });
+        turned: [...met[0]!, long], stood: met[1]!, self: [a, b, near ? went[0]! : 0, more * usual / far] });
     }
     return out;
   }
   private static wide(far: number): number { return widths.root + widths.grows * far; }
   // The two who stand nearest the middle of a stream: how far along it, how far aside and how wide each is.
-  private static met({ among }: Jets, line: readonly Held[], went: readonly number[]):
+  private static met({ among, far }: Jets, line: readonly Held[], went: readonly number[]):
   (readonly [number, number, number])[] {
-    const all = among.flatMap(({ at: [x, y], round }) => {
+    const part = this.usual / far, all = among.flatMap(({ at: [x, y], round: broad }) => {
+      const round = broad * part;
       let best = [0, 0, 0] as readonly [number, number, number], least = Infinity;
       for (let i = 1; i < line.length; i++) {
         const [a, b] = [line[i - 1]!.at, line[i]!.at], [dx, dy] = [b[0] - a[0], b[1] - a[1]];
         const off = dx * dx + dy * dy || 1;
         const u = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / off)), from = went[i - 1]!;
-        const aside = ((x - a[0]) * dy - (y - a[1]) * dx) / Math.sqrt(off);
-        const gap = Math.hypot(x - a[0] - dx * u, y - a[1] - dy * u);
+        const aside = ((x - a[0]) * dy - (y - a[1]) * dx) / Math.sqrt(off) * part;
+        const gap = Math.hypot(x - a[0] - dx * u, y - a[1] - dy * u) * part;
         if (gap < least) { [best, least] = [[from + (went[i]! - from) * u, aside, round], gap]; }
       }
-      const room = this.wide(best[0]) + round, part = Math.max(0, 1 - least / room);
-      return part && best[0] > 0.3 ? [{ met: [best[0], best[1], round * Math.min(1, part * 3)] as const, least }] : [];
+      const room = this.wide(best[0]) + round, near = Math.max(0, 1 - least / room);
+      return near && best[0] > 0.3 ? [{ met: [best[0], best[1], round * Math.min(1, near * 3)] as const, least }] : [];
     });
     return [...all.sort((a, b) => a.least - b.least).slice(0, 2).map(({ met }) => met), [0, 0, 0], [0, 0, 0]];
   }

@@ -70,11 +70,11 @@ export class HallScene {
   private stood(points: number): Stood[] {
     const { play: { walk, swing, arm, aim }, lens, look } = this, unit = lens.scale * points;
     const how = { facing: walk.facing, gone: walk.gone, pace: walk.pace, swing };
-    const { balls: { casts: cast } } = this.play;
+    const { balls: { casts: cast }, jets } = this.play;
     const bearing = { ...how, look, ...arm && { casts: { aim, up: arm } } };
     return [{ id: 'walker', at: walk.at, put: this.put(walk.at, points), unit, tall: ArenaFigure.tall,
       wide: ArenaFigure.wide, draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: 'mage', ...how, cast,
-        looses: this.play.flings, spreads: this.play.jets.held },
+        looses: this.play.flings, spreads: jets.held, aims: jets.aim - walk.facing },
       pale: 0.6 * this.play.feel.part('hurt'), seen: 0.75 }];
   }
   private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
