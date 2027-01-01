@@ -3,6 +3,7 @@ import { HallNames } from '../../../src/survival/hall-names';
 import type { Happening, Harms, Receipt, SpellId } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
 import type { ArenaGround } from '../arena-ground';
+import { HallBalls } from './hall-balls';
 import { HallBlowsSeen } from './hall-blows-seen';
 import { HallBolts, type End } from './hall-bolts';
 import { HallFeel } from './hall-feel';
@@ -32,6 +33,7 @@ export class HallPlay {
   readonly feel = new HallFeel();
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
     yours: this.feel.gold.bind(this.feel) };
+  readonly balls = new HallBalls();
   readonly bolts = new HallBolts(this.where.bind(this));
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
@@ -67,7 +69,7 @@ export class HallPlay {
   opens(key: string): void {
     this.rules.opens(key);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel]) {
+      this.feel, this.balls]) {
       those.clear();
     }
     this.walk = new HandWalk(this.ground, this.room.start);
@@ -118,6 +120,7 @@ export class HallPlay {
     this.spells.on(ms, rules.you?.ball);
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(ms);
+    this.balls.on(ms);
     for (const { ends, way } of bolts.on(ms)) { this.came(ends, way); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
@@ -179,6 +182,10 @@ export class HallPlay {
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
     this.feel.told(r, this.walk.at);
+    if (r.kind === 'hurls') {
+      Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });
+    }
+    this.balls.told(r);
     this.spells.told(r);
     this.stones.told(r);
     this.found.told(r);

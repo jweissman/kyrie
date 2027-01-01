@@ -52,16 +52,16 @@ export class HallSelf {
     this.reads();
   }
   // The spells that a level is a choice of: what the books would have them learn now, of those that the hall has a way
-  // for, while there is a slot for one more.
+  // for, while there is a slot for one more; and of the third circle even when there is none.
   get lessons(): readonly SpellId[] {
     const { pack: { creature, sockets } } = this;
-    if (sockets.every(s => s.spell)) { return []; }
-    const all = Advancement.learnable(creature);
-    return HallLessons.ids.filter(id => all.includes(id));
+    const all = Advancement.learnable(creature), full = sockets.every(s => s.spell);
+    return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
   }
   learns(spell: SpellId): void {
     this.changes(creature => { Advancement.learn(creature, spell); });
-    const not = this.pack.stands(spell, this.pack.sockets.findIndex(s => !s.spell));
+    const { sockets } = this.pack, free = sockets.findIndex(s => !s.spell);
+    const not = this.pack.stands(spell, free < 0 ? sockets.length - 1 : free);
     if (not) { throw new Error(not); }
     this.reads();
   }

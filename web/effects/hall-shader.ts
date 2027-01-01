@@ -70,22 +70,17 @@ ${Array.from({ length: most }, (_, i) => `  if (turned.x < ${i}.5) { return text
 }
 ${shown}`;
 
-// How many colours of light the card is told of together.
-export const lights = 12;
-
 // Somebody. form: how much darker they are, or paler, if it is under 0, or past 1 how much of them has burnt away; how
 // far down their picture the water comes, and how much of them is seen under it; and how much of the light that water
-// throws they have. turned, self: a fire, which way it is, how strong, and which of the colours of light (glows) it
-// has. stood: where on them this is, from their breast, in squares; and how far the net has gone by as they walk. how:
-// seconds; how pale the edge of them is, which the last of the daylight finds from above; and how far on the sheet that
-// edge goes, each way.
+// throws they have. turned, self: a fire, which way it is, how strong, and the colour of its light, as one number
+// (GlCard.packed). stood: where on them this is, from their breast, in squares; and how far the net has gone by as they
+// walk. how: seconds; how pale the edge of them is, which the last of the daylight finds from above; and how far on the
+// sheet that edge goes, each way.
 export const figure = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
-uniform sampler2D shown, net; uniform vec4 glows[${lights}], how;
+uniform sampler2D shown, net; uniform vec4 how;
 vec3 warmed(vec3 c, float a, vec4 fire) {
-  vec3 glow = glows[0].rgb;
-  for (int i = 1; i < ${lights}; i++) {
-    if (abs(fire.w - float(i)) < 0.5) { glow = glows[i].rgb; }
-  }
+  float told = floor(fire.w + 0.5);
+  vec3 glow = vec3(floor(told / 4096.0), floor(mod(told, 4096.0) / 64.0), mod(told, 64.0)) / 63.0;
   float side = clamp(0.5 + dot(stood.xy, fire.xy), 0.0, 1.0);
   return mix(c, glow * a, fire.z * (side > 0.5 ? mix(0.18, 0.55, side * 2.0 - 1.0) : 0.36 * side));
 }
@@ -93,7 +88,10 @@ void main() {
   vec4 c = texture2D(shown, at);
   c.rgb = form.x < 0.0 ? mix(c.rgb, vec3(0.97, 0.92, 1.0) * c.a, -form.x)
     : mix(c.rgb, vec3(0.063, 0.067, 0.118) * c.a, form.x > 1.0 ? 0.3 : form.x);
+  // Whoever is black with soot gives little of a fire's light back.
+  vec3 soot = c.rgb;
   c.rgb = warmed(warmed(c.rgb, c.a, turned), c.a, self);
+  if (form.x <= 1.0) { c.rgb = mix(c.rgb, soot, 0.72 * smoothstep(0.62, 0.72, form.x)); }
   if (how.y > 0.0) {
     float over = texture2D(shown, at - vec2(0.0, how.w)).a + 0.5 * texture2D(shown, at - how.zw).a
       + 0.5 * texture2D(shown, at - vec2(-how.z, how.w)).a;

@@ -3,11 +3,10 @@ import type { Effect, Point, View } from './effect-types';
 import type { FigureSheet, Placed } from './figure-sheet';
 import { GlCard } from './gl-card';
 import { HallPictures } from './hall-pictures';
-import { figure, lights, mirror, shade } from './hall-shader';
+import { figure, mirror, shade } from './hall-shader';
 import type { LitFigure, Shadow } from './lit-figure';
 import type { Pools } from './pools';
 import { Quads } from './quads';
-import { substances } from './substances';
 
 type Sunk = (at: Point) => number;
 // What they are drawn by: the view; the light on the floor; the fires; how far from the eye a place is; and when.
@@ -79,7 +78,7 @@ export class HallThings {
       if (p.glows) { this.glow(p, hall.deep(p.one.at[1])); continue; }
       this.figure(p, hall, { sunk: water.sunk(p.one.at), near: net ? water.near(p.one.at) : 0 });
     }
-    this.people(figure, { glows: HallThings.glows, how: [seconds % 6400, pale, edge / wide, edge / tall] },
+    this.people(figure, { how: [seconds % 6400, pale, edge / wide, edge / tall] },
       net && { net });
   }
   // A small light among them, as it is.
@@ -92,10 +91,6 @@ export class HallThings {
       this.quads.corner(to[0] + a * (to[2] - to[0]), to[1] + b * (to[3] - to[1]), told);
     }
   }
-  // The colours that the light of a substance may have.
-  private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
-  private static readonly glows = Array.from({ length: lights },
-    (_, i) => GlCard.part(HallThings.colours[i] ?? [0, 0, 0])).flat();
   private figure({ one: { at, row = at[1], tall, unit, pale, burnt }, from, to, feet, square }: Placed,
     { fires, seconds, deep, light = this.light }: Hall,
     { sunk, near }: { sunk: number; near: number }): void {
@@ -107,7 +102,7 @@ export class HallThings {
     told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(row);
     for (const [i, { from: [fx, fy], strong, colour }] of warm.entries()) {
       const n = 6 + i * 4;
-      told[n] = fx; told[n + 1] = fy; told[n + 2] = strong; told[n + 3] = HallThings.colours.indexOf(colour);
+      told[n] = fx; told[n + 1] = fy; told[n + 2] = strong; told[n + 3] = GlCard.packed(colour);
     }
     for (const [a, b] of GlCard.six) {
       told[0] = from[0] + a * (from[2] - from[0]); told[1] = from[1] + b * (from[3] - from[1]);

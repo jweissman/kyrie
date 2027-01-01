@@ -4,6 +4,7 @@ import type { FigureSheet } from './figure-sheet';
 import type { GlCard, Shaders } from './gl-card';
 import { figure, mark, mirror, picture, pictures, shade, shine, standing, storeyed } from './hall-shader';
 import { type Beyond, PoolPainter } from './pool-painter';
+import { PiecePainter } from './spells/piece-painter';
 import { thrown } from './thrown-shader';
 import { WardPainter } from './ward-painter';
 
@@ -34,7 +35,9 @@ export class HallMaking {
     const wet = beyond.length > 0, of = { flames: [{ source: effect }], water: PoolPainter.surfaces(beyond),
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
-    return { of, first: town ? [{ source: storeyed }, WardPainter.shaders] : [], rest: Object.values(of).flat() };
+    // The spells last of all: a burst's own program takes longer than a frame may, and is wanted all at once.
+    return { of, first: town ? [{ source: storeyed }, WardPainter.shaders] : [],
+      rest: [...Object.values(of).flat(), ...PiecePainter.wants] };
   }
   // idle: whether there is still time that nobody waits for.
   async ahead({ first, rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {

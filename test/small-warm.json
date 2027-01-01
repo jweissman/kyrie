@@ -1657,6 +1657,7 @@
     "test/small/zx-light.test.ts": 98,
     "test/small/arena-stairs.test.ts": 43,
     "test/small/arena-well.test.ts": 20,
-    "test/small/arena-boxes.test.ts": 623
+    "test/small/arena-boxes.test.ts": 623,
+    "test/small/fireball.test.ts": 52
   }
 }
