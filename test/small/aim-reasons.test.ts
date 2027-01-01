@@ -109,6 +109,10 @@ describe('an aim whose place is known, and nothing here leads there', () => {
     const t = await walked('Person levan "Levan" at bank { Role "the bank-reeve". Ancestry human. Peaceable. Pronouns he. }');
     expect(AimAside.frontier(t.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__levan'] }, false))
       .toBe('Levan is 50 minutes from here, by the drove lane.');
+    // And is one, where the name ends as several do: "Arannis are 10 minutes from here".
+    const healer = await walked('Person arannis "Arannis" at bank { Role "the healer". Ancestry human. Peaceable. Pronouns she. }');
+    expect(AimAside.frontier(healer.campaign, 't__green', { aim: 't__see', source: 'toward', next: ['t__arannis'] }, false))
+      .toBe('Arannis is 50 minutes from here, by the drove lane.');
   });
   it('says what bars the way, where no other is known', async () => {
     const t = await walked(`Thing gate "the bank gate" on down { State open "Open.". State locked blocking "It is locked.".

@@ -1981,7 +1981,7 @@ Feature: Rows, lenses and the frame
       one-menu-census, the healer's house, 29 December
     Spec: test/small/commander.test.ts
     In: a commander
-    Test: has the order among the company's own rows, and on no page of the place's
+    Test: has the hand among the company's own rows, and the order on no page of the place's
     Status: closed (29 Dec, talk-x-1228): an order to a companion stands among the company's own rows, on the pages of
       Yourself (PlaceRest.rank, TalkFocus.orders); the healer's first page had two empty places, filled by "Ask Avelina Read to stay here" and the pedlar's
     When: M22-beta, Game

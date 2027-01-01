@@ -49,12 +49,14 @@ describe('a commander', () => {
     await t.play('To the yard');
     expect(members(t)).toBe(joined);
   });
-  it('has the order among the company\'s own rows, and on no page of the place\'s', async () => {
+  // By the hand's own page, where the order is (OR-14249); it had been a row of the company's own.
+  it('has the hand among the company\'s own rows, and the order on no page of the place\'s', async () => {
     const t = await start(country);
     await t.play('Ask (Hob|him) to join the company', 'To the lane');
     const frame = MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame);
     const page = (n: number) => MenuTree.question(frame, { kind: 'place', page: n }).place!, { of, own } = page(0).page;
-    const at = Array.from({ length: of }, (_, n) => n).filter(n => page(n).rows.some(r => r.does === 'hold_here'));
+    const at = Array.from({ length: of }, (_, n) => n).filter(n => page(n).rows.some(r => r.label === 'Hob'));
+    expect(Array.from({ length: of }, (_, n) => page(n).rows).flat().map(r => r.does)).not.toContain('hold_here');
     expect(at.length).toBe(1);
     expect(at[0]).toBeGreaterThanOrEqual(own!);
   });
