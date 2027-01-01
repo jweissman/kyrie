@@ -26,15 +26,15 @@ describe('what stands in the five slots', () => {
   test('so many go off at once as the page says, at any level, and by the signature too', () => {
     for (const level of [1, 3, 5, 9, 16]) {
       const run = at(level);
-      const all = Array.from({ length: 12 }, (_, i): Place => [3 * Math.cos(i / 2), 3 * Math.sin(i / 2)]);
+      const all = Array.from({ length: 24 }, (_, i): Place => [3 * Math.cos(i / 4), 3 * Math.sin(i / 4)]);
       for (const [n, to] of all.entries()) { run.fight.enters(straw(n, to)); }
       const first = Array.from({ length: HallClock.ticks }, () => loosed(run.fight.on([0, 0]))).find(n => n > 0);
       const [missile] = HallHeld.of(run.pack), signature = HallHeld.of(run.pack).at(-1)!;
       expect([level, missile!.many]).toEqual([level, first!]);
       expect(told(run)[0]!.many).toBe(first! > 1 ? `${first!} at once` : 'One at a time');
       const signed = run.fight.on([0, 0], { signs: [1, 0] });
-      expect(signed.filter(r => r.kind === 'looses' && r.toward)).toHaveLength(signature.many);
-      expect(told(run).at(-1)!.many).toBe(`${signature.many} at once`);
+      expect(signed.flatMap(r => r.kind === 'soars' ? r.bolts : [])).toHaveLength(Math.min(all.length, signature.many));
+      expect(told(run).at(-1)!.many).toStartWith(`Up to ${signature.many}`);
     }
   });
   test('there is a row for each, and one that has nothing is told to be empty', () => {

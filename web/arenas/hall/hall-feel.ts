@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
+import { HallWave } from '../../../src/survival/hall-wave';
 import type { Effect } from '../../effects/effect-types';
 import { BlowFelt } from '../blow-felt';
 import type { Ring } from '../arena-painter';
@@ -16,13 +17,14 @@ interface Moment { since: number; way: Point; hard: number }
 export class HallFeel {
   private readonly all = new Map<Felt, Moment>();
   // How long each lasts, in milliseconds.
-  private static readonly lasts = { signed: 520, level: 700, found: 420, gold: 190, hurt: 240 } as const;
+  private static readonly lasts = { signed: HallWave.is.lasts * 1000, level: 700, found: 420, gold: 190,
+    hurt: 240 } as const;
   // How far the view is pushed by the ring, and by a blow, the least and the most, in points of the page.
   private static readonly pushed = { signed: 13, hurt: [4, 12] } as const;
   // For how long the foes are held still as the ring is let go: three frames, and never whoever plays.
   private static readonly holds = 50;
   // How wide the rings that go out are at the last, in squares, and how thick at first.
-  private static readonly rings = { signed: { far: 7.5, thick: 7 }, level: { far: 5, thick: 5 },
+  private static readonly rings = { signed: { far: HallWave.is.far, thick: 7 }, level: { far: 5, thick: 5 },
     found: { far: 1.9, thick: 3 } } as const;
   // How heavy the blows are that are struck there, by whomever.
   readonly blows = new BlowFelt();
@@ -82,8 +84,8 @@ export class HallFeel {
     return (['signed', 'level', 'found'] as const).flatMap(what => {
       const one = this.all.get(what), { far, thick } = HallFeel.rings[what];
       if (!one || still) { return []; }
-      const s = one.since / HallFeel.lasts[what], out = 1 - (1 - s) ** 3;
-      return [{ at, wide: 0.66 + (far - 0.66) * out, thick: thick * (1 - s) ** 1.5 + 0.05 }];
+      const s = one.since / HallFeel.lasts[what], { from } = HallWave.is;
+      return [{ at, wide: what === 'signed' ? HallWave.wide(s) : from + (far - from) * (1 - (1 - s) ** 3), thick: thick * (1 - s) ** 1.5 + 0.05 }];
     });
   }
 }

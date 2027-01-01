@@ -63,9 +63,22 @@ describe('a slot says when a spell goes off, and nothing else does', () => {
     const { balls } = played('flaming_sphere', 'aura', { seconds: 20 });
     expect(Math.min(...balls)).toBe(1);
     const beside = played('flaming_sphere', 'aura', { at: [[-1.2, 0]] });
-    expect(beside.told.filter(r => r.kind === 'harms').length).toBeGreaterThan(3);
-    expect(HallSpace.far(beside.fight.slots.balls[0]!.at, [0, 0])).toBeCloseTo(1.25, 1);
+    // They save against some of them, and so the touches are counted and not the harms.
+    expect(beside.told.filter(r => r.kind === 'touches').length).toBeGreaterThan(3);
+    // With nobody to roll at, it goes round whoever plays.
+    const alone = played('flaming_sphere', 'aura', { at: [] }).fight.slots.balls[0]!;
+    expect(HallSpace.far(alone.at, [0, 0])).toBeCloseTo(1.25, 1);
     expect(Math.min(...played('flaming_sphere', 'area', { seconds: 20 }).balls)).toBe(0);
+  });
+  test('a sphere that goes round one who walks away burns whoever comes after them', () => {
+    const fight = new HallFight('when:behind', open, HallCast.you([0, 0]), { foes: [straw([-1.2, 0])], slots: [] });
+    const [foe] = fight.foes, told: Receipt[] = [];
+    fight.slots.holds(['flaming_sphere'], {}, { flaming_sphere: 'aura' });
+    for (let n = 1; n <= 8 * HallClock.ticks; n++) {
+      told.push(...fight.on([1, 0], { sees: [14, 10] }));
+      foe!.at = [fight.player.at[0] - 1.2, fight.player.at[1]];
+    }
+    expect(told.filter(r => r.kind === 'touches').length).toBeGreaterThan(2);
   });
   test.each(spells.filter(s => !['flaming_sphere', 'web', 'grease'].includes(s)))(
     '%s goes off far oftener in the aura than by a timer, and is the less for it', spell => {

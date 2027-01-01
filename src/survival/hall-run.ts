@@ -232,7 +232,7 @@ export class HallRun {
     const { fighter } = this.fight.player;
     fighter.hp = Math.ceil(fighter.hp + (fighter.maxHp - fighter.hp) * HallRun.mends(this.fight.tick));
     this.signature.rises(this.level);
-    this.storm.times = HallCast.missiles(this.level);
+    Object.assign(this.storm, { times: HallCast.missiles(this.level), many: HallSignature.many(this.level) });
     this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
     this.fight.flings(...HallRun.clears);

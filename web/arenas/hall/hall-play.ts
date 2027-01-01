@@ -32,6 +32,7 @@ import { HallTaken } from './hall-taken';
 import { HallCasts } from './hall-casts';
 import { HallScorched } from './hall-scorched';
 import { HallWebs } from './hall-webs';
+import { HallVolley } from './hall-volley';
 import { HandWalk } from './hand-walk';
 
 // What goes on in the plain hall, with nothing drawn and nothing known of who draws it (OR-13983): a mage whom the hand
@@ -61,6 +62,7 @@ export class HallPlay {
   readonly hexes = new HallHex();
   readonly casts = new HallCasts();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
+  readonly volley = new HallVolley(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround;
   // How many bolts and blows have met anything, and how many rats have fallen.
   done = { met: 0, fell: 0 };
@@ -101,7 +103,7 @@ export class HallPlay {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
       this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched, this.pieces,
-      this.casts]) {
+      this.casts, this.volley]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
@@ -173,7 +175,9 @@ export class HallPlay {
     this.globe.on(ms);
     this.hexes.on(ms);
     this.casts.on(held, walk.at);
-    for (const { ends, way, met } of bolts.on(held, this.hand)) { this.came(ends, way, met); }
+    for (const all of [bolts.on(held, this.hand), this.volley.on(held)]) {
+      for (const { ends, way, met } of all) { this.came(ends, way, met); }
+    }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
   }
@@ -222,8 +226,8 @@ export class HallPlay {
     let last: End | undefined, tick = 0;
     for (const r of receipts) {
       if (r.tick !== tick) { [last, tick] = [undefined, r.tick]; }
-      if (r.kind === 'lands') { last = this.bolts.ends(r.bolt, { at: r.at, on: r.on, fell: [] }); }
-      if (r.kind === 'stopped') { this.bolts.ends(r.bolt, { at: r.at, fell: [] }); }
+      if (r.kind === 'lands') { last = this.ended(r.bolt, { at: r.at, on: r.on, fell: [] }); }
+      if (r.kind === 'stopped') { this.ended(r.bolt, { at: r.at, fell: [] }); }
       if (r.kind === 'passes') { this.bolts.passes(r.bolt, r.at); }
       if (r.kind === 'swings' || r.kind === 'touches' || r.kind === 'passes') { last = undefined; }
       if (r.kind === 'harms') { if (last && r.bolt !== undefined) { (last.harms ??= []).push(r); } else { this.met(r); } }
@@ -233,8 +237,14 @@ export class HallPlay {
     }
     this.rats.told(rats);
   }
+  private ended(bolt: number, ends: End): End {
+    this.volley.ends(bolt, ends);
+    return this.bolts.ends(bolt, ends);
+  }
   private told(r: Receipt): void {
     if (r.kind === 'looses') { this.looses(r); }
+    if (r.kind === 'soars') { this.volley.soars(r, this.hand); }
+    if (r.kind === 'dives') { this.volley.dives(r); }
     if (r.kind === 'signs') { this.learned.fan = true; }
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
     if ((r.kind === 'level' || r.kind === 'masters') && r.offers) { this.offers = r.offers; }

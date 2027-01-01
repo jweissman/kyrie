@@ -14,12 +14,16 @@ import type { PackCharm, PackPlace, PackSpell, PackThing, PackTold } from './pac
 import { PackWork } from './pack-work';
 import { Words } from './words';
 
+// How many missiles the signature has at the most, and how many of the spell's each of them is worth.
+export interface Volley { many: number; times: number }
 type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
 // The slots and the sockets of their charms, told for the pack's page (OR-14297, OR-14389): what stands in each, how
 // many of it go off at once and every charm on it, by the rules' own numbers (HallHeld) and in the words of a level's
 // card; and of each spell and charm, what it would do in every place, or why it cannot go there.
 export class PackSpells {
-  constructor(private readonly pack: HallPack, private readonly work = new HallWork()) {}
+  // volley: of the signature. work: what each slot did of late.
+  constructor(private readonly pack: HallPack, private readonly volley: Volley,
+    private readonly work = new HallWork()) {}
   static readonly spell = 'spell:';
   // The spell that a thing of the page is, if it is one.
   static of({ known }: HallPack, id: string): string | undefined { return known.find(k => this.spell + k === id); }
@@ -64,7 +68,7 @@ export class PackSpells {
     const { sockets } = this.pack, { charm } = sockets[place ?? sockets.findIndex(s => s.spell === spell)] ?? {};
     const signs = slot === 'signature', of = spell && HallLessons.all[spell], on = alone && HallLessons.charms[alone];
     return { slot, key: PackWork.lane(lane), label: HallLessons.slots[slot], room, words, ...did && { did },
-      ...spell && { of: signs ? slot : spell, many: PackSpells.count(many) },
+      ...spell && { of: signs ? slot : spell, many: signs ? this.most : PackSpells.count(many) },
       ...of ? { name: of.name, says: signs ? PackSpells.signed : of.says } : { says: on ? '' : PackWork.could(slot) },
       charms: [...charms.map(c => PackSpells.grafted(c, HallLessons.charms[c]?.on[spell!])),
         ...on ? [PackSpells.grafted(alone, on.alone[slot])] : [], ...charm ? [this.set(charm)] : []],
@@ -72,7 +76,11 @@ export class PackSpells {
         ...spell && { thing: PackSpells.spell + spell } } };
   }
   // What the signature is, which no card of a level offers; the key that lets it go is told in the hall.
-  private static readonly signed = 'All round, and through whoever it meets.';
+  private static readonly signed = 'A ring throws them back, and then one comes down on each.';
+  private get most(): string {
+    const { many, times } = this.volley;
+    return `Up to ${many}${times > 1 ? `, each worth ${times}` : ''}`;
+  }
   private static count(many: number): string { return many > 1 ? `${many} at once` : 'One at a time'; }
   private static grafted(of: CharmName, says = ''): PackCharm {
     return { of, name: HallLessons.charms[of]?.name ?? Words.upper(of), says };

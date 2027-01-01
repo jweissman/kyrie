@@ -8,11 +8,12 @@ import { Spellcasting } from '../rules/spellcasting';
 import { HallCast } from '../survival/hall-cast';
 import { HallPack, type Made, type Reading, type Readings } from '../survival/hall-pack';
 import type { Word } from '../survival/hall-sentence';
+import { HallSignature } from '../survival/hall-signature';
 import type { HallWork } from '../survival/hall-work';
 import { DrawnEmblems } from './drawn-emblems';
 import { EmblemCategories } from './emblem-categories';
 import { MechanicsText } from './mechanics-text';
-import { PackSpells } from './pack-spells';
+import { PackSpells, type Volley } from './pack-spells';
 import type { PackDid, PackJoin } from './pack-work';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
@@ -54,8 +55,11 @@ export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: 
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
-  // How many bolts the signature is.
-  private readonly many = HallCast.spells().signature.many;
+  // What the signature is at the level that they are.
+  private get volley(): Volley {
+    const { base: { level } } = this.pack.creature;
+    return { many: HallSignature.many(level), times: HallCast.missiles(level) };
+  }
   // work: what each of their slots did of late, where there is a run to tell it.
   constructor(readonly pack: HallPack, private readonly work?: HallWork) {}
   // What it asked done, by the game's own acts: why not, where it could not be.
@@ -76,7 +80,7 @@ export class PackTelling {
   }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack, this.work), set = pack.sockets.map(s => s.charm);
+    const spells = new PackSpells(pack, this.volley, this.work), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: PackTelling.called[id], ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
     cells: this.cells(), ...spells.told,
@@ -104,8 +108,8 @@ export class PackTelling {
     if (id === 'hits') { return { value: `${now.hits}`, note: 'at the most' }; }
     if (id === 'armour') { return { value: `${now.armour}`, note: 'lower is harder to hit' }; }
     if (id === 'pace') { return { value: `${PackTelling.number(now.pace)}%`, note: 'of an ordinary run' }; }
-    const { name, kind } = PackTelling.signature();
-    return { value: `${this.many} × ${this.bolt(now.harm)}`, note: `${name}, ${kind}` };
+    const { name, kind } = PackTelling.signature(), { many, times } = this.volley, bolt = this.bolt(now.harm);
+    return { value: times > 1 ? `${times} × ${bolt}` : bolt, note: `${name}, ${kind}, on each of up to ${many}` };
   }
   private static number(n: number): string { return `${Math.round(n * 100) / 100}`; }
   private static signed(n: number): string { return n < 0 ? `−${this.number(-n)}` : `+${this.number(n)}`; }
@@ -117,7 +121,7 @@ export class PackTelling {
     if (item) { return `${this.pack.catalog.get(this.pack.thing(item)!.definition).name} ${PackTelling.signed(by)}`; }
     if (first) {
       return { hits: `${by}, a mage of the ${Spellcasting.ordinal(this.pack.creature.base.level)} level`, armour: `${by}`, pace: `${by}`,
-        harm: `${this.many} bolts of ${this.bolt(by)} each` }[id];
+        harm: `each ${this.bolt(by)}` }[id];
     }
     const { carried, most } = this.pack.load;
     if (own === 'laden') { return `and half of that, carrying ${carried} of ${most}`; }

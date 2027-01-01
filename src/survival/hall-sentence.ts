@@ -82,9 +82,9 @@ export class HallSentence {
       ...springs ? [{ part: 'way', is: 'leaps', by: 'set' } as const] : []];
   }
   private static signature(many: number, by?: CharmName): Word[] {
-    return this.ordered([{ part: 'when', is: 'signed' }, { part: 'carrier', is: 'dart', many },
-      { part: 'way', is: 'round' }, { part: 'way', is: 'through' }, { part: 'load', is: 'force' },
-      { part: 'load', is: 'push' }, { part: 'whom', is: 'about' },
+    return this.ordered([{ part: 'when', is: 'signed' }, { part: 'carrier', is: 'ring' },
+      { part: 'carrier', is: 'dart', many }, { part: 'way', is: 'above' }, { part: 'load', is: 'push' },
+      { part: 'load', is: 'force' }, { part: 'whom', is: 'each' },
       ...by === 'echo' ? [{ part: 'when', is: 'again', by } as const] : [],
       ...by === 'fork' ? [{ part: 'source', is: 'double', by } as const] : []]);
   }

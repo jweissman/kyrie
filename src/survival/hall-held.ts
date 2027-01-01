@@ -4,6 +4,7 @@ import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import type { HallPack } from './hall-pack';
 import { HallSentence, type Word } from './hall-sentence';
+import { HallSignature } from './hall-signature';
 import type { SpellId } from './hall-types';
 
 // What one slot holds: the place of the pack that it is, where a spell can be put in it; the spell there; how many of
@@ -25,13 +26,13 @@ export class HallHeld {
       const { base: { level }, state: { charms = {} } } = pack.creature;
       return { slot, place, ...spell ? { spell, ...this.cast(spell, level, charms) }
         : { ...this.alone(pack, slot), many: 0, room: 0 } };
-    }), { slot: 'signature', spell: signature.ability as SpellId, many: signature.many, ...signs,
+    }), { slot: 'signature', spell: signature.ability as SpellId, ...signs,
+      many: HallSignature.many(pack.creature.base.level),
       room: signs.alone ? 0 : 1 }];
   }
-  // What the signature is, in the words of a slot, with a charm in it or without.
-  static signature(alone?: CharmName): Word[] {
-    const { signature: { many } } = HallCast.spells();
-    return HallSentence.of({ slot: 'signature', many, room: 0, charms: [], ...alone && { alone } });
+  // What the signature is at a level, in the words of a slot, with a charm in it or without.
+  static signature(level: number, alone?: CharmName): Word[] {
+    return HallSentence.of({ slot: 'signature', many: HallSignature.many(level), room: 0, charms: [], ...alone && { alone } });
   }
   private static alone({ creature: { state: { charms } } }: HallPack, slot: SlotName): Pick<Held, 'alone' | 'charms'> {
     const alone = charms?.slots?.[slot];

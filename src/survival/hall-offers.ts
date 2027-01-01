@@ -29,8 +29,9 @@ export class HallOffers {
   }
   // What would stand in each slot then, in the words of it.
   private static words({ spells, charm, slots = [] }: Offered, self: HallSelf): Word[][] {
+    const { level } = self.pack.creature.base;
     return charm ? slots.map(({ slot, spell }) => slot === 'signature'
-      ? HallSentence.after(HallHeld.signature(), HallHeld.signature(charm))
+      ? HallSentence.after(HallHeld.signature(level), HallHeld.signature(level, charm))
       : HallSentence.after(this.as(self, slot, spell), this.as(self, slot, spell, charm)))
       : spells.map(s => this.as(self, self.goes(s).slot, s));
   }
