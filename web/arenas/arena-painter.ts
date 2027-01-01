@@ -20,6 +20,8 @@ export interface Frame extends Omit<LayerSight, 'clear'> { canvas: readonly [num
   swing?: { at: Point; facing: number; part: number } }
 // Whoever draws the floor of an arena (ArenaPlain, and the one in web/effects), on a canvas of their own.
 export interface ArenaPainter {
+  // What it is called, for whoever asks who draws (ArenaFrames).
+  readonly name: string;
   readonly canvas: HTMLCanvasElement;
   // Whether it would have its pictures as bitmaps, to hand on to the screen's own painter.
   readonly bitmaps?: boolean;
