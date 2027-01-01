@@ -135,8 +135,19 @@ export class Blocks {
     this.parts.set(key, made);
     return made;
   }
+  // What of something stops a light: all its foot; but of what sprawls no more than the trunk in the middle of it,
+  // for roots lie lower than whoever stands among them, and are lit over (DR-733).
+  private static stops(this: void, { foot, drawn, sprawls }: Block): readonly Point[] {
+    if (!sprawls) { return foot; }
+    const [l, t, r, b] = Spans.box(drawn), x = (l + r) / 2, y = (t + b) / 2;
+    const off = drawn.map(p => Math.hypot(p[0] - x, p[1] - y)), trunk = Spans.least(off) * 0.8;
+    return drawn.filter((_, i) => i % 8 === 0).map(([px, py]) => {
+      const by = trunk / Math.hypot(px - x, py - y);
+      return [x + (px - x) * by, y + (py - y) * by] as const;
+    });
+  }
   private get every(): Float64Array {
-    return this.whole ??= Float64Array.from(this.all.flatMap(({ foot }) =>
+    return this.whole ??= Float64Array.from(this.all.map(Blocks.stops).flatMap(foot =>
       foot.flatMap(([ax, ay], i) => [ax, ay, ...foot[(i + 1) % foot.length]!])));
   }
   private whole?: Float64Array;

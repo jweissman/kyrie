@@ -114,7 +114,7 @@ export class HallPainter implements ArenaPainter {
     const solid = frame.storeys && this.solids.light(frame.arena, frame.storeys.up);
     const light = solid ?? (frame.storeys && this.storeys.light(frame, fires));
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena),
-      ...light && { light } };
+      ...light && { light }, ...frame.opens && { opens: frame.opens } };
     clock.at('under');
     card.onto(undefined, this.standing.ground);
     if (frame.storeys && !solid) { this.storeys.under(frame, hall); }
