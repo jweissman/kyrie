@@ -1,4 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { HallDangers } from '../../web/arenas/hall/hall-dangers';
+import { HallFalls } from '../../web/arenas/hall/hall-falls';
+import { HallFlights } from '../../web/arenas/hall/hall-flights';
 import { HallPoses } from '../../web/arenas/hall/hall-poses';
 import type { Rat } from '../../web/arenas/hall/hall-rats';
 import { KeptPoses } from '../../web/effects/kept-poses';
@@ -44,5 +47,27 @@ describe('the few ways that a foe is drawn in', () => {
     expect(Math.min(...sent)).toBeGreaterThan(KeptPoses.room.left);
     expect([all[2], all[7]]).toEqual([all[0], all[1]]);
     expect(all[8]).toBeUndefined();
+  });
+  test('are thrown by a blow and come back, and by their last one further, and then are gone', () => {
+    const struck = (since: number, dead?: number): Rat => one({ struck: { since, way: [1, 0] },
+      ...dead !== undefined && { dead } });
+    const out = [0, 90, 260, 900].map(since => HallFalls.at(struck(since), false)[0] - 3);
+    expect([out[0], out[1]! > 0.2, out[2], out[3]]).toEqual([0, true, 0, 0]);
+    expect(HallFalls.at(struck(900, 900), false)[0] - 3).toBeGreaterThan(out[1]!);
+    expect([0, 300, 700, 1200].map(dead => Math.round(HallFalls.burnt(struck(dead, dead)) * 10))).toEqual([0, 0, 4, 10]);
+    // For whoever asks for less motion it is where it stood, no paler, and nothing shakes.
+    expect([HallFalls.at(struck(90), true), HallFalls.pale(struck(20), true)]).toEqual([[3, 4], 0]);
+    const ogre = one({ kind: 'ogre', smote: { at: [3, 4], wide: 1, since: 40 } }), all = new Map([[1, ogre]]);
+    expect([HallFalls.shakes(all, [3, 4], true), HallFalls.shakes(all, [30, 4], false)]).toEqual([[0, 0], [0, 0]]);
+    expect(Math.hypot(...HallFalls.shakes(all, [3, 4], false))).toBeGreaterThan(1);
+  });
+  test('tell where a club shall fall, and when: a ring is as wide as the blow as it comes', () => {
+    const ring = (since: number): number => {
+      const all = new Map([[1, one({ kind: 'ogre', raised: { at: [9, 9], wide: 1.25, since } })]]);
+      const { long, size } = HallDangers.marks(all, new HallFlights(), false).find(m => m.shape === 'hoop')!;
+      return long! * size;
+    };
+    expect([ring(0) > ring(500), ring(500) > ring(1000)]).toEqual([true, true]);
+    expect(ring(1000)).toBeCloseTo(1.25);
   });
 });

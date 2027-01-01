@@ -44,6 +44,10 @@ export const substances: Readonly<Record<string, Substance>> = {
     light: { colour: [255, 178, 60], reach: 5.6, bright: 1.1, wavers: 0 } },
   eyes: { colours: [[190, 52, 10], [255, 120, 36], [255, 196, 110], [255, 244, 214]], strong: 1, hides: 0.6,
     rises: 0.05, widens: 1, sways: 0, grain: { size: 2, long: 1, ragged: 0.05, speed: 0 } },
+  // Of whatever is about to hurt whoever plays, and of nothing else.
+  dread: { colours: [[140, 16, 8], [226, 48, 22], [255, 112, 66], [255, 214, 190]], strong: 1, hides: 0.6,
+    rises: 0.05, widens: 1, sways: 0, grain: { size: 2, long: 1, ragged: 0.05, speed: 0 },
+    light: { colour: [255, 64, 34], reach: 3, bright: 1.1, wavers: 0 } },
   // The same stood on its edge, as a wall of it is: a thin light that goes up.
   veil: { colours: [[46, 62, 168], [92, 116, 236], [150, 174, 250], [214, 224, 255]], strong: 0.5, hides: 0.3,
     rises: 6, widens: 1, sways: 0, grain: { size: 1.4, long: 3, ragged: 0.25, speed: 0.35 },

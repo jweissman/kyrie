@@ -27,7 +27,7 @@ export class HallThings {
   // The shadow of each lies along the floor, from their feet the way it goes.
   shadows(all: readonly Placed[], { fires, seconds }: Hall, deep: number): void {
     for (const p of all) {
-      if (p.glows) { continue; }
+      if (p.glows || p.one.burnt) { continue; }
       // Whoever lies on the floor is not so high off it.
       const { at, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
       for (const s of this.light.shadows({ at, seconds, tall: high }, fires)) { this.shadow(p, s, deep); }
@@ -91,13 +91,15 @@ export class HallThings {
   private static readonly colours = Object.values(substances).flatMap(s => s.light ? [s.light.colour] : []);
   private static readonly glows = Array.from({ length: lights },
     (_, i) => GlCard.part(HallThings.colours[i] ?? [0, 0, 0])).flat();
-  private figure({ one: { at, tall, unit }, from, to, feet, square }: Placed, { fires, seconds, deep }: Hall,
+  private figure({ one: { at, tall, unit, pale, burnt }, from, to, feet, square }: Placed,
+    { fires, seconds, deep }: Hall,
     { sunk, near }: { sunk: number; near: number }): void {
     const { dim, warm } = this.light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const { told } = this, [wide, high] = [to[2] - to[0], to[3] - to[1]];
     told.fill(0);
-    told[2] = dim; told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(at[1]);
+    told[2] = burnt ? 1 + burnt : pale ? -pale : dim;
+    told[3] = line; told[4] = 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(at[1]);
     for (const [i, { from: [fx, fy], strong, colour }] of warm.entries()) {
       const n = 6 + i * 4;
       told[n] = fx; told[n + 1] = fy; told[n + 2] = strong; told[n + 3] = HallThings.colours.indexOf(colour);
