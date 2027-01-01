@@ -6568,3 +6568,20 @@ do". The lead's calls, which can be taken back:
 Trade-off: a square looks emptier at first than one with twenty walkers in it.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md). Adds to: DR-045, DR-671, DR-718. Rows: OR-14328.
+
+### DR-722 · A ward is laid out by the work that goes through it, and its work is open to the eye · 2027-01-01 · active
+The owner, 1 January, of the town at the gate in our real walls and roofs: "this isn't reading as a rich city area to me at all yet, much less a
+real harbor or palace economy". The lead had called it a city. The lead's calls, which can be taken back:
+
+- **Begin with the flow.** What comes in, who handles it, where it is kept, what is made of it and where it goes. Every step gets the place that its
+  work needs, and that is the plan. Streets, levels and houses come after.
+- **Open to the eye.** One looks from above, so work is done on quays, in yards and courts, under arcades and in sheds without a front.
+- **A building is known by its work,** with its people gone.
+- **A harbour first, then the stores and receipt of a palace,** joined by the road that the king's tenth is carted up. One length of quay before the rest.
+- **The town at the gate stops where it is.** Its evening light, its water and the mending of stairs and of floors overhead go on, since a harbour
+  needs them all. Its fronts are not polished.
+
+Trade-off: the second plan in a day is set aside, and with it the work on its fronts.
+
+[The design](design/2027-01-01-a-harbour-and-a-palace-at-work.md). [The ask](architecture/mission-22/beta/asks/2027-01-01-a-city-on-the-grid.md).
+Changes DR-718 and DR-719, where the gate came first. Adds to: DR-671, DR-721. Rows: OR-14329.

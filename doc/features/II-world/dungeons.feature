@@ -1535,6 +1535,15 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14329 @P1 @requirement
+  Scenario: A length of harbour quay is laid out by its work, and is told for a harbour at a glance
+    Wanted: "a real harbor or palace economy" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-722)
+    How: a ship, a crane, a weigh floor, three stores, a cooper's yard, fish steps and the foot of the cart road, on forty squares by thirty.
+      Acceptance: a still at play scale from anywhere on it shows three kinds of work that somebody told nothing can name; no more than a
+      quarter of it is bare paving; the ship or the crane is always in view; the owner likes walking there
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14328 @P1 @requirement
   Scenario: The people of a town do work that others wait on, and whoever plays can help, hinder or follow it
     Wanted: "give them useful things to do" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md; DR-721)
