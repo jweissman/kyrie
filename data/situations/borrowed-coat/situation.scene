@@ -3,6 +3,7 @@ id: borrowed-coat
 title: The borrowed coat
 order: complication
 stakes: livelihood, belonging
+unclocked: the dead man keeps what he wears on any day, until somebody takes it
 rules: core, bonds, people, belongings, services
 bound:
   home: the vault, a place
