@@ -9,6 +9,7 @@ export abstract class HallCasting implements Stands {
   // How many seconds from one casting to the next; and from a casting to its echo.
   protected abstract readonly every: number;
   private static readonly echoes = 0.6;
+  pace = 1;
   private ready = 0;
   private waits: { at: number; force: number }[] = [];
   constructor(readonly ability: string, protected readonly around: Around, readonly cast: Cast) {}
@@ -20,11 +21,12 @@ export abstract class HallCasting implements Stands {
   protected moves(_tick: number): void { /* Nothing, of a spell that is over as it goes off. */ }
   // How many ticks until it can go off again.
   rests(tick: number): number { return Math.max(0, this.ready - tick); }
+  again(tick: number): void { this.ready = tick; }
   on(tick: number): void {
     const { cast: { when, again, force } } = this, { ticks } = HallClock;
     this.moves(tick);
     if (tick >= this.ready && this.wants()) {
-      this.ready = tick + Math.round(this.every * ticks);
+      this.ready = tick + Math.round(this.every * this.pace * ticks);
       for (let n = 0; n <= again; n++) {
         this.waits.push({ at: tick + Math.round((when + n * HallCasting.echoes) * ticks), force: force / 2 ** n });
       }

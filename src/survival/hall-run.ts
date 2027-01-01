@@ -125,12 +125,15 @@ export class HallRun {
     return this.receipts;
   }
   // Taken up where another stood, before its first tick; and what there is to be told of it.
-  resumes({ tick, at, level, got, spells, found, foes, gold, things, whole }: Kept): readonly Receipt[] {
+  resumes(kept: Kept): readonly Receipt[] {
+    const { tick, at, level, got, spells, charms, found, foes, gold, things, whole, primary } = kept;
     const { fight, fight: { player } } = this;
     player.at = at;
     while (this.level < level) { this.got = this.needs; this.rises(); }
     for (const spell of spells) { this.self.learns(spell as SpellId); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
+    if (charms) { this.self.keeps(charms); }
+    if (primary) { [this.missile.reach, fight.slots.primary] = [0, primary]; }
     this.dressed();
     [this.got, this.offers, this.receipts, fight.tick] = [got, undefined, [], tick];
     for (const [kind, great, n, x, y, hp] of foes) {
