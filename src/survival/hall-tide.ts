@@ -9,11 +9,16 @@ export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
   // before; and the most there are at once.
   private static readonly first = 5;
-  private static readonly more = { at: 8, by: 0.4, faster: 0.01 } as const;
-  static readonly most = 240;
+  private static readonly more = { at: 28, by: 14, faster: 0.8 } as const;
+  static readonly most = 110;
+  // How much quicker whoever comes in is than the first were, for each ten seconds gone by; and the most of it.
+  private static readonly haste = { by: 0.03, most: 1.4 } as const;
+  // From when dire rats are among them, in seconds; what part of those who come in they are more of in each ten
+  // seconds; and the most they are.
+  private static readonly worse = { from: 90, by: 0.03, most: 0.7 } as const;
   // Of each other kind: from when, and how many seconds from one to the next; and the most there are at once.
-  private static readonly besides = { slinger: { from: 25, every: 12, most: 6 },
-    ogre: { from: 50, every: 40, most: 3 } } as const;
+  private static readonly besides = { slinger: { from: 15, every: 6, most: 4 },
+    ogre: { from: 40, every: 25, most: 2 } } as const;
   // How far out of sight one comes in, in squares, and how far off at the least, where little is seen, as on a phone;
   // and how many places are tried for it.
   private static readonly past = 1.5;
@@ -40,6 +45,16 @@ export class HallTide {
     const many = Math.max(0, Math.floor(this.owed));
     this.owed -= many;
     return many;
+  }
+  // Whether the next that comes in is a dire rat.
+  dire(tick: number): boolean {
+    const { from, by, most } = HallTide.worse, past = tick / HallClock.ticks - from;
+    return past > 0 && this.draws.of('dire', this.born) < Math.min(most, by * past / 10);
+  }
+  // How quick one is that comes in at a tick, as a part of its kind's own pace.
+  static quickens(tick: number): number {
+    const { by, most } = HallTide.haste;
+    return Math.min(most, 1 + by * tick / (10 * HallClock.ticks));
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
   place(from: Place, sees: Place, round: number): { n: number; at: Place } {

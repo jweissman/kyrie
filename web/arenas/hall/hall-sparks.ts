@@ -1,14 +1,14 @@
 import type { Point } from 'kyr-cartographer';
+import { HallSparks as Rules } from '../../../src/survival/hall-sparks';
 import type { Happening } from '../../../src/survival/hall-types';
 
 // A spark as the page shows it: where it is, how long it has been there, and whether it is on its way.
-interface Lit { at: Point; since: number; comes?: true; to?: string }
+interface Lit { at: Point; since: number; comes?: true; came?: number; to?: string }
 
 // The sparks that the fallen leave, as they are seen: each grows where somebody fell, lies there, and flies to whoever
 // plays when the rules say that it comes.
 export class HallSparks {
   readonly all = new Map<number, Lit>();
-  private static readonly pace = 16;
   private static readonly slow = 5;
   // How long one takes to be as large as it is, in milliseconds.
   private static readonly grows = 180;
@@ -16,7 +16,7 @@ export class HallSparks {
   told(what: Happening): void {
     if (what.kind === 'leaves') { this.all.set(what.spark, { at: what.at, since: 0 }); }
     const lit = what.kind === 'comes' && this.all.get(what.spark);
-    if (lit && what.kind === 'comes') { Object.assign(lit, { comes: true, to: what.to }); }
+    if (lit && what.kind === 'comes') { Object.assign(lit, { comes: true, came: 0, to: what.to }); }
   }
   static size({ since }: Lit): number { return Math.min(1, since / this.grows); }
   // So many milliseconds on, for whoever plays at a place. where: where a foe is that one goes to, while it is
@@ -27,7 +27,8 @@ export class HallSparks {
       if (!lit.comes) { continue; }
       const to = lit.to === undefined ? you : where(lit.to);
       if (!to) { [lit.comes, lit.to] = [undefined, undefined]; continue; }
-      const by = (lit.to === undefined ? HallSparks.pace : HallSparks.slow) * ms / 1000;
+      lit.came = (lit.came ?? 0) + ms / 1000;
+      const by = (lit.to === undefined ? Rules.goes(lit.came) : HallSparks.slow) * ms / 1000;
       const [dx, dy] = [to[0] - lit.at[0], to[1] - lit.at[1]], far = Math.hypot(dx, dy);
       if (far <= by + 0.2) {
         this.all.delete(id);

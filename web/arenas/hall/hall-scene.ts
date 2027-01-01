@@ -96,13 +96,13 @@ export class HallScene {
     const { lens, play: { rats: { all } } } = this, { ways, steps, whole } = HallPictures.rat, out: Thing[] = [];
     const one = picture.width / ways, [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
     for (const rat of all.values()) {
-      const at = HallRats.seen(rat), x = HallPictures.way(rat.facing);
+      const at = HallRats.seen(rat), x = HallPictures.way(rat.facing), { large = 1 } = rat;
       if (rat.kind !== 'rat' || at[0] < l - 1 || at[0] > r + 1 || at[1] < t - 1 || at[1] > b + 1) { continue; }
       const y = rat.dead === undefined ? Math.floor(rat.gone / whole * steps) % steps : steps;
       out.push({ key: `hall/rats/${unit}`, picture, cut: [x * one, y * one, one, one], shade: [0, 0, 1, 1],
-        foot: [one / 2, one / 2], unit, at, up: 0, wide: 0.5, body: { of: 'rat', facing: rat.facing,
+        foot: [one / 2, one / 2], unit: unit / large * (rat.crouches ? 1.15 : 1), at, up: 0, wide: 0.5 * large, body: { of: 'rat', facing: rat.facing,
           gone: rat.gone, pace: HallRats.runs(rat) ? 1 : 0, lies: HallRats.down(rat),
-          ...!still && { hurt: HallMarks.hurt(rat) }, tall: 0.25 } });
+          ...!still && { hurt: rat.crouches ? 0.5 : HallMarks.hurt(rat) }, tall: 0.25 * large } });
       if (rat.held && rat.dead === undefined) { out.push(this.holds(at)); }
     }
     return out;
