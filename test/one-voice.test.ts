@@ -1,4 +1,6 @@
 import { describe, expect, it } from 'bun:test';
+import { Travel } from '../src/session/travel';
+import { Played } from './support/played';
 import { Tiny } from './support/tiny';
 
 // Up from a crypt, to somebody who has a word about each of two things done there, each word of a story of its own, as
@@ -6,22 +8,30 @@ import { Tiny } from './support/tiny';
 class Church {
   static readonly coat = "'You left him his coat,' says Sam.";
   static readonly bell = "'The old bell,' says Sam.";
-  static async start(first = 'Leave the coat', last = 'Take the bell'): Promise<Tiny> {
+  static async start(...did: string[]): Promise<Tiny> {
     const t = await Tiny.start(`Place crypt "the crypt" is room. Place church "the church" is room.
-  Passage steps "the steps" is path between crypt and church taking 1 minute.
+  Passage steps "the steps" is path between crypt and church taking 1 minute. Place yard "the yard" is room outdoors.
+  Passage gate "the gate" is path between church and yard taking 1 minute.
   Person sam "Sam Cole" at church { Role "a priest". Ancestry human. Peaceable. Pronouns he. }
   Company party "You" of 1 at crypt. Relation left(group). Relation took(group). Relation looked(group).
   Action leave "Leave the coat" at crypt { Requires not left(actor). On success { Assert left(actor). } }
   Action take "Take the bell" at crypt { Requires not took(actor). On success { Assert took(actor). } }
   Action look "Look at the door" at church { Requires able(actor). On success { Assert looked(actor). } Result "Oak.". }
-  Topic door with sam "Ask about the door" when true { Says "'Oak,' says Sam.". }
-  Rule coat at church when at(party, church) and left(party) once says "${this.coat}" said by sam { }
+  Topic door with sam "Ask about the door" when true once { Says "'Oak,' says Sam. 'Why?'". On discuss { Assert looked(actor). } }
+  Topic pine with sam "Say that it is pine" answering door when true { Says "'Oak,' says Sam.". }
+  Entity tale: fact "Oak is hard.". Entity thanked: fact "You left the coat.".
+  Observe oak at crypt as feature when looked(party) "The steps are oak as well." teaches tale.
+  Rule coat at church when at(party, church) and left(party) and not knows(party, thanked) once says "${this.coat}" said by sam { }
   Rule bell at church when at(party, church) and took(party) once says "${this.bell}" said by sam { }`, { horizon: [] });
     for (const r of t.campaign.module.rules ?? []) {
       if (/coat|bell/.test(r.id)) { Object.assign(r, { installation: r.id }); }
     }
-    await t.play(first, last, 'To the church');
+    await t.play(...did.length ? did : ['Leave the coat', 'Take the bell'], 'To the church');
     return t;
+  }
+  // A journey from the crypt to the yard, through the church.
+  static out(t: Tiny) {
+    return Travel.go({ campaign: t.campaign, perform: (c: string) => Played.leg(t.session, c) }, 't__yard');
   }
   // What the last command told of what happened.
   static told(t: Tiny): string[] {
@@ -50,5 +60,15 @@ describe('one person says one thing unasked as the company comes in', () => {
     expect(Church.told(t)).toEqual([]);
     await t.play('To the church');
     expect(Church.told(t)).toEqual([Church.coat]);
+  });
+  it('stops a journey for their word, and not for what they kept back of it the last time', async () => {
+    const fresh = await Church.start('Leave the coat'), kept = await Church.start();
+    // His question is there to be answered whenever they come, so that whatever he says stops them; and what they learn
+    // of the steps on the way down is nothing to what he kept back.
+    for (const t of [fresh, kept]) { await t.play('Ask about the door', 'To the crypt'); }
+    await fresh.play('Take the bell');
+    const [stopped, past] = [await Church.out(fresh), await Church.out(kept)];
+    expect([stopped.arrived, stopped.stopped, stopped.legs.length]).toEqual([false, 'The old bell', 1]);
+    expect([past.arrived, past.legs.length, past.legs[0]!.told?.map(l => l.text)]).toEqual([true, 2, [Church.coat]]);
   });
 });
