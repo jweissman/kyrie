@@ -1,3 +1,4 @@
+import { ArenaCanvas } from '../arenas/arena-canvas';
 import type { ArenaPainter, Frame, Picture } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import { Blocks } from './blocks';
@@ -67,7 +68,7 @@ export class HallPainter implements ArenaPainter {
   private ready(frame: Frame): View {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
-    if (canvas.width !== wide || canvas.height !== tall) { [canvas.width, canvas.height] = [wide, tall]; }
+    ArenaCanvas.sized(canvas, [wide, tall]);
     for (const all of [frame.tiles, frame.over, frame.things]) {
       for (const t of all) { if ('key' in t) { this.keep(t.key, t.picture); } }
     }

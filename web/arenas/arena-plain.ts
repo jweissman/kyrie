@@ -1,4 +1,5 @@
 import type { Point, Pointed } from 'kyr-cartographer';
+import { ArenaCanvas } from './arena-canvas';
 import { ArenaFigure } from './arena-figure';
 import { ArenaMarks } from './arena-marks';
 import type { ArenaPainter, Frame, Stood, Thing, Tile } from './arena-painter';
@@ -13,6 +14,7 @@ type Within = readonly [left: number, top: number, right: number, bottom: number
 // by.
 export class ArenaPlain implements ArenaPainter {
   readonly name = 'plain';
+  readonly outlines = true;
   readonly canvas = document.createElement('canvas');
   private readonly on = this.canvas.getContext('2d', { alpha: false })!;
   private marks?: ArenaMarks;
@@ -20,9 +22,8 @@ export class ArenaPlain implements ArenaPainter {
   private tall: { thing: Pointed; within: Within }[] = [];
   private arena?: Arena;
   drop(): void { this.canvas.width = 0; }
-  private ready({ arena, view, canvas: [wide, tall] }: Frame): void {
-    const { canvas } = this;
-    if (canvas.width !== wide || canvas.height !== tall) { [canvas.width, canvas.height] = [wide, tall]; }
+  private ready({ arena, view, canvas }: Frame): void {
+    ArenaCanvas.sized(this.canvas, canvas);
     this.marks ??= new ArenaMarks(this.on, view);
     if (arena === this.arena) { return; }
     const loose = new Set((arena.loose ?? []).map(l => l.name));
@@ -32,7 +33,7 @@ export class ArenaPlain implements ArenaPainter {
   }
   paint(frame: Frame): boolean {
     this.ready(frame);
-    const { view, points, tiles, over, things, rings, holes, swing } = frame, { on } = this;
+    const { view, points, tiles, over, things, rings, holes, swing, outlined } = frame, { on } = this;
     const marks = this.marks!, unit = view.scale * points;
     const laid = things.filter((t): t is Thing => !('draw' in t));
     marks.cleared(...frame.canvas);
@@ -46,6 +47,7 @@ export class ArenaPlain implements ArenaPainter {
       this.figure(one, points, rings.find(r => r.through && r.at === one.at)?.through);
     }
     for (const t of over) { this.lay(frame, t); }
+    if (outlined) { marks.outlined(outlined, points); }
     return false;
   }
   private put({ view, points }: Frame, at: Point): [number, number] {

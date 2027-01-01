@@ -1,4 +1,4 @@
-import type { Point } from 'kyr-cartographer';
+import type { Point, Pointed } from 'kyr-cartographer';
 import type { ArenaLens } from './arena-lens';
 import type { Arena, Box } from './arena-types';
 
@@ -20,11 +20,12 @@ export interface Ring { at: Point; wide: number; through?: number }
 // All there is to draw of an arena in one frame, by plain values. points: the canvas's to one of the page's; canvas:
 // how many it has each way. seconds: since the page began, or the same always for one who asks for less motion
 // (still). tiles: the floor, in the order they are laid; over: what hangs over it, after all the rest. things: whoever
-// stands there and whatever lies there, the nearest the eye last. swing: a blow, and how far through it is.
+// stands there and whatever lies there, the nearest the eye last. swing: a blow, and how far through it is. outlined:
+// what is pointed at.
 export interface Frame { view: ArenaLens; points: number; seconds: number; still: boolean; size: [number, number];
   arena: Arena; who: readonly Stood[]; canvas: readonly [number, number]; tiles: readonly Tile[];
   over: readonly Tile[]; things: readonly (Stood | Thing)[]; rings: readonly Ring[]; holes: readonly Point[];
-  swing?: { at: Point; facing: number; part: number } }
+  swing?: { at: Point; facing: number; part: number }; outlined?: Pointed }
 // Whoever draws the floor of an arena (ArenaPlain, and the one in web/effects), on a canvas of their own.
 export interface ArenaPainter {
   // What it is called, for whoever asks who draws (ArenaFrames).
@@ -32,6 +33,8 @@ export interface ArenaPainter {
   readonly canvas: HTMLCanvasElement;
   // Whether it would have its pictures as bitmaps, to hand on to the screen's own painter.
   readonly bitmaps?: boolean;
+  // Whether it outlines what is pointed at itself, and needs no other canvas for it (ArenaOutline).
+  readonly outlines?: boolean;
   // Whether another frame is wanted, nothing else having changed. One that throws is done without from then on.
   paint(frame: Frame): boolean;
   // The picture of a key is let go.
