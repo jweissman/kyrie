@@ -70,8 +70,11 @@ export class RunnerTalks {
       const aspects = [...new Set((talk.marks[r.id] ?? []).flatMap(l => l.witnesses.flatMap(w => w.aspects)))]
         .map(String);
       const base = known ?? { id: r.command, label: r.label, type: 'talk' as const, marks: [] };
-      // One question that stands for many (NewsFold) is asked in its own words, never the one's it asks next.
-      return [{ ...base, ...r.folds ? { label: Typography.plain(r.alone ?? r.label) } : {}, does: r.command, aspects,
+      // One question that stands for many (NewsFold) is asked in its own words, never the one's it asks next; and so is
+      // one that the place's four call by whom it is asked, too long for its row there: under "Talk to Rökkurvíg", to
+      // whom one was talking already, she was asked who keeps copies of a book (OR-12421).
+      const own = !!r.folds || /^Talk to /.test(base.label);
+      return [{ ...base, ...own ? { label: Typography.plain(r.alone ?? r.label) } : {}, does: r.command, aspects,
         marks: this.marked(base.marks, r), ...r.note && !known ? { note: r.note } : {} }];
     });
   }

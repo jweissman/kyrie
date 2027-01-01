@@ -1281,7 +1281,7 @@
     "test/small/runner-only-way-out.test.ts": 56,
     "test/small/runner-opener.test.ts": 149,
     "test/small/runner-speed.test.ts": 443,
-    "test/small/runner-talk-own-aspects.test.ts": 191,
+    "test/small/runner-talk-own-aspects.test.ts": 161,
     "test/small/runner-witnessed.test.ts": 220,
     "test/small/runner.test.ts": 458,
     "test/small/said-before-pressed.test.ts": 223,

@@ -47,4 +47,14 @@ describe("a talk's rows in the runner", () => {
       .toContain('You ask Finn about the stones.');
     for (const o of rows) { expect(sorted(o.aspects)).toEqual(drawn.get(o.label)!); }
   });
+  // Too long for its row on the place's page, it is called there by whom it is asked; under the same words in the talk
+  // to her, Rökkurvíg was asked who keeps copies of the bone-house book (the first town by the runner; OR-12421).
+  it('say each question in its own words, whatever the place\'s four call it', async () => {
+    const long = 'Ask Finn who in all this country keeps copies of the bone-house book, and what they would want for one';
+    const t = await Tiny.start(house.replaceAll('Ask Finn what work there is', long),
+      { horizon: ['probing', 'inhabitants'], follow: 'aim' }), r = new Runner(t.session);
+    const labels = ({ offer: o }: Said) => o.primary.map(x => x.label);
+    expect(labels(r.said())).toContain('Talk to Finn');
+    expect(labels(await r.ask(JSON.stringify({ act: 'focus:talk:t__finn' })) as Said)).toEqual([long, 'Ask Finn about the stones']);
+  });
 });
