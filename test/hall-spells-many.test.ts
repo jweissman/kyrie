@@ -3,6 +3,7 @@ import type { CharmName } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallLessons } from '../src/survival/hall-lessons';
+import { HallSelf } from '../src/survival/hall-self';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt, SpellId } from '../src/survival/hall-types';
 
@@ -65,5 +66,19 @@ describe('the many spells of the hall', () => {
     const { told } = played('grease', { also: ['burning_hands'], foes: crowd([[8.2, 5], [8.6, 5.5], [8.8, 4.6]]), ticks: 260 });
     expect(some(told, 'ceases').some(c => c.burnt)).toBe(true);
     expect(some(told, 'catches').length).toBeGreaterThan(0);
+  });
+  test('a horn in the socket that a wind comes to goes back to the pack, as it can do nothing for it', () => {
+    const self = new HallSelf(HallCast.you([5, 5]));
+    for (let level = 2; level < 4; level++) { self.rises(); }
+    self.learns('scorching_ray');
+    const socket = self.pack.sockets.findIndex(s => s.spell === 'scorching_ray');
+    self.finds('horn', 'rams_horn');
+    self.pack.sets('horn');
+    expect(self.pack.sets('horn', socket)).toBeUndefined();
+    self.pack.stands('scorching_ray');
+    expect(self.pack.sockets[socket]?.charm).toBe('horn');
+    self.learns('gust_of_wind');
+    expect(self.pack.sockets[socket]).toEqual({ spell: 'gust_of_wind' });
+    expect(self.pack.creature.state.inventory!.some(i => i.id === 'horn')).toBe(true);
   });
 });
