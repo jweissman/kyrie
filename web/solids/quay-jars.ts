@@ -33,12 +33,12 @@ export class QuayJars {
     of.beam([x - 1.4, 2.72, 0.06], [x + 1.2, 2.72, 0.06], [0.13, 0.2], { stuff: 'wood', rough: 0.012, round: 0.03 });
     for (const [y, all] of [[2.35, [-1.02, -0.42, 0.2, 0.82]], [1.62, [-0.74, -0.1, 0.5]]] as const) {
       for (const aside of all) {
-        this.jar([x + aside + r.of(-0.05, 0.05), y + r.of(-0.05, 0.05), 0], pointed, r.of(0.96, 1.08), { lean: 0.07 });
+        this.jar([x + aside + r.of(-0.05, 0.05), y + r.of(-0.05, 0.05), 0], pointed, r.of(0.68, 0.8), { lean: 0.07 });
       }
     }
-    this.jar([x - 0.98, 3.5, 0], footed, 0.98, { lid: true }); this.jar([x + 0.96, 3.42, 0], footed, 0.9);
-    this.jar([6.5, 4.92, 0], footed, 0.96, { lid: true });
-    this.jar([2.6, 4.92, 0], broad, 0.98); this.jar([1.15, 4.9, 0], broad, 0.8, { shade: 0.8 });
+    this.jar([x - 0.98, 3.5, 0], footed, 0.84, { lid: true }); this.jar([x + 0.96, 3.42, 0], footed, 0.64);
+    this.jar([6.5, 4.92, 0], footed, 0.7, { lid: true });
+    this.jar([2.6, 4.92, 0], broad, 0.92); this.jar([1.15, 4.9, 0], broad, 0.72, { shade: 0.8 });
   }
   private static sized(line: Line, size: number): Line { return line.map(([a, b]) => [a * size, b * size]); }
   private jar(at: V, kind: Line, size: number,

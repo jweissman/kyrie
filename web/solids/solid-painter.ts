@@ -65,7 +65,7 @@ export class SolidPainter {
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
-      span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], 0], lamp: [...lamp, bright * flicker],
+      span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
       when: [seconds % 6400, 0, 0, 0] };
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);

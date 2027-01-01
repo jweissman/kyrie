@@ -3275,6 +3275,7 @@
     "test/beasts.test.ts": 2400,
     "test/city-ward.test.ts": 4200,
     "test/places.test.ts": 2900,
-    "test/gate-town.test.ts": 2800
+    "test/gate-town.test.ts": 2800,
+    "test/places-of-solids.test.ts": 2600
   }
 }

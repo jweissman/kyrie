@@ -58,7 +58,7 @@ float shaded(vec3 p, vec3 n) {
   }
   return s / 6.;
 }
-float faded(vec3 p) { return smoothstep(-.9, 2.2, p.x) * smoothstep(15.2, 12., p.x); }`;
+float faded(vec3 p) { return smoothstep(1.1, 4.2, p.x - lo.x) * smoothstep(-.8, -4., p.x - lo.x - span.x); }`;
 
 // How far from flat each stuff is, at a place in its piece.
 const roughness = `float rough(vec3 p) {
@@ -78,8 +78,8 @@ const stone = `void paved() {
   ink = mix(ink, ink * 1.55, worn * .6 * step(.2, N.z));
   float film = smoothstep(.45, .72, noise(at * 1.1 + 11.) * .7 + .3 * mid) * step(.5, N.z);
   ink = mix(ink, vec3(.15, .122, .088), film * .5 * step(-.5, at.z));
-  float by = smoothstep(1.1, .05, at.y - 4.4 + .9 * (damp - .5)) * step(4.38, at.y) * step(-.3, at.z);
-  ink = mix(ink, vec3(.045, .05, .03), by * .72); ink *= mix(1., .62, smoothstep(4.5, 2.6, at.y));
+  float by = smoothstep(1.1, .05, at.y - span.w + .9 * (damp - .5)) * step(span.w - .02, at.y) * step(-.3, at.z);
+  ink = mix(ink, vec3(.045, .05, .03), by * .72); ink *= mix(1., .62, smoothstep(span.w + .1, span.w - 1.8, at.y));
   if (${Kinds.is('wet')}) {
     float low = at.z + .35 * (damp - .5);
     ink = mix(ink, vec3(.15, .15, .148), .35); wet = smoothstep(-.5, -1.7, low) * .9;
@@ -88,7 +88,7 @@ const stone = `void paved() {
     ink = mix(ink, vec3(.06, .075, .04), .5 * smoothstep(.1, .6, edge) * smoothstep(.45, .7, damp) * step(at.z, -.3));
   }
   float pool = smoothstep(.53, .62, damp + .05 * (own - .5) - .03 * (h - .7)) * smoothstep(.3, 0., edge);
-  wet = max(wet, pool * smoothstep(.8, .97, N.z) * .9);
+  if (!${Kinds.is('wet')}) { wet = max(wet, pool * smoothstep(.8, .97, N.z) * .9); }
 }
 void walled() {
   ink = mix(vec3(.36, .31, .24), vec3(.25, .225, .195), smoothstep(.1, .9, fract(own * 5.)));
@@ -118,6 +118,8 @@ void fired() {
 void coloured(vec3 p) {
   if (${Kinds.is('paving', 'wet')}) { paved(); } else if (${Kinds.is('wall')}) { walled(); } else if (${Kinds.is('wood')}) { wooden(p); }
   else if (${Kinds.is('clay')}) { fired(); } else if (${Kinds.is('iron')}) { ink = vec3(.035) * (.7 + .6 * mid); gloss = .5; }
+  else if (${Kinds.is('pool')}) { ink = vec3(.012, .024, .024); wet = 1.; }
+  else if (${Kinds.is('leaf')}) { ink = vec3(.05, .085, .035) * (.35 + 1.1 * noise(at * 9.) * (.5 + mid)); }
   else { ink = vec3(.085, .075, .062) * (.6 + .8 * broad); }
   ink *= shade * mix(1., .5, wet);
 }`;
@@ -154,11 +156,12 @@ void main() {
   float fall = lamp.w / (.25 + off * off) * smoothstep(11., 2., off) * shaded(at, N);
   vec3 c = ink * (skyInk * air * .9 + lampInk * (fall * max(0., dot(bent, L) * .92 + .08) + k * k * lamp.w * 1.5));
   float sharp = mix(gloss * 60. + 6., 130., wet);
-  float spec = pow(max(0., dot(mix(bent, N, wet * .6), normalize(L + V))), sharp) * (sharp + 8.) / 25.;
+  float spec = pow(max(0., dot(mix(bent, N, min(1., wet * 1.1)), normalize(L + V))), sharp) * (sharp + 8.) / 25.;
   c += lampInk * spec * mix(gloss * .1, .28, wet) * fall + skyInk * air * wet * .07 * (1. - .5 * N.z);
   if (${Kinds.is('flame')}) { float core = clamp(dot(N, V), 0., 1.);
     c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
-  colour = vec4(mix(none, c, faded(at) * smoothstep(6.4, 4.4, at.z)), far());
+  colour = vec4(mix(none, c, faded(at) * smoothstep(6.4, 4.4, at.z)
+    * smoothstep(-.1, -2.4, at.y - lo.y - span.y)), far());
 }`;
 // What the lamp sees, and how far off it is.
 export const lampCorners = `#version 300 es
