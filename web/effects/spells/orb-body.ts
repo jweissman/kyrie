@@ -1,5 +1,5 @@
-// A whole ball of force about somebody (DR-735): no seam in it, but three rings of light within its shell by which it is
-// seen to roll; one side of it at a time, so that whoever is in it is between the two. It is seen from half way up.
+// A whole ball of force about somebody (DR-735): no seam in it, but three rings of light within its shell by which it
+// is seen to roll; one side of it at a time, so that whoever is in it is between the two. It is seen from half way up.
 // form: how wide it is from its middle; which side; how clear it is; and how much of it has closed, from the floor up.
 // turned: how it lies, as it has rolled (a quaternion). self: to which turn on the screen it was pushed last, and how
 // long since, in seconds; and how much of it there is.

@@ -5,9 +5,9 @@ import { HallSpace } from './hall-space';
 import type { Around } from './hall-standing';
 import type { Body, Place } from './hall-types';
 
-// Mirror Image in the aura (DR-737). Fork there has many pale images close about whoever plays; this is one, as plain to
-// see as they are, that goes as they would in a mirror: to the right as they go to the left, and away as they come. So
-// whoever plays leads it by going the other way, and it leads the crowd; and it casts a missile as they do. It is
+// Mirror Image in the aura (DR-737). Fork there has many pale images close about whoever plays; this is one, as plain
+// to see as they are, that goes as they would in a mirror: to the right as they go to the left, and away as they come.
+// So whoever plays leads it by going the other way, and it leads the crowd; and it casts a missile as they do. It is
 // gone once it has been struck as often as the rules have images of it.
 export class HallMirror extends HallImages {
   // How far from the glass between them each is, at the least and at the most, in squares; how quickly it goes at the

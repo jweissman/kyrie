@@ -2572,7 +2572,7 @@ Feature: Fights that cost
       squares, and all in view at a level. No card makes anybody quicker
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: whoever stands has a rat at their heels in five seconds, and is down in a minute
+    Test: whoever stands has a rat at their heels in five seconds
     Spec: test/hall-run.test.ts
     In: a run in the hall
     Test: dire rats come only after a while, each with five hit points, and are more of them by and by

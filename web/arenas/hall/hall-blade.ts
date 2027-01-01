@@ -50,8 +50,8 @@ export class HallBlade {
   private moves(ms: number, you: Point, where: Where): void {
     const { foe, hit } = this, { comes, back, stays, cuts, off, up } = HallBlade.is, { turns } = HallBlade;
     const on = foe && where(foe.who), struck = hit && hit.since < cuts + stays ? hit : undefined;
-    let to: Point = [you[0] + 0.72, you[1] - 0.1], high = 1.05 + 0.07 * Math.sin(this.since / 380), turn: number = turns.held;
-    let right = true;
+    let to: Point = [you[0] + 0.72, you[1] - 0.1], high = 1.05 + 0.07 * Math.sin(this.since / 380), right = true;
+    let turn: number = turns.held;
     if (struck) {
       right = struck.right;
       const part = Math.min(1, struck.since / cuts);
@@ -76,8 +76,10 @@ export class HallBlade {
     const back = hit && (hit.right ? HallBlade.turns.back : Math.PI - HallBlade.turns.back);
     const swept = hit && !still && hit.since < cuts + light
       ? [back!, 1 - F.soft((hit.since - cuts) / light)] as const : undefined;
-    return [{ key: 'blade', at, up, turn: still ? HallBlade.turns.held : turn, rises: still ? 1 : Math.min(1, since / rises),
-      much: 1 - gone / goes, since: still ? 0 : since / 1000, row: Math.max(at[1], hit && hit.since < 400 ? hit.at[1] : 0) + 0.07,
+    // It is before whoever it strikes, however near the eye they are.
+    const row = Math.max(at[1], hit && hit.since < 400 ? hit.at[1] : at[1]) + 0.07;
+    return [{ key: 'blade', at, up, turn: still ? HallBlade.turns.held : turn, row, much: 1 - gone / goes,
+      rises: still ? 1 : Math.min(1, since / rises), since: still ? 0 : since / 1000,
       ...swept && { swept }, ...hit && hit.since / 1000 < Blade.lasts.flecks
         && { hit: { at: hit.at, way: hit.way, since: hit.since / 1000 } } }];
   }

@@ -4,9 +4,9 @@ import { FireParts as F, type Shown } from './fire-parts';
 import type { Piece } from './piece';
 
 // A sword of force at a moment: where on the floor its hilt is over, and how high; to which turn its point is, on the
-// screen, up being a quarter; how much of it has risen; how much of it there is; how long it has been there, in seconds.
-// swept: the turn that its last blow began at, and how much of that is seen yet. hit: where its last blow fell, the way
-// that it went, and how long since.
+// screen, up being a quarter; how much of it has risen; how much of it there is; how long it has been there, in
+// seconds. swept: the turn that its last blow began at, and how much of that is seen yet. hit: where its last blow
+// fell, the way that it went, and how long since.
 export interface Bladed { key: string; at: Point; up: number; turn: number; rises: number; much: number; since: number;
   row: number; swept?: readonly [from: number, much: number]; hit?: { at: Point; way: Point; since: number } }
 

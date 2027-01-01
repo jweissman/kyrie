@@ -14,8 +14,8 @@ interface Subject { slot: SlotName; spell?: SpellId; beside?: SpellId; grafts: C
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
 // go at; when the signature is let go, in seconds; how many squares are
 // seen across it; how long it lasts; and what they are, by turns, if they are not rats.
-interface Scene { goes: number; foes: readonly Place[]; kinds?: readonly FoeKind[]; slow?: number; signs?: number; across?: number;
-  lasts?: number }
+interface Scene { goes: number; foes: readonly Place[]; kinds?: readonly FoeKind[]; slow?: number; signs?: number;
+  across?: number; lasts?: number }
 
 // A few seconds of a fight with one thing that can be chosen and nothing else (DR-725), by the same rules as the run it
 // is chosen in, so that what it does is seen before it is taken. Whoever plays has all they have there, but is not

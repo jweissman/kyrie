@@ -3,8 +3,9 @@
 export const blade = { long: 1.62, half: 0.105, grip: 0.3, box: [-0.5, 1.8, 0.42] } as const;
 const [behind, before, aside] = blade.box;
 
-// A great sword of clear force with a bright edge (DR-735, DR-737), its point along at.x. form: how much of it there is;
-// how much of it has risen, from the hilt on; how hot it is from a blow; and how long it has been there, in seconds.
+// A great sword of clear force with a bright edge (DR-735, DR-737), its point along at.x. form: how much of it there
+// is; how much of it has risen, from the hilt on; how hot it is from a blow; and how long it has been there, in
+// seconds.
 export const bladeBody = `precision highp float; uniform vec4 fine; varying vec2 at; varying vec4 form, turned, self, stood;
 const float LONG = ${blade.long}, HALF = ${blade.half}, GRIP = ${blade.grip};
 float box(vec2 p, vec2 b) { vec2 q = abs(p) - b; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0); }

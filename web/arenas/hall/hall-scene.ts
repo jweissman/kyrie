@@ -214,7 +214,8 @@ export class HallScene {
   // among those who stand there.
   private shields({ points, still }: Page): Stood[] {
     const { play: { shield, walk, stones }, lens } = this, unit = lens.scale * points;
-    return [...this.play.forces.plain(still, unit, at => this.put(at, points)), ...shield.shown(walk.at, still).map((ward): Stood => {
+    const forces = this.play.forces.plain(still, unit, at => this.put(at, points));
+    return [...forces, ...shield.shown(walk.at, still).map((ward): Stood => {
       const at = Ward.place(ward);
       return { id: ward.key, at, put: this.put(at, points), unit, tall: 1.8, wide: 0.9,
         draw: WardPlain.draw.bind(undefined, ward) };

@@ -100,7 +100,8 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls, this.shield, this.globe, this.forces, this.hexes, this.selves, this.jets, this.scorched, this.pieces]) {
+      this.feel, this.balls, this.shield, this.globe, this.forces, this.hexes, this.selves, this.jets, this.scorched,
+      this.pieces]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));

@@ -52,11 +52,11 @@ describe('a run in the hall', () => {
     const part = HallCast.rat.pace / HallCast.mage.pace, later = HallTide.quickens(180 * HallClock.ticks);
     expect([part > 0.8, part < 1, part * later > 1, HallTide.quickens(0)]).toEqual([true, true, true, 1]);
   });
-  test('whoever stands has a rat at their heels in five seconds, and is down in a minute', () => {
+  // How long one lasts who stands is told of many runs, below: of one it is for its draws to say.
+  test('whoever stands has a rat at their heels in five seconds', () => {
     const at = HallRoom.start;
     const heels = played('stands', 'one', r => r.fight.foes.some(f => HallSpace.far(f.at, at) < 4));
     expect(heels.run.fight.tick).toBeLessThan(5 * HallClock.ticks);
-    expect(played('stands', 'one', () => false).run.fight.tick).toBeLessThan(60 * HallClock.ticks);
   });
   test('dire rats come only after a while, each with five hit points, and are more of them by and by', () => {
     const tide = new HallTide(new HallDraws('one'), ground, HallRoom), part = (second: number): number => {
@@ -116,7 +116,8 @@ describe('a run in the hall', () => {
     expect(HallCast.pace(11, run.fight.player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
     expect(self.lessons).toEqual(['burning_hands', 'force_shield']);
     self.rises();
-    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web', 'protection_from_arrows']);
+    expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web', 'protection_from_arrows',
+      'mirror_image']);
     for (const spell of ['burning_hands', 'web', 'force_shield'] as const) { self.rises(); self.learns(spell); }
     // Every slot is full, and so nothing more is offered but what may take the place of the last (HallLessons.late).
     expect(self.lessons).toEqual(['fireball']);

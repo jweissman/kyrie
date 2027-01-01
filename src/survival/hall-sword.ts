@@ -10,7 +10,8 @@ export class HallSword implements Stands {
   // From how far off it goes for one, and how far off it lets it be, in squares; how far it flies in a second; how long
   // it is at the least in coming, and from one blow to the next; how many squares it throws back, and how many of one
   // that is heavy; and how long there is none, in seconds.
-  static readonly is = { near: 8, lets: 11, pace: 15, comes: 0.45, every: 1.05, back: 2.6, heavy: 6, rests: 6 } as const;
+  static readonly is = { near: 8, lets: 11, pace: 15, comes: 0.45, every: 1.05, back: 2.6, heavy: 6,
+    rests: 6 } as const;
   private static readonly wide = 0.7;
   private ready = 0;
   private until?: number;

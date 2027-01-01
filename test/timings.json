@@ -3295,6 +3295,7 @@
     "test/hall-thrown.test.ts": 600,
     "test/loose-body.test.ts": 300,
     "test/blow-felt.test.ts": 100,
-    "test/hall-jars.test.ts": 900
+    "test/hall-jars.test.ts": 900,
+    "test/hall-servants.test.ts": 2000
   }
 }

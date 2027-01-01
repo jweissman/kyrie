@@ -8,14 +8,14 @@ import type { Body, Place, SpellId } from './hall-types';
 // struck by it.
 interface Shut { foe: Body; by: Place; until: number; met: Map<string, number> }
 
-// Resilient Sphere (DR-735, DR-737): the greatest foe near is shut in a whole ball of force, if it does not spring clear
-// of it, where it does nothing and nothing is done to it. Whoever plays runs at the ball and it rolls away from them,
-// over whoever is in its way, each of whom is struck as hard as the one within it strikes. Then it opens.
+// Resilient Sphere (DR-735, DR-737): the greatest foe near is shut in a whole ball of force, if it does not spring
+// clear of it, where it does nothing and nothing is done to it. Whoever plays runs at the ball and it rolls away from
+// them, over whoever is in its way, each of whom is struck as hard as the one within it strikes. Then it opens.
 export class HallShut implements Stands {
-  // How wide the ball is, from its middle; within how many squares one is shut in it; for how many seconds, how long it
-  // is to the next, and how long where one has sprung clear; how fast it rolls off, in squares a second, how much of
-  // that it keeps in each tick, after a wall and after each that it meets; how slow one harms nobody; and how far each is
-  // thrown.
+  // How wide the ball is, from its middle; within how many squares one is shut in it; for how many seconds, how long
+  // it is to the next, and how long where one has sprung clear; how fast it rolls off, in squares a second, how much
+  // of that it keeps in each tick, after a wall and after each that it meets; how slow one harms nobody; and how far
+  // each is thrown.
   static readonly is = { round: 1.25, near: 6.5, stands: 11, every: 16, saved: 3, pace: 13, keeps: 0.965, wall: 0.7,
     meets: 0.94, least: 2.5, back: 3.4 } as const;
   private static readonly lays = 'force_sphere';
@@ -48,8 +48,9 @@ export class HallShut implements Stands {
   }
   // By whoever plays, who has come to it.
   private pushed(one: Shut): void {
-    const { player: { at, round } } = this.around, { round: wide, pace } = HallShut.is, { foe } = one;
-    if (HallSpace.far(at, foe.at) > wide + round + 0.15 || Math.hypot(...one.by) * HallClock.ticks > pace * 0.8) { return; }
+    const { player: { at, round } } = this.around, { round: wide, pace } = HallShut.is, { foe, by } = one;
+    const goes = Math.hypot(...by) * HallClock.ticks > pace * 0.8;
+    if (goes || HallSpace.far(at, foe.at) > wide + round + 0.15) { return; }
     const way = HallSpace.way(at, foe.at);
     one.by = [way[0] * pace / HallClock.ticks, way[1] * pace / HallClock.ticks];
     one.met.clear();
