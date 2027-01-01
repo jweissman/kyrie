@@ -62,7 +62,7 @@ describe('the king-barrow, asked about before setting out', () => {
     said(await r.ask(JSON.stringify({ look: true })));
     await Barrow.take(r, /^Collect a jar of noonlight/);
     expect(Barrow.aims(r)).not.toContain(jar);
-    await Barrow.take(r, /^Equip a jar of noonlight/);
+    await Barrow.take(r, /^Take the jar of noonlight in hand/);
     Barrow.enter(c, 'region__w8_grave_antechamber');
     said(await r.ask(JSON.stringify({ look: true })));
     const hall = await Barrow.take(r, /^To the king's hall$/);

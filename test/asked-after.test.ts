@@ -167,13 +167,14 @@ describe('an answer kept back', () => {
     const t = await Village.kept();
     expect([Village.told(t), Village.won(t)]).toEqual([[],
       ['Tell Hob Ware the need plainly', 'Put a coin down for Hob Ware', 'Press Hob Ware for it']]);
-    // They are the company's answers to his question, and the page till one is given, his cattle after them: the two
-    // words say how they look, and that each is tried once.
+    // They are the company's answers to his question, and the page till one is given, with the way on from him in the
+    // aim's gold (OR-14163): his cattle, which nobody sent the company to ask about, wait. The two words say how they
+    // look, and that each is tried once.
     await t.play('Talk to Hob Ware');
     const frame = { screen: t.screen, leaf: t.leaf } as Frame;
     expect((QuestionAsked.settle(t.session, frame).talk?.rows ?? []).map(r => r.label)).toEqual([
       'Tell Hob Ware the need plainly · an even chance · one try', 'Put a coin down for Hob Ware',
-      'Press for it · an even chance · one try', 'Ask about the cattle']);
+      'Press for it · an even chance · one try', 'Take your leave']);
   });
   it('is bought for a coin, which he keeps, and he answers that company from then on', async () => {
     const t = await Village.kept(), had = Village.coin(t);

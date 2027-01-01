@@ -64,4 +64,22 @@ describe('a question with more answers than a page has rows', () => {
       ['Take your leave'], 4]);
     expect(Threads.of(frame)).toEqual([]);
   });
+  // Three answers and the way on fill the page: a question an aim sent the company to ask waits with the rest, and is
+  // on the page again once one of them is given (the ruling on OR-14163's page, 1 January).
+  it('keeps the answers together, and has what the company was sent to ask on the page once one is given', async () => {
+    const aims = `Place lane "the lane" is room outdoors. Passage door "the door" is door between shrine and lane.
+      Entity thin: fact "The cattle are thin.".
+      Topic cattle with priest "Ask Anwen about the cattle" when true once {
+        Says "'Thin,' says Anwen.". On discuss { Assert knows(actor, thin). } }
+      Objective out when not been(party, lane) toward lane "Go out to the lane.".
+      Objective herd when not knows(party, thin) toward thin "Find out about the cattle.".`;
+    const t = await Tiny.start(shrine.replace(/ {4}Recall back[^\n]*\n/, '').replace('Goal false.', aims),
+      { horizon: ['inhabitants', 'services'], follow: 'out', unread: true });
+    const page = () => MenuTree.question(MenuTree.framed({ screen: t.screen, leaf: t.leaf } as unknown as Frame),
+      { kind: 'talk', with: 't__priest', page: 0, trading: false }).talk!.rows.map(r => r.label.split(' · ')[0]!);
+    await t.play('Ask Anwen what lies under the stones');
+    expect(page()).toEqual(['Say a sun, rising', 'Say a door, drawn shut', 'Say an open hand', 'Take your leave']);
+    await t.play('Say a door, drawn shut');
+    expect(page()).toContain('Ask about the cattle');
+  });
 });
