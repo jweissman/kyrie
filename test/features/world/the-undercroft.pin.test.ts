@@ -72,8 +72,10 @@ ${given}  }
     expect(rows.find(r => r.aspects.includes('payoff'))?.command).toContain(id('coin'));
     expect(rows.find(r => r.aspects.includes('knowledge'))?.command).toContain(id('words'));
     expect(rows.find(r => r.aspects.includes('wonder'))?.command).toContain(id('orrery'));
-    // The aim about here offered first, though the life's own errand were held: taken up, it is gold.
-    expect(t.glance.acts.find(a => a.choice.startsWith('follow:'))?.choice).toBe(`follow:${id('shut_in_out')}`);
+    // (Though the life's own errand were held.)
+    // The way out is led with as the act it waits on, which takes the aim up as it is done (OR-14233).
+    const out = t.glance.acts.find(a => a.aim === id('shut_in_out'));
+    expect(['talk_to(t__cai)', 'search(t__cellar)']).toContain(out!.command!);
     take(t);
     // One act in gold, which moves the aim on: the novice talked to, or the undercroft searched for the way out.
     expect(t.gold.length).toBe(1);

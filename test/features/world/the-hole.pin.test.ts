@@ -70,7 +70,9 @@ ${given}  }
     expect(rows.find(r => r.aspects.includes('payoff'))?.command).toContain(id('crock'));
     expect(rows.find(r => r.aspects.includes('knowledge'))?.command).toContain(id('names'));
     expect(rows.find(r => r.aspects.includes('wonder'))?.command).toContain(id('standard'));
-    expect(t.glance.acts.find(a => a.choice.startsWith('follow:'))?.choice).toBe(`follow:${id('hidden_out')}`);
+    // The way out is led with as the act it waits on, which takes the aim up as it is done (OR-14233).
+    const out = t.glance.acts.find(a => a.aim === id('hidden_out'));
+    expect(['talk_to(t__wat)', 'search(t__hole)']).toContain(out!.command!);
     take(t);
     expect(t.gold.length).toBe(1);
     expect(['talk_to(t__wat)', 'search(t__hole)']).toContain(t.gold[0]!.command!);
