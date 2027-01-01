@@ -1,8 +1,10 @@
+import { CreatureDeclared } from './creature-declared';
 import { CreatureFacts } from './creature-facts';
 import { Environment } from './environment';
 import { QuietWatches } from './quiet-watches';
 import { Redeclared, type Joined } from './redeclared';
 import { JoinedLives } from './joined-lives';
+import type { Turn } from './creature-sources/source';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { CreatureStore } from '../creature-store';
@@ -30,13 +32,10 @@ export class Projection {
   refresh(world: World, actors: readonly CampaignActor[], store: CreatureStore): World {
     if (world === this.seen && store === this.store && store.version === this.revision) { return world; }
     const joined = !!this.seen && this.seen.module !== world.module;
-    const dirty = this.dirty(world, actors, store), player = dirty.find(a => this.partly.has(a));
-    const partly = player && { actor: player, ...this.partly.get(player)! };
-    const relieved = this.relieved.size ? new Set(this.relieved) : undefined;
-    const projected = dirty.length ? CreatureFacts.project(world, dirty, store, { ...partly ? { partly } : {},
-      ...relieved ? { relieved } : {} }) : world;
+    const dirty = this.dirty(world, actors, store);
+    const projected = dirty.length ? CreatureFacts.project(world, dirty, store, this.turned) : world;
     if (joined && Projection.oracle) { Projection.whole(world, projected, actors, store); }
-    this.partly.clear(); this.relieved.clear();
+    this.turned.clear();
     this.seen = projected; this.store = store; this.revision = store.version;
     return projected;
   }
@@ -98,7 +97,7 @@ export class Projection {
     // A place gone dark or lit, or its ground said, may be anyone's environment.
     const places = all || moves.some(c => c.name !== 'at');
     const records = store !== this.store || store.version !== this.revision;
-    const references = CreatureFacts.declared(world.module).references, dirty: CampaignActor[] = [];
+    const references = CreatureDeclared.of(world.module).references, dirty: CampaignActor[] = [];
     const scan = { world, store, records, places, all, touched, moved, references, joined };
     // Where only facts were written (the actors, their records and every place's darkness and ground as they were),
     // only the actors those facts name, or who moved, are read again: of the country's hundreds of actors, a watch on
@@ -158,26 +157,25 @@ export class Projection {
         { world: at.world, catalog: at.store.catalog, environment }))) {
       return true;
     }
-    // One a remedy joined would help, and nothing else of whom changed: what relieves them alone, read again
-    // (CreatureFacts' relieved; OR-8418). Under the oracle, all of it.
+    // One a remedy joined would help, and nothing else of whom changed: read again for that alone (the Relief source;
+    // OR-8418). Under the oracle, all of it.
     if (at.joined && Redeclared.relieved(at.joined, members)) {
-      if (keep && !QuietWatches.afresh && !Projection.oracle) { this.relieved.add(actor); }
+      if (keep && !QuietWatches.afresh && !Projection.oracle) { this.turned.set(actor, new Set(['remedy'])); }
       return true;
     }
     // The player's company come somewhere new may have earned a surface there (a library: see Earned); and what it can
     // do turns on the ground it stands on (its environment). Of the player's company, where nothing else of it has
-    // changed, only those are read again (CreatureFacts.project: a journey had projected the whole company again on
-    // every leg to find nothing changed, 28 times on the golden walk's 17 legs, 64 ms); under the oracle, all of it.
+    // changed, only the sources that turn on it are asked (Source.again: a journey had projected the whole company
+    // again on every leg to find nothing changed, 28 times on the golden walk's 17 legs, 64 ms); under the oracle, all
+    // of it.
     const moved = !!actor.player && at.moved.has(actor.id), ground = kept.environment !== environment;
     if (keep && actor.player && (moved || ground) && !QuietWatches.afresh) {
-      this.partly.set(actor, { moved, environment: ground });
+      this.turned.set(actor, new Set([...moved ? ['place'] as const : [], ...ground ? ['ground'] as const : []]));
     }
     return moved || ground;
   }
-  // The player's company, where it is read again only for where it has come (see stale).
-  private readonly partly = new Map<CampaignActor, { moved: boolean; environment: boolean }>();
-  // Those read again only for what relieves them (see stale).
-  private readonly relieved = new Set<CampaignActor>();
+  // Those of whom a few sources alone are asked again, and for which turns (see stale).
+  private readonly turned = new Map<CampaignActor, ReadonlySet<Turn>>();
   // The actors last read whole, and by whom each is named (itself, its members, or who stands for them).
   private scanned: readonly CampaignActor[] = [];
   private index?: { references: Map<string, string>; named: Map<string, number[]> };

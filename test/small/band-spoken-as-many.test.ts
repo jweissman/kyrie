@@ -1,5 +1,4 @@
 import { describe, expect, it } from 'bun:test';
-import { CreatureFacts } from '../../src/campaign/creature-facts';
 import { Tempers } from '../../src/campaign/tempers';
 import { Tiny } from '../support/tiny';
 
@@ -25,7 +24,7 @@ describe('a band that comes at the company', () => {
   });
   it('is told as many once others are with it, but in the words its place gave it', async () => {
     const onslaught = async (more?: string) => {
-      const t = await start(more), words = CreatureFacts.words(t.world.module);
+      const t = await start(more), words = Tempers.words(t.world.module);
       const world = t.world.apply(Tempers.of(t.world, { group: 't__spider', number: 'many' }, words));
       return world.related('onslaught', 't__spider').map(r => r.args[1]);
     };

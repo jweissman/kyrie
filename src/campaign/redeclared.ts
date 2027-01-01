@@ -1,14 +1,19 @@
 import type { ArenaAbility, Module, World } from 'kyr-lang';
+import { CreatureDeclared } from './creature-declared';
 import { CreatureFacts } from './creature-facts';
+import { Relief } from './creature-sources/relief';
+import { Skills } from './creature-sources/skills';
 import type { CampaignActor } from './definition';
 import type { Creature } from '../creature';
 import type { ItemCatalog } from '../item-catalog';
 import { PartyCapabilities } from '../rules/party-capabilities';
+import { OutsideFight } from '../rules/outside-fight';
 import { DeclaredJoined } from './declared-joined';
+import { Tempers } from './tempers';
 type Entity = Module['entities'][number];
 
 // What a module joined to the world's (an installation) changes of what a creature's projection reads of the module
-// (CreatureFacts.declared, and the temperaments' words), and so whose facts it can change (OR-5060, OR-4970): a
+// (CreatureDeclared, and the temperaments' words), and so whose facts it can change (OR-5060, OR-4970): a
 // crossing into the country beyond had projected every actor of the world again at each of its installs (590 actors,
 // some 210 ms each, eight times over), and a created life's Play every actor again at its last, for a module changed
 // had been taken as everything changed. What a projection reads of the facts the installation writes is found as
@@ -25,11 +30,11 @@ export interface Joined {
   all: boolean; company: boolean; remedies: ArenaAbility[]; capabilities: string[]; items: Set<string>;
   callings: Set<string>; ancestries: Set<string>; references: Set<string>;
 }
-// Where an actor stands, as its projection reads it (see CreatureFacts.capabilities).
+// Where an actor stands, as its projection reads it (see the Capabilities source).
 interface Standing { world: World; catalog: ItemCatalog; environment?: string }
 export class Redeclared {
   static between(was: Module, is: Module, catalog: ItemCatalog): Joined {
-    const a = CreatureFacts.declared(was), b = CreatureFacts.declared(is), carried = DeclaredJoined.added(a, b);
+    const a = CreatureDeclared.of(was), b = CreatureDeclared.of(is), carried = DeclaredJoined.added(a, b);
     // What is added, and whether anything is gone: in whatever order they are listed, which a fact written as it was
     // does not change. Of declarations carried from the others (DeclaredJoined), read off what the join added alone:
     // nothing is gone, and only what it adds can differ (a world's thousands of things and bindings compared whole at
@@ -37,10 +42,10 @@ export class Redeclared {
     const kinds = carried ? this.fresh(carried, 'itemkind', a.kinds) : this.added(a.kinds.map(k => k.id), b.kinds.map(k => k.id));
     const capabilities = carried ? this.fresh(carried, 'capability', a.capabilities)
       : this.added(a.capabilities.map(c => c.id), b.capabilities.map(c => c.id));
-    const relief = (kinds ?? []).flatMap(k => CreatureFacts.relief(catalog, k) ?? []);
+    const relief = (kinds ?? []).flatMap(k => Relief.of(catalog, k) ?? []);
     const all = CreatureFacts.reads.some(n => a.has.has(n) !== b.has.has(n) || a.measures.has(n) !== b.measures.has(n))
       || !this.same(a.abilityIds, b.abilityIds) || !capabilities || !kinds
-      || this.changed(CreatureFacts.words(was), CreatureFacts.words(is)).size > 0;
+      || this.changed(Tempers.words(was, CreatureDeclared.afresh), Tempers.words(is, CreatureDeclared.afresh)).size > 0;
     return { all, company: !!kinds?.length, remedies: relief, capabilities: capabilities ?? [],
       items: carried ? new Set(carried.filter(e => e.type === 'item' && !a.itemIds.has(e.id)).map(e => e.id))
         : this.differ(a.itemIds, b.itemIds),
@@ -67,21 +72,21 @@ export class Redeclared {
       || (!!joined.items.size && (c.state.inventory ?? []).some(i => joined.items.has(i.id))))
       || (!!joined.capabilities.length && this.capable(joined.capabilities, actor, members, at));
   }
-  // Whether a remedy it adds would help one of them: of all their facts, only what relieves them (CreatureFacts'
-  // relieves) reads it (OR-8418: an elixir of strength or a salve a company brings had read every actor of a kept
+  // Whether a remedy it adds would help one of them: of all their facts, only what relieves them (the
+  // Relief source) reads it (OR-8418: an elixir of strength or a salve a company brings had read every actor of a kept
   // country again, 232 of its 315, for the one relation). One that is no remedy helps whoever takes it: a potion of
   // barkskin in a hoard over the march had every actor of the world read whole at the crossing, 699 of them.
   static relieved(joined: Joined, members: readonly Creature[]): boolean {
-    return members.some(c => joined.remedies.some(r => !CreatureFacts.remedy(r) || CreatureFacts.helps(r, c)));
+    return members.some(c => joined.remedies.some(r => !Relief.remedy(r) || OutsideFight.helps(r, c)));
   }
   // Whether it has, is granted, brings or could take up a capability added: else it is written of it as it was, not
-  // capable (CreatureFacts.capabilities, schooling).
+  // capable (the Capabilities and Skills sources).
   private static capable(added: string[], actor: CampaignActor, members: readonly Creature[], at: Standing): boolean {
     const { world, catalog, environment } = at, placed = environment ? { environment } : {}, all = [...members];
     const granted = new Set(world.related('granted', actor.id).map(f => f.args[1]));
     return added.some(id => granted.has(id) || PartyCapabilities.has(catalog, id, all, placed)
       || members.some(c => PartyCapabilities.brings(catalog, id, c, placed)
-        || CreatureFacts.teachable(catalog, c).includes(id)));
+        || Skills.among(catalog, c).includes(id)));
   }
   // What is listed now and was not, or undefined where something listed before is not now.
   private static added(was: string[], is: string[]): string[] | undefined {
