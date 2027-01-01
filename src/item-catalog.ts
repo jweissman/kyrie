@@ -1,7 +1,6 @@
-import { ActorValues } from './rules/actor-values';
+import { ActorValues } from './rules/actor-values'; import { Breaking } from './rules/breaking';
 import { Conditions } from './ports/conditions';
-import { Bestiary } from './ports/bestiary';
-import { CatalogPort, type CatalogDomain, type RuntimeItem } from './ports/catalog';
+import { Bestiary } from './ports/bestiary'; import { CatalogPort, type CatalogDomain, type RuntimeItem } from './ports/catalog';
 import { Materials } from './ports/materials';
 import { Bodies } from './ports/bodies';
 import type { Ancestry, HookKey, Hooks, ItemKind, Species, Statistics } from './rules/catalog-schema';
@@ -12,7 +11,6 @@ import { Caches, ItemNames, parseAbility, type ArenaAbility, type Effect, type K
 import { EffectShadows } from './ports/effects';
 import { ModifierSet, type Modifiers } from './rules/modifiers';
 import type { WeaponProfile } from './rules/fighting';
-import { Breaking } from './rules/breaking';
 import type { Attribute, Creature, ItemInstance } from './creature';
 import { CreatureVariants } from './creature-variants';
 export type ItemDefinition = RuntimeItem;
@@ -45,6 +43,8 @@ export interface Equipment {
   shield?: number;
   // That shield itself, where it can be broken (Shields).
   bearing?: Bearing;
+  // What it wears that takes the whole of one blow and is gone (Shields.spares).
+  spares?: { id: string; name: string };
   // A person's own natural weapons, beside what they hold (a lizardfolk's bite: Ancestry.natural).
   bodied?: WeaponProfile[];
   // Resolved by the campaign's catalog; null explicitly means no species body.
@@ -419,7 +419,7 @@ export class CatalogContext {
         : natural?.strikes ? routine![0]! : this.body(CreatureVariants.weapon(creature, natural?.weapon) ?? 'fist', natural),
       armorAc: worn ? this.get(worn.definition).armor!.ac : natural?.armor ? this.get(natural.armor).armor!.ac
         + StatExpressions.armor(natural.armorBonus, { level: creature.base.level }) : 0,
-      ...this.wornType(worn?.definition), ...this.borne(creature, equipped),
+      ...this.wornType(worn?.definition), ...this.borne(creature, equipped), ...this.sparing(equipped),
       ...CatalogContext.hide(creature.raceId, natural) ? { hide: CatalogContext.hide(creature.raceId, natural) } : {},
       ...this.bodied(creature.raceId),
       body: species ? this.bodyStats(species) : null,
@@ -434,6 +434,10 @@ export class CatalogContext {
     return { shield: -shield, ...hits ? { bearing: { id: item!.id, name: kind!.name, hits, had: hits,
       hardness: kind!.breaks!.hardness, without: ModifierSet.sum(this.held({ ...creature,
         state: { ...creature.state, inventory: rest } }, false)) } } : {} };
+  }
+  private sparing(equipped: readonly ItemInstance[]): Pick<Equipment, 'spares'> {
+    const item = equipped.find(i => this.get(i.definition).spares);
+    return item ? { spares: { id: item.id, name: this.get(item.definition).name } } : {};
   }
   // The type of the armour worn (metal, leather, cloth), for a guard perk (data/rules/perks.mercy).
   private wornType(definition: string | undefined): { armor?: { type: string } } {

@@ -10,7 +10,8 @@ import { Fighting, type AttackRoll, type Combatant } from './fighting';
 // has; the older books' is a blow that the shield alone turned, one that would have landed had it not been there. This
 // takes the second, for it asks nothing new of whoever strikes, and the shield is harmed by the very blows it is worn
 // for. What the blow does to it is the SRD's: the harm of the weapon, less the shield's hardness, and from a thing shot
-// or thrown half of it first.
+// or thrown half of it first. But it is never less than one, which is ours and not the books': by hardness alone a round
+// shield would stand before rats for ever, and a shield is to be seen to go.
 export class Shields {
   // The harm of a weapon's blow, by its dice.
   static harm(actor: Fighter, attacker: Combatant, critical: boolean, context: EffectContext):
@@ -32,10 +33,19 @@ export class Shields {
     context: EffectContext): void {
     if (!context.wears || !this.turned(attacker, target, roll)) { return; }
     const { amount } = this.harm(actor, attacker, false, context), { bearing } = target.equipment;
-    const harm = (attacker.weapon.missile ? Math.floor(amount / 2) : amount) - bearing!.hardness;
-    if (harm > 0) { this.wear(target, bearing!, harm); } else { return; }
+    const harm = Math.max(1, (attacker.weapon.missile ? Math.floor(amount / 2) : amount) - bearing!.hardness);
+    this.wear(target, bearing!, harm);
     context.events.push({ type: 'wear', turn: context.turn, actor: actor.id, target: target.id, detail: bearing!.name,
       item: bearing!.id, amount: harm, left: bearing!.hits });
+  }
+  // A blow that landed on one who wears what takes the whole of a blow: it does nothing to them, and the thing is gone.
+  static spares(actor: Fighter, target: Fighter, context: EffectContext): boolean {
+    const { spares } = target.equipment;
+    if (!spares) { return false; }
+    delete target.equipment.spares; (target.spent ??= []).push(spares.id);
+    context.events.push({ type: 'spared', turn: context.turn, actor: actor.id, target: target.id,
+      detail: spares.name, item: spares.id });
+    return true;
   }
   // So much harm to a shield on the arm: at the last of its hit points it breaks, and its bearer is as they would be
   // without it.

@@ -58,15 +58,19 @@ export class CombatProjection {
             && !original.state.learnedAbilities.includes(id)) && !fighter.stock?.[id]))),
         conditions: structuredClone(fighter.statuses),
         // What it used up in the fight is gone from its pack; a wand used and not spent keeps the charges it has left.
-        ...(original?.state.inventory ? { inventory: structuredClone(original.state.inventory
-          .flatMap(i => !fighter.spent?.includes(i.id) ? [CombatProjection.worn(fighter, i)] : fighter.charges?.[i.id]
-            ? [{ ...i, charges: fighter.charges[i.id]! }] : [])) } : {}),
+        ...(original?.state.inventory
+          ? { inventory: structuredClone(CombatProjection.things(fighter, original.state.inventory)) } : {}),
         ...original?.state.sockets ? { sockets: structuredClone(original.state.sockets) } : {},
         // Only learned skills persist. Equipment, class and background grants are projected again next fight.
         ...(original?.state.advances ? { advances: structuredClone(original.state.advances) } : {}),
         ...(original?.state.skills ? { skills: [...original.state.skills] } : {}),
         ...fighter.daily ? { daily: structuredClone(fighter.daily) } : {},
         ...companion ? { companion: { ...companion } } : {} } };
+  }
+  // What one has of their things as the fight leaves them: a thing used up is gone, and a wand keeps what is left in it.
+  static things(fighter: Fighter, inventory: readonly ItemInstance[]): ItemInstance[] {
+    return inventory.flatMap(i => !fighter.spent?.includes(i.id) ? [CombatProjection.worn(fighter, i)]
+      : fighter.charges?.[i.id] ? [{ ...i, charges: fighter.charges[i.id]! }] : []);
   }
   // A thing as the fight leaves it: its shield with the hit points it has left, where it has lost any, and off the arm
   // where it is broken.
