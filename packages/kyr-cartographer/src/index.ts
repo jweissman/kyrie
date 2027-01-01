@@ -42,7 +42,7 @@ export type { AskedStandOut, AskedStandRoom, AskedStandWay, Laid, StandAsked } f
 export { StructureWalked, type WalkedStructure } from './structure-walked';
 export { StoreysStand } from './storeys-stand';
 export type { Structure, StructureCut, StructureFixture, StructureLaid, StructureLand, StructureMark, StructureRoom,
-  StructureMass, StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureUse, StructureWay } from './structure-types';
+  StructureMass, StructureSpan, StructureTheme, StructureThing, StructureFinish, StructureForm, StructureUse, StructureWay } from './structure-types';
 export { PlacePlanner } from './place/place-planner';
 export { PlaceTrue } from './place/place-true';
 export type { CellAt, GreatPattern, Likes, Place, PlaceBook, PlaceBridge, PlaceCell, PlaceEdge, PlaceGate, PlaceGreat,

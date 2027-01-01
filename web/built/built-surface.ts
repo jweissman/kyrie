@@ -87,6 +87,15 @@ Made stuff(int of, vec2 p, vec3 w, float own, float px) {
   } else if (of == ${BuiltStuffs.of('cloth')}) {
     vec3 dye = fract(own * 5.) < .4 ? tint(150., 46., 40.) : fract(own * 5.) < .7 ? tint(52., 78., 122.) : tint(170., 128., 48.);
     m.ink = mix(dye, tint(214., 204., 180.), smoothstep(-.1, .1, sin(p.x * 8.)) * seen(px, .6) + .5 * (1. - seen(px, .6)));
+  } else if (of == ${BuiltStuffs.of('canvas')}) {
+    float seam = line(fract(p.x / .9) * .9 - .45, .02, px);
+    m.ink = mix(tint(212., 198., 164.), tint(186., 168., 132.), broad) * (.8 + .22 * mid) * (1. - .3 * seam);
+  } else if (of == ${BuiltStuffs.of('clay')}) {
+    m.ink = mix(tint(176., 112., 74.), tint(198., 156., 112.), fract(own * 7.)) * (.78 + .3 * mid);
+  } else if (of == ${BuiltStuffs.of('rope')}) { m.ink = tint(168., 142., 98.) * (.8 + .3 * fine);
+  } else if (of == ${BuiltStuffs.of('tar')}) {
+    float plank = line(fract(p.x / .34) * .34 - .17, .014, px);
+    m.ink = mix(tint(82., 60., 44.), tint(104., 76., 54.), hash(vec2(floor(p.x / .34), own * 99.))) * (.8 + .3 * broad) * (1. - .55 * plank); m.shine = .2;
   }
   return m;
 }

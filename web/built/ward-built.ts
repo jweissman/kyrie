@@ -2,6 +2,7 @@ import { Extent } from './extent';
 import type { StructureMass } from 'kyr-cartographer';
 import type { Flight } from '../arenas/arena-types';
 import type { Faces } from './built-mesh';
+import { BuiltForms } from './built-forms';
 import { BuiltRoofs } from './built-roofs';
 import { BuiltStairs } from './built-stairs';
 import type { BuiltMass } from './built-types';
@@ -34,8 +35,11 @@ export class WardBuilt<Mesh extends Faces> {
       return this.mesh.faces > first ? [{ mass: i, storey, first, many: this.mesh.faces - first }] : [];
     }));
   }
-  private storey({ id, doors = [] }: StructureMass, { i, from, to, up, floor }: Storey & { i: number; from: number;
+  private storey(all: StructureMass, { i, from, to, up, floor }: Storey & { i: number; from: number;
     to: number }): void {
+    const { id, doors = [], form } = all;
+    if (form) { new BuiltForms(this.mesh, { thing: i + 1, own: WardBuilt.own(id) }, [from, to]).put(form,
+      all); return; }
     const mass = this.masses[i]!, top = mass.foot + mass.high, walls = new BuiltWalls(this.mesh);
     if (top <= from || mass.foot >= to) { return; }
     const how = { thing: i + 1, own: WardBuilt.own(id) };

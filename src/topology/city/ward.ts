@@ -1,10 +1,15 @@
-import type { Point, Side, Structure, StructureFinish, StructureFixture, StructureMark, StructureMass, StructureRoom,
+import type { Point, Side, Structure, StructureFinish, StructureFixture, StructureForm,
+  StructureMark, StructureMass, StructureRoom,
   StructureSpan, StructureThing, StructureWay } from 'kyr-cartographer';
 import { Squares, type Rect } from './squares';
 import { WardEdges } from './ward-edges';
 
 type Look = Partial<Omit<StructureMass, 'id' | 'outline' | 'from' | 'to'>>;
 interface Level { name: string; id: string; floored: Rect[]; open: Rect[] }
+
+// laid: what its floors are laid in, each by its number: one that is not told is of its own stone's flags. from: the
+// lowest that has low walls, which stand only where there is a drop (WardEdges); wood: those that have rails.
+export interface WardDress { laid?: Readonly<Record<number, StructureFinish>>; from?: number; wood?: readonly number[] }
 
 // A piece of a town on the grid, built upward (OR-14312): floors one over another, all on the same squares, each of
 // them streets or walks or water; what is built between those and is gone into by nobody; and the stone that carries a
@@ -22,11 +27,9 @@ export class Ward {
   private readonly stairs: { id: string; upper: number; at: Rect; down: Side }[] = [];
   private readonly ends: { floor: number; at: Rect }[] = [];
   private readonly things: { kind: StructureThing; floor: number; at: Rect; facing: Side }[] = [];
-  // laid: what its floors are laid in, each by its number, of a ward whose low walls stand only where there is a drop
-  // (WardEdges); one of them that is not told is of its own stone's flags. With none, every floor is of setts, and has
-  // a low wall about all of it.
-  constructor(private readonly size: Point,
-    private readonly laid?: Readonly<Record<number, StructureFinish | undefined>>) {}
+  // dress: of a ward whose floors are not all alike (WardDress). With none, every floor is of setts, and has a low wall
+  // about all of it.
+  constructor(private readonly size: Point, private readonly dress?: WardDress) {}
   // A floor: what it is called, where it is gone on, and where it is open to what is under it.
   level(floor: number, [id, name]: readonly [string, string], floored: readonly Rect[],
     open: readonly Rect[] = []): this {
@@ -42,9 +45,13 @@ export class Ward {
       to: to * Ward.storey, roof: 'flat', stuff: 'stone', ...look });
     return this;
   }
+  // Something made that is no building, between two floors, or so many parts of one; carries: the floor that it is of.
+  form(form: StructureForm, at: Rect, up: readonly [number, number], carries?: number): this {
+    return this.mass(at, up, { form, ...carries !== undefined && { carries } });
+  }
   span(floor: number, [from, to]: readonly [Point, Point], wide: number): this {
     this.spans.push({ from, to, wide, floor, foot: Ward.storey - 2.2, rise: 1.3, over: 0.9,
-      ...!this.laid && { parapet: Ward.parapet }, ends: 0.6 });
+      ...!this.dress && { parapet: Ward.parapet }, ends: 0.6 });
     return this;
   }
   mark(floor: number, at: Rect, mark: Omit<StructureMark, 'at' | 'floor'>): this {
@@ -77,7 +84,7 @@ export class Ward {
   }
   private rooms(floor: number, { id, name, floored, open }: Level): { room: StructureRoom; on: Squares }[] {
     // What is built and goes up past a floor is not walked on there.
-    const up = floor * Ward.storey, through = this.masses.filter(m => m.from <= up
+    const up = floor * Ward.storey, through = this.masses.filter(m => !m.form && m.from <= up
       && m.to > up).map(({ outline }): Rect => {
       const [[x, y], , [r, b]] = outline as [Point, Point, Point];
       return [x, y, r - x, b - y];
@@ -86,7 +93,8 @@ export class Ward {
     const { size, size: [wide, tall] } = this;
     const not = [...through, [0, 0, wide, 1], [0, tall - 1, wide, 1], [0, 0, 1, tall], [wide - 1, 0, 1, tall]] as const;
     const walked = new Squares(size, floored).less(not), drops = new Squares(size, open).less([...floored, ...not]);
-    const all = new Squares(size, [...floored, ...open]).less(not), finish = this.laid ? this.laid[floor] : 'setts';
+    const all = new Squares(size, [...floored, ...open]).less(not),
+      finish = this.dress ? this.dress.laid?.[floor] : 'setts';
     return all.pieces().map((on, i) => {
       const { outline, within } = on.lines();
       const wells = drops.pieces().map(d => d.lines().outline).filter(([at]) => on.has(...Ward.near(at!)));
@@ -95,14 +103,16 @@ export class Ward {
       return { on: walked, room: { id: i ? `${id}_${i + 1}` : id, name, was: 'plain', ...floor && { floor }, outline,
         sky: true,
         ...piers.length && { piers }, ...wells.length + voids.length && { wells: [...wells, ...voids] },
-        wall: floor && !this.laid ? Ward.parapet : 0, ...finish && { finish } } };
+        wall: floor && !this.dress ? Ward.parapet : 0, ...finish && { finish } } };
     });
   }
   // The low walls of a floor, where there is a drop past it.
   private edges(): StructureMass[] {
-    const { size, masses, stairs, laid } = this;
-    return !laid ? [] : [...this.levels].flatMap(([floor, { floored }]) => floor < 0 ? [] : WardEdges.of(
-      { size, floored, up: floor * Ward.storey, masses, stairs: stairs.filter(s => s.upper === floor).map(s => s.at) }))
+    const { size, masses, stairs, dress } = this;
+    return !dress ? [] : [...this.levels].flatMap(([floor,
+      { floored }]) => floor < (dress.from ?? 0) ? [] : WardEdges.of(
+      { size, floored, up: floor * Ward.storey, masses, stairs: stairs.filter(s => s.upper === floor).map(s => s.at),
+        wood: dress.wood?.includes(floor) ? floor : undefined }))
       .map((m, i) => ({ id: `edge_${i + 1}`, ...m }));
   }
   private static near([x, y]: Point): [number, number] { return [Math.floor(x), Math.floor(y)]; }

@@ -67,11 +67,14 @@ export interface StructureSpan { from: Point; to: Point; wide: number; foot: num
 // ground. along: which way its ridge goes, 0 across the page and 1 down it: by its longer side, where it is not said.
 // stuff: what its walls are made of; cover: and its roof. doors: where each is in its wall, and on which floor.
 // ground: it is the ground itself, cut down to a floor under it, with no window and no roof. blind: it is only a wall
-// or a pier, with no window, and its top is of what it is made of.
+// or a pier, with no window, and its top is of what it is made of. form: it is no building but something made, which
+// stands within its outline and between its heights, and is gone by and under (BuiltForms). carries: of the posts, the
+// rim and the rail of a gallery or a bridge, each told by itself, the floor that they are of.
 export interface StructureMass { id: string; outline: readonly Point[]; from: number; to: number;
   roof: 'gable' | 'hip' | 'flat' | 'spire'; along?: 0 | 1; stuff: 'stone' | 'timber' | 'plaster' | 'brick';
   cover?: 'tile' | 'slate' | 'lead'; doors?: readonly { at: Point; floor: number }[];
-  ground?: true; blind?: true }
+  ground?: true; blind?: true; form?: StructureForm; carries?: number }
+export type StructureForm = 'ship' | 'crane' | 'scales' | 'jars' | 'sail' | 'line' | 'posts' | 'rim' | 'rail';
 export interface StructureYard { outline: readonly Point[]; by: readonly string[] }
 export interface StructureRoom {
   // The author's word for it (drawing_room), and what it is called ("the drawing-room").

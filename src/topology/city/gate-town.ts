@@ -26,7 +26,7 @@ export class GateTown {
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   static record(): Structure {
-    const ward = new Ward([72, 88], { 0: 'setts' });
+    const ward = new Ward([72, 88], { laid: { 0: 'setts' } });
     GateTownWalks.lay(ward); GateTownBuilt.lay(ward);
     return ward.record({ id: 'gate-town', principle: 'a low town that climbs to its gate, and ways over it',
       land: 'under', theme: 'dusk' });
