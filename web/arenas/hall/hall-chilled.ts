@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import { FireParts } from '../../effects/spells/fire-parts';
+import { FireParts, type Held } from '../../effects/spells/fire-parts';
 import { ManyParts } from '../../effects/spells/many-parts';
 import type { Piece } from '../../effects/spells/piece';
 import { HallFalls } from './hall-falls';
@@ -10,7 +10,7 @@ import { HallTaken } from './hall-taken';
 // stands in spikes of ice. When they are broken it flies. And acid that clings to one smokes.
 export class HallChilled {
   // How pale one is for it, from 0 to 1.
-  static pale({ deep = 0, dead }: Rat): number { return dead === undefined ? [0, 0.14, 0.26, 0.5][deep] ?? 0 : 0; }
+  static pale({ deep = 0, dead }: Rat): number { return dead === undefined ? [0, 0.34, 0.52, 0.72][deep] ?? 0 : 0; }
   static pieces(rats: ReadonlyMap<number, Rat>, still: boolean,
     [l, t, r, b]: readonly [number, number, number, number]): { under: Piece[]; among: Piece[]; over: Piece[] } {
     const out = { under: [] as Piece[], among: [] as Piece[], over: [] as Piece[] };
@@ -26,13 +26,18 @@ export class HallChilled {
             spread: Math.PI, fast: 3.4, rise: 2.4, wide: 0.05 + 0.08 * round, lives: 0.9 })) { out.over.push(p); }
         }
       }
-      if (acid !== undefined && acid < 1300 && dead === undefined) {
-        const old = (acid / 1300 + n * 0.37) % 1;
-        out.among.push(ManyParts.breath(`acid/${n}`, { at, up: up * 0.7 + old * 0.5 }, { R: round * 0.9 + 0.2 * old, thick: 0.45 * Math.min(1, (1300 - acid) / 300) * Math.min(1, old * 6),
-          old, tint: [0.4, 0.55, 0.16], hides: 0.6 }));
-      }
+      if (acid !== undefined && acid < 4000) { for (const p of this.smokes(`acid/${n}`, { at, up }, round, acid / 1000)) { out.among.push(p); } }
     }
     return out;
+  }
+  // Yellow smoke that goes up off one in rags, for as long as it eats at them.
+  private static smokes(key: string, { at, up }: Held, round: number, t: number): Piece[] {
+    return Array.from({ length: 6 }, (_, i): Piece => {
+      const [a, b] = FireParts.own(`${key}/${i}`), lives = 0.9 + b / 110, old = (t / lives + i / 6) % 1;
+      const seen = Math.min(1, (4 - t) / 0.8) * Math.min(1, old * 7) * Math.min(1, t * 8);
+      return ManyParts.breath(`${key}/${i}`, { at: [at[0] + (a / 32 - 1) * round * 0.7 + 0.25 * old, at[1] + 0.02], up: up * 0.55 + old * 1.5 },
+        { R: round * 0.7 + 0.5 * old, thick: seen, old: old * 0.8, tint: [0.62, 0.74, 0.2], hides: 0.8 });
+    });
   }
   private static stands(out: { under: Piece[]; among: Piece[] }, { kind }: Rat, [key, at]: readonly [string, Point],
     [deep, s]: Point): void {
