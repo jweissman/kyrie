@@ -12,13 +12,15 @@ import { Both } from '../support/arena-both';
 // and the card are asked for is kept.
 describe('what stands loose in an arena', () => {
   const was = { Image: globalThis.Image, bitmap: globalThis.createImageBitmap, document: globalThis.document,
-    css: globalThis.getComputedStyle, fetch: globalThis.fetch, location: globalThis.location }, drawn: unknown[] = [];
+    css: globalThis.getComputedStyle, fetch: globalThis.fetch, location: globalThis.location }, drawn: unknown[] = [],
+    made: unknown[] = [];
   beforeAll(() => {
-    const canvas = { getContext: () => Both.any({ drawImage: (p: unknown) => { drawn.push(p); } }) };
+    const canvas: object = { getContext: (_: string, how?: CanvasRenderingContext2DSettings) => Both.any({ canvas,
+      kept: !!how?.willReadFrequently, drawImage: (p: unknown) => { drawn.push(p); } }) };
     Object.assign(globalThis, { Image: class { decode = async () => Promise.resolve(); }, location: { protocol: 'http:' },
       fetch: async (src: string) => Promise.resolve({ ok: true, blob: async () => Promise.resolve({ src }) }),
       createImageBitmap: (image: { src: string }) => Promise.resolve({ of: image.src, width: 4, height: 8 }),
-      document: { createElement: () => canvas }, getComputedStyle: () => ({ getPropertyValue: () => '' }) });
+      document: { createElement: () => { made.push(canvas); return canvas; } }, getComputedStyle: () => ({ getPropertyValue: () => '' }) });
   });
   afterAll(() => { Object.assign(globalThis, { Image: was.Image, createImageBitmap: was.bitmap, document: was.document,
     getComputedStyle: was.css, fetch: was.fetch, location: was.location }); });
@@ -39,6 +41,30 @@ describe('what stands loose in an arena', () => {
     const hall = new HallThings(card as GlCard, undefined as never, undefined as never, shown);
     hall.things(things, { view: { x: 0, y: 0, scale: 10, wide: 300, tall: 200 }, deep: () => 0 } as never);
     expect([[...given], sent]).toEqual([keys, [keys.length]]);
+  });
+  // A browser keeps on the card whatever it makes of each new shape: a walk's were all let go at once (OR-14214).
+  test('is somebody whose steps the card has as one picture, by the plain painter, and no canvas is made for them', () => {
+    const view = new ArenaLens(true), on: unknown[] = [], plain = new ArenaPlain();
+    view.of([0, 0, 30, 20], [300, 200]);
+    const step = (x: number): Stood => ({ id: 'one', at: [5, 5], put: [x, 60.5], unit: 10, tall: 1.4, wide: 0.4,
+      draw: (by, put) => { on.push([(by as unknown as { kept: boolean }).kept, ...put]); } });
+    const paint = (who: Stood[]) => plain.paint({ view, points: 1, arena: { pointed: [] }, canvas: [300, 200],
+      tiles: [], over: [], rings: [], holes: [], things: who, who } as unknown as Frame);
+    [drawn.length, made.length] = [0, 0];
+    for (const x of [50.25, 51.5, 52.75]) { paint([step(x)]); }
+    // As far past a whole point there as on the floor, and so as sharp.
+    expect(on).toEqual([0.25, 0.5, 0.75].map(part => [true, 13 + part, 20.5]));
+    expect([drawn.length, made.length]).toEqual([3, 0]);
+    // A crowd is drawn on the floor itself, all of it: the two ways in one frame are the dearest. One of them who comes
+    // and goes at the edge of the view does not change the way of it, until they have been gone for a while.
+    const crowd = [10, 20, 30, 40, 50].map(step), by = (who: Stood[]) => {
+      on.length = 0;
+      paint(who);
+      return [...new Set(on.map(one => (one as [boolean])[0]))];
+    };
+    for (let i = 0; i < 6; i++) { expect(by(i % 2 ? crowd.slice(1) : crowd)).toEqual([false]); }
+    const after = Array.from({ length: 90 }, () => by(crowd.slice(1))).flat();
+    expect([after.indexOf(true) > 50, after.lastIndexOf(false) < after.indexOf(true)]).toEqual([true, true]);
   });
   test('is somebody by the card where it has their body, and else by their own hand', () => {
     const by: string[] = [], card = Both.any({ canvas: { width: 300, height: 200 },

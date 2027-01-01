@@ -1,4 +1,5 @@
 import type { Stood, Thing } from '../arenas/arena-painter';
+import { ArenaShelves, type Laid } from '../arenas/arena-shelves';
 import type { Box, View } from './effect-types';
 import type { GlCard, Target } from './gl-card';
 import { SmoothTarget } from './smooth-target';
@@ -19,16 +20,11 @@ export interface Crowd {
   draws(one: Pick<Stood, 'body'>): boolean;
   draw(all: readonly Cast[], sheet: readonly [number, number], seconds: number): void;
 }
-// How much room somebody takes up on the sheet, and where their feet are in it; all in whole points.
-interface Room { wide: number; tall: number; feet: readonly [number, number] }
-interface Laid { one: Stood; room: Room; at: readonly [number, number] }
-interface Shelves { all: Laid[]; wide: number; tall: number }
 
 // Whoever stands there, all on one small sheet that is made anew for every frame: those who have a body in the round
 // by the card itself, and the rest by their own hand on a canvas, which the card is sent.
 export class FigureSheet {
   private readonly on = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-  private static readonly wide = 1024;
   // How far from somebody the longest shadow goes, in squares.
   private static readonly far = 5;
   private made?: Target;
@@ -59,8 +55,8 @@ export class FigureSheet {
   place(all: readonly Stood[], seconds = 0): Placed[] {
     const who = all.filter(one => this.near(one));
     if (!who.length) { return []; }
-    const round = this.shelved(who.filter(one => this.crowd?.draws(one)));
-    const hand = this.shelved(who.filter(one => !this.crowd?.draws(one)));
+    const round = new ArenaShelves(who.filter(one => this.crowd?.draws(one)));
+    const hand = new ArenaShelves(who.filter(one => !this.crowd?.draws(one)));
     const sheet = this.sheet(Math.max(round.wide, hand.wide), round.tall + hand.tall);
     const placed = new Map([...this.byCard(round, sheet, seconds), ...this.byHand(hand, sheet, round.tall)]
       .map(p => [p.one, p]));
@@ -70,25 +66,13 @@ export class FigureSheet {
     const { width, height } = this.card.canvas, far = FigureSheet.far * unit;
     return x > -far && y > -far && x < width + far && y < height + far;
   }
-  // Side by side on shelves, one under another.
-  private shelved(who: readonly Stood[]): Shelves {
-    let [x, y, row, wide] = [0, 0, 0, 0];
-    const all = who.map((one): Laid => {
-      const room = FigureSheet.room(one);
-      if (x && x + room.wide > FigureSheet.wide) { [x, y, row] = [0, y + row, 0]; }
-      const at = [x, y] as const;
-      x += room.wide; row = Math.max(row, room.tall); wide = Math.max(wide, x);
-      return { one, room, at };
-    });
-    return { all, wide, tall: y + row };
-  }
   // No smaller than it has been, so that it is seldom made.
   private sheet(wide: number, tall: number): Target {
     const { made } = this, [w, h] = [[wide, made?.wide ?? 0], [tall, made?.tall ?? 0]]
       .map(([now, was]) => Math.max(was!, Math.ceil(now! / 128) * 128));
     return this.made = this.card.target(made, w!, h!);
   }
-  private byCard({ all, wide, tall }: Shelves, sheet: Target, seconds: number): Placed[] {
+  private byCard({ all, wide, tall }: ArenaShelves, sheet: Target, seconds: number): Placed[] {
     if (!all.length) { return []; }
     const out = all.map(l => FigureSheet.placed(l, sheet));
     const casts = out.map(({ one, feet: [x, y] }, i): Cast => ({ one, feet: [all[i]!.at[0] + x, all[i]!.at[1] + y] }));
@@ -96,29 +80,15 @@ export class FigureSheet {
     return out;
   }
   // over: how far down the sheet they begin.
-  private byHand({ all, wide, tall }: Shelves, sheet: Target, over: number): Placed[] {
-    const { on, on: { canvas }, card: { gl } } = this;
+  private byHand(shelves: ArenaShelves, sheet: Target, over: number): Placed[] {
+    const { on, on: { canvas }, card: { gl } } = this, { all, wide, tall } = shelves;
     if (!all.length) { return []; }
     if (canvas.width !== wide || canvas.height !== tall) { [canvas.width, canvas.height] = [wide, tall]; }
     on.clearRect(0, 0, wide, tall);
-    const out = all.map(({ one, room, at: [x, y] }) => {
-      const put = FigureSheet.placed({ one, room, at: [x, y + over] }, sheet);
-      on.save();
-      on.beginPath(); on.rect(x, y, room.wide, room.tall); on.clip();
-      one.draw(on, [x + put.feet[0], y + put.feet[1]], one.unit);
-      on.restore();
-      return put;
-    });
+    shelves.drawn(on);
     gl.bindTexture(gl.TEXTURE_2D, sheet.picture);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, over, gl.RGBA, gl.UNSIGNED_BYTE, canvas);
-    return out;
-  }
-  // As much room as they may take up with what they hold; the more for a body in the round that strikes or lies.
-  private static room({ tall, wide, unit, body }: Stood): Room {
-    const far = body && (body.swing || body.lies) ? tall * 1.2 : 0;
-    const [aside, over, under] = [Math.max(tall * 0.85, wide * 1.2, far), Math.max(tall * 1.35, wide * 1.2, far),
-      Math.max(tall * 0.36, wide * 1.15, far)].map(n => Math.ceil(n * unit)) as [number, number, number];
-    return { wide: aside * 2 + 2, tall: over + under + 2, feet: [aside + 1, over + 1] };
+    return all.map(({ one, room, at: [x, y] }) => FigureSheet.placed({ one, room, at: [x, y + over] }, sheet));
   }
   // So that they are as sharp as if drawn on the canvas itself, their corner is on a whole point of both.
   private static placed({ one, room: { wide, tall, feet: [fx, fy] }, at: [x, y] }: Laid, sheet: Target): Placed {
