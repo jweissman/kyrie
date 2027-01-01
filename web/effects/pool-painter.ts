@@ -1,4 +1,4 @@
-import type { Point, View } from './effect-types';
+import type { Box, Point, View } from './effect-types';
 import { GlCard } from './gl-card';
 import { type Pool, Pools, type Ring } from './pools';
 import { substances } from './substances';
@@ -23,6 +23,7 @@ export class PoolPainter {
     card.use(water, {
       colours: colours.flatMap(c => GlCard.part(c)),
       about: [(left + right) / 2, (top + foot) / 2, (right - left) / 2, (foot - top) / 2],
+      eye: PoolPainter.eye(view, [left, top, right, foot]),
       how: [seconds * grain.speed % 6400, strong, 0, 0], glow: GlCard.part(substances.fire!.light!.colour),
       piers: rows(beyond.piers, 6), fires: rows(beyond.fires, 6),
       rings: rows(rings.map(ring => PoolPainter.ring(ring, seconds)), Pools.rings.most),
@@ -30,6 +31,12 @@ export class PoolPainter {
     }, { field });
     card.draw(within.flatMap(([a, b]) =>
       [...card.put(x + a * scale, y + b * scale), a, b, ...Array<number>(15).fill(0), deep]));
+  }
+  // Whoever looks is over the foot of what is seen, and past the pool: so the fires' paths turn as one walks by it.
+  private static eye({ x, y, scale, wide, tall }: View, [left, , right, foot]: Box): number[] {
+    const middle = (left + right) / 2, aside = (right - left) * 0.3;
+    return [Math.max(middle - aside, Math.min(middle + aside, (wide / 2 - x) / scale)),
+      Math.max(foot + 2, Math.min(foot + 12, (tall - y) / scale)), 0, 0];
   }
   // It comes up as the foot goes in, and is gone by its end.
   private static ring({ at: [x, y], since, strong }: Ring, seconds: number): number[] {
