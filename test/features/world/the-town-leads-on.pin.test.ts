@@ -92,9 +92,11 @@ describe('World › The town leads on', () => {
     expect([...home.path.breaches, ...r.w.path.breaches]).toEqual([]);
     // Nor does it end on the bare track (OR-11209): the aim met by arriving is said to be met, with the one it leads
     // on into, whose gold goes on, act by act, to the first of the country's people.
-    // By its first clause, the whole of it the aside's (AimMet).
-    expect(r.w.steps.at(-1)!.told.join(' ')).toContain(
-      Typography.curl(AimMet.lines({ met: { on: AimSaid.told(r.w.s.aim!) } })[0]!.text));
+    // By its first clause, the whole of it the aside's (AimMet); and which was met is named, where its words begin
+    // with something to do (OR-14218).
+    const on = Typography.curl(AimMet.lines({ met: { on: AimSaid.told(r.w.s.aim!) } })[0]!.text);
+    expect(r.w.steps.at(-1)!.told.join(' ')).toMatch(/Your aim (to .+ )?is met\./);
+    expect(r.w.steps.at(-1)!.told.join(' ')).toContain(on.replace('Your aim is met.', 'is met.'));
     const folk = () => r.w.world.related('at').some(a => a.args[1] === r.w.at() && a.args[0]!.startsWith(`p${country}__`)
       && r.w.campaign.module.actions.some(o => o.speaker === a.args[0]));
     for (let i = 0; i < 6 && !folk(); i++) {
