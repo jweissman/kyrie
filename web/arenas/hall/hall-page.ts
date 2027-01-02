@@ -20,7 +20,10 @@ import { HallWords } from './hall-words';
 // goes by. What it is drawn on is its stage's (HallStage).
 // leaves: how it is left. near: how many points of the page there are to a square at first, where that is known. leads:
 // the ways out of it that are walked on to, each of which leaves it too.
-interface Given { rules: HallRules; room: Room; leaves(): void; near?: number; leads?: ArenaLeads }
+// floor: that, as a painter has it, where it was made while they came near.
+export interface Floored { by: string; floor: HallFloor }
+interface Given { rules: HallRules; room: Room; leaves(): void; near?: number; leads?: ArenaLeads;
+  floor?: Floored | undefined }
 export class HallPage implements OnStage {
   private readonly still: boolean;
   readonly lens: HallStage['lens'];
@@ -54,6 +57,7 @@ export class HallPage implements OnStage {
     const { box } = stage, { rules, room, leaves, near = 0 } = given;
     this.nearer = near;
     this.rules = rules;
+    if (given.floor) { this.floors.set(given.floor.by, given.floor.floor); }
     [this.still, this.lens, this.page] = [stage.still, stage.lens, stage.page];
     [this.painters, this.frames, this.spared] = [stage.painters, stage.frames, stage.spared];
     this.box = box;
@@ -132,7 +136,8 @@ export class HallPage implements OnStage {
   isOpen(): boolean {
     if (this.seen || this.lights.isDark(performance.now() - this.since)) { return this.seen; }
     this.words.box.hidden = false;
-    if (!this.still) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
+    // Come to by a way it has that way's own dark, and none besides (DR-744).
+    if (!this.still && !this.given.leads) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
     return this.seen = true;
   }
   draws(ms: number, now: number): void {

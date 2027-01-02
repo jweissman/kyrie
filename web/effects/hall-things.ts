@@ -128,7 +128,7 @@ export class HallThings {
   private veiled({ veil }: Pick<Hall, 'veil'> = {}): { veil: number[]; thins: number[] } {
     const { at: [x, y], deep, far, part } = veil ?? { at: [0, 0], deep: 0, far: 1, part: 0 };
     // Whoever is no nearer than they are is as they were.
-    return { veil: [x, this.card.canvas.height - y, far, deep * 0.5 + 0.4999], thins: [part, 0, 0, 0] };
+    return { veil: [x, this.card.tall - y, far, deep * 0.5 + 0.4999], thins: [part, 0, 0, 0] };
   }
   // Their outline over the press: so many points wide, in a colour, and so much of it.
   outlined(all: readonly Placed[], { wide, colour, part }: { wide: number; colour: Rgb; part: number }): void {

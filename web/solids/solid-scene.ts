@@ -43,7 +43,7 @@ export class SolidScene {
   private back(): void {
     const { card, card: { gl } } = this;
     gl.bindVertexArray(null); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, card.canvas.width, card.canvas.height);
+    gl.viewport(0, 0, card.wide, card.tall);
     card.back();
   }
   // Something loose, kept by itself; and drawn, by the program that is taken up.

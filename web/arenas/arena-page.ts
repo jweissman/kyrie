@@ -17,8 +17,10 @@ import { ArenaWords } from './arena-words';
 // What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
 // over its picture; whoever would draw it before the plain painter does; the arena that is shown first, by its kind;
 // what else may be gone to from here, a page of its own each, told which arena it was left from; and whoever begins the
-// run that is played in one of them (first 'run': it is begun at once).
-export interface Given { leave(): void; runs?: Runs; acted(act: Act): void; rules?: Rules; first?: string;
+// run that is played in one of them (first 'run': it is begun at once). ahead: nobody sees it yet, and all is made
+// ready and nothing drawn until they do (begins).
+export interface Given { leave(): void; ahead?: boolean; runs?: Runs; acted(act: Act): void; rules?: Rules;
+  first?: string;
   places?: readonly { name: string; goes(from?: string): void }[];
   painters?: readonly (() => ArenaPainter)[] }
 
@@ -34,8 +36,10 @@ export class ArenaPage {
   private shown?: Arena | undefined;
   private play?: ArenaPlay | undefined;
   readonly person: ArenaPerson;
-  // Each arena that has been come into, as it was left.
+  // Each arena that has been come into, as it was left, or is near to being; and those that have been.
   private readonly plays: Record<string, ArenaPlay> = {};
+  private readonly seen = new Set<string>();
+  private playOf(arena: Arena): ArenaPlay { return this.plays[arena.kind] ??= new ArenaPlay(arena, this.person); }
   // Whether they are on their way from one arena to another.
   private passing = false;
   // Whether what is looked at is what whoever walks there stands by, the keys having walked them last.
@@ -62,11 +66,14 @@ export class ArenaPage {
       use: this.use.bind(this), frames: this.view.measured.bind(this.view),
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
+    this.view.waits = !!given.ahead;
     // A site built without its pictures has none to show, and says so.
     const first = arenas.find(a => a.kind === given.first) ?? arenas[0];
     if (given.first === 'run' && this.find(given.runs?.within ?? '')) { void this.runs(); }
     else if (first) { void this.show(first); } else { this.say('No arena has been drawn here.', []); }
   }
+  // Seen from now on, and not before: it is come into as if it had only now been opened.
+  begins(): void { this.view.begins(); this.words(); }
   private find(kind: string): Arena | undefined { return this.arenas.find(a => a.kind === kind); }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
   private button(label: string, press: () => void): HTMLButtonElement {
@@ -93,7 +100,7 @@ export class ArenaPage {
   private away(): void { if (this.below) { this.up(); } else { this.given.leave(); } }
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
-    const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
+    const play = this.playOf(arena);
     // It has its name from the first, before there is anything of it to see.
     if (way === undefined) { this.turns(play); this.words(); }
     await this.view.show(play, way === undefined ? undefined : this.passes.bind(this, play, way));
@@ -119,10 +126,20 @@ export class ArenaPage {
   private marked(): void {
     const play = this.play!;
     this.at = play.arena;
+    this.seen.add(play.arena.kind);
     for (const [i, a] of this.arenas.entries()) {
       const named = this.choice.children[i] as HTMLElement;
-      named.hidden = !!a.later && !this.plays[a.kind];
+      named.hidden = !!a.later && !this.seen.has(a.kind);
       named.setAttribute('aria-pressed', String(a === play.arena));
+    }
+  }
+  // Where a way leads that they come near to is made ready while they come, so that it is there as soon as they go.
+  private nears(): void {
+    const { play, view, given: { runs } } = this, to = this.passing ? undefined : play?.near;
+    const arena = to && this.find(to.arena);
+    if (!arena) { return; }
+    if (arena.kind !== runs?.within) { view.readies(this.playOf(arena)); } else {
+      runs.warms(arena, this.person.of, view.lending);
     }
   }
   // On a stair of a town they are on the one storey and then on the other, and nothing on the page is changed by that
@@ -138,7 +155,7 @@ export class ArenaPage {
     const up = play.stairs.other(stair), kind = play.arena.storeyed!.all.find(s => s.up === up)?.arena;
     const arena = kind === undefined ? undefined : this.find(kind);
     if (!arena) { return; }
-    const next = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
+    const next = this.playOf(arena);
     if (!view.nears(next) || !play.past) { return; }
     next.steps(play);
     this.takes(next);
@@ -201,7 +218,7 @@ export class ArenaPage {
     page.toggleAttribute('data-below', true);
     this.below = await runs!.begins(await view.lends(), { arena, way, near, of: person.of,
       leaves: this.up.bind(this) });
-    this.frame.toggleAttribute('data-away', false);
+    this.lights();
     this.passing = false;
   }
   // Up the stair, which ends the run: what it came to is said there. Its hurts are left below.
@@ -220,15 +237,20 @@ export class ArenaPage {
     this.passing = false;
     await this.comes(this.find(within)!.spawns!.find(w => w.id === by)!.to!);
   }
-  // Gone to a way of another arena: the picture goes dark once that one is ready, and comes up again there.
-  private static readonly dark = 150;
+  // Gone to a way of another arena: the picture is dimmed at once, so that it is seen that they go (data-leaves); is
+  // dark once that one is ready; and comes up again there. How long until it is dark, as arenas.css has it.
+  private static readonly dark = 80;
   private async dims(): Promise<void> {
-    this.frame.toggleAttribute('data-away', true);
+    const { frame } = this;
+    if (frame.hasAttribute('data-away')) { return; }
+    frame.toggleAttribute('data-away', true);
     await new Promise(done => { setTimeout(done, ArenaPage.dark); });
   }
+  private lights(): void { for (const dark of ['data-away', 'data-leaves']) { this.frame.toggleAttribute(dark, false); } }
   async comes({ arena, way }: WayTo): Promise<void> {
     const there = this.arenas.find(a => a.kind === arena);
     if (!there || this.passing) { return; }
+    this.frame.toggleAttribute('data-leaves', true);
     if (arena === this.given.runs?.within) { await this.down(there, way); return; }
     this.passing = true;
     if (there === this.shown) {
@@ -236,7 +258,7 @@ export class ArenaPage {
       this.play!.enters(way);
       this.view.stands();
     } else { await this.show(there, way); }
-    this.frame.toggleAttribute('data-away', false);
+    this.lights();
     this.passing = false;
     this.hands.headed();
     if (this.onward()) { this.go(); }
@@ -279,6 +301,7 @@ export class ArenaPage {
   private get life(): string { const { left, figures: { hp } } = this.person; return ArenaWords.left(left, hp); }
   private moved(): void {
     this.climbs();
+    this.nears();
     const { play } = this;
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
     if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({

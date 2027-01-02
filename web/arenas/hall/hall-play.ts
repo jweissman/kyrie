@@ -219,8 +219,17 @@ export class HallPlay {
     if (one.does === 'strike') { this.strike(); }
     if (one.does === 'go') { walk.to(one.at); }
     if (one.does === 'signature' && this.ready >= 1) {
-      this.rules.does({ signs: one.at ?? [walk.at[0] + Math.cos(walk.facing), walk.at[1] + Math.sin(walk.facing)] });
+      this.signs(one.at ?? [walk.at[0] + Math.cos(walk.facing), walk.at[1] + Math.sin(walk.facing)]);
     }
+  }
+  // The signature, seen at once as a blow is: a mage's ring goes out, and their arm with it; a warrior turns to where
+  // they will leap. The rules are told, and say what it met.
+  private signs(at: Point): void {
+    const { cast, feel, walk } = this, [x, y] = walk.at, aim = Math.atan2(at[1] - y, at[0] - x);
+    if (this.calling !== 'mage') { walk.facing = aim; } else if (feel.signs(at, [x, y])) {
+      Object.assign(cast, { aim, was: this.given, since: 0 });
+    }
+    this.rules.does({ signs: at });
   }
   // A blow, seen at once, no more than one in a round. The rules are told, and say whether it met anything.
   private strike(): void {

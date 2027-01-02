@@ -13,13 +13,13 @@ export interface OnStage { sized(): void; isOpen(): boolean; draws(ms: number, n
 
 // What a stage is made of: where it is on the page, its canvas, whoever can draw on it, and how evenly they do.
 interface Parts { box: HTMLElement; page: ArenaCanvas; painters: ArenaPainters; frames: ArenaFrames;
-  spared: ArenaSpared }
+  spared: ArenaSpared; lens?: ArenaLens }
 
 // What a run is drawn on: a canvas, whoever can draw on it, the lens it is seen through, and one frame after another.
 // It knows nothing of the run. A page of its own makes all of it (own); the arenas' lends what it has (OR-14349).
 export class HallStage {
   readonly still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  readonly lens = new ArenaLens(this.still);
+  readonly lens: ArenaLens;
   readonly box: HTMLElement;
   readonly page: ArenaCanvas;
   readonly painters: ArenaPainters;
@@ -29,7 +29,8 @@ export class HallStage {
   private seen?: OnStage | undefined;
   private last = 0;
   private frame = 0;
-  constructor({ box, page, painters, frames, spared }: Parts) {
+  constructor({ box, page, painters, frames, spared, lens }: Parts) {
+    this.lens = lens ?? new ArenaLens(this.still);
     [this.box, this.page, this.painters, this.frames, this.spared] = [box, page, painters, frames, spared];
   }
   // others: whoever else can draw on it, asked for by X; it begins with the plain painter, always (ArenaPainters).

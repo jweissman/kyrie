@@ -33,16 +33,23 @@ export class ArenaGround {
     this.step = Runs.laid(step, this.wide * this.tall);
     this.across = wide * ArenaGround.coarse;
     this.some = new Uint8Array(wide * tall);
-    for (let y = 0; y < this.tall; y++) {
-      const row = Math.floor(y / by) * this.across;
-      for (let x = 0; x < this.wide; x++) {
-        if (!this.step[y * this.wide + x]) { continue; }
-        coarse[row + Math.floor(x / by)] = 1;
-        this.some[Math.floor(y / fine) * wide + Math.floor(x / fine)] = 1;
-      }
+    for (const [x, y, end] of this.walled()) {
+      const row = Math.floor(y / by) * this.across, line = Math.floor(y / fine) * wide;
+      coarse.fill(1, row + Math.floor(x / by), row + Math.floor((end - 1) / by) + 1);
+      this.some.fill(1, line + Math.floor(x / fine), line + Math.floor((end - 1) / fine) + 1);
     }
     this.reach = new Reach({ wide: this.across, tall: tall * ArenaGround.coarse, fine: ArenaGround.coarse,
       step: coarse }, 1);
+  }
+  // All that stops a body, a stretch of a row at a time: from which point, in which row, and to which.
+  private *walled(): Generator<readonly [number, number, number]> {
+    const { step, wide } = this;
+    for (let at = step.indexOf(1); at >= 0;) {
+      const y = Math.floor(at / wide), row = y * wide, long = step.subarray(at, row + wide).indexOf(0);
+      const end = long < 0 ? row + wide : at + long;
+      yield [at - row, y, end - row];
+      at = step[end] === 1 ? end : step.indexOf(1, end);
+    }
   }
   private stops(i: number, j: number): boolean {
     return i < 0 || j < 0 || i >= this.wide || j >= this.tall || this.step[j * this.wide + i] === 1;

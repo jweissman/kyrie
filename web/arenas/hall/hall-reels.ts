@@ -60,7 +60,7 @@ export class HallReels {
     lens.given(size, lens.whole(next.scale));
     Object.assign(lens, { at: [...reel.at], resting: true });
     const dots = [Math.round(size[0] * points), Math.round(size[1] * points)] as const;
-    const canvas = paints(scene.frame({ size, canvas: dots, points, seconds, still, lit }));
-    if (canvas) { reel.copies(canvas); }
+    const canvas = paints({ ...scene.frame({ size, canvas: dots, points, seconds, still, lit }), part: true });
+    if (canvas) { reel.copies(canvas, dots); }
   }
 }

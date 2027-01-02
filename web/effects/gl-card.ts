@@ -34,6 +34,10 @@ export class GlCard {
     this.from(this.told);
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
   }
+  // How much of the canvas is drawn on, from its lower left: all of it, where no part is told.
+  part?: readonly [number, number] | undefined;
+  get wide(): number { return this.part ? this.part[0] : this.canvas.width; }
+  get tall(): number { return this.part ? this.part[1] : this.canvas.height; }
   // A card that is lost is said to be, so that somebody else may draw.
   held(): void { if (this.gl.isContextLost()) { throw new Error('The WebGL context is lost.'); } }
   // A colour as one whole number that a corner may carry, six bits to each of its three.
@@ -146,6 +150,25 @@ export class GlCard {
     this.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
     return into;
   }
+  // The same of a great one, some rows of it at a time, so long between them as is waited.
+  async spread(of: Shown, wait: () => Promise<unknown>): Promise<WebGLTexture> {
+    const { gl } = this, { width: wide, height: tall } = of, rows = Math.max(1, Math.floor(GlCard.once / wide));
+    if (tall <= rows) { await wait(); return this.picture(of); }
+    const into = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, into);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, wide, tall, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    this.read(gl.LINEAR, gl.CLAMP_TO_EDGE);
+    for (let y = 0; y < tall; y += rows) {
+      await wait();
+      gl.bindTexture(gl.TEXTURE_2D, into);
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, y);
+      gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, y, wide, Math.min(rows, tall - y), gl.RGBA, gl.UNSIGNED_BYTE, of);
+      gl.pixelStorei(gl.UNPACK_SKIP_ROWS, 0);
+    }
+    return into;
+  }
+  // So many points of a picture are put there at once.
+  private static readonly once = 2 ** 18;
   // One row of a picture of plain numbers, written again.
   row(into: WebGLTexture, at: number, of: Uint8Array): void {
     const { gl } = this;
@@ -183,17 +206,17 @@ export class GlCard {
   }
   // What is drawn next goes onto that, wiped first to a colour; or onto the canvas.
   onto(to: Target | undefined, [r, g, b, a]: readonly [number, number, number, number]): void {
-    const { gl, canvas } = this;
+    const { gl, wide, tall } = this;
     gl.bindFramebuffer(gl.FRAMEBUFFER, to?.frame ?? null);
-    gl.viewport(0, 0, to?.wide ?? canvas.width, to?.tall ?? canvas.height);
+    gl.viewport(0, 0, to?.wide ?? wide, to?.tall ?? tall);
     gl.depthMask(true);
     gl.clearColor(r, g, b, a); gl.clearDepth(1);
     gl.clear(to ? gl.COLOR_BUFFER_BIT : gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
   }
   // Where a point of the canvas is for the card; a whole picture drawn on is as the canvas is.
   put(x: number, y: number): readonly [number, number] {
-    const { width, height } = this.canvas;
-    return [x / width * 2 - 1, 1 - y / height * 2];
+    const { wide, tall } = this;
+    return [x / wide * 2 - 1, 1 - y / tall * 2];
   }
   // The six corners of a box of the canvas, each told its own eighteen numbers after its place.
   box([l, t, r, b]: Box, told: (a: number, b: number) => readonly number[]): number[] {

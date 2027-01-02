@@ -28,7 +28,7 @@ export class Quads {
   // until it is told.
   begins(x: number, y: number, u: number, v: number): void {
     const { wide } = Quads;
-    if (!this.long) { ({ width: this.width, height: this.height } = this.card.canvas); }
+    if (!this.long) { ({ wide: this.width, tall: this.height } = this.card); }
     if (this.long + wide > this.all.length) {
       const was = this.all;
       this.all = new Float32Array(was.length * 2);

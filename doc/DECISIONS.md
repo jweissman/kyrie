@@ -5742,7 +5742,7 @@ integrate those items in any deeper way". The lead's calls, which can be taken b
 - **The sword is on the title now,** and opens a page of its own: choose an arena, look over it, point at a room or a thing to
   see its outline and a card. It zooms smoothly from the whole floor to a few squares, and a commoner with nothing to do walks
   about in it, so that moving and pointing are settled first. The mage and the dummy (DR-683) come after. Its script is loaded
-  when it is pressed.
+  when it is pressed, or, over the web at a desk, once the title has stood a little (from 1 January, DR-744).
 - **The hall's passages open into a castle, a wing at a time** (the owner, the same evening). It is one floor, walked through with no
   page between and seen whole from far off. The library is first, since its shelves are what is asked about. A new wing moves
   nothing that is there already, and a door can be shut where a fight wants the hall alone.

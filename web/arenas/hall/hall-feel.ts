@@ -34,11 +34,16 @@ export class HallFeel {
     this.blows.on(ms);
     for (const [what, one] of this.all) { if ((one.since += ms) > HallFeel.lasts[what]) { this.all.delete(what); } }
   }
+  // The ring let go toward a place, seen as the key is pressed: the rules tell of it two or three frames after
+  // (OR-14392), and it is felt once. Whether it was.
+  signs(at: Point, [x, y]: Point): boolean {
+    if (this.all.has('signed')) { return false; }
+    const [dx, dy] = [x - at[0], y - at[1]], far = Math.hypot(dx, dy) || 1;
+    this.feels('signed', [dx / far, dy / far]);
+    return true;
+  }
   told(r: Happening, [x, y]: Point): void {
-    if (r.kind === 'signs') {
-      const [dx, dy] = [x - r.at[0], y - r.at[1]], far = Math.hypot(dx, dy) || 1;
-      this.feels('signed', [dx / far, dy / far]);
-    }
+    if (r.kind === 'signs') { this.signs(r.at, [x, y]); }
     if (r.kind === 'smites') { this.clubbed([r.at[0] - x, r.at[1] - y]); }
     if (r.kind === 'treads') { this.blows.feels(0.8, [0, 1]); }
     if (r.kind === 'parries') { this.blows.feels(0.2, [-r.way[0], -r.way[1]]); }

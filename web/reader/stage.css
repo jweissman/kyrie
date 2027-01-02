@@ -490,6 +490,8 @@
 .enc-overlay .enc-narrow { display: none; }
 @media (max-width: 599px) { .enc-overlay .enc-whole { display: none; } .enc-overlay .enc-narrow { display: inline; } }
 .enc-page { display: block; width: 100%; height: 100%; border: 0; background: var(--folio-paper); }
+/* And the arenas begun before they are asked for (ArenasAhead): laid out, and seen by nobody. */
+.enc-ahead { position: fixed; inset: 0; z-index: -1; visibility: hidden; pointer-events: none; }
 /* The arenas, opened over the title in the same way: the dark, edge to edge (OR-14119). */
 .enc-overlay.enc-frame:not([data-books]) { display: block; background: var(--ground); }
 .enc-overlay.enc-frame:not([data-books]) .enc-page { background: var(--ground); }

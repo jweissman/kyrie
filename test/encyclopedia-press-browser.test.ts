@@ -50,7 +50,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
   }, 240000);
   // The sword beside it (DR-686, OR-14119) opens the arenas over the title in the same way: by a mouse and by the keys,
   // in either dress, or by a finger; put away by Escape or by its own Back, the keys on the mark again. Nothing of them
-  // is asked for before it is pressed, and nothing the browser keeps of the game is touched.
+  // is asked for before it is pressed, as the page is opened from its file, and nothing the browser keeps of the game
+  // is touched.
   it.each([['painted', 1280, 800], ['spectrum', 1280, 800], ['painted', 390, 844]] as const)(
     'has a sword beside it that opens the arenas and comes back (%s, %i wide)', async (dress, width, height) => {
       const touch = width < 900, mark = '[data-action="arenas"]', asked: string[] = [];
@@ -74,6 +75,42 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the title\'s book', () => {
       expect([errors, await kept()]).toEqual([[], before]);
       await page.close();
     }, 120000);
+  // Over the web it is begun before it is pressed (ArenasAhead, OR-14392), once the title has stood: seen by nobody,
+  // with the keys still the title's and not a frame of it drawn; and the press shows that same page, which takes them.
+  it.each(['painted', 'spectrum'])('has the sword\'s page made ready behind the title (%s)', async dress => {
+    const serve = Bun.serve({ port: 0, fetch: r => SiteBuild.serve(site, r) });
+    try {
+      const page = await browser.newPage({ viewport: { width: 1280, height: 800 } }), errors: string[] = [];
+      page.on('pageerror', e => errors.push(e.message));
+      // Every frame that a page under the title asks for is counted.
+      await page.addInitScript(() => {
+        const own = window as unknown as { frames_: number }, asks = window.requestAnimationFrame.bind(window);
+        own.frames_ = 0;
+        window.requestAnimationFrame = f => asks(t => { own.frames_++; f(t); });
+      });
+      await page.goto(`http://localhost:${serve.port}/mono.html?render=${dress}&strict`);
+      const ahead = await page.waitForSelector('.enc-ahead iframe', { state: 'attached', timeout: 60000 });
+      const floor = (await ahead.contentFrame())!;
+      const count = () => floor.evaluate(() => (window as unknown as { frames_: number }).frames_);
+      await floor.waitForSelector('.arena-away', { state: 'attached', timeout: 60000 });
+      expect(await ahead.isVisible()).toBe(false);
+      expect(await page.evaluate(() => document.activeElement?.tagName)).not.toBe('IFRAME');
+      await page.waitForTimeout(1500);
+      const unseen = await count();
+      await page.waitForTimeout(500);
+      expect(await count()).toBe(unseen);
+      await page.click('[data-action="arenas"]');
+      await page.waitForSelector('.enc-overlay iframe', { timeout: 5000 });
+      await page.waitForFunction(() => document.activeElement?.tagName === 'IFRAME', null, { timeout: 5000 });
+      await floor.waitForFunction(n => (window as unknown as { frames_: number }).frames_ > n + 5, unseen,
+        { timeout: 20000 });
+      expect([await ahead.isVisible(), await page.locator('.enc-ahead').count()]).toEqual([true, 0]);
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('.enc-overlay', { state: 'detached', timeout: 5000 });
+      expect([errors, await page.evaluate(() => document.activeElement?.getAttribute('data-action'))]).toEqual([[], 'arenas']);
+      await page.close();
+    } finally { await serve.stop(true); }
+  }, 120000);
   // A trial is the fight's own page in the book's own frame (OR-12920): watched, held, and gone back from to the entry
   // it was opened at, what the browser keeps of the game untouched.
   it('plays a trial in its frame, holds it, and comes back to the entry', async () => {
