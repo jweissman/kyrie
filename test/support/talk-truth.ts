@@ -5,6 +5,8 @@ import { SceneModel } from '../../src/presentation/scene';
 import { Attending } from '../../src/presentation/attending';
 import { QuestionMenu } from '../../src/frame/question-menu';
 import { MenuTree } from '../../src/frame/menu-tree';
+import { TalkHire } from '../../src/frame/talk-hire';
+import { TalkPages } from '../../src/frame/talk-pages';
 import { TalkStage } from '../../web/reader/stage/talk-stage';
 
 // A conversation held to the focus contract (OR-212; BRIEF §5B: the census extended to the rendered talk drawer, its
@@ -12,10 +14,12 @@ import { TalkStage } from '../../web/reader/stage/talk-stage';
 // nothing asked), every page of it as More… turns them. On every page the way out of it is drawn (the turn to the
 // place's own rows, or their leave where they wait on an answer, by the corner's cross or a row: DR-332), nothing is
 // drawn that is not an act of theirs the engine offers (the place's other acts recede) but the one way on from it
-// (TalkOnward), and every topic the engine offers with them is drawn on one page or another (their topics together,
-// none out of reach) but where they wait on an answer, and the rest on it (waits). What is sold is drawn under Trade,
-// not among the topics. Each breach is said, by whom and what.
+// (TalkOnward) and the rows that open a page of this same talk (what they can do, whoever would come along: TalkHire;
+// what the company has of its own to say: TalkPages.own), and every topic the engine offers with them is drawn on one
+// page or another (their topics together, none out of reach) but where they wait on an answer, and the rest on it
+// (waits). What is sold is drawn under Trade, not among the topics. Each breach is said, by whom and what.
 export class TalkTruth {
+  private static readonly pagesOfTalk = new Set([TalkHire.brings, TalkPages.own.id]);
   static of(frame: Frame): string[] {
     const out: string[] = [];
     for (const sub of SceneModel.build(frame.screen).subjects.filter(x => x.kind === 'person')) {
@@ -26,7 +30,7 @@ export class TalkTruth {
       for (const [i, page] of pages.entries()) {
         if (!page.some(leaves)) { out.push(`${sub.name}: no way out of the talk on page ${i + 1}`); }
         const on = this.onward(frame, sub.id, i);
-        for (const a of page.filter(x => !ids.has(x) && !leaves(x) && x !== on)) {
+        for (const a of page.filter(x => !ids.has(x) && !leaves(x) && x !== on && !this.pagesOfTalk.has(x))) {
           out.push(`${sub.name}: drawn in their talk, not theirs: ${a}`);
         }
       }
