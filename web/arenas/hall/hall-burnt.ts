@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import type { Effect } from '../../effects/effect-types';
 import { FireLeft } from '../../effects/spells/fire-left';
 import { FireParts } from '../../effects/spells/fire-parts';
+import { Flame } from '../../effects/spells/flame';
 import { Force } from '../../effects/spells/force';
 import type { Piece } from '../../effects/spells/piece';
 import { HallFalls } from './hall-falls';
@@ -87,15 +88,14 @@ export class HallBurnt {
     return { of: 'fireJet', at: [u, v], row: Math.max(y, v) + 0.05, box: [0, 0, 0, 0], line, wides: [0.1, 0.24],
       form: [1.7, 2.7, 1.3 * (1 - tail), s * 7], turned: [0, 0, 0, 2.8], stood: [0, 0, 0], self: [a, b, 1.7, 0.6] };
   }
-  // The flames on one of them. They lean back as it runs across; they are taller as it comes down the page, streaming
-  // up behind it, and lower as it goes up. Whoever lies is wide, and not tall.
+  // The flames on one of them: they go up from the shoulders, so that whoever burns is seen under them. They stream
+  // behind it as it runs. Whoever lies is wide, and not tall.
   private static clings(rat: Rat, { n, at, strong, s }: Lit, still: boolean): Piece {
-    const { kind, facing, dead, alight } = rat, lies = dead !== undefined && kind !== 'rat';
-    const { tall: high, wide: broad } = HallBurnt, runs = dead === undefined && HallRats.runs(rat) ? 1 : 0;
-    const full = alight === undefined || dead !== undefined ? 1 : 1.3 + 0.35 * runs * Math.sin(facing);
-    const tall = high[kind] * (lies ? 0.4 : full), wide = lies ? high[kind] * 0.5 : broad[kind];
-    const [a, b] = FireParts.own(`burns/${n}`), side = Math.cos(facing) * 0.8 * runs, far = wide * 1.35 + Math.abs(side) * tall;
-    return { of: 'fireClings', at, up: HallFalls.up(rat, still), row: at[1] + 0.03, box: [-far, -0.12 * tall, far, tall * 1.75],
-      form: [tall, wide, strong, s + a], turned: [-side / 1.6, 0, 0, 0], self: [a, b, 0, 1] };
+    const { kind, facing, dead } = rat, lies = dead !== undefined && kind !== 'rat';
+    const { tall: { [kind]: tall }, wide: { [kind]: broad } } = HallBurnt, high = tall * (lies ? 0.55 : 1);
+    const runs = dead === undefined && HallRats.runs(rat) ? 0.45 * high : 0;
+    return Flame.at(`burns/${n}`, { at, up: HallFalls.up(rat, still) + tall * 0.1, row: at[1] + 0.03 },
+      { wide: lies ? tall * 0.5 : broad, high, strong, t: s + n, foot: tall * (lies ? 0.1 : 0.42),
+        lean: [-Math.cos(facing) * runs, -Math.sin(facing) * runs], sparks: 1 });
   }
 }

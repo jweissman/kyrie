@@ -20,6 +20,8 @@ export interface Substance {
   // The light it casts on the floor: its colour; how far, in squares, from a size of one, and by the root of the size
   // from others, as a small fire lights more than its share; how strongly, and how much of that comes and goes.
   light?: { colour: Rgb; reach: number; bright: number; wavers: number };
+  // Where it is the one fire (Flame): its flames, those behind first, in sizes.
+  flames?: readonly Flames[];
   // Its size to that of what it is seen with; and the least size it is drawn at, in the canvas's points, under which
   // nothing of it would be seen but the cost.
   broad?: number; least?: number;
@@ -28,6 +30,11 @@ export interface Substance {
   // Other substances seen with it, those behind it and those before it.
   behind?: readonly string[]; before?: readonly string[];
 }
+
+// One of the flames a fire is made of: half of how wide its foot is, and how high it goes; how far over the middle of
+// the fire it stands; how much higher the middle of its foot is than its ends, less than nothing in a bowl; and how
+// many sparks it has.
+export interface Flames { wide: number; high: number; up: number; foot: number; sparks: number }
 
 // Where an effect is, about its middle, in sizes: a line so long, so wide at its start and at its end; or, hollow, a
 // ring so far out. flat: how tall it is to its width, for whatever lies on the floor.

@@ -1,6 +1,7 @@
 import type { Effect, Point } from '../effect-types';
 import { FireParts as F, type Held, type Shown } from './fire-parts';
 import { ManyParts as M, type Slid, type Went } from './many-parts';
+import { Flame } from './flame';
 import type { Piece } from './piece';
 
 // What lies upon a place for a while: Ice Storm and Grease (DR-737).
@@ -88,8 +89,8 @@ export class GroundsSeen {
         s = gone - Math.hypot(place[0] - from[0], place[1] - from[1]) / 9;
       const strong = F.soft(s / 0.14) * (1 - F.soft((s - 0.7 - a / 100) / 0.6)), tall = 0.55 + b / 90;
       if (strong > 0.02) {
-        among.push({ of: 'fireClings', at: place, up: -0.05, box: [-0.75, -0.1, 0.75, tall * 1.75], form: [tall, 0.42, strong, s + a],
-          turned: [0, 0, 0, 0], self: [a, b, 0, 1] });
+        among.push(Flame.at(own, { at: place, up: 0 },
+          { wide: 0.4, high: tall, strong, t: s + a, sparks: i % 4 ? 0 : 1 }));
       }
     }
     under.push({ of: 'fireFloor', at, box: [-far * 1.3, -far * 1.3, far * 1.3, far * 1.3], form: [0, far, Math.max(0, 1 - gone / 2.4), 0.75],

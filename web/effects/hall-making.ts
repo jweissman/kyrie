@@ -5,6 +5,7 @@ import type { GlCard, Shaders } from './gl-card';
 import { figure, mark, mirror, opened, outline, picture, pictures, shade, shine, standing,
   storeyed } from './hall-shader';
 import { type Beyond, PoolPainter } from './pool-painter';
+import { flame } from './spells/flame-body';
 import { PiecePainter } from './spells/piece-painter';
 import { thrown } from './thrown-shader';
 import { WardPainter } from './ward-painter';
@@ -43,7 +44,8 @@ export class HallMaking {
   private begun = false;
   constructor(private readonly card: GlCard, private readonly sheet: FigureSheet) {}
   static wants({ overhead, storeyed: town }: Arena, beyond: readonly Beyond[]): Wants {
-    const wet = beyond.length > 0, of = { flames: [{ source: effect }], water: PoolPainter.surfaces(beyond),
+    const wet = beyond.length > 0, of = { flames: [{ source: effect }, { source: flame }],
+      water: PoolPainter.surfaces(beyond),
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
     const all = Object.values(of).flat(), spells = PiecePainter.wants;

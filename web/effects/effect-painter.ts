@@ -3,6 +3,8 @@ import { effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
 import { GlCard } from './gl-card';
 import { Quads } from './quads';
+import { flame } from './spells/flame-body';
+import { FlameShape } from './spells/flame-shape';
 import type { Box, Point, Substance } from './effect-types';
 
 // A substance to be drawn wherever it is, all at once.
@@ -89,15 +91,30 @@ export class EffectPainter {
   }
   private told(cell: Cell, layer: Layer, deep: number): void {
     const { of, on, shape, lights, within: [l, d, r, u] } = cell, { broad, own, up, what } = layer;
+    if (what.flames && !lights) { this.burns(cell, layer, deep); return; }
     const form = lights ? [of.bright ?? what.light!.bright, what.light!.wavers, 0, 0]
       : [shape.long, shape.from, shape.to, shape.hollow ?? 0];
     this.quads.add(on as Box, [l / broad, u / broad, r / broad, d / broad], [...form,
       Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0), shape.flat, of.strong ?? 1,
       ...own, up, this.rows.get(of.key) ?? 0, of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, deep]);
   }
+  // The one fire, which is told in squares (Flame): each of its flames where it is seen, and no more of the canvas.
+  private burns({ of, on, within: [left, , right, top] }: Cell, { own, up, what }: Layer, deep: number): void {
+    const { size, strong = 1 } = of, [a, b] = own, scale = (on[2] - on[0]) / (right - left);
+    for (const [n, f] of what.flames!.entries()) {
+      const [l, d, r, u] = FlameShape.within(f), x = on[0] - left * scale, y = on[1] + top * scale;
+      const burning = { wide: f.wide * size, high: f.high * size };
+      this.quads.add([x + l * scale, y - u * scale, x + r * scale, y - d * scale],
+        [l * size, (u - f.up) * size, r * size, (d - f.up) * size],
+        [burning.wide, burning.high, strong, up, 0, 0, f.foot * size, f.sparks,
+          a! + 5 * n, b! + 3 * n, FlameShape.tongues(burning), 1, 0, 1, 0, deep]);
+    }
+  }
   private batch({ what, lights }: Batch): void {
     const { rises, widens, sways, starts = 0, grain, strong, hides, shy = 0 } = what, { card } = this;
-    if (lights) { card.use(light, { light: GlCard.part(what.light!.colour) }, { rounds: this.round! }); } else {
+    if (lights) {
+      card.use(light, { light: GlCard.part(what.light!.colour) }, { rounds: this.round! });
+    } else if (what.flames) { card.use(flame, {}); } else {
       card.use(effect, {
         colours: what.colours.flatMap(c => GlCard.part(c)),
         body: [rises, widens, sways, starts],

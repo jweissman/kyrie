@@ -89,7 +89,7 @@ export class FireLight {
   private burns(of: Effect, seconds: number): Near {
     const { substance, key, strong = 1 } = of, { light, grain } = substances[substance]!, { wavers, colour } = light!;
     const own = EffectPlan.own(`${key}/${substance}`), up = EffectPlan.up(seconds, grain.speed);
-    const whole = wavers ? 1 + wavers * 0.45 * Noise.at(up * 0.4, own[0]) : 1;
+    const whole = wavers ? 1 + wavers * (0.45 * Noise.at(up * 0.4, own[0]) + 0.1 * Noise.at(up * 2.6, own[1])) : 1;
     return { lean: wavers ? FireLight.lean(own, up) : [0, 0], strong: whole * strong, colour, round: this.round(of) };
   }
   private now?: { fires: readonly Effect[]; seconds: number; all: readonly Burns[] };
