@@ -27,7 +27,7 @@ vec4 put(vec3 p) {
   }
   float z = p.z - flip.z, k = eye.w / (eye.w - z * eye.z);
   vec2 to = (page.xy + (eye.xy + vec2(p.x, p.y - 1.15 * z) * eye.z - page.xy) * k) / page.zw * 2. - 1.;
-  return vec4(to.x, -to.y, -(1.15 * p.y + p.z - 5.) / 40., 1.);
+  return vec4(to.x, -to.y, -(1.15 * p.y + p.z - 52.) / 84., 1.);
 }`;
 export const solidCorners = `#version 300 es
 precision highp float;
@@ -43,8 +43,10 @@ void main() {
 }`;
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
 // whoever plays, all from the solids' own first.
-export const opened = `${owned}uniform vec4 well, rows; ${wells}
-float stays() { return looks.w > .5 ? 1. : max(keeps * step(.02, flip.z),
+export const opened = `${owned}uniform vec4 well, rows, home, lid; ${wells}
+// home: the house that they are in, by its two corners; lid: how high it is cut off for them, and how much of it is gone.
+float lidded() { return 1. - lid.y * step(lid.x, at.z) * step(home.x, at.x) * step(home.y, at.y) * step(at.x, home.z) * step(at.y, home.w); }
+float stays() { return looks.w > .5 ? 1. : lidded() * max(keeps * step(.02, flip.z),
   left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy)); }
 // How much there is of a net at a place on it: its cords, which are as thin as they are seen.
 float corded(vec2 q) {

@@ -10,6 +10,7 @@ import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
 import { heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
+import type { Four, SolidPlace, V } from './solid-types';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
@@ -34,6 +35,16 @@ export class SolidPainter {
   private readonly notes = new StoneNotes();
   private glass?: Glass;
   private full?: Glass;
+  // The house that whoever plays is in, or was in last, and how far it is opened.
+  private home?: { at: Four; open: number; when: number };
+  private housed({ rooms = [] }: SolidPlace, [x, y, up]: V, seconds: number): Told {
+    const now = rooms.find(({ at: [l, t, w, h] }) => x > l && y > t && x < l + w && y < t + h)?.at, { home } = this;
+    const by = Math.min(1, Math.max(0, seconds - (home?.when ?? 0)) / 0.28), same = !now || home?.at === now;
+    this.home = { at: now ?? home?.at ?? [0, 0, 0, 0], when: seconds,
+      open: Math.max(0, Math.min(1, (same ? home?.open ?? 0 : 0) + (now ? by : -by))) };
+    const { at: [l, t, w, h], open } = this.home;
+    return { home: [l - 0.8, t - 0.8, l + w + 0.8, t + h + 0.8], lid: [up + 1.25, open, 0, 0] };
+  }
   constructor(private readonly card: GlCard) {}
   // Its programs, its faces and its light, before they are wanted.
   async ahead({ storeyed }: Arena, wait: () => Promise<unknown>): Promise<void> {
@@ -85,7 +96,7 @@ export class SolidPainter {
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
-      ...OwnEyes.told(who, tall), when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
+      ...this.housed(place, who, seconds), ...OwnEyes.told(who, tall), when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };

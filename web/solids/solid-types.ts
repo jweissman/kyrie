@@ -43,7 +43,10 @@ export interface Airy { leaves: Float32Array; sheets: Float32Array }
 // where it is large. pools: three of them, each by its middle, how high it lies and half its width. course: the way of
 // whatever lies on its water, twelve places, each with how much of the time has gone by there; sounds: the stones that
 // give a note, each by its middle and how far it goes, the lowest note first.
+// A house: its first corner and its size, how high it is lived in, and where its fire is.
+export interface Room { at: Four; high: number; hearth?: V }
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
   bodies: readonly Body[]; stairs: readonly Steps[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
-  day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
+  // rooms: the houses that can be gone into, each opened from over the head of whoever is in it.
+  rooms?: readonly Room[]; day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
   pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[] }

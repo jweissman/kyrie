@@ -12,6 +12,8 @@ export class SoftLight {
   private readonly each: number;
   private readonly fine: number;
   private static readonly ways = 42;
+  // How much of the sky's light comes back from whatever it falls on, in a village, where houses stand close.
+  private static readonly back = 0.14;
   private readonly solid: Uint8Array;
   private readonly many: Three;
   private readonly size: Three;
@@ -82,7 +84,7 @@ export class SoftLight {
     const sum: [number, number, number, number, number] = [0, 0, 0, 0, 0];
     for (const [a, b, c] of ways) {
       const met = this.met(at, [a, b, c]);
-      if (met >= 0) { sum[4] += met; continue; }
+      if (met >= 0) { sum[4] += met; sum[0] += this.place.rooms ? SoftLight.back : 0; continue; }
       // The sky is brightest to the south-west, over the water, and there is next to none from below.
       const sky = c > 0 ? 0.55 + 0.45 * c + 0.35 * Math.max(0, b * 0.8 - a * 0.6) : 0.12 * Math.max(0, b);
       sum[0] += sky; sum[1] += a * sky; sum[2] += b * sky; sum[3] += c * sky;
@@ -117,8 +119,31 @@ export class SoftLight {
     for (let c = 0; c < whole; c++) {
       if (!within[c]) { raw.set(this.seen(this.middle(c), ways).concat(lit[c]!), c * 6); }
     }
-    for (let c = 0; c < whole; c++) { if (within[c]) { raw.set(this.beside(raw, c), c * 6); } }
+    this.indoors(raw);
+    for (let pass = 0; pass < 2; pass++) { this.leaks(raw); }
     return SoftLight.packed(raw, whole);
+  }
+  // Twice over, for what is thicker than a box; each of those filled is air to the next.
+  private leaks(raw: Float32Array): void {
+    const { within } = this, filled: number[] = [];
+    for (const [c, solid] of within.entries()) {
+      if (!solid || !this.about(c).length) { continue; }
+      raw.set(this.beside(raw, c), c * 6);
+      filled.push(c);
+    }
+    for (const c of filled) { within[c] = 0; }
+  }
+  // In a house there is the day at its panes, which these boxes are too large to let in; and the fire on its hearth.
+  private indoors(raw: Float32Array): void {
+    const { place: { rooms = [] }, within } = this;
+    for (const [c, solid] of within.entries()) {
+      const at = this.middle(c), [x, y, z] = at, room = !solid && rooms.find(r => z < r.high && z > 0
+        && x > r.at[0] && y > r.at[1] && x < r.at[0] + r.at[2] && y < r.at[1] + r.at[3]);
+      if (!room) { continue; }
+      raw[c * 6] = Math.max(raw[c * 6]!, 0.2);
+      const { hearth } = room, far = hearth ? (x - hearth[0]) ** 2 + (y - hearth[1]) ** 2 + (z - hearth[2]) ** 2 : Infinity;
+      raw[c * 6 + 4] = Math.min(0.8, raw[c * 6 + 4]! + 0.05 + 1.4 / (1.5 + far));
+    }
   }
   private static packed(raw: Float32Array, whole: number): Uint8Array {
     const out = new Uint8ClampedArray(whole * 6);
@@ -133,13 +158,12 @@ export class SoftLight {
   }
   // What is within a solid has the light of the air by it, so that none of its dark leaks out.
   private beside(raw: Float32Array, c: number): number[] {
-    const { size: [w, h], within } = this, sum = [0, 0, 0, 0, 0, 0];
-    let many = 0;
-    for (const by of [1, -1, w, -w, w * h, -w * h]) {
-      if (within[c + by] !== 0) { continue; }
-      many++;
-      for (let i = 0; i < 6; i++) { sum[i]! += raw[(c + by) * 6 + i]!; }
-    }
-    return sum.map(n => n / Math.max(1, many));
+    const sum = [0, 0, 0, 0, 0, 0], about = this.about(c);
+    for (const by of about) { for (let i = 0; i < 6; i++) { sum[i]! += raw[by * 6 + i]!; } }
+    return sum.map(n => n / Math.max(1, about.length));
+  }
+  private about(c: number): number[] {
+    const { size: [w, h], within } = this;
+    return [1, -1, w, -w, w * h, -w * h].map(by => c + by).filter(q => within[q] === 0);
   }
 }
