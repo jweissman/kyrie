@@ -37,6 +37,6 @@ export class KingsCourt {
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
     return { ...laid, stops: { basin: 'step' }, storeyed: { ...storeyed!, beside: true,
-      solids: { of: 'kings-court', at: [0, 0], across: 44, seen: [-5, -13, 46, 44], ahead: 9, under: [] } } };
+      solids: { of: 'kings-court', at: [0, 0], across: 44, seen: [-2, -13, 40, 42], ahead: 9, under: [] } } };
   }
 }

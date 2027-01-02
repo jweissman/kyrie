@@ -114,7 +114,7 @@ export class HallRoom {
     if (!flies) { return Object.assign(ground, { size }); }
     if (sheer) { return HallSheer.ground(Object.assign(ground, { size }), { wide, tall, fine, step: flies }, sheer); }
     const dry = new ArenaGround({ ...floor, step: flies });
-    return Object.assign(ground, { size, clear: dry.clear.bind(dry),
+    return Object.assign(ground, { size, treads: ground.clear.bind(ground), clear: dry.clear.bind(dry),
       ...brinks && { deep: this.deep.bind(this, brinks) } });
   }
   private static deep(brinks: NonNullable<Arena['brinks']>, [x, y]: Place): number | undefined {

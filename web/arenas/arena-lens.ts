@@ -212,6 +212,24 @@ export class ArenaLens {
   }
   // How much of the way it goes in so many milliseconds: all of it for one who asks for less motion.
   private eased(ms: number, slow: number): number { return this.still ? 1 : 1 - Math.exp(-ms / slow); }
+  // Where it looks over somebody who is never waited for, as in a fight: at them, but for what is past the edges of the
+  // place. It comes to rest there evenly, over the last few squares; and over the middle of a place that is no wider
+  // than the view.
+  over(who: Point, [left, top, wide, tall]: Box): Both {
+    const room = Math.min(80, this.scale * 1.5), box = [[left, wide], [top, tall]] as const;
+    return box.map(([from, long], i) => {
+      const half = this.size[i]! / 2 / this.scale, least = from + half, most = from + long - half, at = who[i]!;
+      const over = least < most ? ArenaLens.rests(at, least, most) : from + long / 2, off = half - room / this.scale;
+      return Math.max(at - off, Math.min(at + off, over));
+    }) as Both;
+  }
+  // Within how many squares of an edge it begins to come to rest.
+  private static readonly soft = 2.5;
+  private static rests(at: number, least: number, most: number): number {
+    const by = Math.min(ArenaLens.soft, (most - least) / 2), near = at - least, left = most - at;
+    if (near < by) { return near <= -by ? least : least + (near + by) ** 2 / (4 * by); }
+    return left >= by ? at : left <= -by ? most : most - (left + by) ** 2 / (4 * by);
+  }
   // Left where it is.
   stop(): void { this.aim = undefined; this.way = undefined; }
 }

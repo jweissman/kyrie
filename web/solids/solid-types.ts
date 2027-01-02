@@ -10,11 +10,15 @@ export const stuffs = ['wet', 'paving', 'wall', 'wood', 'clay', 'iron', 'flame',
 export type SolidStuff = (typeof stuffs)[number];
 // What is to be known of a solid besides its faces: whether a place is in it.
 export interface Body { lo: V; hi: V; has(x: number, y: number, z: number): boolean }
+// The sides that are made of a squared piece whose others nobody can see, each by its way (0, 1, 2) and its end of that
+// (-1, 1): a stone of a wall has no back.
+export type Sides = readonly (readonly [way: number, end: number])[];
 // How a piece looks: how round its edges are and how far its faces are from flat, in squares; how dark; how long its
 // faces are at the most before they are parted; whether it throws a shadow; and how much darker it is at the start of
 // its own first way than at its end. whole: nothing of it is opened for whoever climbs it (ArenaWell).
+// shown: which of its sides are made, where that is not all of them.
 export interface Finish { stuff: SolidStuff; round?: number; rough?: number; shade?: number; fine?: number;
-  cast?: boolean; fades?: number; whole?: true }
+  cast?: boolean; fades?: number; whole?: true; shown?: Sides }
 // A squared piece: its middle, half its size along its own three ways, and those; and how much narrower it is at its
 // top than at its foot.
 export interface Piece extends Finish { at: V; half: V; ways?: readonly [V, V, V]; taper?: number }
