@@ -34,8 +34,9 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
 export interface Stands { readonly ability: string; pace?: number; answering?: boolean; on(tick: number): void;
   burns?(at: Place, far: number): void; ends?(): void; binds?(one: Body): boolean;
   blown?(by: Body, tick: number): void }
-// A spell that goes from one place to another in a tick, and where whoever cast it stands.
-export interface Passing { ability: string; by: Place; from: Place; to: Place }
+// A spell that goes from one place to another in a tick, and where whoever cast it stands; who: whoever that is, if it
+// can go back to them.
+export interface Passing { ability: string; by: Place; from: Place; to: Place; who?: Body }
 // What arms ask of it besides (HallArms): a blow with what is in the hand, which the rules settle, as another act of
 // theirs than a plain one (act), or with so much of its force.
 export interface Armed extends Around {
