@@ -54,6 +54,9 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   phases?: readonly Phase[];
   water?: readonly Pool[];
   brinks?: readonly Brink[];
+  // How many times as many come to a fight in it as elsewhere of those who harm from afar: where all of it is in reach
+  // of whoever plays (Hall).
+  throws?: number;
   roosts?: readonly Roost[];
   storeyed?: Storeyed;
   // Where somebody may be given a place to stand, by name.

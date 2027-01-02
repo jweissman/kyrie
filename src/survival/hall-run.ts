@@ -168,10 +168,11 @@ export class HallRun {
       this.enters(HallCast.foe(born, door, dire));
     }
     const here = this.here.bind(this), { tick } = fight;
-    const bands = [...this.answers.come(tick, this.level, here), ...HallBands.come(tick, here)];
+    const bands = [...this.answers.come(tick, this.level, here), ...HallBands.come(tick, here, tide.throws)];
     for (const { kind, about } of bands.slice(0, Math.max(0, HallBands.all - fight.foes.length))) {
       if (this.full(kind)) { continue; }
-      const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, about);
+      const by = about ? 'about' : tide.throws && HallBands.afar(kind) ? 'far' : 'near';
+      const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, by);
       this.enters(HallCast.comes(kind, born, door, HallLevels.foes(this.level)));
     }
   }
@@ -297,7 +298,7 @@ export class HallRun {
       const next = this.due.findIndex(kind => !this.full(kind));
       if (next < 0) { return; }
       const [kind] = this.due.splice(next, 1) as [FoeKind];
-      const { n, at: door } = tide.place(at, this.sees, HallCast[kind].round, true);
+      const { n, at: door } = tide.place(at, this.sees, HallCast[kind].round, 'about');
       this.enters(HallCast.comes(kind, n, door, HallLevels.foes(this.level)));
     }
   }

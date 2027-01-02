@@ -19,6 +19,9 @@ export class HarbourBay {
       start: [11, 7], theme: 'basalt', stands: [{ id: 'at_the_rail', at: [10.5, 8.4], facing: 1 }] } };
   // The water off the quay, and how far down it is (web/solids/quay-measures.ts).
   private static readonly brinks: Laid['brinks'] = [{ at: [0, 13, 24, 7], deep: 2.55 }];
+  // It is a strip with three ways in, and whoever comes by them is at once in reach: as many came as in the hall, and
+  // did less than a quarter of the harm in two minutes. So twice as many come of those who harm from afar.
+  private static readonly throws = 2;
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
@@ -43,7 +46,7 @@ export class HarbourBay {
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
     // The wall and the water go on past where anybody walks, on either hand.
-    return { ...laid, ...kind === 'harbour-bay' && { brinks: this.brinks }, storeyed: { ...storeyed!,
+    return { ...laid, ...kind === 'harbour-bay' && { brinks: this.brinks, throws: this.throws }, storeyed: { ...storeyed!,
       solids: { of: 'quay-bay', at: this.at, seen: [-4.5, -1.5, 31, 21.5] } } };
   }
 }

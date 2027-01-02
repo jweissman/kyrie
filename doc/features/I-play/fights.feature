@@ -2793,7 +2793,7 @@ Feature: Fights that cost
     How: the same run on the record of any place; each place says from where foes come and what its ground does. Acceptance: each of the three is
       begun from that place and from the sword; on the quay somebody is thrown into the water in most runs; the careful hand comes as far in
       each as in the hall within two levels; no frame over 25 ms at the sixteenth level at 1622x1138
-    Status: open (1 Jan); the green is fought on, at levels 1 and 16, middle frame 16.7 ms; the quay too, by day, where whoever is thrown over its edge is gone; the gardens' terraces and the court under them, as one floor of two heights, whose three stairs are all the way there is between them, and where whoever is thrown over an edge comes down a terrace (test/hall-terraces.test.ts); in each the view stops at the edge of what there is to see (test/hall-edges.test.ts); owed: a frame of 50 ms or more now and then in each at the sixteenth level
+    Status: open (1 Jan); the green is fought on, at levels 1 and 16, middle frame 16.7 ms; the quay too, by day, where whoever is thrown over its edge is gone; the gardens' terraces and the court under them, as one floor of two heights, whose three stairs are all the way there is between them, and where whoever is thrown over an edge comes down a terrace (test/hall-terraces.test.ts); in each the view stops at the edge of what there is to see (test/hall-edges.test.ts); on the quay twice as many come of those who harm from afar, and the careful hand comes to level 11 at the middle of 30 runs, where it comes to 10 in the hall; owed: a frame of 50 ms or more now and then in each at the sixteenth level
     When: M22-beta, Game
 
   @OR-14438 @P1 @requirement
