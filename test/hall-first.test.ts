@@ -44,6 +44,13 @@ describe('a spell that goes off as one goes', () => {
     };
     expect([harmed('primary'), harmed('area')]).toEqual([3, 1]);
   });
+  test('whoever a thin ray strikes twice stands frozen, and those beside them are chilled', () => {
+    const all = of(played('ray_of_frost', 'primary', [[3, 0], [3, 1]], { level: 1, seconds: 1 }), 'chills');
+    expect(all.filter(c => c.deep === 3).length).toBeGreaterThan(0);
+    expect(new Set(all.map(c => c.who)).size).toBe(2);
+    const area = of(played('ray_of_frost', 'area', [[3, 0], [3, 1]], { level: 1, seconds: 1 }), 'chills');
+    expect(area.filter(c => c.deep === 3)).toEqual([]);
+  });
   test('small hot rays go at whoever does not burn yet, and at the nearest of them first', () => {
     const all = played('scorching_ray', 'primary', [[2, 0], [3, 0], [4, 0], [5, 0], [6, 0]], { seconds: 2 });
     const burns = new Map<string, number>(), casts = of(all, 'casts');
