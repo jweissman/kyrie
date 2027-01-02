@@ -7304,3 +7304,11 @@ through a stride. A shirt under armour meets its edge and the neckline and facin
 chest. The dressed figure keeps the same budget.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-shoulders.md). Adds to DR-762 and DR-765. Row OR-14320.
+
+### DR-768 · Judge the figures in motion and in profile · 2027-01-01 · active
+
+Turn each figure to see the line of the face, the shoulder and the back. Watch the cloth through
+a step, especially the heel coming up under a robe. Judge the animals by their outlines as well
+as their colours. Keep the budgets.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-figure-review.md). Adds to DR-748 and DR-767. Row OR-14320.

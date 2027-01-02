@@ -36,18 +36,31 @@ export class ArmsMesh {
     this.by.shut(rings[3]!);
     this.by.shut(rings[0]!);
   }
-  // A straight blade with two edges, its guard across, and a round end to the hilt.
+  private bar(y: number, w: number, z: number, shade: number): number[] {
+    return [-w, w].map(x => this.by.corner({ at: Space.plus(this.at(z), [x, y, 0]), on: this.at(4.26),
+      ink: Ink.gold, bones: [Bone.right], dark: shade }));
+  }
+  // A straight blade with two edges, its guard across, and a faceted pommel.
   private sword(): void {
     const { by, to } = this, { steel, gold, leather } = Ink;
     const blade = [this.ring([4, 2.1, 0.7], steel, 4), this.ring([38, 1.6, 0.5], steel, 4)];
     to.limbs(blade);
     by.shut(blade[1]!, this.point(45, 40, steel));
-    const guard = [this.ring([3.48, 5.6, 1], gold, 4), this.ring([4.95, 5.6, 1], gold, 4)],
-      end = this.ring([-5.4, 1.7], gold, 5);
-    to.limbs(guard);
-    by.shut(guard[0]!);
-    by.shut(guard[1]!);
-    by.tube(this.ring([-4, 1.2], leather, 4), this.ring([3.48, 1.2], leather, 4));
+    // A raised centre and two blunt tips. The top and underside of the bar
+    // both need an outward normal when seen along the blade.
+    const [a, b] = this.bar(0, 1.46, 3.48, 0.76), [c, d] = this.bar(0, 1.35, 5.42, 1.14);
+    for (const y of [-6.62, 6.62]) {
+      const [e, f] = this.bar(y, 0.86, 4.15, 0.78);
+      const g = by.corner({ at: Space.plus(this.at(5.16), [0, y, 0]), on: this.at(4.26),
+        ink: gold, bones: [Bone.right] });
+      by.sheet([a!, b!], [e!, f!]);
+      by.sheet([e!, g], [a!, c!]);
+      by.sheet([f!, g], [b!, d!]);
+      by.face(g, c!, d!);
+      by.face(e!, f!, g);
+    }
+    const end = this.ring([-5.4, 1.7], gold, 4);
+    by.tube(this.ring([-4.62, 0.97], leather, 3), this.ring([3.48, 0.97], leather, 3));
     by.shut(end, this.point(-3.8, -5.4, gold));
     by.shut(end, this.point(-7, -5.4, gold));
   }

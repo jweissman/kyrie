@@ -146,16 +146,19 @@ export class Tailor {
     for (const side of [0, 1] as const) {
       const { shoulder, elbow, front } = this.j.arms[side], upper = Bone.upper + side, joint = Bone.joint + side;
       const [cap, edge] = this.limb([shoulder, elbow], front, [
-        [0.095, 6 + off, 6.65 + off, 0, [joint], ink],
-        [0.36, 6.3 + off, 6.5 + off, 0, [joint, upper, 0.3], ink],
+        [0.046, 4.74 + off, 5.44 + off, 0, [Bone.chest, joint, 0.88], ink],
+        [0.342, 5.43 + off, 5.85 + off, 0, [joint, upper, 0.36], ink],
       ], [Tailor.inner(side), 0]) as [number[], number[]];
-      // Turn down over the outside of the arm, leaving room at the front and back for the swinging sleeve.
+      // Tuck the crest in beside the shoulder, then let the edge fall over it.
+      // The front corner leaves room for a sleeve brought across the body.
       const pole = side ? 3 : 0, sign = side ? 1 : -1, top = by.told(cap[pole]!), end = by.told(edge[pole]!);
-      top.at = Space.plus(top.at, [0, -sign * 1.29, 0.12]);
-      end.at = Space.plus(end.at, [0, -sign * 0.21, -0.12]);
+      top.at = Space.plus(top.at, [0, -sign * 1.43, -0.25]);
+      end.at = Space.plus(end.at, [0, -sign * 0.75, -1.46]);
+      for (const i of edge) { const v = by.told(i); v.dark = (v.dark ?? 1) * 0.75; }
       for (const i of [(pole + 5) % 6, (pole + 1) % 6]) {
-        const p = by.told(cap[i]!);
-        p.at = Space.plus(p.at, [0, 0, 0.45]);
+        const p = by.told(cap[i]!), q = by.told(edge[i]!);
+        p.at = Space.plus(p.at, [0, 0, 0.19]);
+        q.at = Space.plus(q.at, [q.at[0] > 0 ? 0.85 : 0, -sign * 0.14, -0.25]);
       }
       by.tube(sockets[side]!, cap, arms[side]);
       by.tube(cap, edge, arms[side]);
@@ -215,9 +218,10 @@ export class Tailor {
   // The usual rings of an arm in a cloth or in none: at the shoulder, the elbow, the fore-arm and the wrist.
   static sleeve(side: 0 | 1, { off, ink }: Cut, fitted = false): Pick<Sleeve, 'above' | 'below'> {
     const [upper, fore, palm, joint] = [Bone.upper + side, Bone.fore + side, Bone.hand + side, Bone.joint + side];
-    return { above: [[0.16, 6 + off, 6.6 + off, 0, [joint], ink],
+    return { above: [fitted || ink === Ink.skin ? [0.16, 6 + off, 6.6 + off, 0, [joint], ink]
+      : [0.13, 4.46 + off, 5.18 + off, 0, [Bone.chest, joint, 0.9], ink],
       fitted ? [0.59, 4.6 + off, 5.06 + off, 0.14, [joint, upper, 0.71], ink]
-        : [0.5, 5.45 + off, 5.85 + off, 0, [joint, upper, 0.4], ink],
+        : [0.5, 4.8 + off, 5.46 + off, 0, [joint, upper, 0.4], ink],
       [1, 3.96 + off, 4.22 + off, 0, [upper, fore, 0.5], ink]],
       below: [fitted ? [0.26, 4.22 + off, 4.57 + off, 0.05, [fore], ink]
         : [0.25, 4.55 + off, 4.67 + off, -0.18, [fore], ink],
@@ -273,16 +277,28 @@ export class Tailor {
       const n = this.fitted ? 2 : 1;
       by.within(Tailor.mid(of), () => { this.limbs(rings.splice(0, n + 1, rings[n]!)); });
     }
-    if (this.fitted && hems.length === 3) {
-      const panels = new Panels(by), cuts = panels.front(rings, false, true);
-      const edge = this.hem(last, trim, before), bottom = this.hem(last, trim);
-      by.tube(edge, bottom, [0, 1, 4, 5, 6, 7, 8, 9, 10, 11]);
-      panels.finish(edge, bottom, cuts.map(n => by.corner({ ...by.told(n), ink: trim })), false);
-      return;
-    }
+    if (this.fitted && hems.length === 3) { this.panels(rings, trim); return; }
     this.limbs(rings);
     if (before === undefined) { return; }
     by.tube(this.hem(last, trim, before), this.hem(last, trim));
+  }
+  private panels(rings: number[][], trim: number): void {
+    const { by } = this, panels = new Panels(by), cuts = panels.front(rings, false, true);
+    const edge = this.hem(2, trim, 1), bottom = this.hem(2, trim);
+    by.tube(edge, bottom, [0, 1, 4, 5, 6, 7, 8, 9, 10, 11]);
+    panels.finish(edge, bottom, cuts.map(n => by.corner({ ...by.told(n), ink: trim })), false);
+  }
+  // Only the last handbreadth of the shirt shows below a coat. Hang it from
+  // the very same twelve points, including their weights as the knee rises.
+  lining(long: boolean): void {
+    const top = this.hem(4, Ink.cloth);
+    for (const i of top) { const v = this.by.told(i); v.dark = (v.dark ?? 1) * 0.62; }
+    if (long) {
+      this.panels([top, this.hem(1, Ink.cloth), this.hem(2, Ink.cloth, 1)], Ink.trim);
+      return;
+    }
+    this.by.tube(top, this.hem(3, Ink.cloth, 4));
+    this.by.tube(this.hem(3, Ink.trim, 4), this.hem(3, Ink.trim));
   }
   // Twelve corners about a skirt, every other one drawn in by so much. Lower down it is squarer than an ellipse, having
   // two legs in it and not one.
@@ -302,7 +318,7 @@ export class Tailor {
     const low = (44 - high) / 19, on: V = [own.ahead, own.right, high];
     return this.folds(0.044 + 0.04 * Math.max(0, low), (right, before) => {
       const taper = this.fitted && k === 0 ? 0.92 : 1;
-      const lift = this.fitted ? 1.26 * (before - right * 0.46) + 0.73 * Math.abs(right) : 0;
+      const lift = this.fitted ? 1.5 * (before - right * 0.52) - 1.44 * Math.abs(right) : 0;
       const edge = this.fitted && k === 4 ? 1.052 : 1;
       const out: V = [before * own.deep * edge, right * own.wide * (k === 2 ? 1 : 0.94) * taper, lift];
       // Its foot lies as the floor does, and its upper part is as round as a body.

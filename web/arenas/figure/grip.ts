@@ -61,8 +61,8 @@ export class Grip {
   }
   private wrist(low: number[], high: number[]): void {
     const back = [low[0]!, low[1]!, high[1]!, high[0]!];
-    const end = [[-1.65, -1.42], [1.65, -1.42], [1.65, 3.12], [-1.65, 3.12]].map(([y, z]) =>
-      this.corner([-6.35, y!, z!], [-4.5, 0, 0], 0.87));
+    const end = [[-1.52, -1.12], [1.52, -1.12], [1.52, 2.58], [-1.52, 2.58]].map(([y, z]) =>
+      this.corner([-6.12, y!, z!], [-4.5, 0, 0], 0.87));
     this.by.tube(back, end);
     this.by.shut(end);
   }

@@ -15,7 +15,11 @@ export class ClothesMesh {
     by.skin(cut + 'tunic', () => { this.tunic(cut + 'tunic'); }, true);
     by.skin(cut + 'mail', () => { this.coat(Ink.mail, cut + 'mail'); }, true);
     by.skin(cut + 'jerkin', () => { this.coat(Ink.leather, cut + 'jerkin'); }, true);
-    if (to.fitted) { return; }
+    if (to.fitted) {
+      by.skin('lining', () => to.lining(false), true);
+      by.skin('gown', () => to.lining(true), true);
+      return;
+    }
     by.part('hose', () => { for (const side of BodyMesh.sides) { to.leg(side, 0.5, [Ink.hose, Ink.hose]); } });
     by.part('belt', () => { this.belt(0); });
     by.part('girdle', () => { this.belt(1.9); });
@@ -70,7 +74,8 @@ export class ClothesMesh {
     by.apart();
     const top = edge.map(n => by.corner({ ...by.told(n), ink: Ink.cloth, dark: 0.48 }));
     const upper = long ? [] : to.limb([shoulder, elbow], front, above.slice(1), inner);
-    to.limbs([top, ...upper, ...to.limb([elbow, hand], front, below, inner)]);
+    to.limbs([top, ...upper, ...to.limb([elbow, hand], front, [below[0]!,
+      [1.03, 4.58, 4.42, 0, [Bone.fore + side, Bone.hand + side, 0.6], Ink.cloth]], inner)]);
   }
   private belt(more: number): void {
     const { by, to: { j } } = this, { at, r, f } = Bare.spine(j, 2.05);
