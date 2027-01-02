@@ -64,7 +64,7 @@ export class HallRopes {
       const rope: Rope = { from: hand, to: on, wide, sag, flung: 0, own: [7, 20], frays: false };
       // The hand is no knot, which whoever is held would pull away from it.
       const web = { key: `rope/${n}`, at, far: 1, knots: [], ropes: [led ? rope : HallRopes.loose(at, n)], films: [],
-        caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since, whole: !led }],
+        caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since, tied: !led }],
         ...gone !== undefined && { gone, fire: at } };
       // It is flung far quicker than a web is hung: they are held by it for no longer than that takes.
       const all = still ? WebSpell.still(web, since) : WebSpell.at(web, since);
