@@ -1,13 +1,14 @@
 import { Runs, type Point, type Pointed } from 'kyr-cartographer';
-import type { Ground, Hall } from '../../../src/survival/hall-types';
+import type { Ground, Hall, Place } from '../../../src/survival/hall-types';
 import { ArenaGround } from '../arena-ground';
 import { ArenaThings } from '../arena-things';
 import type { Arena, Box } from '../arena-types';
 
 // A hall as the rules are told of it: its ground, where whoever plays begins, and its doors. And the same with all that
-// is seen of it. flies: where a bolt is stopped, in runs, if not where a body is: it goes over water.
+// is seen of it. flies: where a bolt is stopped, in runs, if not where a body is: it goes over water. brinks: the edges
+// that whoever is thrown over is gone by.
 type Measured = Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] };
-export type Floor = Hall & Measured & { flies?: readonly number[] };
+export type Floor = Hall & Measured & { flies?: readonly number[]; brinks?: Arena['brinks'] };
 // find: any other storey of the same place.
 export type Room = Floor & { arena: Arena; find?(kind: string): Arena | undefined };
 // What of a place may stand in the way besides its walls.
@@ -32,13 +33,41 @@ export class HallRoom {
   }
   // Any arena, as a hall to play in: whoever comes, comes by its gates and its stairs, and its water is gone round.
   static of(arena: Arena): Room { return { ...this.told(arena), arena }; }
-  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water'> & Measured & Stands): Floor {
+  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water' | 'brinks'> & Measured & Stands): Floor {
     const step = Runs.laid(arena.step, arena.wide * arena.tall * arena.fine ** 2);
     for (const { at } of arena.water ?? []) { this.stops(step, arena, at); }
-    const about = arena.storeyed ? this.about(arena) : [];
+    const about = [...arena.storeyed ? this.about(arena) : [], ...(arena.brinks ?? []).map(b => this.round(b.at))];
     for (const at of about) { this.stops(step, arena, at); }
-    return { ...this.measured(arena), step: Runs.of(step), ...(arena.water || about.length) && { flies: arena.step },
+    if (arena.storeyed) { this.shut(step, arena); }
+    const { brinks } = arena, flies = brinks ? this.past(arena, brinks) : (arena.water || about.length) && arena.step;
+    return { ...this.measured(arena), step: Runs.of(step), ...flies && { flies }, ...brinks && { brinks },
       start: arena.start.at, doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
+  }
+  // What nobody can come to from where they begin is as good as a wall: nothing stands there, and nobody comes by it.
+  private static shut(step: Uint8Array,
+    { wide, tall, fine, start: { at: [x, y] } }: Measured & Pick<Arena, 'start'>): void {
+    const across = wide * fine, come = new Uint8Array(step.length);
+    const left = [Math.floor(y * fine) * across + Math.floor(x * fine)];
+    for (let at = left.pop(); at !== undefined; at = left.pop()) {
+      if (come[at] || step[at]) { continue; }
+      come[at] = 1;
+      const i = at % across;
+      if (i) { left.push(at - 1); }
+      if (i + 1 < across) { left.push(at + 1); }
+      if (at >= across) { left.push(at - across); }
+      if (at + across < across * tall * fine) { left.push(at + across); }
+    }
+    for (const [at, had] of come.entries()) { if (!had) { step[at] = 1; } }
+  }
+  // Nothing is in the way of a bolt past an edge.
+  private static past({ wide, tall, fine, step }: Measured, brinks: NonNullable<Arena['brinks']>): readonly number[] {
+    const grid = Runs.laid(step, wide * tall * fine ** 2);
+    for (const { at: [x, y, w, h] } of brinks) {
+      for (let j = y * fine; j < (y + h) * fine; j++) {
+        grid.fill(0, (j * wide + x) * fine, (j * wide + x + w) * fine);
+      }
+    }
+    return Runs.of(grid);
   }
   // In a place that is walked, whoever stands there is gone round, and so is whatever is loose: none of it is moved by
   // a fight yet. Its stairs are shut, for a fight is had on one floor.
@@ -47,24 +76,30 @@ export class HallRoom {
     const met = stands.filter(s => people.some(p => p.stand === s.id)).map(s => this.ring(s.at, round));
     const steps = spawns.flatMap(({ steps: to }) => to ? [to.at] : []);
     return [...met, ...things.flatMap(t => ArenaThings.feet(t).map(at => this.ring(at, t.round))),
-      ...steps.map(([x, y, w, h]): Point[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]])];
+      ...steps.map(at => this.round(at))];
   }
+  private static round([x, y, w, h]: Box): Point[] { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
   private static ring([x, y]: Point, out: number): Point[] {
     return Array.from({ length: 8 }, (_, i): Point => [x + out * Math.cos(i * Math.PI / 4),
       y + out * Math.sin(i * Math.PI / 4)]);
   }
   // What the rules are told of one, and no more.
-  static floor({ start, doors, indoors, flies, ...room }: Room): Floor {
-    return { ...this.measured(room), start, doors, ...indoors && { indoors }, ...flies && { flies } };
+  static floor({ start, doors, indoors, flies, brinks, ...room }: Room): Floor {
+    return { ...this.measured(room), start, doors, ...indoors && { indoors }, ...flies && { flies },
+      ...brinks && { brinks } };
   }
   private static measured({ wide, tall, fine, step }: Measured): Measured {
     return { wide, tall, fine, step };
   }
   static ground(floor: Floor): ArenaGround & Ground {
-    const { wide, tall, flies } = floor, ground = new ArenaGround(floor), size = [wide, tall] as const;
+    const { wide, tall, flies, brinks } = floor, ground = new ArenaGround(floor), size = [wide, tall] as const;
     if (!flies) { return Object.assign(ground, { size }); }
     const dry = new ArenaGround({ ...floor, step: flies });
-    return Object.assign(ground, { size, clear: dry.clear.bind(dry) });
+    return Object.assign(ground, { size, clear: dry.clear.bind(dry),
+      ...brinks && { deep: this.deep.bind(this, brinks) } });
+  }
+  private static deep(brinks: NonNullable<Arena['brinks']>, [x, y]: Place): number | undefined {
+    return brinks.find(({ at: [l, t, w, h] }) => x >= l && y >= t && x < l + w && y < t + h)?.deep;
   }
   // All within a line stops whoever would step there.
   private static stops(step: Uint8Array, { wide, tall, fine }: Measured, line: readonly Point[]): void {

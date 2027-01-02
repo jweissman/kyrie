@@ -39,6 +39,8 @@ export class HallMaking {
   private static readonly first: readonly Shaders[] = [{ source: shine, corners: standing },
     ...[pictures, shine, picture, opened, light].map(source => ({ source })),
     ...HallMaking.boxed([figure, shade, mark])];
+  // The lights of whatever burns or flies, which every bolt has.
+  private static readonly lit: readonly Shaders[] = [{ source: effect, over: true }, { source: flame, over: true }];
   // What a place of solids is drawn by besides its own: whoever is there, and their marks. Anything else is made when
   // something first needs it, as the line about somebody, or a spell.
   private static readonly few: readonly Shaders[] = [{ source: shine, corners: standing },
@@ -49,7 +51,7 @@ export class HallMaking {
   private begun = false;
   constructor(private readonly card: GlCard, private readonly sheet: FigureSheet) {}
   static wants({ overhead, storeyed: town }: Arena, beyond: readonly Beyond[]): Wants {
-    const wet = beyond.length > 0, of = { flames: [{ source: effect }, { source: flame }],
+    const wet = beyond.length > 0, of = { flames: HallMaking.lit,
       water: PoolPainter.surfaces(beyond),
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
@@ -65,7 +67,7 @@ export class HallMaking {
     if (fought && !wants.fought) { [wants.fought, wants.ready] = [true, undefined]; }
     const more = waited || calm && !fought ? rest : [...rest, ...spells];
     // Where there is a fight, those that a run begins with are there before anything is seen.
-    const soon = fought ? [...HallMaking.boxed([outline, pictures]), ...PiecePainter.soon] : [];
+    const soon = fought ? [...HallMaking.lit, ...HallMaking.boxed([outline, pictures]), ...PiecePainter.soon] : [];
     if (idle()) { this.card.asked([...first, ...more]); } else { this.card.asked(soon); }
     await Promise.all([this.all([...first, ...soon], wait, () => true),
       this.begun ? undefined : this.crowd(wait)]);

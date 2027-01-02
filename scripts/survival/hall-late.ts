@@ -129,7 +129,13 @@ class HallLate {
   }
   private static stood({ start: [a, b], wide, tall }: Floor, ground: ArenaGround, [x, y]: Place,
     [px, py]: Place): [number, number] {
-    return ground.stood([Math.max(2, Math.min(wide - 2, px - x + a)), Math.max(2, Math.min(tall - 2, py - y + b))]);
+    const at = [Math.max(2, Math.min(wide - 2, px - x + a)), Math.max(2, Math.min(tall - 2, py - y + b))] as const;
+    // Over a wall or past an edge there, they are as near to it as there is a floor, on the way to the start.
+    for (let part = 0; part < 1; part += 0.04) {
+      const to = ground.stood([at[0] + (a - at[0]) * part, at[1] + (b - at[1]) * part]);
+      if (!ground.stopped(to)) { return to; }
+    }
+    return [a, b];
   }
   // What was built, with the page's own part of this after it; and the pictures as they are.
   private static async answers({ site, pictures, script }: Record<'site' | 'pictures' | 'script', string>,

@@ -27,6 +27,16 @@ test('whoever stands in a place, what is loose there and its stairs are gone rou
 test('in the hall, whose things its rules know nothing of, all is as it was', () => {
   for (const at of [[10.3, 4], [14.2, 4], [5.5, 9]] as const) { expect(stood(place, at)).toBe(0); }
 });
+test('past an edge nobody stands or is waited for, a bolt goes on, and it is known how deep it is there', () => {
+  const room = HallRoom.told({ ...place, storeyed: {}, brinks: [{ at: [0, 9, 20, 2], deep: 2 }] } as unknown as Told);
+  const ground = HallRoom.ground(room);
+  // And what lies beyond it is come to by nobody.
+  for (const at of [[3, 9.6], [3, 11.5]] as const) { expect(ground.stopped(at)).toBe(true); }
+  expect(ground.stopped([3, 7])).toBe(false);
+  expect(ground.clear([8, 8], [8, 10.5])).toBe(true);
+  const deep = ([[8, 8], [8, 9.5], [8, 11.5]] as const).map(at => ground.deep?.(at));
+  expect(deep).toEqual([undefined, 2, undefined]);
+});
 const told = { from: [2, 1], about: [5, 5], up: 3 } as const;
 const light = (key: string, bright: number, at: Point = [7, 6]): Effect =>
   ({ key, at, substance: 'fire', shape: 'none', size: 1, reach: 4, bright });

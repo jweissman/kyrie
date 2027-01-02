@@ -30,7 +30,9 @@ export class HallJars {
     }
     for (const [n, at] of places.entries()) { this.standing.set(n + 1, at); }
   }
-  private fits(at: Place): boolean { return HallSpace.far(this.ground.stood(at, HallJars.round), at) < 0.02; }
+  private fits(at: Place): boolean {
+    return !this.ground.stopped?.(at) && HallSpace.far(this.ground.stood(at, HallJars.round), at) < 0.02;
+  }
   // From a place on along one side, until a wall is there: behind whoever looks on none is looked for, as it would
   // hide what stands by it.
   private beside(at: Place, [x, y]: Place): Place | undefined {

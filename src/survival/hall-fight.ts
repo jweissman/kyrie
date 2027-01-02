@@ -21,7 +21,7 @@ import { HallShots } from './hall-shots';
 import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing, Target } from './hall-standing';
-import { HallThrown } from './hall-thrown';
+import { HallThrown, type Sunk } from './hall-thrown';
 import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Signed, Slot, SpellId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
@@ -85,7 +85,8 @@ export class HallFight {
     this.leaps = new HallLeaps(nerves);
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
-      strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
+      strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this),
+      sinks: this.sinks.bind(this) });
     const around = { ground, player, way: this.way.bind(this), back: this.back.bind(this),
       foes: this.all.bind(this), say: this.say.bind(this), falls: this.falls.bind(this),
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
@@ -177,6 +178,14 @@ export class HallFight {
     if (!HallRules.up(on.fighter) || !HallRules.up(this.player.fighter)) { return; }
     this.rules.does(this.player.fighter, HallThrown.harm(rest), on.fighter.id, `${this.tick}:${by}`);
     this.told({ with: 'thrown', way, ...by !== on.fighter.id && { back: rest } });
+  }
+  // Over an edge nobody comes back from: whatever they leave lies where they went over it.
+  private sinks(body: Body, { from, ...how }: Sunk): void {
+    this.say({ kind: 'sinks', who: body.fighter.id, ...how });
+    body.at = from;
+    if (!HallRules.up(body.fighter)) { return; }
+    body.fighter.hp = 0;
+    this.told();
   }
   private walked(at: Place): void {
     const { player, player: { at: was } } = this, far = HallSpace.far(was, at);
@@ -359,12 +368,13 @@ export class HallFight {
     for (const event of events) { this.say({ kind: 'rules', event }); }
     const harms = HallHarms.of(events, id => this.rules.fighters.find(f => f.id === id), how), here = this.foes;
     for (const harm of harms) { this.say(harm); }
-    for (const { fighter, at } of [player, ...this.foes].filter(b => !HallRules.up(b.fighter))) {
+    for (const body of [player, ...this.foes].filter(b => !HallRules.up(b.fighter))) {
+      const { fighter } = body;
       if (fighter !== player.fighter) {
         this.foes = this.foes.filter(b => b.fighter !== fighter);
         this.rules.leaves(fighter);
       }
-      this.say({ kind: 'falls', who: fighter.id, at });
+      this.say({ kind: 'falls', who: fighter.id, at: this.thrown.lies(body) });
     }
     for (const foe of here) { if (!HallRules.up(foe.fighter)) { this.arms?.fallen(foe, this.tick); } }
     // And whoever was struck hard goes with the blow.

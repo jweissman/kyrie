@@ -7,6 +7,7 @@ import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
 import { HallLevel } from './hall-level';
 import { HallLights } from './hall-lights';
+import { HallOpens } from './hall-opens';
 import { HallPlay } from './hall-play';
 import type { Room } from './hall-room';
 import { HallReels } from './hall-reels';
@@ -56,11 +57,13 @@ export class HallPage implements OnStage {
   constructor(private readonly stage: HallStage, private readonly given: Given) {
     const { box } = stage, { rules, room, leaves, near = 0 } = given;
     this.nearer = near;
-    this.begun = !given.leads;
+    this.begun = false;
     this.rules = rules;
     if (given.floor) { this.floors.set(given.floor.by, given.floor.floor); }
     [this.still, this.lens, this.page] = [stage.still, stage.lens, stage.page];
     [this.painters, this.frames, this.spared] = [stage.painters, stage.frames, stage.spared];
+    // Come to by a way it has that way's own dark, and none besides (DR-744).
+    this.opening = given.leads ? undefined : new HallOpens(box);
     this.box = box;
     this.play = new HallPlay(rules, room, undefined, this.still);
     this.scene = new HallScene(this.play, this.lens);
@@ -135,16 +138,21 @@ export class HallPage implements OnStage {
   private readonly since = performance.now();
   private seen = false;
   isOpen(): boolean {
-    if (this.seen || this.lights.isDark(performance.now() - this.since)) { return this.seen; }
-    this.words.box.hidden = false;
-    // Come to by a way it has that way's own dark, and none besides (DR-744).
-    if (!this.still && !this.given.leads) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
+    const { arena: { storeyed } } = this.play.room;
+    if (this.seen || this.lights.isDark(performance.now() - this.since, !!storeyed?.solids)) { return this.seen; }
+    this.words.box.hidden = !!this.opening;
     return this.seen = true;
   }
   // Nothing goes on in the dark of a stair, where nobody sees what comes for them: whoever brought them there says when
   // it is light. On a slow card the run had gone three seconds by then, and they had been bitten.
   begun: boolean;
+  private readonly opening: HallOpens | undefined;
   draws(ms: number, now: number): void {
+    if (!this.begun && this.opening) {
+      const { painters: { now: by }, opening, scene, page: { points } } = this;
+      if (opening.fresh) { scene.ahead(by, points); }
+      if (opening.on(ms, by.through?.() ?? true, this.still)) { [this.begun, this.words.box.hidden] = [true, false]; }
+    }
     if (this.begun) { this.play.on(ms, this.hands.read(now)); }
     if (this.reels.on) { this.films(ms, now); } else { this.hall(ms, now); }
     this.says();

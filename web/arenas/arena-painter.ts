@@ -132,6 +132,8 @@ export interface ArenaPainter {
   takes?(key: string, picture: Picture): void;
   // And one that may be great, a part of it at a time, so long between them as is waited.
   comes?(key: string, picture: Picture, wait: () => Promise<unknown>): Promise<void>;
+  // Whether the card has come to the end of what it was given when this was last asked: it may be frames behind.
+  through?(): boolean;
   // How many of its effects it can do without.
   readonly spares?: number;
   // Whether it is to take note of what each part costs; and what each has, of late.

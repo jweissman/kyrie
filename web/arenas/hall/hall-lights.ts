@@ -17,7 +17,10 @@ export class HallLights {
   // that whoever plays is in it from the first that is seen of it, and no foe before them (OR-14311). Where the lights
   // take longer than it may be dark, or there are none to be had, it is drawn without them.
   private static readonly dark = 4000;
-  isDark(since: number): boolean { return this.coming && this.wanted && since < HallLights.dark; }
+  // alone: nothing is to be had without them but the plan of a place, and no fight is begun on that.
+  isDark(since: number, alone = false): boolean {
+    return this.coming && this.wanted && since < (alone ? HallLights.told.never : HallLights.dark);
+  }
   // Put the other way, as X asks; while they come, they are called off, or called again.
   async turned(): Promise<void> {
     this.wanted = this.coming ? !this.wanted : !this.lit.on();

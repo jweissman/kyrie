@@ -9,7 +9,7 @@ import { WardPlain } from '../../effects/spells/ward-plain';
 import { WardThrown } from '../../effects/spells/ward-thrown';
 import { ArenaFigure, type Look } from '../arena-figure';
 import type { ArenaLens } from '../arena-lens';
-import type { Frame, Ring, Stood, Thing } from '../arena-painter';
+import type { ArenaPainter, Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import { Callings } from '../figure/callings';
 import { HallBehind } from './hall-behind';
@@ -27,6 +27,7 @@ import { HallHurts } from './hall-hurts';
 import { HallMarks } from './hall-marks';
 import { HallPale } from './hall-pale';
 import { HallPictures } from './hall-pictures';
+import { HallPiecesDrawn } from './hall-pieces-drawn';
 import type { HallPlay } from './hall-play';
 import { HallSparks } from './hall-sparks';
 import { HallStones } from './hall-stones';
@@ -81,6 +82,12 @@ export class HallScene {
     mades.set(unit, made);
     if (mades.size > HallScene.sizes) { mades.delete(mades.keys().next().value!); }
     return this.made = made;
+  }
+  // What the first foes and the first bolts are drawn from, handed over before there are any.
+  ahead(by: ArenaPainter, points: number): void {
+    const { unit, rats } = this.pictures(points), { at } = this.play.walk;
+    for (const { key, picture } of [{ key: `hall/rats/${unit}`, picture: rats }, this.glows.gold(at, 1, 0),
+      HallPiecesDrawn.piece(at, { up: 0, of: 'stone', shape: 0, size: 1 })]) { by.takes?.(key, picture); }
   }
   private put(at: Point, points: number): [number, number] {
     const [x, y] = this.lens.view(at);

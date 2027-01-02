@@ -8,11 +8,15 @@ import type { Body, Ground, Happening, Harms, Place } from './hall-types';
 
 // What the thrown ask of the fight: its ground; the foes there are; to be told; and to have the rules settle how hard
 // one is struck by another, who has come so far with so much of its way left. touched: two have come together; passes:
-// one is so near to a place, on its way.
+// one is so near to a place, on its way; sinks: one has gone over an edge, and is gone.
 interface Fight { ground: Ground; foes(): readonly Body[]; say(what: Happening): void;
   touched(by: Body, on: Body): void;
   passes(at: Place, round: number, way: Place): void;
+  sinks(body: Body, how: Sunk): void;
   strikes(on: Body, by: string, how: { way: Place; rest: number }): void }
+// How one goes down over an edge: from where, which way, how many squares in a second yet, and how far down; and the
+// last place that it was at with a floor under it.
+export interface Sunk { at: Place; way: Place; pace: number; deep: number; from: Place }
 // How far one is thrown; how much of it is the blow's own; and whether it was by somebody thrown. far: how far one goes
 // at the most, if further than a blow throws anybody; many: how many they strike on their way, who were thrown by hand.
 // low: along the floor, as one goes who slips.
@@ -20,10 +24,10 @@ export interface Thrust { squares: number; back?: number; spent?: boolean; far?:
   low?: true }
 // One on its way: how far it goes in a tick; for how many more it is off the floor; whether it is dead; whom it has
 // met; how many more it strikes: none, once it has struck one, or if it was itself struck by somebody thrown; what it
-// keeps of its way for each; and, once it lies, at which tick it is up again.
+// keeps of its way for each; once it lies, at which tick it is up again; and, past an edge, where it went over.
 interface Flight { body: Body; by: Place; air: number; dead: boolean; met: Set<string>; strikes: number;
   keeps: number;
-  until?: number }
+  until?: number; from?: Place }
 
 // Whoever is struck hard goes with the blow (DR-729, OR-14347): off the floor and along it, until they come to rest, or
 // to a wall; the first they meet is struck by them and goes on in their place, less far, and strikes nobody: a blow's
@@ -49,6 +53,8 @@ export class HallThrown {
   private all: Flight[] = [];
   constructor(private readonly fight: Fight) {}
   has(body: Body): boolean { return this.all.some(f => f.body === body); }
+  // Where whatever one leaves lies: where they are, or where they went over an edge.
+  lies(body: Body): Place { return this.all.find(f => f.body === body)?.from ?? body.at; }
   get dead(): readonly Body[] { return this.all.filter(f => f.dead).map(f => f.body); }
   // The harm one does who comes to a wall, or to somebody, with so many squares of its way left: the books' die for
   // each ten feet of a fall.
@@ -101,6 +107,7 @@ export class HallThrown {
       this.meets(flight);
     }
     flight.air--;
+    if (this.sinks(flight)) { return; }
     if (flight.air < 0) { flight.by = [flight.by[0] * slides.keeps, flight.by[1] * slides.keeps]; }
     if (flight.air === 0) {
       flight.by = [flight.by[0] * slides.first, flight.by[1] * slides.first];
@@ -109,6 +116,21 @@ export class HallThrown {
     if (flight.air > 0 || Math.hypot(...flight.by) > slides.least) { return; }
     this.fight.say({ kind: 'drops', who: body.fighter.id, at: body.at });
     if (flight.dead) { this.ends(flight); } else { flight.until = tick + HallThrown.lies * HallClock.ticks; }
+  }
+  // Past an edge nothing bears them, and they go down there once they are no longer in the air.
+  private sinks(flight: Flight): boolean {
+    const { body, body: { at }, by, air, from = at } = flight;
+    const deep = air > 0 ? undefined : this.fight.ground.deep?.(at);
+    if (deep === undefined) { return false; }
+    this.ends(flight);
+    this.fight.sinks(body, { at, way: HallThrown.way(by), pace: Math.hypot(...by) * HallClock.ticks, deep, from });
+    return true;
+  }
+  // Whether it is over an edge, or comes to one: whatever stops a body there is that it has no floor.
+  private over({ body: { round } }: Flight, to: Place, stood: Place): boolean {
+    const { ground } = this.fight, [x, y] = to, off = HallSpace.far(stood, to) || 1, on = round + 0.1;
+    return ground.deep?.(to) !== undefined
+      || ground.deep?.([x + (x - stood[0]) / off * on, y + (y - stood[1]) / off * on]) !== undefined;
   }
   // Whoever was thrown by hand is hurt by the floor.
   private comesDown(flight: Flight): void {
@@ -129,7 +151,9 @@ export class HallThrown {
   private stops(flight: Flight, [x, y]: Place): boolean {
     const { body } = flight, { ground } = this.fight, to: Place = [body.at[0] + x, body.at[1] + y];
     const stood = ground.stood(to, body.round);
-    if (ground.clear(body.at, to) && HallSpace.far(stood, to) < 0.05) {
+    const over = this.over(flight, to, stood);
+    if (ground.clear(body.at, to) && (over || HallSpace.far(stood, to) < 0.05)) {
+      if (over) { flight.from ??= body.at; }
       body.at = to;
       this.fight.passes(to, body.round, HallThrown.way(flight.by));
       return false;

@@ -25,6 +25,9 @@ export interface Stand { id: string; at: Point; facing: Side }
 // Still water that is gone into: its line on the floor; so much of that as is not hidden by its rim, which is where it
 // is drawn; how high its rim is; and how deep it is under the floor, where it lies level with that.
 export interface Pool { name: string; at: readonly Point[]; seen: readonly Point[]; rim: number; deep: number }
+// An edge with nothing beneath it but what lies so deep, as the water off a quay: the squares past it, and how far down
+// that is. Nobody walks there, and whoever is thrown over it is gone (DR-772).
+export interface Brink { at: Box; deep: number }
 // Where birds come down: its middle, how far about that they are, and how many sleep there at first.
 export interface Roost { at: Point; reach: number; many: number }
 // A stair from one storey to the next: the squares it stands on, the same on both; which side it goes up to (0 is the
@@ -48,6 +51,7 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   crystals?: readonly Crystal[];
   phases?: readonly Phase[];
   water?: readonly Pool[];
+  brinks?: readonly Brink[];
   roosts?: readonly Roost[];
   storeyed?: Storeyed;
   // Where somebody may be given a place to stand, by name.
