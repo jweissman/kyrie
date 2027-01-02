@@ -2785,6 +2785,35 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14437 @P1 @requirement
+  Scenario: A run is fought on the quay, on the terraces and on the green, as it is in the hall
+    Wanted: "make sure we're building one engine, that combat is possible anywhere ... design another few arenas" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: the same run on the record of any place; each place says from where foes come and what its ground does. Acceptance: each of the three is
+      begun from that place and from the sword; on the quay somebody is thrown into the water in most runs; the careful hand comes as far in
+      each as in the hall within two levels; no frame over 25 ms at the sixteenth level at 1622x1138
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14438 @P1 @requirement
+  Scenario: Six more foes each ask another thing of whoever plays
+    Wanted: "we really need to increase the variety and interest of enemies" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: the captain with the spear first, from the branches it is on; then a charge in a line, a flight over what is laid, one who raises the fallen,
+      one who hides and seizes, and one whom others keep alive. Acceptance: in stills at the size of play each is told from the others;
+      in ten runs, each fells one who plays as if it were a rat, and not one who answers it; no wave is of one kind alone after the third
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14439 @P1 @requirement
+  Scenario: Every spell of the wizard's that is for a fight can be had in the hall, and does something
+    Wanted: "make sure basically all wizard combat spells do something here" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: by family and place from one table, with the great ones by hand. Acceptance: a list of them all, each with its place, its words and what it
+      did in ten seeded runs; none does nothing; one that holds, sleeps or frightens is worth as much as one that burns
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
