@@ -657,6 +657,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **One blow never fells whoever plays from full health** (OR-14444): it leaves one point, and the next one fells.
 - **The view of a fight stops at the edge of a small place** (OR-14437), so that the quay's wall goes on to both sides of the page, and nobody dead is drawn standing.
 - **A build grows before it changes** (OR-14445): once every place is taken, two of the three that a level offers are charms on what there is, and a new spell goes where least has been built.
+- **The rope and the flask are seen at work on the page of one's things** (OR-14442, OR-14435), in the place that each stands in, and a kept run keeps the oil that was left.
+- **The quay is as hard as the hall** (OR-14437), within a level: more who throw and shoot come there, and by the furthest door.
 
 ## Next to land
 
