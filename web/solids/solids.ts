@@ -2,6 +2,7 @@ import { SolidChance } from './solid-chance';
 import { type Body, type Finish, type Hung, type Line, type Piece, type Steps, stuffs, type Tube, type Turned, type U,
   type V } from './solid-types';
 import { BallBody } from './ball-body';
+import { MovedBody } from './moved-body';
 import { SquaredBody } from './solid-body';
 import { SolidTube } from './solid-tube';
 import { Ways } from './solid-ways';
@@ -153,6 +154,17 @@ export class Solids {
       }
     }
     this.nets.push({ cast: !!about, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
+  }
+  // All that was laid elsewhere, as a part of this, so far to the east and the south of where it lay.
+  take(from: Solids, [x, y]: U): void {
+    const first = this.corners.length / Solids.wide;
+    for (const [i, n] of from.corners.entries()) {
+      const nth = i % Solids.wide;
+      this.corners.push(nth === 0 ? n + x : nth === 1 ? n + y : n);
+    }
+    for (const { net, cast } of from.nets) { this.nets.push({ cast, net: { ...net, ids: net.ids.map(n => n + first) } }); }
+    for (const body of from.bodies) { this.bodies.push(new MovedBody(body, [x, y])); }
+    for (const { at: [l, t, w, h], ...stair } of from.stairs) { this.stairs.push({ ...stair, at: [l + x, t + y, w, h] }); }
   }
   // What is long and round. It is known by balls along it, for the light about it.
   tube(tube: Tube): void {
