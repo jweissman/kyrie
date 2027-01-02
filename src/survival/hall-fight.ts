@@ -22,7 +22,7 @@ import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing, Target } from './hall-standing';
 import { HallThrown } from './hall-thrown';
-import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Slot, SpellId } from './hall-types';
+import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Skins, Slot, SpellId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
 // by themselves at whoever is nearest (HallShots), and foes who come on (HallCrowd) and strike. It goes by ticks of one
@@ -70,7 +70,9 @@ export class HallFight {
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
     this.shots = new HallShots({ player, able: this.able.bind(this), casters: this.casters.bind(this),
       lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
-      breaks: this.breaks.bind(this) }, ground, slots, signature);
+      breaks: this.breaks.bind(this), skins: this.skins.bind(this), nova: { lights: this.lights.bind(this),
+        chills: this.chills.bind(this), throws: this.throws.bind(this), draws: this.slips.bind(this) } }, ground, slots,
+    signature);
     const nerves = { ground, player, say: this.say.bind(this), whom: this.whom.bind(this),
       those: this.those.bind(this), strikes: this.meets.bind(this),
       casts: this.cast.bind(this), stops: this.stops.bind(this), hangs: this.hangs.bind(this),
@@ -103,6 +105,7 @@ export class HallFight {
   private static none(this: void): readonly Place[] { return []; }
   private at(): number { return this.level; }
   private seen(): Place { return this.shots.sees; }
+  private skins(): Skins { return this.slots.skins; }
   private able(): boolean { return HallRules.able(this.player.fighter); }
   private all(): readonly Body[] { return this.foes; }
   private casters(): readonly Place[] { return [this.player.at, ...this.slots.doubles.map(d => d.at)]; }

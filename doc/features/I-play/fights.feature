@@ -2608,19 +2608,12 @@ Feature: Fights that cost
       shot, bursts whichever of them it meets, and not the one alone that it was meant for. Wolves are deceived too
 
   @OR-14388 @P1
-  Scenario: Every missile that follows the nova has somebody to go to
-    Spec: test/hall-fight.test.ts
-    In: a fight in a hall with no page
-    Test: its missiles go up together, as many as there are foes in reach and no more, and each comes down on one
-    Spec: test/hall-signature.test.ts
-    Test: of its missiles nine in ten strike somebody at the least, early in a run and late
+  Scenario: Whatever goes out as the nova is let go comes to somebody
+    Spec: test/hall-nova.test.ts
+    Test: one sphere goes out through everybody, harms and throws each as it comes to them, and no missile follows
     Sources: OR-14388 (the owner, 1 January; DR-743): "they don't seem to hit anyone or do anything"
-    Calls: each can be taken back. The ring does one missile's harm, and throws, as it passes each. Then a missile for each foe within
-      eleven squares goes up, six and one more for each level at the most; they hang a sixth of a second, each turned toward whoever it is
-      for, and come down inside a fifth of a second. Whoever will have the most left has a second one. A missile whose foe is down by then
-      turns to the nearest. With nobody in reach there are none
-    Status: closed (1 Jan, nova-0101): src/survival/hall-nova and web/arenas/hall/hall-volley. In eight seeded runs to the twenty-first level
-      94 to 100 in a hundred struck, where 5 to 12 of 36 had; and as many fell in two seconds as before, 44 at each letting go
+    Status: closed (1 Jan, nova-0101; again by sphere-nova-0101): its missiles were first given each somebody to go to, and then, as the nova
+      is one thing (OR-14414, DR-750), taken away
     When: M22-beta, Game
 
   @OR-14389 @P1 @requirement
@@ -2709,12 +2702,28 @@ Feature: Fights that cost
     Then each has a hot heart, tongues that part from it, smoke and a light that moves on what is near
     And all are the one fire, and cost no more than they did
 
-  @OR-14414 @P1 @requirement
+  @OR-14414 @P1
   Scenario: The nova is one sphere that grows out of the caster, and what is stacked on it is seen in its skin
-    Given a mage whose ring is full, and two things stacked on it
-    When it is let go
-    Then one sphere goes out through everybody, harms and throws them as it passes, and no missile follows
-    And each thing that is stacked is seen in the sphere, and does its work on whom it passes
+    Spec: test/hall-nova.test.ts
+    Test: one sphere goes out through everybody, harms and throws each as it comes to them, and no missile follows
+    Spec: test/hall-nova.test.ts
+    Test: two things stacked on it are both in the one sphere, and both do their work on whom it passes
+    Spec: test/hall-nova.test.ts
+    Test: fire in its skin lights them, cold slows and then freezes them, and lightning leaps on from its edge
+    Spec: test/hall-nova.test.ts
+    Test: by the charm in its slot a second follows, they are drawn in before it, or it stands and lets nobody in
+    Spec: test/hall-nova.test.ts
+    Test: a wall lets it through to nobody, and a level makes it larger and heavier
+    Spec: test/hall-nova.test.ts
+    Test: its card says it in a sentence, and then what is stacked on it
+    Sources: OR-14414 (the owner, 1 January; DR-750): "Nova really needs to be _one thing_ (radical expanding sphere of energy "spheres" or
+      similar) with different effects you can stack on it"
+    Calls: each can be taken back. Its skin is of the schools of the spells that stand in the slots, two at the most: whoever has Fireball and
+      Ice Storm has a nova of fire and cold. At the fifth level the choice is of how it goes, where its slot has no charm. An echo there no
+      longer has every other spell go off again
+    Status: closed (1 Jan, sphere-nova-0101): src/survival/hall-nova and hall-skins, web/effects/spells/nova and web/arenas/hall/hall-novas. Of
+      thirty about a mage of the sixteenth level it fells 26 where the ring and its missiles felled 29
+    When: M22-beta, Game
 
   @OR-14419 @P2
   Scenario: Grease is a thin slick on the stones, and who slips in it is seen to slide
@@ -2798,7 +2807,7 @@ Feature: Fights that cost
     Test: let go, it empties, fells what is about, and is not filled by that
     Spec: test/hall-fight.test.ts
     In: a fight in a hall with no page
-    Test: the ring of the signature comes to each in their turn, the nearest first, and throws them back
+    Test: the sphere of the signature comes to each in their turn, the nearest first, and throws them back
     Spec: test/hall-hand.test.ts
     In: the hand in the plain hall
     Test: asks for the signature once its ring is full, and not before
@@ -2891,7 +2900,7 @@ Feature: Fights that cost
     Sources: OR-14332 (the lead, 1 January): rats "hard to see in the dark until hit"; gold, a level, being hurt and the ring let go "felt as
       well as seen; the ring most"
     Spec: test/small/hall-feel.test.ts
-    Test: the ring let go pushes the view back from where it went, holds the foes three frames, and goes out over the floor
+    Test: the signature let go pushes the view back from where it went, and holds the foes three frames
     Spec: test/small/hall-feel.test.ts
     Test: a blow pushes the view the way that it went, the further the harder it was, and a wound does not
     Status: closed (1 Jan, hall-runs-0101): web/arenas/hall/hall-feel and hall-pale

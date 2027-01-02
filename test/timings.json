@@ -3316,6 +3316,7 @@
     "test/small/zx-floor.test.ts": 1224,
     "test/arena-treads.test.ts": 300,
     "test/stairs-closed.test.ts": 5200,
+    "test/hall-nova.test.ts": 950,
     "test/hall-sphere.test.ts": 1650
   }
 }

@@ -1,11 +1,9 @@
 import { expect, test } from 'bun:test';
-import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
-import { HallFight } from '../src/survival/hall-fight';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSignature } from '../src/survival/hall-signature';
 import { HallSpace } from '../src/survival/hall-space';
-import type { Body, Place, Receipt } from '../src/survival/hall-types';
+import type { Receipt } from '../src/survival/hall-types';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
@@ -55,27 +53,4 @@ test('let go, it empties, fells what is about, and is not filled by that', () =>
   expect(run.standing.ready).toBeLessThan(0.1);
   for (let i = 0; i < 10; i++) { run.on(HallRoom.start); }
   expect(run.fell).toBeGreaterThan(before);
-});
-// The owner saw thirty-six go out of which three to nine met anybody (DR-743).
-test('of its missiles nine in ten strike somebody at the least, early in a run and late', () => {
-  const kinds = ['rat', 'goblin', 'wolf', 'rat', 'zombie', 'rat', 'gnoll', 'rat', 'goblin', 'rat', 'ogre'] as const;
-  let [up, struck] = [0, 0];
-  for (const [level, many] of [[5, 9], [5, 20], [16, 24], [16, 44]] as const) {
-    const foes = Array.from({ length: many }, (_, n): Body => {
-      const far = 1.8 + n * 0.618 % 1 * 7, at: Place = [far * Math.cos(n * 2.4), far * Math.sin(n * 2.4)];
-      return HallCast.comes(kinds[n % kinds.length]!, n, at);
-    });
-    const signature = { ...HallCast.spells().signature, times: HallCast.missiles(level),
-      many: HallSignature.many(level) };
-    const fight = new HallFight(`${level}/${many}`, { stood: at => at, clear: () => true }, { ...HallCast.you([0, 0]),
-      wards: 1e6 }, { foes, slots: [], signature });
-    for (let i = 0; i < 40; i++) {
-      for (const r of fight.on([0, 0], i ? {} : { signs: [1, 0] })) {
-        if (r.kind === 'soars') { up += r.bolts.length; }
-        if (r.kind === 'lands') { struck++; }
-      }
-    }
-  }
-  expect(up).toBe(9 + 11 + 22 + 22);
-  expect(struck / up).toBeGreaterThanOrEqual(0.9);
 });

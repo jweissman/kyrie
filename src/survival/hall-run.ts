@@ -230,7 +230,7 @@ export class HallRun {
     const { fighter } = this.fight.player;
     fighter.hp = Math.ceil(fighter.hp + (fighter.maxHp - fighter.hp) * HallRun.mends(this.fight.tick));
     this.signature.rises(this.level);
-    Object.assign(this.storm, { times: HallCast.missiles(this.level), many: HallSignature.many(this.level) });
+    Object.assign(this.storm, HallSignature.grown(this.level, HallCast.missiles(this.level)));
     this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
     this.fight.flings(...HallRun.clears);
@@ -257,13 +257,14 @@ export class HallRun {
     }
   }
   private takes(which = -1): void {
-    const { spells, charm, slots, masteries } = this.offers!, spell = spells[which], to = slots?.[which];
+    const { spells, slots, masteries, ...all } = this.offers!, spell = spells[which], to = slots?.[which];
+    const charm = to?.charm ?? all.charm;
     const mastery = masteries?.[which];
     if (mastery) { this.masters(mastery); return; }
     if (!spell && !(charm && to)) { return; }
     if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!); }
     this.dressed();
     this.offers = undefined;
-    this.say(charm && to ? { kind: 'charmed', charm, ...to } : { kind: 'learns', spell: spell! });
+    this.say(charm && to ? { kind: 'charmed', ...to, charm } : { kind: 'learns', spell: spell! });
   }
 }

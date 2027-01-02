@@ -4,7 +4,6 @@ import { HallClock } from './hall-clock';
 export abstract class HallRested {
   pace = 1;
   protected ready = 0;
-  again(tick: number): void { this.ready = tick; }
   protected rests(tick: number, seconds: number): void {
     this.ready = tick + Math.round(seconds * this.pace * HallClock.ticks);
   }
