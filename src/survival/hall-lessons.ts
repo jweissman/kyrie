@@ -102,7 +102,7 @@ export class HallLessons {
   };
   // The masteries that the hall has a way for, each of which takes away a limit.
   static readonly masteries: Readonly<Partial<Record<MasteryName, { name: string; says: string }>>> = {
-    second: { name: 'Two in One Slot', says: 'Your area slot holds a second spell.' },
+    second: { name: 'Two at a Time', says: 'Every few seconds, a second spell goes off too.' },
     third: { name: 'One Charm More', says: 'Each spell has room for one charm more.' },
     twice: { name: 'Held Twice', says: 'Your signature can be held twice.' },
   };
