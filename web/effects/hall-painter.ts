@@ -76,9 +76,8 @@ export class HallPainter implements ArenaPainter {
     await wait();
     const { wants } = this.of(arena);
     this.storeys.ahead(arena);
-    await this.solids.ahead(arena, wait);
     if (wants.rest.length > 1) { void this.netted(); }
-    await this.making.ahead(wants, wait, idle);
+    await Promise.all([this.solids.ahead({ arena, canvas }, wait), this.making.ahead(wants, wait, idle)]);
   }
   private async netted(): Promise<void> {
     if (this.asked || location.protocol === 'file:') { return; }
@@ -88,6 +87,7 @@ export class HallPainter implements ArenaPainter {
       if (file.ok) { this.net = this.card.tile(await createImageBitmap(await file.blob())); }
     } catch (e) { console.error('There is no net of light', e); }
   }
+  rounds(arena: Arena, kind: string): boolean { return this.solids.has(arena, kind); }
   timed(on: boolean): void { this.card.clock.turned(on); }
   // How many effects were done without in the last frame.
   private spared = 0;
@@ -138,7 +138,7 @@ export class HallPainter implements ArenaPainter {
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
-    this.standing.draw(solid ? { ...frame, holes: [], things: frame.things.filter(t => !('kind' in t && t.kind && this.solids.has(frame.arena, t.kind))) } : frame, hall, { floor, things, press, pools, effects, has,
+    this.standing.draw(solid ? { ...frame, holes: [] } : frame, hall, { floor, things, press, pools, effects, has,
       mist: low?.picture, flames: has.flames ? EffectPlan.cells(frame.storeys
         ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');

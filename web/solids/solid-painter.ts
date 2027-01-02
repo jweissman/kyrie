@@ -13,6 +13,7 @@ import { SolidScene } from './solid-scene';
 import { heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
 import type { Block, Four, SolidPlace, V } from './solid-types';
+import { SolidWarm } from './solid-warm';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
@@ -54,29 +55,48 @@ export class SolidPainter {
   cast = 0;
   constructor(private readonly card: GlCard) {}
   // Its programs, its faces and its light, before they are wanted.
-  async ahead(arena: Arena, wait: () => Promise<unknown>): Promise<void> {
+  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
     const { storeyed } = arena, told = storeyed?.solids, name = told?.of;
     if (!told || !name) { return; }
     this.kept.get(name)?.loose.ahead(arena);
     if (this.asked.has(name)) { return; }
     this.asked.add(name);
     try {
-      const file = await fetch(`made/${name}.light`);
+      const coming = fetch(`made/${name}.light`), day = SolidPlaces.byDay(name);
+      const made = this.programs[day ? 'sun' : 'lamp'] ??= this.made(day), file = await coming;
       if (!file.ok) { return; }
-      const light = new Uint8Array(await file.arrayBuffer());
-      const day = SolidPlaces.byDay(name), made = this.programs[day ? 'sun' : 'lamp'] ??= this.made(day);
-      const net = day ? await this.netted() : undefined, place = SolidPlaces.of(name)!;
-      await wait();
+      const light = new Uint8Array(await file.arrayBuffer()), net = day ? await this.netted() : undefined;
+      const place = await this.warmed(name, made, { canvas, wait });
       const [w, h, d] = SoftLight.size(place);
       if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
-      if (place.airy) { this.airy ??= new AiryPainter(this.card); }
-      while (Object.values(made).some(p => !p.ready) || this.airy?.ready === false) { await wait(); }
       if (place.airy) { this.airy!.ahead(place.airy); }
       const scene = new SolidScene(this.card, place, light, { lamp: made.lamp, net }), loose = new SolidLoose(scene,
         told.at);
       loose.ahead(arena);
       this.kept.set(name, { scene, loose, by: made, lit: new SolidLit(place, told.at, light) });
     } catch (e) { console.error('The place is not drawn in solids', e); }
+  }
+  // The solids are made while the card is at the first use of their programs; or at the programs, where it has not done
+  // those so soon.
+  private static readonly soon = 900;
+  private async warmed(name: string, made: Programs, { canvas, wait }: Pick<Frame, 'canvas'>
+    & { wait: () => Promise<unknown> }): Promise<SolidPlace> {
+    const airy = SolidPlaces.leafy(name) ? this.airy ??= new AiryPainter(this.card) : undefined;
+    const all = [...Object.values(made), ...airy ? [airy] : []], { card } = this, warm = new SolidWarm(card);
+    const end = performance.now() + SolidPainter.soon;
+    let ready = false;
+    while (!ready) {
+      if (performance.now() > end) { SolidPlaces.of(name); }
+      await wait();
+      ready = all.every(p => p.ready);
+    }
+    this.full = this.sized(this.full, canvas);
+    this.onto(this.full, () => { warm.use(made, SolidPlaces.byDay(name), airy); });
+    card.gl.bindFramebuffer(card.gl.FRAMEBUFFER, null);
+    card.back(); warm.begun();
+    const place = SolidPlaces.of(name)!;
+    do { await wait(); } while (!warm.done);
+    return place;
   }
   // The net of light, as the site's build made it; without that there is none on any bed.
   private async netted(): Promise<WebGLTexture | undefined> {

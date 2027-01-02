@@ -10,10 +10,10 @@ export class SolidsAsked {
   private asked?: Promise<SolidPainter | undefined>;
   private painter: SolidPainter | undefined;
   constructor(private readonly card: GlCard) {}
-  async ahead(arena: Arena, wait: () => Promise<unknown>): Promise<void> {
-    if (!arena.storeyed?.solids) { return; }
+  async ahead(what: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
+    if (!what.arena.storeyed?.solids) { return; }
     this.painter = await (this.asked ??= this.loaded());
-    await this.painter?.ahead(arena, wait);
+    await this.painter?.ahead(what, wait);
   }
   light(arena: Arena, up: number): SolidLit | undefined { return this.painter?.light(arena, up); }
   paint(frame: Frame): void { this.painter?.paint(frame); }

@@ -17,7 +17,7 @@ type Both = readonly [number, number];
 export class ArenaStanding {
   private readonly strips: ArenaStrips;
   constructor(readonly play: ArenaPlay, private readonly lens: ArenaLevel, painter: ArenaPainter, wake: () => void) {
-    this.strips = new ArenaStrips(play, painter, wake);
+    this.strips = new ArenaStrips(play.arena, painter, wake);
   }
   drop(): void { this.strips.drop(); }
   // How far off anything is drawn for the eyes of whoever is played, in squares, whichever way they look.
@@ -61,6 +61,7 @@ export class ArenaStanding {
   // What is loose and in view.
   loose(size: Both): Thing[] {
     const { play } = this, { kinds = {} } = play.arena, out: Thing[] = [];
+    this.strips.asks();
     for (const t of play.loose.all) {
       const look = ArenaThings.look(t, kinds), picture = look && this.strips.of(look.file);
       const { at, turn } = play.thingAt(t);
