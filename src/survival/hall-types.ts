@@ -45,7 +45,7 @@ export interface Signature extends Slot { many: number }
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
   pace: number; ready: number; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
   likenesses: readonly Likeness[]; things?: number }
-export interface Rolling { id: number; at: Place }
+export interface Rolling { id: number; at: Place; round?: number }
 // One who looks like whoever plays: an image, which goes as they do; a likeness that runs and draws foes off; or a
 // double that casts.
 export interface Likeness { id: string; as: 'image' | 'likeness' | 'double'; at: Place }
@@ -148,7 +148,8 @@ export type Happening =
   | { kind: 'splits'; who: string; at: Place }
   | { kind: 'gathers'; ability: string; lasts: number }
   | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number }
-  | { kind: 'bursts'; ball: number; at: Place; far: number }
+  | { kind: 'bursts'; ball: number; at: Place; far: number; of?: string }
+  | { kind: 'trails'; ball: number; from: Place; at: Place; lasts: number }
   | { kind: 'crouches'; who: string }
   | { kind: 'catches'; who: string; from?: string }
   | { kind: 'quenched'; who: string }

@@ -33,7 +33,7 @@ export class HallBalls {
       one.ball = r.ball;
       one.thrown = { from: at, up, to: r.to, far: r.far, lands: HallBalls.gathers + r.lasts };
     }
-    const one = r.kind === 'bursts' ? this.all.find(b => b.ball === r.ball) : undefined;
+    const one = r.kind === 'bursts' && !r.of ? this.all.find(b => b.ball === r.ball) : undefined;
     if (one?.thrown) { one.since = Math.max(one.since, one.thrown.lands * 1000); }
   }
   on(ms: number): void {

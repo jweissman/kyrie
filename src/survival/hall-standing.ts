@@ -23,6 +23,7 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
   self(ability: string, when: string): void; sees(): Place; level(): number;
   gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean;
   throws(on: Body, way: Place, squares: number): void; slips(on: Body, way: Place, squares: number): void;
+  lights(on: Body, when: string): void;
   cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.

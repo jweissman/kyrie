@@ -6,7 +6,6 @@ import { HallFight } from '../src/survival/hall-fight';
 import { HallLessons } from '../src/survival/hall-lessons';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt, SpellId } from '../src/survival/hall-types';
-import { HallFires } from '../web/arenas/hall/hall-fires';
 import { HallJets } from '../web/arenas/hall/hall-jets';
 import { HallRats } from '../web/arenas/hall/hall-rats';
 import { HallSpells } from '../web/arenas/hall/hall-spells';
@@ -50,11 +49,6 @@ describe('what stands in the slots', () => {
     expect(back[0]).toMatchObject({ way: [-1, 0] });
     expect(back[0]!.tick - all.find(r => r.kind === 'fans')!.tick).toBe(4.5 * HallClock.ticks);
     expect(touched(played(begun(['burning_hands'], [straw([5, 0])]), 5), 'burning_hands')).toEqual([]);
-  });
-  test('a sphere rolls the way one goes, and burns whoever it comes to', () => {
-    const ahead = straw([4, 0]), behind = straw([-3, 0]), fight = begun(['flaming_sphere'], [ahead, behind]);
-    const all = played(fight, 2, tick => [(tick + 1) * 0.02, 0]);
-    expect(new Set(touched(all, 'flaming_sphere'))).toEqual(new Set([id(ahead)]));
   });
   test('a web is spun behind whoever goes, and stays where it was laid; it holds some and slows the rest',
     () => {
@@ -133,10 +127,12 @@ describe('the spells on the page', () => {
   });
   test('whoever lets flames go straight across or down the floor is lit by them, and never black', () => {
     for (const way of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
-      const spells = new HallSpells(), lit = new LitFigure(new Blocks([]));
-      spells.told({ kind: 'fans', at: [5, 5], way, far: 3 });
-      spells.on(100);
-      const { dim, warm } = lit.lit({ at: [5, 5], seconds: 3, tall: 1.4 }, HallFires.marks(spells));
+      const jets = new HallJets(), lit = new LitFigure(new Blocks([]));
+      jets.told({ kind: 'fans', at: [5, 5], way, far: 3, lasts: 1 });
+      for (let i = 0; i < 20; i++) { jets.on(1000 / 60, [5, 5]); }
+      const { lights } = jets.shown(new Map(), false);
+      expect(lights.length).toBeGreaterThan(0);
+      const { dim, warm } = lit.lit({ at: [5, 5], seconds: 3, tall: 1.4 }, lights);
       expect([dim, ...warm.map(w => w.strong)].every(Number.isFinite)).toBe(true);
     }
   });

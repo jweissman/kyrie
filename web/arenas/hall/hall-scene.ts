@@ -202,6 +202,7 @@ export class HallScene {
       play.casts.shown(rats, still), play.selves.shown(still), play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f)),
+      play.rollings.shown(play.spells, still),
       ...play.webs.any ? [play.webs.shown(rats.all, still, view)] : []]);
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
   }
@@ -256,7 +257,7 @@ export class HallScene {
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
         ...this.stones.over(rats, at => this.floor?.hides?.(at) ?? false)],
       things, marks: lights && [...play.found.marks(), ...lights.marks,
-        ...HallFires.marks(play.spells), ...spells?.lights ?? []],
+        ...spells?.lights ?? []],
       ...spells && { spells: { ...spells, thins: { at, up: 0.6 } } },
       rings: [...this.rings(ready, still), ...lit ? [] : [...play.balls.rings(), ...play.casts.rings(),
         ...play.selves.rings()]], holes: [],
