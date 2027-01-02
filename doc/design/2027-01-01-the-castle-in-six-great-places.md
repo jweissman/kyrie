@@ -58,7 +58,7 @@ These are limits set before anything is drawn. None is measured yet. All of them
 | The Gardens | 6 MB | 250,000 | 12, and the birds | 0, 4 | 1.5 s |
 | The Great Ward | 8 MB | 250,000 | 30 | 8, 2 | 2 s |
 
-A place is fetched in parts of 32 squares by 32, those nearest first. What is further off than the view and half again is a picture. A neighbour seen over a wall is always a picture.
+Of a place the nearest parts are fetched first. What is further off than the view and half again is a picture. A neighbour seen over a wall is always a picture.
 
 ## What is wanting from eye height today
 
@@ -75,6 +75,11 @@ Seen on the first walk at eye height. They are not mended now; each is mended wh
 
 ## In what order
 
+Changed the same evening by the lead: the owner has not been able to walk the city proper, and so it comes second.
+
 1. The gardens, whole and rough.
-2. The King's Court with the house, the same way.
-3. The theatre, the old ward, the joined undercroft; then the Great Ward.
+2. The Great Ward, whole and rough: the Concourse, the canal and its bridges, the Great Market, the towers, and a dozen houses that one can go into. Until the Law Steps are built it is come to from the present King's Court.
+3. The King's Court with the house, the same way, and the Law Steps with it.
+4. The theatre, the old ward and the joined undercroft.
+
+A place is fetched in parts of 32 squares by 32, and drawn in blocks of 16 by 16, so that four blocks are one part.
