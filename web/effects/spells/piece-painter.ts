@@ -66,11 +66,19 @@ export class PiecePainter {
   private height = 1;
   // Those whose lines are as fine as the canvas has points.
   private static readonly finely: ReadonlySet<Piece['of']> = new Set(['wardBody', 'globeBody', 'globePane']);
+  // How much daylight there is where they are, as a program is told of it: light is seen on a bright floor only by what
+  // is darker about it, and so each of these covers more of the floor there, and has a deeper edge.
+  private static readonly days = { none: [0, 0, 0, 0], full: [1, 0, 0, 0] } as const;
+  private static readonly daily: ReadonlySet<Piece['of']> = new Set(['globeBody', 'ray', 'pool', 'bit', 'boltBurst']);
+  private day: Four = [...PiecePainter.days.none];
+  lies(inDaylight: boolean): void { this.day = PiecePainter.days[inDaylight ? 'full' : 'none'] as unknown as Four; }
   // What a program is told besides the pieces themselves.
   private values(of: Piece['of'], view: View, thins?: Pieces['thins']): Record<string, Four> {
+    const { day } = this, daily = PiecePainter.daily.has(of) && { day };
     if (PiecePainter.finely.has(of)) {
-      return { fine: [0.75 * view.wide / view.scale / this.card.wide, 0, 0, 0] };
+      return { fine: [0.75 * view.wide / view.scale / this.card.wide, 0, 0, 0], ...daily };
     }
+    if (daily) { return daily; }
     return of === 'fireBody' ? { thins: this.thin(view, thins) } : {};
   }
   // Where on the canvas that is, and how far about it, in its points, up the canvas being more.

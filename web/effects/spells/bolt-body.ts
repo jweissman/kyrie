@@ -48,6 +48,7 @@ void main() {
 // hard it bursts, which is a thin shell of light as far out as it reaches. turned, self: as of the bolt. stood: two
 // numbers of its own.
 export const boltBurst = `${noise}
+uniform vec4 day;
 float any(float n) { return fract(sin(n * 12.9898 + stood.x * 3.17 + stood.y) * 43758.5453); }
 void main() {
   float u = form.x, r = length(at); if (r > 1.0) { gl_FragColor = vec4(0.0); return; }
@@ -57,7 +58,7 @@ void main() {
     if (form.z > 0.0) { turn = turn * 0.4 + (mod(n, 2.0) < 0.5 ? form.z : -form.z); }
     vec2 w = vec2(cos(turn), sin(turn)); float l = dot(at, w), q = abs(at.y * w.x - at.x * w.y);
     float far = 0.45 + 0.5 * any(n + 9.0), tip = far * (0.3 + 0.7 * grown), root = far * 0.95 * smoothstep(0.1, 1.0, u);
-    float s = (l - root) / max(0.02, tip - root), wide = (0.035 + 0.035 * any(n + 21.0)) * smoothstep(0.0, 0.4, s) * (1.0 - s);
+    float s = (l - root) / max(0.02, tip - root), wide = (0.035 + 0.035 * any(n + 21.0)) * (1.0 + 0.6 * day.x) * smoothstep(0.0, 0.4, s) * (1.0 - s);
     float d = s > 0.0 && s < 1.0 ? smoothstep(wide, wide * 0.3, q) : 0.0;
     all = max(all, d); hot = max(hot, d * smoothstep(wide * 0.7, 0.0, q));
   }
@@ -66,7 +67,9 @@ void main() {
   float thin = in_ * (0.1 + 0.9 * pow(min(1.0, r / out_), 3.0)) * (0.75 + 0.4 * lump) * min(form.w, 1.0) * less;
   float glow = exp(-r * r * 7.0) * less * 0.5, much = max(all * (1.0 - u * u), heart);
   vec3 c = mix(mix(turned.rgb, self.rgb, 0.3), self.rgb, clamp(hot + heart * 1.4 - 0.3 * u, 0.0, 1.0));
-  gl_FragColor = vec4(c * much + turned.rgb * (glow + 0.7 * thin) * (1.0 - much), 0.9 * much + (0.2 * glow + 0.3 * thin) * (1.0 - much));
+  // By day it is of its own deep colour, and hides what is under it.
+  c = mix(c, turned.rgb * 0.8, day.x * (1.0 - clamp(hot + heart * 1.4, 0.0, 1.0))); glow *= 1.0 + 0.8 * day.x;
+  gl_FragColor = vec4(c * much + turned.rgb * (glow + 0.7 * thin) * (1.0 - much), 0.9 * much + (mix(0.2, 0.7, day.x) * glow + 0.3 * thin) * (1.0 - much));
 }`;
 
 // What a heavy one drives out along the floor as it bursts: dust and a little light, low and thick, and gone at once.

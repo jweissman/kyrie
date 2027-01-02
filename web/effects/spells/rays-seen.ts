@@ -66,9 +66,11 @@ export class RaysSeen {
   static lightning(one: Went): Shown {
     const { key, since: t, lasts, line = [] } = one, on = (1 - F.soft(t / lasts)) * F.soft((t + 0.02) / 0.03);
     const among: Piece[] = [], lights: Effect[] = [], under: Piece[] = [], over: Piece[] = [];
+    // What is left of it pales to nothing.
+    const thread = 0.25 * (1 - F.soft((t - lasts) / 0.25));
     for (let i = 1; i < line.length; i++) {
       const a = line[i - 1]!, b = line[i]!, own = `${key}/${i}`, whole = this.jagged(own, [a, b], t, 0.34);
-      for (const p of M.ray(own, 'lightning', whole, { wide: 0.3 * (0.4 + 0.6 * on), strong: 0.25 + on, t })) { among.push(p); }
+      for (const p of M.ray(own, 'lightning', whole, { wide: 0.4 * (0.4 + 0.6 * on), strong: thread + on, t })) { among.push(p); }
       for (let n = 0; n < 4; n++) { for (const p of this.forks(`${own}/${n}`, whole, { t, on })) { among.push(p); } }
       const mid = M.between(a, b, 0.5).at;
       for (const at of [mid, b.at]) { for (const l of this.light(`${own}/${at.join()}`, 'light of lightning', [at, 2.6, 0.9 * on])) { lights.push(l); } }

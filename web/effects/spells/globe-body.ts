@@ -32,6 +32,7 @@ vec3 middle(vec3 p) {
 // form: how large, which side, how clear it is and how much of it has risen. turned, self: where it was struck last
 // and before that, how long since and how hard. stood: a number of its own; and how strongly it is seen.
 export const globeBody = `${ball}
+uniform vec4 day;
 // Light goes out from where it was struck, and each pane answers as it is come to.
 float rung(vec3 mid, vec3 n, vec4 blow, float R) {
   float off = acos(clamp(dot(mid, over(blow.xy)), -1.0, 1.0)) * R, late = blow.z - off / 9.0;
@@ -56,8 +57,9 @@ void main() {
   // Row by row it is set, from the floor up.
   float up = form.w * 1.7 - asin(clamp(n.z, 0.0, 1.0)) - 0.12 * any(p.xy + 5.0), here = smoothstep(0.0, 0.02, up);
   float much = ((glass + bright) * far * here + step(form.w, 0.999) * exp(-abs(up) * 26.0) * 0.8) * (form.y < 0.0 ? 0.6 : 1.0);
-  float dark = lead * far * here * (0.08 + 0.38 * clear + 0.3 * min(1.0, rings)) * (form.y < 0.0 ? 0.6 : 1.0);
+  float dark = lead * far * here * (0.08 + 0.42 * day.x * (1.0 - clear) + 0.38 * clear + 0.3 * min(1.0, rings)) * (form.y < 0.0 ? 0.6 : 1.0);
   vec3 pale = mix(vec3(0.42, 0.56, 0.9), vec3(0.95, 0.98, 1.0), clamp(edge * 0.6 + gleam * 0.5 + rings * 0.6 + foot * 0.3, 0.0, 1.0));
+  much += 0.07 * day.x * here * far * (form.y < 0.0 ? 0.6 : 1.0);
   gl_FragColor = vec4(mix(pale * much, vec3(0.05, 0.07, 0.13) * dark + pale * much * 0.35, lead * here), clamp(max(much * 0.55, dark), 0.0, 0.9)) * inside * stood.z;
 }`;
 
