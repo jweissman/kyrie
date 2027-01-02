@@ -302,9 +302,8 @@ export class HallRun {
     }
   }
   private takes({ takes: which = -1, into }: Hand): void {
-    const { spells, slots, masteries, ...all } = this.offers!, spell = spells[which], to = slots?.[which];
-    const charm = to?.charm ?? all.charm;
-    const mastery = masteries?.[which];
+    const { masteries, charm: own } = this.offers!, { to, spell } = HallOffers.chosen(this.offers!, which);
+    const charm = to?.charm ?? own, mastery = masteries?.[which];
     if (mastery) { this.masters(mastery); return; }
     if (!spell && !(charm && to)) { return; }
     if (spell) { this.self.learns(spell, into); } else { this.self.charmed(charm!, to!); }

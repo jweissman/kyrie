@@ -32,12 +32,13 @@ export class HallRays extends HallRested implements Stands {
   static is(id: SpellId): boolean { return id in this.ways; }
   on(tick: number): void {
     for (const force of this.later.due(tick)) { this.goes(tick, force); }
-    if (tick < this.ready || !this.whom().length) { return; }
-    this.rests(tick, this.way.every);
+    if (!this.due(tick) || !this.whom().length) { return; }
+    this.gone(tick, this.way.every);
     this.later.sets(tick, this.cast);
   }
   private whom(): Body[] {
-    const { aim, around, way: { reach, chills } } = this, all = aim.seen(reach * this.cast.large);
+    const { aim, around, by, way: { reach, chills } } = this, all = aim.seen(reach * this.cast.large);
+    if (by && all.includes(by)) { return [by, ...all.filter(f => f !== by)]; }
     return chills ? aim.nearest(all.filter(f => around.cold(f) < 3)) : aim.strongest(all);
   }
   private goes(tick: number, force: number): void {

@@ -1,7 +1,9 @@
 import { describe, expect, test } from 'bun:test';
 import { BuildTelling, type BuildTold } from '../src/presentation/build-told';
-import type { Offered } from '../src/survival/hall-types';
+import type { Offered, SpellId } from '../src/survival/hall-types';
 import { HallCast } from '../src/survival/hall-cast';
+import { HallPack } from '../src/survival/hall-pack';
+import { HallPlaces } from '../src/survival/hall-places';
 import { HallSelf } from '../src/survival/hall-self';
 
 const stands = ({ places }: BuildTold): (string | undefined)[] => places.map(p => p.thing);
@@ -71,7 +73,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
   });
   test('a spell that is offered says what it does in each place, and what would go out of it', () => {
     const told = mage().offered({ spells: ['web', 'ray_of_frost'] }, () => 1), ray = told.things['offer-1']!;
-    expect([ray.first, Object.keys(ray.at)]).toEqual(['place-1', ['place-0', 'place-1', 'place-2', 'place-9']]);
+    expect([ray.first, Object.keys(ray.at)]).toEqual(['place-1', ['place-0', 'place-1', 'place-2', 'place-3', 'place-9']]);
     expect(ray.at['place-1']).toMatchObject({ then: 'Burning Hands goes back among your things.', offered: { n: 1 } });
   });
   test('a thing that is worn has no place, and says what it changes', () => {
@@ -90,6 +92,8 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
         const { lessons: spells } = self, build = new BuildTelling(self.pack);
         const told = build.offered({ spells }, self.into.bind(self)), all = told.offers!.map(id => told.things[id]!);
         expect(all.filter(t => !t.at[t.first!]?.offered?.card).map(t => t.name)).toEqual([]);
+        // And not only words, but a way of its own there.
+        expect(spells.filter(s => !HallPlaces.of(s, HallPack.slot(self.into(s as SpellId))))).toEqual([]);
         expect(told.places.filter(p => p.thing && !told.things[p.thing]!.at[p.cell]?.says)).toEqual([]);
         self.learns(spells[(n * 5 + k * 7) % spells.length]!);
       }

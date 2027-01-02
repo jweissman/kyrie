@@ -57,6 +57,7 @@ export class HallSlots {
         : where[id] ? this.tool(id, where[id]) : this.alone(id);
       this.made.set(id, how);
       if (!one) { continue; }
+      if (where[id] && HallPlaces.goes(id, where[id]) === 'answers') { one.answering = true; }
       if (where[id] === 'primary') { one.pace = HallSlots.often; }
       this.standing.set(id, one);
     }
@@ -68,14 +69,14 @@ export class HallSlots {
     if (goes === 'outburst') { return new HallOutburst(id, around, cast); }
     if (HallRays.is(id)) { return new HallRays(id, around, cast); }
     if (HallBlast.is(id)) { return new HallBlast(id, around, cast); }
-    if (HallGrounds.is(id)) { return new HallGrounds(id, around, cast); }
+    if (HallGrounds.is(id)) { return new HallGrounds(id, around, cast, goes === 'trails'); }
     if (id === 'shatter') { return new HallShatter(id, around, cast); }
     switch (family) {
       case 'ray': return new HallStroke(id, around, cast);
       case 'missile': return new HallArrow(id, around, cast);
       case 'cone': return new HallFlames(id, around, cast);
-      case 'servant': return new HallSphere(id, around, cast);
-      case 'field': return new HallWeb(around);
+      case 'servant': return new HallSphere(id, around, cast, goes === 'rolls');
+      case 'field': return new HallWeb(around, goes === 'trails');
       case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around)
         : id === 'protection_from_arrows' ? new HallArrows(id, around) : new HallWard(id, around, cast);
       case 'ball': return new HallFireball(id, around, cast);

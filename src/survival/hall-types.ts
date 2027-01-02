@@ -70,8 +70,9 @@ export type Calling = 'mage' | 'warrior';
 export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry';
 // What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
 // charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does, each of
-// them with a charm of its own where the choice is of the charms; or, past
-// the books' last level, one of these masteries.
+// them with a charm of its own where the choice is of the charms, and beside them a spell or two where there are not
+// three; or, past the books' last level, one of these masteries. Each is asked for by its number, the slots before the
+// spells (HallOffers.chosen).
 export interface Offered { spells: readonly (SpellId | ArmId)[]; again?: readonly ArmId[]; charm?: CharmName;
   masteries?: readonly MasteryName[];
   slots?: readonly { slot: SlotName; spell?: SpellId; charm?: CharmName }[] }

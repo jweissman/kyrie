@@ -53,15 +53,14 @@ export class BuildTelling {
   offered(offers: Offered, into: (spell: SpellId) => number): BuildTold {
     const { places, things } = this.told, all = HallChoices.told(offers);
     const mine = HallOffers.heads(offers).map((n, i): BuildThing => ({ id: `offer-${i}`, dots: 0,
-      ...this.offer(offers, n, all), ...!offers.charm && !offers.masteries && this.fits(offers.spells[n]!, n, into) }));
+      ...this.offer(offers, n, all), ...!offers.masteries && this.fits(HallOffers.chosen(offers, n).spell, n, into) }));
     return { places, kept: [], offers: mine.map(t => t.id), things: Object.fromEntries([
       ...Object.values(things).map((t): BuildThing => ({ ...t, stays: true })), ...mine].map(t => [t.id, t])) };
   }
   // A spell, with each place that it can go to.
-  private fits(id: SpellId | ArmId, n: number, into: (spell: SpellId) => number): Partial<BuildThing> {
-    if (!HallLessons.has(id)) { return {}; }
-    // It may go by itself to a place that the table has no way of its own for, and does there as it does in its own.
-    const first = into(id), at = this.cells.filter(c => c.n === first || HallPlaces.of(id, c.slot)).map(c => {
+  private fits(id: SpellId | ArmId | undefined, n: number, into: (spell: SpellId) => number): Partial<BuildThing> {
+    if (!id || !HallLessons.has(id)) { return {}; }
+    const first = into(id), at = this.cells.filter(c => HallPlaces.of(id, c.slot)).map(c => {
       const line = this.line(id, c);
       return [`place-${c.n}`, { ...line, offered: { n, card: line.says } }];
     });
@@ -70,8 +69,8 @@ export class BuildTelling {
   // One of them by its name and its words; and a charm with each place that it can go to.
   private offer({ charm, slots = [] }: Offered, n: number, all: readonly Choice[]): Pick<BuildThing, 'name' | 'says' | 'at' | 'first'> {
     const { name, says } = all[n]!, own = slots[n]?.charm;
-    if (!charm) { return { name, says: [says], at: {} }; }
-    const sign = !slots[n]!.spell && !HallLessons.charms[own!]?.alone[slots[n]!.slot];
+    if (!charm || !slots[n]) { return { name, says: [says], at: {} }; }
+    const sign = !slots[n].spell && !HallLessons.charms[own!]?.alone[slots[n].slot];
     const at = slots.flatMap((s, i) => s.charm === own ? [this.grafted(s, i, all[i]!.says)] : []);
     return { name: sign ? name : HallLessons.charms[own!]!.name, says: [], first: at[0]![0],
       at: Object.fromEntries(at) };
@@ -179,7 +178,7 @@ export class BuildTelling {
     if (this.socket(id)) { return { id, name, dots, says: [this.worn.says(item!.definition)], at: this.sets(id) }; }
     if (kind !== 'worn') {
       // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.
-      const cells = this.cells.filter(c => (pack.at(id) === c.n || HallPlaces.of(pack.kind(id), c.slot))
+      const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot)
         && (id !== HallPack.first || c.n !== HallPack.signature || pack.stood(c.n)));
       return { id, name, dots, says: [], at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
     }
@@ -189,8 +188,8 @@ export class BuildTelling {
     const { pack } = this, from = pack.at(id), same = from === n, swaps = !same && pack.swaps(id, n);
     const comes = swaps ? pack.stood(n) : !same && from === HallPack.signature ? BuildTelling.own : undefined;
     const then = same || swaps ? undefined : this.then(n);
-    const of = pack.kind(id), own = HallPlaces.of(of, slot) ?? HallPlaces.of(of, HallLessons.slot(of as SpellId));
-    return { says: own!.says, charms: this.on(id, slot), ...then && { then }, ...comes && { comes } };
+    return { says: HallPlaces.of(pack.kind(id), slot)!.says, charms: this.on(id, slot), ...then && { then },
+      ...comes && { comes } };
   }
   // What becomes of whatever stands where a thing would come to.
   private then(n: number): string | undefined {

@@ -14,10 +14,10 @@ export class HallChoices {
   // What is offered, in words, each in the order it is taken by.
   static told({ spells, charm, slots = [], masteries, again }: Offered): Choice[] {
     if (masteries) { return masteries.map(m => HallLessons.masteries[m]!).map(m => ({ ...m, short: m.name })); }
-    return charm ? slots.map(one => this.charmed(charm, one)) : spells.map(id => {
+    return [...charm ? slots.map(one => this.charmed(charm, one)) : [], ...spells.map(id => {
       const { name, says } = HallArts.is(id) ? HallArts.told(id, again) : HallLessons.all[id];
       return { name, says, short: name };
-    });
+    })];
   }
   private static charmed(charm: CharmName, { slot, spell, charm: own }: NonNullable<Offered['slots']>[number]): Choice {
     const at = this.slots[slot], sign = own && !spell && slot === 'signature' && HallLessons.signature[own];

@@ -27,10 +27,11 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
   lights(on: Body, when: string): void; heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean;
   cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
-// one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.
+// one in the first slot goes off far oftener. answering: it goes off only at whoever strikes whoever plays
+// (HallRested). burns: fire has come to a place, so far about it.
 // binds: whether it has somebody bound, who does nothing. ends: it stands there no more. blown: somebody strikes at
 // whoever plays.
-export interface Stands { readonly ability: string; pace?: number; on(tick: number): void;
+export interface Stands { readonly ability: string; pace?: number; answering?: boolean; on(tick: number): void;
   burns?(at: Place, far: number): void; ends?(): void; binds?(one: Body): boolean;
   blown?(by: Body, tick: number): void }
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.

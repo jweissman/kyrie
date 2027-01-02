@@ -7,7 +7,7 @@ import { HallLessons } from '../src/survival/hall-lessons';
 import { HallPlaces } from '../src/survival/hall-places';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSelf } from '../src/survival/hall-self';
-import type { Body, Ground, Happening, Place, Receipt } from '../src/survival/hall-types';
+import type { Body, Ground, Happening, Place, Receipt, SpellId } from '../src/survival/hall-types';
 import { HallRoom } from '../web/arenas/hall/hall-room';
 
 const open: Ground = { stood: at => at, clear: () => true };
@@ -17,11 +17,12 @@ const rat = (at: Place, pace = 0): Body => {
   const foe = HallCast.foe(many++, at);
   return { ...foe, pace, fighter: { ...foe.fighter, hp: 9000, maxHp: 9000 } };
 };
-const played = (slot: SlotName, foes: readonly Body[], grafts: CharmName[] = [], seconds = 4): Receipt[] => {
+const played = (slot: SlotName, foes: readonly Body[], grafts: CharmName[] = [],
+  { seconds = 4, spell = 'fireball' }: { seconds?: number; spell?: SpellId } = {}): Receipt[] => {
   const you = HallCast.you([0, 0]), fight = new HallFight('places', open, you, { foes, slots: [] });
   Object.assign(you.fighter, { hp: 9000, maxHp: 9000 });
   fight.level = 5;
-  fight.slots.holds(['fireball'], { grafts: { fireball: grafts } }, { fireball: slot });
+  fight.slots.holds([spell], { grafts: { [spell]: grafts } }, { [spell]: slot });
   return Array.from({ length: seconds * HallClock.ticks }, () => fight.on([0, 0], { sees: [14, 10] })).flat();
 };
 type Of<K> = Extract<Happening, { kind: K }>;
@@ -40,7 +41,7 @@ describe('a spell by the place that it stands in (DR-758)', () => {
   test('each charm on it tells there: whoever is beside them, somebody else, and those behind', () => {
     const those = (): Body[] => [rat([0.8, 0], 2), rat([2.4, 0]), rat([5.4, 0])];
     for (const [grafts, n] of [[['widen'], 2], [['fork'], 2], [['chain'], 3]] as [CharmName[], number][]) {
-      expect([grafts, met(played('aura', those(), grafts, 2)).size]).toEqual([grafts, n]);
+      expect([grafts, met(played('aura', those(), grafts, { seconds: 2 })).size]).toEqual([grafts, n]);
     }
   });
   test('a ball for a blow bursts about one as it is struck, and no oftener than it has rested', () => {
@@ -52,7 +53,7 @@ describe('a spell by the place that it stands in (DR-758)', () => {
       expect(x * way![0] + y * way![1]).toBeGreaterThan(0);
     }
     expect(of(played('reaction', [rat([3, 0])]), 'bursts')).toEqual([]);
-    expect(of(played('reaction', [rat([0.8, 0], 2)], ['fork'], 1), 'bursts').length).toBe(2);
+    expect(of(played('reaction', [rat([0.8, 0], 2)], ['fork'], { seconds: 1 }), 'bursts').length).toBe(2);
   });
   test('moved, it takes its charms with it, and what stood there comes to where it was', () => {
     const self = new HallSelf(HallCast.you([0, 0]));
@@ -65,6 +66,42 @@ describe('a spell by the place that it stands in (DR-758)', () => {
     expect(self.charms).toMatchObject({ grafts: { fireball: ['fork'] }, slots: { area: 'fork' } });
     expect(self.charms.slots?.aura).toBeUndefined();
     expect(self.pack.puts('magic_missile', 3)).toBe('Magic Missile does not go there');
+  });
+  test('every spell that is offered has a way of its own about one and at a blow, whatever else has the other places', () => {
+    const none = HallLessons.ids.flatMap(id => (['aura', 'reaction'] as const).filter(slot => !HallPlaces.of(id, slot))
+      .map(slot => `${id}, ${slot}`));
+    // A pane that stood always would leave nothing to the other wards, and has no place there.
+    expect(none).toEqual(['force_shield, aura']);
+  });
+  test('at a blow each goes off at whoever struck, and at nobody before it', () => {
+    const goes = ['casts', 'fans', 'spins', 'bursts', 'globes', 'trails'] as const;
+    for (const spell of HallLessons.ids.filter(id => HallPlaces.goes(id, 'reaction') === 'answers')) {
+      const biter = rat([0.8, 0], 2), struck = played('reaction', [biter, rat([4, 2])], [], { seconds: 3, spell });
+      const still = played('reaction', [rat([3, 0]), rat([4, 2]), rat([3, -2])], [], { seconds: 3, spell });
+      expect([spell, goes.some(k => of(still, k).length > 0)]).toEqual([spell, false]);
+      const first = struck.find(r => r.kind === 'swings')!.tick, [went] = struck.filter(r =>
+        (goes as readonly string[]).includes(r.kind));
+      if (spell !== 'protection_from_arrows') { expect([spell, went!.tick - first < HallClock.ticks]).toEqual([spell, true]); }
+    }
+  });
+  test('a field that is left along the way lies where one went, and not where nobody comes after', () => {
+    for (const [spell, kind] of [['grease', 'casts'], ['ice_storm', 'casts'], ['web', 'spins']] as const) {
+      expect(of(played('aura', [rat([2, 0])], [], { seconds: 2, spell }), kind).length).toBe(1);
+      expect(of(played('aura', [rat([20, 0])], [], { seconds: 2, spell }), kind)).toEqual([]);
+    }
+  });
+  test('a field for a blow is laid only then: grease they slide away in, hail about one, a web on whoever struck', () => {
+    for (const spell of ['grease', 'ice_storm'] as const) {
+      const near = [rat([0.8, 0], 2), rat([-2, 0])], all = played('reaction', near, [], { seconds: 4, spell });
+      expect(of(played('reaction', [rat([3, 0])], [], { seconds: 2, spell }), 'casts')).toEqual([]);
+      expect(of(all, 'casts').map(r => r.at)).toEqual([[0, 0]]);
+      expect(met(all)).toEqual(new Set(near.map(f => f.fighter.id)));
+      expect(of(played('reaction', [rat([0.8, 0], 2)], ['fork'], { seconds: 2, spell }), 'casts').length).toBe(2);
+    }
+    const biter = rat([0.8, 0], 2), [web] = of(played('reaction', [biter], [], { seconds: 2, spell: 'web' }), 'spins');
+    expect(Math.hypot(...web!.at)).toBeGreaterThan(web!.far);
+    expect(Math.hypot(web!.at[0] - 0.8, web!.at[1])).toBeLessThan(web!.far);
+    expect(of(played('reaction', [rat([3, 0])], [], { seconds: 2, spell: 'web' }), 'spins')).toEqual([]);
   });
   test('the missile is loosed as one goes only from the first place, and from about one it answers alone', () => {
     const room = HallRoom.floor(HallRoom.room()), ground = HallRoom.ground(room);

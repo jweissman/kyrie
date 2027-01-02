@@ -1,8 +1,9 @@
-import { Charms, type Step } from '../rules/charms';
+import { Charms, type Cast, type Step } from '../rules/charms';
 import { HallCasting } from './hall-casting';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
 import { HallSpace } from './hall-space';
+import type { Around } from './hall-standing';
 import type { Body, Place, Rolling } from './hall-types';
 
 // One of them on its way: which way it goes, a length of one; how wide it is, from its middle; until which tick it
@@ -34,7 +35,13 @@ export class HallSphere extends HallCasting {
   private static readonly leaves = { apart: 0.55, far: 0.42, lasts: 2.6 } as const;
   // How far about it bursts, and how far past that it throws whoever is in it.
   private static readonly bursts = { far: 2.3, past: 1.2 } as const;
-  protected readonly every = 9;
+  // Where it is to roll in and burst (DR-758): how many seconds it stays, and from one to the next.
+  private static readonly soon = { stays: 1.5, every: 5 } as const;
+  protected readonly every: number;
+  constructor(ability: string, around: Around, cast: Cast, private readonly soon = false) {
+    super(ability, around, cast);
+    this.every = soon ? HallSphere.soon.every : 9;
+  }
   all: Ball[] = [];
   private lines: Left[] = [];
   private many = 0;
@@ -55,7 +62,8 @@ export class HallSphere extends HallCasting {
   protected goes(from: Place, force: number, tick: number): void {
     const { cast, around } = this, to = this.thickest(from), { first, level, most } = HallSphere.stays;
     const way = to && HallSpace.far(from, to) > 0.1 ? HallSpace.way(from, to) : around.way();
-    const until = tick + Math.round(Math.min(most, first + level * around.level()) * HallClock.ticks);
+    const until = tick + Math.round((this.soon ? HallSphere.soon.stays
+      : Math.min(most, first + level * around.level())) * HallClock.ticks);
     // It parts at the first that it strikes, and springs on only as it bursts, whichever came to it first.
     const on = cast.on.toSorted((a, b) => Number(a.does === 'springs') - Number(b.does === 'springs'));
     for (const turn of Charms.turns(cast)) {

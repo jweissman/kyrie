@@ -1,5 +1,6 @@
 import { Charms, type Cast } from '../rules/charms';
 import { HallClock } from './hall-clock';
+import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
@@ -14,7 +15,7 @@ interface Held { since: number; last: number; met: Set<string>; times: number; a
 //
 // In the first slot it is a fire that is fed: held for as long as there is somebody in it to burn, and each of them
 // burnt again every so often; and it is let go a moment after the last.
-export class HallFlames implements Stands {
+export class HallFlames extends HallRested implements Stands {
   // The books' fifteen feet, in squares, and a quarter of a turn; and how many seconds to the next.
   static readonly far = 3;
   // They go further for whoever is greater: a square and a half further at the sixteenth level.
@@ -31,14 +32,10 @@ export class HallFlames implements Stands {
   // Of a fire that is fed: how many seconds from one burning of each to the next; how long it is held with nobody in
   // it; and how long at the most.
   private static readonly fed = { again: 0.6, starves: 0.6, most: 7 } as const;
-  pace = 1;
-  private ready = 0;
   // turns: how far round they are swept in a second, however quickly whoever holds them turns about.
   private static readonly turns = 4;
   private held?: Held;
-  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) {}
-  // How many ticks until it can go off again.
-  rests(tick: number): number { return Math.max(0, this.ready - tick); }
+  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) { super(); }
   // For how long it is held in all: an echo is a burning more, of half the force.
   private get lasts(): number {
     if (this.feeds) { return HallFlames.fed.most; }
@@ -53,10 +50,10 @@ export class HallFlames implements Stands {
     });
   }
   on(tick: number): void {
-    const { around, around: { player: { at } }, cast: { when } } = this, to = around.way();
+    const { around, around: { player: { at } }, cast: { when } } = this, to = this.toward();
     if (this.held) { this.sweeps(tick, this.held); return; }
-    if (tick < this.ready || !around.foes().some(f => this.ways(to).some(w => this.in(f, at, w.way)))) { return; }
-    this.ready = tick + Math.round(HallFlames.every * this.pace * HallClock.ticks);
+    if (!this.due(tick) || !around.foes().some(f => this.ways(to).some(w => this.in(f, at, w.way)))) { return; }
+    this.gone(tick, HallFlames.every);
     this.held = { last: tick, since: tick + Math.round(when * HallClock.ticks), met: new Set(), times: 0,
       aim: Math.atan2(to[1], to[0]) };
     for (const from of around.casters()) {
@@ -65,9 +62,14 @@ export class HallFlames implements Stands {
       }
     }
   }
+  // The way that whoever plays goes; or to whoever struck them.
+  private toward(): Place {
+    const { around, by } = this;
+    return by ? HallSpace.way(around.player.at, by.at) : around.way();
+  }
   // The way that they are held now, which comes round to the way one goes.
   private round(held: Held): void {
-    const { around } = this, [x, y] = around.way(), most = HallFlames.turns / HallClock.ticks;
+    const { around } = this, [x, y] = this.toward(), most = HallFlames.turns / HallClock.ticks;
     const off = Math.atan2(y, x) - held.aim, turn = Math.atan2(Math.sin(off), Math.cos(off));
     held.aim += Math.max(-most, Math.min(most, turn));
     if (Math.abs(turn) > 1e-3) { around.say({ kind: 'sweeps', way: [Math.cos(held.aim), Math.sin(held.aim)] }); }
@@ -91,7 +93,8 @@ export class HallFlames implements Stands {
   }
   // It is let go, and rests from now.
   private lets(tick: number): void {
-    [this.held, this.ready] = [undefined, tick + Math.round(HallFlames.every * this.pace / 2 * HallClock.ticks)];
+    this.held = undefined;
+    this.gone(tick, HallFlames.every / 2);
     this.around.say({ kind: 'ebbs' });
   }
   private sears({ met, since, times }: Held, from: Place, way: Place, gone: number): boolean {
