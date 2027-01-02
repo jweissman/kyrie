@@ -97,6 +97,11 @@ describe('asking after a healer', () => {
     // And the way on from the talk is the hour beside Wenna that stops the bleeding (OR-14239, OR-13285).
     expect(Village.talk(t)).toEqual(['Ask after a healer', 'Bind Wenna\'s wounds']);
   });
+  // The son asleep on a wet sail had been asked first of all for a bed (OR-14403).
+  it('is asked of nobody who is asleep, nor of one who has lain down and wakes to be spoken with', async () => {
+    const t = await Village.start(`${ruth} Initially Assert asleep(hob). Initially Assert restsAbed(ansa).`);
+    expect(Village.asked(t)).toEqual([]);
+  });
   it('is answered with their own town\'s healer by name and place, which the world keeps, and asked no more', async () => {
     const t = await Village.start(ruth);
     expect(t.glance.continuance?.said).toBe('Wenna is down, and no healer is known: somebody here may know of one.');

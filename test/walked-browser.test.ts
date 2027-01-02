@@ -52,6 +52,12 @@ describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webk
     await shows('floor');
     expect(await lights()).toBe(true);
   }, 120000);
+  test('is spoken with by a press of the word on her card, as by E (OR-14402)', async () => {
+    await floor().locator('.arena-use', { hasText: 'Speak' }).click();
+    await shows('talk');
+    await page.keyboard.press('Escape');
+    await shows('floor');
+  }, 120000);
   test('goes by the lane to a page, and the quay is seen again on coming back, from the end they come in by', async () => {
     await page.keyboard.down('a');
     await shows('page');

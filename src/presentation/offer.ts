@@ -316,10 +316,12 @@ export class Offers {
       rest: ranked.slice(this.four).map(t => offered(t)) };
   }
   // A way the aim to take up leads by, left out of the four beside it (HeldActs.beside), is still the rest's where the
-  // place offers it no other way (a way out the glance led, not among the place's acts: Threshold.leaving).
+  // place offers it no other way (a way out the glance led, not among the place's acts: Threshold.leaving); and so is
+  // the row to take up an aim of nobody and nothing here (HeldLead.apart).
   private static besides4(aside: readonly Promoted[], kept: Set<string>, byChoice: Map<string, Candidate>): Offered[] {
     return aside.filter(a => !kept.has(a.choice) && !byChoice.has(a.choice)).map(a => ({ ...this.promoted(a, undefined),
-      type: a.command?.startsWith('travel:') ? 'journey' as const : 'go' as const }));
+      type: a.choice.startsWith('follow:') ? 'act' as const
+        : a.command?.startsWith('travel:') ? 'journey' as const : 'go' as const }));
   }
   private static promoted(a: Promoted, c: Candidate | undefined): Offered {
     return { choice: a.choice, ...a.command ? { command: a.command } : {}, ...a.for ? { for: a.for } : {},

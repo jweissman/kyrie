@@ -276,6 +276,8 @@ Module world_services "Lodging, goods and camping" {
   Query wanting(c: group, w: want) means (answeredBy(w, healing) and healerWanted(c)) or (answeredBy(w, lodging) and weary(c)).
   Query provides(h: group, w: want) means answeredBy(w, ?k) and offers(h, ?s) and serviceOf(?s, ?k).
   Query knowsOne(c: group, w: want) means provides(?h, w) and (toldWhere(c, ?h, ?p) or (at(?h, ?q) and been(c, ?q))).
+  // Somebody who lies asleep, and wakes to be spoken with of their own matters: no stranger asks them for a bed.
+  Relation restsAbed(group).
   // Asked after in quiet: a company with an enemy before it asks nobody for a bed.
   Query openWant(c: group, w: want) means wanting(c, w) and not knowsOne(c, w) and not threatened(c).
   Query townsfolk(h: group, g: group) means townSize(?t, ?z) and within(g, ?t) and within(h, ?t).
@@ -286,8 +288,9 @@ Module world_services "Lodging, goods and camping" {
   Action ask_after(actor: group, informant: group, wanted: want, site: place) "Ask {informant} after {wanted}" {
     Speaker informant.
     Time 1 minute.
-    Requires able(actor) and company(actor) and able(informant) and distinct(actor, informant) and at(actor, site)
-      and at(informant, site) and talks(informant) and peaceable(informant) and not hostile(informant, actor)
+    Requires able(actor) and company(actor) and alert(informant) and distinct(actor, informant) and at(actor, site)
+      and at(informant, site) and not restsAbed(informant) and talks(informant) and peaceable(informant)
+      and not hostile(informant, actor)
       and not unseen(informant, actor) and openWant(actor, wanted) and not provides(informant, wanted)
       and not inquiredOf(actor, informant, wanted) and not sentElsewhere(actor, informant, wanted)
       and askedVainly(actor, wanted) < day(clock).

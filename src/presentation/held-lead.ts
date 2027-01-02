@@ -317,16 +317,31 @@ export class HeldLead {
     return !!site && (SiteRest.risked({ campaign }, here, site)
       || (!alone && SiteRest.dreaded({ campaign }, here, site)));
   }
+  // Whether the row to take up an aim would say no more than whom or what it is about ("Resolve to see about
+  // Patience"), with nobody and nothing of it here and no word of it from whoever is: it waits under More. Word of the
+  // Lapwing brought to Ebba, that row had been the first of every page after it, from the quay to the gallery, about a
+  // bear nobody there had named (OR-14399). Never the life's own errand, nor where every way from here is barred.
+  static apart(campaign: CampaignView, screen: Screen, pull: Promoted): boolean {
+    const aim = pull.choice.startsWith('follow:') && screen.aims?.find(a => a.id === pull.aim);
+    return !!aim && !aim.own && !aim.near && !pull.weighs && !HeldActs.said(screen, aim) && !HeldActs.confined(screen)
+      && !Undertakings.raised(campaign).has(aim.id)
+      && !this.herein(campaign, screen, aim.id, [...screen.people, ...screen.things]);
+  }
+  // Whether an aim is about this place, or whoever or whatever is in it.
+  private static herein(campaign: CampaignView, screen: Screen, aim: string, all: readonly { id: string }[]): boolean {
+    const def = Undertakings.held(campaign).find(o => o.id === aim);
+    const about = def ? [...Processes.of(campaign, def).about] : [];
+    return about.some(id => id === screen.place.id || all.some(x => x.id === id));
+  }
   // Whether the row to take up an aim waits for a danger where the company stands (somebody here it reckons a fight
   // with): the company settles what is in front of it first, as it does once they come at it (HeldActs.follow). It is
   // offered a step away, and is held in the Notes all the while; an aim about this place or whoever is in it is
   // offered here, and one that whoever is here has just spoken of (raised). Before the grave-robbers, among five ways
   // of meeting them, a page had asked whether to go out to Magot about a heifer (OR-12935).
   static fronted(campaign: CampaignView, screen: Screen, pull: Promoted): boolean {
-    const held = Undertakings.held(campaign), all = [...screen.people, ...screen.things];
+    const all = [...screen.people, ...screen.things];
     if (pull.weighs || !all.some(x => !!x.reckoning && !x.companion && !x.state)) { return false; }
-    const def = held.find(o => o.id === pull.aim), about = def ? [...Processes.of(campaign, def).about] : [];
-    return !about.some(id => id === screen.place.id || all.some(x => x.id === id));
+    return !this.herein(campaign, screen, pull.aim ?? '', all);
   }
   // Whether an aim held leads out of where the company is: into an adventure, or out of the one it is in, or over the
   // edge of the hex.
