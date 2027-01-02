@@ -13,7 +13,7 @@ type Box = readonly [number, number, number, number];
 // and of that the painting of it; what was drawn; what was alive in sight; and how many effects were done without.
 export interface Walked { gap: number; page: number; paint: number; card?: number; draws: number; triangles: number;
   people: number; things: number; fires: number; water: number; spared: number }
-interface Castle { view: Pick<ArenaView, 'lens' | 'stands'> & { painters: ArenaPainters }; play?: ArenaPlay;
+interface Castle { view: Pick<ArenaView, 'lens' | 'stands' | 'wake'> & { painters: ArenaPainters }; play?: ArenaPlay;
   shown?: { kind: string } }
 type Draw = (this: WebGL2RenderingContext, ...told: number[]) => void;
 type Timer = { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number };
@@ -139,7 +139,12 @@ class PlaceWalksPage {
     play!.walk.set([...at]);
     view.stands();
   }
-  goes(to: Point): void { PlaceWalksPage.castle!.play!.walk.to(to); }
+  // Where nothing burns or flows no frame is asked for until somebody goes.
+  goes(to: Point): void {
+    const { play, view } = PlaceWalksPage.castle!;
+    play!.to(to);
+    view.wake();
+  }
   // What was walked since this was last asked, but the first frame, which counts the time it was not asked for.
   says(): Walked[] { const all = this.all.slice(1); this.all = []; return all; }
   get there(): string {
