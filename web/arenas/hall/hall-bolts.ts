@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening, Harms } from '../../../src/survival/hall-types';
-import { MagicMissile } from '../../effects/spells/missile';
+import type { BoltParts } from '../../../src/survival/hall-parts';
+import { Bolts, type Left } from '../../effects/spells/bolt';
 import { HallArc, type Aloft, type Arc } from './hall-arc';
 
 type Loosed = Extract<Happening, { kind: 'looses' }> & { tick?: number };
@@ -10,14 +11,17 @@ export interface End { at: Point; on?: string; fell: string[]; harms?: Harms[]; 
   flies?: Extract<Happening, { kind: 'flies' }>[] }
 // A bolt as the page shows it: the way it goes, and how many squares it has come along that; where that is, and how
 // high; which way it is seen to go there, a length of one; and after whom it goes.
-export interface Shown extends Aloft { id: number; arc: Arc; flown: number; way: Point; to?: string; ends?: End;
+// with, parts: by what it was loosed, which is its colour, and its parts, which are its shape (Bolts).
+export interface Shown extends Aloft { id: number; with: string; parts: BoltParts;
+  arc: Arc; flown: number; way: Point; to?: string; ends?: End;
   // Of those loosed by a hand, the tick at which they were: who flies together is told by it.
   volley?: number;
-  // How many milliseconds since it was loosed; and by what law it flies (MagicMissile.flown).
+  // How many milliseconds since it was loosed; and by what law it flies (Bolts.flown).
   since: number; law: { long: number; lands: number; after: number } }
 // One that has broken: where, which way it went, and how many milliseconds since.
 // arc, flown: the way that it came, for what is still seen of it there.
-export type Broken = Pick<Shown, 'id' | 'at' | 'up' | 'way'> & Partial<Pick<Shown, 'arc' | 'flown' | 'law'>>
+export type Broken = Pick<Shown, 'id' | 'at' | 'up' | 'way' | 'with' | 'parts'>
+  & Partial<Pick<Shown, 'arc' | 'flown' | 'law'>>
   & { since: number; came?: number };
 // Where on somebody a bolt meets them: how high, and how far from the middle of them.
 export interface Meets { up: number; round: number }
@@ -27,13 +31,16 @@ export interface Meets { up: number; round: number }
 export class HallBolts {
   all: Shown[] = [];
   broken: Broken[] = [];
+  // What stays of some of them, where they ended.
+  left: Left[] = [];
   private static readonly pace = 18;
   // How high one flies, and how high it meets a rat; and how high one goes that springs from one foe to the next.
   private static readonly high = { flies: 0.6, springs: 0.9 } as const;
   // To which side each of them swings by turns, and how far, for each square that it has to go and at the most: three
   // that leave a hand together go three ways.
   private static readonly sides = [1, -1, 0.3, -0.5, 0.65] as const;
-  private static readonly swing = { each: 0.26, most: 1.5 } as const;
+  // One that finds its way swings far; any other hardly does.
+  private static readonly swing = { each: 0.05, seeks: 0.2, most: 1.6 } as const;
   // How far one is sent that goes after nobody, in squares, until the rules say where it stops.
   private static readonly reach = 14;
   // How long one that has broken is kept, in milliseconds.
@@ -43,19 +50,22 @@ export class HallBolts {
     private readonly meets: (id: string) => Meets = HallBolts.rat.bind(HallBolts)) {}
   private static rat(): Meets { return { up: 0.2, round: 0.25 }; }
   // from: what it leaves, a hand or the foe that it springs from, and how high that is.
-  looses({ bolt: id, to, toward, from, tick }: Loosed, { at, up, springs }: Aloft & { springs?: boolean }): void {
+  looses({ bolt: id, to, toward, from, tick, parts, ability }: Loosed,
+    { at, up, springs }: Aloft & { springs?: boolean }): void {
     const { flies, springs: high } = HallBolts.high, { reach, sides, swing } = HallBolts;
     const seen = to === undefined ? undefined : this.where(to), [x, y] = toward ?? [1, 0];
     const arc: Arc = { from: at, leaves: up, to: seen ?? [at[0] + x * reach, at[1] + y * reach], bend: 0,
       meets: seen ? this.meets(to!).up * (1 + 0.5 * HallBolts.own(id, 7)) : flies, springs: springs ? high : 0 };
     // One that is sent a way, and not after anybody, goes straight.
-    if (seen) { arc.bend = sides[id % sides.length]! * Math.min(swing.most, swing.each * HallArc.long(arc)); }
+    if (seen) { arc.bend = sides[id % sides.length]! * Math.min(swing.most,
+      (swing.each + swing.seeks * Math.min(1, parts.seeking)) * HallArc.long(arc)); }
     this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), since: 0, law: this.law(arc, from, tick),
+      parts, with: ability,
       ...to !== undefined && { to }, ...from === undefined && { volley: tick } });
   }
   // Those loosed together go one after the other; and one that springs from a foe is at no hand.
   private law(arc: Arc, from?: string, tick?: number): Shown['law'] {
-    const long = HallArc.long(arc), { times } = MagicMissile, { pace, least, told } = HallBolts;
+    const long = HallArc.long(arc), { times } = Bolts, { pace, least, told } = HallBolts;
     const after = from === undefined ? this.all.filter(b => b.volley === tick).length * times.after : -times.gathers;
     return { long, lands: Math.max(least, long / pace) + told + Math.max(0, after), after };
   }
@@ -63,12 +73,16 @@ export class HallBolts {
   private static readonly least = 0.16;
   // How much later than the rules have it come there that is told to the page, in seconds, so that none waits there.
   private static readonly told = 0.05;
-  clear(): void { [this.all, this.broken] = [[], []]; }
+  clear(): void { [this.all, this.broken, this.left] = [[], [], []]; }
   // One has gone through somebody, and is seen to break there and to go on; of very many at once, only so many.
   passes(id: number, at: Point): void {
     const bolt = this.all.find(b => b.id === id);
     if (!bolt || this.broken.length >= HallBolts.most) { return; }
-    this.broken.push({ id: -++this.passed, at, up: bolt.up, way: bolt.way, since: 0 });
+    this.broken.push({ id: -++this.passed, at, up: bolt.up, way: bolt.way, since: 0, with: bolt.with,
+      parts: bolt.parts });
+  }
+  stays({ bolt, ability, at, far, lasts }: Extract<Happening, { kind: 'stays' }>): void {
+    this.left.push({ key: `bolt/${bolt}/left/${at[0]}`, at: [at[0], at[1]], since: 0, with: ability, far, lasts });
   }
   private passed = 0;
   private static readonly most = 28;
@@ -91,24 +105,26 @@ export class HallBolts {
   // is that looses them, which one is at until it goes.
   on(ms: number, hand?: Aloft): { ends: End; way: Point; met: Aloft }[] {
     for (const b of this.broken) { b.since += ms; }
+    for (const l of this.left) { l.since += ms / 1000; }
+    this.left = this.left.filter(l => l.since < l.lasts);
     this.broken = this.broken.filter(b => b.since < HallBolts.kept);
     const over: { ends: End; way: Point; met: Aloft }[] = [];
     for (const bolt of this.all) {
       const { arc, ends, law } = bolt, to = ends?.at ?? (bolt.to !== undefined && this.where(bolt.to));
       bolt.since += ms;
-      if (hand && bolt.volley !== undefined && bolt.since / 1000 < MagicMissile.leaves(law.lands, law.after)) {
+      if (hand && bolt.volley !== undefined && bolt.since / 1000 < Bolts.leaves(law.lands, law.after)) {
         [arc.from, arc.leaves] = [hand.at, hand.up];
       }
       if (to) { arc.to = this.near(bolt, to); }
       const long = HallArc.long(arc);
-      bolt.flown = Math.min(long, MagicMissile.flown(bolt.since / 1000, law));
+      bolt.flown = Math.min(long, Bolts.flown(bolt.since / 1000, law));
       const part = long ? bolt.flown / long : 1;
       Object.assign(bolt, HallArc.place(arc, part), { way: HallArc.way(arc, part) });
       if (ends && part >= 1) {
-        const { from: [x, y] } = arc, { id, at, up, way } = bolt;
+        const { from: [x, y] } = arc, { id, at, up, way, with: by, parts } = bolt;
         over.push({ ends: { ...ends, last: this.alone(bolt) },
           way: long ? [(at[0] - x) / long, (at[1] - y) / long] : way, met: { at, up } });
-        this.broken.push({ id, at, up, way, since: 0, arc, flown: bolt.flown, law, came: bolt.since });
+        this.broken.push({ id, at, up, way, with: by, parts, since: 0, arc, flown: bolt.flown, law, came: bolt.since });
       }
     }
     if (over.length) { this.all = this.all.filter(b => !b.ends || !this.broken.some(c => c.id === b.id)); }

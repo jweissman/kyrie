@@ -1,9 +1,9 @@
 import type { Point } from 'kyr-cartographer';
 import type { FoeKind } from '../../../src/survival/hall-types';
 import type { Effect } from '../../effects/effect-types';
+import { Bolts, type Flying } from '../../effects/spells/bolt';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
 import { Force, type Struck } from '../../effects/spells/force';
-import { MagicMissile, type Flying } from '../../effects/spells/missile';
 import type { Piece } from '../../effects/spells/piece';
 import { HallArc } from './hall-arc';
 import type { Dealt } from './hall-blows-seen';
@@ -44,40 +44,45 @@ export class HallTaken {
     const long = HallArc.long(arc) || 1;
     return Array.from({ length: 9 }, (_, i) => HallArc.place(arc, (was + (flown - was) * i / 8) / long));
   }
-  private static flying({ id, arc, flown, way, since, law }: Bolt, still: boolean): Flying {
-    const was = Math.max(0, MagicMissile.flown(since / 1000 - MagicMissile.times.trails, law));
-    return { key: `bolt/${id}`, through: this.through({ arc, flown }, still ? flown : Math.min(flown, was)), way, flown };
+  private static flying({ arc, flown, way, since, law, with: by, parts }: Bolt, still: boolean): Flying {
+    const was = Math.max(0, Bolts.flown(since / 1000 - Bolts.trails(parts), law));
+    return { with: by, parts, through: this.through({ arc, flown }, still ? flown : Math.min(flown, was)), way, flown,
+      part: flown / (HallArc.long(arc) || 1) };
   }
   private static pieces(bolts: HallBolts, still: boolean): Piece[] {
     const out: Piece[] = [];
     for (const bolt of bolts.all) {
-      const { law, volley, since, at, up, id } = bolt, { times: { gathers } } = MagicMissile;
-      const waits = volley === undefined ? 0 : MagicMissile.leaves(law.lands, law.after), now = since / 1000;
-      for (const p of now < waits
-        ? MagicMissile.gathers(`bolt/${id}`, { at, up }, 1 - Math.min(1, (waits - now) / Math.min(waits, gathers)))
-        : MagicMissile.flies(this.flying(bolt, still))) { out.push(p); }
+      const { law, volley, since, at, up } = bolt, { times: { gathers } } = Bolts, now = since / 1000;
+      const waits = volley === undefined ? 0 : Bolts.leaves(law.lands, law.after);
+      if (now < waits) {
+        out.push(Bolts.gathers(bolt.with, { at, up }, 1 - Math.min(1, (waits - now) / Math.min(waits, gathers))));
+      } else { for (const p of Bolts.flies(this.flying(bolt, still))) { out.push(p); } }
     }
-    for (const one of still ? [] : bolts.broken) { for (const p of this.follows(one)) { out.push(p); } }
+    for (const one of bolts.broken) { this.ended(one, still, out); }
     return out;
   }
-  // The end of one's ribbon, which comes after it to where it broke.
-  private static follows({ id, arc, flown = 0, law, way, since, came = 0 }: Broken): Piece[] {
-    const { trails } = MagicMissile.times, left = 1 - since / 1000 / trails;
-    if (!arc || !law || left <= 0) { return []; }
-    const was = Math.max(0, Math.min(flown, MagicMissile.flown((came + since) / 1000 - trails, law)));
-    return MagicMissile.trails({ key: `bolt/${id}`, through: this.through({ arc, flown }, was), way, flown }, left);
+  // Where one has burst; and the end of its ribbon, which comes after it to there.
+  private static ended(one: Broken, still: boolean, out: Piece[]): void {
+    const { id, at, up, arc, flown = 0, law, since, came = 0, with: by, parts } = one, now = since / 1000;
+    const trails = Bolts.trails(parts), left = trails ? 1 - now / trails : 0;
+    const burst = Bolts.bursts({ key: `bolt/${id}`, at, up, with: by, parts, since: still ? this.rests : now });
+    if (burst) { out.push(burst); }
+    if (still || !arc || !law || left <= 0) { return; }
+    const was = Math.max(0, Math.min(flown, Bolts.flown(came / 1000 + now - trails, law)));
+    const tail = Bolts.tail({ with: by, parts, through: this.through({ arc, flown }, was) }, left);
+    if (tail) { out.push(tail); }
   }
   static shown({ bolts, blows }: Pick<HallPlay, 'bolts' | 'blows'>, still: boolean): Shown {
     const over = this.pieces(bolts, still), lights: Effect[] = bolts.all.map(({ id, at, flown }) =>
-      MagicMissile.light(`bolt/${id}`, at, flown));
+      Bolts.light(`bolt/${id}`, at, flown));
     for (const dealt of blows.all) {
       if (dealt.who === 'you') { continue; }
       const one = this.struck(dealt, still), light = Force.light(one);
       if (light) { lights.push(light); }
-      if (dealt.met) { for (const p of MagicMissile.breaks(one)) { over.push(p); } }
       for (const p of Force.bits(one)) { over.push(p); }
     }
-    return { ...FireParts.nothing, over, lights: Force.shared(lights) };
+    const under = bolts.left.flatMap(l => Bolts.left(l) ?? []);
+    return { ...FireParts.nothing, under, over, lights: Force.shared(lights) };
   }
   // Where somebody is thrown to by a blow, from where they stand. far: how far that is at the most, in squares.
   static thrown(since: number, strong: number, [x, y]: Point, { far, lives }: { far: number; lives: boolean }): Point {

@@ -11,7 +11,7 @@ import { EffectMoments, moments } from '../../web/effects/moments';
 import { type Pool, Pools } from '../../web/effects/pools';
 import { shapes } from '../../web/effects/shapes';
 import { SpellFields } from '../../web/effects/spell-fields';
-import { MagicMissile } from '../../web/effects/spells/missile';
+import { Bolts } from '../../web/effects/spells/bolt';
 import { substances } from '../../web/effects/substances';
 import { Triangles } from '../../web/effects/triangles';
 
@@ -59,7 +59,7 @@ describe('An effect is a substance in a shape through its moments', () => {
 });
 
 describe('A bolt of a spell', () => {
-  const bolt = (flown: number): Effect => MagicMissile.light('one', [10 + flown, 10], flown);
+  const bolt = (flown: number): Effect => Bolts.light('one', [10 + flown, 10], flown);
   // The dust of a club goes by the same rule as all else that a blow throws up.
   it('and the dust of a blow are gone in half a second, and nothing of it flashes', () => {
     const one = { key: 'one', at: [13, 10] as const, up: 0.2, way: [1, 0] as const, wide: 0.5 };
