@@ -87,7 +87,7 @@ export class HallSound {
     this.hiss(on, to, { from: 5200, to: 2400, narrow: 1.2, loud: 0.2, long: 0.05 });
   }
   // A stone that is set to ring, and dies away slowly; and its own overtone with it, for as long as a blow lasts.
-  rings(pitch: number): void {
+  chimes(pitch: number): void {
     const on = this.context();
     if (!on) { return; }
     HallSound.note(on, on.destination, { from: pitch, to: pitch * 0.998, loud: 0.16, long: 1.9 });

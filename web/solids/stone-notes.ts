@@ -16,7 +16,7 @@ export class StoneNotes {
     if (on >= 0 && on !== this.on) {
       const [a, b] = sounds[on]!;
       this.last = [a, b, 0, seconds];
-      (this.sound ??= new HallSound()).rings(StoneNotes.pitches[on % StoneNotes.pitches.length]!);
+      (this.sound ??= new HallSound()).chimes(StoneNotes.pitches[on % StoneNotes.pitches.length]!);
     }
     this.on = on;
     const [a, b, c, at] = this.last, age = seconds - at;
