@@ -16,6 +16,10 @@ export class Walked {
   static begins(data: unknown): boolean { return this.word(data) === 'life-begins'; }
   static ready(data: unknown): boolean { return this.word(data) === 'life-ready'; }
   static away(data: unknown): boolean { return this.word(data) === 'arenas-away'; }
+  // The floor as it was seen when a row of it was pressed.
+  static still(data: unknown): Blob | undefined {
+    return this.word(data) === 'life-still' ? (data as { still: Blob }).still : undefined;
+  }
   static pressed(data: unknown): string | undefined {
     return this.word(data) === 'life-press' ? (data as { row: string }).row : undefined;
   }

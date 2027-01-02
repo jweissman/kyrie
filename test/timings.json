@@ -3311,6 +3311,8 @@
     "test/press-seen.test.ts": 1900,
     "test/solids-level.test.ts": 5600,
     "test/hall-fires.test.ts": 3500,
-    "test/hall-slope-few.test.ts": 8000
+    "test/hall-slope-few.test.ts": 8000,
+    "test/small/places-roofed.test.ts": 1400,
+    "test/small/zx-floor.test.ts": 1224
   }
 }

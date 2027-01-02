@@ -1146,6 +1146,7 @@
     "test/small/placed-lists.test.ts": 26,
     "test/small/places-apart.test.ts": 26,
     "test/small/places-given.test.ts": 200,
+    "test/small/places-roofed.test.ts": 150,
     "test/small/places-to-look.test.ts": 6,
     "test/small/plain-faces.test.ts": 30,
     "test/small/plan-layout.test.ts": 86,
@@ -1669,6 +1670,7 @@
     "test/small/globe.test.ts": 30,
     "test/small/hung.test.ts": 25,
     "test/small/masteries.test.ts": 1,
-    "test/small/hall-page-light.test.ts": 40
+    "test/small/hall-page-light.test.ts": 40,
+    "test/small/zx-floor.test.ts": 20
   }
 }
