@@ -93,8 +93,10 @@ export class AdventureLed {
     for (let n = 0; n < most && this.journey.campaign.running && !come(); n++) {
       const aim = this.aim, from = this.journey.campaign.history.length;
       if (aim && this.aims.at(-1) !== aim) { this.aims.push(aim); }
-      if (!aim) { this.aimless++; }
       const { continuance, acts } = this.player.glanced.glance, said = continuance?.said ?? '';
+      // An aim of nobody here has no row of its own to take it up (OR-14399): the way it leads by, first on the page,
+      // does, and that page is led by it.
+      if (!aim && acts[0]?.why !== 'held') { this.aimless++; }
       const waits = /^Your aim waits (for its day|until)/.test(said), need = waits && acts.find(a => needs.has(a.why));
       this.player.holds = need ? () => need : undefined;
       if (waits && !need) { await this.waited(AdventureLed.wait(said)); } else if (!await this.player.step()) { break; }
