@@ -6,11 +6,11 @@ import type { Day } from './solid-types';
 // behind, on whatever one is coming to.
 export class ForestDays {
   private static readonly lights: readonly Omit<Day, 'to'>[] = [
-    { lamp: [0.82, 0.42, 0.44], bright: 1.7, ink: [1, 0.78, 0.5], sky: [0.5, 0.6, 0.86] },
-    { lamp: [0.5, 0.5, 0.78], bright: 1.9, ink: [1, 0.9, 0.68], sky: [0.5, 0.64, 0.84] },
-    { lamp: [0.06, 0.55, 0.95], bright: 2, ink: [1, 0.95, 0.84], sky: [0.5, 0.66, 0.95] },
-    { lamp: [-0.62, 0.5, 0.56], bright: 1.8, ink: [1, 0.76, 0.46], sky: [0.5, 0.6, 0.92] },
-    { lamp: [-0.86, 0.36, 0.25], bright: 1.7, ink: [1, 0.5, 0.24], sky: [0.5, 0.45, 0.78] }];
+    { lamp: [0.82, 0.42, 0.44], bright: 1.45, ink: [1, 0.78, 0.5], sky: [0.5, 0.6, 0.86] },
+    { lamp: [0.5, 0.5, 0.78], bright: 1.5, ink: [1, 0.9, 0.68], sky: [0.5, 0.64, 0.84] },
+    { lamp: [0.06, 0.55, 0.95], bright: 1.6, ink: [1, 0.95, 0.84], sky: [0.5, 0.66, 0.95] },
+    { lamp: [-0.62, 0.5, 0.56], bright: 1.5, ink: [1, 0.76, 0.46], sky: [0.5, 0.6, 0.92] },
+    { lamp: [-0.86, 0.36, 0.25], bright: 1.5, ink: [1, 0.5, 0.24], sky: [0.5, 0.45, 0.78] }];
   static get all(): readonly Day[] {
     return ForestPlan.countries.map(({ to }, i) => ({ to, ...this.lights[i]! }));
   }

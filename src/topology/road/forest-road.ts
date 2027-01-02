@@ -14,12 +14,14 @@ export class ForestRoad {
     name: 'The forest road', asks: 'East, through the trees, to Dun Rierdan.', start: [5, 35], theme: 'palace',
     own: { thing: 'the three old beeches', who: 'the white hart' } } };
   private static made?: { ward: WardFloors; ground: GroundTold };
+  // All that one comes to from where one starts.
   private static squares(): Rect[] {
-    const [wide, tall] = ForestPlan.size, out: Rect[] = [];
-    for (let y = 1; y < tall - 1; y++) {
-      for (let x = 1; x < wide - 1; x++) { if (ForestPlan.walked(x + 0.5, y + 0.5)) { out.push([x, y, 1, 1]); } }
+    const [wide, tall] = ForestPlan.size, { start: [a, b] } = this.floors[this.kind]!, from = b * wide + a, come = new Set([from]);
+    const on = (k: number): boolean => ForestPlan.walked(k % wide + 0.5, Math.floor(k / wide) + 0.5);
+    for (const k of come) {
+      for (const by of [1, -1, wide, -wide]) { if (!come.has(k + by) && k + by < wide * tall && on(k + by)) { come.add(k + by); } }
     }
-    return new Squares(ForestPlan.size, out).rects();
+    return new Squares(ForestPlan.size, [...come].map((k): Rect => [k % wide, Math.floor(k / wide), 1, 1])).rects();
   }
   // How high a tree's trunk is before its boughs, by its kind.
   static readonly tall: Readonly<Record<Trunk[3], number>> = { oak: 3.2, beech: 7, pine: 10, thorn: 1.4 };

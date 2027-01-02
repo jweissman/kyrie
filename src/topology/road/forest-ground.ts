@@ -77,9 +77,11 @@ export class ForestGround {
     let up = this.wild(x, y);
     for (const way of [...this.ways, road]) {
       const { far, i, t } = this.near(way.along, x, y), { half, bank } = way;
-      if (far > half + bank || (way === road && over)) { continue; }
+      if (far > half + bank ) { continue; }
       const own = way.along[i]![2] + (way.along[i + 1]![2] - way.along[i]![2]) * t;
-      up = own + (up - own) * this.smooth((far - half) / bank);
+      const laid = own + (up - own) * this.smooth((far - half) / bank);
+      // At the bridge it is cut where it is higher, and nowhere filled.
+      up = way === road && over ? Math.min(up, laid - 0.3) : laid;
     }
     return up;
   }

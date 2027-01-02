@@ -31,6 +31,8 @@ export class ForestPlan {
     [66, 35.4], [80, 32]], [[1, 38.5], [20, 40.6], [44, 46.6], [52, 46.2]], [[56, 45.8], [66, 44.8], [80, 41.4]],
     [[30, 2], [27, 18], [28, 33.2]], [[58, 2], [61, 20], [60, 36]], [[24, 42], [21, 58], [22, 74]],
     [[62, 45.3], [66, 60], [64, 74]]];
+  // The two fields by the village, which their hedges go all about: nobody has anything to seek there.
+  private static readonly closed = [[0, 0, 27, 31], [0, 40, 21.5, 36]] as const;
   private static had?: readonly Trunk[];
   static get trunks(): readonly Trunk[] { return this.had ??= [...this.great, ...this.sow()]; }
   private static sow(): Trunk[] {
@@ -58,6 +60,7 @@ export class ForestPlan {
   // is in the record by itself.
   static walked(x: number, y: number): boolean {
     const [wide, tall] = this.size;
+    if (this.closed.some(([l, t, w, h]) => x > l && y > t && x < l + w && y < t + h)) { return false; }
     if (ForestGround.decked(x, y, 1.6)) { return ForestGround.decked(x, y, -0.2); }
     return x > 1 && y > 2 && x < wide - 1 && y < tall - 2 && ForestGround.slope(x, y) < ForestGround.steep
       && !ForestGround.wet(x, y) && !this.hedges.some(h => ForestGround.far(h, x, y) < 0.8);

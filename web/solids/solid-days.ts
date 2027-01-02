@@ -8,7 +8,7 @@ export class SolidDays {
   static readonly over = 14;
   private static readonly past = 22;
   // How far off things are half lost in the air, from one's own eyes.
-  private static readonly thick = 230;
+  private static readonly thick = 380;
   static at({ days, lamp, bright }: Pick<SolidPlace, 'days' | 'lamp' | 'bright'>, x: number): Omit<Day, 'to'> {
     if (!days) { return { lamp, bright, ink: [1, 0.74, 0.46], sky: [0.52, 0.66, 0.95] }; }
     const { over } = this, i = Math.max(0, days.findLastIndex(({ to }, k) => k < days.length - 1 && x > to - over));

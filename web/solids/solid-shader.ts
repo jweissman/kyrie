@@ -116,21 +116,20 @@ float thrown(vec3 p, vec3 n) {
   }
   return much < .01 ? 0. : much * netted(vec2(p.x + p.y * .3, p.z * 1.2 - p.y * .8), vec2(0.), 0.) * dappled(vec3(p.xy, p.z));
 }
-float shaded(vec3 p, vec3 n) {
-  vec3 at = sunned(p + n * .07) * .5 + .5; float s = 0.; ${spread}
-  for (int i = 0; i < 5; i++) {
-    float t = turn + float(i) * 2.4, r = sqrt((float(i) + .5) / 5.) * .0011;
-    s += shut(vec3(at.xy + vec2(cos(t), sin(t)) * r, at.z - .0012));
-  }
-  return s / 5.;
-}
 float fallen(vec3 p, vec3 n, out vec3 L) {
   L = lamp.xyz; if (dot(n, L) < -.1) { return 0.; }
   float through = dappled(p); return through > .02 ? lamp.w * through * shaded(p, n) : 0.;
 }`;
 export const sunLit = `uniform highp sampler2DShadow dark; uniform mat4 sun; void dayed() {}
 const vec3 lampInk = vec3(1., .74, .46), skyInk = vec3(.52, .66, .95);
-vec3 sunned(vec3 p) { return (sun * vec4(p, 1.)).xyz; } float shut(vec3 p) { return texture(dark, p); }
+float shaded(vec3 p, vec3 n) {
+  vec3 at = (sun * vec4(p + n * .07, 1.)).xyz * .5 + .5; float s = 0.; ${spread}
+  for (int i = 0; i < 5; i++) {
+    float t = turn + float(i) * 2.4, r = sqrt((float(i) + .5) / 5.) * .0011;
+    s += texture(dark, vec3(at.xy + vec2(cos(t), sin(t)) * r, at.z - .0012));
+  }
+  return s / 5.;
+}
 ${sunWords}`;
 // The same where the day goes on along a place (SolidDays): each point has the sun and the sky of where it is.
 const daysLit = `${DaysShader.light}${sunWords}`;
@@ -290,7 +289,7 @@ uniform vec4 rows;
 float px, h, broad, mid, worn, wet = 0., gloss = .12, damp; vec3 N, ink;
 ${roughness}${stone}${others}${land}${gardenPool}
 vec3 turned(vec3 p) {
-  vec3 on = ${Kinds.is('clay')} ? at : q, dx = dFdx(on), dy = dFdy(on), X = dFdx(at), Y = dFdy(at);
+  vec3 on = ${Kinds.is('clay', 'land')} ? at : q, dx = dFdx(on), dy = dFdy(on), X = dFdx(at), Y = dFdy(at);
   float amp = ${Kinds.is('wood')} ? .012 : ${Kinds.is('rock')} ? .09 : ${Kinds.is('bark')} ? .11 : ${Kinds.is('clay')} ? .014 : ${Kinds.is('wall')} ? .034 : .024;
   vec2 g = vec2(rough(p + dx), rough(p + dy)) - h; vec3 R1 = cross(Y, N), R2 = cross(N, X); float det = dot(X, R1);
   return abs(det) > 1e-9 ? normalize(N - clamp(amp * (g.x * R1 + g.y * R2) / det, -.7, .7)) : N;
@@ -310,7 +309,7 @@ float far() {
 }
 void main() {
   if (flip.y > .5 && (at.z < flip.x || ${Kinds.is('net')})) { discard; }
-  px = looks.w > .5 ? length(at - head.xyz) / head.w : 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay')} ? at : q) + own * 61.; h = rough(p); dayed(); vec3 bent = turned(p);
+  px = looks.w > .5 ? length(at - head.xyz) / head.w : 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay', 'land')} ? at : q) + (${Kinds.is('land')} ? 0. : own * 61.); h = rough(p); dayed(); vec3 bent = turned(p);
   if (${Kinds.is('pool')}) { N = rippled(); bent = N; }
   broad = noise(p * .9); mid = noise(p * 3.1 + 9.); worn = clamp(edge * (.5 + mid), 0., 1.);
   damp = noise(at * .55 + 4.) * .6 + noise(at * 1.7) * .4;
@@ -328,7 +327,7 @@ void main() {
   if (${Kinds.is('pool')} && falls.y > 0.) { c = pooled(L, air, fall); }
   if (${Kinds.is('flame')}) { float core = clamp(dot(N, V), 0., 1.);
     c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
-  if (haze.w > 0. && looks.w > .5) { c = mix(c, heaven(normalize(vec3(at.xy - head.xy, 2.))), 1. - exp(-px * head.w / haze.w)); }
+  if (haze.w > 0. && looks.w > .5) { c = mix(c, heaven(normalize(vec3(at.xy - head.xy, 12.))), 1. - exp(-max(0., px * head.w - 9.) / haze.w)); }
   colour = vec4(mix(none, c, faded(at) * smoothstep(-.6, -2.6, at.z - lo.z - span.z)
     * smoothstep(-.1, -2.4, at.y - lo.y - span.y)), far());
 }`;
