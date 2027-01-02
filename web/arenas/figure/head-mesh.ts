@@ -188,7 +188,7 @@ export class HeadMesh {
     const { by, j, j: { head, face } } = this, { at, r, f } = Bare.spine(j, 6.85), ink = Ink.skin;
     by.tube(by.hoop({ on: at, r, f, w: 5.6, d: 5.6, push: -0.4, bones: [Bone.chest, Bone.neck, 0.35], ink,
       dark: 0.88 }, 8),
-      by.hoop({ r, f, ink, on: Space.plus(head, face.u, -5), w: 4.9, d: 5.1, push: 0.3,
+      by.hoop({ r, f, ink, on: Space.plus(head, face.u, -5), w: 4.1, d: 4.3, push: 0.3,
       bones: [Bone.neck, Bone.head, 0.7],
         dark: 0.62 }, 8));
   }

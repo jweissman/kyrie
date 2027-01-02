@@ -5,7 +5,7 @@ The optional argument is an output path. Rebuild after editing a mesh. The file 
 
 Choose a model from the gallery. Drag to turn and tilt, or use the sliders. The six silhouettes keep the same view
 at characteristic moments. Choose one, then scrub Phase to inspect a joint through the movement. Use the framing
-menu for the face or either hand. A detail follows its bone. The link fragment remembers the model, e.g. `#elephant`.
+menu for the face, chest, either hand or the boots. A detail follows its bone. The link fragment remembers the model, e.g. `#elephant`.
 
 The workshop uses the arena's packed meshes, weights, colours and pose rows. Its orthographic camera, depth buffer
 and inspection light are local to this tool. The figure studies fit each view independently. Use the arena for relative
@@ -20,13 +20,13 @@ The look texture grows by one RGBA texel per look. There are no additional bones
 
 | Selection | Before | After |
 | --- | ---: | ---: |
-| Human body including head and hair | 520 | 496 |
+| Bare human including head and hair | 520 | 496 |
 | Head and hair | 152 | 146 |
 | Both hands | 42 | 48 |
 | Elephant | 478 | 497 |
 | All 57 entries of beasts.json, one of each | 24,496 | 24,587 |
 
-The workshop's human in a tunic costs 598 triangles, in a robe 646, and in leather with sword and shield 758.
+The first workshop used 598 triangles for a tunic, 646 for a robe and 758 for a guard in leather.
 The gallery also includes the hall's separate 239-triangle rat. The counts measure geometry only.
 
 - On four legs, check the ankle meeting the paw, the tail meeting the rump, and the weight over the feet.
@@ -37,6 +37,43 @@ The gallery also includes the hall's separate 239-triangle rat. The counts measu
 
 Run `scripts/machine/heavy.sh bun test test/beasts.test.ts test/small/figure-mesh.test.ts` to check the budgets
 and the six poses of each model.
+
+## The dressed human
+
+Compare the two builds in the same outfit. Check the neckline between the shoulders, the flare of the
+cuffs and the fingers in profile. Turn a runner sideways to see the cloth lift over the knee and the sole
+roll away from the ground. The wrist, knees and boots use the existing bones.
+
+| Outfit | Triangles including gear |
+| --- | ---: |
+| Tunic | 770 |
+| Robe | 738 |
+| Leather, sword and shield | 852 |
+| Warrior in mail with cloak, helm, sword and shield | 982 |
+
+The budget is 1,000 per dressed human. A plain tunic or robe has room for the portrait head. Each new
+hand has 42 triangles, with the thumb opposing a group of fingers and the index outlined separately.
+A sword or staff closes the right hand and a shield closes the left. Mail with a shield and stones
+keeps the simple hands. The heaviest hoods and cowls with a shield keep simple shoes. A belt fastening,
+collar and cuffs are separate parts where the outfit allows. They can add draws. Check actual frame
+times in the arena.
+
+## Whole-body proportions
+
+Choose **Proportions** on a human or a sitting. The five plates share a level camera and eight equal
+divisions of standing height. Earlier applies the old proportions to the same study mesh. Current and
+Side show the build in clay. The dressed pair uses that build's ruler so that a hat cannot move the grid.
+The gold line is the chin. The numbers below use the actual head length for the selected sitter.
+
+Measure the scalp and soles on the common rest pose. Take the lowest point of the projecting jaw,
+excluding the throat. The two default builds go from 5.11 to 7.73 heads. The nine sitters span
+7.62 to 7.77. The shoulder and hip markers are joint centres. The wrist is the root of the hand.
+The elbows and knees have a slight bend in this pose.
+
+The adult flag occupies the fourth byte of the size texel. The head shrinks about the chin and
+the standing crown comes down from 116.7 to 107.8 rig units. The forward stride and grip heights
+stay in place. The shader narrows the body before turning it on the floor, moving the head, shield
+and weapon as rigid pieces. The workshop applies the same adjustments on the CPU. None adds faces.
 
 ## Head studies
 
@@ -56,15 +93,15 @@ or assignment of these paintings to random townspeople.
 
 | Sitting | Dressed triangles | Main features |
 | --- | ---: | --- |
-| Circe | 818 | Raised brow, tapered chin, swept hair and gold drops |
-| Archer | 676 | Wide-set eyes, short nose and forward chin |
-| Diotima | 802 | High cheeks, broad chin and grey waves |
-| Hector | 776 | Strong bridge, dark forelock, cropped beard and spear |
-| Merlin | 856 | Long nose, hollow cheeks, pale beard and plum cap |
-| Bradamante | 852 | Prominent bridge, forward chin and banded headcloth |
-| Priest | 772 | Exposed scalp, narrow lids and a short grey beard |
-| Smith | 754 | Broad temples, wide nose, full cheeks and brown beard |
-| Sappho | 776 | Open eyes, short nose, full upper lip and forelock |
+| Circe | 832 | Raised brow, tapered chin, swept hair and gold drops |
+| Archer | 770 | Wide-set eyes, short nose and forward chin |
+| Diotima | 816 | High cheeks, broad chin and grey waves |
+| Hector | 870 | Strong bridge, dark forelock, cropped beard and spear |
+| Merlin | 870 | Long nose, hollow cheeks, pale beard and plum cap |
+| Bradamante | 866 | Prominent bridge, forward chin and banded headcloth |
+| Priest | 786 | Exposed scalp, narrow lids and a short grey beard |
+| Smith | 848 | Broad temples, wide nose, full cheeks and brown beard |
+| Sappho | 790 | Open eyes, short nose, full upper lip and forelock |
 
 Each slider runs from −1 to 1. Nose length moves the tip forward and down. Bridge relief raises the bridge
 independently of nose width. Brow tilt also moves the outer corner of the eye. The fifteen measurements and body build

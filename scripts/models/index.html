@@ -52,6 +52,18 @@ summary{cursor:pointer}
 #strip{padding:16px 0 12px}
 #strip label{width:30%;min-width:170px}
 #strip input{margin:0}
+#measure{color:var(--gold);font-size:13px}
+#anatomy{margin:30px 0 8px;padding:20px;border-block:1px solid var(--line);background:var(--panel)}
+#anatomy p{color:var(--muted);line-height:1.55;margin:8px 0 16px}
+#plates,#landmarks{display:grid;gap:8px;grid-template-columns:repeat(5,minmax(0,1fr))}
+#plates figure{margin:0;text-align:center}
+#plates canvas{width:100%;height:auto;background:#2a363a}
+#plates figcaption{padding:7px 0}
+#landmarks{grid-template-columns:repeat(7,minmax(0,1fr));color:var(--muted)}
+#landmarks strong{display:block;font:23px Georgia;color:var(--paper);margin-top:4px}
+#anatomy h2{margin-top:6px}
+@media(max-width:750px){#plates{grid-template-columns:repeat(2,minmax(0,1fr))}#anatomy{padding:12px}
+#landmarks{grid-template-columns:repeat(4,minmax(0,1fr));font-size:12px}}
 [hidden]{display:none!important}
 #hint{color:var(--muted);font-size:13px}
 @media(max-width:850px){
@@ -132,6 +144,7 @@ output{text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
 <main><section>
 <div class="bar"><div class="row" id="modes"></div><div class="row">
 <select id="focus" aria-label="Framing"><option value="whole">Full figure</option><option value="head">Head</option>
+<option value="chest">Torso</option><option value="feet">Boots</option>
 <option value="left">Left hand</option><option value="right">Right hand</option></select>
 <button id="full" aria-label="Full screen" title="Full screen">Full screen</button></div></div>
 <canvas class="lit" id="large" aria-label="Model study. Drag to turn and tilt."></canvas>
@@ -143,12 +156,19 @@ output{text-align:right;font-variant-numeric:tabular-nums;color:var(--gold)}
 <option>Tunic</option><option>Robe</option><option>Guard</option></select></div>
 <div class="row"><span id="count"></span><span id="limit"></span></div>
 <div id="budget"><div id="used"></div></div>
+<button id="measure" hidden></button>
 <details><summary>Triangles by part</summary><div id="parts"></div></details>
 <button id="face" class="detail"><canvas class="lit"></canvas><span>Head</span></button>
 <button id="hand" class="detail"><canvas class="lit"></canvas><span></span></button></aside>
 </main>
 <div class="bar" id="strip"><h2>Silhouettes</h2><div id="hint">Drag the figure to rotate · Select a pose or detail</div>
 <label class="row"><small>Phase</small><input id="phase" type="range" min="0" max="100" value="25"></label></div>
-<div id="poses"></div></div>
+<div id="poses"></div>
+<div id="anatomy" hidden><small>Proportions · standing study</small><h2 id="subject"></h2>
+<p>The grid divides standing height into eighths. Gold marks the chin. Each build fills the same height
+from sole to scalp, with hair, boots and hats outside the measurement.</p>
+<div id="plates"></div>
+<p>Distance below the crown in head lengths, measured on the current build in the rest pose.</p>
+<div id="landmarks"></div></div></div>
 <script id="paintings" type="application/json">/* paintings */</script>
 <script type="module">/* viewer */</script></body></html>

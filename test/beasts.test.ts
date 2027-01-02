@@ -1,4 +1,5 @@
 import { expect, test } from 'bun:test';
+import { Anatomy } from '../scripts/models/anatomy';
 import { Plate } from '../scripts/models/plate';
 import { Sitter } from '../scripts/models/sitter';
 import { CreaturesTold } from '../src/cli/creatures-told';
@@ -137,6 +138,34 @@ test('the study draws every body in the same six poses, including both rat rigs'
   }
 });
 
+test('adult proportions use the bare scalp and feet, independent of the outfit', () => {
+  for (const id of ['human', 'woman', ...Sitter.groups.Sittings]) {
+    const model = new Sitter(id), body = model.neutral(true), { heads, sole } = Anatomy.measure(body);
+    expect(heads, id).toBeWithin(7.5, 8.1);
+    expect(sole).toBeWithin(0, 1);
+    expect(Looks.row(model.look)[Looks.beast * 4 + 3]).toBe(255);
+    expect(Anatomy.measure(model.neutral(true, true)).heads).toBeWithin(4.9, 5.3);
+  }
+  const plain = Anatomy.measure(new Sitter('woman').neutral(true));
+  expect(Anatomy.measure(new Sitter('woman', 'Guard').neutral(true))).toEqual(plain);
+  expect(Looks.row(Peoples.dressed('dwarf').look)[Looks.beast * 4 + 3]).toBe(0);
+});
+
+test('human hands match the grip and the covered leg ends inside the boot', () => {
+  const plain = new Sitter('human'), guard = new Sitter('woman', 'Guard'), robe = new Sitter('woman', 'Robe');
+  for (const side of ['left', 'right']) {
+    expect(plain.look.parts).toContain(side + ' fingers');
+    expect(guard.look.parts).toContain(side + ' grip');
+  }
+  expect(plain.look.parts).toContain('breeches');
+  expect(robe.look.parts).toContain('stockings');
+  for (const sitter of [plain, guard, robe]) {
+    expect(sitter.look.parts).toContain('boots');
+    for (const part of ['hands', 'hose', 'shoes']) { expect(sitter.look.parts).not.toContain(part); }
+    expect(sitter.study('run', 0.25).faces.length).toBeLessThanOrEqual(1000);
+  }
+});
+
 test('the painting follows its model through the workshop and the arena', () => {
   for (const [sitting, portrait] of Object.entries(Likenesses.all)) {
     const model = new Sitter(sitting), { look } = Peoples.dressed('human', { sitting });
@@ -149,7 +178,7 @@ test('the painting follows its model through the workshop and the arena', () => 
     expect(look.parts.filter(p => ['swept', 'hair', 'scalp', 'coif'].includes(p))).toHaveLength(1);
     expect(look.parts).not.toContain('head');
     expect(model.parts.portrait).toBeLessThan(200);
-    expect(model.study('stand', 0).faces.length, sitting).toBeLessThan(900);
+    expect(model.study('stand', 0).faces.length, sitting).toBeLessThanOrEqual(1000);
     const bust = model.bust();
     expect(bust.faces.length).toBe(model.study('walk', 0).faces.length - (model.parts.spear ?? 0));
     for (const yaw of [-Math.PI / 2, 0, Math.PI / 2, Math.PI]) {
@@ -157,7 +186,7 @@ test('the painting follows its model through the workshop and the arena', () => 
       expect(plate.pixels[(32 * 64 + 32) * 4 + 3]).toBe(255);
     }
   }
-  expect(Peoples.dressed('human').look.parts).not.toContain('portrait');
+  expect(Peoples.dressed('human').look.sitting).toBeUndefined();
   expect(Peoples.dressed('human', { sitting: 'unknown' })).toEqual(Peoples.dressed('human'));
   expect(Peoples.dressed('dwarf', { sitting: 'sitting-merlin' })).toEqual(Peoples.dressed('dwarf'));
 });

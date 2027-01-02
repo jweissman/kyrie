@@ -7236,3 +7236,22 @@ Trade-off: things compete with spells for five places, so a place has to be wort
   pixel per look. The stride of a vertex and the two displacements it can take stay the same.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-755. Row OR-14320.
+
+### DR-757 · Count the whole dressed human within a thousand triangles · 2027-01-01 · active
+
+- Spend the room in a plain outfit on the head, the turn of the hand around a haft, the bend of
+  the knee and the sole of the boot. A heavy outfit can keep the simpler hands or shoes.
+  Count the clothes and gear with the wearer. The common bare body stays under five hundred.
+- Inspect the chest and feet as closely as the face and hands, in motion too.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-body.md). Adds to DR-748 and DR-756. Row OR-14320.
+
+### DR-758 · Draw the standing adult close to eight heads tall · 2027-01-01 · active
+
+- Measure from the sole to the crown of the skull, leaving hair, boots and headgear out.
+  Keep the small differences in the chins of the sitters. Study the figure from the front and side,
+  plain and dressed, on a grid of eighths.
+- Narrow the adult across the shoulders and through the chest. Keep the stride, the grip and
+  the shape of a shield. Other peoples keep their own proportions.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-proportions.md). Adds to DR-757. Row OR-14320.

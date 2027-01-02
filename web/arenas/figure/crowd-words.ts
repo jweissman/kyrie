@@ -1,5 +1,6 @@
 import { Bone, Bones } from './bones';
-import { Looks } from './inks';
+import { Stature } from './stature';
+import { Ink, Looks } from './inks';
 
 // What the card is told of a figure. A corner is moved as its bones are in the two poses they are between, turned the
 // way they face, and put on the page by the floor's own slant: the joints lie as the floor does, and what is round
@@ -50,14 +51,41 @@ void main() {
   mat3 turn = mat3(c, s, 0, -s, c, 0, 0, 0, 1);
   vec3 whole = corner + trait(one) + trait(two), centre = middle;
   if (int(hung.x) == ${Bone.round}) { whole = about(whole); centre = about(centre); }
-  vec3 p = turn * (vec4(whole, 1) * to) / 100., on = turn * (vec4(centre, 1) * to) / 100.;
+  vec4 form = texelFetch(looks, ivec2(${Looks.beast}, int(pose.w)), 0);
+  bool adult = form.a > .5, skull = int(hung.x) == ${Bone.head} || int(hung.x) == ${Bone.round};
+  bool shield = int(hung.x) == ${Bone.fore} && (int(hung.w) == ${Ink.wood} ||
+    int(hung.w) == ${Ink.steel} || int(hung.w) == ${Ink.shield});
+  bool held = int(hung.x) == ${Bone.right} || shield;
+  if (adult && skull) {
+    vec3 pivot = vec3(${Bones.still.head.join(', ')});
+    centre = vec3(${Stature.centre.join(', ')});
+    whole = centre + (whole - pivot) * ${Stature.head};
+  } else if (adult && held) {
+    centre = shield ? vec3(${Stature.shield.join(', ')}) : vec3(${Stature.weapon.join(', ')});
+  } else if (adult && int(hung.x) >= ${Bone.skirt} && int(hung.x) < ${Bone.cloak}) {
+    float ease = min(1., ${Stature.depth} + .5 * max(0., to[0].x - 1.));
+    whole.x *= ease;
+    centre.x *= ease;
+  } else if (adult && int(hung.x) < ${Bone.foot}) {
+    float axis = int(hung.x) < ${Bone.upper} ? 0. : middle.x;
+    whole.x = mix(axis, whole.x, ${Stature.depth});
+    centre.x = mix(axis, centre.x, ${Stature.depth});
+  }
+  vec3 p = vec4(whole, 1) * to, on = vec4(centre, 1) * to;
+  if (adult) {
+    // Turn the head as a solid, including everything worn on it.
+    p.y = skull || held ? p.y - on.y * (1. - ${Stature.across}) : p.y * ${Stature.across};
+    on.y *= ${Stature.across};
+  }
+  p = turn * p / 100.;
+  on = turn * on / 100.;
   // Bent over their feet, which stay where they are.
   p.xy += leans.xy * max(0., p.z);
   on.xy += leans.xy * max(0., on.z);
   turned = turn * (vec4(way, 0) * to);
   colour = texelFetch(looks, ivec2(int(hung.w), int(pose.w)), 0).rgb * light * (1. - black);
   // Whether it is a beast; and how large it is, along the floor and from that to its crown.
-  vec3 own = texelFetch(looks, ivec2(${Looks.beast}, int(pose.w)), 0).rgb * vec3(1, 255. / 64., 255. / 64.);
+  vec3 own = form.rgb * vec3(1, 255. / 64., 255. / 64.);
   vec2 size = own.yz;
   float high = p.z * size.y + place.z, deep;
   // From somebody's own eyes, as the solids about them are seen (OwnEyes).

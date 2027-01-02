@@ -1,10 +1,11 @@
-import { Bone, Bones } from '../../web/arenas/figure/bones';
+import { Bone } from '../../web/arenas/figure/bones';
+import { Stature } from '../../web/arenas/figure/stature';
 import { Scan } from '../../web/arenas/figure/scan';
 import { Space, type V } from '../../web/arenas/figure/space';
 import type { Focus, Point, Study } from './sitter';
 
 export interface View { yaw: number; pitch: number; focus: Focus; mode: string; zoom: number; bust?: boolean;
-  roll?: number }
+  roll?: number; ruler?: { crown: number; sole: number } }
 interface Vertex { x: number; y: number; z: number; rgb: V; bone: number }
 
 // An orthographic inspection light. Depth is in model space even at the closest crop.
@@ -34,8 +35,8 @@ export class Plate {
       rgb: mode === 'Silhouette' ? [28, 31, 32] : [ink[0] * k, ink[1] * k, ink[2] * k] };
   }
   private frame(pts: Vertex[], { focus, zoom }: View, head: number): void {
-    const bone = { head, whole: -1, left: Bone.hand, right: Bone.hand + 1 }[focus];
-    const crop = pts.filter(p => bone < 0 || p.bone === bone);
+    const bone = { head, whole: -1, chest: Bone.chest, feet: Bone.foot, left: Bone.hand, right: Bone.hand + 1 }[focus];
+    const crop = pts.filter(p => bone < 0 || p.bone === bone || (focus === 'feet' && p.bone === Bone.foot + 1));
     const list = crop.length ? crop : pts.filter(Boolean);
     const xs = list.map(p => p.x), ys = list.map(p => p.y);
     const l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys);
@@ -47,9 +48,16 @@ export class Plate {
   }
   draw({ points, faces, head }: Study, view: View): this {
     const pts = points.map(p => Plate.project(p, view));
-    if (view.bust) {
-      const { r, u } = Space.turned(view.yaw, -view.pitch), scale = Math.min(this.height, this.width) * view.zoom / 35;
-      const x = Space.dot(Bones.still.head, r), y = Space.dot(Bones.still.head, u);
+    if (view.ruler) {
+      const { crown, sole } = view.ruler, scale = this.height * 0.86 / (crown - sole);
+      pts.forEach(p => {
+        p.x = this.width / 2 + p.x * scale;
+        p.y = this.height * 0.93 + (p.y + sole) * scale;
+      });
+    } else if (view.bust) {
+      const { r, u } = Space.turned(view.yaw, -view.pitch);
+      const scale = Math.min(this.height, this.width) * view.zoom / (35 * Stature.head);
+      const x = Space.dot(Stature.centre, r), y = Space.dot(Stature.centre, u);
       const c = Math.cos(view.roll ?? 0), s = Math.sin(view.roll ?? 0);
       pts.forEach(p => {
         const dx = p.x + x, dy = p.y + y;

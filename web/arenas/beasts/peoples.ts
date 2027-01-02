@@ -58,7 +58,7 @@ export class Peoples {
     const on = { body: clad ? body ?? (n % 3 === 2 ? 'ring' : 'leather') : 'cloth', weapon: as, feet: 'boots',
       head: heads && this.one(heads, n), shield: soldier && arms !== 'spear' && arms ? 'round_shield' : undefined };
     const calling = robe ? 'mage' : soldier ? 'warrior' : 'commoner';
-    const { look, stance } = Callings.dressed(calling, on, this.inks(people, n));
+    const { look, stance } = Callings.clad(calling, on, this.inks(people, n));
     const worn = look.parts.filter(p => p !== drawn);
     const form = portrait?.build ?? build;
     const woman = form === 'woman' || (!form && name === 'human' && (n % 6 === 2 || n % 6 === 4));
@@ -68,11 +68,12 @@ export class Peoples {
     if (portrait) {
       const cut = more.some(p => ['swept', 'scalp', 'coif'].includes(p));
       const onHead = all.filter(p => p !== 'head' && (!cut || p !== 'hair'));
-      return { stance, look: { sitting, size, parts: onHead, build: portrait.build, face: portrait.face,
-        inks: { ...look.inks, ...portrait.inks } } };
+      return { stance, look: Callings.human({ sitting, size, parts: onHead, build: portrait.build, face: portrait.face,
+        inks: { ...look.inks, ...portrait.inks } }) };
     }
     const features = woman ? { jaw: -0.7, cheeks: 0.55, nose: -0.32, brow: 0.4, eyes: 0.2, ...face } : face;
-    return { stance, look: { ...look, face: features, size, parts: all, build: woman ? 'woman' : 'man' } };
+    const base = { ...look, face: features, size, parts: all, build: woman ? 'woman' : 'man' } as const;
+    return { stance, look: name === 'human' ? Callings.human(base) : base };
   }
   private static vat(all: readonly DyeName[], n: number): V { return Dyes.vat(this.one(all, n), n % 5 / 4); }
   // The colours of one of them. A bald head has the shape of one with hair, in the colour of its skin.
