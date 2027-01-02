@@ -2847,7 +2847,9 @@ Feature: Fights that cost
       over five milliseconds, each film is a second and a half about that moment
     Status: closed (1 Jan, reels-0101): the films starved on a slow page, as up to six frames went by between two pictures for five
       cards: with the processor throttled eight times each had five pictures in four seconds, and the last came at 1.7 s. Now all five
-      go by 2.7 s, at twelve a second, and the first at 0.4; unthrottled, all are whole within a second. Some choices showed
+      go by 2.7 s, at twelve a second, and the first at 0.4; unthrottled, all are whole within a second. At the fifth level,
+      which is the signature's own choice, the page failed as it was laid: the cards of the level before stood there, most with no
+      picture and the rest still. Some choices showed
       nothing of themselves, and their scenes are mended; those that are nothing by the rules are for HallOffers not to offer. On the
       page: test/hall-films-browser
 

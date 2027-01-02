@@ -18,11 +18,11 @@ export class HallLevel {
   }
   // The page of them, the words at once and the pictures when they have come.
   lays(offers: Offered): HTMLElement[] {
-    const { charm } = offers, all = HallLessons.told(offers);
+    const over = HallLessons.over(offers), all = HallLessons.told(offers);
     this.cards = all.map(this.card.bind(this));
     for (const [n, film] of this.early) { this.shows(film, n); }
     this.early.clear();
-    return charm ? [this.middle(HallLessons.charms[charm]!.name), ...this.cards] : this.cards;
+    return over ? [this.middle(over), ...this.cards] : this.cards;
   }
   // The picture of one of them has come.
   shows(film: Film, n: number): void {
@@ -36,10 +36,10 @@ export class HallLevel {
     this.early.clear();
     this.reels.away();
   }
-  private middle(name: string): HTMLElement {
+  private middle({ name, asks }: { name: string; asks: string }): HTMLElement {
     const box = HallLevel.made('div', 'hall-charm');
     box.append(HallLevel.made('b', '', name), HallLevel.made('span', '',
-      this.warned ? 'Where?' : 'Where? It stays there for good.'));
+      this.warned ? asks : `${asks} It stays there for good.`));
     this.warned = true;
     return box;
   }

@@ -59,6 +59,13 @@ class Films {
 }
 describe('the films of what a level offers', () => {
   test('differ for every spell, in every place it can go to', () => { expect(Films.same(Films.spells)).toEqual([]); });
+  test('are shown on a page that can be laid, whatever is offered', () => {
+    const { spells, arts, charms, signature, masteries } = Films;
+    for (const [, offers] of [...spells, ...arts, ...charms, ...signature, ...masteries]) {
+      expect([HallLessons.over(offers)?.name ?? 'None', ...HallLessons.told(offers).flatMap(c => [c.name, c.says])]
+        .every(Boolean)).toBe(true);
+    }
+  });
   test('differ for every art, and for each learned again', () => { expect(Films.same(Films.arts)).toEqual([]); });
   test('differ for every charm, alone and on every spell', () => { expect(Films.same(Films.charms)).toEqual([]); });
   test('differ for every way of the signature, and for every mastery', () => {
