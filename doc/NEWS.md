@@ -639,6 +639,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Every choice of a level shows its change, moving** (OR-14442); the fifth level's page had failed as it was laid, and the fourth's stood in its place.
 - **Fireball is another thing in each place** (OR-14433): as one goes, about one, and when one is struck; what waits about one is seen.
 - **The stair down is dark for under a second** (OR-14392), where it had been three and more: only what a run begins with is made there; the card is at the other spells by itself, and each is finished while a level is chosen.
+- **One walks out of Wending Cross into the forest**, and back (OR-14429): the village's east road is the road's beginning.
+- **No fire ends at a straight edge** (OR-14413), and the globe, grease and lightning are seen by day (OR-14437).
 
 ## Next to land
 

@@ -126,6 +126,8 @@ export class ArenaLens {
     if (!walks) { this.follow = undefined; }
     this.way = { from: { at: this.at, scale: this.scale }, to, long: this.still ? 1 : long, gone: 0, walks };
   }
+  // How near it is going to be, while it goes there evenly; else how near it is.
+  get nearing(): number { return this.way?.to.scale ?? this.scale; }
   // Over a place at once, at a size, and followed from there.
   stands(at: Point, scale: number): void {
     this.stop();

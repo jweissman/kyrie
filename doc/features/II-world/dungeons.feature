@@ -2567,7 +2567,8 @@ Feature: Dungeons and sites
       village's east road to the King's Road without leaving the page; the ground rises and falls by at least six squares and nobody floats
       over it or sinks; no frame over 25 ms after the first seconds at 1622x1138; the five are told apart in stills with no words; the
       light is later at each of them than at the last
-    Status: open (1 Jan); walked from end to end by address, 99 frames in 100 within 16.8 ms and three of 100 to 167. Wanting: leaves, the links to village and city, people
+    Status: open (1 Jan); walked from end to end by address, 99 frames in 100 within 16.8 ms and three of 100 to 167. It begins at the village's
+      east road, and one goes from either to the other (2 Jan). Wanting: leaves, the link to the city, people
     When: M22-beta, World
 
   @OR-14436 @P1 @requirement
