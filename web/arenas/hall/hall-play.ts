@@ -217,8 +217,8 @@ export class HallPlay {
   get aim(): number { return this.cast.aim; }
   // What whoever plays is, by the name of their class.
   get calling(): Calling { return this.rules.calling; }
-  // Whether a spell is about them that waits for whoever strikes.
-  get guarded(): boolean { return !!this.rules.you?.about; }
+  // The spell that is about them, and waits for whoever strikes.
+  get guarded(): string | undefined { return this.rules.you?.about; }
   get ready(): number { return this.rules.you?.ready ?? 0; }
   // Nothing in the hall can be used yet.
   uses(): boolean { return false; }
