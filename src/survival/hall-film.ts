@@ -91,6 +91,10 @@ export class HallFilm {
     shatter: { goes: 0, foes: HallFilm.ahead, slow: 0.3, across: 13 },
     'shatter more': { goes: 0, foes: HallFilm.fours, slow: 0.2, across: 17 },
     cone_of_cold: { goes: 0, foes: HallFilm.pairs, slow: 0.5, across: 17 },
+    answers: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6], [6.4, 0.4]], across: 13, lasts: 3 },
+    'answers chain': { goes: 0, foes: [[1, 0.3], ...this.ahead, ...this.round(9), ...this.round(11)], slow: 0.2,
+      across: 17, lasts: 9 },
+    trails: { goes: 2.2, foes: [...this.near, ...this.sides, [-3.4, 0.4]], across: 15, lasts: 3.6 },
     thorns: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], lasts: 2.6 },
     'thorns more': { goes: 0, foes: [...this.round(2.4), ...this.round(5)], lasts: 3.2 },
     // What goes on from where it burst is seen where there is another crowd not far from there.
@@ -147,7 +151,9 @@ export class HallFilm {
   // The scene for one of them: by what it is, and more of it; or how it goes off in its place; or its family.
   private static shown({ spell, slot, grafts, arms: [arm, again] = [] }: Subject): Scene {
     if (slot === 'signature') { return this.scenes.signature!; }
-    const { scenes } = this, goes = spell && HallPlaces.goes(spell, slot), name = spell ?? arm ?? slot;
+    const { scenes } = this, name = spell ?? arm ?? slot;
+    // A ward is seen as it ever is, by whoever it is for.
+    const goes = spell && !(slot === 'reaction' && HallLessons.family(spell) === 'ward') && HallPlaces.goes(spell, slot);
     const kind = goes && scenes[goes] ? [goes] : [name, spell && HallLessons.family(spell)], on = `${grafts.at(-1)}`;
     const more = (grafts.length || again) && kind.map(k => scenes[`${k} ${on}`] ?? scenes[`${k} more`]).find(Boolean);
     return more || (goes && scenes[goes]) || scenes[name] || (spell && scenes[HallLessons.family(spell)])
@@ -163,11 +169,11 @@ export class HallFilm {
   private static subjects({ spells, charm, slots = [], masteries, again = [] }: Offered,
     { grafts = {}, at }: Filming): Subject[] {
     return masteries ? masteries.map(m => this.mastered(m))
-      : charm ? slots.map(({ slot, spell, charm: own = charm }) => spell
-      ? { slot, spell, grafts: [...grafts[spell] ?? [], own] } : { slot, grafts: [], alone: own })
-      : spells.map(one => HallArts.is(one)
+      : [...charm ? slots.map(({ slot, spell, charm: own = charm }): Subject => spell
+        ? { slot, spell, grafts: [...grafts[spell] ?? [], own] } : { slot, grafts: [], alone: own }) : [],
+      ...spells.map((one): Subject => HallArts.is(one)
         ? { slot: 'area', arms: again.includes(one) ? [one, one] : [one], grafts: [] }
-        : { slot: at ?? HallLessons.slot(one), spell: one, grafts: [] });
+        : { slot: at ?? HallLessons.slot(one), spell: one, grafts: [] })];
   }
   // How long all of those together are, in ticks.
   static long(offers: Offered, how: Filming): number {
@@ -220,8 +226,15 @@ export class HallFilm {
   // How many ticks there are of it.
   get lasts(): number { return HallFilm.ticks(this.scene); }
   private get across(): number { return this.scene.across ?? 9; }
-  // Whatever is told of it is framed by this.
-  get framing(): HallFraming { return new HallFraming(this.across, HallFilm.tall); }
+  // Whatever is told of it is framed by this, and whoever is nearest as it begins, so that somebody is there from the
+  // first of it.
+  get framing(): HallFraming {
+    const framing = new HallFraming(this.across, HallFilm.tall), { at: [x, y], foes } = this;
+    const [first] = foes.map(({ at }): Place => [at[0] - x, at[1] - y])
+      .sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    if (first) { framing.begins(first); }
+    return framing;
+  }
   get foes(): readonly Body[] { return this.fight.foes; }
   get corpses(): readonly Body[] { return this.fight.corpses; }
   get at(): Place { return this.fight.player.at; }

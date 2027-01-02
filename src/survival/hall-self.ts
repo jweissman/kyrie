@@ -70,11 +70,17 @@ export class HallSelf {
   // for, while there is a slot for one more; and of the third circle even when there is none.
   get lessons(): readonly (SpellId | ArmId)[] {
     if (this.calling !== 'mage') { return HallArts.lessons(this.arms); }
-    const { pack: { creature, sockets } } = this;
-    const books = Advancement.learnable(creature), full = sockets.every(s => s.spell ?? s.thing);
-    const first = HallLessons.first.filter(id => books.length && !creature.state.learnedAbilities.includes(id));
-    const all = [...first, ...books];
-    return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
+    const { studies: some, pack: { sockets } } = this;
+    if (sockets.every(s => s.spell ?? s.thing)) { return HallLessons.late.filter(id => some.includes(id)); }
+    // Those that have a way in a place where nothing is yet, if any has.
+    const fit = some.filter(id => this.room(id) >= 0);
+    return fit.length ? fit : some;
+  }
+  // All that they could learn now, whether there is a place for it or something would go out of one.
+  get studies(): readonly SpellId[] {
+    const { creature, creature: { state: { learnedAbilities } } } = this.pack, books = Advancement.learnable(creature);
+    const first = HallLessons.first.filter(id => books.length && !learnedAbilities.includes(id));
+    return HallLessons.ids.filter(id => books.includes(id) || first.includes(id));
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
   // to: the place that was chosen for it, whatever stands there.
@@ -101,13 +107,19 @@ export class HallSelf {
     this.reads();
     return pack.at(spell) === to;
   }
-  // Which socket it would go to.
+  // Which socket it would go to: an empty one that it has a way for, its own before all others; or else the last, where
+  // every spell has one.
   into(spell: SpellId): number {
+    const at = this.room(spell);
+    return at >= 0 ? at : slotNames.indexOf('reaction');
+  }
+  private room(spell: SpellId): number {
     const { spells, tools, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
     const at = ([own, 'area', 'aura', 'reaction'] as const)
-      .find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
-    const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing);
-    return at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
+      .find(s => HallPlaces.of(spell, s) && !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
+    const second = HallPlaces.of(spell, 'area')
+      ? this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing) : -1;
+    return at ? slotNames.indexOf(at) : second;
   }
   private static at(n: number): SlotName { return HallPack.slot(n); }
   private static readonly second = HallPack.second;

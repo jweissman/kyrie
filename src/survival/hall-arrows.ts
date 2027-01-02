@@ -1,4 +1,4 @@
-import { HallClock } from './hall-clock';
+import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Place } from './hall-types';
@@ -6,20 +6,19 @@ import type { Place } from './hall-types';
 // Protection from Arrows in the aura (DR-735): whatever is shot at whoever plays stops in the air an arm's length off
 // them, hangs there and drops. The rules lay it on them, and say how much harm it takes before it is worn out
 // (missileWard); then it is a while before there is another. Spells, clubs and teeth come through it as ever.
-export class HallArrows implements Stands {
+export class HallArrows extends HallRested implements Stands {
   // How far off they stop, in squares; and how many seconds are between two.
   static readonly is = { far: 1.05, rests: 9, lays: 'arrow_ward' } as const;
-  private ready = 0;
   private up = false;
-  constructor(readonly ability: string, private readonly around: Around) {}
+  constructor(readonly ability: string, private readonly around: Around) { super(); }
   // How much harm it would take yet.
   get left(): number {
     return this.around.player.fighter.statuses.find(s => s.id === HallArrows.is.lays)?.amount ?? 0;
   }
   on(tick: number): void {
     const { around, left } = this;
-    if (this.up && !left) { [this.up, this.ready] = [false, tick + HallArrows.is.rests * HallClock.ticks]; }
-    if (left || tick < this.ready) { return; }
+    if (this.up && !left) { this.up = false; this.gone(tick, HallArrows.is.rests); }
+    if (left || !this.due(tick)) { return; }
     this.ends();
     around.self(this.ability, String(tick));
     this.up = true;

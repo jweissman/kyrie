@@ -66,13 +66,14 @@ export class HallReels {
     for (const reel of this.shown) { reel.plays(ms); }
     this.scene.play = this.hall;
   }
-  // Which of them is drawn next: whichever is pointed at, until it is well ahead of what is seen of it; then any that
-  // has no picture yet; then any that would have to wait; and then one after another, until each is whole.
+  // Which of them is drawn next: any that has no picture yet, so that none is black while another goes; then whichever
+  // is pointed at, until it is well ahead of what is seen of it; then any that would have
+  // to wait; and then one after another, until each is whole.
   private next(): HallReel | undefined {
     const { ahead } = HallReels.is, chosen = this.reels[this.chosen];
     const all = [...this.shown].filter(reel => !reel.done)
       .sort((a, b) => Number(b === chosen) - Number(a === chosen));
-    return all.find(reel => reel === chosen && reel.ahead < ahead) ?? all.find(reel => !reel.begun)
+    return all.find(reel => !reel.begun) ?? all.find(reel => reel === chosen && reel.ahead < ahead)
       ?? all.find(reel => reel.goes && reel.ahead < ahead) ?? all[0];
   }
   // Whether there was anywhere to draw it.

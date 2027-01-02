@@ -26,8 +26,8 @@ export class HallShatter extends HallRested implements Stands {
   private get far(): number { return HallShatter.far * this.cast.large; }
   on(tick: number): void {
     for (const force of this.later.due(tick)) { this.goes(tick, force); }
-    if (tick < this.ready || !this.best([])) { return; }
-    this.rests(tick, HallShatter.every);
+    if (!this.due(tick) || !this.best([])) { return; }
+    this.gone(tick, HallShatter.every);
     this.later.sets(tick, this.cast);
   }
   private frozen(this: void, around: Around, foe: Body): boolean { return around.cold(foe) >= 3; }

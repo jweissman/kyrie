@@ -3323,11 +3323,15 @@
     "test/hall-nova.test.ts": 950,
     "test/forest-road.test.ts": 5700,
     "test/forest-stand.test.ts": 8500,
-    "test/build-told.test.ts": 700,
-    "test/hall-places.test.ts": 500,
+    "test/build-told.test.ts": 4500,
+    "test/hall-places.test.ts": 900,
     "test/hall-left.test.ts": 100,
     "test/hall-line.test.ts": 300,
-    "test/hall-films.test.ts": 9800,
+    "test/hall-films-always.test.ts": 7800,
+    "test/hall-films-often.test.ts": 4200,
+    "test/hall-films-struck.test.ts": 3400,
+    "test/hall-films.test.ts": 6900,
+    "test/hall-offered.test.ts": 4200,
     "test/hall-films-browser.test.ts": 340
   }
 }

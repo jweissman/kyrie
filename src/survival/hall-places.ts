@@ -8,9 +8,11 @@ import type { SpellId } from './hall-types';
 export type Tool = 'line' | 'vessel' | 'light';
 export type Kind = Family | Tool | 'worn';
 // How it goes off there: as its own kind does; oftener, and less at a time; on whoever strikes by hand; or about one,
-// at a blow; or, of a line, how it takes hold. all,
-// sphere: let go by the hand, as many small ones at once, or as one great sphere.
-export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds' | 'all' | 'sphere';
+// at a blow; or all of it at whoever strikes, and then it rests (answers); or, of a field, left all along one's way
+// (trails), or a ball that goes oftener, for a shorter while (rolls); or, of a line, how it takes hold. all, sphere:
+// let go by the hand, as many small ones at once, or as one great sphere.
+export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds' | 'answers' | 'trails'
+  | 'rolls' | 'all' | 'sphere';
 // A kind in one of the places: how it goes off there, and the words for that; and what each charm upon it does there,
 // where that is another thing than elsewhere.
 // large: of a sphere, what part of the greatest it is.
@@ -49,18 +51,44 @@ export class HallPlaces {
   };
   private static readonly sphere: Cell = { goes: 'sphere', says: 'One great sphere of cold, out from you.',
     on: { fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } };
+  // All of it at whoever strikes: what a charm does to it is as it ever is; but of a field, of which a second lies
+  // beyond them.
+  private static readonly answers: Cell = { goes: 'answers', says: '', on: {} };
+  private static readonly laid: Cell = { ...this.answers, on: { fork: 'And another beyond whoever struck.' } };
+  private static readonly trails: Cell = { goes: 'trails', says: '', on: { fork: '' } };
   private static readonly hand: Readonly<Record<string, Partial<Record<SlotName, Partial<Cell>>>>> = {
-    burning_hands: { aura: { ...this.thorns, says: 'Flames lick at whoever strikes you.' }, signature: this.ring },
-    ray_of_frost: { aura: { ...this.thorns, says: 'Chills whoever strikes you.' },
-      signature: { ...this.ring, says: 'A lesser sphere of frost, out from you.' } },
-    scorching_ray: { aura: { ...this.thorns, says: 'Burns whoever strikes you.' },
-      signature: { ...this.ring, large: 0.75 } },
-    magic_missile: { aura: { ...this.thorns, says: 'A missile for whoever strikes you.' }, signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
+    magic_missile: { aura: { ...this.thorns, says: 'A missile for whoever strikes you.' },
+      signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
+    burning_hands: { aura: { ...this.thorns, says: 'Flames lick at whoever strikes you.' },
+      reaction: { ...this.answers, says: 'Flames out at whoever strikes you.' }, signature: this.ring },
+    flaming_sphere: { area: { goes: 'rolls', says: 'Rolls into the thickest of them, and bursts.' },
+      reaction: { ...this.answers, says: 'A ball rolls out, as you are struck.' } },
+    web: { aura: { ...this.trails, says: 'Small webs, left all along your way.' },
+      reaction: { ...this.answers, says: 'Spun on whoever strikes you, and those behind.' } },
     fireball: { aura: { says: 'Sets fire to whoever strikes you.' },
       signature: { says: 'One great sphere of fire, out from you.' } },
-    ice_storm: { signature: { says: this.sphere.says } },
-    cone_of_cold: { signature: this.sphere },
-    lightning_bolt: { signature: { ...this.sphere, says: 'A sphere of lightning, leaping from its edge.' } },
+    invulnerability: { reaction: { ...this.answers, says: 'Up at a blow. Spells die on it.' } },
+    protection_from_arrows: { reaction: { ...this.answers, says: 'Up at a blow. The next shafts drop.' } },
+    ray_of_frost: { aura: { ...this.thorns, says: 'Chills whoever strikes you.' },
+      reaction: { ...this.answers, says: 'A ray through whoever strikes you, and on.' },
+      signature: { ...this.ring, says: 'A lesser sphere of frost, out from you.' } },
+    scorching_ray: { aura: { ...this.thorns, says: 'Burns whoever strikes you.' },
+      reaction: { ...this.answers, says: 'All its heat on whoever strikes you.' },
+      signature: { ...this.ring, large: 0.75 } },
+    acid_arrow: { aura: { ...this.thorns, says: 'Eats at whoever strikes you.' },
+      reaction: { ...this.answers, says: 'An arrow for whoever strikes you. It clings.' } },
+    grease: { aura: { ...this.trails, says: 'Left all along your way. They slip there.' },
+      reaction: { ...this.laid, says: 'Laid about you. They slide away from you.' } },
+    gust_of_wind: { aura: { ...this.thorns, says: 'Blows whoever strikes you off.' },
+      reaction: { ...this.answers, says: 'Throws whoever strikes you far away.' } },
+    shatter: { aura: { says: 'Rings in whoever strikes you.' } },
+    lightning_bolt: { aura: { ...this.thorns, says: 'Leaps to whoever strikes you.' },
+      reaction: { ...this.answers, says: 'A stroke through whoever strikes you, and on.' },
+      signature: { ...this.sphere, says: 'A sphere of lightning, leaping from its edge.' } },
+    ice_storm: { aura: { ...this.trails, says: 'Hail falls all along your way.' },
+      reaction: { ...this.laid, says: 'Hail on all about you, when struck.' } },
+    cone_of_cold: { aura: { ...this.thorns, says: 'Half freezes whoever strikes you.' },
+      reaction: { ...this.answers, says: 'The whole breath, at whoever strikes you.' }, signature: this.sphere },
   };
   // The tools, by what each is in the catalogue. All else that is not a spell is worn, or only carried.
   private static readonly tools: Readonly<Record<string, Tool>> = { rope: 'line' };
@@ -80,7 +108,7 @@ export class HallPlaces {
   // What a charm upon it does there; nothing, or no words, where it does nothing.
   static charm(id: string, slot: SlotName, charm: CharmName): string | undefined {
     const own = this.of(id, slot);
-    return own?.on[charm] ?? (own && ['itself', 'often', 'all'].includes(own.goes) && HallLessons.has(id)
+    return own?.on[charm] ?? (own && ['itself', 'often', 'all', 'answers', 'trails', 'rolls'].includes(own.goes) && HallLessons.has(id)
       ? HallLessons.charms[charm]?.on[id] : undefined);
   }
   // Whether one more charm can be put on it there: one that does something, and that it has not, as a second of one is

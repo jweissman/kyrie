@@ -27,14 +27,15 @@ export class HallStroke extends HallRested implements Stands {
   on(tick: number): void {
     const { ticks } = HallClock, { every, least, waits } = HallStroke;
     for (const force of this.later.due(tick)) { this.goes(tick, force); }
-    if (tick < this.ready) { return; }
+    if (!this.due(tick)) { return; }
     const best = this.best();
-    if (!best || best.many < (tick > this.ready + waits * ticks ? 1 : least)) { return; }
-    this.rests(tick, every);
+    if (!best || best.many < (this.by || tick > this.ready + waits * ticks ? 1 : least)) { return; }
+    this.gone(tick, every);
     this.later.sets(tick, this.cast);
   }
   private best(): { way: Place; many: number } | undefined {
     const { around: { player: { at } } } = this;
+    if (this.by) { return { way: HallSpace.way(at, this.by.at), many: 1 }; }
     let best: { way: Place; many: number } | undefined;
     for (const foe of this.aim.seen(HallStroke.far * this.cast.large)) {
       const way = HallSpace.way(at, foe.at), many = this.met(this.line(at, way)).length;

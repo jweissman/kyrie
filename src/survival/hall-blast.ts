@@ -24,7 +24,7 @@ export class HallBlast extends HallRested implements Stands {
   private readonly aim: HallAim;
   private readonly way: Way;
   private many = 0;
-  private gone: Gone[] = [];
+  private out: Gone[] = [];
   constructor(readonly ability: SpellId, private readonly around: Around, private readonly cast: Cast) {
     super();
     this.aim = new HallAim(around);
@@ -33,11 +33,11 @@ export class HallBlast extends HallRested implements Stands {
   static is(id: SpellId): boolean { return id in this.ways; }
   private get far(): number { return this.way.far * this.cast.large; }
   on(tick: number): void {
-    for (const one of this.gone) { if (tick >= one.since) { this.runs(one, tick); } }
-    this.gone = this.gone.filter(g => (tick - g.since) / HallClock.ticks * this.way.pace < this.far + 1);
-    const way = tick < this.ready ? undefined : this.best();
+    for (const one of this.out) { if (tick >= one.since) { this.runs(one, tick); } }
+    this.out = this.out.filter(g => (tick - g.since) / HallClock.ticks * this.way.pace < this.far + 1);
+    const way = !this.due(tick) ? undefined : this.best();
     if (!way) { return; }
-    this.rests(tick, this.way.every);
+    this.gone(tick, this.way.every);
     for (const from of this.around.casters()) {
       for (const turned of Charms.turns(this.cast, false)) { this.goes(from, way, { turned, tick }); }
     }
@@ -45,6 +45,7 @@ export class HallBlast extends HallRested implements Stands {
   // Toward where most of them stand in it.
   private best(): Place | undefined {
     const { around: { player: { at } }, way: { least, near } } = this, all = this.aim.seen(near * this.cast.large);
+    if (this.by) { return HallSpace.way(at, this.by.at); }
     let best: Place | undefined, most = least - 1;
     for (const foe of all) {
       const way = HallSpace.way(at, foe.at), many = all.filter(f => this.in(f, at, way)).length;
@@ -57,7 +58,7 @@ export class HallBlast extends HallRested implements Stands {
     const [c, s] = [Math.cos(turned), Math.sin(turned)], way: Place = [x * c - y * s, x * s + y * c];
     for (let n = 0; n <= again; n++) {
       const id = ++this.many, since = tick + Math.round((when + n * 0.6) * HallClock.ticks);
-      this.gone.push({ id, from, way, since, force: force / 2 ** n, met: new Set() });
+      this.out.push({ id, from, way, since, force: force / 2 ** n, met: new Set() });
       around.say({ kind: 'casts', id, ability, at: from, way, far, lasts: far / pace });
     }
   }

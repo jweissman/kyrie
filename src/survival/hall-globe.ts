@@ -1,6 +1,7 @@
 import { Conditions } from '../ports/conditions';
 import { Content } from '../content';
 import { HallClock } from './hall-clock';
+import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Passing, Stands } from './hall-standing';
 import type { Place } from './hall-types';
@@ -8,13 +9,13 @@ import type { Place } from './hall-types';
 // A globe about whoever plays, which spells die on and everybody else walks through (DR-735, OR-14363). The rules lay
 // it on them, for as many rounds as they have levels, and say which spells it stops (stopsSpell); the hall says only
 // how far off them that is. Once it is gone it is a while before there is another.
-export class HallGlobe implements Stands {
+export class HallGlobe extends HallRested implements Stands {
   // How far about them it stands, as the books have it, in squares; and how many seconds are between two.
   static readonly is = { far: 2, rests: 8 } as const;
   private readonly lays: string;
-  private ready = 0;
   private up = false;
   constructor(readonly ability: string, private readonly around: Around) {
+    super();
     const laid = Content.abilities.find(a => a.id === ability)?.effects.find(e => e.kind === 'apply');
     if (laid?.kind !== 'apply') { throw new Error(`${ability} lays nothing on whoever casts it`); }
     this.lays = laid.status;
@@ -22,8 +23,8 @@ export class HallGlobe implements Stands {
   private get stands(): boolean { return this.around.player.fighter.statuses.some(s => s.id === this.lays); }
   on(tick: number): void {
     const { around, stands } = this;
-    if (this.up && !stands) { [this.up, this.ready] = [false, tick + HallGlobe.is.rests * HallClock.ticks]; }
-    if (this.up || stands || tick < this.ready) { return; }
+    if (this.up && !stands) { this.up = false; this.gone(tick, HallGlobe.is.rests); }
+    if (this.up || stands || !this.due(tick)) { return; }
     around.self(this.ability, String(tick));
     this.up = true;
     const rounds = around.player.fighter.statuses.find(s => s.id === this.lays)?.remaining ?? 0;

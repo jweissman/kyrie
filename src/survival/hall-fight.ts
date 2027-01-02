@@ -326,6 +326,7 @@ export class HallFight {
   private cast(by: Body, ability: string): boolean {
     const { player, player: { fighter } } = this, { hp } = fighter;
     if (!HallRules.up(fighter)) { return false; }
+    this.slots.blown(by, this.tick);
     if (player.wards) { this.say({ kind: 'wards', who: fighter.id, left: --player.wards }); return false; }
     this.rules.falls(by.fighter, ability, fighter, { when: String(this.tick), level: 3, force: 0.5 });
     this.told({ with: ability, way: HallSpace.way(by.at, player.at) });

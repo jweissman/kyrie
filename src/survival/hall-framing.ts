@@ -22,6 +22,8 @@ export class HallFraming {
     }
     box[1] = Math.min(box[1], -HallFraming.is.head);
   }
+  // Somebody stands so far from whoever plays as it begins.
+  begins([x, y]: Place): void { this.holds(x, y, 0); }
   private holds(x: number, y: number, far: number): void {
     const { box } = this, by = far * HallFraming.is.reach;
     Object.assign(box, [Math.min(box[0], x - by), Math.min(box[1], y - by), Math.max(box[2], x + by),

@@ -28,7 +28,8 @@ export class HallArrow extends HallRested implements Stands {
   private static clings({ fighter: { statuses } }: Body): boolean { return statuses.some(s => s.id === 'acid_clinging'); }
   private whom(): Body[] {
     const { aim, cast: { large } } = this;
-    return aim.strongest(aim.seen(HallArrow.reach * large).filter(f => !HallArrow.clings(f)));
+    const all = aim.strongest(aim.seen(HallArrow.reach * large).filter(f => !HallArrow.clings(f))), { by } = this;
+    return by && all.includes(by) ? [by, ...all.filter(f => f !== by)] : all;
   }
   on(tick: number): void {
     const { around, cast } = this;
@@ -42,8 +43,8 @@ export class HallArrow extends HallRested implements Stands {
         }
       }
     }
-    if (tick < this.ready || !this.whom().length) { return; }
-    this.rests(tick, HallArrow.every);
+    if (!this.due(tick) || !this.whom().length) { return; }
+    this.gone(tick, HallArrow.every);
     this.later.sets(tick, cast);
   }
   private looses(from: Place, to: Body, { tick, ...sent }: Sent): void {
