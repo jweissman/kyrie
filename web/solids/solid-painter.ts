@@ -205,6 +205,7 @@ export class SolidPainter {
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };
+    const leaves = SolidPainter.crowned(told, frame);
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     const wet = Number.isFinite(place.edge);
     if (wet) {
@@ -218,10 +219,10 @@ export class SolidPainter {
     this.onto(this.full, () => {
       if (OwnEyes.on) { this.heaven(kept, told); }
       // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
-      this.nearest(kept, told, seen);
+      this.nearest(kept, told, seen, leaves);
       gl.depthFunc(gl.EQUAL);
       this.solids(kept, told, seen);
-      if (place.airy) { this.airy!.coloured(place.airy, told, scene.pictures); }
+      if (place.airy) { this.airy!.coloured(place.airy, leaves, scene.pictures); }
       gl.depthFunc(gl.LEQUAL);
       if (place.airy) { this.airy!.mist(place.airy, told, scene.pictures); }
       if (!wet) { return; }
@@ -229,6 +230,13 @@ export class SolidPainter {
       scene.drawWater();
     });
     this.laid(kept, told, this.full.laid.picture);
+  }
+  // How the leaves are told of the place. In a fight the crowns are open so far about whoever plays (Frame.opens),
+  // before them and behind them, and lower down, to over the hedges; their shadow is laid once, and lies there still.
+  static crowned(told: Told, { opens, storeys }: Pick<Frame, 'opens' | 'storeys'>): Told {
+    const { well: [x, y] = [], rows: [top, high, , edge] = [] } = told;
+    return opens ? { ...told, well: [x!, y!, opens.reach * storeys!.view.scale, 1],
+      rows: [top!, high!, -99, edge!], bough: [1.4, 0, 0, 0] } : { ...told, bough: [2.2, 0, 0, 0] };
   }
   // What is between the eye and whoever plays, over them.
   before(): void {
@@ -255,13 +263,13 @@ export class SolidPainter {
     gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
   }
-  private nearest({ scene, by, loose }: Kept, told: Told, seen: readonly Block[]): void {
+  private nearest({ scene, by, loose }: Kept, told: Told, seen: readonly Block[], leaves: Told): void {
     const { card: { gl } } = this;
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
     by.near.use(told);
     scene.draw(seen);
     loose.each(moved => { by.near.use({ moved }); });
-    if (scene.place.airy) { this.airy!.nearest(scene.place.airy, told); }
+    if (scene.place.airy) { this.airy!.nearest(scene.place.airy, leaves); }
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
   }
   private solids({ scene, by, loose }: Kept, told: Told, seen: readonly Block[]): void {
