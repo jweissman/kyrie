@@ -28,7 +28,7 @@ export class PiecePainter {
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source,
     boxed: true }));
   // Those of them that whoever begins a run has in their hand, a mage or a warrior.
-  static readonly soon: readonly Shaders[] = (['forceDart', 'forceTrail', 'forceSplash', 'bit', 'steelCut'] as const)
+  static readonly soon: readonly Shaders[] = (['bolt', 'boltTail', 'boltBurst', 'boltHeavy', 'boltLeft', 'bit', 'steelCut'] as const)
     .map(of => PiecePainter.wants.find(w => w.source === PiecePainter.sources[of])!);
   private static readonly none: Four = [0, 0, 0, 1];
   private static readonly stood = [0, 1, 0] as const;

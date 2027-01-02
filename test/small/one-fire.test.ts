@@ -4,6 +4,7 @@ import { HallRats } from '../../web/arenas/hall/hall-rats';
 import { EffectPlan } from '../../web/effects/effect-plan';
 import { FireLeft } from '../../web/effects/spells/fire-left';
 import { Flame } from '../../web/effects/spells/flame';
+import { flame } from '../../web/effects/spells/flame-body';
 import { FlameShape } from '../../web/effects/spells/flame-shape';
 import { substances } from '../../web/effects/substances';
 
@@ -17,9 +18,24 @@ test('a long fire has more tongues than a small one, and not wider ones', () => 
 });
 test('what it is seen in is as far as its top is carried, whichever way over the floor', () => {
   const [l, , r, u] = Flame.at('a', held, fire).box, blown = Flame.at('a', held, { ...fire, lean: [-0.5, -0.3] }).box;
-  expect(blown[0]).toBeCloseTo(l - 0.5);
+  expect(blown[0]).toBeCloseTo(l - 0.55);
   expect(blown[2]).toBe(r);
-  expect(blown[3]).toBeCloseTo(u + 0.3);
+  expect(blown[3]).toBeCloseTo(u + 0.33);
+});
+test('the farthest of its tongues is within its box however far it leans, and nothing of it is at the border', () => {
+  const { is } = FlameShape, out: unknown[] = [];
+  for (const [wide, high] of [[0.1, 0.6], [0.5, 3.4], [2, 0.5]] as const) {
+    for (const lean of [[0, 0], [1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [1.1, -1.1]] as const) {
+      const [l, d, r, u] = FlameShape.within({ wide, high, lean, sparks: 0 });
+      for (let up = 0; up <= is.tongues; up += is.tongues / 8) {
+        const by = FlameShape.carried(up), [x, y] = [lean[0] * by, up * high - lean[1] * by];
+        const aside = Math.min(x - wide - l, r - x - wide) / high;
+        if (aside < 0.4 || y < d || y > u - 0.04 * high) { out.push([wide, lean, up]); }
+      }
+    }
+  }
+  expect(out).toEqual([]);
+  expect(flame).toContain('* within(at, W, H, turned);');
 });
 test('a flame that stands in a bowl is seen as far down as its foot goes', () => {
   const flat = Flame.at('a', held, fire).box, sunk = Flame.at('a', held, { ...fire, foot: -0.3 }).box;
