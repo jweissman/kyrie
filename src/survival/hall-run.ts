@@ -136,6 +136,7 @@ export class HallRun {
     return this.receipts;
   }
   private here(kind: FoeKind): number { return this.fight.foes.filter(f => f.kind === kind).length; }
+  private full(kind: FoeKind): boolean { return kind === 'ogre' && this.here(kind) >= HallBands.ogres; }
   // Those who come in at a tick.
   private comes(at: Place): void {
     const { fight, tide } = this;
@@ -146,6 +147,7 @@ export class HallRun {
     const here = this.here.bind(this), { tick } = fight;
     const bands = [...this.answers.come(tick, this.level, here), ...HallBands.come(tick, here)];
     for (const { kind, about } of bands.slice(0, Math.max(0, HallBands.all - fight.foes.length))) {
+      if (this.full(kind)) { continue; }
       const { n: born, at: door } = tide.place(at, this.sees, HallCast[kind].round, about);
       this.enters(HallCast.comes(kind, born, door, HallLevels.foes(this.level)));
     }
@@ -247,12 +249,15 @@ export class HallRun {
     this.dressed();
     this.say({ kind: 'masters', mastery, ...this.offers && { offers: this.offers } });
   }
-  // At the last level all who come yet come at once, from every side, as fast as there is room for them.
+  // At the last level all who come yet come at once, from every side, as fast as there is room for them, and for ogres.
   private due: FoeKind[] = [];
   private ends(): void {
     const { tide, fight, fight: { player: { at } } } = this;
-    while (this.due.length && fight.foes.length < HallBands.all) {
-      const kind = this.due.shift()!, { n, at: door } = tide.place(at, this.sees, HallCast[kind].round, true);
+    while (fight.foes.length < HallBands.all) {
+      const next = this.due.findIndex(kind => !this.full(kind));
+      if (next < 0) { return; }
+      const [kind] = this.due.splice(next, 1) as [FoeKind];
+      const { n, at: door } = tide.place(at, this.sees, HallCast[kind].round, true);
       this.enters(HallCast.comes(kind, n, door, HallLevels.foes(this.level)));
     }
   }

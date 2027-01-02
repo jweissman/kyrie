@@ -1,4 +1,5 @@
 import { Content } from '../content';
+import { HallBands } from './hall-bands';
 import { HallClock } from './hall-clock';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
@@ -24,8 +25,8 @@ export class HallAnswers {
   private static readonly every = 7 * HallClock.ticks;
   private static readonly lately = 1 - 1 / (20 * HallClock.ticks);
   private static readonly bands: Readonly<Partial<Record<FoeKind, { band: number; each: number; most: number }>>> = {
-    archer: { band: 3, each: 3, most: 12 }, ogre: { band: 1, each: 5, most: 5 }, wolf: { band: 5, each: 1, most: 24 },
-    gnoll: { band: 3, each: 2, most: 16 } };
+    archer: { band: 3, each: 3, most: 12 }, ogre: { band: 1, each: 5, most: HallBands.ogres },
+    wolf: { band: 5, each: 1, most: 24 }, gnoll: { band: 3, each: 2, most: 16 } };
   private static fiery?: ReadonlySet<string>;
   // How much harm was done of late, and how much of it by fire; how many blows came to them, and how many of those were
   // turned; how much of their pace they made; and whether there were likenesses of them.

@@ -35,14 +35,14 @@ describe('the slope of a run', () => {
   test('a club comes down where one who runs round comes to, and not where one is who has turned', () => {
     const stands = (): Body[] => [{ ...foe('ogre', 1, [0, 3.4]), pace: 0 }];
     const near = (way: (tick: number) => Place, from: number): number[] => {
-      const { all } = played(stands(), from, way, 3);
+      const { all } = played(stands(), from, way, 7);
       return all.filter(r => r.kind === 'smites').map(r => r.kind === 'smites'
         ? HallSpace.far(r.at, way(r.tick - from * HallClock.ticks - 1)) : 9);
     };
     const wide = 1.25 + HallCast.mage.round / 2;
     expect(near(round, 150)[0]).toBeLessThan(wide);
     expect(near(round, 0)[0] ?? 9).toBeGreaterThan(wide);
-    const raised = played(stands(), 150, round, 3).all.find(r => r.kind === 'raises')!.tick - 4500;
+    const raised = played(stands(), 150, round, 7).all.find(r => r.kind === 'raises')!.tick - 4500;
     const turns = (tick: number): Place => round(tick < raised + 2 ? tick : 2 * (raised + 2) - tick);
     expect(near(turns, 150)[0]).toBeGreaterThan(wide);
   });

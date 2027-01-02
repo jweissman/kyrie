@@ -2725,7 +2725,14 @@ Feature: Fights that cost
       at the most; both have the books' hit points and blows. A kobold keeps five to eight squares off, whirls its sling for nine tenths of a
       second, and the stone goes straight to where the mage was then. An ogre walks slower than the books have it, and for the mage only
       within five squares: else it goes to the thickest heap of sparks, has them come to it, and leaves them all again where it falls. Its
-      club is up for a second over a round that is marked on the floor. Fewer rats come to make room for them
+      club is up for nine tenths of a second over a round that is marked on the floor. Fewer rats come to make room for them. There are
+      two ogres at once at the most, whoever calls for them, and three goblins come for each that would have come besides (the lead, 1
+      January: "two ogres at most at once, and the club up for 0.9 s")
+    Spec: test/hall-foes.test.ts
+    In: a dead ogre
+    Test: has its club up for nine tenths of a second at the least
+    Spec: test/hall-levels.test.ts
+    Test: of ogres there are two at once at the most, however late it is, and goblins come for those that do not
     Spec: test/hall-foes.test.ts
     In: a kobold with a sling
     Test: misses whoever steps aside once the stone is in the air

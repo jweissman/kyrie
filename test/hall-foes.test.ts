@@ -119,6 +119,12 @@ describe('a dead ogre', () => {
     const goes = played(begun([comes('ogre', [2.4, 0])]), 1.5, tick => [-Math.max(0, tick - 4) * 6.75 / 30, 0]);
     expect([of(goes, 'smites').length, met(goes)]).toEqual([1, 0]);
   });
+  test('has its club up for nine tenths of a second at the least', () => {
+    expect(HallBlows.of.ogre!.up).toBeGreaterThanOrEqual(0.9);
+    const told = played(begun([HallCast.comes('ogre', 7, [2.4, 0])]), 9);
+    const [up] = of(told, 'raises'), [down] = of(told, 'smites');
+    expect(down!.tick - up!.tick).toBeGreaterThanOrEqual(0.9 * HallClock.ticks);
+  });
   test('is put aside by no rat, nor by whoever walks into it', () => {
     const ogre = comes('ogre', [4, 0]), rats = Array.from({ length: 6 }, (_, i) => HallCast.foe(i, [4 + i / 9, 1]));
     ogre.to = 'stays';
@@ -152,7 +158,7 @@ describe('the other foes on the page', () => {
     rats.does({ kind: 'raises', who: 'ogre-7', at: [1, 0], wide: 1.25 });
     rats.on(200, [0, 0]);
     expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([200,
-      { at: [1, 0], wide: 1.25, since: 200, up: 600 }]);
+      { at: [1, 0], wide: 1.25, since: 200, up: 900 }]);
     rats.does({ kind: 'throws', stone: 1, who: 'slinger-8', at: [8, 0], way: [-1, 0], what: 'stone', far: 11 });
     rats.does({ kind: 'smites', who: 'ogre-7', at: [1, 0] });
     expect([rats.all.get(8)!.whirls, rats.all.get(7)!.raised]).toEqual([undefined, undefined]);

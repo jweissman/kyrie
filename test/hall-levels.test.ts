@@ -45,6 +45,15 @@ test('those who come are the more, and the more seasoned by the books, the furth
   expect([HallLevels.foes(12), hp('goblin', 24) > hp('goblin', 16), hp('goblin', 16) > hp('goblin', 1),
     hp('ogre', 24) === hp('ogre', 1)]).toEqual([1, true, true, true]);
 });
+test('of ogres there are two at once at the most, however late it is, and goblins come for those that do not', () => {
+  const at = (seconds: number, kind: FoeKind, here: number): number => HallBands.come(seconds * HallClock.ticks,
+    k => k === 'ogre' ? here : 0).filter(b => b.kind === kind).length;
+  const late = Array.from({ length: 40 }, (_, i) => 45 + 25 * i);
+  expect(late.map(s => at(s, 'ogre', 0))).toEqual(late.map(() => 1));
+  expect([at(295, 'ogre', 2), at(45, 'goblin', 0), at(295, 'goblin', 2)]).toEqual([0, 0, 12]);
+  const guard = answer([turned], 29);
+  expect(guard.filter(k => k === 'ogre').length).toBeLessThanOrEqual(HallBands.ogres);
+});
 test('at the last level a crowd of every kind comes at once, and it is won when none is left', () => {
   const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
   const run = new HallRun('one', ground, HallRoom);
@@ -57,6 +66,9 @@ test('at the last level a crowd of every kind comes at once, and it is won when 
   expect([run.level, many > 40, kinds.size >= 5, run.over]).toEqual([HallLevels.last, true, true, false]);
   for (let i = 0; i < 20; i++) { run.on(HallRoom.start); }
   expect(run.fight.foes.length).toBeLessThanOrEqual(many);
+  expect(run.fight.foes.filter(f => f.kind === 'ogre')).toHaveLength(HallBands.ogres);
+  // Those who had no room come as the others fall.
+  for (let i = 0; i < 3; i++) { run.fight.foes = []; expect(run.won).toBe(false); run.on(HallRoom.start); }
   run.fight.foes = [];
   const end = run.on(HallRoom.start).find(r => r.kind === 'ends');
   expect([end, run.won, run.on(HallRoom.start)]).toEqual([{ kind: 'ends', by: 'won', about: 0, tick: run.fight.tick },
