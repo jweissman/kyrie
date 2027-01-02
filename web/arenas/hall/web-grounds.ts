@@ -27,7 +27,7 @@ export class WebGrounds {
   // How high the side of it goes that stops a rope that way: nothing, where the floor is lower past it.
   private holds(way: Point): number {
     const { ground } = this, { edge, past, low, tall } = WebGrounds.is, off = this.wall(way) ?? 0;
-    const from = this.on(way, off), rises = ground.high!(this.on(way, off + past)) - ground.high!(from);
+    const from = this.on(way, off), rises = ground.high ? ground.high(this.on(way, off + past)) - ground.high(from) : 0;
     if (rises < -edge) { return 0; }
     return rises > edge ? Math.min(tall, rises) : ground.clear(from, this.on(way, off + 2 * past)) ? low : tall;
   }
