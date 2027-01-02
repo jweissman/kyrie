@@ -127,7 +127,7 @@ export class HallFilm {
     // A rope is seen about somebody who is large enough, and who is not brought down by the first throw.
     heaves: { goes: 0, foes: this.file, kind: 'goblin', slow: 0.7, across: 11, lasts: 3 },
     lassoes: { goes: 0, foes: this.parted, kind: 'goblin', slow: 0.25, across: 11, lasts: 1.4 },
-    binds: { goes: 0, foes: [[2.2, -0.2], [-2.9, 0.5]], kind: 'goblin', across: 6.5, lasts: 2.8 },
+    binds: { goes: 0, foes: [[1.9, 0.5], [-2.3, 0.7]], kind: 'goblin', across: 6.5, lasts: 2.8 },
     flings: { goes: 0, foes: this.close, slow: 0.3, across: 11, lasts: 3.4, lit: 1.3 },
     pools: { goes: 0, foes: this.close, slow: 0.3, across: 11, lasts: 3.6, lit: 1.6 },
     breaks: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], across: 11, lasts: 3.8, lit: 2 },
