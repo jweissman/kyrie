@@ -7,7 +7,7 @@ type Told = Readonly<Record<string, readonly number[]>>;
 export class SolidBlocks {
   static readonly wide = 16;
   // Further off than this nothing is drawn for whoever sees the place from their own eyes (seeing, in solid-shader).
-  private static readonly far = 100;
+  private static readonly far = 260;
   // One of the three numbers of where a corner is that the order names, as the card has it.
   private static at(this: void, order: readonly number[], corners: readonly number[], each: number,
     [i, n]: U): number { return Math.fround(corners[order[i]! * each + n]!); }

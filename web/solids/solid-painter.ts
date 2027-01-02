@@ -1,3 +1,4 @@
+import { GroundHeights } from 'kyr-cartographer';
 import type { Frame } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import { ArenaWell } from '../arenas/arena-well';
@@ -6,13 +7,16 @@ import type { GlCard, Target } from '../effects/gl-card';
 import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
 import { SolidBlocks } from './solid-blocks';
+import { SolidDays } from './solid-days';
+import { SolidFile } from './solid-file';
 import { SolidGlows } from './solid-glows';
 import { SolidLit } from './solid-lit';
 import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
-import { heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
+import { dayed, heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned,
+  sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
 import type { Block, Four, SolidPlace, V } from './solid-types';
 import { SolidWarm } from './solid-warm';
@@ -22,6 +26,8 @@ import { laid, water, waterCorners, whole } from './solid-water';
 interface Kept { scene: SolidScene; lit: SolidLit; by: Programs; loose: SolidLoose; shaded?: string; was?: string }
 interface Glass { laid: Target; drawn: WebGLFramebuffer; held: readonly WebGLRenderbuffer[] }
 type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp' | 'heaven', SolidProgram>>;
+// By one lamp; by the sun; or by a sun that goes on along the place.
+type Light = ReturnType<typeof SolidPlaces.light>;
 type Told = Readonly<Record<string, readonly number[]>>;
 
 // A place that is made of solids (SolidPlaces), drawn whole by the card in the place of its floors' pictures: all of
@@ -34,7 +40,7 @@ export class SolidPainter {
   // Those for a lamp, and those for the sun.
   // And for what a garden has besides.
   private airy?: AiryPainter;
-  private readonly programs: Partial<Record<'lamp' | 'sun', Programs>> = {};
+  private readonly programs: Partial<Record<Light, Programs>> = {};
   private last?: { kept: Kept; told: Told };
   private static readonly none = Array<number>(12).fill(-99);
   private readonly notes = new StoneNotes();
@@ -64,10 +70,10 @@ export class SolidPainter {
     if (this.asked.has(name)) { return; }
     this.asked.add(name);
     try {
-      const coming = fetch(`made/${name}.light`), day = SolidPlaces.byDay(name);
-      const made = this.programs[day ? 'sun' : 'lamp'] ??= this.made(day), file = await coming;
+      const coming = fetch(`made/${name}.light`), by = SolidPlaces.light(name);
+      const made = this.programs[by] ??= this.made(by), file = await coming;
       if (!file.ok) { return; }
-      const light = new Uint8Array(await file.arrayBuffer()), net = day ? await this.netted() : undefined;
+      const light = new Uint8Array(await file.arrayBuffer()), net = by === 'lamp' ? undefined : await this.netted();
       const place = await this.warmed(name, made, { canvas, wait });
       const [w, h, d] = SoftLight.size(place);
       if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
@@ -88,39 +94,53 @@ export class SolidPainter {
     const end = performance.now() + SolidPainter.soon;
     let ready = false;
     while (!ready) {
-      if (performance.now() > end) { SolidPlaces.of(name); }
+      if (performance.now() > end) { void this.place(name); }
       await wait();
       ready = all.every(p => p.ready);
     }
     this.full = this.sized(this.full, canvas);
-    this.onto(this.full, () => { warm.use(made, SolidPlaces.byDay(name), airy); });
+    this.onto(this.full, () => { warm.use(made, SolidPlaces.light(name), airy); });
     card.gl.bindFramebuffer(card.gl.FRAMEBUFFER, null);
     card.back(); warm.begun();
-    const place = SolidPlaces.of(name)!;
+    const place = await this.place(name);
     do { await wait(); } while (!warm.done);
     return place;
+  }
+  // One so large that it would be waited for is had from a file of its own.
+  private place(name: string): Promise<SolidPlace> { return this.places[name] ??= this.stood(name); }
+  private readonly places: Record<string, Promise<SolidPlace>> = {};
+  private async stood(name: string): Promise<SolidPlace> {
+    const file = SolidPlaces.filed.includes(name) ? await fetch(`made/${name}.solids`) : undefined;
+    return file?.ok ? SolidFile.read(await file.arrayBuffer()) : SolidPlaces.of(name)!;
   }
   // The net of light, as the site's build made it; without that there is none on any bed.
   private async netted(): Promise<WebGLTexture | undefined> {
     const file = await fetch('made/net.webp');
     return file.ok ? this.card.tile(await createImageBitmap(await file.blob())) : undefined;
   }
-  private made(day: boolean): Programs {
+  private made(light: Light): Programs {
     const { card: { gl } } = this;
     return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear),
       solid: new SolidProgram(gl, solidCorners,
-      day ? sunned : solid),
+        { lamp: solid, sun: sunned, days: dayed }[light]),
       water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
-      lamp: new SolidProgram(gl, lampCorners, day ? sunSees : lampSees) };
+      lamp: new SolidProgram(gl, lampCorners, light === 'lamp' ? lampSees : sunSees) };
   }
   // Whether an arena is drawn so, and how whoever is there is lit.
   light({ storeyed }: Arena, up: number): SolidLit | undefined {
     const lit = this.kept.get(storeyed?.solids?.of ?? '')?.lit;
-    if (lit) { lit.up = up; }
+    if (lit) { lit.up = up; lit.ground = this.grounds(storeyed!); }
     return lit;
   }
+  // How high the ground is, kept for as long as the same is told.
+  private ground?: { of: unknown; heights: GroundHeights };
+  private grounds({ ground }: NonNullable<Arena['storeyed']>): GroundHeights | undefined {
+    if (ground && this.ground?.of !== ground) { this.ground = { of: ground, heights: new GroundHeights(ground) }; }
+    return ground && this.ground!.heights;
+  }
   // Whether what is loose, of such a kind, is drawn here and by no picture.
-  has({ storeyed }: Arena, kind: string): boolean { return this.kept.get(storeyed?.solids?.of ?? '')?.loose.has(kind) ?? false; }
+  has({ storeyed }: Arena,
+    kind: string): boolean { return this.kept.get(storeyed?.solids?.of ?? '')?.loose.has(kind) ?? false; }
   // Where all that is loose lies now; and its shadows, once nothing of it moves.
   private lies(kept: Kept, { arena, loose = [] }: Frame): void {
     kept.loose.ahead(arena);
@@ -133,9 +153,10 @@ export class SolidPainter {
     const { arena: { storeyed, box: [, top, , high] }, storeys, seconds } = frame;
     const { of, at: [left, over] } = storeyed!.solids!, kept = this.kept.get(of)!, { scene } = kept, { place } = scene;
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
-    const [far, open] = ArenaWell.through(well, up), { lamp, bright, lo, hi } = place;
+    const [far, open] = ArenaWell.through(well, up), { lo, hi } = place;
     this.lies(kept, frame);
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
+    const { lamp, bright } = SolidDays.at(place, (well.at[0] - x) / scale - left);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
     const glow = SolidGlows.of(glows, { from: [left, over], about: [who[0], who[1]], up, day: place.day });
     const told: Told = { glow, moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
@@ -145,7 +166,8 @@ export class SolidPainter {
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
       ...this.housed(place, who, seconds), ...OwnEyes.tells(who, tall), when: [seconds % 6400, 0, 0, 0],
-      ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
+      ...place.days ? SolidDays.told(place, who[0], scene.days) : place.day && { sun: scene.sun },
+        ...place.day && { crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };

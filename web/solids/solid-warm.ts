@@ -2,6 +2,7 @@ import type { GlCard } from '../effects/gl-card';
 import type { AiryPainter } from './airy-painter';
 import type { SolidProgram } from './solid-program';
 
+type Light = 'lamp' | 'sun' | 'days';
 type Pictures = Readonly<Record<string, readonly [number, WebGLTexture]>>;
 
 // A card does the last of a program's making at its first use, and for the solids' own that is as long as the rest of a
@@ -12,17 +13,22 @@ export class SolidWarm {
   private static readonly deep = ['open', 'back', 'grain'] as const;
   private last?: WebGLSync | null;
   constructor(private readonly card: GlCard) {}
-  // A picture of each kind that they ask for, with nothing in it. day: the sun's shadow is a flat one.
-  private pictures(day: boolean): Pictures {
+  // A picture of each kind that they ask for, with nothing in it. by: the sun's shadow is a flat one, and that of five
+  // days as many.
+  private pictures(by: Light): Pictures {
     const { gl } = this.card, flat = gl.createTexture(), deep = gl.createTexture(), dark = gl.createTexture();
     return Object.fromEntries([...SolidWarm.flat.map(name => [name, [gl.TEXTURE_2D, flat]]),
       ...SolidWarm.deep.map(name => [name, [gl.TEXTURE_3D, deep]]),
-      ['dark', [day ? gl.TEXTURE_2D : gl.TEXTURE_CUBE_MAP, dark]]]) as Pictures;
+      ['dark', [this.kind(by), dark]]]) as Pictures;
+  }
+  private kind(by: Light): number {
+    const { gl } = this.card;
+    return by === 'days' ? gl.TEXTURE_2D_ARRAY : by === 'sun' ? gl.TEXTURE_2D : gl.TEXTURE_CUBE_MAP;
   }
   // Those that draw every solid, and the leaves where there are any, in the order and as they are used: how near each
   // point is, and then its colour.
-  use({ near, solid }: Readonly<Record<'near' | 'solid', SolidProgram>>, day: boolean, airy?: AiryPainter): void {
-    const { card: { gl } } = this, all = this.pictures(day), nowhere = { eye: [0, 0, 1, 1], page: [1, 1, 1, 1] };
+  use({ near, solid }: Readonly<Record<'near' | 'solid', SolidProgram>>, by: Light, airy?: AiryPainter): void {
+    const { card: { gl } } = this, all = this.pictures(by), nowhere = { eye: [0, 0, 1, 1], page: [1, 1, 1, 1] };
     const room = this.room();
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);

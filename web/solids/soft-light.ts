@@ -1,3 +1,4 @@
+import { SolidDays } from './solid-days';
 import type { SolidPlace, V } from './solid-types';
 
 type Three = [number, number, number];
@@ -54,7 +55,7 @@ export class SoftLight {
   }
   // By day, nearly nothing of it is lost on the way, and a part of it comes back.
   private sunned([x, y, z]: V): number {
-    const [a, b, c] = this.place.lamp, { fine } = this;
+    const [a, b, c] = SolidDays.at(this.place, x).lamp, { fine } = this;
     for (let far = fine * 1.5; ; far += fine * 0.9) {
       const met = this.at(x + a * far, y + b * far, z + c * far);
       if (met) { return met === 1 ? 0 : 0.25; }

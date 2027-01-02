@@ -216,7 +216,7 @@ export class ArenaView {
     if (!shown) { return; }
     const { play } = shown.standing, lift = play.stairs.lift(play.bearing.at);
     lens.lifts((play.arena.storeyed?.up ?? 0) + lift);
-    level.at(lift, size);
+    level.at(lift, size, play.stairs.ground);
   }
   // What the best painter needs is made while the plain one draws, unless the arena has been left since; and not on a
   // phone, which has less to hold it in. spare: it is, in time that nobody waits for.
@@ -418,7 +418,7 @@ export class ArenaView {
     const above = over.laid({ lens: level, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     const about = ArenaPlaced.laid({ storeys, standing }, { lens, size, points, at }, ms, laid);
     const more = [floor, open, above, about].some(s => s?.more);
-    return { more, frame: { ...about.place, ...quiet && { quiet }, view: level, points, size,
+    return { more, frame: { ...about.place, ...quiet && { quiet }, view: level.flat, points, size,
       still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: floor ? [...floor.tiles, ...laid] : [], over: above.tiles,

@@ -24,7 +24,8 @@ export class SolidProgram {
     if (!this.at.has(name)) { this.at.set(name, this.gl.getUniformLocation(this.made, name)); }
     return this.at.get(name)!;
   }
-  // Taken up, with its values, four numbers to each or sixteen; and its pictures, by which kind each is.
+  // Taken up, with its values, four numbers to each or sixteen, or so many fours; and its pictures, by which kind each
+  // is.
   use(values: Readonly<Record<string, readonly number[]>>,
     pictures: Readonly<Record<string, readonly [number, WebGLTexture]>> = {}): void {
     const { gl } = this;
