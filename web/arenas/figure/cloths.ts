@@ -59,7 +59,7 @@ export class Cloths {
     // A flexed knee lifts a fold in front of the thigh. Keep that allowance through the next lower
     // ring too, so the straight panels between the two clear the kneecap.
     const lift = over ? 0 : Math.max(0, legs[0].knee[2] - 30, legs[1].knee[2] - 30);
-    const fold = Math.min(8, lift * 0.64) * Math.min(1, high / 38);
+    const fold = Math.min(6.6, lift * 0.64) * Math.min(1, high / 38);
     const spread = fold * (high < 32 ? 0.56 : 0.24);
     const [front, back] = [this.most(before, 0, 1) + fold, this.most(spots, 0, -1)];
     const [right, left] = [this.most(spots, 1, 1), this.most(spots, 1, -1)];

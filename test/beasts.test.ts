@@ -109,7 +109,7 @@ test('the two human builds share clothes, grips, poses and the body budget', () 
     const man = Peoples.dressed('human', { ...member, build: 'man' });
     expect(woman.stance).toBe(man.stance);
     expect(woman.look.parts).toEqual(man.look.parts);
-    expect(FigureMesh.many(people, woman.look.parts)).toBeLessThanOrEqual(950);
+    expect(FigureMesh.many(people, woman.look.parts)).toBeLessThanOrEqual(1200);
     expect(Looks.row(woman.look)[Looks.colours * 4 + Looks.build]).toBe(255);
     expect(Looks.row(man.look)[Looks.colours * 4 + Looks.build]).toBe(128);
   }
@@ -156,13 +156,14 @@ test('human hands match the grip and the covered leg ends inside the boot', () =
   for (const side of ['left', 'right']) {
     expect(plain.look.parts).toContain(side + ' fingers');
     expect(guard.look.parts).toContain(side + ' grip');
+    expect(guard.parts[side + ' grip']).toBe(plain.parts[side + ' fingers']);
   }
   expect(plain.look.parts).toContain('breeches');
   expect(robe.look.parts).toContain('stockings');
   for (const sitter of [plain, guard, robe]) {
     expect(sitter.look.parts).toContain('boots');
     for (const part of ['hands', 'hose', 'shoes']) { expect(sitter.look.parts).not.toContain(part); }
-    expect(sitter.study('run', 0.25).faces.length).toBeLessThanOrEqual(1000);
+    expect(sitter.study('run', 0.25).faces.length).toBeLessThanOrEqual(1200);
   }
 });
 
@@ -178,7 +179,7 @@ test('the painting follows its model through the workshop and the arena', () => 
     expect(look.parts.filter(p => ['swept', 'hair', 'scalp', 'coif'].includes(p))).toHaveLength(1);
     expect(look.parts).not.toContain('head');
     expect(model.parts.portrait).toBeLessThan(200);
-    expect(model.study('stand', 0).faces.length, sitting).toBeLessThanOrEqual(1000);
+    expect(model.study('stand', 0).faces.length, sitting).toBeLessThanOrEqual(1200);
     const bust = model.bust();
     expect(bust.faces.length).toBe(model.study('walk', 0).faces.length - (model.parts.spear ?? 0));
     for (const yaw of [-Math.PI / 2, 0, Math.PI / 2, Math.PI]) {
@@ -241,14 +242,17 @@ test('a person is of their people: as tall and as broad, and with what they are 
   const row = Looks.row(Peoples.dressed('dwarf').look), size = Peoples.of('dwarf').size;
   expect([...row.slice(Looks.beast * 4, Looks.beast * 4 + 3)]).toEqual([0, ...size.map(n => Math.round(n * 64))]);
 });
-test('a person is of no more than 950 faces, whatever they have on', () => {
+test('crowds keep their own limits of 1,200 faces for humans and 950 for other peoples', () => {
   const mesh = FigureMesh.mesh();
   new PeopleMesh(mesh, new Tailor(mesh));
   const people = mesh.made(), armed = Peoples.names.flatMap(name => (['blade', 'axe', 'hammer', 'spear'] as const)
     .flatMap(arms => [0, 1, 2, 3, 4, 5].map(n => Peoples.dressed(name, { arms, soldier: true, n }))));
   const met = Object.keys(Peoples.met).flatMap(name => Peoples.crowd(name));
-  const most = Math.max(...[...armed, ...met].map(({ look }) => FigureMesh.many(people, look.parts)));
-  expect(most).toBeLessThanOrEqual(950);
+  for (const { look } of [...armed, ...met]) {
+    const count = FigureMesh.many(people, look.parts);
+    expect(count).toBeLessThanOrEqual(look.adult ? 1200 : 950);
+    expect(look.parts.some(p => p.startsWith('fitted '))).toBe(!!look.adult);
+  }
 });
 test('a person who is hurt goes from what they were at, and comes back to it', () => {
   const poses = new Poses(), one = new PersonPlayed(poses, Peoples.crowd('guard')[0]!.stance);

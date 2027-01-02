@@ -60,9 +60,11 @@ export class Callings {
     if (!heavy) {
       on.push(worn.has('girdle') ? 'buckle' : 'clasp');
       if (!worn.has('cowl') && !worn.has('hood')) { on.push(coat ? 'gorget' : 'collar'); }
-      if (worn.has('tunic')) { on.push('cuffs'); }
+      if (worn.has('tunic') && !(mail && worn.has('stones'))) { on.push('cuffs'); }
+      if (fine && worn.has('tunic')) { on.push('laces'); }
     }
-    return { ...look, parts: on, adult: true };
+    const cut = on.map(p => /^(tunic|robe|mail|jerkin)(\.|$)/.test(p) ? 'fitted ' + p : p);
+    return { ...look, parts: cut, adult: true };
   }
   static clad(calling: string, on: Readonly<Record<string, string | undefined>>, inks: Partial<Inks> = {}): Dressed {
     const of = this.drawn[calling], all = Object.values(on).flatMap(thing => (thing === 'cloth' ? of?.clothing

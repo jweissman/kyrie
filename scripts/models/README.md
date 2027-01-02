@@ -46,17 +46,23 @@ roll away from the ground. The wrist, knees and boots use the existing bones.
 
 | Outfit | Triangles including gear |
 | --- | ---: |
-| Tunic | 770 |
-| Robe | 738 |
-| Leather, sword and shield | 852 |
-| Warrior in mail with cloak, helm, sword and shield | 982 |
+| Tunic | 979 |
+| Robe | 937 |
+| Leather, sword and shield | 1075 |
+| Warrior in mail with cloak, helm, sword and shield | 1182 |
 
-The budget is 1,000 per dressed human. A plain tunic or robe has room for the portrait head. Each new
-hand has 42 triangles, with the thumb opposing a group of fingers and the index outlined separately.
+The budget is 1,200 per dressed human. A plain tunic or robe has room for the portrait head. Each new
+hand has 78 triangles, with the thumb opposing four fingers joined at the knuckles.
 A sword or staff closes the right hand and a shield closes the left. Mail with a shield and stones
-keeps the simple hands. The heaviest hoods and cowls with a shield keep simple shoes. A belt fastening,
+keeps the simple hands. Mail with stones also omits the cuffs. The heaviest hoods and cowls with a shield keep simple shoes. A belt fastening,
 collar and cuffs are separate parts where the outfit allows. They can add draws. Check actual frame
 times in the arena.
+
+Human clothing has a separate cut. Turn the shoulder through a quarter circle and check the change
+of slope above the upper arm. Look for the gathering above the belt, the weight on the hip under it
+and the smaller folds near the hem. The matching parts replace their simpler counterparts on the same
+bones. Other peoples keep their original 950-triangle limit. Boots have a ridge at the instep and a
+separate sole. The loose end of the belt follows both the hip and the upper ring of cloth.
 
 ## Whole-body proportions
 
@@ -93,15 +99,15 @@ or assignment of these paintings to random townspeople.
 
 | Sitting | Dressed triangles | Main features |
 | --- | ---: | --- |
-| Circe | 832 | Raised brow, tapered chin, swept hair and gold drops |
-| Archer | 770 | Wide-set eyes, short nose and forward chin |
-| Diotima | 816 | High cheeks, broad chin and grey waves |
-| Hector | 870 | Strong bridge, dark forelock, cropped beard and spear |
-| Merlin | 870 | Long nose, hollow cheeks, pale beard and plum cap |
-| Bradamante | 866 | Prominent bridge, forward chin and banded headcloth |
-| Priest | 786 | Exposed scalp, narrow lids and a short grey beard |
-| Smith | 848 | Broad temples, wide nose, full cheeks and brown beard |
-| Sappho | 790 | Open eyes, short nose, full upper lip and forelock |
+| Circe | 1031 | Raised brow, tapered chin, swept hair and gold drops |
+| Archer | 979 | Wide-set eyes, short nose and forward chin |
+| Diotima | 1015 | High cheeks, broad chin and grey waves |
+| Hector | 1093 | Strong bridge, dark forelock, cropped beard and spear |
+| Merlin | 1069 | Long nose, hollow cheeks, pale beard and plum cap |
+| Bradamante | 1065 | Prominent bridge, forward chin and banded headcloth |
+| Priest | 985 | Exposed scalp, narrow lids and a short grey beard |
+| Smith | 1071 | Broad temples, wide nose, full cheeks and brown beard |
+| Sappho | 989 | Open eyes, short nose, full upper lip and forelock |
 
 Each slider runs from −1 to 1. Nose length moves the tip forward and down. Bridge relief raises the bridge
 independently of nose width. Brow tilt also moves the outer corner of the eye. The fifteen measurements and body build

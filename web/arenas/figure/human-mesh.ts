@@ -17,42 +17,66 @@ export class HumanMesh {
     by.part('breeches', () => { this.breeches(0); this.breeches(1); });
     by.part('boots', () => { this.boot(0); this.boot(1); });
     by.part('cuffs', () => { this.cuff(0); this.cuff(1); });
+    by.part('laces', () => this.laces());
     by.part('clasp', () => this.buckle(0));
     by.part('buckle', () => this.buckle(1.9));
     by.part('collar', () => this.collar(1));
     by.part('gorget', () => this.collar(2.3));
   }
-  // The index finger leads. The other fingers turn back into the palm, farther round a haft.
+  // The knuckles form a shallow arch. A grasp turns all four tips back towards the thumb.
   private hand(side: 0 | 1, held: boolean): void {
     const { by, to } = this, { elbow, hand, front, way } = to.j.arms[side];
     const palm = Bone.hand + side, bones = [palm] as const, ink = Ink.skin, sign = side ? 1 : -1;
     const [wrist] = to.limb([elbow, hand], front, [[1, 2.8, 2.5, 0, [Bone.fore + side, palm, 0.5]]],
       [Tailor.inner(side), 0]);
     const f = Space.square(front, way), r = Space.cross(way, f), frame = { r, f, u: way };
-    const on = Space.plus(hand, way, 4.6);
-    const knuckles = by.hoop({ on, r, f, w: held ? 2.65 : 1.86, d: 3.44, push: 0.24, bones, ink }, 6);
-    by.tube(wrist!, knuckles);
-    const reach = held ? 6.45 : 8.85, bend = sign * (held ? 1.72 : 0.87);
-    const tips = [[1.23, 0, -0.36], [0.98, 2.96, -0.59], [-0.98, 2.96, -0.59],
-      [-1.23, 0, -0.36], [-0.87, -2.29, -1.4], [0.87, -2.29, -1.4]] as const;
-    const edge = tips.map(([x, y, z]) => by.corner({ at: Space.off(hand, frame, [x + bend, y, reach + z]),
-      on, bones, ink, dark: y < 0 ? 0.83 : 0.94 }));
-    by.tube(knuckles, edge);
-    // A break between the index and the other fingers, with a shaded web.
-    const web = [1, -1].map(x => by.corner({ at: Space.off(hand, frame, [x * 0.74 + bend, 1.47, reach - 1.06]),
-      on, bones, ink, dark: 0.66 }));
-    by.face(edge[0]!, edge[1]!, web[0]!);
-    by.face(edge[2]!, edge[3]!, web[1]!);
-    by.shut([web[0]!, edge[1]!, edge[2]!, web[1]!]);
-    by.shut([edge[0]!, web[0]!, web[1]!, edge[3]!, edge[4]!, edge[5]!]);
+    const on = Space.plus(hand, way, 3.5);
+    const palmEnd = by.hoop({ on, r, f, w: held ? 2.52 : 1.96, d: 3.12, push: 0.14, bones, ink }, 6);
+    by.tube(wrist!, palmEnd);
+    // Two long edges across the palm, five points to each. Neighbouring fingers share one web.
+    const rows = [1, -1].map(x => [3.38, 1.7, 0, -1.63, -3.03].map((y, i) => {
+      const high = 1 - (y / 3.4) ** 2, u = (held ? 5.12 : 4.85) + high * 0.61;
+      const spread = x * ((held ? 1.77 : 1.13) + 0.46 * high) + sign * 0.16;
+      return by.corner({ at: Space.off(hand, frame, [spread, y, u]), on, bones, ink,
+        dark: i === 0 || i === 4 ? 0.96 : 0.84 });
+    }));
+    const [a, b] = rows as [number[], number[]];
+    this.web(palmEnd, a, b);
+    for (let i = 0; i < 4; i++) {
+      const root = [a[i]!, b[i]!, b[i + 1]!, a[i + 1]!];
+      const y = [2.56, 0.87, -0.86, -2.37][i]!, x = sign * (held ? 2.48 : 0.54 + i * 0.24);
+      const length = held ? 5.98 : [9.04, 9.46, 8.82, 7.78][i]!;
+      const tip = Space.off(hand, frame, [x, y * (held ? 0.92 : 1.01), length]);
+      const end = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([dx, dy]) =>
+        by.corner({ at: Space.off(tip, frame, [dx! * (held ? 0.72 : 0.83), dy! * (i === 3 ? 0.5 : 0.61),
+          held ? -dx! * sign * 0.74 : -dx! * sign * 0.14]), on: Space.between(on, tip, 0.61), bones, ink,
+        dark: dy! > 0 ? 0.98 : 0.82 }));
+      by.tube(root, end);
+      by.shut(end);
+    }
     // A separate thumb with a broad root beside the wrist. The tip opposes the fingers.
     by.apart();
-    const thumb = [[0.36, 2.2, 1.44, 1.48], [held ? 2.28 : 1.87, 4.05, 4.49, 0.89]] as const;
+    const thumb = [[0.36, 2.2, 1.44, 1.48],
+      [held ? 2.62 : 2.12, held ? 2.85 : 4.27, held ? 4.13 : 5.29, 1.02]] as const;
     const [base, joint] = thumb.map(([x, y, z, w]) =>
       by.hoop({ on: Space.off(hand, frame, [x * sign, y, z]), r, f: way, w, d: w * 1.14, bones, ink }, 4));
     by.tube(base!, joint!);
     for (const n of joint!) { by.about(n, on); }
     by.shut(joint!);
+  }
+  private web(p: number[], a: number[], b: number[]): void {
+    const { by } = this;
+    for (const [i, line] of [a, b].entries()) {
+      const near = p[i + 1]!, mid = p[i * 3]!, far = p[5 - i]!;
+      by.face(near, line[0]!, line[1]!);
+      by.face(near, line[1]!, mid);
+      by.face(mid, line[1]!, line[2]!);
+      by.face(mid, line[2]!, line[3]!);
+      by.face(mid, line[3]!, far);
+      by.face(far, line[3]!, line[4]!);
+    }
+    by.sheet([p[1]!, p[2]!], [a[0]!, b[0]!]);
+    by.sheet([p[5]!, p[4]!], [a[4]!, b[4]!]);
   }
   // Under a tunic and tucked into boots. The cloth above mid-thigh is entirely covered, even at a run.
   private breeches(side: 0 | 1): void {
@@ -60,7 +84,7 @@ export class HumanMesh {
     const thigh = Bone.thigh + side, shin = Bone.shin + side, ink = Ink.hose;
     const inner = [Tailor.inner(side), 0.5] as const;
     const rings = [
-      ...to.limb([top, knee], front, [[0.45, 3.95, 4.05, -0.6, [thigh], ink],
+      ...to.limb([top, knee], front, [[0.57, 3.45, 3.6, -0.78, [thigh], ink],
         [0.92, 4.7, 4.84, -0.26, [thigh, shin, 0.28], ink]], inner),
       ...to.limb([knee, ankle], front, [[0.12, 4.86, 4.97, 0, [thigh, shin, 0.81], ink],
         [0.47, 5.64, 5.8, -0.97, [shin], ink]], inner),
@@ -85,9 +109,13 @@ export class HumanMesh {
     const shape: V[] = [[3.6, -5, -3.74], [4.67, 6.7, -2.05], [3.12, 11.78, -2.85],
       [-3.12, 11.78, -2.85], [-4.67, 6.7, -2.05], [-3.6, -5, -3.74]];
     const upper = shape.map(off => by.corner({ at: Space.off(ankle, frame, off), on: ankle, bones, ink }));
+    // A low ridge over the instep breaks the slope between the shaft and the toe.
+    const instep = shape.map(([x, y]) => by.corner({ at: Space.off(ankle, frame,
+      [x * 0.93, y * (y > 0 ? 0.66 : 0.93), y > 10 ? -1.55 : 0.08]), on: ankle, bones, ink, dark: 0.94 }));
     const sole = shape.map(([x, y]) => by.corner({ at: Space.off(ankle, frame, [1.04 * x, 1.04 * y, -5.95]),
       on: ankle, bones, ink, dark: 0.52 }));
-    by.tube([3, 2, 1, 0, 5, 4].map(i => low![i]!), upper);
+    by.tube([3, 2, 1, 0, 5, 4].map(i => low![i]!), instep);
+    by.tube(instep, upper);
     by.tube(upper, sole);
     by.shut(sole);
   }
@@ -106,17 +134,53 @@ export class HumanMesh {
     to.limbs(rings);
     for (const n of rings[1]!) { by.about(n, on); }
     by.shut(rings[1]!);
+    // The loose end slips under the belt, just to one side. A glint of brass at its tip.
+    const end = [[-3.4, 10.86, 0.9], [-3.7, 11.12, -2.3], [-5.1, 11.9, -7.9], [-5.3, 12, -8.8]] as const;
+    const strap = end.map(([x, y, z], i) => [-1, 1].map(sign =>
+      by.corner({ at: Space.off(at, { r, f, u: Space.up }, [x + sign * 1.12, y + more, z + 0.2 * sign]),
+        on: at, bones: i < 2 ? bones : [Bone.hips, Bone.skirt, 0.24], ink: Ink.belt, dark: i === 1 ? 0.68 : 1 })));
+    by.sheet(strap[0]!, strap[1]!);
+    by.sheet(strap[1]!, strap[2]!);
+    by.sheet(strap[2]!, strap[3]!);
+    by.face(strap[3]![0]!, strap[3]![1]!, by.corner({
+      at: Space.off(at, { r, f, u: Space.up }, [-5.42, 12 + more, -9.8]),
+      on: at, bones: [Bone.hips, Bone.skirt, 0.24], ink: Ink.gold }));
+  }
+  // The opening sits on the front seam, sharing the bend at the top of the chest.
+  private laces(): void {
+    const { by, to } = this, bones = [Bone.chest] as const, on = to.j.chest;
+    const rows = [[10.3, 86.6, 1.52], [12.68, 80, 1.2], [12.43, 78.2, 0.41]] as const;
+    const seam = rows.map(([x, z, w]) => [-1, 1].map(side =>
+      by.corner({ at: [x, w * side, z], on, bones, ink: Ink.trim, dark: 0.69 })));
+    by.sheet(seam[0]!, seam[1]!);
+    by.sheet(seam[1]!, seam[2]!);
+    for (const [i, z] of [85, 83.4, 81.8].entries()) {
+      const pair = [-1, 1].map(sign => [-1, 1].map(k => {
+        const high = z + sign * (i % 2 ? -0.43 : 0.43) + k * 0.24;
+        return by.corner({ at: [12.96 - (high - 80) * 0.35, sign * 1.42, high], on,
+          bones, ink: Ink.belt, dark: 1.16 });
+      }));
+      by.sheet(pair[0]!, pair[1]!);
+    }
   }
   private collar(off: number): void {
     const { by, to } = this, { at, r, f } = Bare.spine(to.j, 6.85);
     const bones = [Bone.chest, Bone.neck, 0.35] as const, ink = off > 2 ? Ink.steel : Ink.trim;
-    const high = by.hoop({ on: Space.plus(at, Space.up, 0.7), r, f, w: 5.96 + off * 0.7,
+    const high = by.hoop({ on: Space.plus(at, Space.up, 0.4), r, f, w: 5.96 + off * 0.7,
       d: 5.96 + off * 0.7, push: -0.4, bones, ink }, 8);
     const low = high.map((n, i) => {
       const { at: p } = by.told(n), forward = i === 2;
-      const edge = Space.plus(at, Space.from(at, p), forward ? 1.64 : 1.42);
-      return by.corner({ at: Space.plus(edge, Space.up, forward ? -6 : -1.76), on: at, bones, ink, dark: 0.83 });
+      const edge = Space.plus(at, Space.from(at, p), forward ? 1.65 : i > 4 ? 1.21 : 1.38);
+      const dip = forward ? -5.86 : i === 1 || i === 3 ? -2.06 : -1.64;
+      return by.corner({ at: Space.plus(edge, Space.up, dip), on: at, bones, ink, dark: 0.84 });
     });
     by.tube(low, high);
+    // Fold the raw edge under. This also closes the gap between the facing and the shoulder in profile.
+    const edge = low.map(n => {
+      const p = by.told(n).at;
+      return by.corner({ on: at, at: Space.plus(Space.between(p, at, 0.15), Space.up, -1.07),
+        bones, ink, dark: 0.46 });
+    });
+    by.tube(edge, low);
   }
 }
