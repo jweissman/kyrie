@@ -7,6 +7,7 @@ import { ArenaFrames } from './arena-frames';
 import { ArenaLens } from './arena-lens';
 import { ArenaLevel } from './arena-level';
 import { ArenaOpened } from './arena-opened';
+import { ArenaLean } from './arena-lean';
 import { ArenaOutline } from './arena-outline';
 import { OwnEyes } from './own-eyes';
 import { ArenaOver } from './arena-over';
@@ -285,8 +286,10 @@ export class ArenaView {
     return this.lens.whole(wide / (wide < 600 ? across / 2 : across));
   }
   // What the view is over when whoever plays is at a place.
-  private towards({ arena: { storeyed }, walk }: ArenaPlay, [x, y]: Point = walk.at): Point {
-    return [x, y - (storeyed?.solids?.ahead ?? 0)];
+  private readonly lean = new ArenaLean();
+  private towards({ arena: { kind, storeyed }, walk }: ArenaPlay, [x, y]: Point = walk.at, ms = 0): Point {
+    const { page: { size }, lens } = this;
+    return [x, y - this.lean.at(kind, storeyed?.solids?.ahead ?? 0, size[1] / lens.going, ms)];
   }
   // The whole of it seen, or from there whoever walks in it.
   whole(): void {
@@ -321,7 +324,7 @@ export class ArenaView {
     if (lives) { play.on(ms); }
     this.lifted();
     const { acting } = play;
-    if (lens.follow) { lens.follow = this.towards(play, play.bearing.at); }
+    if (lens.follow) { lens.follow = this.towards(play, play.bearing.at, ms); }
     const moved = lens.step(ms);
     if (moved || lives) { this.moved(); }
     if (this.far && lens.follow) { this.nearer(this.far); }
