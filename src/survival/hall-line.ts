@@ -33,7 +33,7 @@ export class HallLine implements Stands {
   on(tick: number): void {
     if (this.burnt) { return; }
     this.bound = this.bound.filter(b => HallRules.up(b.body.fighter));
-    if (this.bound.some(b => this.around.alight(b.body))) { this.burns(); return; }
+    if (this.bound.some(b => this.around.alight(b.body))) { this.parts(); return; }
     for (const { body, to } of this.bound) {
       if (to) { body.at = this.drawn(body, to); }
     }
@@ -104,7 +104,7 @@ export class HallLine implements Stands {
       around.heaves(body, way, { squares: far, far, many: many + Math.floor(level() / HallLine.noose.more) });
     }
   }
-  private burns(): void {
+  private parts(): void {
     this.burnt = true;
     for (const { body } of this.bound) { this.around.say({ kind: 'frees', who: body.fighter.id, burnt: true }); }
     this.bound = [];
