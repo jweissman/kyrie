@@ -7133,3 +7133,16 @@ The owner, 1 January: "a simple attempt at a 3-d explorer point of view". The le
 - **It is kept if it makes one want to stay,** and is dropped otherwise.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-724, DR-692. Row: OR-14337.
+
+### DR-755 · The castle can be explored first and grows after; the hall of the tree is three rooms · 2027-01-01 · active
+The owner, 1 January: "none of this seems _urgent_ and I would like to go ahead and be able to explore it"; "breaking apart the hall of the tree ... it could become three rooms". The lead's calls, which can be taken back:
+
+- **To explore comes first.** A place is opened to be walked as soon as its rough form stands, one after the other, and nothing on the sheet of the castle is waited for.
+- **The hall of the tree is three rooms,** each about a third of it: the crystals, the tree, and the far square. A great arch stands between each two, through which the next is seen; only the one that is stood in is awake.
+  It is measured before and after.
+- **Gardens lie on both sides of the King's Court.** The west has the walk as composed (DR-751). The east is another thing: open, ordered and sunny, for fruit, herbs and bees, and it feeds the kitchens.
+- **Beyond the hall three great buildings are sketched, and built later:** a cathedral chapel a little smaller than the hall; the archives, stacks on stacks; and the kitchens, a small city with streets of its own.
+
+Trade-off: the way of goods, which ran on the east, goes round or under the east garden.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md). Adds to: DR-753, DR-751. Rows: OR-14423, OR-14426, OR-14427.

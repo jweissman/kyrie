@@ -2496,6 +2496,23 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, Instruments
 
+  @OR-14426 @P1 @requirement
+  Scenario: The hall of the tree is three rooms, of which one is awake
+    Wanted: "breaking apart the hall of the tree" | the owner, 1 January (asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md; DR-755)
+    How: great arches where the squares meet; the next room is drawn from its picture until one is under the arch. Acceptance: with the machine to
+      itself each room is under 8 ms of the page in the middle and 12 at nine in ten, before and after told; no frame over 33 ms at an arch; the
+      crystals, the tree, the wings and the stairs are all still come to
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14427 @P3 @requirement
+  Scenario: Gardens on the east, a cathedral, the archives and a city of kitchens stand on the castle's sheet
+    Wanted: "worth at least sketching some large structures beyond the hall" | the owner, 1 January (asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md; DR-755)
+    How: on the one sheet, at its scale, with their doors, heights and one thing that each has and no other. Acceptance: sketched, and the owner has
+      seen it; each is then a row of its own
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
