@@ -1,4 +1,5 @@
 import { HallClock } from './hall-clock';
+import { HallLeft } from './hall-left';
 import { HallSpace } from './hall-space';
 import type { Body, Ground, Happening, Place } from './hall-types';
 
@@ -38,7 +39,7 @@ export class HallSparks {
   // n: of how many that are left at once it is, which lie the wider.
   leaves(from: Place, n = 1): void {
     const turn = (this.many + 1) * 2.39996, { round } = HallSparks, aside = HallSparks.aside * Math.sqrt(n);
-    this.lays(this.ground.stood([from[0] + Math.cos(turn) * aside, from[1] + Math.sin(turn) * aside], round));
+    this.lays(new HallLeft(this.ground, from, round).at({ turn, aside }));
   }
   lays(at: Place): void {
     const id = ++this.many;

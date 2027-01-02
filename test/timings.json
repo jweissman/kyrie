@@ -3325,6 +3325,7 @@
     "test/forest-stand.test.ts": 8500,
     "test/build-told.test.ts": 700,
     "test/hall-places.test.ts": 500,
+    "test/hall-left.test.ts": 100,
     "test/hall-line.test.ts": 300,
     "test/hall-films.test.ts": 9800,
     "test/hall-films-browser.test.ts": 340
