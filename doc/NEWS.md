@@ -664,6 +664,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A web is spun where the most of them are, and never past a wall** (OR-14446).
 - **The crowns of trees open about whoever fights under them** (OR-14437), on the green and in the grove, so that foes, webs and gold there are seen; trunks, boughs and shadows stay.
 - **A captain with a spear comes into a fight from the eighth level** (OR-14394), one at a time. Whoever stands still is leapt at, whoever keeps off is thrown at, whoever is near is thrust at, and a blow on the shield does nothing; each is told half a second before.
+- **From the fifteenth level every spell has room for a third charm** (OR-14447): beside its dots is a ring for each charm that would yet do something there.
 
 ## Next to land
 
