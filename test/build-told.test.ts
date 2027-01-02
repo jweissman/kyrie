@@ -36,11 +36,9 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
   });
   test('what stood there comes to where the other was, or goes back among the things, and the page says which', () => {
     const build = mage(), { at } = build.told.things.burning_hands!;
-    expect(at['place-0']!.then).toBe('Magic Missile goes back among your things.');
+    expect(at['place-0']).toMatchObject({ comes: 'magic_missile' });
     build.does({ puts: 'burning_hands', at: 'place-0' });
-    expect(stands(build.told).slice(0, 2)).toEqual(['burning_hands', undefined]);
-    expect(build.told.kept).toContain('magic_missile');
-    expect(build.does({ puts: 'magic_missile', at: 'place-3' })).toBe('Magic Missile does not go there');
+    expect(stands(build.told).slice(0, 2)).toEqual(['burning_hands', 'magic_missile']);
     build.does({ leaves: 'fireball' });
     expect(build.told.kept).toContain('fireball');
   });

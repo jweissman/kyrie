@@ -23,7 +23,9 @@ export class ArenasKept {
     { kind: 'the-kings-road', key: 'one' }, { kind: 'palace-court', key: 'one' },
     { kind: 'palace-court-terrace', key: 'one' }, { kind: 'gatehouse', key: 'one' },
     { kind: 'gatehouse-over', key: 'one' }, { kind: 'gatehouse-under', key: 'one' },
-    { kind: 'harbour-bay', key: 'one' }, { kind: 'harbour-bay-gallery', key: 'one' }] as const;
+    { kind: 'harbour-bay', key: 'one' }, { kind: 'harbour-bay-gallery', key: 'one' },
+    { kind: 'wending-cross', key: 'one' }, { kind: 'wending-cross-above', key: 'one' },
+    { kind: 'forest-road', key: 'one' }] as const;
   private static readonly from = ['packages/kyr-cartographer/src', 'scripts/arenas'];
   private static readonly sheets = 'src/topology/arenas/arena-sheets.ts';
   static async digest(told: unknown, root = this.root): Promise<string> {

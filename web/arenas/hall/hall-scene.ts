@@ -290,7 +290,8 @@ export class HallScene {
     const hand = { put: this.put.bind(this), points, unit: lens.scale * points, still };
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const some = [...this.rats(page, made), ...this.sparks(page), ...who,
-      ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
+      ...lit ? [] : [...this.glows.things(play.bolts, still),
+        ...this.glows.orbits(play.orbits.seen(at, still))], ...this.foes(page), ...stones,
       ...play.spears.things(rats.all), ...this.boar.things(rats.all, still), ...this.dazed.things(rats.all, still),
       ...play.spears.stood(rats.all, hand), ...lit ? [] : play.spears.held(rats.all, hand),
       ...play.found.things(), ...play.pieces.things(this.seen(size), !jar),

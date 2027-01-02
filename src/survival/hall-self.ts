@@ -208,7 +208,7 @@ export class HallSelf {
   // The place that each tool stood in that was used up.
   private readonly was = new Map<string, SlotName>();
   // One that is used up is gone out of its place, and from among their things; and whoever had it in the hand has the
-  // first spell of all there again, if that stands nowhere.
+  // first spell of all there again, from wherever that had gone to make room for it.
   loses(of: string): void {
     const gone = this.pack.things.find(i => i.definition === of), { pack, tools, calling } = this;
     if (!gone) { return; }
@@ -218,7 +218,7 @@ export class HallSelf {
       state.inventory = state.inventory!.filter(i => i.id !== gone.id);
       state.sockets = this.pack.sockets.map(s => s.thing === gone.id ? {} : s);
     });
-    if (stood === 'primary' && calling === 'mage' && pack.at(HallPack.first) < 0) { pack.puts(HallPack.first, 0); }
+    if (stood === 'primary' && calling === 'mage' && !pack.stood(0)) { pack.puts(HallPack.first, 0); }
     this.reads();
   }
   // Whether anything is the better for wearing it, and nothing the worse.

@@ -1672,6 +1672,7 @@
     "test/small/words-apart.test.ts": 2,
     "test/small/words-at-a-toss.test.ts": 826,
     "test/small/work-status.test.ts": 2,
+    "test/small/workshop.test.ts": 18,
     "test/small/world-caches.test.ts": 167,
     "test/small/world-door.test.ts": 38,
     "test/small/world-keying.test.ts": 287,

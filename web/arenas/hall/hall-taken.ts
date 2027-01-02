@@ -87,8 +87,20 @@ export class HallTaken {
     const tail = Bolts.tail({ with: by, parts, through: this.through({ arc, flown }, was) }, left);
     if (tail) { out.push(tail); }
   }
-  static shown({ bolts, blows }: Pick<HallPlay, 'bolts' | 'blows'>, still: boolean): Shown {
+  // Those that circle whoever plays, each a bolt as it flies.
+  private static orbiting({ orbits, walk }: Pick<HallPlay, 'orbits' | 'walk'>, still: boolean): Piece[] {
+    // Larger than one that flies, as they are to be seen beside all else that goes off.
+    const { parts } = orbits, large = { ...parts, weight: parts.weight + 1.6 };
+    return orbits.seen(walk.at, still).flatMap(through => {
+      const [{ at: [a, b] }, { at: [x, y] }] = [through.at(-2)!, through.at(-1)!], far = Math.hypot(x - a, y - b) || 1;
+      return Bolts.flies({ with: 'magic_missile', parts: large, through, way: [(x - a) / far, (y - b) / far],
+        flown: 0, part: 0 });
+    });
+  }
+  static shown({ bolts, blows, orbits, walk }: Pick<HallPlay, 'bolts' | 'blows' | 'orbits' | 'walk'>,
+    still: boolean): Shown {
     const under = bolts.left.flatMap(l => Bolts.left(l) ?? []), over = this.pieces(bolts, still, under);
+    for (const p of this.orbiting({ orbits, walk }, still)) { over.push(p); }
     const lights: Effect[] = bolts.all.map(({ id, at, flown }) =>
       Bolts.light(`bolt/${id}`, at, flown));
     for (const dealt of blows.all) {

@@ -12,6 +12,8 @@ import { HallGrounds } from './hall-grounds';
 import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
 import { HallLine } from './hall-line';
+import { HallMissiles } from './hall-missiles';
+import { HallOrbs } from './hall-orbs';
 import { HallOutburst } from './hall-outburst';
 import { HallPlaces } from './hall-places';
 import { HallRays } from './hall-rays';
@@ -76,7 +78,8 @@ export class HallSlots {
     if (id === 'shatter') { return new HallShatter(id, around, cast); }
     switch (family) {
       case 'ray': return new HallStroke(id, around, cast);
-      case 'missile': return new HallArrow(id, around, cast);
+      case 'missile': return id !== HallLessons.own ? new HallArrow(id, around, cast)
+        : goes === 'orbits' ? new HallOrbs(around, cast) : new HallMissiles(around, cast);
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast, goes === 'rolls');
       case 'field': return new HallWeb(around, cast, goes === 'trails');
@@ -168,7 +171,7 @@ export class HallSlots {
     return false;
   }
   // Whether a ward takes a blow that somebody strikes.
-  turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
+  turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by) || !!this.of(HallOrbs)?.takes(by); }
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.
   stops(spell: Passing): Place | undefined { return this.of(HallGlobe)?.stops(spell); }
   // Where what is shot stops in the air, if there is a ward that stops it.
@@ -182,6 +185,7 @@ export class HallSlots {
     return [...this.double.all.map(({ id, as, at }) => ({ id, as, at })), ...this.of(HallImages)?.shown ?? [],
       ...this.of(HallDecoys)?.shown ?? []];
   }
+  get orbs(): readonly number[] { return this.of(HallOrbs)?.shown ?? []; }
   get panes(): readonly number[] { return this.of(HallWard)?.shown ?? []; }
   get balls(): readonly Rolling[] {
     return (this.of(HallSphere)?.all ?? []).map(({ id, at, round }) => ({ id, at, round }));

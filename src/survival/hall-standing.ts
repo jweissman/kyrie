@@ -1,3 +1,4 @@
+import type { Cast } from '../rules/charms';
 import type { Sunk, Thrust } from './hall-thrown';
 import type { Body, Ground, Happening, Place, SpellId, VesselId } from './hall-types';
 
@@ -25,7 +26,9 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
   gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean;
   throws(on: Body, way: Place, squares: number): void; slips(on: Body, way: Place, squares: number): void;
   lights(on: Body, when: string): void; heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean;
-  cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
+  cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void;
+  // A missile of whoever plays, from a place to somebody, with what is on it.
+  looses(at: Place, to: Body, cast: Cast, from?: string): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. answering: it goes off only at whoever strikes whoever plays
 // (HallRested). burns: fire has come to a place, so far about it.

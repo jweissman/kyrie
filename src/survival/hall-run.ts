@@ -119,11 +119,11 @@ export class HallRun {
   won = false;
   get over(): boolean { return this.fight.over || this.won; }
   get standing(): Standing {
-    const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, about }, player } } = this;
+    const { level, got, needs, fight: { tick, slots: { balls, panes, orbs, likenesses, about }, player } } = this;
     const { fighter, pace, slow = 1 } = player;
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
       ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
-      balls, panes, likenesses, ...about && { about },
+      balls, panes, orbs, likenesses, ...about && { about },
       ...this.self.found && { things: this.self.found } };
   }
   // The next tick, as a fight has it. While spells are offered nothing goes on but the choice of one.

@@ -98,6 +98,10 @@ export class HallBolts {
     if (!bolt || this.broken.length >= HallBolts.most) { return; }
     this.breaks({ id: -++this.passed, at, up: bolt.up, way: bolt.way, since: 0, with: bolt.with, parts: bolt.parts });
   }
+  // One that circled whoever plays has taken a blow, and is seen to break there.
+  spent(at: Point, up: number, parts: BoltParts): void {
+    this.breaks({ id: -++this.passed, at, up, way: [0, -1], since: 0, with: 'magic_missile', parts });
+  }
   stays({ bolt, ability, at, far, lasts }: Extract<Happening, { kind: 'stays' }>): void {
     this.left.push({ key: `bolt/${bolt}/left/${at[0]}`, at: [at[0], at[1]], since: 0, with: ability, far, lasts });
   }

@@ -11,6 +11,8 @@ import type { Aloft } from './hall-arc';
 import { HallBalls } from './hall-balls';
 import { HallBlowsSeen } from './hall-blows-seen';
 import { HallBolts, type End } from './hall-bolts';
+import { HallOrbiting } from './hall-orbiting';
+import { HallOrbs } from '../../../src/survival/hall-orbs';
 import { HallFeel } from './hall-feel';
 import { HallFound } from './hall-found';
 import { HallFlights } from './hall-flights';
@@ -74,6 +76,7 @@ export class HallPlay {
   readonly wields = new HallWields();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
   readonly ground: ArenaGround & Ground;
+  readonly orbits = new HallOrbiting();
   // How many bolts and blows have met anything, and how many rats have fallen.
   done = { met: 0, fell: 0 };
   // What whoever plays has done by hand since the page was opened, so that they need not be told how any more: how far
@@ -115,7 +118,7 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched,
+      this.feel, this.balls, this.shield, this.orbits, this.globe, this.hexes, this.selves, this.jets, this.scorched,
       this.pieces, this.rollings, this.ropes, this.casts, this.novas, this.aura, this.wields, this.spears]) {
       those.clear();
     }
@@ -188,6 +191,7 @@ export class HallPlay {
     this.rollings.on(ms);
     this.ropes.on(ms);
     this.shield.on(ms, rules.you?.panes);
+    this.orbits.on(ms, rules.you);
     this.globe.on(ms);
     this.hexes.on(ms);
     this.spears.on(ms);
@@ -296,6 +300,7 @@ export class HallPlay {
     if (r.kind === 'leaps') { this.walk.leaps(r.to, r.lasts); }
     this.pieces.told(r, this.plain);
     this.balls.told(r);
+    if (r.kind === 'absorbs') { this.bolts.spent([r.at[0], r.at[1]], HallOrbiting.up, this.orbits.parts); }
     this.rollings.told(r);
     this.novas.told(r);
     this.aura.told(r);
@@ -317,6 +322,11 @@ export class HallPlay {
   private looses(bolt: Extract<Happening, { kind: 'looses' }>): void {
     const { walk: { at, facing }, cast } = this, to = bolt.to === undefined ? undefined : this.where(bolt.to);
     const [dx, dy] = bolt.toward ?? (to ? [to[0] - at[0], to[1] - at[1]] : [Math.cos(facing), Math.sin(facing)]);
+    if (bolt.from === HallOrbs.from) {
+      this.orbits.parts = bolt.parts;
+      this.bolts.looses(bolt, { at: [bolt.at[0], bolt.at[1]], up: HallOrbiting.up });
+      return;
+    }
     const from = bolt.from === undefined ? undefined : this.where(bolt.from) ?? bolt.at;
     if (from) { this.bolts.looses(bolt, { at: from, up: 0.2, springs: bolt.to !== undefined }); return; }
     // Those loosed together go off one arm, which is flung toward the first of them.

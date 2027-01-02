@@ -1,4 +1,4 @@
-import { Charms } from '../rules/charms';
+import { Charms, type Cast } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
 import { HallLying } from './hall-lying';
@@ -75,6 +75,14 @@ export class HallShots {
     this.looses({ ...slot, times: 1, cast: this.slots.find(s => s.ability === slot.ability)?.cast ?? slot.cast },
       { at, to: to.fighter.id, left: slot.far * HallShots.after, all: true });
   }
+  // A missile that a place other than the first lets go (HallOrbs, HallMissiles).
+  // from: what it leaves, where that is neither a hand nor a foe.
+  missile(at: Place, to: Body, cast: Cast, from?: string): void {
+    const { flies: pace } = HallCast, far = HallShots.seen;
+    this.looses({ ability: 'magic_missile', every: 1, reach: far, pace, times: 1, cast },
+      { at, to: to.fighter.id, left: far * HallShots.after, all: true }, from);
+  }
+  private static readonly seen = 12;
   // The signature, from where whoever plays stands, by the spell that is in its place.
   signed(): boolean {
     const { signature, fight: { player: { at } } } = this;
@@ -98,21 +106,21 @@ export class HallShots {
   }
   // What is grafted on a spell, and the charm in the socket of its slot, which springs on to so many others.
   private looses({ ability, pace, through, back, times, wide, cast }: Slot,
-    where: Pick<Bolt, 'at' | 'to' | 'toward' | 'left' | 'all'>): void {
+    where: Pick<Bolt, 'at' | 'to' | 'toward' | 'left' | 'all'>, from?: string): void {
     const { player: { fighter: { shots } } } = this.fight, charm = shots?.[ability], springs = charm?.springs;
     this.sends({ ability, pace: pace / HallClock.ticks, ...where, times, wide,
       back: HallShots.sum(back, charm?.back), through: HallShots.sum(through, charm?.through),
       on: [...cast?.on ?? [], ...springs ? [{ does: 'springs' as const, many: springs }] : []], force: cast?.force,
       ...cast && cast.large > 1 && { burst: HallLying.bursts * (cast.large - 1) },
-      ...cast?.stays && { staying: cast.stays / 2 } });
+      ...cast?.stays && { staying: cast.stays / 2 } }, from);
   }
   private static sum(a = 0, b = 0): number | undefined { return a + b || undefined; }
-  private sends(bolt: Omit<Bolt, 'id'>, from?: Body): void {
+  private sends(bolt: Omit<Bolt, 'id'>, from?: string): void {
     if (this.bolts.length >= HallShots.most) { return; }
     const id = ++this.many, { ability, at, to, toward } = bolt, { at: own, fighter } = this.fight.player;
     this.bolts.push({ ...bolt, id });
     this.fight.say({ kind: 'looses', bolt: id, ability, by: from || at === own ? fighter.id : 'double', at,
-      ...to === undefined ? { toward } : { to }, ...from ? { from: from.fighter.id } : bolt.all && { all: true },
+      ...to === undefined ? { toward } : { to }, ...from ? { from } : bolt.all && { all: true },
       parts: HallParts.of(bolt, HallCast.flies / HallClock.ticks) });
   }
   // The most that are in the air at once.
@@ -126,14 +134,14 @@ export class HallShots {
     const others = next ? this.others(foe, met_, next.many) : [];
     for (let n = 0; next && n < next.many; n++) {
       const other = others[n], goes = { ...on, through: undefined, on: next.on, force: next.force, left: leaps * 1.5 };
-      if (other) { this.sends({ ...goes, toward: undefined, to: other.fighter.id }, foe); continue; }
+      if (other) { this.sends({ ...goes, toward: undefined, to: other.fighter.id }, foe.fighter.id); continue; }
       if (next.does === 'springs') { break; }
       const turn = Math.atan2(way[1], way[0]) + (n - (next.many - 1) / 2) * 1.2;
-      this.sends({ ...goes, to: undefined, toward: [Math.cos(turn), Math.sin(turn)], left: leaps }, foe);
+      this.sends({ ...goes, to: undefined, toward: [Math.cos(turn), Math.sin(turn)], left: leaps }, foe.fighter.id);
     }
     if (bolt.through && bolt.to) {
       this.sends({ ...on, to: undefined, toward: way, left: beyond, wide, through: bolt.through - 1 || undefined },
-        foe);
+        foe.fighter.id);
     }
   }
   private others({ at, fighter: { id } }: Body, met: readonly string[], many: number): readonly Body[] {

@@ -13,7 +13,7 @@ export type Kind = Family | Tool | 'worn';
 // vessel, how it breaks. all, sphere:
 // let go by the hand, as many small ones at once, or as one great sphere.
 export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds' | 'answers' | 'trails'
-  | 'flings' | 'pools' | 'breaks' | 'rolls' | 'all' | 'sphere';
+  | 'flings' | 'pools' | 'breaks' | 'rolls' | 'all' | 'sphere' | 'orbits' | 'volley';
 // A kind in one of the places: how it goes off there, and the words for that; and what each charm upon it does there,
 // where that is another thing than elsewhere.
 // large: of a sphere, what part of the greatest it is.
@@ -64,7 +64,10 @@ export class HallPlaces {
   private static readonly laid: Cell = { ...this.answers, on: { fork: 'And another beyond whoever struck.' } };
   private static readonly trails: Cell = { goes: 'trails', says: '', on: { fork: '' } };
   private static readonly hand: Readonly<Record<string, Partial<Record<SlotName, Partial<Cell>>>>> = {
-    magic_missile: { aura: { ...this.thorns, says: 'A missile for whoever strikes you.' },
+    magic_missile: { aura: { goes: 'orbits', on: { fork: 'Each parts in two where it lands.' },
+      says: 'Spheres gather and circle you. At three they fly; one can take a blow.' },
+      area: { goes: 'volley', says: 'A volley, one to each near you.', on: {} },
+      reaction: { ...this.answers, says: 'A whole volley, at whoever strikes you.' },
       signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
     burning_hands: { aura: { ...this.thorns, says: 'Flames lick at whoever strikes you.' },
       reaction: { ...this.answers, says: 'Flames out at whoever strikes you.' }, signature: this.ring },

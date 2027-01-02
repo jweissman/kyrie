@@ -102,7 +102,8 @@ export class HallFight {
       gives: this.gives.bind(this), alight: this.alight.bind(this), throws: this.throws.bind(this),
       slips: this.slips.bind(this), lights: this.lights.bind(this),
       cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this),
-      flies: this.thrown.has.bind(this.thrown), heaves: this.thrown.throws.bind(this.thrown) };
+      flies: this.thrown.has.bind(this.thrown), heaves: this.thrown.throws.bind(this.thrown),
+      looses: this.shots.missile.bind(this.shots) };
     this.slots = new HallSlots(around);
     this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
     if (armed) {

@@ -1,3 +1,4 @@
+import { Workshop } from './workshop';
 import { Scales } from './scales';
 import type { CSSProperties, ReactNode } from 'react';
 import { PageFrame } from '../reader/page-frame';
@@ -32,9 +33,11 @@ export class LookbookPage {
           (one Kyr fragment played by the engine&apos;s host: <code>bin/kyrie lookbook</code>), in both clients from the
           same rows. A change to a component shows here, and in doc/lookbook/specimens.html, which a spec holds fresh.
           See also <a href="lookbook/feature-map.html">the feature map</a> and <a href="handbook/index.html">the handbooks</a>.</p>
-        <nav className="lb-ladder" aria-label="The ladder"><a href="lookbook/index.html#foundations">Foundations</a>
+        <nav className="lb-ladder" aria-label="The ladder"><a href="lookbook/index.html#workshop">To play</a>
+          <a href="lookbook/index.html#foundations">Foundations</a>
           <a href="lookbook/index.html#atoms">Atoms</a><a href="lookbook/index.html#organisms">Organisms</a>
           <a href="lookbook/index.html#templates">Templates</a></nav>
+        <LookbookPage.Workshop />
         <LookbookPage.Tier id="foundations" n={1} name="Foundations" says="What everything is set in: the tones and
           where each may appear, the faces and the type's roles. Every token has one home (web/reader/foundations.css)." />
         <LookbookPage.Palette grammar={facts.grammar} />
@@ -67,6 +70,11 @@ export class LookbookPage {
       </>} />;
   }
   // A rung of the ladder (the owner, 28 December: "from foundations to atoms all the way to fully built-out templates").
+  // Every page and every way into the game that is not its front door (Workshop).
+  static Workshop() {
+    return <section id="workshop"><h3>To play and to look at</h3><dl className="lb-workshop">
+      {Workshop.all.map(b => <div key={b.at}><dt><a href={b.at}>{b.name}</a></dt><dd>{b.says}</dd></div>)}</dl></section>;
+  }
   static Tier({ id, n, name, says }: { id: string; n: number; name: string; says: string }) {
     return <header className="lb-tier" id={id}><h2><small>{n}</small> {name}</h2><p>{says}</p></header>;
   }

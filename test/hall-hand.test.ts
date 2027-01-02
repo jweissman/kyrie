@@ -23,7 +23,7 @@ class Far {
     this.says({ receipts, rats: Float32Array.from(rats), you: { ...Far.fresh, ...how } });
   }
   static readonly fresh: Standing = { tick: 0, hp: 5, of: 5, level: 1, got: 0, needs: 4, pace: HandWalk.full,
-    ready: 0, bleeds: false, panes: [], balls: [], likenesses: [] };
+    ready: 0, bleeds: false, panes: [], orbs: [], balls: [], likenesses: [] };
   says(said: Said): void { this.onmessage!({ data: said } as MessageEvent<Said>); }
   get trod(): Trod[] { return this.told.flatMap(t => 'trod' in t ? t.trod : []); }
 }

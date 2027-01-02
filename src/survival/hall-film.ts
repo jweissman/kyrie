@@ -145,6 +145,9 @@ export class HallFilm {
     parry: { goes: 0, foes: this.near, lasts: 2.8 },
     'parry more': { goes: 0, foes: [[6.5, -1.4], [7, 1.2], [-6.5, 0.5]], kind: 'archer', across: 17, lasts: 3.4 },
     // A rope is seen about somebody who is large enough, and who is not brought down by the first throw.
+    // They gather as somebody comes, and fly once there are three.
+    orbits: { goes: 0, foes: [[9, 0.3], [9.6, -0.5], [10, 0.9], [-9.4, 0.5]], slow: 0.15, across: 15, lasts: 7 },
+    volley: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6], [0.3, 3.6]], slow: 0.3, across: 11, lasts: 3 },
     heaves: { goes: 0, foes: this.file, kind: 'goblin', slow: 0.7, across: 11, lasts: 3 },
     lassoes: { goes: 0, foes: this.parted, kind: 'goblin', slow: 0.25, across: 11, lasts: 1.4 },
     binds: { goes: 0, foes: [[1.9, 0.5], [-2.3, 0.7]], kind: 'goblin', across: 6.5, lasts: 2.8 },
@@ -307,9 +310,9 @@ export class HallFilm {
   get corpses(): readonly Body[] { return this.fight.corpses; }
   get at(): Place { return this.fight.player.at; }
   get standing(): Standing {
-    const { fight: { tick, slots: { balls, panes, likenesses }, player: { fighter, pace } } } = this;
+    const { fight: { tick, slots: { balls, panes, orbs, likenesses }, player: { fighter, pace } } } = this;
     return { tick, hp: fighter.hp, of: fighter.maxHp, level: 1, got: 0, needs: 1, pace, ready: 0, bleeds: false,
-      balls, panes, likenesses };
+      balls, panes, orbs, likenesses };
   }
   // The next tick of it.
   on(): readonly Receipt[] {

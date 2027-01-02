@@ -61,10 +61,12 @@ export interface Skins { all: readonly Skin[]; goes?: 'follows' | 'draws' | 'sta
 export interface Signed { spell: SpellId; sphere: boolean; skins: Skins; large: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
-// bleed; which way from them each pane of force stands that is up; the balls of fire that roll; all who look like them;
+// bleed; which way from them each pane of force stands that is up; how far round them each missile is
+// that circles, from 0 to 1; the balls of fire that roll; all who look like them;
 // how many things they have found and not put on; and the spell that is about them, for whoever strikes them.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
-  pace: number; ready: number; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
+  pace: number; ready: number; bleeds: boolean; panes: readonly number[]; orbs: readonly number[];
+  balls: readonly Rolling[];
   likenesses: readonly Likeness[]; things?: number; about?: string }
 export interface Rolling { id: number; at: Place; round?: number }
 // One who looks like whoever plays: an image, which goes as they do; a likeness that runs and draws foes off; or a
@@ -239,6 +241,8 @@ export type Happening =
   | { kind: 'gives'; at: Place; far: number; blows: number }
   | { kind: 'steps'; who: string; at: Place; way: Place }
   | { kind: 'joins'; who: string; at: Place }
+  // A sphere that went round whoever plays has taken a blow, and is gone.
+  | { kind: 'absorbs'; at: Place; on: string }
   | { kind: 'shivers'; who: string; at: Place; left: number }
   | { kind: 'shared'; who: string; at: Place }
   | { kind: 'leaves'; spark: number; at: Place }

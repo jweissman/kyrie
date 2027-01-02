@@ -2940,9 +2940,15 @@ Feature: Fights that cost
   Scenario: Any spell goes off in any place, in a way of that place's own
     Wanted: "assigning spells to any slot (eg _magic missile_ aura as a simple set of orbiting spheres that fly to closest enemy once you have three
       _or_ absorbs a single attack etc)" | the owner, 2 January (asks/2027-01-02-any-spell-in-any-place.md)
-    How: the missile first, which has no way to go off every few seconds or when one is struck: about one, its spheres go round and gather, and three
-      fly at the nearest, or one is spent on a blow; then whatever else the table has no cell for. Acceptance: no spell is refused by any of the five
+    How: the missile has all five (test/hall-orbs): about one, its spheres gather, and three fly at the nearest, or one is spent on a blow. Then
+      whatever else the table has no cell for. Acceptance: no spell is refused by any of the five
       places, each way is seen in its film, and is counted in real runs.
+
+  @OR-14463 @P2 @requirement
+  Scenario: The trials that are not on the site are in the lookbook too, or are gone
+    Wanted: "there can still be MWEs ofc but ideally they are all registered in a single lookbook" | the owner, 2 January (asks/2027-01-02-one-app-one-lookbook.md)
+    How: the page of one figure, which nothing builds, goes or becomes a part of the page of beasts; the compositions are made by the site's own
+      build. Acceptance: Workshop.apart is empty.
 
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks

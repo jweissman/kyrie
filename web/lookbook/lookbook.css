@@ -14,6 +14,8 @@ html:has(> body > .lookbook), html:has(> body > .lookbook) > body { height: auto
 /* The ladder (DR-531): foundations, atoms, organisms, templates; each rung a rule, its number and a line. */
 .lookbook .lb-ladder { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 18px 0 0; font: var(--type-control);
   letter-spacing: var(--track-control); text-transform: uppercase; }
+.lookbook .lb-workshop { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px 28px; }
+.lookbook .lb-workshop dd { margin: 4px 0 0; }
 .lookbook .lb-tier { margin: 72px 0 8px; padding-top: 18px; border-top: 1px solid var(--edge-strong); }
 .lookbook .lb-tier h2 { margin: 0 0 6px; }
 .lookbook .lb-tier h2 small { font: var(--type-kicker); letter-spacing: var(--track-kicker); color: var(--grey);

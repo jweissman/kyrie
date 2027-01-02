@@ -25,6 +25,10 @@ export class HallGlows {
     }
     return out;
   }
+  // The missiles that go round whoever plays.
+  orbits(all: readonly (readonly Pick<Shown, 'at' | 'up'>[])[]): Thing[] {
+    return all.map(one => ({ ...this.thing(one.at(-1)!, HallGlows.box(2, 0), 1, false), glows: true }));
+  }
   // A light on the floor about whoever holds a signature, where no painter of effects throws one.
   held([x, y]: Point): Thing { return this.thing({ at: [x, y - 0.01], up: 0 }, HallGlows.box(1, 0), 2.6, false); }
   // Gold, a glint by its own light, which throws none on the floor.

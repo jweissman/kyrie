@@ -65,7 +65,7 @@ describe('a spell by the place that it stands in (DR-758)', () => {
     expect(self.standing).toContainEqual({ slot: 'aura', spell: 'fireball' });
     expect(self.charms).toMatchObject({ grafts: { fireball: ['fork'] }, slots: { area: 'fork' } });
     expect(self.charms.slots?.aura).toBeUndefined();
-    expect(self.pack.puts('magic_missile', 3)).toBe('Magic Missile does not go there');
+    expect(self.pack.puts('force_shield', 2)).toBe('Shield does not go there');
   });
   test('every spell that is offered has a way of its own about one and at a blow, whatever else has the other places', () => {
     const none = HallLessons.ids.flatMap(id => (['aura', 'reaction'] as const).filter(slot => !HallPlaces.of(id, slot))
@@ -115,14 +115,15 @@ describe('a spell by the place that it stands in (DR-758)', () => {
     expect(Math.hypot(web!.at[0] - 0.8, web!.at[1])).toBeLessThan(web!.far);
     expect(of(played('reaction', [rat([3, 0])], [], { seconds: 2, spell: 'web' }), 'spins')).toEqual([]);
   });
-  test('the missile is loosed as one goes only from the first place, and from about one it answers alone', () => {
+  test('the missile is loosed as one goes from the first place, and from about one in threes', () => {
     const room = HallRoom.floor(HallRoom.room()), ground = HallRoom.ground(room);
-    for (const [to, looses] of [[0, true], [2, false]] as const) {
+    for (const [to, circles] of [[0, false], [2, true]] as const) {
       const run = new HallRun('one', ground, room);
       run.pack.puts('magic_missile', to);
       run.dressed();
       const all = Array.from({ length: 14 * HallClock.ticks }, () => run.over ? [] : run.on([14, 10], {})).flat();
-      expect([to, of(all, 'looses').length > 0, of(all, 'answers').length > 0]).toEqual([to, looses, !looses]);
+      const hand = of(all, 'looses').filter(l => l.from === undefined).length;
+      expect([to, hand > 0, of(all, 'absorbs').length > 0]).toEqual([to, !circles, circles]);
     }
   });
   test('every place that a spell can go to has words of its own, eight at the most', () => {

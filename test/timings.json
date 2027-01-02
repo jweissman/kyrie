@@ -3293,6 +3293,7 @@
     "test/hall-first.test.ts": 900,
     "test/hall-wards-charmed.test.ts": 700,
     "test/hall-charge.test.ts": 5200,
-    "test/hall-boar.test.ts": 900
+    "test/hall-boar.test.ts": 900,
+    "test/hall-orbs.test.ts": 100
   }
 }

@@ -679,6 +679,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **No file is over 24 KB but those that were** (DR-782): code, stylesheets, Kyr and guides alike, held by the quick check; 287 longer ones may only shrink.
 - **A spell put where another stands puts nothing out of use** (OR-14460, OR-14462): what stood there goes to an empty place that it can take, and the page says which; and a level's rows stand still while a thing is carried, so that it goes where it is let go.
 - **The renderer keeps what has not changed**: effects, programs and loose things tell the card less, its warming up leaves nothing behind, and very large places can be measured (doc/dev/rendering-instruments.md).
+- **Magic Missile goes in any place** (OR-14461): about you, glowing spheres gather and circle, and at three they fly at
+  the nearest, or one is spent on a blow; every few seconds, a volley; when you are struck, a volley at whoever did it.
+- **The lookbook has every page that is not the game's own** (DR-784), and the road from the village to the city is
+  walked in the app itself.
 
 ## Next to land
 
