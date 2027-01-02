@@ -1496,7 +1496,7 @@ Feature: Dungeons and sites
       grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
       Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
       tried at either end of each measurement. The irises meet the whites and the beards follow
-      the moving jaw from the lower lip to the throat (DR-758, DR-759, DR-764, test/beasts.test.ts)
+      the moving jaw from the lower lip to the throat (DR-769, DR-770, DR-764, test/beasts.test.ts)
       At three quarters the far eye meets the field on either side (DR-766, test/beasts.test.ts)
       The shoulder rounds into the arm. The facings and undersleeves meet along shared seams
       (DR-767, test/beasts.test.ts, test/small/figure-mesh.test.ts)
@@ -2567,6 +2567,16 @@ Feature: Dungeons and sites
       village's east road to the King's Road without leaving the page; the ground rises and falls by at least six squares and nobody floats
       over it or sinks; no frame over 25 ms after the first seconds at 1622x1138; the five are told apart in stills with no words; the
       light is later at each of them than at the last
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14436 @P1 @requirement
+  Scenario: Whoever is met on the green is the one in the painting, and to speak with them is a passage from one to the other
+    Wanted: "models for specific sittings/portraits so they could be easily linked to conversation/portrait and hopefully feel continuous"
+      | the owner, 1 January (asks/2027-01-01-sitters-who-speak.md; DR-771)
+    How: one painting's id for a person, read by the floor, the page that speaks and the row of the company. Acceptance: in stills of the
+      village beside their paintings with no names, each of those who are modelled is matched to their own; begun and left, a talk has no
+      frame that is neither the figure nor the painting, and none over 25 ms; whoever is won is the same in the row of the company
     Status: open (1 Jan)
     When: M22-beta, World
 
