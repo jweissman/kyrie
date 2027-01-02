@@ -1,9 +1,12 @@
 import { expect, test } from 'bun:test';
 import { Items } from '../src/campaign/items';
 import { ItemCatalog } from '../src/item-catalog';
+import { slotNames } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
+import { HallDraws } from '../src/survival/hall-draws';
 import { HallLevels } from '../src/survival/hall-levels';
 import { HallNames } from '../src/survival/hall-names';
+import { HallOffers } from '../src/survival/hall-offers';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSelf } from '../src/survival/hall-self';
 import { ArenaGround } from '../web/arenas/arena-ground';
@@ -54,10 +57,32 @@ test('a charm in the socket of a slot goes back into the pack for a spell that i
   const at = self.pack.sockets.findIndex(s => s.spell === 'flaming_sphere');
   Items.take(self.pack.store, HallNames.you, { id: 'glass', definition: 'looking_glass' });
   expect([at, self.pack.sets('glass', at)]).toEqual([3, undefined]);
-  self.learns('fireball');
+  self.learns('fireball', at);
   const { sockets } = self.pack, ball = sockets.find(s => s.spell === 'fireball');
   expect([sockets.indexOf(ball!), ball?.charm]).toEqual([3, undefined]);
   expect(self.pack.things.some(i => i.id === 'glass')).toBe(true);
+});
+test('once every place is taken a level offers two charms on what there is and one spell, which goes where least is built', () => {
+  const self = new HallSelf(HallCast.you([0, 0]));
+  for (let level = 2; level <= 11; level++) { self.rises(); }
+  for (const spell of ['web', 'flaming_sphere', 'force_shield'] as const) { self.learns(spell); }
+  expect(self.taken).toBe(true);
+  for (const key of ['one', 'two', 'three']) {
+    const offered = new HallOffers(new HallDraws(key)).at(11, self)!;
+    expect([new Set(offered.slots?.map(s => s.charm)).size, offered.spells.length]).toEqual([2, 1]);
+  }
+  const goes = (): string => slotNames[self.into('fireball')]!;
+  expect(goes()).toBe('area');
+  self.charmed('widen', { slot: 'area', spell: 'web' });
+  expect(goes()).toBe('aura');
+  self.charmed('fork', { slot: 'aura', spell: 'flaming_sphere' });
+  expect(goes()).toBe('reaction');
+  // Likenesses are a charm that stands alone, and their place is taken too.
+  const images = new HallSelf(HallCast.you([0, 0]));
+  for (let level = 2; level <= 11; level++) { images.rises(); }
+  images.charmed('fork', { slot: 'aura' });
+  for (const spell of ['web', 'force_shield'] as const) { images.learns(spell); }
+  expect([images.taken, slotNames[images.into('fireball')]]).toEqual([true, 'area']);
 });
 test('the body stays at the last level of the books, and a run goes ten levels on, which ask for more each time', () => {
   const self = new HallSelf(HallCast.you([0, 0])), body = (): number => self.pack.creature.base.level;

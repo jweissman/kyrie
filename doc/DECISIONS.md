@@ -7379,3 +7379,17 @@ Of 40 runs by a plain hand 37 ended in a death, and 4 of those were one club of 
 Trade-off: it is not the books' rule, and is the hall's alone.
 
 Adds to: DR-772. Row: OR-14444.
+
+### DR-776 · Once every place is taken, a build grows before it changes · 2027-01-02 · active
+The owner, 1 January: "clear development of your build is the whole thing here". The lead's calls, from runs played, which can be taken back:
+
+- **Two of the three that a level offers are charms on what there is, and one is a new spell,** from the level at which every place is taken. Before, a level from the eleventh on offered spells alone at most times, and each would have put out the one of the level before.
+- **A new spell goes first to where least has been built:** the place whose spell has the fewest charms on it, and of those alike the one that it is made for. Whoever plays can still point it to any other.
+
+Counted in twelve runs: from the eleventh level on, all of the 178 spells offered would have gone to the one place, "when you are struck", whatever stood in it. In six runs after it, 29 of 65 do, and 44 of every hundred things offered are charms, where it had been 29.
+
+It does not last: from about the fifteenth level most charms have no room left, and a level offers spells again.
+
+Trade-off: a great spell offered at the eleventh level may put out the spell of the same place, where nothing has been put upon that.
+
+Adds to: DR-758, DR-773. Row: OR-14445.
