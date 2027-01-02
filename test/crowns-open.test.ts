@@ -22,6 +22,11 @@ test('in a fight a crown is open about whoever plays, behind them too, and softl
   expect(edge).toEqual(edge.toSorted((a, b) => a - b));
   expect([edge[0]! < 0.5, left(open, [8.5, 0, 3]), left(open, [1, 0, 1.3])]).toEqual([true, 1, 1]);
 });
-test('in a walk it is as it was', () => {
-  expect(SolidPainter.crowned(told, { storeys })).toEqual({ ...told, bough: [2.2, 0, 0, 0] });
+test('in a walk what is before whoever plays is open close about them, and what is behind them is whole', () => {
+  const near = SolidPainter.crowned(told, { storeys });
+  const leaves = ([[0, 1, 4], [0, -1, 4], [3, 1, 4]] as const).map(at => left(near, at));
+  expect(leaves.map(n => +n.toFixed(2))).toEqual([0, 1, 1]);
+  const [x, y] = told.well, wide = (open: number): number =>
+    SolidPainter.crowned({ ...told, well: [x!, y!, 448, open] }, { storeys }).well![2]!;
+  expect([wide(0), wide(0.5), wide(1)]).toEqual([192, 320, 448]);
 });

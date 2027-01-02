@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { ArenaBeen } from './arena-been';
 import { ArenaBirds, type Bird } from './arena-birds';
 import { ArenaBlows, type Figures } from './arena-blows';
+import { ArenaCompany } from './arena-company';
 import { ArenaDraws } from './arena-draws';
 import type { Bearing } from './arena-figure';
 import { ArenaFlames } from './arena-flames';
@@ -30,6 +31,7 @@ export class ArenaPlay {
   readonly loose: ArenaLoose;
   readonly birds: ArenaBirds;
   readonly people: ArenaPeople;
+  readonly company: ArenaCompany;
   readonly stairs: ArenaStairs;
   readonly treads: ArenaTreads;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
@@ -69,6 +71,7 @@ export class ArenaPlay {
     this.people = new ArenaPeople(arena, this.ground);
     this.birds = new ArenaBirds(arena.roosts ?? [], this.ground, this.draws);
     this.walk = new ArenaWalk(this.ground, arena.start.at, this.stairs.pace.bind(this.stairs));
+    this.company = new ArenaCompany(arena, this.ground, this.walk);
   }
   // Come in by a way of it, facing in; or where one comes in first.
   enters(way?: string): void {
@@ -77,10 +80,12 @@ export class ArenaPlay {
     this.walk.facing = by ? by.facing * Math.PI / 2 : Math.PI / 2;
     [this.wakes, this.leads, this.swing, this.lain, this.stood] = [undefined, undefined, 0, 0, 0];
     this.ways.from(way);
+    this.company.enters();
   }
   // Come on to by a stair from another storey, half way: nothing of whoever does is changed by it.
   steps({ walk, spare, stood, swing, holds, borne }: ArenaPlay): void {
     this.walk.goes(walk);
+    this.company.enters();
     [this.wakes, this.leads, this.lain] = [undefined, undefined, 0];
     Object.assign(this, { spare, stood, swing, holds, borne });
     this.ways.from();
@@ -94,7 +99,8 @@ export class ArenaPlay {
   get left(): number { return this.person.left; }
   // Whether anything there moves, or may at any time.
   get moving(): boolean {
-    return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir;
+    return this.acting || this.rats.all.length > 0 || this.loose.awake.length > 0 || this.birds.astir
+      || this.company.moving;
   }
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
@@ -123,6 +129,7 @@ export class ArenaPlay {
     if (this.holds && --this.holds) { return; }
     this.ticks++;
     if (this.lain) { this.lies(); } else { walk.tick(); }
+    this.company.tick();
     this.been.at(walk.at);
     this.flames.at(walk.at);
     this.loose.shoved(walk.at, walk.heads);
@@ -162,7 +169,7 @@ export class ArenaPlay {
   }
   // How they are drawn: whoever is walked by hand, carried on from the last tick by so much of the next; and all else,
   // and how far into a blow, so much of the way from the last tick but one to the last.
-  private get part(): number { return this.holds ? 1 : this.spare * ArenaWalk.ticks / 1000; }
+  get part(): number { return this.holds ? 1 : this.spare * ArenaWalk.ticks / 1000; }
   private get carried(): number { return this.holds || this.down ? 0 : this.part; }
   get bearing(): Bearing & { at: Point } {
     const swing = this.swing ? (this.swing - 1 + this.part) / ArenaBlows.long : 0;

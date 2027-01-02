@@ -56,7 +56,8 @@ export class ArenaStanding {
         wide: ArenaRatFigure.wide, draw: ArenaRatFigure.as.bind(ArenaRatFigure, how),
         body: { of: 'rat', facing: r.facing, gone, pace: r.pace > 0 ? 1 : 0, lies: how.dead ? 1 : 0 } });
     }
-    return [...out, ...play.people.stood(at => this.put(at, points), unit).filter(p => this.sees(p.at, size))];
+    return [...out, ...[...play.people.stood(at => this.put(at, points), unit),
+      ...play.company.stood(at => this.put(at, points), unit, play.part)].filter(p => this.sees(p.at, size))];
   }
   // What is loose and in view.
   loose(size: Both): Thing[] {

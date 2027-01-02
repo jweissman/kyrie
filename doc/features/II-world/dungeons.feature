@@ -2495,7 +2495,8 @@ Feature: Dungeons and sites
       follow without standing in the way, or stay where they were told; after a load each is where they were
     Status: open (1 Jan). Built, on the pages: Bettrys Isgar the wright, won by word of her father, and Lem Coyle of the players, won by walking
       in beside him; the bell and the mill's wheel want her, the slab wants him and the bear, and the cross wants them both (data/adventures/gosses-company/road/met.kyr,
-      data/goings-on/players, test/gosses-company-leads.test.ts). To come: the portraits, the playing of each, and who asks by who is played: it goes by who is along
+      data/goings-on/players, test/gosses-company-leads.test.ts). Whoever joins is
+      seen to walk with one from where they stood, and lets one by (test/arena-people.test.ts). To come: the portraits, the playing of each, and who asks by who is played: it goes by who is along
     When: M22-beta, Game
 
   @OR-14422 @P1 @requirement

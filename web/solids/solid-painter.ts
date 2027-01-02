@@ -246,10 +246,18 @@ export class SolidPainter {
   }
   // How the leaves are told of the place. In a fight the crowns are open so far about whoever plays (Frame.opens),
   // before them and behind them, and lower down, to over the hedges; their shadow is laid once, and lies there still.
+  // In a walk those before whoever plays are open close about them, and as far as the well goes where that is open too;
+  // from their own eyes all of them are there.
+  private static readonly parts = 2.4;
   static crowned(told: Told, { opens, storeys }: Pick<Frame, 'opens' | 'storeys'>): Told {
-    const { well: [x, y] = [], rows: [top, high, , edge] = [] } = told;
-    return opens ? { ...told, well: [x!, y!, opens.reach * storeys!.view.scale, 1],
-      rows: [top!, high!, -99, edge!], bough: [1.4, 0, 0, 0] } : { ...told, bough: [2.2, 0, 0, 0] };
+    const { well: [x, y, far, open] = [], rows: [top, high, , edge] = [] } = told, { scale } = storeys!.view;
+    if (!opens) {
+      const near = this.parts * scale;
+      return { ...told, bough: [2.2, 0, 0, 0],
+        ...!OwnEyes.on && { well: [x!, y!, near + Math.max(0, far! - near) * open!, 1] } };
+    }
+    return { ...told, well: [x!, y!, opens.reach * scale, 1],
+      rows: [top!, high!, -99, edge!], bough: [1.4, 0, 0, 0] };
   }
   // What is between the eye and whoever plays, over them.
   before(): void {

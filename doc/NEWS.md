@@ -668,6 +668,9 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The hall's budget can fail** (OR-14393, OR-14344): a part that was never held fails, what is over its line is told though it is no dearer, and frames that come late are counted.
 - **The mill's wheel at Wending Cross is one wheel** (OR-14448, DR-778): whoever walks into the mill is there in the life; with Bettrys along the wheel is let go by the page's own row, turns, and is found turning after a journey and a load. The things of the village answer there by the page's own rows.
 - **The view goes with whoever set off before the first picture came** (OR-14448): it had stayed on the green.
+- **Whoever joins is seen to walk with one** (OR-14421): from where they stood, behind one on the same ground, in their own clothes, and out of the way of whoever turns back. The portraits and the playing of each are to come.
+- **Whoever walks under a tree is seen** (OR-14421): the leaves before them open close about them, where both they and who was with them had been lost.
+- **Four spells are worth more in the first place** (OR-14433, DR-758): thin rays of frost go out one for each of the nearest, lightning leaps among them, Fireball goes there as small balls, and flames are held on whoever is close. By a second count frost is still well behind the missile there, and Scorching Ray is hardly any use.
 
 ## Next to land
 

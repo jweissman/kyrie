@@ -51,6 +51,12 @@ export class ExploredPlaces {
     return name === undefined ? undefined : this.all[module]?.[name];
   }
   static stand(place: string, who: string): Stood | undefined { return this.of(place)?.stands[this.local(who)]; }
+  // What the explorer clothes somebody as who goes along: as where they are found; or plainly, where nobody has said.
+  private static readonly found: Readonly<Record<string, Stood['looks']>> = { lem: ['player', 2] };
+  static looks(who: string): Stood['looks'] {
+    const id = this.local(who), all = Object.values(this.all).flatMap(p => Object.values(p));
+    return this.found[id] ?? all.find(p => p.stands[id])?.stands[id]?.looks ?? ['villager', 0];
+  }
   // What something is called within its own module, as an arena's ways are.
   static local(id: string): string { return this.apart(id)[1] ?? id; }
   private static apart(id: string): [string, string?] {

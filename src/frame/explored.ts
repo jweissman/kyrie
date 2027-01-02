@@ -14,6 +14,8 @@ export interface Found { id: string; name: string; rows: Choice[]; says: readonl
 // A way out of here, by its name within its module, as the arena's own ways are named, and its row; and the place
 // that it goes to.
 export interface WayFrom { way: string; to?: string; row: Choice }
+// Somebody who goes along with whoever plays. stand: where they are found here, before they do.
+export interface With extends Pick<SceneSubject, 'id' | 'name'>, Pick<Stood, 'looks'> { stand?: string }
 // What is here. arena: what it is drawn as; none, and the place is its page (DR-731).
 export interface Here extends Partial<Pick<Drawn, 'arena' | 'ashore'>> {
   place: { id: string; name: string }; people: Met[]; things: Found[]; ways: WayFrom[] }
@@ -38,6 +40,14 @@ export class Explored {
     });
     return { place: { id, name }, ...drawn && { arena: drawn.arena }, ...drawn?.ashore && { ashore: drawn.ashore },
       people, things, ways };
+  }
+  // Everybody of the company but whoever plays, in the order that the page has them.
+  static along({ screen: { place, party } }: Frame): With[] {
+    return party.slice(1).map(({ id: member, name }) => {
+      // One of the company is named as a body is, by whose body it is.
+      const id = member.replace(/_person$/, ''), { stand } = ExploredPlaces.stand(place.id, id) ?? {};
+      return { id, name, looks: ExploredPlaces.looks(id), ...stand !== undefined && { stand } };
+    });
   }
   // What the page would be asked to do with a row: the same message, held to the frame it was chosen in.
   static press({ revision }: Frame, row: Choice): { kind: 'perform'; command: string; at?: number } | undefined {

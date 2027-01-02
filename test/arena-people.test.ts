@@ -46,6 +46,33 @@ describe('whoever else is in an arena', () => {
     arena.people = [{ id: ebba.id, name: ebba.name, stand: ebba.stand, looks: ebba.looks }];
     expect(ArenaUses.of(at!, arena, asking)?.act).toBeUndefined();
   });
+  // OR-14421.
+  test('comes along behind whoever plays, from where they stood as they joined, and lets them by', () => {
+    const arena = quay(), play = new ArenaPlay(arena), far = () => play.company.stood(() => [0, 0], 1, 0)
+      .map(({ at: [x, y] }) => Math.hypot(x - play.walk.at[0], y - play.walk.at[1]));
+    const goes = (to: readonly [number, number], ticks: number) => {
+      play.head(to);
+      for (let i = 0; i < ticks; i++) { play.tick(); }
+    };
+    arena.along = [{ id: 'bett', name: 'Bett', looks: ['wright', 0], stand: 'slab' },
+      { id: 'lem', name: 'Lem', looks: ['player', 2] }];
+    expect(play.company.stood(() => [0, 0], 1, 0)[0]!.at).toEqual([5, 5]);
+    goes([-1, 0], 15);
+    goes([0, -1], 25);
+    goes([0, 0], 60);
+    const [first, second] = far();
+    expect([first! > 1, first! < 2, second! > first! + 1, second! < 3.2]).toEqual([true, true, true, true]);
+    expect(play.company.moving).toBe(false);
+    // Back the way they came, through where both stand: as far as with nobody there.
+    const from = play.walk.at[1], alone = new ArenaPlay(quay());
+    alone.walk.set(play.walk.at);
+    alone.head([0, 1]);
+    goes([0, 1], 20);
+    for (let i = 0; i < 20; i++) { alone.tick(); }
+    expect(play.walk.at[1] - from).toBeCloseTo(alone.walk.at[1] - from, 5);
+    goes([0, 0], 60);
+    expect(Math.min(...far())).toBeGreaterThan(0.5);
+  });
   test('is clothed as somebody there are clothes for', () => {
     const [of] = ExploredPlaces.stand('pentrice__salt_quay', 'pentrice__herring_wife')!.looks;
     expect(Object.keys(Peoples.met)).toContain(of);

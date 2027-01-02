@@ -49,7 +49,7 @@ export class Walked {
     const { here: { arena, ashore, people, place, things, ways }, talk, told } = Explored.came(frame);
     if (arena === undefined) { return undefined; }
     return { arena, place: ExploredPlaces.local(place.id), ...ashore && { ashore }, held: !!talk, came: told,
-      abroad: frame.abroad ?? {},
+      abroad: frame.abroad ?? {}, along: Explored.along(frame),
       things: things.map(({ id, name, says, rows }) =>
         ({ id, name, says, rows: rows.map(r => ({ row: r.id, label: r.label })) })),
       ways: ways.map(({ way, to, row }) => ({ way, row: row.id, label: row.label,

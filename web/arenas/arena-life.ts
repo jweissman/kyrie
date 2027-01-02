@@ -1,5 +1,5 @@
 import type { ArenaPage } from './arena-page';
-import type { Arena, Somebody, Something, Way } from './arena-types';
+import type { Along, Arena, Somebody, Something, Way } from './arena-types';
 import type { Act } from './arena-uses';
 
 // What is told of a life to the page that it is walked on (Explored, by WalkedReader): the arena that the place is
@@ -7,9 +7,10 @@ import type { Act } from './arena-uses';
 // row is told by its id alone, and is pressed by that.
 // ashore: the stand that whoever plays comes on to it at first. place: which of the life's places they are in, by its
 // name there; and of a way, to: the place it goes to, where that is of the same arena. came: what was said of the last
-// thing done.
+// thing done. along: whoever goes with them.
 export interface LifeTold { arena: string; place: string; ashore?: string; people: readonly Somebody[]; held: boolean;
-  things: readonly Something[]; abroad: Readonly<Record<string, string>>; came: readonly string[];
+  along: readonly Along[]; things: readonly Something[]; abroad: Readonly<Record<string, string>>;
+  came: readonly string[];
   ways: readonly { way: string; row: string; label: string; to?: string }[] }
 
 // A life walked on the arenas' page (DR-731, OR-14352). The page is laid over the storybook's own, which has the life:
@@ -52,7 +53,7 @@ export class ArenaLife {
     for (const kind of ArenaLife.storeys(arena)) {
       const a = arenas.find(one => one.kind === kind);
       if (!a) { continue; }
-      Object.assign(a, { people: told.people, things: told.things, abroad: told.abroad });
+      Object.assign(a, { people: told.people, along: told.along, things: told.things, abroad: told.abroad });
       for (const w of a.spawns ?? []) {
         const row = ArenaLife.out(told, w.id);
         if (w.to?.arena === ArenaLife.beyond) { w.told = { title: row?.label ?? 'Nobody goes by here now' }; }
