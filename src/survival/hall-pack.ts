@@ -11,11 +11,13 @@ import { Amounts } from '../rules/amounts';
 import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Pace } from '../rules/pace';
+import { slotNames } from '../rules/charms';
 import type { Socket } from '../rules/shots';
 import { Sockets } from '../sockets';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallNames } from './hall-names';
+import type { SpellId } from './hall-types';
 
 // What is read of whoever plays, each a number of the rules': their hit points at the most, their armour class, which
 // is better the lower it is, their pace, in hundredths of an ordinary one (Pace), and the harm that one bolt of their
@@ -78,6 +80,10 @@ export class HallPack {
   stands(spell: string, at?: number): string | undefined {
     const now = this.sockets.findIndex(s => s.spell === spell);
     if (now === 0 || at === 0) { return 'Magic Missile stays where it is'; }
+    const ward = HallLessons.ward(spell);
+    if (ward && at !== undefined && slotNames[at] !== ward) {
+      return `${HallLessons.all[spell as SpellId].name} stands in the ${ward} slot alone`;
+    }
     return this.tries(() => {
       if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
         Sockets.leaves(this.store, HallNames.you, now);

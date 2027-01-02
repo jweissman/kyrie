@@ -597,6 +597,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
   run; and seizing, which takes up whoever is near and throws them at the rest. A sweep and a parry come again by the same. Nobody has won by any yet.
 - **What one has in the hall is read where one's things are** (OR-14389): five rows, each with its spell, how many go off at once and every charm
   on it, by the rules' own numbers and the words of the card; I opens them at any time.
+- **A slot says when, whatever the spell** (DR-727): in the reaction a fireball waits for a blow, in the aura a sphere goes round whoever plays all
+  the while, and a ward has one slot.
 - **One thing makes what another uses** (OR-14368): oil, web and rime lie on a foe, blows work them in, and fire, a ringing note or a fall sets them
   off, on to whoever stands by. A level's card says which of one's own things an offer works with, its film shows the two, and it says where it goes.
 - **A hard blow in the hall throws whoever it strikes** (OR-14347): they fly the way it went, limbs trailing, strike the first in their way, are

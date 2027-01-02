@@ -36,7 +36,8 @@ export class HallOffers {
   }
   // What there is to choose at once as a limit is gone: a spell for the slot, or a charm for where there is room.
   then(mastery: MasteryName, level: number, self: HallSelf): Offered | undefined {
-    const spells = mastery === 'second' ? this.some(self.lessons, level) : [];
+    // A ward would not go there.
+    const spells = mastery === 'second' ? this.some(self.lessons.filter(s => !HallLessons.ward(s)), level) : [];
     const then = spells.length ? { spells } : mastery === 'third' ? this.grafts(level, self) : undefined;
     return then && HallOffers.told(then, self);
   }

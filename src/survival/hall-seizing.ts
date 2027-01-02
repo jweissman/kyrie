@@ -24,7 +24,7 @@ export class HallSeizing implements Stands {
   // Learned again, a second is thrown after the first.
   twice = false;
   private second = false;
-  private ready = 0;
+  ready = 0;
   private until = 0;
   held?: Body;
   private dead: { body: Body; tick: number }[] = [];

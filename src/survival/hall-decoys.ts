@@ -12,7 +12,7 @@ export class HallDecoys implements Stands {
   // have to be for them to go out, and how many; and how many there are at the most.
   private static readonly is = { every: 8, lasts: 3.5, pace: 6.5, near: 7, least: 3, most: 5 } as const;
   private all: (Likeness & { way: Place; until: number })[] = [];
-  private ready = 0;
+  ready = 0;
   private many = 0;
   // How many pairs have gone out.
   stood = 0;

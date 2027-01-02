@@ -9,7 +9,7 @@ import type { Place } from './hall-types';
 export class HallArrows implements Stands {
   // How far off they stop, in squares; and how many seconds are between two.
   static readonly is = { far: 1.05, rests: 9, lays: 'arrow_ward' } as const;
-  private ready = 0;
+  ready = 0;
   private up = false;
   constructor(readonly ability: string, private readonly around: Around) {}
   // How much harm it would take yet.
