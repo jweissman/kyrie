@@ -29,7 +29,7 @@ export class SolidWarm {
   // point is, and then its colour.
   use({ near, solid }: Readonly<Record<'near' | 'solid', SolidProgram>>, by: Light, airy?: AiryPainter): void {
     const { card: { gl } } = this, all = this.pictures(by), nowhere = { eye: [0, 0, 1, 1], page: [1, 1, 1, 1] };
-    const room = this.room();
+    const { room, buffer } = this.room();
     gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
     near.use(nowhere); gl.bindVertexArray(room); gl.drawArrays(gl.TRIANGLES, 0, 3);
@@ -39,18 +39,19 @@ export class SolidWarm {
     gl.depthFunc(gl.LEQUAL);
     airy?.first(all, false);
     gl.enable(gl.BLEND); gl.bindVertexArray(null);
+    gl.deleteVertexArray(room); gl.deleteBuffer(buffer);
     for (const picture of new Set(Object.values(all).map(([, one]) => one))) { gl.deleteTexture(picture); }
   }
   // Three corners, all in one place.
-  private room(): WebGLVertexArrayObject {
-    const { gl } = this.card, made = gl.createVertexArray();
+  private room(): { room: WebGLVertexArrayObject; buffer: WebGLBuffer } {
+    const { gl } = this.card, made = gl.createVertexArray(), buffer = gl.createBuffer();
     gl.bindVertexArray(made);
-    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(39), gl.STATIC_DRAW);
     for (const i of [0, 1, 2, 3]) {
       gl.enableVertexAttribArray(i); gl.vertexAttribPointer(i, i < 3 ? 3 : 4, gl.FLOAT, false, 52, i * 12);
     }
-    return made;
+    return { room: made, buffer };
   }
   begun(): void {
     const { gl } = this.card;

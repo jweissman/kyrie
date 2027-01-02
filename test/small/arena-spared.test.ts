@@ -1,4 +1,6 @@
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, spyOn, test } from 'bun:test';
+import { ArenaCosts } from '../../web/arenas/arena-costs';
+import { ArenaFrames } from '../../web/arenas/arena-frames';
 import { ArenaSpared } from '../../web/arenas/arena-spared';
 import { HallLedger } from '../../web/effects/hall-ledger';
 
@@ -41,5 +43,29 @@ describe('what an arena does without', () => {
     const drawn = ['people', 'loose', 'flame', 'nova'].map(kind => HallLedger.drawn(kind));
     expect(drawn).toEqual(['people', 'things', 'spells', 'spells']);
     expect(drawn.filter(part => !HallLedger.parts[part])).toEqual([]);
+  });
+  test('keeps a bounded recent frame history while its diagnostics are hidden, without drawing their table', () => {
+    const was = { document: globalThis.document, PerformanceObserver: globalThis.PerformanceObserver };
+    const element = () => ({ append: () => undefined, hidden: false });
+    Object.assign(globalThis, { document: { createElement: element },
+      PerformanceObserver: { supportedEntryTypes: [] } });
+    const shown = spyOn(ArenaCosts.prototype, 'shown').mockImplementation(() => undefined);
+    const late = spyOn(ArenaFrames, 'late');
+    try {
+      const frames = new ArenaFrames(element() as HTMLElement);
+      for (let i = 1; i <= 36000; i++) { frames.drawn(i * 1000 / 60, i % 100 ? 1000 / 60 : 100, () => 'card'); }
+      const history: readonly { when: number; gap: number }[] = Reflect.get(frames, 'gaps');
+      expect(history.length).toBeWithin(590, 631);
+      expect(shown).not.toHaveBeenCalled();
+      frames.turned();
+      frames.drawn(601000, 1000 / 60, () => 'card');
+      expect(shown).toHaveBeenCalledTimes(1);
+      const gaps = late.mock.calls[0]![0];
+      expect(gaps.length).toBeWithin(530, 550);
+      expect(ArenaFrames.late(gaps)).toEqual({ late: 6, longest: 100, rate: 60 });
+    } finally {
+      shown.mockRestore(); late.mockRestore();
+      Object.assign(globalThis, was);
+    }
   });
 });
