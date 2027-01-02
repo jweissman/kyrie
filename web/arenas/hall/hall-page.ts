@@ -68,15 +68,25 @@ export class HallPage implements OnStage {
       tabs: this.tabs.bind(this) });
     this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
     this.reels = new HallReels(this.play, this.lens);
-    const level = new HallLevel(this.reels, which => { this.words.takes(which); });
+    const level = this.level = new HallLevel(this.reels, { takes: this.chosen.bind(this),
+      films: rules.films.bind(rules), deaf: this.deaf.bind(this) });
     this.words = new HallWords({ level, takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this), ...given.leads && { leaves } });
     rules.filmed = level.shows.bind(level);
+    rules.offered = this.offered.bind(this, level);
     box.after(this.words.box, this.lights.line);
     this.words.box.hidden = true;
     stage.shows(this);
     // A phone is not asked for so much of its own accord.
     this.ready = this.small || this.isLit() ? this.readies() : this.lights.set();
+  }
+  private readonly level: HallLevel;
+  private chosen(which: number, into?: number): void { this.words.takes(which, into); }
+  // Their things lie over the page of a level, and have the keys.
+  private deaf(): boolean { return this.things.open; }
+  private offered(level: HallLevel, { level: told, offers }: Parameters<NonNullable<HallRules['offered']>>[0]): void {
+    if (this.play.offers) { this.play.offers = offers; }
+    level.hears(told);
   }
   private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
   private floor(by: ArenaPainter): HallFloor {
@@ -106,7 +116,7 @@ export class HallPage implements OnStage {
   private tabs(): boolean { return this.things.open || !this.play.over; }
   private opens(): boolean { return this.tabs() && this.things.turned(); }
   // Escape leaves no run: it opens their things, where the way out is, and shuts them. Whether there was a run.
-  escapes(): boolean { return this.things.holds || this.opens(); }
+  escapes(): boolean { return this.things.holds || (!this.things.open && this.level.holds) || this.opens(); }
   private other(key: string): void {
     if (key === 'KeyI' || key === 'Tab') { this.opens(); }
     if (key === 'KeyM') { this.play.sound.turned(); }

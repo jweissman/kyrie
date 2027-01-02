@@ -3,7 +3,7 @@ import { Charms, type Charmed } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
-import { HallLessons } from '../src/survival/hall-lessons';
+import { HallChoices } from '../src/survival/hall-choices';
 import { HallLevels } from '../src/survival/hall-levels';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
@@ -104,14 +104,14 @@ describe('fork on a spell', () => {
 });
 
 describe('a level of charms', () => {
-  test('offers one for every slot it does something in, in at most eight words each, and it stays there', () => {
+  test('offers three beside one another, each for every slot it does something in, in at most eight words each, and it stays there', () => {
     const floor = HallRoom.room(), run = new HallRun('one', HallRoom.ground(floor), floor);
     const own = run as unknown as { got: number; rises(): void; next: number };
     const levels = (): void => { own.got = run.needs; own.rises(); };
     levels();
-    const offers = run.offers!, told = HallLessons.told(offers), at = offers.slots!.findIndex(s => s.slot === 'aura');
-    expect(offers).toMatchObject({ spells: [], charm: 'fork' });
-    expect(offers.slots!.map(s => s.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
+    const offers = run.offers!, told = HallChoices.told(offers), at = offers.slots!.findIndex(s => s.slot === 'aura');
+    expect([offers.spells, new Set(offers.slots!.map(s => s.charm)).size]).toEqual([[], 3]);
+    expect(offers.slots!.filter(s => s.charm === 'fork').map(s => s.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
     for (const { says } of told) { expect(says.split(' ').length).toBeLessThanOrEqual(8); }
     expect(own.next - run.fight.tick).toBe(HallLevels.wait(run.level));
     run.on(floor.start, { takes: at });

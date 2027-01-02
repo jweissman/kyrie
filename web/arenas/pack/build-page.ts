@@ -24,8 +24,10 @@ export class BuildPage {
   private readonly lines = new Map<string, HTMLElement>();
   private readonly heard = new AbortController();
   // within: all that the arrows go about in, where that is more than the page itself.
+  // aims: one of what is offered would go to a place; deaf: whether the keys are somebody else's now.
   constructor(private readonly root: HTMLElement, private readonly ask: (asked: BuildAsked) => void,
-    private readonly within = root) {
+    private readonly within = root, private readonly asks: { aims?(id: string, at?: string): void;
+      deaf?(): boolean } = {}) {
     const { signal } = this.heard;
     root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && this.stirs(e)) { this.over(e.target); } });
     root.addEventListener('focusin', e => { if (!this.held) { this.over(e.target); } });
@@ -37,7 +39,7 @@ export class BuildPage {
     });
     window.addEventListener('pointermove', this.move.bind(this), { signal });
     window.addEventListener('pointerup', this.up.bind(this), { signal });
-    window.addEventListener('keydown', e => { if (root.checkVisibility()) { this.keyed(e); } }, { signal });
+    window.addEventListener('keydown', e => { if (root.checkVisibility() && !this.asks.deaf?.()) { this.keyed(e); } }, { signal });
   }
   // Whether the mouse has moved. As a line opens another may come under a mouse that lies still, and nobody is on that.
   private stirs({ clientX, clientY }: MouseEvent): boolean {
@@ -54,20 +56,20 @@ export class BuildPage {
     [this.waits, this.not] = [undefined, not];
     if (!this.of(this.held)) { [this.held, this.aim] = [undefined, undefined]; }
     this.lines.clear();
-    const places = this.section('build-places', 'How you fight', told.places.map(p => p.cell));
-    this.root.replaceChildren(...told.places.length ? [places] : [],
-      this.section('build-kept', 'What you have', told.kept));
+    const places = this.section('build-places', 'How you fight', told.places.map(p => p.cell)), { offers } = told;
+    this.root.replaceChildren(...offers ? [this.section('build-offers', 'What you can take', offers, 'hall-card')] : [],
+      ...told.places.length ? [places] : [], ...offers ? [] : [this.section('build-kept', 'What you have', told.kept)]);
     // One stays on the thing, wherever it has gone.
-    const at = thing && (told.places.find(p => p.thing === thing)?.cell ?? thing);
-    this.on = [at, this.on, told.places[0]?.cell, told.kept[0]].find(k => !!k && this.lines.has(k)) ?? '';
+    const [offered] = offers ?? [], at = thing && (told.places.find(p => p.thing === thing)?.cell ?? thing);
+    this.on = [at, this.on, offered, told.places[0]?.cell, told.kept[0]].find(k => !!k && this.lines.has(k)) ?? '';
     if (first || focused) { this.lines.get(this.on)?.focus({ preventScroll: true }); }
     this.shows();
   }
-  private section(name: string, label: string, keys: readonly string[]): HTMLElement {
+  private section(name: string, label: string, keys: readonly string[], as = 'build-line'): HTMLElement {
     const box = BuildDrawn.made('section', name);
     box.setAttribute('aria-label', label);
     for (const key of keys) {
-      const line = BuildDrawn.made('button', 'build-line');
+      const line = BuildDrawn.made('button', as);
       Object.assign(line, { type: 'button' });
       Object.assign(line.dataset, { key, nav: '' });
       this.lines.set(key, line);
@@ -88,6 +90,7 @@ export class BuildPage {
   private where(id?: string): string | undefined { return id && this.told?.places.find(p => p.thing === id)?.cell; }
   private of(id?: string): BuildThing | undefined { return id ? this.told?.things[id] : undefined; }
   private shows(): void {
+    for (const [n, id] of (this.told?.offers ?? []).entries()) { this.card(id, n); }
     for (const place of this.told?.places ?? []) { this.drawn(place); }
     for (const key of this.told?.kept ?? []) {
       const { name, dots } = this.of(key)!, on = this.on === key && !this.held, line = this.lines.get(key)!;
@@ -95,6 +98,11 @@ export class BuildPage {
       BuildDrawn.line(line, { name, dots, on: on || key === this.held, quiet: gone, words: on ? this.says(key) : [] });
     }
     this.root.toggleAttribute('data-holds', !!this.held);
+  }
+  // One of what is offered: what it does where it would go, or what it does there where it goes by itself.
+  private card(id: string, n: number): void {
+    const { name, at, says, first } = this.of(id)!, held = this.held === id, cell = held ? this.aim : first;
+    BuildDrawn.card(this.lines.get(id)!, { name, n, on: held, words: at[cell ?? '']?.offered?.card ?? says[0] ?? '' });
   }
   // What a place has in it now, or would have were the thing in the hand put down.
   private stands({ cell, thing }: BuildPlace): string | undefined {
@@ -107,7 +115,8 @@ export class BuildPage {
     const on = this.held ? cell === this.aim : cell === this.on, moved = !!this.held && id !== place.thing;
     const says = at ? [at.says, ...at.charms, ...on && this.held && at.then ? [at.then] : []] : id ? [] : [wants];
     const why = on && this.not ? [this.not] : [];
-    BuildDrawn.line(this.lines.get(cell)!, { name: thing?.name ?? 'Nothing yet', dots: thing?.dots ?? 0, when, slot, on,
+    const { name, dots } = (on ? at?.offered : undefined) ?? {};
+    BuildDrawn.line(this.lines.get(cell)!, { name: name ?? thing?.name ?? 'Nothing yet', dots: dots ?? thing?.dots ?? 0, when, slot, on,
       quiet: !thing || (!!this.held && !this.of(this.held)!.at[cell] && !on),
       words: on || (moved && !!id) ? [...why, ...says] : [] });
   }
@@ -133,11 +142,12 @@ export class BuildPage {
     if (aim === this.aim) { return; }
     this.aim = aim;
     this.shows();
+    if (this.held && aim) { this.asks.aims?.(this.held, aim); }
   }
   private takes(id: string): void {
-    const { at } = this.of(id)!, { places } = this.told!, can = places.filter(p => at[p.cell]);
+    const { at, first } = this.of(id)!, { places } = this.told!, can = places.filter(p => at[p.cell]);
     this.held = id;
-    this.aim = this.from ?? (can.find(p => !p.thing) ?? can[0])?.cell;
+    this.aim = first ?? this.from ?? (can.find(p => !p.thing) ?? can[0])?.cell;
     this.shows();
   }
   private click(e: MouseEvent): void {
@@ -147,15 +157,25 @@ export class BuildPage {
     // By the key it is put down where it has come to; and a finger goes to a place first, and then puts it there.
     if (!e.detail) { this.puts(); return; }
     this.aims(e.target);
-    if (key === held && !from) { this.lets(); } else if (this.aim === aim || (e as PointerEvent).pointerType !== 'touch') {
+    if (key === held && !from && !this.offered(held)) { this.lets(); } else if (this.aim === aim || (e as PointerEvent).pointerType !== 'touch') {
       this.puts();
     }
+  }
+  private offered(id: string): boolean { return !!this.told?.offers?.includes(id); }
+  // One of what is offered by its number: into the hand, and by the same number again to where it would go.
+  number(n: number): void {
+    const id = this.told?.offers?.[n];
+    if (!id) { return; }
+    if (this.held === id) { this.puts(); } else { this.lets(); this.pressed(id); }
   }
   private moves(id: string): boolean {
     const { at, put, stays } = this.of(id)!;
     return !put && !stays && Object.keys(at).length > 0;
   }
   private pressed(id: string): void {
+    const { at } = this.of(id)!, cells = Object.keys(at);
+    // Where there is one place for it and no more there is nothing to ask.
+    if (this.offered(id) && cells.length < 2) { this.ask({ puts: id, at: cells[0] ?? '' }); return; }
     if (this.of(id)!.put) { this.ask({ turns: id }); } else if (this.moves(id)) { this.takes(id); }
   }
   private puts(): void {
@@ -199,6 +219,12 @@ export class BuildPage {
     this.goes(n < 0 ? this.from ?? all[0] : all[Math.max(0, Math.min(all.length - 1, n + by))]);
   }
   private walks(by: number, key: string): void {
+    const { offers = [], places = [] } = this.told ?? {}, card = offers.indexOf(this.on);
+    if (card >= 0) {
+      this.lines.get((by > 0 ? places[0]?.cell : by < 0 ? undefined : offers[card + (key === 'ArrowRight' ? 1 : -1)]) ?? '')?.focus();
+      return;
+    }
+    if (by < 0 && offers[0] && places[0]?.cell === this.on) { this.lines.get(offers[0])!.focus(); return; }
     const all = [...this.within.querySelectorAll<HTMLElement>('[data-nav]')], now = this.lines.get(this.on);
     const from = all.find(el => el === document.activeElement) ?? now, column = from?.parentElement;
     const mine = all.filter(el => el.parentElement === column), n = mine.indexOf(from!);

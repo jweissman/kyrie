@@ -1,11 +1,7 @@
 import type { Family } from '../rules/spell-family';
 import type { CharmName, SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
-import { HallArts } from './hall-arts';
-import type { Offered, SpellId } from './hall-types';
-
-// One thing that can be chosen: where it goes, what stands there, what it does; and all of that shortly, for the end.
-export interface Choice { slot?: string; name: string; says: string; short: string }
+import type { SpellId } from './hall-types';
 
 // The spells of the books that a hall has a way for (OR-14318), each in a slot: what a level is a choice of, where the
 // books have a mage learn one (HallSelf.lessons). What each is called, and what it does, in eight words at the most.
@@ -82,6 +78,19 @@ export class HallLessons {
           gust_of_wind: 'It blows out behind you too.', shatter: 'Two notes, at two places.',
           lightning_bolt: 'A second stroke, to the side.', ice_storm: 'Two lesser storms.',
           cone_of_cold: 'It goes out behind you too.' } },
+      chain: { name: 'Chain', named: {}, alone: {},
+        on: { magic_missile: 'Each springs on to the next of them.', flaming_sphere: 'Once it bursts, another goes for more.',
+          fireball: 'Then it bursts on the next crowd.', ray_of_frost: 'It springs on, from each to the next.',
+          scorching_ray: 'The heat springs on to the next.', acid_arrow: 'The acid springs on to the next.' } },
+      linger: { name: 'Linger', named: {}, alone: {},
+        on: { magic_missile: 'It stays where it struck, and stings.', burning_hands: 'The flames are held for longer.',
+          force_shield: 'It stands up for longer.', flaming_sphere: 'The fire that it leaves burns on.',
+          grease: 'The pool lies there for longer.', ice_storm: 'The hail goes on falling there.' } },
+      widen: { name: 'Widen', named: {}, alone: {},
+        on: { magic_missile: 'It bursts on whoever stands close by.', burning_hands: 'The flames go out further.',
+          flaming_sphere: 'A greater ball, and a greater burst.', fireball: 'A greater burst.', grease: 'A wider pool.',
+          gust_of_wind: 'It blows on them from further off.', shatter: 'It shakes more of them.',
+          ice_storm: 'A wider storm.', cone_of_cold: 'The breath goes out further.' } },
     };
   // How the signature goes off, by the charm in its place, whatever spell stands there (HallSkins).
   static readonly signature: Readonly<Partial<Record<CharmName, { name: string; says: string }>>> = {
@@ -95,21 +104,4 @@ export class HallLessons {
     third: { name: 'A Third Charm', says: 'Each spell has room for three charms.' },
     twice: { name: 'Held Twice', says: 'Your signature can be held twice.' },
   };
-  private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
-    reaction: 'Reaction', signature: 'Signature' };
-  // What is offered, in words, each in the order it is taken by.
-  static told({ spells, charm, slots = [], masteries, again }: Offered): Choice[] {
-    if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
-    return charm ? slots.map(one => this.charmed(charm, one)) : spells.map(id => {
-      const { name, says } = HallArts.is(id) ? HallArts.told(id, again) : this.all[id];
-      return { name, says, short: name };
-    });
-  }
-  private static charmed(charm: CharmName, { slot, spell, charm: own }: NonNullable<Offered['slots']>[number]): Choice {
-    const at = this.slots[slot], sign = own && this.signature[own];
-    if (sign) { return { ...sign, slot: at, short: sign.name }; }
-    const of = this.charms[charm]!, name = spell ? this.all[spell].name : 'Yourself';
-    return { slot: at, name, says: (spell ? of.on[spell] : of.alone[slot])!,
-      short: `${of.name} ${spell ? `on ${name}` : `as ${at.toLowerCase()}`}` };
-  }
 }

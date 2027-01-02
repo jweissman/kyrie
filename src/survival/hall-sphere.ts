@@ -56,9 +56,11 @@ export class HallSphere extends HallCasting {
     const { cast, around } = this, to = this.thickest(from), { first, level, most } = HallSphere.stays;
     const way = to && HallSpace.far(from, to) > 0.1 ? HallSpace.way(from, to) : around.way();
     const until = tick + Math.round(Math.min(most, first + level * around.level()) * HallClock.ticks);
+    // It parts at the first that it strikes, and springs on only as it bursts, whichever came to it first.
+    const on = cast.on.toSorted((a, b) => Number(a.does === 'springs') - Number(b.does === 'springs'));
     for (const turn of Charms.turns(cast)) {
       this.sends({ at: from, way: HallCasting.turned(way, turn), round: HallSphere.round * Math.sqrt(cast.large), until,
-        on: cast.on, force }, tick);
+        on, force }, tick);
     }
   }
   private sends(ball: Sent, tick: number): void {

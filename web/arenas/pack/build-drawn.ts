@@ -33,6 +33,18 @@ export class BuildDrawn {
     all.append(...Array.from({ length: many }, () => this.made('i', '')));
     return all;
   }
+  // One of what a level offers: its picture, its number, its name, and what it does where it would go.
+  static card(of: HTMLElement, { name, n, on, words }: { name: string; n: number; on: boolean; words: string }): void {
+    of.toggleAttribute('data-on', on);
+    of.setAttribute('aria-pressed', String(on));
+    if (!of.firstChild) {
+      const title = this.made('b', '', name);
+      title.prepend(this.made('kbd', '', String(n + 1)));
+      of.append(this.made('div', 'hall-reel'), title, this.made('span', ''));
+    }
+    const said = of.querySelector('span')!;
+    if (said.textContent !== words) { said.textContent = words; }
+  }
   // What is there stays there, and only its words are made again: a press that began on a part which is gone before it
   // ends is no press to the browser.
   static line(of: HTMLElement, { name, dots, when, slot, on, quiet, words }: Line): void {

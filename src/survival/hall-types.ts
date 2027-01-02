@@ -75,8 +75,8 @@ export interface Offered { spells: readonly (SpellId | ArmId)[]; again?: readonl
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
 // seen each way from whoever plays, in squares, when that has changed; no spell goes off by itself at what is not seen.
-// takes: which of what is offered.
-export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
+// takes: which of what is offered, and into: the place that was chosen for it, by its number (HallPack.slot).
+export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number; into?: number }
 // A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
 // (Charms.next); force: with how much of its spell's. burst: how many squares about whoever it strikes it reaches;
 // staying: for how many seconds something of it lies there.

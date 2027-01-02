@@ -35,18 +35,18 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
   max-width: calc(100vw - 24px); padding: 20px 22px; background: var(--surface); }
 .hall-told h1 { margin: 0 0 4px; font: 500 22px/1.3 var(--told); }
 .hall-told p { margin: 0; color: var(--dim); }
-.hall-told[data-laid="cards"] { top: 50%; transform: translate(-50%, -50%); padding: 14px; border-radius: 10px;
-  background: color-mix(in srgb, var(--ground) 82%, transparent); }
-/* A charm in the middle of the first row, and what it can go to about it. */
-.hall-told[data-charm] { display: grid; grid-template-columns: repeat(3, 292px); }
-.hall-charm { grid-area: 1 / 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-  text-align: center; }
-.hall-charm b { font: 500 30px/1.2 var(--told); color: var(--ivory); }
-.hall-charm span { font: 400 15px/1.4 var(--told); color: var(--dim); }
+/* What a level offers, over the hall and its words: the cards at the head, and how one fights under them. */
+.hall-told[data-laid="cards"] { position: fixed; z-index: 1; inset: 0; transform: none; display: block; overflow: auto;
+  background: color-mix(in srgb, var(--ground) 86%, transparent); }
+.build-level { min-height: 100%; grid-template-columns: minmax(0, 904px); gap: 22px; padding: clamp(44px, 9vh, 96px) 24px 32px; }
+.build-level .build-offers { flex-direction: row; justify-content: center; gap: 14px; }
+.build-level .build-places { width: 100%; max-width: 620px; margin: 0 auto; }
+.build-level .build-places .build-line { min-height: 62px; padding: 8px 12px; }
+.build-level .build-places .build-line svg { width: 38px; height: 38px; }
 .arenas .hall-card { display: flex; flex-direction: column; align-items: stretch; gap: 4px; box-sizing: border-box;
   width: 292px; padding: 0 0 12px; overflow: hidden; text-align: left; background: var(--surface);
   border: 1.5px solid transparent; border-radius: 6px; }
-.arenas .hall-card:is(:hover, :focus-visible) { border-color: var(--accent-line); }
+.arenas .hall-card:is(:hover, :focus-visible, [data-on]) { border-color: var(--accent-line); }
 .hall-reel { aspect-ratio: 8 / 5; margin-bottom: 6px; background: #2b2a2f; }
 .hall-reel canvas { display: block; width: 100%; height: 100%; }
 .hall-card b { display: flex; align-items: baseline; gap: 8px; padding: 0 12px; font: 500 17px/1.3 var(--told);
@@ -57,10 +57,8 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
 .hall-card span { padding: 0 12px; font: 400 15px/1.35 var(--told); color: var(--dim); }
 .arenas .hall-again { align-self: flex-start; margin: 10px 0 0 -14px; color: var(--ivory); font-size: 17px; }
 @media (max-width: 819px) {
-  .hall-told[data-laid="cards"] { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;
-    width: min(380px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 10px; overflow: auto; }
-  .hall-charm { flex-direction: row; align-items: baseline; gap: 10px; }
-  .hall-charm b { font-size: 24px; }
+  .build-level { padding: max(40px, env(safe-area-inset-top)) 8px 16px; gap: 10px; }
+  .build-level .build-offers { flex-direction: column; gap: 8px; }
   .arenas .hall-card { display: grid; grid-template: auto 1fr / 128px 1fr; gap: 2px 0; width: 100%; padding: 0;
     flex: none; }
   .hall-reel { grid-row: 1 / 3; margin: 0; }

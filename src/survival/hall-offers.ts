@@ -1,8 +1,9 @@
-import { Charms, slotNames, type CharmName } from '../rules/charms';
+import { Charms, slotNames, type CharmName, type SlotName } from '../rules/charms';
 import { Masteries, type MasteryName } from '../rules/masteries';
 import type { HallDraws } from './hall-draws';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
+import { HallPlaces } from './hall-places';
 import type { HallSelf } from './hall-self';
 import type { ArmId, Offered, SpellId } from './hall-types';
 
@@ -36,9 +37,19 @@ export class HallOffers {
     const all = Object.keys(HallLessons.signature) as CharmName[];
     return { spells: [], charm: all[0]!, slots: all.map(charm => ({ slot: 'signature', charm })) };
   }
+  // Three charms beside one another, each with every place that it can go to, the one with the fewest on it first.
   private grafts(level: number, self: HallSelf): Offered | undefined {
-    const charm = this.charm(level), slots = HallOffers.slots(self, charm);
-    return slots.length ? { spells: [], charm, slots } : undefined;
+    const all = Object.keys(HallLessons.charms) as CharmName[];
+    const by = new Map(all.map(c => [c, this.draws.of('charm', level, c)]));
+    const some = all.sort((a, b) => by.get(a)! - by.get(b)!).map(c => HallOffers.slots(self, c)).filter(s => s.length);
+    const slots = some.slice(0, HallOffers.most).flat();
+    return slots[0] && { spells: [], charm: slots[0].charm, slots };
+  }
+  // What stands beside what on the page of a level: each thing by its number among all that could be asked for, a charm
+  // by that of the first place it can go to.
+  static heads({ spells, charm, slots = [], masteries }: Offered): number[] {
+    if (charm) { return slots.flatMap((s, n) => slots.findIndex(o => o.charm === s.charm) === n ? [n] : []); }
+    return (masteries ?? spells).map((_, n) => n);
   }
   private arts(level: number, self: HallSelf): Offered | undefined {
     const spells = this.some(self.lessons, level);
@@ -48,18 +59,17 @@ export class HallOffers {
     const by = new Map(all.map(id => [id, this.draws.of('offer', level, id)]));
     return [...all].sort((a, b) => by.get(a)! - by.get(b)!).slice(0, HallOffers.most);
   }
-  private charm(level: number): CharmName {
-    const all = Object.keys(HallLessons.charms) as CharmName[];
-    return all[Math.floor(this.draws.of('charm', level) * all.length)]!;
-  }
-  // Every slot that it can go to: the spell there has room for it, and it does something there.
-  private static slots({ standing, charms, charms: { slots = {}, grafts = {} } }: HallSelf, charm: CharmName):
-    Offered['slots'] & object {
-    const does = HallLessons.charms[charm]!, room = Masteries.grafts(charms, Charms.places);
-    return slotNames.flatMap(slot => {
-      const here = standing.filter(s => s.slot === slot);
-      if (here.length) { return here.filter(({ spell }) => does.on[spell] && (grafts[spell] ?? []).length < room); }
-      return does.alone[slot] && !slots[slot] ? [{ slot }] : [];
+  // Every place that one can go to: the spell there has room for it, and it does something more there.
+  private static slots({ standing, tools, signed, charms, charms: { slots = {}, grafts = {} } }: HallSelf,
+    charm: CharmName): { slot: SlotName; spell?: SpellId; charm: CharmName }[] {
+    const { alone } = HallLessons.charms[charm]!, room = Masteries.grafts(charms, Charms.places);
+    const spells = [...standing, ...signed].map(s => ({ ...s, had: grafts[s.spell] ?? [] }));
+    const all = slotNames.flatMap(slot => {
+      const here = spells.filter(s => s.slot === slot && s.had.length < room
+        && HallPlaces.takes(s.spell, slot, charm, { had: s.had, sign: slots.signature }));
+      const taken = slot === 'signature' ? here.length : [...standing, ...tools].some(s => s.slot === slot);
+      return [...here, ...!taken && alone[slot] && !slots[slot] ? [{ slot, had: [] }] : []];
     });
+    return all.sort((a, b) => a.had.length - b.had.length).map(s => ({ slot: s.slot, ...'spell' in s && { spell: s.spell }, charm }));
   }
 }

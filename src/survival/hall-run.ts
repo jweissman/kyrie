@@ -1,7 +1,7 @@
 import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
-import { Charms, type SlotName } from '../rules/charms';
+import { Charms, slotNames, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
@@ -98,10 +98,12 @@ export class HallRun {
   get stands(): readonly { slot: SlotName; of: string }[] {
     return [...this.self.standing.map(({ slot, spell }) => ({ slot, of: spell })), ...this.self.tools];
   }
+  // To which of the places a spell would go that they learned now.
+  into(spell: SpellId): number { return this.self.into(spell); }
   // As they are for a film of what is offered (HallFilm).
   get filming(): Omit<Filming, 'start'> {
-    const { level, self, self: { charms: { grafts, signs } } } = this;
-    return { level, ...grafts && { grafts }, signs, to: self.goes.bind(self) };
+    const { level, self: { charms: { grafts, signs } } } = this;
+    return { level, ...grafts && { grafts }, signs };
   }
   // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
   private lie(): readonly Place[] { return this.last ? [] : this.sparks.lying.map(s => s.at); }
@@ -122,7 +124,7 @@ export class HallRun {
   on(at: Place, hand: Hand = {}): readonly Receipt[] {
     this.receipts = [];
     if (this.over) { return []; }
-    if (this.offers) { this.takes(hand.takes); return this.receipts; }
+    if (this.offers) { this.takes(hand); return this.receipts; }
     const { fight, tide } = this;
     this.jars.tells(this.say.bind(this));
     this.sees = hand.sees ?? this.sees;
@@ -178,12 +180,13 @@ export class HallRun {
     player.at = at;
     while (this.level < level) { this.got = this.needs; this.rises(); }
     for (const spell of spells) {
-      this.self.learns(spell as SpellId | ArmId, spell === primary ? 'primary' : places[spell]);
+      const at = spell === primary ? 'primary' : places[spell];
+      this.self.learns(spell as SpellId | ArmId, at && slotNames.indexOf(at));
     }
     // Another in the missile's place that is not among their spells is nothing there.
     if (primary && !spells.includes(primary)) { this.self.pack.leaves(HallPack.first); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
-    for (const [of, slot] of Object.entries(places)) { if (found.includes(of)) { this.self.puts(of, slot); } }
+    for (const [of, slot] of Object.entries(places)) { if (found.includes(of)) { this.self.lays(of, slot); } }
     if (charms) { this.self.keeps(charms); }
     if (charms?.signs) { this.self.signs(charms.signs); }
     this.dressed();
@@ -261,16 +264,24 @@ export class HallRun {
     this.missile.many = HallCast.missiles(this.level);
     this.sparks.calls(this.fight.player.at, this.sees);
     this.fight.flings(...HallRun.clears);
-    this.offers = this.chooses.at(this.level, this.self);
+    this.mastered = undefined;
+    this.again();
     this.next = this.fight.tick + HallLevels.wait(this.level);
     if (this.last) { this.due = HallAnswers.last.flatMap(([kind, many]) => Array.from({ length: many }, () => kind)); }
     this.say({ kind: 'level', level: this.level, ...this.offers && { offers: this.offers } });
+  }
+  // What is offered, as their things stand now: it may be that some were moved since it was.
+  private mastered?: MasteryName | undefined;
+  again(): void {
+    const { mastered, chooses, level, self } = this;
+    this.offers = mastered ? chooses.then(mastered, level, self) : chooses.at(level, self);
   }
   // A limit is gone, and what there is room for now is to be chosen at once.
   private masters(mastery: MasteryName): void {
     this.self.masters(mastery);
     this.signature.holds = Masteries.signatures(this.self.charms);
-    this.offers = this.chooses.then(mastery, this.level, this.self);
+    this.mastered = mastery;
+    this.again();
     this.dressed();
     this.say({ kind: 'masters', mastery, ...this.offers && { offers: this.offers } });
   }
@@ -286,13 +297,13 @@ export class HallRun {
       this.enters(HallCast.comes(kind, n, door, HallLevels.foes(this.level)));
     }
   }
-  private takes(which = -1): void {
+  private takes({ takes: which = -1, into }: Hand): void {
     const { spells, slots, masteries, ...all } = this.offers!, spell = spells[which], to = slots?.[which];
     const charm = to?.charm ?? all.charm;
     const mastery = masteries?.[which];
     if (mastery) { this.masters(mastery); return; }
     if (!spell && !(charm && to)) { return; }
-    if (spell) { this.self.learns(spell); } else { this.self.charmed(charm!, to!); }
+    if (spell) { this.self.learns(spell, into); } else { this.self.charmed(charm!, to!); }
     this.dressed();
     this.offers = undefined;
     this.say(charm && to ? { kind: 'charmed', ...to, charm } : { kind: 'learns', spell: spell! });
