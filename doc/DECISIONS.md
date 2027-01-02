@@ -7354,3 +7354,16 @@ screens we've lost the preview". The lead's calls, which can be taken back:
 Trade-off: the signature is weaker for some levels than it was this evening, and the slope has to be found again with its bounds untouched.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-signature-begins-small.md). Supersedes in part: DR-750. Adds to: DR-741, DR-758. Rows: OR-14441, OR-14442.
+
+### DR-774 · A building says how it was built and used, and one waterside street is made first, judged from the board and from the eyes · 2027-01-01 · active
+A reviewer's advice, passed on by the owner, 1 January ("Some interesting feedback maybe for the city builder?"). The lead's calls, which can be taken back:
+
+- **One street of Iscoed first:** wet ground that falls to the water, a ditch that drains it, three buildings that belong together, one yard where somebody works, a few things and one person. Nothing of it is used elsewhere until it has been looked at from the board and from the eyes.
+- **A house stands where it does for a reason:** its front to the road, its garden behind, its trade by the traffic, its floor above the wet. The reason is kept in the record of the place, so that a house without one is a fault that a spec can find.
+- **The silhouette says what it is.** A house is long and low under a ridge; a hall, a granary and a shrine differ in mass. On the board too, a house has a gable.
+- **One person is the measure** of doors, steps, furniture and tools: the owner's figure, at the height that DR-761 gives.
+- **What differs has a cause:** age, trade, weather. Nothing is varied by chance alone.
+
+Trade-off: it waits behind the build and the fights of tonight, and the forest road's end at the city is made before it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-how-a-place-was-built.md). Adds to: DR-734, DR-746, DR-753, DR-756. Row: OR-14443.
