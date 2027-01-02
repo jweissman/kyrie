@@ -1496,14 +1496,16 @@ Feature: Dungeons and sites
       grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
       Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
       tried at either end of each measurement. The irises meet the whites and the beards follow
-      the moving jaw from the lower lip to the throat (DR-755, DR-756, DR-761, test/beasts.test.ts)
-      At three quarters the far eye meets the field on either side (DR-763, test/beasts.test.ts)
+      the moving jaw from the lower lip to the throat (DR-758, DR-759, DR-764, test/beasts.test.ts)
+      At three quarters the far eye meets the field on either side (DR-766, test/beasts.test.ts)
+      The shoulder rounds into the arm. The facings and undersleeves meet along shared seams
+      (DR-767, test/beasts.test.ts, test/small/figure-mesh.test.ts)
       The dressed human keeps 1,200 triangles or fewer with a cloak, weapon, shield and charm.
       The thumb joins the palm. The fingers turn around the haft and clear the guard through a stroke
       The wrist stays at the end of the forearm and the blade keeps its length between poses
-      (DR-757, DR-759, DR-760, DR-762, test/small/figure-mesh.test.ts, test/beasts.test.ts, test/small/figure-carried.test.ts)
+      (DR-760, DR-762, DR-763, DR-765, test/small/figure-mesh.test.ts, test/beasts.test.ts, test/small/figure-carried.test.ts)
       The two human builds and the nine sitters stand close to eight heads tall, measured without
-      hair, hats or boots on the common rest pose (DR-758, test/beasts.test.ts)
+      hair, hats or boots on the common rest pose (DR-761, test/beasts.test.ts)
     Status: open (1 Jan)
     When: M22-beta, Game
 

@@ -46,10 +46,10 @@ roll away from the ground. The wrist, knees and boots use the existing bones.
 
 | Outfit | Triangles including gear |
 | --- | ---: |
-| Tunic | 1003 |
-| Robe | 961 |
-| Leather, sword and shield | 1077 |
-| Warrior in mail with cloak, helm, sword and shield | 1184 |
+| Tunic | 1000 |
+| Robe | 988 |
+| Leather, sword and shield | 1064 |
+| Warrior in mail with cloak, helm, sword and shield | 1160 |
 
 The budget is 1,200 per dressed human. A plain tunic or robe has room for the portrait head.
 An open hand uses 84 triangles and the closed hand behind a shield uses 36. Each thumb shares its
@@ -62,11 +62,12 @@ Check the guard from the side in Strike. The hand begins and ends in its carryin
 sets the plane of the cut, and the wrist is the pivot for the adult width adjustment. Between two
 poses both renderers restore perpendicular axes around that joint so that the blade keeps its length.
 
-Under armour the sleeves keep their simpler cut. A charm leaves less room for trimming, and under
-a cloak the mail can keep its simpler cut too. The heaviest hoods and cowls with a shield keep
-simple shoes. A belt fastening,
-collar and cuffs are separate parts where the outfit allows. They can add draws. Check actual frame
-times in the arena.
+Choose Chest and turn from front to profile. The collarbone runs out to the cap of the shoulder,
+which rounds over the upper arm and folds down into the armpit. Check the tunic at a run and the
+guard through a strike. Mail ends below the elbow and leather high on the arm. Each joins the visible
+sleeve at its edge. The strap and brass fitting on the coat, the collar and the facings of the robe
+share their seams with the surrounding fabric. A charm leaves less room for a separate belt fastening
+and cuffs. The heaviest hoods and cowls with a shield keep simple shoes.
 
 Human clothing has a separate cut. Turn the shoulder through a quarter circle and check the change
 of slope above the upper arm. Look for the gathering above the belt, the weight on the hip under it
@@ -109,15 +110,15 @@ or assignment of these paintings to random townspeople.
 
 | Sitting | Dressed triangles | Main features |
 | --- | ---: | --- |
-| Circe | 1055 | Raised brow, tapered chin, swept hair and gold drops |
-| Archer | 1003 | Wide-set eyes, short nose and forward chin |
-| Diotima | 1039 | High cheeks, broad chin and grey waves |
-| Hector | 1175 | Strong bridge, dark forelock, cropped beard and spear |
-| Merlin | 1115 | Long nose, hollow cheeks, pale beard and plum cap |
-| Bradamante | 1089 | Prominent bridge, forward chin and banded headcloth |
-| Priest | 1031 | Exposed scalp, narrow lids and a short grey beard |
-| Smith | 1093 | Broad temples, wide nose, full cheeks and brown beard |
-| Sappho | 1013 | Open eyes, short nose, full upper lip and forelock |
+| Circe | 1082 | Raised brow, tapered chin, swept hair and gold drops |
+| Archer | 1000 | Wide-set eyes, short nose and forward chin |
+| Diotima | 1066 | High cheeks, broad chin and grey waves |
+| Hector | 1162 | Strong bridge, dark forelock, cropped beard and spear |
+| Merlin | 1142 | Long nose, hollow cheeks, pale beard and plum cap |
+| Bradamante | 1116 | Prominent bridge, forward chin and banded headcloth |
+| Priest | 1058 | Exposed scalp, narrow lids and a short grey beard |
+| Smith | 1080 | Broad temples, wide nose, full cheeks and brown beard |
+| Sappho | 1040 | Open eyes, short nose, full upper lip and forelock |
 
 Each slider runs from −1 to 1. Nose length moves the tip forward and down. Bridge relief raises the bridge
 independently of nose width. Brow tilt also moves the outer corner of the eye. The fifteen measurements and body build

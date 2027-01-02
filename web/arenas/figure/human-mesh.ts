@@ -22,8 +22,6 @@ export class HumanMesh {
     by.part('laces', () => this.laces());
     by.part('clasp', () => this.buckle(0));
     by.part('buckle', () => this.buckle(1.9));
-    by.part('collar', () => this.collar(1));
-    by.part('gorget', () => this.collar(2.3));
   }
   // The knuckles form a shallow arch. Behind the shield the fingers close together.
   private hand(side: 0 | 1, held: boolean): void {
@@ -96,11 +94,18 @@ export class HumanMesh {
     const thigh = Bone.thigh + side, shin = Bone.shin + side, ink = Ink.hose;
     const inner = [Tailor.inner(side), 0.5] as const;
     const rings = [
-      ...to.limb([top, knee], front, [[0.57, 3.45, 3.6, -0.78, [thigh], ink],
-        [0.92, 4.7, 4.84, -0.26, [thigh, shin, 0.28], ink]], inner),
-      ...to.limb([knee, ankle], front, [[0.12, 4.86, 4.97, 0, [thigh, shin, 0.81], ink],
-        [0.47, 5.64, 5.8, -0.97, [shin], ink]], inner),
+      ...to.limb([top, knee], front, [[0.57, 4.05, 4.28, -0.68, [thigh], ink],
+        [0.87, 5.02, 5.27, 0.12, [thigh, shin, 0.28], ink]], inner),
+      ...to.limb([knee, ankle], front, [[0.095, 4.36, 4.64, 0.26, [thigh, shin, 0.81], ink],
+        [0.45, 5.55, 5.86, -1.34, [shin], ink]], inner),
     ];
+    // The patella sits ahead of the shin. The inside head of the calf hangs lower.
+    for (const i of [0, 1, 2, 3, 4, 5]) {
+      const kneeCap = by.told(rings[2]![i]!), calf = by.told(rings[3]![i]!);
+      if (i === 1) { kneeCap.at = Space.plus(kneeCap.at, front, 0.58); }
+      kneeCap.dark = i < 3 ? 0.96 : 0.74;
+      if (i === (side ? 5 : 3)) { calf.at = Space.plus(calf.at, Space.up, -0.85); }
+    }
     to.limbs(rings);
     for (const n of rings[0]!) { by.about(n, knee); }
     by.shut(rings[0]!);
@@ -141,11 +146,16 @@ export class HumanMesh {
   private buckle(more: number): void {
     const { by, to } = this, { at, r, f } = Bare.spine(to.j, 2.05);
     const bones = [Bone.hips, Bone.chest, 0.35] as const, on = Space.plus(at, f, 10 + more);
-    const rings = [0.34, 1.6].map(d => by.hoop({ on: Space.plus(on, f, d), r, f: Space.up, w: 2.1, d: 1.65,
-      bones, ink: Ink.gold }, 4, 0.5));
-    to.limbs(rings);
-    for (const n of rings[1]!) { by.about(n, on); }
-    by.shut(rings[1]!);
+    const frame = { r, f, u: Space.up };
+    const rings = [1, 0.64].map(k => [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([x, z]) =>
+      by.corner({ at: Space.off(on, frame, [x! * k * 2.26, 0.66 + k * 0.57, z! * k * 1.65]),
+        on: at, bones, ink: Ink.gold, dark: z! > 0 ? 1.16 : 0.84 })));
+    by.tube(rings[0]!, rings[1]!);
+    const back = rings[0]!.map(n => by.corner({ ...by.told(n),
+      at: Space.plus(by.told(n).at, f, -1.34), dark: 0.42 }));
+    by.tube(back, rings[0]!);
+    by.face(rings[1]![0]!, rings[1]![3]!,
+      by.corner({ at: Space.off(on, frame, [1.52, 1.42, 0]), on: at, bones, ink: Ink.gold }));
     // The loose end slips under the belt, just to one side. A glint of brass at its tip.
     const end = [[-3.4, 10.86, 0.9], [-3.7, 11.12, -2.3], [-5.1, 11.9, -7.9], [-5.3, 12, -8.8]] as const;
     const strap = end.map(([x, y, z], i) => [-1, 1].map(sign =>
@@ -158,41 +168,23 @@ export class HumanMesh {
       at: Space.off(at, { r, f, u: Space.up }, [-5.42, 12 + more, -9.8]),
       on: at, bones: [Bone.hips, Bone.skirt, 0.24], ink: Ink.gold }));
   }
-  // The opening sits on the front seam, sharing the bend at the top of the chest.
+  // A placket and three pairs of crossed ties.
   private laces(): void {
     const { by, to } = this, bones = [Bone.chest] as const, on = to.j.chest;
-    const rows = [[10.3, 86.6, 1.52], [12.68, 80, 1.2], [12.43, 78.2, 0.41]] as const;
+    const rows = [[9.48, 87.36, 1.68], [12.96, 79.6, 1.56], [12.12, 77.4, 0.4]] as const;
     const seam = rows.map(([x, z, w]) => [-1, 1].map(side =>
-      by.corner({ at: [x, w * side, z], on, bones, ink: Ink.trim, dark: 0.69 })));
+      by.corner({ at: [x, w * side, z], on, bones, ink: Ink.trim, dark: 0.68 })));
     by.sheet(seam[0]!, seam[1]!);
     by.sheet(seam[1]!, seam[2]!);
-    for (const [i, z] of [85, 83.4, 81.8].entries()) {
-      const pair = [-1, 1].map(sign => [-1, 1].map(k => {
-        const high = z + sign * (i % 2 ? -0.43 : 0.43) + k * 0.24;
-        return by.corner({ at: [12.96 - (high - 80) * 0.35, sign * 1.42, high], on,
-          bones, ink: Ink.belt, dark: 1.16 });
-      }));
-      by.sheet(pair[0]!, pair[1]!);
+    for (const z of [85, 83, 81]) {
+      for (const way of [-1, 1]) {
+        const pair = [-1, 1].map(sign => [-1, 1].map(k => {
+          const high = z + sign * way * 0.73 + k * 0.14;
+          return by.corner({ at: [13.38 - (high - 79.6) * 0.38 + 0.07 * way, sign * 1.62, high], on,
+            bones, ink: Ink.gold, dark: 0.79 });
+        }));
+        by.sheet(pair[0]!, pair[1]!);
+      }
     }
-  }
-  private collar(off: number): void {
-    const { by, to } = this, { at, r, f } = Bare.spine(to.j, 6.85);
-    const bones = [Bone.chest, Bone.neck, 0.35] as const, ink = off > 2 ? Ink.steel : Ink.trim;
-    const high = by.hoop({ on: Space.plus(at, Space.up, 0.4), r, f, w: 5.96 + off * 0.7,
-      d: 5.96 + off * 0.7, push: -0.4, bones, ink }, 8);
-    const low = high.map((n, i) => {
-      const { at: p } = by.told(n), forward = i === 2;
-      const edge = Space.plus(at, Space.from(at, p), forward ? 1.65 : i > 4 ? 1.21 : 1.38);
-      const dip = forward ? -5.86 : i === 1 || i === 3 ? -2.06 : -1.64;
-      return by.corner({ at: Space.plus(edge, Space.up, dip), on: at, bones, ink, dark: 0.84 });
-    });
-    by.tube(low, high);
-    // Fold the raw edge under. This also closes the gap between the facing and the shoulder in profile.
-    const edge = low.map(n => {
-      const p = by.told(n).at;
-      return by.corner({ on: at, at: Space.plus(Space.between(p, at, 0.15), Space.up, -1.07),
-        bones, ink, dark: 0.46 });
-    });
-    by.tube(edge, low);
   }
 }

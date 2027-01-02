@@ -7219,6 +7219,7 @@ Trade-off: things compete with spells for five places, so a place has to be wort
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Adds to: DR-727, DR-758. Rows: OR-14432, OR-14435.
 ### DR-755 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
+### DR-758 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
 
 - Keep a likeness by the id of the sitting. A human drawn from it carries the same face, build, colours
   and personal details into the round. A name or a trade alone is no evidence for a particular sitting.
@@ -7228,25 +7229,25 @@ Trade-off: things compete with spells for five places, so a place has to be wort
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-head-studies.md). Adds to DR-748. Row OR-14320.
 
-### DR-756 · Give a sitting more planes where the face turns · 2027-01-01 · active
+### DR-759 · Give a sitting more planes where the face turns · 2027-01-01 · active
 
 - Spend the extra triangles on the rim of the eye, the nose in profile, the meeting of the lips and
   the fold of the ear. The portrait replaces the common head. Keep the common body under five hundred.
 - Give temple width, forehead, nose width and lip fullness their own measurements. They cost one more
   pixel per look. The stride of a vertex and the two displacements it can take stay the same.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-755. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-758. Row OR-14320.
 
-### DR-757 · Count the whole dressed human within ~~a thousand triangles~~ 1,200 triangles (DR-759) · 2027-01-01 · active
+### DR-760 · Count the whole dressed human within ~~a thousand triangles~~ 1,200 triangles (DR-762) · 2027-01-01 · active
 
 - Spend the room in a plain outfit on the head, the turn of the hand around a haft, the bend of
   the knee and the sole of the boot. A heavy outfit can keep the simpler hands or shoes.
   Count the clothes and gear with the wearer. The common bare body stays under five hundred.
 - Inspect the chest and feet as closely as the face and hands, in motion too.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-human-body.md). Adds to DR-748 and DR-756. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-body.md). Adds to DR-748 and DR-759. Row OR-14320.
 
-### DR-758 · Draw the standing adult close to eight heads tall · 2027-01-01 · active
+### DR-761 · Draw the standing adult close to eight heads tall · 2027-01-01 · active
 
 - Measure from the sole to the crown of the skull, leaving hair, boots and headgear out.
   Keep the small differences in the chins of the sitters. Study the figure from the front and side,
@@ -7254,44 +7255,52 @@ Trade-off: things compete with spells for five places, so a place has to be wort
 - Narrow the adult across the shoulders and through the chest. Keep the stride, the grip and
   the shape of a shield. Other peoples keep their own proportions.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-human-proportions.md). Adds to DR-757. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-proportions.md). Adds to DR-760. Row OR-14320.
 
-### DR-759 · Give the dressed human up to 1,200 triangles · 2027-01-01 · active
+### DR-762 · Give the dressed human up to 1,200 triangles · 2027-01-01 · active
 
 - Follow the turn of the shoulder, the gathering at the waist, the weight of the cloth on the hip
   and the instep of the boot. A thumb opposes four fingers that close around a haft.
 - Count the whole outfit. Keep simpler parts under heavy gear and keep the existing limits for
   the bare rig and the other peoples.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-human-cut.md). Revises DR-757. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-cut.md). Revises DR-760. Row OR-14320.
 
-### DR-760 · Join the thumb to the palm and close the fingers around the haft · 2027-01-01 · active
+### DR-763 · Join the thumb to the palm and close the fingers around the haft · 2027-01-01 · active
 
 The human thumb grows from the palm. A hand holding a weapon turns with its socket through the stroke.
 The fingers cross the haft, leaving a clear passage for it between palm and fingertips. The guard and pommel
 sit outside the hand. Preserve the grip when the load calls for simpler clothing.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-grip.md). Adds to DR-759. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-grip.md). Adds to DR-762. Row OR-14320.
 
-### DR-761 · Fit facial hair to the moving face · 2027-01-01 · active
+### DR-764 · Fit facial hair to the moving face · 2027-01-01 · active
 
 Every cut of beard meets the lip, cheek, jaw and throat on the same edges, including their movements
 with the measurements. The eyes have a shared rim with their lids. Judge the face in profile, from
 under the chin and at the arena's angle as well as beside the painting.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-faces.md). Adds to DR-755 and DR-756. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-faces.md). Adds to DR-758 and DR-759. Row OR-14320.
 
-### DR-762 · Carry the weapon from the wrist through a stroke · 2027-01-01 · active
+### DR-765 · Carry the weapon from the wrist through a stroke · 2027-01-01 · active
 
 The guard winds up from the carrying stance and returns to it. The elbow and forearm guide the
 knuckles, with the shaft turning in the same hand. The wrist stays at its joint even between
 sampled poses, and the weapon keeps its length.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-wrist.md). Adds to DR-760. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-wrist.md). Adds to DR-763. Row OR-14320.
 
-### DR-763 · Let the far eye meet the field at three quarters · 2027-01-01 · active
+### DR-766 · Let the far eye meet the field at three quarters · 2027-01-01 · active
 
 At either 45° turn the outline recedes under the brow to the far eye, then comes forward
 at the cheek. The brow shares the ridge on both cuts of the head.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-orbits.md). Adds to DR-761. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-orbits.md). Adds to DR-764. Row OR-14320.
+
+### DR-767 · Round the shoulder and fit the clothes to the moving body · 2027-01-01 · active
+
+The collarbone leads into the round of the deltoid. Follow the upper arm, forearm, thigh and calf
+through a stride. A shirt under armour meets its edge and the neckline and facings follow the
+chest. The dressed figure keeps the same budget.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-shoulders.md). Adds to DR-762 and DR-765. Row OR-14320.
