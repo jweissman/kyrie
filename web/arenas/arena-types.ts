@@ -1,4 +1,4 @@
-import type { Point, Pointed, StructureMass } from 'kyr-cartographer';
+import type { Point, Pointed, StructureMass, GroundTold } from 'kyr-cartographer';
 
 // high: how many squares high it stands, where it does. of: the way it is, where it is one.
 export type Standing = Pointed & { high?: number; of?: string };
@@ -69,7 +69,8 @@ export interface Flight { id: string; at: Box; up: 0 | 1 | 2 | 3; from: number; 
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
   solids?: { of: string; at: Point; across?: number; seen?: Arena['box']; ahead?: number; over?: readonly StructureMass[];
     under?: readonly string[]; opens?: number };
-  masses?: readonly StructureMass[]; stairs?: readonly Flight[] }
+  // ground: how high it is everywhere, where it rises and falls (GroundHeights).
+  masses?: readonly StructureMass[]; stairs?: readonly Flight[]; ground?: GroundTold }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
 // A place for somebody to stand, by name (src/topology/arenas); and somebody who stands at one (Arena.people). looks:

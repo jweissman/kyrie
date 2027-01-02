@@ -2,6 +2,11 @@ import { CourtFloor } from './court-floor';
 import { court } from './court-measures';
 import { CourtStair } from './court-stair';
 import { CourtWalls } from './court-walls';
+import { ForestDays } from './forest-days';
+import { ForestLands } from './forest-lands';
+import { ForestLie } from './forest-lie';
+import { ForestThings } from './forest-things';
+import { ForestTrees } from './forest-trees';
 import { GrandFountain } from './grand-fountain';
 import { GrandGardens } from './grand-gardens';
 import { GrandGround } from './grand-ground';
@@ -25,14 +30,20 @@ import { Solids } from './solids';
 import { WendingGround } from './wending-ground';
 import { WendingGrown } from './wending-grown';
 import { WendingThings } from './wending-things';
+import { ForestPlan } from '../../src/topology/road/forest-plan';
 import { WendingPlan } from '../../src/topology/village/wending-plan';
 
 // The places that are made of solids, by the name that an arena tells of its own.
 export class SolidPlaces {
   private static readonly made = new Map<string, SolidPlace>();
-  static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner', 'wending-cross'];
-  // Whether the sun is on one, which is known before it is made, for the card to begin on its programs.
-  static byDay(name: string): boolean { return name !== 'quay-bay' && name !== 'palace-court'; }
+  static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner', 'wending-cross',
+    'forest-road'];
+  // Those that the site's build lays, once, and their page has from a file (SolidFile).
+  static readonly filed: readonly string[] = ['forest-road'];
+  // By what one is lit, which is known before it is made, for the card to begin on its programs.
+  static light(name: string): 'lamp' | 'sun' | 'days' {
+    return name === 'quay-bay' || name === 'palace-court' ? 'lamp' : name === 'forest-road' ? 'days' : 'sun';
+  }
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }
@@ -40,7 +51,8 @@ export class SolidPlaces {
   }
   private static laid(name: string): SolidPlace | undefined {
     return name === 'quay-bay' ? this.bay() : name === 'palace-court' ? this.court()
-      : name === 'kings-court' ? this.grand() : name === 'grove-corner' ? this.corner() : name === 'wending-cross' ? this.village() : undefined;
+      : name === 'kings-court' ? this.grand() : name === 'grove-corner' ? this.corner() : name === 'wending-cross' ? this.village()
+      : name === 'forest-road' ? this.forest() : undefined;
   }
   // Its water is the basin's alone, which is a solid.
   private static court(): SolidPlace {
@@ -79,6 +91,15 @@ export class SolidPlaces {
       edge: Infinity,
       foot: -50, lo: [-past, -past, -3], hi: [wide + past, tall + past, 14], day: true, each: 1,
       rooms: WendingThings.rooms(), airy: { leaves: leaves.cards, sheets: new Float32Array() } };
+  }
+  // From morning in the fields to dusk on the heath (DR-757).
+  private static forest(): SolidPlace {
+    const of = new Solids(), [wide, tall] = ForestPlan.size, { past } = ForestLie, days = ForestDays.all;
+    new ForestLands(of).put(); new ForestThings(of).put(); new ForestTrees(of).put();
+    const { floats, faces, bodies, stairs } = of;
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit(days[0]!.lamp), bright: days[0]!.bright, water: -9,
+      edge: Infinity, foot: -50, lo: [-past, -past, -4.5], hi: [wide + past, tall + past - 1, 25.5], day: true, each: 1.5, days,
+      falls: [-99, 0.9, 15, 3] };
   }
   private static bay(): SolidPlace {
     const of = new Solids();

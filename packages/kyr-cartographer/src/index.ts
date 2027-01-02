@@ -7,6 +7,7 @@ export { Chance } from './chance';
 export { Fires, type Fire } from './fires';
 export { FloorPlanner } from './floor-planner';
 export { Ground } from './ground';
+export { GroundHeights, type GroundTold } from './ground-heights';
 export { Vista } from './relief/vista';
 export { Overhead, type Over, type OverLayer } from './overhead';
 export { LooseThings, type Loose } from './loose';

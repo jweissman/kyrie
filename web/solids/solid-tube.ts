@@ -8,8 +8,8 @@ export class SolidTube {
   private readonly last: number;
   constructor(private readonly of: Tube, private readonly seed: number) { this.last = of.along.length - 1; }
   get hung(): Hung {
-    const { last, of: { sides = 12, stuff, shade } } = this;
-    return { many: [sides, last * 5], at: this.at.bind(this), about: this.middle.bind(this), stuff,
+    const { last, of: { sides = 12, rings = 5, stuff, shade, aloft } } = this;
+    return { many: [sides, last * rings], at: this.at.bind(this), about: this.middle.bind(this), stuff, aloft,
       ...shade && { shade } };
   }
   // The balls along it that it is known by, for the light about it.
