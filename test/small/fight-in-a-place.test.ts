@@ -1,7 +1,10 @@
 import { expect, test } from 'bun:test';
 import type { Point } from 'kyr-cartographer';
+import { HallBehind } from '../../web/arenas/hall/hall-behind';
 import { HallRoom } from '../../web/arenas/hall/hall-room';
 import type { Effect } from '../../web/effects/effect-types';
+import { FireParts } from '../../web/effects/spells/fire-parts';
+import { Flame } from '../../web/effects/spells/flame';
 import { SolidGlows } from '../../web/solids/solid-glows';
 
 // A fight is had in any place that is walked, as it stands (DR-772, OR-14437).
@@ -38,4 +41,13 @@ test('with no light in it there is none, and by day one is stronger, or the sun 
   expect(SolidGlows.of([], told)).toEqual(SolidGlows.none);
   const [night, day] = [false, true].map(d => SolidGlows.of([light('fire', 1)], { ...told, day: d })[4]!);
   expect(day!).toBeGreaterThan(night! * 2);
+});
+test('no fire burns within what stands there, and what burns behind it or at its side is behind its top', () => {
+  // A trough, four squares wide and one deep.
+  const stopped = ([x, y]: Point): boolean => x >= 10 && x < 14 && y >= 5 && y < 6;
+  const burns = (at: Point): readonly { row?: number }[] => HallBehind.of({ ...FireParts.nothing,
+    among: [Flame.at('one', { at, up: 0 }, { wide: 0.3, high: 0.5, t: 1 })] }, stopped).among;
+  expect(burns([12, 5.5])).toEqual([]);
+  for (const at of [[12, 4.8], [9.8, 5.5]] as const) { expect(burns(at)[0]!.row!).toBeLessThan(4.8); }
+  for (const at of [[12, 6.2], [20, 5.5]] as const) { expect(burns(at)[0]!.row!).toBeGreaterThan(at[1]); }
 });

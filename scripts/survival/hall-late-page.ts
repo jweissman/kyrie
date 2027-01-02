@@ -47,6 +47,13 @@ class HallLatePage {
       return;
     }
     this.times(hall);
+    void this.begins(hall);
+  }
+  // Every spell of that time is there before it, as it is for whoever came to it by choosing each (HallMaking).
+  private async begins(hall: Hall): Promise<void> {
+    const { painters: { now }, play: { room: { arena } } } = hall, { canvas: { width, height } } = now;
+    await now.ahead?.({ arena, canvas: [width, height], fought: true },
+      async () => { await new Promise(done => { setTimeout(done, 4); }); }, () => true);
     this.opens(hall);
     setInterval(this.goes.bind(this), 60);
   }

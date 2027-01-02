@@ -32,12 +32,17 @@ type Wait = () => Promise<unknown>;
 // plays is made while the card is at the first of it, or they would be seen to turn from the figure drawn by hand into
 // the one in the round (OR-14311).
 export class HallMaking {
+  // Those that are told by boxes (Quads).
+  private static boxed(this: void, sources: readonly string[]): Shaders[] {
+    return sources.map(source => ({ source, boxed: true }));
+  }
   private static readonly first: readonly Shaders[] = [{ source: shine, corners: standing },
-    ...[pictures, shine, picture, opened, figure, shade, mark, light].map(source => ({ source }))];
+    ...[pictures, shine, picture, opened, light].map(source => ({ source })),
+    ...HallMaking.boxed([figure, shade, mark])];
   // What a place of solids is drawn by besides its own: whoever is there, and their marks. Anything else is made when
   // something first needs it, as the line about somebody, or a spell.
   private static readonly few: readonly Shaders[] = [{ source: shine, corners: standing },
-    ...[light, figure, shade, shine, mark].map(source => ({ source }))];
+    ...[light, shine].map(source => ({ source })), ...HallMaking.boxed([figure, shade, mark])];
   // How many frames go by from one to the next, so that the hand is not held for all of them together.
   private static readonly breath = 4;
   private frames = 0;
@@ -49,7 +54,7 @@ export class HallMaking {
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
     const all = Object.values(of).flat(), spells = PiecePainter.wants;
-    if (town?.solids) { return { of, first: this.few, rest: all, spells, calm: true }; }
+    if (town?.solids) { return { of, first: this.few, rest: [...all, ...this.boxed([outline])], spells, calm: true }; }
     return { of, first: [...this.first, ...town ? [{ source: storeyed }, WardPainter.shaders] : []],
       rest: [...all, { source: outline }], spells };
   }
@@ -59,11 +64,11 @@ export class HallMaking {
     const { first, rest, spells, calm } = wants;
     if (fought && !wants.fought) { [wants.fought, wants.ready] = [true, undefined]; }
     const more = waited || calm && !fought ? rest : [...rest, ...spells];
-    if (idle()) { this.card.asked([...first, ...more]); }
-    await Promise.all([this.all(first, wait, () => true),
+    // Of a place of solids that is fought in, those that a run begins with are there before anything is seen.
+    const soon = calm && fought ? [...HallMaking.boxed([outline, pictures]), ...PiecePainter.soon] : [];
+    if (idle()) { this.card.asked([...first, ...more]); } else { this.card.asked(soon); }
+    await Promise.all([this.all([...first, ...soon], wait, () => true),
       this.begun ? undefined : this.crowd(wait)]);
-    // A fight begins where somebody has only walked: the card is at its spells while nothing waits for them.
-    if (calm && fought) { this.card.asked(spells); }
     await this.all(more, wait, idle);
   }
   private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {
@@ -74,12 +79,15 @@ export class HallMaking {
     this.begun = true;
     try { await this.sheet.ahead(wait); } catch (e) { console.error('Nobody is drawn in the round', e); }
   }
-  // What there is of it, and one more thing made as the hall is drawn.
-  ready(wants: Wants): Ready {
+  // What there is of it, and one more thing made as the hall is drawn. rests: whether the play stands still, as while a
+  // level is chosen. A spell is made then, and not as the fight goes on, which each would hold up for a tenth of a
+  // second and more: none that is not chosen there is needed before that.
+  ready(wants: Wants, rests = false): Ready {
     if (wants.ready) { return wants.ready; }
     const { card } = this, { of, rest, fought, spells } = wants;
-    const left = (fought ? [...rest, ...spells] : rest).find(s => !card.has(s));
-    if (left && ++this.frames % HallMaking.breath === 0) { card.made(left); }
+    const all = fought ? [...rest, ...PiecePainter.soon, ...spells] : rest, left = all.find(s => !card.has(s));
+    const spell = left && !rest.includes(left) && !PiecePainter.soon.includes(left);
+    if (left && (rests || !spell && ++this.frames % HallMaking.breath === 0)) { card.made(left); }
     const [flames, water, net, mirrors, throws] = [of.flames, of.water, of.net, of.mirror, of.thrown]
       .map(all => all.every(s => card.has(s))) as [boolean, boolean, boolean, boolean, boolean];
     const now = { flames, water, net, mirror: mirrors, thrown: throws };
