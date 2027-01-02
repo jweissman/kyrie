@@ -7187,3 +7187,19 @@ effect of putting them in different slots". The lead's calls, which can be taken
 Trade-off: a choice of a thing and then of a place is two presses where it was one, so it is made in the breath between waves (DR-745). Fewer things are made to differ in this way at first: fireball, the missile, and four charms.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Supersedes in part: DR-727. Adds to: DR-726, DR-745, DR-749. Rows: OR-14432, OR-14433, OR-14434.
+
+### DR-759 · What one has and how one fights are one page, and a thing goes into a place as a spell does · 2027-01-01 · active
+The owner, 1 January, of the page of the build: "it's very busy"; and then: "it really needs to be on the same page as gear/inventory. You should be able to put certain items into slots (rope could go in primary to grab and throw an opponent; in
+area to lasso a big group and hurl them etc)". The lead's calls, which can be taken back:
+
+- **One page.** On one side the five places, a line each; on the other what one has, a line each: spells that stand nowhere, tools, and what is worn. Only the line one is on has words. There is no second page of spells in the hall, and none of the build by itself.
+- **A thing goes into a place as a spell does,** by the same press and the same rule, takes charms the same way, and says what it does there. The rope: as you go, it catches the nearest and throws them; every few seconds, it goes round the thickest of them and hurls
+  them together; when you are struck, it binds whoever struck.
+- **What a thing does in a place comes from what it is:** a line, a vessel, a light, a blade, a board, a cord with a hook. One table by that kind and the place, as for spells; a thing with no kind in it is carried and worn as it was. Nothing is made for one thing alone.
+- **Its harm is the rules' own:** a throw, a fall, a fire, a grapple, as they are settled already. A thing that is used up is used up: a flask is spent, and a rope can be cut or burned.
+- **What is worn stays worn.** A cloak or a ring has no place to go off from, unless its own power answers to one.
+- **First: the rope, the flask of oil and the lantern,** one well made before the next.
+
+Trade-off: things compete with spells for five places, so a place has to be worth giving to a rope at every level, or none will keep it past the third.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Adds to: DR-727, DR-758. Rows: OR-14432, OR-14435.

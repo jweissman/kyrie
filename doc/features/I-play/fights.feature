@@ -2739,7 +2739,7 @@ Feature: Fights that cost
   Scenario: One figure shows the whole build, and every choice of a level is made on it
     Wanted: "clear development of your build is the whole thing here" | the owner, 1 January
       (asks/2027-01-01-the-build-is-the-whole-thing.md; DR-758)
-    How: five places, each with its spot, its shape and its words for when; one thing in each, and its charms drawn upon it; the same at a level
+    How: on the page of what one has (DR-759): five places, each with its spot, its shape and its words for when; one thing in each, and its charms drawn upon it; the same at a level
       and on the page of the build. Acceptance: in stills with the names covered, the five are told apart; after any choice the page shows
       where it went; a charm follows its spell to another place; four rows at the most; read at 1622x1138 and at 390
     Status: open (1 Jan)
@@ -2762,6 +2762,17 @@ Feature: Fights that cost
     How: its body is drawn from its parts alone: through, speed, weight, parting, burst, seeking, staying. Fork, chain, linger and widen are offered
       beside one another, and no longer fork alone. Acceptance: of two stills with one step between them, the step is named from the picture;
       the first minute is no harder than it was (DR-729); each step is counted in ten runs to do something
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14435 @P1 @requirement
+  Scenario: A rope is put into a place as a spell is, and does another thing in each
+    Wanted: "You should be able to put certain items into slots (rope could go in primary to grab and throw an opponent; in area to lasso
+      a big group and hurl them etc)" | the owner, 1 January (asks/2027-01-01-the-build-is-the-whole-thing.md; DR-759)
+    How: one table by the kind of a thing and the place; the rope first, as you go, every few seconds and when you are struck; then the flask
+      of oil and the lantern. Acceptance: counted in ten seeded runs, each of the three does what its words say; somebody is seen caught,
+      swung and thrown, and those they meet go down; the rope in the area is worth keeping at the sixteenth level; the same table takes
+      the flask with no code of its own in the page
     Status: open (1 Jan)
     When: M22-beta, Game
 
