@@ -4,6 +4,7 @@ import { HallArts } from './hall-arts';
 import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
+import { HallFraming } from './hall-framing';
 import { HallLessons } from './hall-lessons';
 import { HallPlaces } from './hall-places';
 import { HallSelf } from './hall-self';
@@ -24,7 +25,7 @@ type Seen = Readonly<{ kind: string }>;
 export interface Filming { level: number; start: Place; grafts?: Record<string, CharmName[]>;
   signs?: string | undefined; to?: (spell: SpellId) => SlotName; without?: boolean }
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
-// go at; when the signature is let go, in seconds; how many squares are
+// go at; when the signature is let go, in seconds; how many squares at the most are
 // seen across it; how long it lasts; and what they are, if they are not rats.
 interface Scene { goes: number; foes: readonly Place[]; kind?: FoeKind; slow?: number; signs?: number; across?: number;
   lasts?: number }
@@ -46,8 +47,8 @@ export class HallFilm {
     [8.4, -1.3], [8.6, 1.3]];
   private static readonly behind: readonly Place[] = [[-6, 0], [-6.6, 0.8], [-6.8, -0.7], [-7.6, 0.2], [-8, -0.9],
     [-8.4, 1]];
-  private static readonly crowds: readonly Place[] = [[7.5, -2.6], [8.3, -3.2], [8.4, -2], [9.2, -2.7], [-7.5, 2.4],
-    [-8.2, 1.7], [-8.4, 3], [-9.2, 2.3]];
+  private static readonly crowds: readonly Place[] = [[5, -1.6], [5.8, -2.2], [5.9, -1], [6.7, -1.7], [-5, 1.5],
+    [-5.7, 0.8], [-5.9, 2.1], [-6.7, 1.4]];
   // Two crowds of five, one to either side, and no further off than most spells go.
   private static readonly pairs: readonly Place[] = [1, -1].flatMap(way => [[5, 0], [5.6, -0.9], [5.7, 0.9],
     [6.5, -0.4], [6.6, 0.6]].map(([x, y]): Place => [x! * way, y!]));
@@ -74,9 +75,9 @@ export class HallFilm {
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 16, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
-    invulnerability: { goes: 0, foes: [[7, -1.6], [7.6, 1.4], [-7, 0.4]], kind: 'adept', across: 17, lasts: 3.6 },
-    protection_from_arrows: { goes: 0, foes: [[7.5, -1.4], [8, 1.2], [-7.5, 0.5], [-7, -1.6]], kind: 'archer',
-      across: 17, lasts: 3.4 },
+    invulnerability: { goes: 0, foes: [[4.4, -1.3], [4.8, 1.2], [-4.5, 0.3]], kind: 'adept', across: 13, lasts: 3.6 },
+    protection_from_arrows: { goes: 0, foes: [[4.6, -1.2], [5, 1], [-4.8, 0.5], [-4.4, -1.3]], kind: 'archer',
+      across: 13, lasts: 3.4 },
     ray: { goes: 0, foes: HallFilm.ahead, slow: 0.5, across: 13, lasts: 3 },
     grease: { goes: 0, foes: HallFilm.ahead, across: 13, lasts: 3.4 },
     shatter: { goes: 0, foes: HallFilm.ahead, slow: 0.3, across: 13 },
@@ -95,7 +96,7 @@ export class HallFilm {
     sweep: { goes: 0, foes: this.round(2.2), across: 11, lasts: 2.6 },
     parry: { goes: 0, foes: this.near, lasts: 2.8 },
     'parry more': { goes: 0, foes: [[6.5, -1.4], [7, 1.2], [-6.5, 0.5]], kind: 'archer', across: 17, lasts: 3.4 },
-    signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds, ...this.late], slow: 0.5, signs: 0.3, across: 12 },
+    signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds, ...this.late], slow: 0.5, signs: 0.3, across: 11 },
   };
   private readonly fight: HallFight;
   private readonly scene: Scene;
@@ -196,7 +197,9 @@ export class HallFilm {
   }
   // How many ticks there are of it.
   get lasts(): number { return HallFilm.ticks(this.scene); }
-  get across(): number { return this.scene.across ?? 9; }
+  private get across(): number { return this.scene.across ?? 9; }
+  // Whatever is told of it is framed by this.
+  get framing(): HallFraming { return new HallFraming(this.across, HallFilm.tall); }
   get foes(): readonly Body[] { return this.fight.foes; }
   get corpses(): readonly Body[] { return this.fight.corpses; }
   get at(): Place { return this.fight.player.at; }

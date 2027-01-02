@@ -116,5 +116,9 @@ export class HallReel {
     this.film = undefined;
     this.strip.drops();
   }
-  get at(): Point { return this.play.walk.at; }
+  // Where the middle of its picture is.
+  get at(): Point {
+    const { play: { walk: { at: [x, y] } }, film } = this, [left, up] = film?.off ?? [0, 0];
+    return [x + left, y + up];
+  }
 }

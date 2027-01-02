@@ -46,13 +46,15 @@ class HallWorker {
     setTimeout(() => { this.films(run, { offers, filming }, n + 1); });
   }
   private static filmed(film: HallFilm, without: HallFilm, long: number): Film {
-    const seen: ReturnType<HallFilm['seen']>[] = [], all = Array.from({ length: film.lasts }, () => {
+    const { framing } = film, seen: ReturnType<HallFilm['seen']>[] = [];
+    const all = Array.from({ length: film.lasts }, () => {
       const receipts = film.on();
       seen.push(film.seen(receipts));
+      framing.sees(receipts, film.at);
       return { receipts, you: film.standing, rats: this.rats(film), at: film.at };
     });
     const tells = HallFilm.tells(seen, all.map(() => without.seen(without.on()))) ?? all.length / 3;
-    return { across: film.across, tells, share: film.lasts / long, all };
+    return { ...framing.view, tells, share: film.lasts / long, all };
   }
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
