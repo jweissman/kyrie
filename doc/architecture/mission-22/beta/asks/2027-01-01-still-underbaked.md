@@ -6,7 +6,7 @@ The owner, 1 January 2027, about 18:55, after playing the build of batch 113 (`j
 
 ## What was found the same hour
 
-- **The sphere harms and nobody sees it.** In eleven seeded runs it met 348 foes and felled 249 of them; it set light to none. It rolls eight squares in less than a second, and is gone with no end of its own.
+- **The sphere harms and nobody sees it.** In ten seeded runs it met 348 foes and felled 249 of them; it set light to none. It rolls eight squares in less than a second, and is gone with no end of its own.
   Whoever saves takes nothing at all.
 - **Fire hardly ever catches from any spell.** Burning Hands: 225 harmed, one burning in those runs. The harm of each fire spell is marked in the catalogue as setting nothing off, which is right in a fight by turns. The hall's spreading
   fire (DR-728) was proved by specs that light a foe by hand, and no spec asked whether a spell does.
