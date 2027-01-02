@@ -38,19 +38,20 @@ export class ArenasKept {
     return hash.digest('hex').slice(0, 16);
   }
   // Put beside a site's arenas' page: the pictures, and every sheet in one script the page reads them from.
-  static async put(site: string): Promise<void> {
+  // places: which of them, where not all that are shown.
+  static async put(site: string, places: readonly { kind: string; key: string }[] = this.shown): Promise<void> {
     const made = join(site, 'arenas/made'), sheets: string[] = [], letter = LetterDrawn.strip(), flame = FlameDrawn.strip(), dove = DoveDrawn.strip();
     await mkdir(made, { recursive: true });
     await Pictures.clear({ ...letter, box: [0, 0, 0, 0] }, join(made, ArenaTellings.letter), 90);
     await Pictures.clear({ ...flame, box: [0, 0, 0, 0] }, join(made, ArenaTellings.flame), 90);
     await Pictures.clear({ ...dove, box: [0, 0, 0, 0] }, join(made, ArenaTellings.dove), 80);
-    for (const { kind, key } of this.shown) {
+    for (const { kind, key } of places) {
       const laid = ArenaBook.all.laid(kind, key);
       const at = await this.drawn(kind, key, await this.digest([laid, SeenBelow.under(laid)]));
       await cp(join(at, kind), join(made, kind), { recursive: true });
       const { below, ...sheet } = await Bun.file(join(at, `${kind}.json`)).json() as ArenaSheet & { below?: Flat };
       // A floor that there is no going down to is not seen either.
-      const goes = below && this.shown.some(s => s.kind === below.arena);
+      const goes = below && places.some(s => s.kind === below.arena);
       const told = ArenaTellings.of(sheet), takes = told.errands?.filter(e => e.does === 'takes');
       const more = { ...takes?.some(e => !e.within) && { letter: ArenaTellings.pictured(letter) },
         ...takes?.some(e => e.within) && { flame: ArenaTellings.pictured(flame, ArenaTellings.flame) },
