@@ -10,9 +10,9 @@ import type { Body, Place } from './hall-types';
 interface Bound { body: Body; until: number; to?: Place }
 
 // A rope in one of the places (DR-759, OR-14435). Flung again and again it catches the nearest, and throws them into
-// the others; now and then it goes round the thickest of them, and hurls all those together; and it binds whoever strikes
-// whoever plays, who then neither goes nor strikes. It does no harm of its own: what does is the throw (HallThrown). A
-// fire that is on anybody it holds burns it through, and there is no more of it.
+// the others; now and then it goes round the thickest of them, and hurls all those together; and it binds whoever
+// strikes whoever plays, who then neither goes nor strikes. It does no harm of its own: what does is the throw
+// (HallThrown). A fire that is on anybody it holds burns it through, and there is no more of it.
 export class HallLine implements Stands {
   // How near one must be that it catches, and how wide at the most; seconds from one to the next, and for how long it
   // has hold of each; what part of the way to whoever plays it draws them in a tick; and how far they are thrown, to

@@ -33,11 +33,20 @@ export class BuildDrawn {
     all.append(...Array.from({ length: many }, () => this.made('i', '')));
     return all;
   }
-  // The same button is drawn again, so that whoever is on it stays there.
+  // What is there stays there, and only its words are made again: a press that began on a part which is gone before it
+  // ends is no press to the browser.
   static line(of: HTMLElement, { name, dots, when, slot, on, quiet, words }: Line): void {
     of.toggleAttribute('data-on', on);
     of.toggleAttribute('data-quiet', quiet);
-    of.replaceChildren(...slot ? [this.shape(slot)] : [], this.made('b', '', name), this.dots(dots),
-      ...when ? [this.made('span', 'when', when)] : [], ...words.map(w => this.made('span', 'says', w)));
+    if (!of.firstChild) {
+      of.append(...slot ? [this.shape(slot)] : [], this.made('b', ''), this.dots(0),
+        ...when ? [this.made('span', 'when', when)] : []);
+    }
+    const [title, all] = [of.querySelector('b')!, of.querySelector('.dots')!], said = [...of.querySelectorAll('.says')];
+    if (title.textContent !== name) { title.textContent = name; }
+    if (all.childElementCount !== dots) { all.replaceWith(this.dots(dots)); }
+    if (said.map(s => s.textContent).join('\n') === words.join('\n')) { return; }
+    for (const one of said) { one.remove(); }
+    of.append(...words.map(w => this.made('span', 'says', w)));
   }
 }

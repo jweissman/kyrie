@@ -2725,7 +2725,7 @@ Feature: Fights that cost
     Spec: test/hall-nova.test.ts
     Test: it goes through pillar and wall to all who are in it, and a level makes it larger and heavier
     Spec: test/hall-nova.test.ts
-    Test: its card says it in a sentence, and then what is stacked on it
+    Test: a level offers how it goes off, in words that hold whatever stands there
     Sources: OR-14414 (the owner, 1 January; DR-750): "Nova really needs to be _one thing_ (radical expanding sphere of energy "spheres" or
       similar) with different effects you can stack on it"
     Calls: each can be taken back. Its skin is of the schools of the spells that stand in the slots, two at the most: whoever has Fireball and

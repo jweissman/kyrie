@@ -167,6 +167,7 @@ export class BuildPage {
     this.ask(aim === BuildPage.back ? { leaves: held } : { puts: held, at: aim });
   }
   private move(e: PointerEvent): void {
+    this.mouse = [e.clientX, e.clientY];
     const { press } = this;
     if (press && !this.held && Math.hypot(e.clientX - press.x, e.clientY - press.y) > 6 && this.moves(press.id)) {
       this.dragged = true;
