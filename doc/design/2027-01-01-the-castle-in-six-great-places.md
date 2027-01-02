@@ -72,6 +72,10 @@ Seen on the first walk at eye height. They are not mended now; each is mended wh
 | The grove | light specks about the cut edges of leaves |
 | The King's Court | gaps and black joints between the stones, in the paving and in the garden walls |
 | The King's Court | its trees are bare eggs |
+| The gardens | the trees are plain balls; the lawn before the aviary is bare; the kings have no faces |
+| The Great Ward | the rooms of the houses, and under the hall of the market, are black: nothing lights them |
+| The Great Ward | the lots along the south wall are black |
+| The Great Ward | the paving is seen to be laid in plots of eight squares; the streets have nothing in them |
 
 ## In what order
 
@@ -81,5 +85,7 @@ Changed the same evening by the lead: the owner has not been able to walk the ci
 2. The Great Ward, whole and rough: the Concourse, the canal and its bridges, the Great Market, the towers, and a dozen houses that one can go into. Until the Law Steps are built it is come to from the present King's Court.
 3. The King's Court with the house, the same way, and the Law Steps with it.
 4. The theatre, the old ward and the joined undercroft.
+
+Both are walked as of the night of 1 January, rough. The road through the forest (DR-757) goes before the rest.
 
 A place is fetched in parts of 32 squares by 32, and drawn in blocks of 16 by 16, so that four blocks are one part.

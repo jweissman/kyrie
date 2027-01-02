@@ -28,7 +28,7 @@ export class WardRough {
   private canal(): void {
     const { of, of: { chance: r } } = this, { canal: [x, y, w, h], bridges } = GreatWardPlan, { deep } = WardRough;
     for (let b = y - 5; b < y + h + 8; b += 10) {
-      of.hung(new LevelWater([x, b, w, 10], deep, 0.85).sheet({ many: [8, 8], shade: 111 }));
+      of.hung(new LevelWater([x, b, w, 10], deep, 0.55).sheet({ many: [8, 8], shade: 109 }));
       for (const a of [x - 0.35, x + w - 0.25]) {
         this.box([a, b, 0.6, 9.96], [deep - 0.8, 0.02], { stuff: 'wall', shade: 0.85 });
         this.box([a - 0.08, b, 0.76, 9.96], [0.02, 0.24], { stuff: 'wall', shade: 1.3 });

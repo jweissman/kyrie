@@ -138,6 +138,8 @@ export class GardensRough {
         round: 0.02, fine: 3,
         ways: [[1, 0, 0], [0, Math.cos(lean), Math.sin(lean)], [0, -Math.sin(lean), Math.cos(lean)]] });
     }
+    of.piece({ at: [x + w / 2, y + h / 2, 2.95], half: [h / 2 - 0.1, w / 2, 0.68], ways: [[0, 1, 0], [-1, 0, 0],
+      [0, 0, 1]], stuff: 'wall', taper: 0.96, round: 0, fine: 6, shade: 1.3 });
     this.box([x + w, y + 1, 0.06, 1.6], [0, 1.9], { stuff: 'wood', shade: 0.5 });
     const [a, b, c, d] = mirror;
     for (const at of [[a, b, c, 0.35], [a, b + d - 0.35, c, 0.35], [a, b, 0.35, d], [a + c - 0.35, b, 0.35,
