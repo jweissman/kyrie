@@ -1,6 +1,7 @@
 import type { Effect, Point } from '../effect-types';
 import { EffectPlan } from '../effect-plan';
 import { bodies } from './fire-body';
+import { FireMeets } from './fire-meets';
 import type { Box } from '../effect-types';
 import type { Four, Piece, Pieces } from './piece';
 
@@ -68,8 +69,7 @@ export class FireParts {
       for (const p of over) { out.over.push(p); }
       for (const l of lights) { out.lights.push(l); }
     }
-    out.among.sort(FireParts.rows);
-    return out;
+    return { ...out, among: [...FireMeets.held(out.among)].sort(FireParts.rows) };
   }
   // The furthest from the eye first.
   static rows(this: void, a: Piece, b: Piece): number { return (a.row ?? a.at[1]) - (b.row ?? b.at[1]); }
