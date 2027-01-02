@@ -22,6 +22,11 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
 .hall-ways button + button { color: var(--dim); }
 .hall-ways button:is(:hover, :focus-visible) { color: var(--ivory); background: var(--lift); }
 .hall-ways button:focus-visible { outline: 2px solid var(--accent-line); }
+/* A tool at work, in the line that one is on: under how it goes off, beside its words; and among their things under them. */
+.build-places .build-line .hall-reel { grid-column: 3 / -1; grid-row: 2 / span 6; align-self: start; margin: 4px 0 0; }
+.build-places .build-line:has(.hall-reel) .says { grid-column: 2; align-self: start; }
+.build-places .build-line:has(.hall-reel) { grid-template-rows: auto repeat(4, auto) 1fr; }
+.build-kept .build-line .hall-reel { grid-column: 1 / -1; order: 1; margin: 8px 0 0; }
 @media (max-width: 899px) { .hall-things .pack-page { padding-top: 72px; } }
 .hall-lights { position: absolute; left: 16px; bottom: max(14px, env(safe-area-inset-bottom)); margin: 0; pointer-events: none;
   max-width: min(360px, calc(100vw - 32px)); color: var(--dim); font: 400 15px/1.4 var(--told);
@@ -69,4 +74,11 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
   .hall-reel canvas { height: 100%; object-fit: cover; }
   .hall-card b { padding-top: 8px; }
   .hall-card kbd { display: none; }
+  .build-line .hall-reel { aspect-ratio: 8 / 5; }
+  .build-kept .build-line .hall-reel { grid-row: auto; }
+}
+@media (max-width: 599px) {
+  .build-places .build-line .hall-reel { grid-column: 2 / -1; grid-row: 3; }
+  .build-places .build-line:has(.hall-reel) { grid-template-rows: none; }
+  .build-places .build-line:has(.hall-reel) .says { grid-column: 2 / -1; }
 }

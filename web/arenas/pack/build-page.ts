@@ -1,6 +1,9 @@
 import type { BuildAsked, BuildPlace, BuildThing, BuildTold } from '../../../src/presentation/build-told';
 import { BuildDrawn } from './build-drawn';
 
+// A tool as it is to be seen at work: in which place, and on which line of the page.
+export interface BuildSeen { tool: string; at: string; line: HTMLElement }
+
 // What the engine says to the page: how all of it stands, and why what was asked last could not be.
 export interface BuildSaid { told: BuildTold; not?: string }
 
@@ -24,10 +27,11 @@ export class BuildPage {
   private readonly lines = new Map<string, HTMLElement>();
   private readonly heard = new AbortController();
   // within: all that the arrows go about in, where that is more than the page itself.
-  // aims: one of what is offered would go to a place; deaf: whether the keys are somebody else's now.
+  // aims: one of what is offered would go to a place; deaf: whether the keys are somebody else's now; sees: a tool is
+  // pointed at, or held over a place, or none is any more.
   constructor(private readonly root: HTMLElement, private readonly ask: (asked: BuildAsked) => void,
     private readonly within = root, private readonly asks: { aims?(id: string, at?: string): void;
-      deaf?(): boolean } = {}) {
+      deaf?(): boolean; sees?(seen?: BuildSeen): void } = {}) {
     const { signal } = this.heard;
     root.addEventListener('pointerover', e => { if (e.pointerType !== 'touch' && this.stirs(e)) { this.over(e.target); } });
     root.addEventListener('focusin', e => { if (!this.held) { this.over(e.target); } });
@@ -100,6 +104,18 @@ export class BuildPage {
       BuildDrawn.line(line, { name, dots, on: on || key === this.held, quiet: gone, words: on ? this.says(key) : [] });
     }
     this.root.toggleAttribute('data-holds', !!this.held);
+    this.asks.sees?.(this.seen);
+  }
+  // Which tool one is on now: in the place that it stands in, or would come to.
+  private get seen(): BuildSeen | undefined {
+    const { held, on } = this, tool = held ?? this.thing(on), cell = held ? this.aim : this.place(on)?.cell;
+    const at = cell ?? (held ? undefined : this.next(tool)), line = this.lines.get(cell ?? on);
+    return tool && at && line && this.of(tool)?.acts && this.of(tool)!.at[at] ? { tool, at, line } : undefined;
+  }
+  // Where one goes first that is taken from among the others.
+  private next(id?: string): string | undefined {
+    const can = this.told!.places.filter(p => this.of(id)?.at[p.cell]);
+    return (can.find(p => !p.thing) ?? can[0])?.cell;
   }
   // One of what is offered: what it does where it would go, or what it does there where it goes by itself.
   private card(id: string, n: number): void {
@@ -153,9 +169,8 @@ export class BuildPage {
     if (this.held && aim) { this.asks.aims?.(this.held, aim); }
   }
   private takes(id: string): void {
-    const { at, first } = this.of(id)!, { places } = this.told!, can = places.filter(p => at[p.cell]);
     this.held = id;
-    this.aim = first ?? this.from ?? (can.find(p => !p.thing) ?? can[0])?.cell;
+    this.aim = this.of(id)!.first ?? this.from ?? this.next(id);
     this.shows();
   }
   private click(e: MouseEvent): void {

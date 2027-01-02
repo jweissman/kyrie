@@ -20,9 +20,11 @@ export interface BuildLine { says: string; charms: readonly string[]; then?: str
 export interface BuildPlace { cell: string; slot: SlotName; when: string; thing?: string; wants: string }
 // One of their things, wherever it is: how many charms are on it; what it does in each place that it can go to; or, of
 // one that is worn, what wearing it changes, or why it cannot be worn. put: what a press of it does, where it is worn;
-// stays: it is moved by nobody. first: the place that it goes to, where no other is chosen.
+// stays: it is moved by nobody. acts: it is a tool, and can be seen at work.
+// first: the place that it goes to, where no other is chosen.
 export interface BuildThing { id: string; name: string; dots: number; at: Readonly<Record<string, BuildLine>>;
-  says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true; first?: string }
+  says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true; acts?: true;
+  first?: string }
 // The whole of it: the places, always in one order; what they have besides, in the order that it is drawn; and, at a
 // level, what is offered.
 export interface BuildTold { places: readonly BuildPlace[]; kept: readonly string[];
@@ -180,7 +182,8 @@ export class BuildTelling {
       // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.
       const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot)
         && (id !== HallPack.first || c.n !== HallPack.signature || pack.stood(c.n)));
-      return { id, name, dots, says: [], at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
+      return { id, name, dots, says: [], ...HallPlaces.tool(pack.kind(id)) && { acts: true },
+        at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
     }
     return { id, name: item?.equipped ? `${name}, worn` : name, dots, at: {}, ...this.wears(id) };
   }
