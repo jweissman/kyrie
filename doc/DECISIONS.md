@@ -7218,25 +7218,6 @@ area to lasso a big group and hurl them etc)". The lead's calls, which can be ta
 Trade-off: things compete with spells for five places, so a place has to be worth giving to a rope at every level, or none will keep it past the third.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Adds to: DR-727, DR-758. Rows: OR-14432, OR-14435.
-### DR-755 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
-### DR-758 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
-
-- Keep a likeness by the id of the sitting. A human drawn from it carries the same face, build, colours
-  and personal details into the round. A name or a trade alone is no evidence for a particular sitting.
-- Judge the profile, the front and the turns between at one scale. Make the measurements visible and
-  try them on the shared mesh. A single painting leaves the other views to the sculptor's judgement.
-- Spend the extra faces of a likeness only on the figure wearing it.
-
-[The ask](architecture/mission-22/beta/asks/2027-01-01-head-studies.md). Adds to DR-748. Row OR-14320.
-
-### DR-759 · Give a sitting more planes where the face turns · 2027-01-01 · active
-
-- Spend the extra triangles on the rim of the eye, the nose in profile, the meeting of the lips and
-  the fold of the ear. The portrait replaces the common head. Keep the common body under five hundred.
-- Give temple width, forehead, nose width and lip fullness their own measurements. They cost one more
-  pixel per look. The stride of a vertex and the two displacements it can take stay the same.
-
-[The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-758. Row OR-14320.
 
 ### DR-760 · Count the whole dressed human within ~~a thousand triangles~~ 1,200 triangles (DR-762) · 2027-01-01 · active
 
@@ -7245,7 +7226,7 @@ Trade-off: things compete with spells for five places, so a place has to be wort
   Count the clothes and gear with the wearer. The common bare body stays under five hundred.
 - Inspect the chest and feet as closely as the face and hands, in motion too.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-human-body.md). Adds to DR-748 and DR-759. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-body.md). Adds to DR-748 and DR-770. Row OR-14320.
 
 ### DR-761 · Draw the standing adult close to eight heads tall · 2027-01-01 · active
 
@@ -7280,7 +7261,7 @@ Every cut of beard meets the lip, cheek, jaw and throat on the same edges, inclu
 with the measurements. The eyes have a shared rim with their lids. Judge the face in profile, from
 under the chin and at the arena's angle as well as beside the painting.
 
-[The ask](architecture/mission-22/beta/asks/2027-01-01-faces.md). Adds to DR-758 and DR-759. Row OR-14320.
+[The ask](architecture/mission-22/beta/asks/2027-01-01-faces.md). Adds to DR-769 and DR-770. Row OR-14320.
 
 ### DR-765 · Carry the weapon from the wrist through a stroke · 2027-01-01 · active
 
@@ -7312,3 +7293,34 @@ a step, especially the heel coming up under a robe. Judge the animals by their o
 as their colours. Keep the budgets.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-figure-review.md). Adds to DR-748 and DR-767. Row OR-14320.
+
+### DR-769 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
+
+- Keep a likeness by the id of the sitting. A human drawn from it carries the same face, build, colours
+  and personal details into the round. A name or a trade alone is no evidence for a particular sitting.
+- Judge the profile, the front and the turns between at one scale. Make the measurements visible and
+  try them on the shared mesh. A single painting leaves the other views to the sculptor's judgement.
+- Spend the extra faces of a likeness only on the figure wearing it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-head-studies.md). Adds to DR-748. Row OR-14320.
+
+### DR-770 · Give a sitting more planes where the face turns · 2027-01-01 · active
+
+- Spend the extra triangles on the rim of the eye, the nose in profile, the meeting of the lips and
+  the fold of the ear. The portrait replaces the common head. Keep the common body under five hundred.
+- Give temple width, forehead, nose width and lip fullness their own measurements. They cost one more
+  pixel per look. The stride of a vertex and the two displacements it can take stay the same.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-769. Row OR-14320.
+
+### DR-771 · Whoever is met in a place and whoever speaks from the painting are one person, by one painting's id · 2027-01-01 · active
+The owner, 1 January, of the figures modelled from their sittings: "so they could be easily linked to conversation/portrait and hopefully feel continuous". The lead's calls, which can be taken back:
+
+- **A person has one painting, and the world says which.** The page that shows them, the row of the company and the figure on the floor all read that one id, and none has a list of its own.
+- **Those who matter in the village are given sitters that are modelled,** before anybody else is: whoever can be won, and whoever has most to say. Others keep the common dress, and nobody is given a likeness by chance.
+- **To speak with somebody is a passage and not a cut:** the figure turns to whoever plays, the view comes near on the side that the painting is seen from, and the painting comes up in its place. It goes back the same way.
+- **Dress is the same in both,** in colour and in kind.
+
+Trade-off: nine are modelled and the village has ten people, so the casting follows the nine at first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-sitters-who-speak.md). Adds to: DR-756, DR-769. Row: OR-14436.
