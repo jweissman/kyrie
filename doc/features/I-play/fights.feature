@@ -2407,9 +2407,12 @@ Feature: Fights that cost
     Test: all quicken together as the run goes on, and after the first minute a few rats more than the rest
     Spec: test/hall-slope-runs.test.ts
     Test: who only runs in a ring is down by the fourth minute, and who looks and turns comes to the sixteenth level
+    Spec: test/hall-slope-few.test.ts
+    Test: who only runs in a ring outlives the first minute, and two in three of them a quarter more
     Status: closed (1 Jan, hall-thirty-0101): src/survival/hall-going, hall-hunts, hall-bands, hall-tide, hall-levels. Over twenty-one seeds the hand that only
       circles has its middle run end at the 206th second, at the twelfth level; before, at the 367th, at the twentieth. Of four who came to the sixteenth
-      level and then stood still, three were down in 6 to 13 seconds and one in 32. How the frames hold with so many kinds at once is OR-14344's
+      level and then stood still, three were down in 6 to 13 seconds and one in 32. Since fire catches (OR-14410) the middle one of the twenty-one
+      ends at the 209th second, at the twelfth level; the same day without it, at the 178th, at the eleventh. How the frames hold with so many kinds at once is OR-14344's
 
   @OR-14347 @P1
   Scenario: A blow throws whoever it strikes, and they strike what they are thrown at
@@ -2660,26 +2663,45 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14410 @P1 @requirement
+  @OR-14410 @P1
   Scenario: Whoever a fire of the hall touches and does not fell is left burning, by every fire spell there is
-    Given runs of the hall with each fire spell in a slot, by seed, and no foe lit by hand
-    When those who outlive its harm are counted
-    Then at least a third of them burn
-    And some of those they touch catch it of them
+    Spec: test/hall-fires.test.ts
+    Test: whoever outlives a fire of the hall burns, a third of them at the least, and some pass it on
+    Sources: OR-14410 (the owner, 1 January): "it doesn't seem to catch enemies on fire" (DR-749)
+    Spec: test/hall-fires.test.ts
+    Test: what burns nobody by the rules sets nobody alight
+    Status: closed (1 Jan, fires-0101): src/survival/hall-fight asks it of every fire that comes to somebody, by a save of theirs; the mark in the
+      catalogue that says otherwise is for a fight by turns. Of the touches that somebody lived through, over six seeds, so many newly burnt:
+      87 of 179 by the Sphere, 50 of 112 by Burning Hands, 22 of 39 by Fireball, 25 of 62 by Scorching Ray; before, none by any
+    When: M22-beta, Game
 
-  @OR-14411 @P1 @requirement
+  @OR-14411 @P1
   Scenario: A flaming sphere stays, goes for the thickest of them, lights whom it rolls over, and bursts at its end
-    Given a mage with a Flaming Sphere, and a crowd
-    When it is let go
-    Then it rolls among them for some seconds, and a line of fire lies where it has been
-    And it ends in a burst that is seen and harms, and whoever saves takes half
+    Spec: test/hall-sphere.test.ts
+    Test: goes for where they are thickest, rolls among them some seconds, and bursts at its end on all who are near
+    Spec: test/hall-sphere.test.ts
+    Test: leaves a line of fire where it has been, and whoever steps in that may burn
+    Spec: test/hall-sphere.test.ts
+    Test: rolls over the small, who are down by it, and shoves the large, who hold it up
+    Spec: test/hall-sphere.test.ts
+    Test: does half to whoever saves, and never nothing
+    Spec: test/hall-sphere.test.ts
+    Test: is turned by as much as it has rolled, whichever way that is
+    Sources: OR-14411 (the owner, 1 January; DR-749): "it doesn't seem to catch enemies on fire or explore or even deal damage, it just
+      kind of disappears? And it's not drawn very well"
+    Calls: each can be taken back. It is let go each nine seconds and stays four, and a little longer for each level up to three more. It
+      bends its way and never turns at once. Its line burns 2.6 seconds
+    Status: closed (1 Jan, sphere-0101): src/survival/hall-sphere, web/effects/spells/rolling and web/arenas/hall/hall-rollings. Over six
+      seeds 24 of them did 7570 points of harm, where Burning Hands did 3627 and Fireball 3184: the strongest of the fires, by its stay
+    When: M22-beta, Game
 
-  @OR-14412 @P1 @requirement
+  @OR-14412 @P1
   Scenario: What each spell of the hall does in play is told in one table, with a floor for each
-    Given every spell in turn in a slot, over the same seeded runs
-    When the table is asked for
-    Then it tells of a hundred castings how many met anybody, and of those how many were harmed, fell, or were left in some state
-    And no spell stands under its floor
+    Spec: test/hall-worth.test.ts
+    In: what a spell does in play
+    Test: every spell that can stand in a slot has a floor
+    Sources: DR-749
+    State: closed, 1 January 2027: `bun scripts/survival/hall-worth.ts` plays every spell in turn in its slot, early and late, and tells of a hundred castings how many met anybody, and of those whom they met how many were harmed, fell, or were left burning, held, cold or thrown. The floors are two thirds of what each did that day. Counted so, no fire left anybody burning, early or late (OR-14411); a late sphere harmed 51 in a hundred of those whom it met, and did nothing that could be seen to 46. What is wanted of a spell and is not so yet is named beside the floors, and the spec says when it has come. The warrior's arms and the great spells are not in the table.
 
   @OR-14413 @P1 @requirement
   Scenario: One fire is drawn well, and is every fire: brazier, torch, hearth, body, floor and sphere
@@ -2695,6 +2717,15 @@ Feature: Fights that cost
     Then one sphere goes out through everybody, harms and throws them as it passes, and no missile follows
     And each thing that is stacked is seen in the sphere, and does its work on whom it passes
 
+  @OR-14419 @P2
+  Scenario: Grease is a thin slick on the stones, and who slips in it is seen to slide
+    Spec: test/hall-spells-many.test.ts
+    Test: whoever slips in grease is down, and slides along the floor and strikes nobody
+    Sources: OR-14419 (the lead, 1 January, at the owner's window): "reads as a pit of brown mud with pale stones in it"
+    Status: closed (1 Jan, grease-0101): web/effects/spells/many-body.ts: the paving is seen through it, its sheen goes about with the light,
+      and its rim is thin and broken; whoever slips goes along the floor and leaves a smear, with drops before them
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
@@ -2708,7 +2739,14 @@ Feature: Fights that cost
       at the most; both have the books' hit points and blows. A kobold keeps five to eight squares off, whirls its sling for nine tenths of a
       second, and the stone goes straight to where the mage was then. An ogre walks slower than the books have it, and for the mage only
       within five squares: else it goes to the thickest heap of sparks, has them come to it, and leaves them all again where it falls. Its
-      club is up for a second over a round that is marked on the floor. Fewer rats come to make room for them
+      club is up for nine tenths of a second over a round that is marked on the floor. Fewer rats come to make room for them. There are
+      two ogres at once at the most, whoever calls for them, and three goblins come for each that would have come besides (the lead, 1
+      January: "two ogres at most at once, and the club up for 0.9 s")
+    Spec: test/hall-foes.test.ts
+    In: a dead ogre
+    Test: has its club up for nine tenths of a second at the least
+    Spec: test/hall-levels.test.ts
+    Test: of ogres there are two at once at the most, however late it is, and goblins come for those that do not
     Spec: test/hall-foes.test.ts
     In: a kobold with a sling
     Test: misses whoever steps aside once the stone is in the air

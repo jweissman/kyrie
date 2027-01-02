@@ -15,20 +15,20 @@ export class SolidStair {
     const { at: [, , w, h], up, many } = this.stair, level = up % 2 === 0;
     return { run: (level ? w : h) / many, half: (level ? h : w) / 2, level };
   }
+  private long(a: number, b: number, z: number): V { return this.size.level ? [a, b, z] : [b, a, z]; }
   // So little under the floor that it goes up to, where its last slab comes to that.
   private static readonly under = 0.025;
   steps(): this {
-    const { of, of: { chance: r }, stair: { rise, many, look }, size: { run, half, level } } = this;
+    const { of, of: { chance: r }, stair: { rise, many, look }, size: { run, half } } = this;
     const each = rise / many, slab = Math.min(0.08, each * 0.4), shade = look.shade ?? 1;
-    const long = (a: number, b: number, z: number): V => level ? [a, b, z] : [b, a, z];
     for (let i = 0; i < many; i++) {
       const wide = half - 0.02 - r.of(0, 0.02);
       // Its front edge is a little before the face under it.
       of.piece({ round: 0.025, rough: 0.01, fine: 1.4, ...look,
         at: this.on((i + 0.46) / many, 0, each * 0.54 - slab / 2 - SolidStair.under),
-        half: long(run / 2 + 0.05, wide, slab / 2), shade: shade * r.of(1, 1.16), whole: true });
+        half: this.long(run / 2 + 0.05, wide, slab / 2), shade: shade * r.of(1, 1.16), whole: true });
       of.piece({ ...look, at: this.on((i + 0.56) / many, 0, each * 0.99 - slab - SolidStair.under - each),
-        half: long(run / 2 + 0.02, wide, each * 0.56), round: 0, shade: shade * 0.52, whole: true });
+        half: this.long(run / 2 + 0.02, wide, each * 0.56), round: 0, shade: shade * 0.52, whole: true });
     }
     return this;
   }

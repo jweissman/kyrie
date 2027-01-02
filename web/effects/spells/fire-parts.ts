@@ -52,14 +52,24 @@ export class FireParts {
   }
   private static less(p: Piece, strong: number): Piece {
     const { form: [heat, much, c, d], self: [a, b, flow, was] = [0, 0, 0, 1] as Four } = p;
-    return p.of === 'fireSpark' ? { ...p, form: [heat, much * strong, c, d] }
+    return p.of === 'flame' ? { ...p, form: [heat, much, c * strong, d] }
+      : p.of === 'fireSpark' ? { ...p, form: [heat, much * strong, c, d] }
       : p.of === 'mist' ? { ...p, form: [heat, much * strong, c, d] }
       : p.of === 'pool' ? { ...p, form: [heat, much, c, d * strong] }
       : p.of === 'fireJet' || p.of === 'ray' ? { ...p, form: [heat, much, c * strong, d] } : { ...p, self: [a, b, flow, was * strong] };
   }
-  static both(a: Shown, b: Shown): Shown {
-    return { under: [...a.under, ...b.under], among: [...a.among, ...b.among].sort(FireParts.rows),
-      over: [...a.over, ...b.over], lights: [...a.lights, ...b.lights] };
+  // What is seen of each of them, in one: put together once, and not anew for each that is added to the rest.
+  static all(these: readonly Shown[]): Shown {
+    if (these.length === 1) { return these[0]!; }
+    const out = { under: [] as Piece[], among: [] as Piece[], over: [] as Piece[], lights: [] as Effect[] };
+    for (const { under, among, over, lights } of these) {
+      for (const p of under) { out.under.push(p); }
+      for (const p of among) { out.among.push(p); }
+      for (const p of over) { out.over.push(p); }
+      for (const l of lights) { out.lights.push(l); }
+    }
+    out.among.sort(FireParts.rows);
+    return out;
   }
   // The furthest from the eye first.
   static rows(this: void, a: Piece, b: Piece): number { return (a.row ?? a.at[1]) - (b.row ?? b.at[1]); }

@@ -7085,3 +7085,76 @@ The owner, 1 January: "Nova really needs to be _one thing_ (radical expanding sp
 - **A card says it in one sentence** of that kind: a sphere goes out, and then what its skin does.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-still-underbaked.md). Supersedes in part: DR-743. Adds to: DR-741. Row: OR-14414.
+
+### DR-751 · The king's gardens are one walk, composed whole before any part of it is finished · 2027-01-01 · active
+The owner, 1 January: "integration with the menagerie, a labyrinth, a statuary etc ... make this a really striking environment". The lead's calls, which can be taken back:
+
+- **The whole stands rough first:** grove, statues, flowers, labyrinth, menagerie and the fountain's court, in plain masses at their true size and height, on one water and under one sun. It is walked and filmed so, and
+  moved about until the walk is good. Then each is finished, one at a time.
+- **Four great moments,** each prepared by a narrow or a dark place before it: out of the grove's shade to the fountain; round the last yew to the kings; up to the Rose Terrace, from which the labyrinth's figure is seen
+  whole before one is lost in it; and out of the labyrinth's far door to the aviary.
+- **From each place the next is seen,** and is never told of by a sign: a statue's arm, a fall heard, the top of the aviary over the hedge.
+- **It comes before the harbour,** and after the stairs, whose faults are seen here first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-gardens-made-striking.md); [the design](design/2027-01-01-the-palace-and-its-gardens.md). Adds to: DR-736, DR-747, DR-738. Rows: OR-14365, OR-14417, OR-14418.
+
+### DR-752 · A life begins in a village that is walked, companions are met there, and one plays whoever's portrait is pressed · 2027-01-01 · active
+The owner, 1 January: "starts in a village, you wander the map, you gain companions, you can control them/switch to them by their portraits ... and -- that's sort of it. We just see how well the map can sustain the
+actual game". The lead's calls, which can be taken back:
+
+- **The village is Wending Cross.** It is written already, in one world with the city: a green by a brook, a stone bridge, a pump, the Wheatsheaf, a chapel and Cobbet's shop, with players on the green whose wagon is
+  chained to a post. Its west road goes over the march to Pentrice and Dun Rierdan, and is walked too.
+- **The company stands down the right side,** a portrait for each. A press on one, or its number, and one is that person: the view goes over to them, and the rest follow, or stay where they were told to.
+- **Each is somebody in the life,** with their own things, skills and opinions: what one asks or tries is asked and tried by whoever is played. The explorer keeps nothing of it but where each stands.
+- **Nothing else is added to the page.** What one then finds missing on the map is what is built next, and is written down as it is found.
+- **Whoever one was decides where one begins:** the highborn in Dun Rierdan, most others at Wending Cross.
+
+Trade-off: Dun Rierdan was to be walked first (DR-731). It stays open by its door, and the village comes first because it is small enough to be finished.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-731, DR-693. Rows: OR-14420, OR-14421, OR-14422.
+
+### DR-753 · A walked place is great or it is a part of a great one; each has a budget, and only the one that is stood in is awake · 2027-01-01 · active
+The owner, 1 January: "we need more areas as large as the main ones, not these little tiny side rooms"; "overall budgets for spaces and how to bake things"; "the 'deactivated' zones could go half-transparent".
+Measured that day: the hall of the tree has some 27,800 squares to walk on, the King's Court 201 and its terrace 80. The lead's calls, which can be taken back:
+
+- **No place of its own under some 4,000 squares.** What is smaller is a room within a greater place, come to without a load. The castle is planned again as five or six great places, and the King's Court is the first.
+- **Each place has a budget before it is drawn:** what it weighs to fetch, what is drawn in a frame, how many people, fires and waters are alive in sight, and how soon it stands there when one comes in.
+- **What does not move is baked:** light, shade, far walls, leaves and the like are painted into the ground or the stone once. What moves is paid for in the frame, and is where the eye goes.
+- **A place sleeps when one leaves it.** Its people stop, its fires and water hold still, and it is drawn from a picture, half clear, until one is over the threshold again. Its neighbour is fetched as one nears the door.
+- **The room that is won is kept:** the page's share of a frame is 8 ms (DR-744), and a place that is over it is not finished.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-738, DR-744, DR-736. Rows: OR-14393, OR-14423, OR-14424, OR-14425.
+
+### DR-754 · The same places are seen from behind the shoulder and from the eye, as an experiment · 2027-01-01 · active
+The owner, 1 January: "a simple attempt at a 3-d explorer point of view". The lead's calls, which can be taken back:
+
+- **One record, seen by another eye:** the same solids and lights, with no second world made for it. It is tried where the whole place is solid already, and the village is built solid from the start.
+- **One key goes into it and out again.** What is found wanting from there is listed: ceilings, far walls, the sky.
+- **It is kept if it makes one want to stay,** and is dropped otherwise.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-724, DR-692. Row: OR-14337.
+
+### DR-755 · The castle can be explored first and grows after; the hall of the tree is three rooms · 2027-01-01 · active
+The owner, 1 January: "none of this seems _urgent_ and I would like to go ahead and be able to explore it"; "breaking apart the hall of the tree ... it could become three rooms". The lead's calls, which can be taken back:
+
+- **To explore comes first.** A place is opened to be walked as soon as its rough form stands, one after the other, and nothing on the sheet of the castle is waited for.
+- **The hall of the tree is three rooms,** each about a third of it: the crystals, the tree, and the far square. A great arch stands between each two, through which the next is seen; only the one that is stood in is awake.
+  It is measured before and after.
+- **Gardens lie on both sides of the King's Court.** The west has the walk as composed (DR-751). The east is another thing: open, ordered and sunny, for fruit, herbs and bees, and it feeds the kitchens.
+- **Beyond the hall three great buildings are sketched, and built later:** a cathedral chapel a little smaller than the hall; the archives, stacks on stacks; and the kitchens, a small city with streets of its own.
+
+Trade-off: the way of goods, which ran on the east, goes round or under the east garden.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md). Adds to: DR-753, DR-751. Rows: OR-14423, OR-14426, OR-14427.
+
+### DR-756 · One engine: a thing that is drawn is in the record of its place, and every way of seeing it has all that the others have · 2027-01-01 · active
+The owner, 1 January: "I could clip through pots and other objects; and I couldn't highlight objects etc (let's make sure we're not building 15 distinct engines if we can!)". Found that day: of a place of solids the record
+of its things was let go (ArenaSheets), so that they were drawn and were nothing else. The lead's calls, which can be taken back:
+
+- **The record comes first, and the drawing is made from it.** Each thing has its name, its foot and its height there; by that it stands in one's way, is lit when pointed at, is told of, moved and used, in tiles and in solids alike.
+  A drawer may add moss and pegs, and never a pot.
+- **A place is not shown to the owner without it:** nobody walks through what stands, and whatever could be used is lit.
+- **From one's own eyes it is the same place,** with its people, its loose things and its light on what is pointed at. The wheel goes there: nearer and nearer, and then behind one's own eyes, and out again by the same wheel.
+- **No new way of drawing, walking or pointing is begun** where there is one. What an old one lacks is added to it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-one-engine-and-the-village-walked.md). Adds to: DR-692, DR-754, DR-752. Rows: OR-14337, OR-14428.

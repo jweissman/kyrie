@@ -83,17 +83,25 @@ export class HallJets {
     const last = this.all.at(-1), { soft } = FireParts;
     return last ? soft(last.since / 0.14) * (1 - soft((last.since - last.lasts - 0.05) / 0.3)) : 0;
   }
-  shown(rats: ReadonlyMap<number, Rat>, still: boolean): Shown {
-    let out = FireParts.nothing;
-    for (const { id, since, ...how } of this.all) {
-      const at = how.aimed.at(-1)?.hands[0].at ?? [0, 0], among = [...rats.values()].flatMap(rat => {
-        const on = HallFalls.at(rat, still), { round } = HallTaken.of[rat.kind];
-        const near = Math.hypot(on[0] - at[0], on[1] - at[1]) < how.far + 1;
-        return rat.dead === undefined && near ? [{ at: on, round }] : [];
-      });
-      const one: Jets = { key: `jets/${id}`, ...how, among };
-      out = FireParts.both(out, still ? BurningHands.still(one, since) : BurningHands.at(one, since));
+  // Who stands so near, and how wide each is. thrown: how far a blow may have moved one from where they stand.
+  private static readonly thrown = 4;
+  private static among(rats: ReadonlyMap<number, Rat>, [x, y]: Point, { far, still }: { far: number;
+    still: boolean }): Jets['among'] {
+    const out: { at: Point; round: number }[] = [], most = far + this.thrown;
+    for (const rat of rats.values()) {
+      if (rat.dead !== undefined || Math.abs(rat.at[0] - x) > most || Math.abs(rat.at[1] - y) > most) { continue; }
+      const at = HallFalls.at(rat, still);
+      if (Math.hypot(at[0] - x, at[1] - y) < far) { out.push({ at, round: HallTaken.of[rat.kind].round }); }
     }
     return out;
+  }
+  shown(rats: ReadonlyMap<number, Rat>, still: boolean): Shown {
+    const out: Shown[] = [];
+    for (const { id, since, ...how } of this.all) {
+      const at = how.aimed.at(-1)?.hands[0].at ?? [0, 0], one: Jets = { key: `jets/${id}`, ...how,
+        among: HallJets.among(rats, at, { far: how.far + 1, still }) };
+      out.push(still ? BurningHands.still(one, since) : BurningHands.at(one, since));
+    }
+    return FireParts.all(out);
   }
 }

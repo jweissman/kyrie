@@ -1,6 +1,6 @@
 import { Charms, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
-import { HallArms } from './hall-arms';
+import { HallArts } from './hall-arts';
 import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
@@ -100,7 +100,7 @@ export class HallFilm {
     const subjects: Subject[] = masteries ? masteries.map(m => this.mastered(m))
       : charm ? slots.map(({ slot, spell }) => spell
       ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
-      : spells.map(one => ({ slot: 'area', ...HallArms.is(one)
+      : spells.map(one => ({ slot: 'area', ...HallArts.is(one)
         ? { arms: again.includes(one) ? [one, one] : [one] } : { spell: one }, grafts: [] }));
     const subject = subjects[n];
     return subject && new HallFilm(start, level, subject);

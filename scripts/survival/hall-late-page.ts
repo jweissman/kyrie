@@ -12,6 +12,8 @@ export interface Late { kept: Kept; hand?: boolean }
 // drawn, and the painting of it; and what was there.
 export interface Took { gap: number; script: number; play: number; scene: number; paint: number;
   is: Readonly<Record<string, number>> }
+// What the page says of itself when it is asked; ticks: how long each tick of the rules took.
+export interface Says { took: Took[]; answers: number[]; ticks: number[]; lives: number; tick: number; lit: boolean }
 type Does = (...told: unknown[]) => unknown;
 type Point = readonly [number, number];
 interface Hall { play: HallPlay; rules: HallRules; scene: HallScene; painters: ArenaPainters }
@@ -25,6 +27,8 @@ class HallLatePage {
   private readonly took: Took[] = [];
   // How long after it was asked the worker answered, in milliseconds, each time.
   private readonly answers: number[] = [];
+  // How long each tick of the rules took the worker itself, which it tells once it is watched (HallLate.watched).
+  private readonly ticks: number[] = [];
   private readonly asked: number[] = [];
   private readonly held = new Set<string>();
   private readonly spent = { play: 0, scene: 0, paint: 0 };
@@ -54,6 +58,7 @@ class HallLatePage {
     this.timed(hall.painters, 'paint', 'paint');
     Object.assign(far, { postMessage: this.asks.bind(this, far.postMessage.bind(far)),
       onmessage: this.answered.bind(this, far.onmessage!.bind(far)) });
+    far.postMessage({ watched: true });
     window.requestAnimationFrame = this.framed.bind(this, window.requestAnimationFrame.bind(window));
   }
   private timed(of: object, name: string, as: keyof HallLatePage['spent']): void {
@@ -103,6 +108,7 @@ class HallLatePage {
     posts(told);
   }
   private answered(hears: (e: MessageEvent) => unknown, e: MessageEvent<object>): void {
+    if ('tookEach' in e.data) { this.ticks.push(Number(e.data.tookEach)); return; }
     if ('receipts' in e.data && this.asked.length) { this.answers.push(performance.now() - this.asked.shift()!); }
     hears(e);
   }
@@ -148,10 +154,10 @@ class HallLatePage {
     document.body.dispatchEvent(new KeyboardEvent(what, { code, key: code.slice(-1).toLowerCase(), bubbles: true }));
   }
   // What the tool asks for: everything taken note of since it last asked; and what each part costs the card.
-  says(): { took: Took[]; answers: number[]; lives: number; tick: number; lit: boolean } {
+  says(): Says {
     const { hall } = this;
-    return { took: this.took.splice(0), answers: this.answers.splice(0), lives: this.lives,
-      tick: hall?.rules.you?.tick ?? 0, lit: !!hall?.painters.now.ahead };
+    return { took: this.took.splice(0), answers: this.answers.splice(0), ticks: this.ticks.splice(0),
+      lives: this.lives, tick: hall?.rules.you?.tick ?? 0, lit: !!hall?.painters.now.ahead };
   }
   costs(on?: boolean): ReturnType<NonNullable<ArenaPainter['costs']>> {
     const now = this.hall?.painters.now;

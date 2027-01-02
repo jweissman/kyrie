@@ -2,7 +2,7 @@ import { noise } from '../effect-shader';
 
 // What the many spells of the hall are drawn with besides fire and bits (DR-737): what goes straight, what hangs in
 // the air, and what lies on the floor. Each is of several substances, by a number, so that there are few programs.
-export const kinds = { ray: { fire: 0, cold: 1, lightning: 2, air: 3, acid: 4 },
+export const kinds = { ray: { fire: 0, cold: 1, lightning: 2, air: 3, acid: 4, smear: 5 },
   pool: { grease: 0, frost: 1, cracks: 2, acid: 3 } } as const;
 
 // What goes straight, along a ribbon; at.x goes across it, from -1 to 1. form: where this length of it begins and ends,
@@ -35,9 +35,16 @@ vec4 acids(float s, float x, float own) {
   vec3 c = mix(vec3(0.1, 0.26, 0.02), vec3(0.62, 0.95, 0.16), smoothstep(0.05, 0.6, d));
   return vec4(mix(c, vec3(0.95, 1.1, 0.7), smoothstep(0.65, 1.0, d + 0.3 * x)), smoothstep(0.0, 0.18, d) * 0.9);
 }
+// What one leaves who slides in something wet: a ridge to either side, and what they have wiped thin between.
+vec4 smears(float s, float x, float own) {
+  float n = noise(vec2(s * 2.4, own)), ridge = smoothstep(0.26, 0.08, abs(abs(x) - 0.66 + 0.16 * n));
+  float wiped = smoothstep(0.1, 0.9, noise(vec2(s * 1.1, x * 4.0 + own))) * (1.0 - x * x);
+  return vec4(0.6, 0.58, 0.5, 0.2 * ridge + 0.16 * wiped);
+}
 void main() {
   float s = mix(form.x, form.y, at.y), x = at.x, k = turned.x, own = turned.z;
-  vec4 c = k < 0.5 ? fires(s, x, own) : k < 1.5 ? colds(s, x, own) : k < 2.5 ? bolts(s, x, own) : k < 3.5 ? airs(s, x, own) : acids(s, x, own);
+  vec4 c = k < 0.5 ? fires(s, x, own) : k < 1.5 ? colds(s, x, own) : k < 2.5 ? bolts(s, x, own) : k < 3.5 ? airs(s, x, own) : k < 4.5 ? acids(s, x, own)
+    : smears(s, x, own);
   c.a *= min(1.0, form.z) * smoothstep(0.0, 0.16, s) * smoothstep(0.0, 0.16, turned.y - s);
   gl_FragColor = vec4(c.rgb * c.a, c.a);
 }`;
@@ -54,7 +61,8 @@ void main() {
 }`;
 
 // What lies on the floor. at: from its middle, in squares. form: how far out it goes; how much of that it has come;
-// its substance; and how strongly it is seen. self: two numbers of its own; and how long it has lain there.
+// its substance; and how strongly it is seen. turned: of grease, where the light is that shines on it, from its middle,
+// and how strong that is. self: two numbers of its own; and how long it has lain there.
 export const pool = `${noise}
 // Rime: each cell of it a star of six feathers, with barbs along every one.
 float rime(vec2 p) {
@@ -75,15 +83,30 @@ vec4 cracks(vec2 at, float r) {
   float dust = smoothstep(0.55, 0.0, r) * 0.3;
   return vec4(mix(vec3(0.5, 0.56, 0.66), vec3(0.01, 0.01, 0.02), max(cut, dust)), max(max(cut * 0.92, lip * 0.4), dust));
 }
+// A thin slick: the stones are seen through it, a little darker, as they are when they are wet; what shines on it is a
+// light that stands at a place from its middle (turned), and so the sheen goes about with that; its rim is a thin line,
+// brightest toward the light and away from it; and past that lie drops of it, fewer and smaller the further out.
+float swell(vec2 p) { return noise(p * 0.8 + vec2(self.z * 0.05, 0.0)) + 0.35 * noise(p * 2.1 - vec2(0.0, self.z * 0.07)); }
+vec3 wet(vec2 at, vec2 way, float near) {
+  vec2 e = vec2(0.07, 0.0); float h = swell(at), on = dot(vec2(swell(at + e.xy) - h, swell(at + e.yx) - h) / e.x, way);
+  float broad = smoothstep(-0.5, 1.5, on), sharp = smoothstep(1.0, 1.7, on);
+  return (vec3(0.2, 0.19, 0.16) * broad * broad + vec3(0.5, 0.5, 0.48) * sharp * sharp) * near;
+}
+vec4 slick(vec2 at, float edge, vec2 own) {
+  vec2 to = turned.xy - at, way = to / max(0.01, length(to)), out_ = normalize(at + 0.001);
+  float near = 0.3 + turned.z * exp(-dot(to, to) * 0.045), body = smoothstep(1.0, 0.985, edge), rim, drop;
+  rim = smoothstep(0.962, 0.982, edge) * body; vec2 g = at * 2.7 + own, i = floor(g), r = pick(i), off = fract(g) - 0.3 - 0.4 * pick(i + 9.0);
+  float wide = 0.26 * r.x * r.x * smoothstep(1.55, 1.0, edge) * step(1.02, edge), d = length(off * vec2(1.0, 1.1));
+  drop = smoothstep(wide, wide - 0.03, d) * step(0.05, wide); rim = max(rim, drop * smoothstep(wide - 0.07, wide - 0.03, d));
+  vec2 n = drop > 0.0 ? off / max(0.01, d) : out_; float side = dot(n, way), lit = (0.1 + 0.6 * smoothstep(0.1, 1.0, side) + 0.25 * smoothstep(0.3, 1.0, -side)) * smoothstep(-0.7, 0.5, noise(at * 1.9 + own));
+  float a = max(body, drop); vec3 shine = wet(at + own, way, near) * body + vec3(0.72, 0.68, 0.52) * rim * lit * near;
+  return vec4(vec3(0.07, 0.06, 0.03) + shine / 0.24, a * 0.24);
+}
 void main() {
   float R = form.x * max(0.02, form.y), k = form.z, r = length(at) / R; vec2 own = self.xy, q = at + own; vec4 c;
   float edge = r + 0.16 * noise(at * 1.1 + own) + 0.07 * noise(at * 3.1 + own);
   if (k < 0.5) {
-    edge += 0.1 * noise(at * 0.7 - own); vec2 e = vec2(0.12, 0.0), m = q * 1.3 + vec2(self.z * 0.06, 0.0);
-    float body = smoothstep(1.0, 0.96, edge), lip = smoothstep(0.84, 0.95, edge), h = noise(m);
-    vec2 slope = vec2(noise(m + e.xy) - h, noise(m + e.yx) - h) + 0.14 * lip * normalize(at + 0.001);
-    float shine = smoothstep(0.1, 0.22, dot(slope, vec2(-0.45, -0.85))), back = smoothstep(0.05, 0.3, dot(slope, vec2(0.5, 0.8)));
-    c = vec4(mix(vec3(0.035, 0.028, 0.016), vec3(0.15, 0.11, 0.035), 0.5 + 0.5 * h) + vec3(0.8, 0.72, 0.52) * shine * 0.75 + vec3(0.2, 0.15, 0.06) * back, body * 0.86);
+    c = slick(at, edge + 0.08 * noise(at * 0.7 - own), own);
   } else if (k < 1.5) {
     q += 0.2 * vec2(noise(q * 1.3), noise(q * 1.3 + 31.0)); float thick = noise(q * 0.9 + 3.0), feathers = max(rime(q * 1.05) * smoothstep(-0.9, 0.5, thick), 0.7 * rime(q * 2.3 + 5.0)), much = smoothstep(1.05, 0.5, edge + 0.18 * noise(q * 2.3));
     c = vec4(mix(vec3(0.44, 0.58, 0.76), vec3(0.86, 0.94, 1.02), feathers), much * (0.2 + 0.1 * noise(q * 1.7) + 0.5 * feathers));

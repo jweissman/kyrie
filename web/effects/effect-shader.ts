@@ -6,10 +6,16 @@ import { laid } from './summed-light';
 // place: where on the sheet, and where in the shape. turn: which way it goes, how flat it is, how strong. own: two
 // numbers of its own, and how far up its grain has gone. stands: its middle and its size, in squares of the floor; and
 // how far from the eye it is, by which what stands before it hides it.
-export const corners = `attribute vec4 place, shape, turn, own, stands;
+// What is told of a box is told once (Quads): of its first corner; how much more its place and its first two numbers
+// that stand are at the next corner across and the next down, and how far its last corner is bent out. corner: which of
+// the four it is, which the card knows itself. Corners that are told one by one have none of these.
+export const corners = `attribute vec4 place, shape, turn, own, stands, across, down, more;
+attribute vec2 corner, bends;
 varying vec2 at; varying vec4 form, turned, self, stood;
-void main() { at = place.zw; form = shape; turned = turn; self = own; stood = stands;
-  gl_Position = vec4(place.xy, stands.w, 1.0); }`;
+void main() { float a = corner.x, b = corner.y; vec4 on = place + across * a + down * b;
+  at = on.zw; form = shape; turned = turn; self = own;
+  stood = vec4(stands.xy + more.xy * a + more.zw * b, stands.zw);
+  gl_Position = vec4(on.xy + bends * (a * b), stands.w, 1.0); }`;
 
 // Noise on a grid of 64, so that a time may be wound back by it and nothing is seen; and three sizes of it together. It
 // is read from a picture of it (grain.ts), which every program that has it is given by the card.

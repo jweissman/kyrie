@@ -37,7 +37,9 @@ export class HallFalls {
     return still || !flies ? 0 : HallFalls.arc(flies) * 4 * s * (1 - s) + (flies.high ?? 0) * (1 - s);
   }
   // How high its way rises; whoever is hurled from over somebody's head goes flat, and into the rest.
-  private static arc({ far, high }: Flies): number { return HallFlown.high(far) * (high ? 0.3 : 1); }
+  private static arc({ far, high, low }: Flies): number {
+    return low ? 0.03 : HallFlown.high(far) * (high ? 0.3 : 1);
+  }
   // The same of one in somebody's hands: dragged, and then swung up over their head.
   private static lifted({ since, lasts }: NonNullable<Rat['lifted']>): number {
     const s = Math.min(1, since / lasts), u = Math.max(0, Math.min(1, (s - 0.2) / 0.55));
@@ -80,12 +82,19 @@ export class HallFalls {
     const at = HallRats.seen(rat), { struck, dead, kind } = rat;
     // Whoever is thrown is where the rules have them.
     if (!struck || still || rat.flies || rat.lifted) { return at; }
+    // And whoever has lain for so long goes no further.
+    const lain = dead !== undefined && struck.since > HallFalls.comes;
+    if (lain && rat.rests?.from === at) { return rat.rests.at; }
     const { way, since } = struck, [far, further] = HallFalls.back[kind];
     const strong = HallTaken.strong(rat), lives = dead === undefined;
     const [dx, dy] = HallTaken.thrown(since, strong, way, { far: (lives ? far : further) * (0.5 + 1.5 * strong),
       lives });
-    return [at[0] + dx, at[1] + dy];
+    const to: Point = [at[0] + dx, at[1] + dy];
+    if (lain) { rat.rests = { from: at, at: to }; }
+    return to;
   }
+  // After how many milliseconds whoever was killed by a blow has come as far as they ever will.
+  private static readonly comes = 2000;
   // How pale it is for the blow, from 0 to 1: up over three frames, and then away.
   static pale(rat: Rat, still: boolean): number {
     const { struck } = rat, s = struck ? struck.since / HallFalls.lasts.pale : 1;

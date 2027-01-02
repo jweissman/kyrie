@@ -15,7 +15,9 @@ interface Fight { ground: Ground; foes(): readonly Body[]; say(what: Happening):
   strikes(on: Body, by: string, how: { way: Place; rest: number }): void }
 // How far one is thrown; how much of it is the blow's own; and whether it was by somebody thrown. far: how far one goes
 // at the most, if further than a blow throws anybody; many: how many they strike on their way, who were thrown by hand.
-export interface Thrust { squares: number; back?: number; spent?: boolean; far?: number; many?: number }
+// low: along the floor, as one goes who slips.
+export interface Thrust { squares: number; back?: number; spent?: boolean; far?: number; many?: number;
+  low?: true }
 // One on its way: how far it goes in a tick; for how many more it is off the floor; whether it is dead; whom it has
 // met; how many more it strikes: none, once it has struck one, or if it was itself struck by somebody thrown; what it
 // keeps of its way for each; and, once it lies, at which tick it is up again.
@@ -64,7 +66,7 @@ export class HallThrown {
     this.throws(on, way, { squares: spent ? back : harm / most * goes.all + back, back, spent });
   }
   // back: how much of it is the blow's own, and puts back one who is not struck hard enough to fly.
-  throws(on: Body, way: Place, { squares, back = squares, spent = false, far: most, many = 1 }: Thrust): void {
+  throws(on: Body, way: Place, { squares, back = squares, spent = false, far: most, many = 1, low }: Thrust): void {
     const { least, heavy, air, goes, gives } = HallThrown, dead = !HallRules.up(on.fighter);
     const own = Math.min(most ?? goes.far, squares) * (on.round < heavy.round ? 1 : heavy.part);
     if (!dead && own < least.lives) { if (back) { HallCrowd.flings(on, way, back); } return; }
@@ -77,7 +79,8 @@ export class HallThrown {
     delete on.flung;
     this.all.push({ body: on, by: [way[0] * pace, way[1] * pace], air: ticks, dead,
       strikes: spent ? 0 : many, keeps: most ? gives.thrown : gives.keeps, met: new Set([on.fighter.id]) });
-    this.fight.say({ kind: 'flies', who: on.fighter.id, at: on.at, way, far, lasts });
+    this.fight.say({ kind: 'flies', who: on.fighter.id, at: on.at, way, far, lasts,
+      ...low && { low } });
   }
   on(tick: number): void {
     for (const flight of [...this.all]) {

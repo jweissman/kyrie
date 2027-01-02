@@ -28,20 +28,23 @@ export class StairUp {
   // Between walls that stand already it is its steps alone.
   walled(): void { this.treads(0); this.body.finish(); }
   paint(): void {
-    const { shape: { at: [x, y, w, h], long, rise }, broad, lies, body } = this, { wall, over, post } = StairUp;
+    const { shape: { at: [x, y, w, h], long }, broad, lies, body } = this, { wall, post } = StairUp;
     lies.box([x - 0.12, y - 0.12, w + 0.3, h + 0.3], { colour: [8, 8, 10], dark: 0.42 }, 0.12);
     this.treads(wall);
     for (const [from, to] of [[0, wall], [broad - wall, broad]] as const) {
-      const top = (a: number): number => over + a / long * rise;
       // Its two sides, the end of it, and the long stones that cover it, which stand out a little.
-      for (const b of [from, to]) { this.laid(a => [a, b], [0, long], top); }
-      this.laid(b => [long, b], [from, to], () => rise + over);
-      this.covered([from - 0.03, to + 0.03], top);
+      for (const b of [from, to]) { this.laid(a => [a, b], [0, long]); }
+      this.laid(b => [long, b], [from, to]);
+      this.covered([from - 0.03, to + 0.03]);
       const middle = (from + to) / 2, half = post.wide / 2;
       this.post([-0.02, middle - half, post.wide, post.wide], post.over);
     }
-    this.laid(b => [long, b], [wall, broad - wall], () => rise);
+    this.laid(b => [long, b], [wall, broad - wall], 0);
     body.finish();
+  }
+  // How high the top of its walls is, so far along.
+  private top(far: number, over: number = StairUp.over): number {
+    return over + far / this.shape.long * this.shape.rise;
   }
   private toned(by: number): Colour { return [this.floor[0] * by, this.floor[1] * by, this.floor[2] * by]; }
   private at([a, b, high]: Place): Vertex {
@@ -56,7 +59,8 @@ export class StairUp {
   private treads(wall: number): void {
     const { shape: { steps, long, rise }, broad, dice } = this, each = long / steps, up = rise / steps;
     for (let i = 0; i < steps; i++) {
-      const [a, high] = [i * each, (i + 1) * up], light = dice.between(1.04, 1.16), cut = broad * dice.between(0.35, 0.65);
+      const a = i * each, high = (i + 1) * up, light = dice.between(1.04, 1.16);
+      const cut = broad * dice.between(0.35, 0.65);
       for (const [from, to] of [[wall, cut - 0.012], [cut + 0.012, broad - wall]] as const) {
         const tone = light * dice.between(0.95, 1.05);
         // What is stepped over is worn pale; and it is dark where the next one stands on it.
@@ -70,42 +74,45 @@ export class StairUp {
   }
   // A wall of it in courses, along a line of its foot, so high at each place of that: the joints first, and then every
   // stone as much as there is of it under the top.
-  private laid(foot: (far: number) => Point, [from, to]: Point, top: (far: number) => number): void {
-    const { course } = StairUp, { dice } = this, high = Math.max(top(from), top(to)), joint = 0.014;
-    const place = (far: number, up: number): Place => [...foot(far), up];
-    this.face(this.toned(0.84), [place(from, 0), place(to, 0), place(to, top(to)), place(from, top(from))]);
+  private laid(foot: (far: number) => Point, [from, to]: Point, over?: number): void {
+    const { course } = StairUp, { dice } = this, joint = 0.014, [a, b] = [foot(from), foot(to)];
+    const [u, v] = [this.top(a[0], over), this.top(b[0], over)], high = Math.max(u, v);
+    this.face(this.toned(0.84), [[...a, 0], [...b, 0], [...b, v], [...a, u]]);
     this.body.before = 0.05;
     for (let row = 0; row * course < high; row++) {
       for (let cell = -1; from + cell * 0.66 < to; cell++) {
         const [l, r] = [Math.max(from, from + (cell + row % 2 / 2) * 0.66 + joint),
           Math.min(to, from + (cell + 1 + row % 2 / 2) * 0.66 - joint)], tone = this.toned(dice.between(1.3, 1.56));
-        if (r - l > 0.01) { this.stone([l, r], [row * course + joint, (row + 1) * course - joint], { place, top, tone }); }
+        if (r - l <= 0.01) { continue; }
+        this.stone([l, r], [row * course + joint, (row + 1) * course - joint], { foot, over, tone });
       }
     }
     this.body.before = 0;
   }
-  private stone([l, r]: Point, [low, high]: Point, { place, top, tone }: { place: (far: number, up: number) => Place;
-    top: (far: number) => number; tone: Colour }): void {
+  private stone([l, r]: Point, [low, high]: Point, { foot, over, tone }: { foot: (far: number) => Point;
+    over: number | undefined; tone: Colour }): void {
     // In slices, each no higher than the top of the wall is there.
-    const n = Math.abs(top(l) - top(r)) < 0.01 ? 1 : 6, each = (r - l) / n;
+    const n = Math.abs(foot(l)[0] - foot(r)[0]) < 0.01 ? 1 : 6, each = (r - l) / n;
     for (let i = 0; i < n; i++) {
-      const [a, b] = [l + i * each, l + (i + 1) * each], [u, v] = [Math.min(high, top(a)), Math.min(high, top(b))];
+      const a = foot(l + i * each), b = foot(l + (i + 1) * each);
+      const [u, v] = [Math.min(high, this.top(a[0], over)), Math.min(high, this.top(b[0], over))];
       if (Math.max(u, v) <= low) { continue; }
-      this.face(tone, [place(a, low), place(b, low), place(b, Math.max(low, v)), place(a, Math.max(low, u))]);
+      this.face(tone, [[...a, low], [...b, low], [...b, Math.max(low, v)], [...a, Math.max(low, u)]]);
     }
   }
-  private covered([from, to]: Point, top: (far: number) => number): void {
+  private covered([from, to]: Point): void {
     const { shape: { long }, dice } = this, n = Math.max(1, Math.round(long / 1.1)), thick = 0.07;
     for (let i = 0; i < n; i++) {
       const [a, b] = [long * i / n + 0.008, long * (i + 1) / n - 0.008], tone = dice.between(1.24, 1.36);
-      const [u, v] = [top(a) + thick, top(b) + thick];
+      const [u, v] = [this.top(a) + thick, this.top(b) + thick];
       this.face(this.toned(tone), [[a, from, u], [b, from, v], [b, to, v], [a, to, u]]);
       for (const side of [from, to]) {
         this.face(this.toned(tone), [[a, side, u - thick], [b, side, v - thick], [b, side, v], [a, side, u]]);
       }
     }
-    this.face(this.toned(1.3), [[long, from, top(long)], [long, to, top(long)], [long, to, top(long) + thick],
-      [long, from, top(long) + thick]]);
+    const end = this.top(long);
+    this.face(this.toned(1.3), [[long, from, end], [long, to, end], [long, to, end + thick],
+      [long, from, end + thick]]);
   }
   // A post, and the stone on its head.
   private post([a, b, long, wide]: readonly [number, number, number, number], high: number): void {

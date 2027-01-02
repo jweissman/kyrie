@@ -25,6 +25,22 @@ fountain is heard or a tower is seen.
 **At the heart of the maze is the sluice.** It is what keeps the water of the Concourse back. Whoever has asked why the city's fountain is dry can find the answer with their hand
 on a wheel.
 
+## The walk, as one piece
+
+Added the same evening, after the owner asked for the grove to be joined to a labyrinth, a statuary and [the menagerie](2027-01-01-the-kings-menagerie.md), and for the whole to be striking (DR-751).
+
+| | Place | How one comes to it | What is seen there at once | What draws one on |
+|---|---|---|---|---|
+| 1 | The falls and the grove | down through the rock, in the sound of water | light in the leaves, mist, one bright pool in the dark green | white stone between two trunks |
+| 2 | The statues | a yew alley, so narrow that one brushes it | nine kings in a ring, all facing in, and one empty plinth; their shadows meet in the middle at noon | the arm of the last, which points uphill |
+| 3 | The Rose Terrace | a long stair, one's back to it all | **the great view:** the labyrinth's figure laid out below, the fountain past it, the aviary's crown over everything | the small stone house in the middle of the figure |
+| 4 | The labyrinth | in at a door of hedge; the sky is a strip | nothing, and the sound of the sluice, which is louder the nearer one is | the sound |
+| 5 | Its heart | round one last corner | the stone house, the wheel, still water with the sky in it | a second door, with birds heard behind it |
+| 6 | The menagerie | over the stream by stones | wood and shore on either hand, the aviary before one | its stair, which goes round and up |
+| 7 | The top of the aviary | up, among birds | the whole walk from above, and the city past it | home, by the fountain's court |
+
+Dark and narrow comes before each place that is wide and bright. The labyrinth is seen whole before it is entered, so that whoever looked well has an advantage in it.
+
 ## One wind
 
 There is one wind for the whole garden, which comes in gusts from the river. The leaves answer it, then the grass, the spray, the mist, petals, a banner, and the hem of a

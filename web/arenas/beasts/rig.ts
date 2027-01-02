@@ -60,10 +60,12 @@ export class Rig {
   }
   // Moved as the second is, and then with the first.
   static then(a: Moved, b: Moved): Moved {
-    return Array.from({ length: 12 }, (_, n) => {
-      const row = Math.floor(n / 4) * 4, k = n % 4;
-      return a[row]! * b[k]! + a[row + 1]! * b[k + 4]! + a[row + 2]! * b[k + 8]! + (k === 3 ? a[row + 3]! : 0);
-    });
+    const out: number[] = [];
+    for (let row = 0; row < 12; row += 4) {
+      const x = a[row]!, y = a[row + 1]!, z = a[row + 2]!;
+      for (let k = 0; k < 4; k++) { out.push(x * b[k]! + y * b[k + 4]! + z * b[k + 8]! + (k === 3 ? a[row + 3]! : 0)); }
+    }
+    return out;
   }
   // How far it has come from one moment to another, from 0 to 1, slowly at both ends.
   static eased(at: number, from: number, to: number): number {
@@ -71,7 +73,9 @@ export class Rig {
     return u * u * (3 - 2 * u);
   }
   static put(m: Moved, p: V): V {
-    return [0, 4, 8].map(i => m[i]! * p[0] + m[i + 1]! * p[1] + m[i + 2]! * p[2] + m[i + 3]!) as unknown as V;
+    const [x, y, z] = p;
+    return [m[0]! * x + m[1]! * y + m[2]! * z + m[3]!, m[4]! * x + m[5]! * y + m[6]! * z + m[7]!,
+      m[8]! * x + m[9]! * y + m[10]! * z + m[11]!];
   }
   // Where a place was before it was so moved.
   static back(m: Moved, p: V): V {

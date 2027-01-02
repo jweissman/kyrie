@@ -286,3 +286,14 @@ describe('the painting of a great building', () => {
     expect(Scene.seen(Scene.room('region__s1_shrine', 'the church of Orlay'))).toBe('scene-woodland-shrine');
   });
 });
+
+describe('a place under a roof', () => {
+  // In fog a draper's, which its own page calls a long dim shop, had been a street of the town, as it was said to be
+  // out of doors (OR-14401).
+  it('is of the room in any weather', () => {
+    const shop = Scene.room('pentrice__draper', 'Mistress Pardew\'s draper\'s', { indoors: true });
+    for (const weather of ['fog', 'rain', 'snow', 'clear']) {
+      expect(Scenery.seen({ ...Scene.of(shop), weather })).toBe('scene-clothier');
+    }
+  });
+});

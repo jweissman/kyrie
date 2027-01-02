@@ -724,6 +724,7 @@
     "test/small/guarded-said.test.ts": 614,
     "test/small/guidance-calling.test.ts": 19,
     "test/small/haggle.test.ts": 230,
+    "test/small/hall-budget.test.ts": 12,
     "test/small/hall-feel.test.ts": 40,
     "test/small/hall-first-seen.test.ts": 42,
     "test/small/hall-making.test.ts": 13,
@@ -1145,6 +1146,7 @@
     "test/small/placed-lists.test.ts": 26,
     "test/small/places-apart.test.ts": 26,
     "test/small/places-given.test.ts": 200,
+    "test/small/places-roofed.test.ts": 150,
     "test/small/places-to-look.test.ts": 6,
     "test/small/plain-faces.test.ts": 30,
     "test/small/plan-layout.test.ts": 86,
@@ -1667,6 +1669,8 @@
     "test/small/shield.test.ts": 29,
     "test/small/globe.test.ts": 30,
     "test/small/hung.test.ts": 25,
-    "test/small/masteries.test.ts": 1
+    "test/small/masteries.test.ts": 1,
+    "test/small/hall-page-light.test.ts": 40,
+    "test/small/zx-floor.test.ts": 20
   }
 }

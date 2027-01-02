@@ -10,9 +10,10 @@ interface Raised { at: Place; until: number; wide: number }
 // comes down where whoever plays would be by then if they went on as they did, on them if they are there.
 export class HallBlows implements Mind {
   // How far one reaches, past the width of both, and how wide the blow falls, in squares; how long it is up, and how
-  // long whoever struck rests after it, in seconds.
+  // long whoever struck rests after it, in seconds. An ogre's takes a third of what
+  // somebody has, and is the longest up.
   static readonly of: Partial<Record<FoeKind, { reach: number; wide: number; up: number; rests: number }>> = {
-    ogre: { reach: 1.5, wide: 1.25, up: 0.6, rests: 1 },
+    ogre: { reach: 1.5, wide: 1.25, up: 0.9, rests: 1 },
     goblin: { reach: 0.6, wide: 0.55, up: 0.4, rests: 0.8 },
     zombie: { reach: 0.5, wide: 0.6, up: 0.5, rests: 0.6 },
     gnoll: { reach: 1, wide: 0.8, up: 0.45, rests: 0.7 },

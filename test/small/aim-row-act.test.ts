@@ -72,6 +72,29 @@ describe('the row that takes an aim up', () => {
     expect(await take('Fifty coin by market day.'))
       .toMatchObject({ label: 'Resolve to see about the fallen stones', note: 'Fifty coin by market day' });
   });
+  // Word of a boat brought to the one who waited for it, the row had been the first of every page of a life after it,
+  // from the quay to the gallery, about a bear nobody there had named (OR-14399).
+  it('leads where whoever it is about is, and is under More where nobody and nothing of it is', async () => {
+    const owed = (at: string) => `
+      Place yard "the yard" is room outdoors.
+      Place lane "the lane" is room outdoors.
+      Place loft "the loft" is room outdoors.
+      Passage gate "the gate" is path between yard and lane.
+      Company party "You" of 1 at yard.
+      Person ann "Ann" at yard { Role "a smith". Ancestry human. Peaceable. Pronouns she. }
+      Topic news with ann "Ask Ann what there is to mend" when true once { Says "'Nothing,' says Ann.". }
+      Person wat "Wat" at ${at} { Role "a carter". Ancestry human. Peaceable. Pronouns he. }
+      Objective gone when true toward wat "Fifty coin by market day, owed to {wat}.".
+      Goal false.`;
+    const rows = async (at: string) => {
+      const { glance } = await Tiny.start(owed(at), { horizon: ['probing', 'inhabitants'] });
+      const named = (all: readonly { label: string }[] = []) => all.map(a => a.label)
+        .filter(l => l.includes('see about Wat'));
+      return [named(glance.offer?.primary), named(glance.offer?.rest)];
+    };
+    expect(await rows('yard')).toEqual([['Resolve to see about Wat'], []]);
+    expect(await rows('loft')).toEqual([[], ['Resolve to see about Wat']]);
+  });
   it('reads an act only from a verb that bids, never from a name or a statement', () => {
     expect(AimSaid.act('Look along the road between Mistshaw and Millholm for your father.')).toBe('Look for your father');
     expect(AimSaid.act('Linnet Pennard is in labour at the mill.')).toBeUndefined();

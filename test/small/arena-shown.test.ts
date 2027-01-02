@@ -5,7 +5,7 @@ import type { ArenaPainter, Frame, Stood, Thing } from '../../web/arenas/arena-p
 import { ArenaPlain } from '../../web/arenas/arena-plain';
 import type { Arena } from '../../web/arenas/arena-types';
 import { FigureSheet } from '../../web/effects/figure-sheet';
-import type { GlCard } from '../../web/effects/gl-card';
+import { GlCard } from '../../web/effects/gl-card';
 import { HallThings } from '../../web/effects/hall-things';
 import { Both } from '../support/arena-both';
 
@@ -38,7 +38,7 @@ describe('what stands loose in an arena', () => {
     expect(drawn.map(p => (p as { of: string }).of)).toEqual([...keys, ...keys].map(k => `made/${k}`));
     const given = new Set<string>(), sent: number[] = [];
     const card = Both.any({ canvas: { width: 300, height: 200 },
-      draw: (all: Float32Array) => { sent.push(all.length / 120); } });
+      boxes: (all: Float32Array) => { sent.push(all.length / GlCard.box.wide); } });
     const shown = (key: string): WebGLTexture => { given.add(key); return {}; };
     const hall = new HallThings(card as GlCard, undefined as never, undefined as never, shown);
     hall.things(things, { view: { x: 0, y: 0, scale: 10, wide: 300, tall: 200 }, deep: () => 0 } as never);

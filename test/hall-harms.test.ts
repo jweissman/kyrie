@@ -12,17 +12,19 @@ import type { Said, Told } from '../web/arenas/hall/hall-told';
 // The one record of a blow (OR-14333), which whoever draws one needs nothing besides.
 const floor = HallRoom.room(), ground = HallRoom.ground(floor);
 const about = (tick: number): Place => [30 + 4 * Math.cos(tick / 25), 20 + 4 * Math.sin(tick / 25)];
-const told = (key: string, ticks: number): Receipt[] => {
+// stands: where they stay, for one who is to be bitten.
+const told = (key: string, ticks: number, stands?: Place): Receipt[] => {
   const run = new HallRun(key, ground, floor), out: Receipt[] = [];
   for (let i = 0; i < ticks && !run.over; i++) {
-    for (const r of run.on(about(run.fight.tick), run.offers && { takes: 0 })) { out.push(r); }
+    for (const r of run.on(stands ?? about(run.fight.tick), run.offers && { takes: 0 })) { out.push(r); }
   }
   return out;
 };
 const harms = (all: readonly Receipt[]): (Harms & { tick: number })[] => all.filter(r => r.kind === 'harms');
 
 test('each blow that does harm is told once: on whom, with what, how much of what they had, and whether it killed', () => {
-  const all = ['a', 'b', 'c'].flatMap(key => told(key, 1500)), blows = harms(all);
+  const all = [...['b', 'c'].flatMap(key => told(key, 1500)),
+    ...['a', 'd'].flatMap(key => told(key, 1500, floor.start))], blows = harms(all);
   const said = all.flatMap(r => r.kind === 'rules' && r.event.type === 'damage' && r.event.amount ? [r.event] : []);
   expect(blows.map(b => [b.who, b.by, b.harm])).toEqual(said.map(e => [e.target, e.actor, e.amount]));
   expect(blows.length).toBeGreaterThan(80);
@@ -37,7 +39,7 @@ test('each blow that does harm is told once: on whom, with what, how much of wha
 test('a blow has the way that it went, a length of one, and a wound has none', () => {
   const blows = ['a', 'b', 'c', 'd', 'e'].flatMap(key => harms(told(key, 1500)));
   for (const { way, with: what, bolt } of blows) {
-    if (what === HallNames.wound) { expect(way).toBeUndefined(); continue; }
+    if (what === HallNames.wound || what === 'burning') { expect(way).toBeUndefined(); continue; }
     expect(Math.hypot(...way!)).toBeCloseTo(1);
     expect(bolt !== undefined).toBe(what === 'magic_missile');
   }

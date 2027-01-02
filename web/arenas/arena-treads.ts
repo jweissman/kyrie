@@ -24,10 +24,12 @@ export class ArenaTreads {
   }
   // How dark it is at the foot of one.
   private static readonly dark = 0.62;
+  // So much of the stair is behind the stones about it, as the eye has it.
+  private static readonly rim = 0.11;
   // down: the row of the canvas that a row of the floor is.
   of(at: Point, down: (row: number) => number): OnStair | undefined {
     const on = this.on(at);
     return on && { height: on.height.bind(on), ...on.goes === 'up' ? { dark: 0 }
-      : { dark: ArenaTreads.dark * -on.height(at) / on.rise, edge: down(on.at[1] + on.at[3]) } };
+      : { dark: ArenaTreads.dark * -on.height(at) / on.rise, edge: down(on.at[1] + on.at[3] - ArenaTreads.rim) } };
   }
 }

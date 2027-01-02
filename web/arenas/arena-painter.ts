@@ -12,8 +12,9 @@ import type { Opened } from './arena-well';
 export type Picture = HTMLCanvasElement | ImageBitmap;
 // A tile of the floor, or of what is over it: where it lies, in squares; and how much of it is in yet, from 0 to 1.
 export interface Tile { key: string; picture: Picture; at: Box; part: number }
-// Somebody on a stair that is cut into a floor or stands on one: how far over the floor, or under it, any place of it is,
-// in squares; how dark it is so far down; and the row of the canvas, in its points, from which on the floor hides them.
+// Somebody on a stair that is cut into a floor or stands on one: how far over the floor, or under it, any place of it
+// is, in squares; how dark it is so far down; and the row of the canvas, in its points, from which on the floor hides
+// them.
 export interface OnStair { height(this: void, at: Point): number; dark: number; edge?: number }
 // Somebody on the floor: where, in squares; where that is on the canvas, already on a whole point of it at rest; how
 // many of its points there are to a square; and their own drawing, for any canvas. tall, wide: how high they stand, and

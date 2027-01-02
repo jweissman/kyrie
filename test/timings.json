@@ -3279,8 +3279,8 @@
     "test/beasts.test.ts": 2400,
     "test/city-ward.test.ts": 4200,
     "test/places.test.ts": 2900,
-    "test/hall-news.test.ts": 2000,
-    "test/hall-harms.test.ts": 1500,
+    "test/hall-news.test.ts": 4000,
+    "test/hall-harms.test.ts": 4200,
     "test/hall-fireball.test.ts": 3500,
     "test/figure-borne.test.ts": 600,
     "test/slabs.test.ts": 300,
@@ -3300,7 +3300,7 @@
     "test/hall-jars.test.ts": 900,
     "test/hall-slope.test.ts": 700,
     "test/hall-levels.test.ts": 2500,
-    "test/hall-slope-runs.test.ts": 95000,
+    "test/hall-slope-runs.test.ts": 135000,
     "test/storeys-counted.test.ts": 4000,
     "test/hall-spells-many.test.ts": 900,
     "test/hall-images.test.ts": 2600,
@@ -3312,6 +3312,12 @@
     "test/press-seen.test.ts": 1900,
     "test/solids-level.test.ts": 5600,
     "test/solids-stand.test.ts": 8000,
-    "test/stairs-closed.test.ts": 7000
+    "test/stairs-closed.test.ts": 5200,
+    "test/hall-fires.test.ts": 3500,
+    "test/hall-slope-few.test.ts": 8000,
+    "test/small/places-roofed.test.ts": 1400,
+    "test/small/zx-floor.test.ts": 1224,
+    "test/hall-worth.test.ts": 42860,
+    "test/hall-sphere.test.ts": 1650
   }
 }

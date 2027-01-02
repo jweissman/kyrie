@@ -615,6 +615,17 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **No wall is a safe place behind a narrow door** (OR-14366): who waits there too long with no way to you climbs, and comes down from the gallery in your own room. Seen in
   the air before they land. A wing is still the better place to stand, though no longer for good.
 - **The Salt Quay has four storeys with somebody on each** (OR-14373): a raker's lamp in the cellars, the Wives' tally with one stroke missing, the page Orrin on the Row, and the Lapwing's master.
+- **Whoever one plays is seen in the thickest press** (OR-14400): a thin outline shows them over what stands in front of them.
+- **The hall draws a frame with about half the work** (OR-14393, which stays open): some 73 draws where there were 137. Its words are fetched apart, so that it opens lighter by two megabytes.
+- **Grease is a thin slick on the stones** (OR-14419), and whoever slips in it slides along the floor.
+- **The grove is sharper and fuller** (OR-14382, OR-14383): finer stone and leaf, water that does not flicker, and a cave that keeps back from its stair.
+- A warrior's first hour in the hall goes faster (OR-14283).
+- **The Flaming Sphere is one heavy ball** (OR-14411): it rolls over the small and shoves the large, lights whom it meets, leaves a line that burns, and bursts at its end.
+- **Fire catches** (OR-14410): whoever is burned may burn on, and light whoever is beside them.
+- **No more than two ogres come at once** (OR-14280), and a club is seen going up before it falls.
+- **Each spell of the hall has its worth told in one table** (OR-14412), from seeded runs, with a floor for each.
+- **Stairs have depth** (OR-14415, OR-14417): one sees down into them, and no shade falls from under a floor.
+- **A card at the Salt Quay says Speak** (OR-14402), and a way far off waits under More, where it says whose aim it is.
 
 ## Next to land
 

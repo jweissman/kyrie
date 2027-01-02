@@ -14,15 +14,16 @@ export interface Target { at: Place; round: number; image?: string; goes?: Place
 // from where a spell goes off, which is whoever plays, and any double of theirs. self: of a spell on whoever plays.
 // sees: how far whoever plays sees, across and down. level: of whoever plays. gives: to have a foe's own blow fall on
 // one of them, whoever struck it among them. alight: whether one burns. throws: one is thrown that way, so many
-// squares, whether it is harmed or not. cold: how deep the cold is in one, three being frozen; chills: it is so much
-// deeper; cracks: one that is frozen is broken.
+// squares, whether it is harmed or not; slips: one goes down, and slides so far. cold: how deep the cold is in one,
+// three being frozen; chills: it is so much deeper; cracks: one that is frozen is broken.
 export interface Around { ground: Ground; player: Body; way(): Place; back(): Place; foes(): readonly Body[];
   say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void;
   ignites(on: Body, when: string, of?: SpellId): void;
   fire(at: Place, far: number): void; casters(): readonly Place[];
   self(ability: string, when: string): void; sees(): Place; level(): number;
   gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean;
-  throws(on: Body, way: Place, squares: number): void;
+  throws(on: Body, way: Place, squares: number): void; slips(on: Body, way: Place, squares: number): void;
+  lights(on: Body, when: string): void;
   cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.

@@ -41,6 +41,7 @@ export class HallCrowd {
     return pace * slow * quick * cold * slips / HallClock.ticks;
   }
   private static goes(this: void, { pace, slow = 1, cold = 1 }: Body): boolean { return pace * slow * cold > 0; }
+  static large({ round }: Body): boolean { return round >= this.heavy; }
   // One is thrown so many squares one way, at once and ever more slowly; one that is heavy, less far.
   static flings(foe: Body, [x, y]: Place, back: number): void {
     const { lasts, heavy } = this, by = back * (1 - lasts) * (foe.round < heavy ? 1 : 0.3);

@@ -56,10 +56,19 @@ export class HallRules {
     AbilityUse.perform(act, target, dice, act.spell ? { ...context, free: true } : context);
     if (whom) { this.heals(whom, from, was); }
   }
+  // By the books whoever saves against a Flaming Sphere has stepped aside of it; here it is as tall as they are and
+  // comes on, and so they have half of it (DR-749).
+  private static readonly halves = 'flaming_sphere';
   private act(ability: string): ArenaAbility {
-    const act = this.kit.get(ability);
+    const book = this.kit.get(ability);
+    const act = ability === HallRules.halves ? this.halved ??= HallRules.half(book) : book;
     if (!act) { throw new Error(`There is no ${ability} in the rules`); }
     return act;
+  }
+  private halved?: ArenaAbility;
+  private static half(act?: ArenaAbility): ArenaAbility | undefined {
+    return act && { ...act, effects: act.effects.map(e => e.kind === 'damage' && e.save
+      ? { ...e, save: { ...e.save, success: 'half' } } : e) };
   }
   // The same with so much of its force (Cast.force), and a point of harm at the least.
   weaker(ability: string, force: number): ArenaAbility {

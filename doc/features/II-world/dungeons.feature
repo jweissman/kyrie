@@ -1535,7 +1535,7 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
-  @OR-14337 @P3 @requirement
+  @OR-14337 @P1 @requirement
   Scenario: A place can be looked at from the eyes of whoever stands in it
     Wanted: "what the world would look like from the character's perspective" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md)
     How: a tiny experiment, when the finished bay of the quay stands (DR-724): the same record, solids and lights of the one engine, with the eye
@@ -2286,7 +2286,8 @@ Feature: Dungeons and sites
       (data/campaigns/dun-rierdan.campaign.json) and a herring-wife there, met by the page and the explorer alike
       (test/gosses-company-leads.test.ts); and the quay walked (web/reader/walked-reader.tsx, web/arenas/arena-life.ts,
       test/arena-people.test.ts, test/walked-browser.test.ts): she stands there, her portrait and rows lie over it at a press (a way out, which
-      is walked there, is no row of them), and a door to it is behind the sword (L, "Dun Rierdan"). To come: the Spectrum's dress, more places that are drawn, and the owner's own walk
+      is walked there, is no row of them), and a door to it is behind the sword (L, "Dun Rierdan"); and in the Spectrum's dress the words lie over
+      a still of the floor (web/reader/spectrum/zx-floor.tsx; test/small/zx-floor.test.ts). To come: more places that are drawn, and the owner's own walk
     When: M22-beta, Game
 
   @OR-14353 @P1 @requirement
@@ -2429,6 +2430,115 @@ Feature: Dungeons and sites
     When one comes up to them from any side
     Then each step has a tread and a riser with its own light, the sides of the cut are seen to go down, and one's own shadow bends on it
     And whoever goes down is hidden by its edge, step by step
+    Spec: packages/kyr-cartographer/test/stairs.test.ts
+    In: a stair is a body
+    Test: whoever goes on it is so far under the floor or over it as the step that they stand on
+    Test: of one that goes down the far wall is seen, and the steps go in under the near edge
+    Test: one that goes up stands on the floor, and casts a shadow as high as it is
+    Spec: test/arena-treads.test.ts
+    In: the stairs of a plain floor
+    Test: whoever goes down one is seen lower step by step, and is hidden from its near edge on
+    Status: closed (1 Jan, stairs-with-volume-0101): one shape tells a stair to whoever draws it and whoever goes on it.
+      Down, it is a true cut, which darkens and is warm at its foot where something burns there; up, it is a body in the round
+    When: M22-beta, World
+
+  @OR-14417 @P1 @requirement
+  Scenario: Nothing of the ground is seen through a stair that stands on it
+    Given the stone stairs and the timber stairs of the grove, the quay and the castle
+    When each is seen from every side, at each height that one can stand at
+    Then no strip of grass, floor or water shows between its steps, but where it is built open, and then the dark under it is seen
+    And no edge of the rock or the turf lies over a step
+    Spec: test/stairs-closed.test.ts
+    In: every stair of a place of solids
+    Test: is closed: no ground, rock or water is seen between its steps, and none of it lies over them
+    Status: closed (1 Jan, stairs-with-volume-0101): the timber stair has boards with risers between logs, over dark rock.
+      Each stair of solids is looked at through its steps from four slopes, and a stair left open over the turf fails it
+    When: M22-beta, World
+
+  @OR-14418 @P1 @requirement
+  Scenario: The king's gardens are one walk, through grove, statues, terrace, labyrinth and menagerie, and back by the fountain
+    Given the whole of the gardens, rough, at its true size and height
+    When it is walked from the falls to the top of the aviary and home
+    Then each place is come to from one that is narrower or darker, and shows the next with no sign and no word
+    And the labyrinth's figure is seen whole from the terrace, and the sound of its sluice leads to its heart
+
+  @OR-14420 @P1 @requirement
+  Scenario: Wending Cross is walked: its green, its brook and bridge, its three houses gone into, and the road west
+    Wanted: "starts in a village, you wander the map" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
+    How: the village's own places, drawn as one great place of solids, houses opened as one goes in. Acceptance: a life begins on the green; each of
+      its people is found, and talks at a press; the inn, the chapel and the shop are gone into with no load; the west road is walked out of the
+      village; by day and by dark it is plainly the same village
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14421 @P1 @requirement
+  Scenario: Whoever joins one in the village walks with one, and is played by a press on their portrait
+    Wanted: "you can control them/switch to them by their portraits along the right-hand side" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
+    How: the life's own company, a portrait each down the right side. Acceptance: two can be won in the village by what one does there; a press or a
+      number goes over to one of them within a tenth of a second; what is asked then is asked by them, with their skills and things; the rest
+      follow without standing in the way, or stay where they were told; after a load each is where they were
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14422 @P1 @requirement
+  Scenario: Who one was decides where one begins: the highborn in the city, others in the village, and a road joins the two
+    Wanted: "Aristocrats and princes can still start in the big city so we can always get to it" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
+    How: by the background chosen when a life is made. Acceptance: a noble begins in Dun Rierdan and a ploughman at Wending Cross, in the same world;
+      each can go to the other's beginning by the road
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14423 @P1 @requirement
+  Scenario: The castle is five or six great places, and no small room stands alone behind a load
+    Wanted: "we need more areas as large as the main ones, not these little tiny side rooms" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-753)
+    How: planned anew on one sheet, with every place now drawn put somewhere in it or let go; rough and whole before any is finished. Acceptance: each
+      place has 4,000 squares to walk on or more; the chapel, kitchens and the like are parts of them; the city proper is come to from the
+      castle on foot and has one great ward that is walked
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14424 @P1 @requirement
+  Scenario: Every walked place has a budget that is printed and held
+    Wanted: "overall budgets for spaces and how to bake things about the scene in" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-753)
+    How: one tool walks each place by a fixed path and prints its weight, its draws and triangles, what is alive in sight, the page's and the card's
+      time, and how long until it stands. Acceptance: a floor for each number, held by a ratchet; the largest place now drawn is inside it, and
+      what was baked to get there is told with before and after
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14425 @P1 @requirement
+  Scenario: A place that one has left sleeps, half clear, and wakes at its threshold
+    Wanted: "swap active/realtime areas in and out as you enter/exit them for certain important thresholds" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-753)
+    How: Acceptance: over a threshold the place behind is drawn from a picture at half strength, with nothing in it reckoned; the one ahead is awake
+      before the foot is down, with no frame over 33 ms; whoever was there is found, on coming back, where their day would have put them
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14426 @P1 @requirement
+  Scenario: The hall of the tree is three rooms, of which one is awake
+    Wanted: "breaking apart the hall of the tree" | the owner, 1 January (asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md; DR-755)
+    How: great arches where the squares meet; the next room is drawn from its picture until one is under the arch. Acceptance: with the machine to
+      itself each room is under 8 ms of the page in the middle and 12 at nine in ten, before and after told; no frame over 33 ms at an arch; the
+      crystals, the tree, the wings and the stairs are all still come to
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14427 @P3 @requirement
+  Scenario: Gardens on the east, a cathedral, the archives and a city of kitchens stand on the castle's sheet
+    Wanted: "worth at least sketching some large structures beyond the hall" | the owner, 1 January (asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md; DR-755)
+    How: on the one sheet, at its scale, with their doors, heights and one thing that each has and no other. Acceptance: sketched, and the owner has
+      seen it; each is then a row of its own
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14428 @P1 @requirement
+  Scenario: A thing of a place of solids stands in one's way, is lit when pointed at and can be used, as in any other place
+    Wanted: "I could clip through pots and other objects; and I couldn't highlight objects" | the owner, 1 January (asks/2027-01-01-one-engine-and-the-village-walked.md; DR-756)
+    How: things are laid in the record, and the solids are made from that; ArenaSheets lets none go. Acceptance: over every place of solids, by
+      one spec: no solid higher than a knee stands on ground that can be walked; each thing of the record can be pointed at, and what can be
+      moved or broken in the hall can be there; the grove, the King's Court, the quay and the village pass it
+    Status: open (1 Jan)
+    When: M22-beta, World
 
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet

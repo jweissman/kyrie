@@ -172,6 +172,7 @@ export class ArenaPage {
     this.hands.lets();
     if (on) { this.view.point(); } else { this.hands.takes(); this.changed(); }
   }
+  pictured(asked: (picture: Blob) => void): void { this.view.pictured(asked); }
   private changed(): void {
     this.said = '';
     this.beside();
@@ -359,7 +360,7 @@ export class ArenaPage {
     if (use?.act?.does === 'keeps') { this.asks(); return; }
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];
     this.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
-      { verb: play?.beside(at.name) ? use?.verb : undefined });
+      { verb: play?.beside(at.name) ? use?.verb : undefined, goes: this.does.bind(this, at) });
   }
   // Whether what is tried is to be kept, for as long as that is not answered and nothing else is looked at.
   private asks(): void {
@@ -368,10 +369,10 @@ export class ArenaPage {
       ['Give it back', this.gives.bind(this)]] });
   }
   private said = '';
-  // verb: what E does there. ways: what may be answered, each by its number too. Whoever is hurt has that said under
-  // anything else.
+  // verb: what E does there, or a press of the word itself (goes), for whoever has no keys. ways: what may be
+  // answered, each by its number too. Whoever is hurt has that said under anything else.
   private say(title: string, lines: readonly string[],
-    { verb, quiet = false, ways = [] }: { verb?: string; quiet?: boolean;
+    { verb, goes, quiet = false, ways = [] }: { verb?: string; goes?: () => void; quiet?: boolean;
       ways?: readonly (readonly [string, () => void])[] } = {}): void {
     const { person } = this, hurt = !quiet && person.left < person.figures.hp;
     const said = [title, ...lines, verb, ...ways.map(w => w[0]), hurt && this.life].join('\n');
@@ -380,10 +381,14 @@ export class ArenaPage {
     this.card.toggleAttribute('data-quiet', quiet);
     const head = document.createElement('h1');
     head.textContent = title;
-    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)),
-      ...verb ? [ArenaPage.line(verb, 'arena-use')] : [],
+    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [this.used(verb, goes)] : [],
       ...ways.map(([label, goes]) => this.button(label, goes)),
       ...hurt ? [ArenaPage.line(`${person.name}, ${this.life}`, 'arena-life')] : []);
+  }
+  private used(verb: string, goes?: () => void): HTMLElement {
+    const press = this.button(verb, () => { this.frame.focus(); goes?.(); });
+    press.className = 'arena-use';
+    return press;
   }
   private static line(text: string, kind = ''): HTMLElement {
     return Object.assign(document.createElement('p'), { textContent: text, className: kind });

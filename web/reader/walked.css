@@ -2,7 +2,9 @@
    page's own talk while that lies over it. */
 .walked-floor { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; visibility: hidden; }
 :root:is([data-walked="floor"], [data-walked="talk"]) .walked-floor { visibility: visible; }
-:root[data-walked="floor"] .shell { visibility: hidden; }
+:root[data-walked="floor"] :is(.shell, .zx-app) { visibility: hidden; }
+/* The Spectrum has a still of it, which fills the screen, and nothing that can be seen through. */
+:root[data-render="spectrum"][data-walked="talk"] .walked-floor { visibility: hidden; }
 :root[data-walked="talk"] .shell { background: none; }
 :root[data-walked="talk"] .shell .frame { background: none; border-color: transparent; box-shadow: none; }
 :root[data-walked="talk"] .shell :is(.ambient, .scene-surface) { display: none; }

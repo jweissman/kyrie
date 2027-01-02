@@ -61,7 +61,7 @@ export class HallHex {
       const part = Math.min(1, foe.draws / 1000 / ready);
       shown.push(HallHex.held(`adept/${n}`, { at: foe.at, up: 1.2 }, spells[n % spells.length]!, still ? 1 : part));
     }
-    return shown.reduce((all, one) => F.both(all, one), F.nothing);
+    return F.all(shown);
   }
   private static light(key: string, at: Point, ability: string, bright: number): Shown['lights'][number] {
     return { key: `${key}/light`, at, substance: HallHex.of[ability]?.light ?? 'force', shape: 'none', size: 1, reach: 4.5,

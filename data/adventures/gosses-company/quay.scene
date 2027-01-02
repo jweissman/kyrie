@@ -22,6 +22,8 @@ the Lapwing is home: lapwingHome(party)
 it is light on the quay: hour(clock) >= 6 and hour(clock) < 18
 word went by the rope: sentByRope(party)
 the rope will serve: knows(party, rope_pulls) and hour(clock) >= 6 and hour(clock) < 18
+Ruan is lying down: restsAbed(lapwing_son)
+Ruan is up: not restsAbed(lapwing_son)
 the catch is told: catchTold(party)
 the catch is counted: catchCounted(party)
 you are the Herring King: herringKing(party)
@@ -55,7 +57,7 @@ EVENT herring_wife_out when it is light on the quay and at(herring_wife, salt_ha
 ---
 // The boat comes in on the night's tide.
 EVENT lapwing_in once when Ebba is told and hour(clock) < 6
-(the Lapwing is home) (lapwing_son to lapwing)
+(the Lapwing is home) (lapwing_son to lapwing) (Ruan is lying down)
 ---
 SCENE quay-slab with herring_wife
 > [id quay_work] Ask Ebba about her work
@@ -190,10 +192,10 @@ RUAN. It has to be said up there.
 ---
 // He goes up by himself, once nobody is looking, and has worked beside his mother by day since.
 EVENT son_goes_up when the catch is told and it is light on the quay and at(lapwing_son, lapwing) and not at(party, lapwing)
-(the catch is counted) (lapwing_son to salt_quay)
+(the catch is counted) (Ruan is up) (lapwing_son to salt_quay)
 ---
 EVENT son_goes_down when not it is light on the quay and at(lapwing_son, salt_quay)
-(lapwing_son to lapwing)
+(lapwing_son to lapwing) (Ruan is lying down)
 ---
 // ── Playhouse Row, and the rope ──────────────────────────────────────────────────────────────────────────────
 // By day a page of the Rotunda minds the basket; once the King has called, she is wanted in the wings (act1), and Dame

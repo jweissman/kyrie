@@ -15,3 +15,7 @@ test('no program of a spell names a thing by a word that its language keeps', ()
     for (const all of named) { expect([name, all.match(kept)?.[1]]).toEqual([name, undefined]); }
   }
 });
+test('every kind of piece has its place among those that fly over everybody, or it would not be drawn there', () => {
+  const kinds: readonly string[] = PiecePainter.kinds;
+  expect([...kinds].sort()).toEqual(Object.keys(PiecePainter.sources).sort());
+});

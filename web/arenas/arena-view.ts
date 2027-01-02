@@ -306,6 +306,15 @@ export class ArenaView {
   }
   // The one picture of this frame, for whichever layer asks first.
   private roomed(): boolean { const { room } = this; this.room = false; return room; }
+  // The next frame as a picture of its own, for a page that tells something over it (ArenaLife). Taken as it is drawn:
+  // a card keeps nothing of a frame after.
+  private asked?: ((picture: Blob) => void) | undefined;
+  pictured(asked: (picture: Blob) => void): void { this.asked = asked; this.wake(); }
+  private pictures(): void {
+    const { asked } = this;
+    this.asked = undefined;
+    if (asked) { this.painters.now.canvas.toBlob(made => { if (made) { asked(made); } }, 'image/jpeg', 0.9); }
+  }
   // The next frame asked for, if none is.
   wake(): void { this.frame ||= requestAnimationFrame(this.drawn.bind(this)); }
   private drawn(now: number): void {
@@ -328,6 +337,7 @@ export class ArenaView {
     if (!lens.resting) { this.stirred = now; }
     // By a stair, they may be on another storey since.
     const more = this.painted(now, ms, this.shown ?? shown);
+    this.pictures();
     // Once they stand and the view has come to them, it is the hand's again.
     if (lens.follow && !acting && !moved) { lens.follow = undefined; }
     this.last = more || moved || lives || lens.moving || lens.follow ? now : 0;
@@ -377,7 +387,8 @@ export class ArenaView {
         ...birds.filter(b => b.up <= high)]
         .sort((a, b) => a.at[1] - b.at[1]), aloft: birds.filter(b => b.up > high),
       marks: play.flames.marks({ ...play.bearing, at: on }),
-      rings: [...play.treads.clear(at, wide) ? [{ at: on, row, wide, through: 0.6 }] : [], ...goal ? [{ at: goal, wide: 0.3 }] : []],
+      rings: [...play.treads.clear(at, wide) ? [{ at: on, row, wide, through: 0.6 }] : [],
+        ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at: on, facing, part: swing } } } };
   }
 }
