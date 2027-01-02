@@ -72,17 +72,19 @@ export class HallCrowd {
     }
     this.apart(all, { at, round });
     for (const [i, foe] of going.entries()) {
-      foe.at = this.stands(foe);
-      if (!foe.flung && this.pressed(from[i]!, foe.at)) { foe.at = from[i]!; }
+      // Pressed so far into a wall that it would come out of it on the other side, it stays where it was.
+      const stood = this.stands(foe);
+      foe.at = this.ground.stopped?.(stood) || !HallSpace.treads(this.ground, from[i]!, stood) ? from[i]! : stood;
       if (foe.to === 'stays' || foe.flung) { continue; }
       const went = HallSpace.far(from[i]!, foe.at) / this.pace(foe), was = this.free.get(foe) ?? 1;
       this.free.set(foe, Math.max(HallCrowd.least, Math.min(1, was + (went > was * 0.7 ? 0.15 : -0.15))));
     }
   }
-  // Whether the others have pressed one over an edge, which it would never come back from.
+  // Whether the others have pressed one over an edge, which it would never come back from; or so far into a wall that it
+  // comes out of it on the other side.
   private pressed(from: Place, to: Place): boolean {
-    const { deep, high } = this.ground;
-    return deep?.(to) !== undefined || (!!high && Math.abs(high(to) - high(from)) > 1);
+    const { ground, ground: { deep, high } } = this;
+    return !!ground.stopped?.(to) || !HallSpace.treads(ground, from, to) || deep?.(to) !== undefined || (!!high && Math.abs(high(to) - high(from)) > 1);
   }
   // Where one can stand who would be where it is. One that is heavy stoops where it does not fit, and so goes through a
   // door and never stands in it for good, with all the others behind it.
