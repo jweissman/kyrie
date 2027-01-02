@@ -185,6 +185,8 @@ export class HallRun {
       const at = spell === primary ? 'primary' : places[spell];
       this.self.learns(spell as SpellId | ArmId, at && slotNames.indexOf(at));
     }
+    const own = places[HallPack.first];
+    if (own && own !== 'primary') { this.self.pack.puts(HallPack.first, slotNames.indexOf(own)); }
     // Another in the missile's place that is not among their spells is nothing there.
     if (primary && !spells.includes(primary)) { this.self.pack.leaves(HallPack.first); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }

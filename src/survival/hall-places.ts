@@ -24,7 +24,7 @@ export class HallPlaces {
   private static readonly thorns: Cell = { goes: 'thorns', says: 'Whoever strikes you is struck by it.', on: {
     fork: 'It strikes somebody else near you, too.', chain: 'It goes on to those behind them.',
     linger: 'Then it stays about you a while.', widen: 'And it strikes whoever stands beside them.' } };
-  private static readonly ring: Cell = { goes: 'sphere', says: 'A ring of flame goes out from you.', large: 0.6, on: {
+  private static readonly ring: Cell = { goes: 'sphere', says: 'A lesser sphere of flame, out from you.', large: 0.6, on: {
     fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } };
   private static readonly kinds: Readonly<Partial<Record<Kind, Partial<Record<SlotName, Cell>>>>> = {
     ball: {
@@ -52,7 +52,7 @@ export class HallPlaces {
   private static readonly hand: Readonly<Record<string, Partial<Record<SlotName, Partial<Cell>>>>> = {
     burning_hands: { aura: { ...this.thorns, says: 'Flames lick at whoever strikes you.' }, signature: this.ring },
     ray_of_frost: { aura: { ...this.thorns, says: 'Chills whoever strikes you.' },
-      signature: { ...this.ring, says: 'A ring of frost goes out from you.' } },
+      signature: { ...this.ring, says: 'A lesser sphere of frost, out from you.' } },
     scorching_ray: { aura: { ...this.thorns, says: 'Burns whoever strikes you.' },
       signature: { ...this.ring, large: 0.75 } },
     magic_missile: { aura: { ...this.thorns, says: 'A missile for whoever strikes you.' }, signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
