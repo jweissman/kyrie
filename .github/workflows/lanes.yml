@@ -780,7 +780,7 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps chromium
-      - run: bun test --shard=${{ matrix.shard }}/6 $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
+      - run: bun test --shard=${{ matrix.shard }}/6 --timings=test/timings.json $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 6" --none-skipped
