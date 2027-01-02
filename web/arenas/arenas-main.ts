@@ -25,7 +25,7 @@ class ArenasMain {
   private static life?: ArenaLife;
   private static does(this: void, act: Act): void { 
     const { page } = ArenasMain;
-    if (ArenasMain.life?.does(act) || act.does === 'speaks') { return; }
+    if (ArenasMain.life?.does(act) || act.does === 'speaks' || act.does === 'within') { return; }
     if (act.does === 'become') { page?.becomes(act.of); }
     else if (act.does === 'keeps') { page?.keeps(); }
     else if (act.does === 'gives back') { page?.gives(); }

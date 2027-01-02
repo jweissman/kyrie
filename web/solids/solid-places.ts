@@ -99,7 +99,8 @@ export class SolidPlaces {
     return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.66, 0.5, 0.6]), bright: 1.75, water: -9,
       edge: Infinity,
       foot: -50, lo: [-past, -past, -3], hi: [wide + past, tall + past, 14], day: true, each: 1,
-      rooms: WendingThings.rooms(), airy: { leaves: leaves.cards, sheets: new Float32Array() } };
+      rooms: WendingThings.rooms(), round: WendingThings.round,
+      airy: { leaves: leaves.cards, sheets: new Float32Array() } };
   }
   // From morning in the fields to dusk on the heath (DR-757).
   private static forest(): SolidPlace {

@@ -2,6 +2,7 @@ import type { LifeTold } from '../arenas/arena-life';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 import { Explored } from '../../src/frame/explored';
+import { ExploredPlaces } from '../../src/frame/explored-places';
 import { WalkedWays } from './walked-ways';
 
 // What is shown of a life that is walked (WalkedReader): the floor, with the talk over it or not; or the storybook's
@@ -28,10 +29,10 @@ export class Walked {
     const came = frame && Explored.came(frame);
     return !came || came.page ? 'page' : came.talk ? 'talk' : 'floor';
   }
-  // Every row of the page's that the floor offers: to speak with somebody, and each way out.
+  // Every row of the page's that the floor offers: to speak with somebody, what is done with a thing, and each way out.
   static rows(frame: Frame): Choice[] {
-    const { people, ways } = Explored.here(frame);
-    return [...people.flatMap(p => p.talk ? [p.talk] : []), ...ways.map(w => w.row)];
+    const { people, things, ways } = Explored.here(frame);
+    return [...people.flatMap(p => p.talk ? [p.talk] : []), ...things.flatMap(t => t.rows), ...ways.map(w => w.row)];
   }
   // A way is walked here, and is no row of a talk: where the talk has one, its end is in that one's place.
   static over(frame: Frame): Frame {
@@ -45,10 +46,14 @@ export class Walked {
     return { ...frame, question: { ...question, talk } };
   }
   static told(frame: Frame): LifeTold | undefined {
-    const { here: { arena, ashore, people, ways }, talk } = Explored.came(frame);
+    const { here: { arena, ashore, people, place, things, ways }, talk, told } = Explored.came(frame);
     if (arena === undefined) { return undefined; }
-    return { arena, ...ashore && { ashore }, held: !!talk,
-      ways: ways.map(({ way, row }) => ({ way, row: row.id, label: row.label })),
+    return { arena, place: ExploredPlaces.local(place.id), ...ashore && { ashore }, held: !!talk, came: told,
+      abroad: frame.abroad ?? {},
+      things: things.map(({ id, name, says, rows }) =>
+        ({ id, name, says, rows: rows.map(r => ({ row: r.id, label: r.label })) })),
+      ways: ways.map(({ way, to, row }) => ({ way, row: row.id, label: row.label,
+        ...to !== undefined && ExploredPlaces.of(to)?.arena === arena && { to: ExploredPlaces.local(to) } })),
       people: people.flatMap(({ id, name, note, stand, looks, talk: row }) => stand && looks
         ? [{ id, name, stand, looks, ...note && { note }, ...row && { row: row.id } }] : []) };
   }

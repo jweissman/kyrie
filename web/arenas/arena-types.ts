@@ -81,6 +81,9 @@ export interface Kept { units: number[]; tile: number; over: number; tiles?: rea
 export interface Stand { id: string; at: Point; facing: number }
 export interface Somebody { id: string; name: string; note?: string; stand: string; looks: readonly [string, number];
   row?: string }
+// A thing of a life that is walked: what it is called and said to be there, and the rows that it answers to.
+export interface Something { id: string; name: string; says: readonly string[];
+  rows: readonly { row: string; label: string }[] }
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
 // kept at, the fewest first, each half the next; how many points of it a tile is, each way, and how many more it has
 // on every side, by which it lies over the next; and all that can be pointed at in it, the nearest first.
@@ -104,6 +107,10 @@ export interface Arena {
   rats?: number; wakes?: WayTo;
   // people: whoever is there now besides who plays, told from outside (ArenaLife).
   stands?: readonly Stand[]; people?: readonly Somebody[];
+  // things: what a life has there, by their names in the record; abroad: how what stands out of doors stands.
+  things?: readonly Something[]; abroad?: Readonly<Record<string, string>>;
+  // parts: the places of a life that are parts of it; whoever is in none is in the one that it is all of.
+  parts?: readonly { id: string; at: Box }[];
   start: { at: Point }; wide: number; tall: number; fine: number; step: readonly number[];
   bolt?: readonly number[];
 }

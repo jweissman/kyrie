@@ -180,6 +180,18 @@ export class SolidPainter {
     if (told === kept.was && told !== kept.shaded) { kept.shaded = told; kept.scene.shades(kept.by.lamp, kept.loose); }
     kept.was = told;
   }
+  // How far what goes round there has gone, a little under once in ten seconds: it comes to that by degrees, as a wheel
+  // does that the water is let on to, and is found going by whoever comes to it so.
+  private gone = { far: 0, pace: 0, when: -1 };
+  private rounds({ round }: SolidPlace, { arena: { abroad }, seconds }: Frame): readonly number[] {
+    if (!round) { return SolidPainter.still; }
+    const { gone } = this, to = abroad?.[round.of] === 'going' ? 0.65 : 0, first = gone.when < 0;
+    const since = Math.min(0.1, Math.max(0, seconds - gone.when));
+    gone.pace = first ? to : gone.pace + Math.max(-since * 0.16, Math.min(since * 0.16, to - gone.pace));
+    gone.far = (gone.far + gone.pace * since) % (2 * Math.PI); gone.when = seconds;
+    return [...round.at, gone.far, 0];
+  }
+  private static readonly still: readonly number[] = [0, 0, 0, 0];
   paint(frame: Frame, glows: readonly Effect[] = []): void {
     const { arena: { storeyed, box: [, top, , high] }, storeys, seconds } = frame;
     const { of, at: [left, over] } = storeyed!.solids!, kept = this.kept.get(of)!, { scene } = kept, { place } = scene;
@@ -192,7 +204,8 @@ export class SolidPainter {
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
     const glow = SolidGlows.of(glows, { from: [left, over], about: [who[0], who[1]], up, day: place.day,
       high: this.high(storeyed!) });
-    const told: Told = { glow, moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
+    const told: Told = { round: this.rounds(place, frame), glow, moved: SolidScene.still,
+      chosen: SolidPainter.chosen(frame),
       eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, this.upper(storeyed!)],
       steps: SolidPainter.steps(place),

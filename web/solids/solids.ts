@@ -92,10 +92,10 @@ export class Solids {
   }
   piece(piece: Piece): void {
     const { at, half, round = 0.03, ways = Ways.plain, stuff, shade = 1, cast = true, fine = 0.5, whole,
-      shown } = piece;
+      shown, turns } = piece;
     const own = this.chance.next(), r = round < 0.012 ? 0 : half.reduce((n, h) => Math.min(n, h * 0.9), round);
     const parts = half.map((h, way) => Solids.seen(Solids.parts(h, r, fine), way, shown));
-    const told = [stuffs.indexOf(stuff), own + (whole ? 1 : 0), 0, shade];
+    const told = [stuffs.indexOf(stuff), own + (whole ? 1 : 0) + (turns ? 8 : 0), 0, shade];
     for (const axis of [0, 1, 2]) {
       const [b, c] = [(axis + 1) % 3, (axis + 2) % 3];
       for (const side of [-1, 1]) {

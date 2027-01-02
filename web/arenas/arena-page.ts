@@ -8,6 +8,7 @@ import { ArenaPlain } from './arena-plain';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
 import { ArenaRoute, type Bound } from './arena-route';
+import { ArenaSomething } from './arena-something';
 import { ArenaTiles } from './arena-tiles';
 import type { Run, Runs } from './arena-run';
 import type { Arena, Errand, Held, Standing, WayTo } from './arena-types';
@@ -188,6 +189,8 @@ export class ArenaPage {
   gives(): void { this.person.gives(); this.changed(); }
   // Held still where they stand while something lies over the floor, and then given back (ArenaLife).
   holds(on: boolean): void {
+    // Whoever walks while nothing lies over the floor walks on, whatever the life has told.
+    if (!on && !this.page.hasAttribute('data-held')) { this.changed(); return; }
     this.page.toggleAttribute('data-held', on);
     this.play?.head([0, 0]);
     this.hands.lets();
@@ -310,11 +313,22 @@ export class ArenaPage {
     this.climbs();
     this.nears();
     const { play } = this;
+    this.within();
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
     if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({
       does: 'through', thing: id, to: to! });
     }
     if (this.byKeys || OwnEyes.asked) { this.beside(); } else { this.hands.again(); }
+  }
+  // The part of the arena that they are in, told whenever it is another: of a town, its floor alone has any.
+  private part?: string | undefined;
+  private within(): void {
+    const { play } = this;
+    if (!play?.arena.parts) { return; }
+    const part = ArenaSomething.part(play.arena, play.walk.at);
+    if (part === this.part) { return; }
+    this.part = part;
+    this.given.acted({ does: 'within', ...part !== undefined && { part } });
   }
   private look(point: Point): void {
     this.byKeys = false;
@@ -410,7 +424,8 @@ export class ArenaPage {
     if (use?.act?.does === 'keeps') { this.asks(); return; }
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];
     this.card.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
-      { verb: play?.beside(at.name) ? use?.verb : undefined, goes: this.does.bind(this, at) });
+      { verb: play?.beside(at.name) ? use?.verb : undefined, goes: this.does.bind(this, at),
+        ways: play?.beside(at.name) ? (use?.more ?? []).map(m => [m.verb, () => { this.given.acted(m.act); }]) : [] });
   }
   // Whether what is tried is to be kept, for as long as that is not answered and nothing else is looked at.
   private asks(): void {

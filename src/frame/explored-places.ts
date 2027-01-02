@@ -36,6 +36,10 @@ export class ExploredPlaces {
       mill_room: { arena: 'wending-cross', stands: {
         bettrys: this.stood('in_the_mill', ['wright', 0], 'Bettrys Isgar', 'a wright') } },
       road_out: { arena: 'wending-cross', stands: {} } } };
+  // What stands out of doors there, and is seen however it stands from every place of the arena: the mill's wheel, from
+  // the bridge (OR-14448).
+  private static readonly open: Readonly<Record<string, readonly string[]>> = { 'wending-cross': ['met__mill_wheel'] };
+  static abroad(place: string): readonly string[] { return this.open[this.of(place)?.arena ?? ''] ?? []; }
   // Whoever is named as of an arena, wherever in it the life has them.
   static folk(arena: string): Folk[] {
     const places = Object.values(this.all).flatMap(p => Object.values(p)).filter(p => p.arena === arena);

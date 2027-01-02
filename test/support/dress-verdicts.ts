@@ -80,6 +80,7 @@ export class DressVerdicts {
   static readonly frame = new ToldFields<Frame>().all({
     both: ['title', 'screen', 'entries', 'leaf', 'question', 'combat', 'opening', 'ending', 'travel', 'bound', 'repeat',
       'atmosphere', 'serial', 'rehearsal'],
+    'neither: drawn by the floor that is walked (Walked); both have it at the mill itself, in its words': ['abroad'],
     'engine: read by the oracle, the census and the seasons of the books': ['revision', 'chronicle', 'transcript', 'timing'],
   });
   static readonly question = new ToldFields<Question>().all({

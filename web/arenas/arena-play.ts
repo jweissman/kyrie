@@ -8,6 +8,7 @@ import { ArenaFlames } from './arena-flames';
 import { Carriage } from './figure/carriage';
 import { ArenaGround } from './arena-ground';
 import { ArenaLeads } from './arena-leads';
+import { ArenaSomething } from './arena-something';
 import { ArenaLoose } from './arena-loose';
 import { ArenaPeople } from './arena-people';
 import { ArenaPerson } from './arena-person';
@@ -218,10 +219,11 @@ export class ArenaPlay {
     });
   }
   thing(name: string): Thing | undefined { return this.loose.all.find(t => t.name === name); }
-  // What is hard by them and before them: somebody, before any thing.
+  private get something(): Standing | undefined { return ArenaSomething.by(this.arena, this.pointed, this.walk.at); }
+  // What is hard by them and before them: what a life has them stand before, and somebody, before any other thing.
   get faced(): Standing | undefined {
     const { people, pointed, walk: { at, facing } } = this;
-    return people.by(at) ?? ArenaPicked.by(pointed, at, facing);
+    return this.something ?? people.by(at) ?? ArenaPicked.by(pointed, at, facing);
   }
   // What is at the end of a look out of somebody's own eyes, from 0 over the floor they are on (ArenaPicked.before).
   before(from: Looking['from'], way: Looking['way'], far = 8): Standing | undefined {
@@ -238,6 +240,7 @@ export class ArenaPlay {
   // Whether they stand by a thing, whichever way they face.
   beside(name: string): boolean {
     const { people, pointed, walk: { at } } = this;
-    return people.by(at)?.name === name || ArenaPicked.close(pointed.find(p => p.name === name), at);
+    return this.something?.name === name || people.by(at)?.name === name
+      || ArenaPicked.close(pointed.find(p => p.name === name), at);
   }
 }

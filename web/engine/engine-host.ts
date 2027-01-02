@@ -29,7 +29,7 @@ import { BuildStamp } from '../../src/session/build-stamp';
 import { Oracle, type OracleAct } from '../../src/presentation/oracle';
 import { EngineAside } from './engine-aside';
 import { AwaitedStagings } from '../../src/campaign/awaited-stagings'; import { Likenesses } from '../../src/presentation/likenesses';
-import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
+import { SeenAbroad } from '../../src/frame/seen-abroad'; import { Glance } from '../../src/presentation/glance'; import { DangerAhead } from './danger-ahead'; import { DangerSense } from '../../src/presentation/danger-sense';
 import { FlightMarks } from './flight-marks'; import { BoundJourney } from './bound-journey'; import { LegTold, type LegPassed, type Trail } from './leg-told'; import { Earned } from 'kyr-lang'; import { Atmospheres } from '../../src/presentation/atmosphere'; import { Scenery } from '../../src/ui/scenery'; import { Serials } from './serials';
 
 // What the page said was done (EngineAside.said); for a journey's leg, the act of the way taken and where the leg goes.
@@ -537,7 +537,7 @@ export class EngineHost {
         : this.fought && this.told ? { combat: FightFrame.ended(this.fought, this.told.event.combat,
           { campaign, party: this.screen.party }) } : {},
       opening: this.opening.filter(Boolean), atmosphere: Atmospheres.of(this.screen, Scenery.indoor(this.screen)),
-      ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
+      ...SeenAbroad.now(campaign), ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
       chronicle: PlayerView.chronicle(campaign)
         .map(e => ({ at: FictionalTime.at(e.at), text: e.text, detail: e.detail })),
       ...going, ...Serials.shown(campaign, this.told?.event), transcript: session.transcript });

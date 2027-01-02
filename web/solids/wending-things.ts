@@ -100,8 +100,10 @@ export class WendingThings {
     of.piece({ at: [x, y, z + 1.3], half: [1.1, 0.42, 0.42], taper: 0.95, stuff: 'slate', shade: 1.2, round: 0 });
     of.turned([x, y, z - 0.2], [[0.38, 0], [0.3, 0.12], [0.24, 0.45], [0.1, 0.6], [0, 0.62]], 'gold', { sides: 14, shade: 0.6 });
   }
+  // The mill's wheel, which goes round where the life has let the water on to it.
+  static readonly round = { at: [16, 0.75], of: 'mill_wheel' } as const;
   private wheel(): void {
-    const { of } = this, [x, y, z] = [40.5, 16, 0.75], far = 2.25;
+    const { of } = this, [y, z] = WendingThings.round.at, x = 40.5, far = 2.25, wood = { stuff: 'wood', round: 0.02, turns: true } as const;
     for (let i = 0; i < 16; i++) {
       const turn = i / 16 * 2 * Math.PI, [c, s] = [Math.cos(turn), Math.sin(turn)];
       for (const a of [-0.55, 0.55]) {

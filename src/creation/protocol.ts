@@ -224,6 +224,8 @@ export interface Frame {
   // The weather and the light of the moment, from the world's state (Atmospheres.of): the hint a client draws and
   // sounds them by, the same for every client.
   atmosphere?: Atmosphere;
+  // How what stands out of doors here is seen to stand, from any place of the same arena (SeenAbroad).
+  abroad?: Record<string, string>;
   // The episode of the serial the act just done put on (Serials.shown, DR-393), which the client opens.
   serial?: string;
   // The company gathered to rehearse a fight, or the foes it can bring to mind (EngineRehearsal): a frame that has it

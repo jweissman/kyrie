@@ -40,12 +40,17 @@ layout(location=3) in vec4 info;
 invariant gl_Position;
 out vec3 at, n, q; flat out int kind; flat out float own, shade, keeps, aloft; out float edge;
 ${seeing}
-uniform vec4 moved;
+uniform vec4 moved, round;
 void main() {
   // Of what is loose: where its middle is, and how far it is turned (SolidLoose).
   float c = cos(moved.w), s = sin(moved.w); mat3 turned = mat3(c, s, 0., -s, c, 0., 0., 0., 1.);
   at = turned * place + moved.xyz; n = turned * way; q = on; kind = int(info.x + .5);
-  own = fract(info.y); keeps = mod(floor(info.y), 2.); aloft = floor(info.y / 2.); edge = info.z; shade = info.w;
+  // And of what goes round an axle there: the middle of that, and how far it has gone.
+  if (info.y >= 8.) {
+    mat2 gone = mat2(cos(round.z), sin(round.z), -sin(round.z), cos(round.z));
+    at.yz = gone * (at.yz - round.xy) + round.xy; n.yz = gone * n.yz;
+  }
+  own = fract(info.y); keeps = mod(floor(info.y), 2.); aloft = mod(floor(info.y / 2.), 4.); edge = info.z; shade = info.w;
   gl_Position = aloft > 1.5 && looks.w < .5 ? vec4(2., 2., 2., 1.) : put(at);
 }`;
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of

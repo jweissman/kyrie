@@ -142,6 +142,8 @@ export class ArenaView {
     this.sharpened();
     const { floors } = this.shown!;
     this.lens.of(arena.storeyed?.solids?.seen ?? floors.box, this.page.size, arena.storeyed?.up);
+    // Whoever set off before there was anything to see is gone with all the same.
+    if (!by && play.acting) { this.lens.follow = play.walk.at; }
     this.lifted();
     floors.well.again();
     if (by) { this.stands(near); } else if (first && this.effects) { void this.lit(play); } else { this.nearer(play); }

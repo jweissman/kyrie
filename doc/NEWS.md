@@ -666,6 +666,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A captain with a spear comes into a fight from the eighth level** (OR-14394), one at a time. Whoever stands still is leapt at, whoever keeps off is thrown at, whoever is near is thrust at, and a blow on the shield does nothing; each is told half a second before.
 - **From the fifteenth level every spell has room for a third charm** (OR-14447): beside its dots is a ring for each charm that would yet do something there.
 - **The hall's budget can fail** (OR-14393, OR-14344): a part that was never held fails, what is over its line is told though it is no dearer, and frames that come late are counted.
+- **The mill's wheel at Wending Cross is one wheel** (OR-14448, DR-778): whoever walks into the mill is there in the life; with Bettrys along the wheel is let go by the page's own row, turns, and is found turning after a journey and a load. The things of the village answer there by the page's own rows.
+- **The view goes with whoever set off before the first picture came** (OR-14448): it had stayed on the green.
 
 ## Next to land
 

@@ -291,7 +291,8 @@ describe('the green, explored', () => {
     const host = new EngineHost(() => undefined);
     const { things, ways } = Explored.here(await host.handle({ kind: 'begin', campaign: country, seed: 'village',
       apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame);
-    expect(things.map(t => [t.id, t.rows.length])).toEqual([['pump', 1], ['slab', 1], ['bridge', 1]]);
+    expect(things.map(t => [t.id, t.rows.length])).toEqual([['pump', 1], ['slab', 1], ['bridge', 1], ['wagon', 0],
+      ['cross_stump', 0]]);
     expect(ways.map(w => `${w.way} ${w.to}`).sort()).toEqual(['chapel_door wending__chapel_room',
       'mill_path wending__mill_room', 'sheaf_door wending__sheaf_taproom', 'shop_door wending__cobbet_room',
       'west_lane wending__road_out']);

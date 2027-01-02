@@ -1,13 +1,16 @@
 import type { ArenaPage } from './arena-page';
-import type { Arena, Somebody, Way } from './arena-types';
+import type { Arena, Somebody, Something, Way } from './arena-types';
 import type { Act } from './arena-uses';
 
 // What is told of a life to the page that it is walked on (Explored, by WalkedReader): the arena that the place is
 // drawn as; who is there, and the way out of it that each row goes by; and whether something lies over the floor. Each
 // row is told by its id alone, and is pressed by that.
-// ashore: the stand that whoever plays comes on to it at first.
-export interface LifeTold { arena: string; ashore?: string; people: readonly Somebody[]; held: boolean;
-  ways: readonly { way: string; row: string; label: string }[] }
+// ashore: the stand that whoever plays comes on to it at first. place: which of the life's places they are in, by its
+// name there; and of a way, to: the place it goes to, where that is of the same arena. came: what was said of the last
+// thing done.
+export interface LifeTold { arena: string; place: string; ashore?: string; people: readonly Somebody[]; held: boolean;
+  things: readonly Something[]; abroad: Readonly<Record<string, string>>; came: readonly string[];
+  ways: readonly { way: string; row: string; label: string; to?: string }[] }
 
 // A life walked on the arenas' page (DR-731, OR-14352). The page is laid over the storybook's own, which has the life:
 // this hears what is there, shows it, and says which row was pressed, and keeps nothing else of it.
@@ -17,6 +20,10 @@ export class ArenaLife {
   static asked(): boolean { return parent !== window && location.search === '?life'; }
   private page?: ArenaPage;
   private told?: LifeTold;
+  // The thing that something was last done with, until what came of it is told; and the part of the arena that they are
+  // in by their feet, which the life is brought to.
+  private asked?: { thing: string; title: string } | undefined;
+  private part?: string | undefined;
   // The way they last left by, which they come in by again.
   private left?: string | undefined;
   constructor(private readonly arenas: readonly Arena[], private readonly begins: (first: string) => ArenaPage) {
@@ -45,9 +52,9 @@ export class ArenaLife {
     for (const kind of ArenaLife.storeys(arena)) {
       const a = arenas.find(one => one.kind === kind);
       if (!a) { continue; }
-      a.people = told.people;
+      Object.assign(a, { people: told.people, things: told.things, abroad: told.abroad });
       for (const w of a.spawns ?? []) {
-        const row = told.ways.find(({ way }) => way === w.id);
+        const row = ArenaLife.out(told, w.id);
         if (w.to?.arena === ArenaLife.beyond) { w.told = { title: row?.label ?? 'Nobody goes by here now' }; }
       }
     }
@@ -56,24 +63,54 @@ export class ArenaLife {
     this.page ??= this.begins(told.arena);
     this.page.holds(told.held);
     if (told.held) { return; }
+    this.says(told);
     const { left: way } = this, by = way && arenas.find(a => ArenaLife.storeys(arena).includes(a.kind)
       && a.spawns?.some(w => w.id === way));
     this.left = undefined;
     if (way && by) { void this.page.comes({ arena: by.kind, way }); }
     else if (was && was.arena !== told.arena) { void this.page.show(arena); }
+    this.steps();
+  }
+  // The row that a way at the arena's edge goes by: the one of its name; or, from a part that it is the end of, the one
+  // that leaves the arena, for the way of its name there goes back in.
+  private static out({ ways }: LifeTold, id: string): LifeTold['ways'][number] | undefined {
+    return ways.find(w => w.way === id && w.to === undefined) ?? (ways.some(w => w.way === id)
+      ? ways.find(w => w.to === undefined) : undefined);
+  }
+  private says({ came }: LifeTold): void {
+    const { asked } = this;
+    this.asked = undefined;
+    if (asked && came.length) { this.page!.reads(asked.thing, { title: asked.title, says: came }); }
+  }
+  // The life is brought to the part that they have walked into, by its own way there: or, where there is none from
+  // where it is, to what all the parts are of, and on from that. They walk on meanwhile.
+  private steps(): void {
+    const { told, arenas } = this, parts = arenas.find(a => a.kind === told?.arena)?.parts;
+    if (!told || told.held || !parts) { return; }
+    const { place, ways } = told, all = new Set(parts.map(p => p.id));
+    if (this.part === undefined ? !all.has(place) : place === this.part) { return; }
+    const way = ways.find(w => this.part !== undefined && w.to === this.part)
+      ?? ways.find(w => w.to !== undefined && !all.has(w.to));
+    if (way) { this.presses(told, way.row); }
+  }
+  // Nothing is done twice, and nobody goes on, until what came of it is told.
+  private presses(told: LifeTold, row: string): void {
+    this.told = { ...told, held: true };
+    parent.postMessage({ kyrie: 'life-press', row }, '*');
   }
   // Whether an act is the life's, which is then asked for it.
   does(act: Act): boolean {
     const { told } = this, out = act.does === 'through' && act.to.arena === ArenaLife.beyond ? act.to.way : undefined;
-    const row = act.does === 'speaks' ? act.row : told?.ways.find(w => w.way === out)?.row;
+    if (act.does === 'within') { this.part = act.part; this.steps(); return true; }
+    const row = act.does === 'speaks' ? act.row
+      : told && out !== undefined ? ArenaLife.out(told, out)?.row : undefined;
     if (row === undefined || !told || told.held) { return act.does === 'speaks' || out !== undefined; }
     this.left = out;
-    // Nothing is done twice, and nobody goes on, until what came of it is told.
-    this.told = { ...told, held: true };
+    this.asked = act.does === 'speaks' ? act.of : undefined;
     this.page?.holds(true);
     // And the floor as it is seen now, for a page that has it behind what is said (ZxFloor).
     this.page?.pictured(still => { parent.postMessage({ kyrie: 'life-still', still }, '*'); });
-    parent.postMessage({ kyrie: 'life-press', row }, '*');
+    this.presses(told, row);
     return true;
   }
 }

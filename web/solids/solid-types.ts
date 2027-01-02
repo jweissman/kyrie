@@ -18,7 +18,9 @@ export type Sides = readonly (readonly [way: number, end: number])[];
 // its own first way than at its end. whole: nothing of it is opened for whoever climbs it (ArenaWell).
 // shown: which of its sides are made, where that is not all of them.
 export interface Finish { stuff: SolidStuff; round?: number; rough?: number; shade?: number; fine?: number;
-  cast?: boolean; fades?: number; whole?: true; shown?: Sides }
+  cast?: boolean; fades?: number; whole?: true; shown?: Sides;
+  // It is of what goes round there (SolidPlace.round).
+  turns?: true }
 // A squared piece: its middle, half its size along its own three ways, and those; and how much narrower it is at its
 // top than at its foot.
 export interface Piece extends Finish { at: V; half: V; ways?: readonly [V, V, V]; taper?: number }
@@ -69,5 +71,8 @@ export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array
   // misty: it ends in a mist all about, and not in the dark (by day alone).
   rooms?: readonly Room[]; day?: true; misty?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
   pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[];
+  // round: what goes round there on an axle that lies west and east: the middle of it, and the thing of the record that
+  // it is, which says whether it goes (Arena.abroad).
+  round?: { at: readonly [y: number, z: number]; of: string };
   // Where the day is not the same all over it, five of them; lamp and bright are then those of the first.
   days?: readonly Day[] }
