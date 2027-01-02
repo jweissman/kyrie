@@ -1,4 +1,4 @@
-import { Bone } from '../figure/bones';
+import { Bone, Bones } from '../figure/bones';
 import { Ink } from '../figure/inks';
 import type { Mesh } from '../figure/mesh';
 import { Space, type V } from '../figure/space';
@@ -14,8 +14,8 @@ type Row = readonly V[];
 export class PeopleMesh {
   private readonly hand: V;
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
-    const { hand, end } = to.j.arms[1], { short, long } = PeopleMesh;
-    this.hand = Space.between(hand, end, 0.55);
+    const { short, long } = PeopleMesh;
+    this.hand = Bones.grip(to.j.arms[1]);
     by.part('kerchief', () => { this.kerchief(); });
     by.part('waves', () => { this.waves(); }, true);
     by.part('forelock', () => { this.forelock(); }, true);

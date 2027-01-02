@@ -18,12 +18,15 @@ import { Rig } from '../web/arenas/beasts/rig';
 import { BeastRule, type Creature } from '../web/arenas/beasts/rule';
 import { SnakeFrame } from '../web/arenas/beasts/snake-frame';
 import { TwoFrame } from '../web/arenas/beasts/two-frame';
+import { Bone } from '../web/arenas/figure/bones';
+import { Callings } from '../web/arenas/figure/callings';
 import { FigureMesh } from '../web/arenas/figure/figure-mesh';
 import { Looks, Trait } from '../web/arenas/figure/inks';
 import { Mesh } from '../web/arenas/figure/mesh';
 import { PersonPlayed } from '../web/arenas/figure/played';
 import { Poses } from '../web/arenas/figure/poses';
-import { Space } from '../web/arenas/figure/space';
+import { Space, type V } from '../web/arenas/figure/space';
+import { Stature } from '../web/arenas/figure/stature';
 import { Tailor } from '../web/arenas/figure/tailor';
 import kin from '../web/arenas/beasts/kin.json';
 import books from '../data/sources/srd35/monsters.json';
@@ -151,12 +154,79 @@ test('adult proportions use the bare scalp and feet, independent of the outfit',
   expect(Looks.row(Peoples.dressed('dwarf').look)[Looks.beast * 4 + 3]).toBe(0);
 });
 
+// A closed seam can still fold through the palm. Test the interior of each edge against
+// the interior of each triangle, excluding contact at a shared edge or vertex.
+function pierces(start: V, end: V, triangle: readonly V[]): boolean {
+  const a = triangle[0]!, u = Space.from(a, triangle[1]!), v = Space.from(a, triangle[2]!);
+  const d = Space.from(start, end), offset = Space.from(a, start), h = Space.cross(d, v);
+  const det = Space.dot(u, h), epsilon = 1e-6;
+  if (Math.abs(det) < epsilon) { return false; }
+  const q = Space.cross(offset, u), along = Space.dot(v, q) / det;
+  const x = Space.dot(offset, h) / det, y = Space.dot(d, q) / det;
+  return along > epsilon && along < 1 - epsilon && x > epsilon && y > epsilon && x + y < 1 - epsilon;
+}
+
+test('the fingers and thumb share one continuous skin with the palm, open only at a sleeve', () => {
+  const mesh = FigureMesh.mesh();
+  mesh.made();
+  for (const name of ['left fingers', 'right fingers', 'left grip', 'right grip']) {
+    const faces = mesh.faced(name), vertices = new Set(faces.flat()), edges = new Set<string>();
+    const skin = faces.map(face => face.map(n => mesh.told(n).at));
+    for (const face of faces) {
+      for (const [i, a] of face.entries()) {
+        const b = face[(i + 1) % 3]!;
+        edges.add(a + '/' + b);
+        if (a < b) { expect(skin.some(t => pierces(mesh.told(a).at, mesh.told(b).at, t)), name).toBe(false); }
+      }
+    }
+    expect(edges.size, name).toBe(faces.length * 3);
+    const rim = [...edges].filter(e => !edges.has(e.split('/').reverse().join('/'))).length;
+    expect(rim, name).toBe(name === 'right grip' ? 0 : 6);
+    // A disc up to the wrist, or a closed surface with one hole for a weapon.
+    expect(vertices.size - (edges.size + rim) / 2 + faces.length, name).toBe(rim ? 1 : 0);
+  }
+});
+
+test('each triangle of the grasp clears the shaft and turns with the weapon between pommel and guard', () => {
+  const mesh = FigureMesh.mesh(), angles = Array.from({ length: 8 }, (_, i) => i * Math.PI / 4);
+  for (const face of mesh.faced('right grip')) {
+    const points = face.map(n => {
+      const { at, bones } = mesh.told(n);
+      expect(bones).toEqual([Bone.right]);
+      return Space.from(Stature.weapon, at);
+    });
+    // All three corners lie outside the same flat of the octagonal channel.
+    expect(angles.some(t => points.every(([x, y]) => x * Math.cos(t) + y * Math.sin(t) > 1.5))).toBe(true);
+    expect(points.every(([, , z]) => z > -3.8 && z < 3.48)).toBe(true);
+  }
+});
+
+test('every carried shaft fits the opening, including the taper of the staff', () => {
+  const mesh = FigureMesh.mesh();
+  new PeopleMesh(mesh, new Tailor(mesh));
+  for (const part of Callings.weapons) {
+    const faces = mesh.faced(part);
+    expect(faces.length, part).toBeGreaterThan(0);
+    for (const face of faces) {
+      const points = face.map(n => Space.from(Stature.weapon, mesh.told(n).at));
+      // Clip each edge to the span of the hand. Its greatest radius is at one of the ends.
+      for (const [i, a] of points.entries()) {
+        const b = points[(i + 1) % 3]!;
+        for (const z of [-3.1, 3.21, a[2]]) {
+          if (z < -3.1 || z > 3.21 || (z - a[2]) * (z - b[2]) > 0) { continue; }
+          const [x, y] = z === a[2] ? a : Space.between(a, b, (z - a[2]) / (b[2] - a[2]));
+          expect(Math.hypot(x, y), part).toBeLessThan(1.5);
+        }
+      }
+    }
+  }
+});
+
 test('human hands match the grip and the covered leg ends inside the boot', () => {
   const plain = new Sitter('human'), guard = new Sitter('woman', 'Guard'), robe = new Sitter('woman', 'Robe');
   for (const side of ['left', 'right']) {
     expect(plain.look.parts).toContain(side + ' fingers');
     expect(guard.look.parts).toContain(side + ' grip');
-    expect(guard.parts[side + ' grip']).toBe(plain.parts[side + ' fingers']);
   }
   expect(plain.look.parts).toContain('breeches');
   expect(robe.look.parts).toContain('stockings');

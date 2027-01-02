@@ -44,7 +44,7 @@ describe('the figure as a mesh', () => {
               shield, feet: 'boots', charm: 'aeon_stone' });
             const label = [calling, body, head, shield].join(' ');
             expect(FigureMesh.many(made, look.parts), label).toBeLessThanOrEqual(1200);
-            for (const part of ['stones', 'sword']) { expect(look.parts).toContain(part); }
+            for (const part of ['stones', 'sword', 'right grip']) { expect(look.parts).toContain(part); }
             expect(look.parts.includes('shield')).toBe(!!shield);
             expect(look.parts.some(part => part.startsWith('cloak'))).toBe(true);
           }

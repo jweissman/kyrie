@@ -19,8 +19,8 @@ export class Bones {
   static readonly rest: Pose = { lean: 0, breath: 0, arms: [{ swing: 0, out: 0.3, bend: 0.12 },
   { swing: 0, out: 0.3, bend: 0.12 }],
     feet: [{ ahead: 1, up: 0 }, { ahead: 1, up: 0 }] };
-    static part = 0.7;
-  static readonly still =  new Joints(0, Bones.rest);
+  static part = 0.7;
+  static readonly still = new Joints(0, Bones.rest);
   private static readonly first = Bones.frames(Bones.still);
   private static limb(this: void, from: V, to: V, front: V): Frame {
     const u = Space.unit(Space.from(from, to)), f = Space.square(front, u);
@@ -33,13 +33,24 @@ export class Bones {
       ...arms.map(a => limb(a.shoulder, a.elbow, a.front)), ...arms.map(a => limb(a.elbow, a.hand, a.front)),
       ...arms.map(a => limb(a.hand, a.end, a.front)), ...legs.map(l => limb(l.top, l.knee, l.front)),
       ...legs.map(l => limb(l.knee, l.ankle, l.front)), ...legs.map(l => limb(l.ankle, Space.plus(l.ankle, l.toe),
-      Space.up)), ...arms.map((_, n) => Bones.held(arms[1 - n]!, n ? pose.left : pose.right))];
+      Space.up)), ...arms.map((_, n) => Bones.held(arms[1 - n]!, n ? pose.left : pose.right, n === 0))];
   }
+  static grip({ hand, end }: Arm): V { return Space.between(hand, end, 0.55); }
   // What a hand has hold of: where the fingers shut on it, and the way it stands, told to the right, before them and
   // up.
-  private static held({ hand, end }: Arm, [right, before, up]: V = [0, 0, 1]): Frame {
-    const u = Space.unit([before, right, up]), f = Space.square([1, 0, 0], u);
-    return { o: Space.between(hand, end, 0.55), u, f, r: Space.cross(u, f) };
+  private static held(arm: Arm, aim: V | undefined, weapon: boolean): Frame {
+    const { hand, way } = arm, centre = Bones.grip(arm);
+    const [right, before, up] = aim ?? [0, 0, 1], u = Space.unit([before, right, up]);
+    if (!weapon || !aim) {
+      const f = Space.square([1, 0, 0], u);
+      return { o: centre, u, f, r: Space.cross(u, f) };
+    }
+    // As a blade comes level, roll the knuckles down. Projecting just the forearm onto the
+    // transverse plane flips the wrist halfway through the blow as the blade passes the arm.
+    const along = Space.dot(Space.from(hand, centre), u);
+    const f = Space.square(Space.plus(way, Space.up, -1.9 * (1 - Math.max(0, u[2]))), u);
+    const o = Space.plus(Space.plus(hand, f, 4.86), u, Math.max(-1.86, Math.min(0.68, along)));
+    return { o, u, f, r: Space.cross(u, f) };
   }
   // late: how they held themselves at the two moments before, by which their clothes still hang.
   static of(pose: Pose, late: readonly [Pose, Pose] = [pose, pose]): Float32Array {

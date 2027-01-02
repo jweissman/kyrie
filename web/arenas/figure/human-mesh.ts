@@ -1,5 +1,6 @@
 import { Bare } from './bare';
 import { Bone } from './bones';
+import { Grip } from './grip';
 import { Ink } from './inks';
 import type { Mesh } from './mesh';
 import { Space, type V } from './space';
@@ -10,9 +11,10 @@ export class HumanMesh {
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
     for (const side of [0, 1] as const) {
       const hand = side ? 'right' : 'left';
-      by.part(hand + ' fingers', () => this.hand(side, false));
-      by.part(hand + ' grip', () => this.hand(side, true));
+      by.skin(hand + ' fingers', () => this.hand(side, false));
+      if (side === 0) { by.skin('left grip', () => this.hand(side, true)); }
     }
+    by.skin('right grip', () => { new Grip(by); });
     by.part('stockings', () => { this.stocking(0); this.stocking(1); });
     by.part('breeches', () => { this.breeches(0); this.breeches(1); });
     by.part('boots', () => { this.boot(0); this.boot(1); });
@@ -23,7 +25,7 @@ export class HumanMesh {
     by.part('collar', () => this.collar(1));
     by.part('gorget', () => this.collar(2.3));
   }
-  // The knuckles form a shallow arch. A grasp turns all four tips back towards the thumb.
+  // The knuckles form a shallow arch. Behind the shield the fingers close together.
   private hand(side: 0 | 1, held: boolean): void {
     const { by, to } = this, { elbow, hand, front, way } = to.j.arms[side];
     const palm = Bone.hand + side, bones = [palm] as const, ink = Ink.skin, sign = side ? 1 : -1;
@@ -32,11 +34,30 @@ export class HumanMesh {
     const f = Space.square(front, way), r = Space.cross(way, f), frame = { r, f, u: way };
     const on = Space.plus(hand, way, 3.5);
     const palmEnd = by.hoop({ on, r, f, w: held ? 2.52 : 1.96, d: 3.12, push: 0.14, bones, ink }, 6);
-    by.tube(wrist!, palmEnd);
+    by.tube(wrist!, palmEnd, [0, 2, 3, 4, 5]);
+    const base = [wrist![1]!, wrist![2]!, palmEnd[2]!, palmEnd[1]!];
+    const joint = [[1, 0], [-1, 0], [-1, 1], [1, 1]].map(([x, z]) =>
+      by.corner({ at: Space.off(hand, frame, [x! * 1.12 + sign * 1.02, 4.82 - z! * 1.45, 2.88 + 1.37 * z!]),
+        on, bones, ink }));
+    by.tube(base, joint);
+    if (held) {
+      by.shut(joint);
+      const curled = by.hoop({ on: Space.off(hand, frame, [sign * 0.86, 0, 6.36]),
+        r, f, w: 1.76, d: 2.92, bones, ink }, 6);
+      by.tube(palmEnd, curled);
+      for (const n of curled) { by.about(n, on); }
+      by.shut(curled);
+      return;
+    }
+    const thumb = [[1, 0], [-1, 0], [-1, 1], [1, 1]].map(([x, z]) =>
+      by.corner({ at: Space.off(hand, frame, [x! * 0.7 + sign * 2.03, 4.95 - z! * 1.43, 5.54 + 0.38 * z!]),
+        on, bones, ink }));
+    by.tube(joint, thumb);
+    by.shut(thumb);
     // Two long edges across the palm, five points to each. Neighbouring fingers share one web.
     const rows = [1, -1].map(x => [3.38, 1.7, 0, -1.63, -3.03].map((y, i) => {
-      const high = 1 - (y / 3.4) ** 2, u = (held ? 5.12 : 4.85) + high * 0.61;
-      const spread = x * ((held ? 1.77 : 1.13) + 0.46 * high) + sign * 0.16;
+      const high = 1 - (y / 3.4) ** 2, u = 4.85 + high * 0.61;
+      const spread = x * (1.13 + 0.46 * high) + sign * 0.16;
       return by.corner({ at: Space.off(hand, frame, [spread, y, u]), on, bones, ink,
         dark: i === 0 || i === 4 ? 0.96 : 0.84 });
     }));
@@ -44,25 +65,16 @@ export class HumanMesh {
     this.web(palmEnd, a, b);
     for (let i = 0; i < 4; i++) {
       const root = [a[i]!, b[i]!, b[i + 1]!, a[i + 1]!];
-      const y = [2.56, 0.87, -0.86, -2.37][i]!, x = sign * (held ? 2.48 : 0.54 + i * 0.24);
-      const length = held ? 5.98 : [9.04, 9.46, 8.82, 7.78][i]!;
-      const tip = Space.off(hand, frame, [x, y * (held ? 0.92 : 1.01), length]);
+      const y = [2.56, 0.87, -0.86, -2.37][i]!, x = sign * (0.54 + i * 0.24);
+      const length = [9.04, 9.46, 8.82, 7.78][i]!;
+      const tip = Space.off(hand, frame, [x, y * 1.01, length]);
       const end = [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([dx, dy]) =>
-        by.corner({ at: Space.off(tip, frame, [dx! * (held ? 0.72 : 0.83), dy! * (i === 3 ? 0.5 : 0.61),
-          held ? -dx! * sign * 0.74 : -dx! * sign * 0.14]), on: Space.between(on, tip, 0.61), bones, ink,
+        by.corner({ at: Space.off(tip, frame, [dx! * 0.83, dy! * (i === 3 ? 0.5 : 0.61),
+          -dx! * sign * 0.14]), on: Space.between(on, tip, 0.61), bones, ink,
         dark: dy! > 0 ? 0.98 : 0.82 }));
       by.tube(root, end);
       by.shut(end);
     }
-    // A separate thumb with a broad root beside the wrist. The tip opposes the fingers.
-    by.apart();
-    const thumb = [[0.36, 2.2, 1.44, 1.48],
-      [held ? 2.62 : 2.12, held ? 2.85 : 4.27, held ? 4.13 : 5.29, 1.02]] as const;
-    const [base, joint] = thumb.map(([x, y, z, w]) =>
-      by.hoop({ on: Space.off(hand, frame, [x * sign, y, z]), r, f: way, w, d: w * 1.14, bones, ink }, 4));
-    by.tube(base!, joint!);
-    for (const n of joint!) { by.about(n, on); }
-    by.shut(joint!);
   }
   private web(p: number[], a: number[], b: number[]): void {
     const { by } = this;
