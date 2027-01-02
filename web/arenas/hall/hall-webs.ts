@@ -1,11 +1,12 @@
 import type { Point } from 'kyr-cartographer';
-import type { Happening } from '../../../src/survival/hall-types';
+import type { Ground, Happening } from '../../../src/survival/hall-types';
 import { FireParts, type Shown } from '../../effects/spells/fire-parts';
 import { WebHung, type Hung } from '../../effects/spells/web-hung';
 import { WebSpell, type Caught } from '../../effects/spells/web-spell';
 import { HallFalls } from './hall-falls';
 import type { Rat } from './hall-rats';
 import { HallTaken } from './hall-taken';
+import { WebGrounds } from './web-grounds';
 
 // bound: whom it had as it went, and for how long it had had them.
 interface Web { hung: Hung; since: number; gone?: number; fire?: Point; bound?: ReadonlyMap<number, number> }
@@ -15,24 +16,17 @@ interface Web { hung: Hung; since: number; gone?: number; fire?: Point; bound?: 
 export class HallWebs {
   private all = new Map<number, Web>();
   private held = new Map<number, number>();
-  // clear: whether there is nothing to hang a rope on between two places.
-  constructor(private readonly clear: (from: Point, to: Point) => boolean) {}
+  // ground: on which there is nothing to hang a rope on between two places that are clear of each other.
+  constructor(private readonly ground: Pick<Ground, 'clear' | 'high' | 'treads' | 'stopped'>) {}
   get any(): boolean { return this.all.size > 0; }
   told(r: Happening): void {
     if (r.kind === 'spins') {
       const at: Point = [...r.at];
-      this.all.set(r.web, { hung: WebHung.hung(`web/${r.web}`, at, r.far, this.wall.bind(this, at, r.far)), since: 0 });
+      this.all.set(r.web, { hung: WebHung.hung(`web/${r.web}`, new WebGrounds(this.ground, at, r.far)), since: 0 });
     }
     const web = r.kind === 'frays' && this.all.get(r.web);
     if (web) { Object.assign(web, { gone: 0, bound: new Map(this.held) });
     if (r.burnt) { web.fire = r.from ? [...r.from] : web.hung.at; } }
-  }
-  // How far off something stands, from the middle of one.
-  private wall(at: Point, far: number, [x, y]: Point): number | undefined {
-    for (let out = 0.5; out < far * 1.35; out += 0.25) {
-      if (!this.clear(at, [at[0] + x * out, at[1] + y * out])) { return out; }
-    }
-    return undefined;
   }
   on(ms: number, rats: ReadonlyMap<number, Rat>): void {
     for (const [id, web] of this.all) {
@@ -45,11 +39,13 @@ export class HallWebs {
   }
   private caught({ hung: { at, far }, bound = this.held }: Web, rats: ReadonlyMap<number, Rat>,
     still: boolean): Caught[] {
+    const { ground } = this;
     return [...bound].flatMap(([n, since]) => {
       const rat = rats.get(n), { round, up } = HallTaken.of[rat?.kind ?? 'rat'];
       const on = rat && rat.dead === undefined && HallFalls.at(rat, still);
       return on && Math.hypot(on[0] - at[0], on[1] - at[1]) <= far + 0.5
-        ? [{ key: `${n}`, at: on, round, tall: Math.min(up * 1.6, 1.7), since }] : [];
+        ? [{ key: `${n}`, at: on, round, tall: Math.min(up * 1.6, 1.7), since,
+          ...ground.treads && { apart: !ground.treads(at, on) } }] : [];
     });
   }
   // Those that are in sight.

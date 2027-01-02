@@ -65,9 +65,11 @@ export class HallFires {
     on.fillStyle = light;
     on.fillRect(x - far, y - far, far * 2, far * 2);
   }
+  private static bare(this: void): undefined { /* There is no wall about it. */ }
   // The ropes of a web as they hang, each with its shade on the floor (WebSpell), in one picture.
   private static webs(ink: string): HTMLCanvasElement {
-    const { unit, far } = this.web, one = far * 2 * unit, { ropes } = WebHung.hung('plain', [0, 0], far * 0.94, () => undefined);
+    const { unit, far } = this.web, one = far * 2 * unit;
+    const { ropes } = WebHung.hung('plain', { at: [0, 0], far: far * 0.94, wall: HallFires.bare });
     return this.canvas(one, one, on => {
       on.translate(one / 2, one / 2);
       on.scale(unit, unit);

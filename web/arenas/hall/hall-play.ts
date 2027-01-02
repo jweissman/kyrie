@@ -104,7 +104,7 @@ export class HallPlay {
     this.ground = hall?.ground ?? HallRoom.ground(room);
     const high = this.ground.high?.bind(this.ground);
     for (const one of [this.rats, this.stones, this.balls, this.hexes, this.bolts, this.sparks]) { one.high = high; }
-    this.webs = new HallWebs(this.ground.clear.bind(this.ground));
+    this.webs = new HallWebs(this.ground);
     this.novas = new HallNovas();
     this.walk = new HandWalk(this.ground, room.start);
   }
@@ -117,7 +117,7 @@ export class HallPlay {
       this.pieces, this.rollings, this.ropes, this.casts, this.novas, this.aura, this.wields]) {
       those.clear();
     }
-    this.webs = new HallWebs(this.ground.clear.bind(this.ground));
+    this.webs = new HallWebs(this.ground);
     this.walk = new HandWalk(this.ground, from?.at ?? this.room.start);
     [this.hurts.all, this.hurts.edge] = [[], 0];
     this.done = { met: 0, fell: 0 };
