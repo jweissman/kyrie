@@ -343,30 +343,11 @@ rebase each later branch onto the earlier branch's head.
 the watch and the words it came to. A trace is kept by its commands and no checksum, so a new rule or a new kept fact
 does not turn it red (OR-14016). Where play goes elsewhere on purpose, keep it again and say why in the commit.
 
+### Renderer measurements
+
+CPU-only instruments for effects, great places and solids: [rendering instruments](rendering-instruments.md).
+
 ### Contact sheets
-
-For CPU-only rendering measurements, run
-`scripts/machine/heavy.sh bun scripts/performance/effects.ts`: it records batch preparation times, distinct uniform
-arrays and submitted boxes without a GPU. Compare the same machine's before and after readings; these are not frame
-times or GPU costs.
-
-`scripts/machine/heavy.sh bun scripts/performance/monuments.ts --wood=1,2 --monument=2,6` measures repeated great trees
-and a many-storeyed structure: geometry, compressed file size, light cells, and culling from overhead and own eyes.
-Use `--json=<file>` to keep its readings. Larger defaults belong to On demand or the nightly. Leaf cards are counted
-separately from solid faces; GPU overdraw and rendering passes require the browser's own measurements.
-
-`scripts/machine/heavy.sh bun scripts/performance/rendering.ts` measures solid-light selection and records solid
-uniform/sampler calls, shader-readiness queries, warm-up resource retention and ten simulated minutes of hidden frame
-telemetry. Its GL context and DOM are recording stubs: it proves call counts and retained objects, not pixels, GPU
-times or FPS. Compare the same fixtures before and after, including their light-value checksums. Solid programs keep
-value snapshots so mutable uniform arrays remain safe; texture bindings are still established at every use.
-It also measures own-eyes culling of 512 boxes and stationary loose-solid bookkeeping across four floors and three
-display passes. Compare complete `visible` block lists and `placements`, not only checksums and draw counts.
-Those snapshots are taken outside the timed loops. Unchanged loose rows and
-their rounded shadow signature are retained; the signature includes shape identity so breakage at the same pose
-still redraws shadows. These instruments do not measure the driver or establish an atmosphere budget.
-Warm-up retention includes textures and releases its temporaries even when a draw fails; cached program readiness
-still reports context loss.
 
 For a component's look, begin with the lookbook: `bin/kyrie lookbook --watch [--port 8090]` draws every component's
 states on one page here, takes up a saved stylesheet in place and draws a saved component again.
