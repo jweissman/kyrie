@@ -138,6 +138,21 @@ export class SolidPainter {
     if (ground && this.ground?.of !== ground) { this.ground = { of: ground, heights: new GroundHeights(ground) }; }
     return ground && this.ground!.heights;
   }
+  // How high the upper floor is of two that are one for a fight (HallJoined); and the squares of the stairs there are,
+  // by two corners of each.
+  private upper({ beside, ground, all }: NonNullable<Arena['storeyed']>): number {
+    return beside && ground ? all.at(-1)!.up : 0;
+  }
+  private static steps({ solids: { stairs } }: SolidPlace): readonly number[] {
+    return [0, 1, 2].flatMap(i => {
+      const [x, y, w, h] = stairs[i]?.at ?? [-99, -99, 0, 0];
+      return [x, y, x + w, y + h];
+    });
+  }
+  private high(of: NonNullable<Arena['storeyed']>): ((at: readonly [number, number]) => number) | undefined {
+    const ground = this.grounds(of);
+    return ground?.at.bind(ground);
+  }
   // Whether what is loose, of such a kind, is drawn here and by no picture.
   has({ storeyed }: Arena,
     kind: string): boolean { return this.kept.get(storeyed?.solids?.of ?? '')?.loose.has(kind) ?? false; }
@@ -159,10 +174,12 @@ export class SolidPainter {
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const { lamp, bright } = SolidDays.at(place, (well.at[0] - x) / scale - left);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
-    const glow = SolidGlows.of(glows, { from: [left, over], about: [who[0], who[1]], up, day: place.day });
+    const glow = SolidGlows.of(glows, { from: [left, over], about: [who[0], who[1]], up, day: place.day,
+      high: this.high(storeyed!) });
     const told: Told = { glow, moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
       eye: [x + left * scale, y + over * scale, scale, focal],
-      page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
+      page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, this.upper(storeyed!)],
+      steps: SolidPainter.steps(place),
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, place.misty ? 1 : 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],

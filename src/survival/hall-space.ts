@@ -1,10 +1,17 @@
-import type { Place } from './hall-types';
+import type { Ground, Place } from './hall-types';
 
 // Distances and ways between places, in squares.
 export class HallSpace {
   // How far off a blow lands, past the width of both.
   static readonly blow = 0.6;
   static far(a: Place, b: Place): number { return Math.hypot(a[0] - b[0], a[1] - b[1]); }
+  // Whether a body could go straight from one place to another; and a thing that is in the air already.
+  static treads(ground: Ground, from: Place, to: Place): boolean {
+    return ground.treads ? ground.treads(from, to) : ground.clear(from, to);
+  }
+  static goes(ground: Ground, from: Place, to: Place): boolean {
+    return ground.goes ? ground.goes(from, to) : ground.clear(from, to);
+  }
   // Which way one place is from another, a length of one.
   static way([x, y]: Place, [a, b]: Place): Place {
     const far = Math.hypot(a - x, b - y);

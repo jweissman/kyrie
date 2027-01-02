@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening, Harms } from '../../../src/survival/hall-types';
 import type { BoltParts } from '../../../src/survival/hall-parts';
+import type { High } from '../../effects/spells/over-ground';
 import { Bolts, type Left } from '../../effects/spells/bolt';
 import { HallArc, type Aloft, type Arc } from './hall-arc';
 
@@ -51,6 +52,8 @@ export class HallBolts {
   // where: where somebody is, as they are seen; and meets: where on them they are met.
   constructor(private readonly where: (id: string) => Point | undefined,
     private readonly meets: (id: string) => Meets = HallBolts.rat.bind(HallBolts)) {}
+  // How high the floor is, where it is not all of one height.
+  high?: High | undefined;
   private static rat(): Meets { return { up: 0.2, round: 0.25 }; }
   // from: what it leaves, a hand or the foe that it springs from, and how high that is.
   looses({ bolt: id, to, toward, from, tick, parts, ability }: Loosed,
@@ -58,7 +61,8 @@ export class HallBolts {
     const { flies, springs: high } = HallBolts.high, { reach, sides, swing } = HallBolts;
     const seen = to === undefined ? undefined : this.where(to), [x, y] = toward ?? [1, 0];
     const arc: Arc = { from: at, leaves: up, to: seen ?? [at[0] + x * reach, at[1] + y * reach], bend: 0,
-      meets: seen ? this.meets(to!).up * (1 + 0.5 * HallBolts.own(id, 7)) : flies, springs: springs ? high : 0 };
+      meets: seen ? this.meets(to!).up * (1 + 0.5 * HallBolts.own(id, 7)) : flies, springs: springs ? high : 0,
+      high: this.high };
     // One that is sent a way, and not after anybody, goes straight.
     if (seen) { arc.bend = sides[id % sides.length]! * Math.min(swing.most,
       (swing.each + swing.seeks * Math.min(1, parts.seeking)) * HallArc.long(arc)); }

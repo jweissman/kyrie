@@ -52,9 +52,10 @@ export interface Body { of: string; facing: number; gone: number; pace: number; 
 // its foot is; how many of its points there are to a square; where it stands, and how high off the floor. body: the
 // same in the round, and how tall that is, for a painter that can have it so; mark: the same as an effect, for one that
 // can have that: its picture is then not drawn. glows: it is seen by its own light, and no darker where the place is.
-// says: it tells something, and nothing at all is before it.
+// says: it tells something, and nothing at all is before it. on: where it is seen to be on the floor of whoever plays,
+// where it is on a higher or a lower one (HallHigh); all else goes by where it is.
 export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; foot: readonly [number, number];
-  unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number };
+  unit: number; at: Point; on?: Point; up: number; wide: number; body?: Body & { tall: number };
   kind?: string; mark?: Effect; glows?: true; says?: true; pale?: number; seen?: number; burnt?: number }
 // Something loose as it lies, whether it is in view or not, for a painter that has it in the round: how high off the
 // floor it is, and how far it is turned from how it is told of first, as an angle. broken: of a piece of one, which.

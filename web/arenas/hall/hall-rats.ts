@@ -5,6 +5,7 @@ import { HallNames } from '../../../src/survival/hall-names';
 import { HallShooters } from '../../../src/survival/hall-shooters';
 import type { Body, FoeKind, Happening, Missile } from '../../../src/survival/hall-types';
 import { HallWeb } from '../../../src/survival/hall-web';
+import type { High } from '../../effects/spells/over-ground';
 import { LooseBody } from '../figure/loose-body';
 import type { Dealt } from './hall-blows-seen';
 
@@ -36,7 +37,10 @@ type May = { [what in 'bites' | 'whirls' | 'draws' | 'looses' | 'has' | 'large' 
     sinks?: Sinks | undefined;
     lifted?: { since: number; lasts: number; from: Point } | undefined;
     leapt?: { since: number; from: Point; at: Point; lasts: number } | undefined;
-    rests?: { from: Point; at: Point } | undefined };
+    rests?: { from: Point; at: Point } | undefined;
+    // floor: how high that is which it is over; over: how far it is over that, as one is who has gone over an edge and
+    // is on the way down; and falls: how fast.
+    floor?: number | undefined; over?: number | undefined; falls?: number | undefined };
 // One who goes down over an edge: since when, by how many squares in a second each way, and how far down.
 export interface Sinks { since: number; pace: Point; deep: number }
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
@@ -85,7 +89,22 @@ export class HallRats {
       smote: undefined, has: undefined, hung: undefined, dead: undefined, struck: undefined, burns: undefined,
       alight: undefined, quenched: undefined, lick: undefined, flies: undefined, waits: undefined, deep: undefined,
       chilled: undefined, cracked: undefined, acid: undefined, lifted: undefined, leapt: undefined, rests: undefined,
-      sinks: undefined };
+      sinks: undefined, floor: undefined, over: undefined, falls: undefined };
+  }
+  // How high the floor is, where it is not all of one height.
+  high?: High | undefined;
+  // Who has no floor under them any more falls to the one that there is; on a stair they only go down it.
+  private static readonly drops = { edge: 0.12, heavy: 17 } as const;
+  private bears(rat: Rat, high: High, ms: number): void {
+    const { edge, heavy } = HallRats.drops, { leapt, floor: was } = rat, s = ms / 1000;
+    const floor = high(HallRats.seen(rat));
+    rat.floor = floor;
+    if (leapt) { rat.over = high(leapt.at) - floor; return; }
+    if (was !== undefined && was - floor > edge) { rat.over = (rat.over ?? 0) + was - floor; }
+    if (!rat.over) { return; }
+    rat.falls = (rat.falls ?? 0) + heavy * s;
+    rat.over -= rat.falls * s;
+    if (rat.over <= 0) { rat.over = rat.falls = undefined; }
   }
   where(id: string): Point | undefined {
     const rat = this.all.get(HallNames.number(id));
@@ -280,6 +299,7 @@ export class HallRats {
   }
   on(ms: number, you?: Point): void {
     for (const [n, rat] of this.all) {
+      if (this.high) { this.bears(rat, this.high, ms); }
       if (rat.struck) { rat.struck.since += ms; }
       HallRats.ages(rat, ms);
       HallRats.flying(rat, ms);

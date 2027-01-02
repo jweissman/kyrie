@@ -74,12 +74,12 @@ export class HallStroke extends HallRested implements Stands {
   // Which way it goes on off the stone that it has come to.
   private turned(at: Place, [x, y]: Place): Place {
     const ways: readonly Place[] = [[-x, y], [x, -y]], { ground } = this.around;
-    return ways.find(([a, b]) => ground.clear(at, [at[0] + a * 0.7, at[1] + b * 0.7])) ?? [-x, -y];
+    return ways.find(([a, b]) => HallSpace.goes(ground, at, [at[0] + a * 0.7, at[1] + b * 0.7])) ?? [-x, -y];
   }
   private went([x, y]: Place, [a, b]: Place, most: number): number {
     const { ground } = this.around, each = 0.25;
     let on = 0;
-    while (on < most && ground.clear([x + a * on, y + b * on], [x + a * (on + each), y + b * (on + each)])) {
+    while (on < most && HallSpace.goes(ground, [x + a * on, y + b * on], [x + a * (on + each), y + b * (on + each)])) {
       on += each; }
     return Math.max(0, on - 0.1);
   }

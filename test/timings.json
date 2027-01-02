@@ -3332,6 +3332,7 @@
     "test/hall-films-struck.test.ts": 3400,
     "test/hall-films.test.ts": 6900,
     "test/hall-offered.test.ts": 4200,
-    "test/hall-films-browser.test.ts": 340
+    "test/hall-films-browser.test.ts": 340,
+    "test/hall-terraces.test.ts": 1100
   }
 }

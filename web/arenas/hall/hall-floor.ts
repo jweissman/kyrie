@@ -9,8 +9,10 @@ import { HallPlaced } from './hall-placed';
 import { HallSquares } from './hall-squares';
 
 // What of a frame a floor is asked for: how large the page is, how many points of the canvas there are to one of the
-// page's, where whoever plays is and who comes near them, and how many milliseconds have gone by.
-export interface Seen { size: readonly [number, number]; points: number; by: readonly Point[]; ms: number }
+// page's, where whoever plays is and who comes near them, and how many milliseconds have gone by. up: how high whoever
+// plays is, where that is not by where they stand.
+export interface Seen { size: readonly [number, number]; points: number; by: readonly Point[]; ms: number;
+  up?: number | undefined }
 // What a hall is seen to be: its floor, what hangs over it, and what stands on it and never moves. place: what a frame
 // has of a place that is walked, which has its own light; jar: by what kind of its things a jar is drawn in the round.
 export interface Laid { tiles: readonly Tile[]; over: readonly Tile[]; things: readonly (Stood | Thing)[];

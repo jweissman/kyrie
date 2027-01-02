@@ -10,9 +10,10 @@ export class Standing {
   private static readonly chin = 1.45;
   private static readonly each = 0.12;
   // The squares where somebody's middle can be come to, and a solid is at the height of their body: none should be.
-  static through({ plan, start, spawns, storeyed }: Laid): string[] {
+  static through({ plan, start, spawns, stops, storeyed }: Laid): string[] {
     const { of, at: [left, top] } = storeyed!.solids!, { solids: { floats, order, stairs } } = SolidPlaces.of(of)!;
-    const reach = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 0.84), far = reach.from(start);
+    const { floor: bare } = LooseThings.apart(plan);
+    const reach = new Reach(PlanStops.of(bare, stops ? { stops } : {}), 0.84), far = reach.from(start);
     const rises = storeyed!.ground && new GroundHeights(storeyed!.ground), out = new Set<string>();
     const floor = (at: Point): number => storeyed!.up! + (rises?.at(at) ?? 0);
     const climbs = [...stairs.map(s => s.at), ...spawns.map(({ at: [x, y] }) => [x - left - 1, y - top - 1, 2, 2])];

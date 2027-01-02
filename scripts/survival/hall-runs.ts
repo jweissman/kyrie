@@ -29,7 +29,7 @@ export class HallRuns {
   private static ground = HallRoom.ground(HallRuns.room);
   // The hall they are played in, an arena by its kind: the plain one, where none is told.
   static in(kind?: string): void {
-    this.room = kind ? HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one'))) : HallRoom.room();
+    this.room = kind ? HallRoom.sheet(kind, k => ArenaSheets.sheet(ArenaBook.all.laid(k, 'one'))) : HallRoom.room();
     this.ground = HallRoom.ground(this.room);
   }
   private static readonly spells: readonly SpellId[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield'];

@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallShooters } from '../../../src/survival/hall-shooters';
 import type { Happening } from '../../../src/survival/hall-types';
 import type { Rgb } from '../../effects/effect-types';
+import { OverGround, type High } from '../../effects/spells/over-ground';
 import { FireParts as F, type Held, type Shown } from '../../effects/spells/fire-parts';
 import type { Piece } from '../../effects/spells/piece';
 import type { Stain } from '../../effects/spells/globe';
@@ -11,7 +12,7 @@ type Throws = Extract<Happening, { kind: 'throws' }>;
 // A spell of a foe's in the air: where, which way it goes, how far it has come and has yet to, in squares; where it
 // ends, once the rules have said so; and how long since it did.
 interface Hex { key: string; ability: string; at: Point; way: Point; gone: number; left: number; ends?: Point;
-  quiet?: true; over?: number }
+  quiet?: true; over?: number; from: Point; more: number }
 
 // The spells that goblin adepts cast (OR-14363), flown by the frame from what the rules say of each. The colour of one
 // is that of its harm, in the air as in the pane that it dies on, so that what died there is known.
@@ -26,10 +27,12 @@ export class HallHex {
   // For how long it is seen to go out, in seconds.
   private static readonly lasts = 0.45;
   readonly all = new Map<number, Hex>();
+  // How high the floor is, where it is not all of one height.
+  high?: High | undefined;
   clear(): void { this.all.clear(); }
   throws({ stone, at, way, far, ability }: Throws): void {
     if (!ability) { return; }
-    this.all.set(stone, { key: `hex/${stone}`, ability, at, way, gone: 0, left: far });
+    this.all.set(stone, { key: `hex/${stone}`, ability, at, way, gone: 0, left: far, from: at, more: 0 });
   }
   // quiet: it died on a globe, which has the rest of it.
   ends(stone: number, at: Point, quiet?: true): void {
@@ -47,7 +50,9 @@ export class HallHex {
         if (hex.quiet) { this.all.delete(id); } else { Object.assign(hex, { at: ends, over: 0 }); }
       } else {
         const goes = ends ? by : Math.min(by, left);
-        Object.assign(hex, { at: [x + dx * goes, y + dy * goes], gone: hex.gone + goes, left: left - goes });
+        const at: Point = [x + dx * goes, y + dy * goes], far = hex.gone + left, { from: [a, b] } = hex;
+        Object.assign(hex, { at, gone: hex.gone + goes, left: left - goes,
+          more: OverGround.more(this.high, [hex.from, [a + dx * far, b + dy * far]], (hex.gone + goes) / far, at) });
       }
     }
   }
@@ -71,8 +76,8 @@ export class HallHex {
   { long: number; wide: number; way?: Point; much?: number }): Piece {
     return { of: 'globeFleck', at, up, box: [-long, -wide, long, wide], way, form: [...colour, much] };
   }
-  private static flies({ key, ability, at, way, gone }: Hex, still: boolean): Shown {
-    const held = { at, up: this.up }, colour = this.colour(ability), on: Point = [way[0], -way[1]];
+  private static flies({ key, ability, at, way, gone, more }: Hex, still: boolean): Shown {
+    const up = this.up + more, held = { at, up }, colour = this.colour(ability), on: Point = [way[0], -way[1]];
     if (ability === 'scorching_ray') {
       return { ...F.nothing, over: [F.ball(key, held, { R: 0.13, long: 0.7, way: on, flow: still ? 0 : gone,
           heat: 0.8 })],
@@ -80,7 +85,7 @@ export class HallHex {
     }
     const beats = still ? 1 : 1 + 0.15 * Math.sin(gone * 9), long = 0.42;
     return { ...F.nothing, lights: [this.light(key, at, ability, 0.7)], over: [
-      this.bit({ at: [at[0] - way[0] * 0.3, at[1] - way[1] * 0.3], up: this.up }, colour, { long: long * 1.5,
+      this.bit({ at: [at[0] - way[0] * 0.3, at[1] - way[1] * 0.3], up }, colour, { long: long * 1.5,
           wide: 0.09,
         way: on, much: 0.6 }), this.bit(held, colour, { long, wide: 0.15 * beats, way: on })] };
   }

@@ -1,12 +1,14 @@
 import type { Point } from '../effect-types';
 import { FireBurst } from './fire-burst';
 import { FireParts as F, type Held, type Shown } from './fire-parts';
+import { OverGround, type High } from './over-ground';
 import type { Piece } from './piece';
 
 // from, up: where it leaves the hand; to, far: where it bursts, and how far that reaches. held: where the hand has it
 // before that, by how far through the gathering it is. lands: when, if somebody else says so (Fireball.lands).
+// high: how high the floor is, where it is not all of one height.
 export interface Thrown { key: string; from: Point; up: number; to: Point; far: number; lands?: number;
-  held?: (part: number) => Held }
+  held?: (part: number) => Held; high?: High | undefined }
 
 // A ball of fire, from the hand that gathers it to the last ember (DR-717). Everything of it is a function of its name
 // and how long since, in seconds, and it lasts as long as it has something to leave.
@@ -58,10 +60,10 @@ export class Fireball {
     return [Math.cos(turn) * far, Math.sin(turn) * far * 0.8];
   }
   // It leaves slowly and comes fast, a little over the way there, and then down.
-  private static along({ from, up, to }: Thrown, u: number): Held {
+  private static along({ from, up, to, high }: Thrown, u: number): Held {
     const v = Math.max(0, u) ** 1.35;
-    return { at: [from[0] + (to[0] - from[0]) * v, from[1] + (to[1] - from[1]) * v],
-      up: up + (0.3 - up) * v + 1.1 * v * (1 - v) };
+    const at: Point = [from[0] + (to[0] - from[0]) * v, from[1] + (to[1] - from[1]) * v];
+    return { at, up: OverGround.more(high, [from, to], v, at) + up + (0.3 - up) * v + 1.1 * v * (1 - v) };
   }
   private static flies(one: Thrown, u: number, since: number): Shown {
     const { key, from } = one, now = Fireball.along(one, u), was = Fireball.along(one, u - 0.05);

@@ -1,3 +1,4 @@
+import { HallSpace } from './hall-space';
 import type { Ground, Parts, Place } from './hall-types';
 
 // The ways about a hall to whoever plays, for all who come after them at once (OR-14203): how far it is to them from
@@ -40,7 +41,7 @@ export class HallWays {
     for (let s = 0; s < fits.length; s++) {
       const [x, y] = this.middle(s);
       // Most of what is round a hall is wall, and is soon told by its middle.
-      if (!ground.clear([x - 0.25, y], [x + 0.25, y])) { continue; }
+      if (!HallSpace.treads(ground, [x - 0.25, y], [x + 0.25, y])) { continue; }
       const at = ground.stood([x, y], round);
       // The edge of the floor is never stood on, so that no part is next to one that is not there.
       const edge = s < wide || s >= wide * (tall - 1) || s % wide === 0 || s % wide === wide - 1;

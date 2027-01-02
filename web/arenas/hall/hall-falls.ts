@@ -27,7 +27,8 @@ export class HallFalls {
   // How high the gallery is that some come down from (HallLeaps), in squares.
   private static readonly gallery = 2.6;
   // How high off the floor one is that was thrown so, or that comes down from there.
-  static up(rat: Rat, still: boolean): number {
+  static up(rat: Rat, still: boolean): number { return HallFalls.off(rat, still) + (rat.over ?? 0); }
+  private static off(rat: Rat, still: boolean): number {
     if (rat.sinks) { return -HallFalls.down(rat.sinks.since); }
     const { flies } = rat, s = flies ? Math.min(1, flies.since / flies.lasts) : 1;
     if (rat.lifted) { return HallFalls.lifted(rat.lifted); }

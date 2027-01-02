@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 import { Fireball, type Thrown } from '../../effects/spells/fireball';
 import { FireBurst } from '../../effects/spells/fire-burst';
+import type { High } from '../../effects/spells/over-ground';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
 import { ArenaFigure } from '../arena-figure';
 import type { Ring } from '../arena-painter';
@@ -21,6 +22,8 @@ export class HallBalls {
   private static readonly drawn = 0.42;
   all: Ball[] = [];
   private many = 0;
+  // How high the floor is, where it is not all of one height.
+  high?: High | undefined;
   clear(): void { this.all = []; }
   told(r: Happening): void {
     if (r.kind === 'gathers') { this.all.push({ id: ++this.many, since: 0 }); }
@@ -63,7 +66,7 @@ export class HallBalls {
     const out: Shown[] = [];
     for (const { id, since, thrown } of this.all) {
       const t = since / 1000, { gathers } = HallBalls;
-      const one: Thrown = thrown ? { key: `ball/${id}`, ...thrown }
+      const one: Thrown = thrown ? { key: `ball/${id}`, ...thrown, high: this.high }
         : { key: `ball/${id}`, from: at, up: 1, to: at, far: 1, held: HallBalls.drawing.bind(HallBalls, at, facing) };
       const now = thrown ? t : Math.min(t, gathers * 0.999);
       out.push(still ? Fireball.still(one, now) : Fireball.at(one, now));

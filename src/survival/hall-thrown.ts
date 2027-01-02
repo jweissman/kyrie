@@ -24,10 +24,11 @@ export interface Thrust { squares: number; back?: number; spent?: boolean; far?:
   low?: true }
 // One on its way: how far it goes in a tick; for how many more it is off the floor; whether it is dead; whom it has
 // met; how many more it strikes: none, once it has struck one, or if it was itself struck by somebody thrown; what it
-// keeps of its way for each; once it lies, at which tick it is up again; and, past an edge, where it went over.
+// keeps of its way for each; once it lies, at which tick it is up again; and, past an edge, where it went over. falls:
+// how far down the floor is that it comes to, while it is on its way down there (Ground.high).
 interface Flight { body: Body; by: Place; air: number; dead: boolean; met: Set<string>; strikes: number;
   keeps: number;
-  until?: number; from?: Place }
+  until?: number; from?: Place; falls?: number | undefined; way?: Place }
 
 // Whoever is struck hard goes with the blow (DR-729, OR-14347): off the floor and along it, until they come to rest, or
 // to a wall; the first they meet is struck by them and goes on in their place, less far, and strikes nobody: a blow's
@@ -106,6 +107,7 @@ export class HallThrown {
     for (let i = 0; i < many && !this.stops(flight, [flight.by[0] / many, flight.by[1] / many]); i++) {
       this.meets(flight);
     }
+    if (flight.falls !== undefined && !this.lands(flight, Math.hypot(...flight.by))) { return; }
     flight.air--;
     if (this.sinks(flight)) { return; }
     if (flight.air < 0) { flight.by = [flight.by[0] * slides.keeps, flight.by[1] * slides.keeps]; }
@@ -116,6 +118,36 @@ export class HallThrown {
     if (flight.air > 0 || Math.hypot(...flight.by) > slides.least) { return; }
     this.fight.say({ kind: 'drops', who: body.fighter.id, at: body.at });
     if (flight.dead) { this.ends(flight); } else { flight.until = tick + HallThrown.lies * HallClock.ticks; }
+  }
+  // Over the edge of a terrace, until there is the lower floor under them. Whoever a wall has stopped there falls
+  // straight down.
+  private lands(flight: Flight, pace: number): boolean {
+    const { body, body: { at, round }, falls = 0 } = flight, { ground, say, strikes } = this.fight;
+    const { drop } = HallThrown;
+    const way = flight.way ?? HallThrown.way(flight.by), stood = ground.stood(at, round);
+    if (pace && HallSpace.far(stood, at) >= 0.05) { return false; }
+    if (!pace) { body.at = ground.stood([at[0] + way[0] * round * 2, at[1] + way[1] * round * 2], round); }
+    flight.falls = undefined;
+    [flight.air, flight.by] = [1, [way[0] * drop.keeps, way[1] * drop.keeps]];
+    say({ kind: 'tumbles', who: body.fighter.id, at: body.at, way, deep: falls });
+    if (!flight.dead) { strikes(body, body.fighter.id, { way, rest: falls * drop.hurts }); }
+    flight.dead = !HallRules.up(body.fighter);
+    return true;
+  }
+  // What one who has come down a terrace has left of its way, in squares to a tick; how many squares of a way along
+  // the floor each that it has come down is as good as; how far down is an edge; how far past themselves the lower
+  // floor is; and the least they go over it at.
+  private static readonly drop = { keeps: 0.09, hurts: 1, least: 1, reach: 0.7, pace: 0.12 } as const;
+  // Whether they go over an edge here, with a lower floor past it: they do so once, and are on their way down then.
+  private drops(flight: Flight, to: Place): boolean {
+    const { ground } = this.fight, { body: { at, round } } = flight;
+    if (flight.falls !== undefined || !ground.high) { return flight.falls !== undefined; }
+    const [x, y] = HallThrown.way(flight.by), on = round + HallThrown.drop.reach;
+    const past: Place = [to[0] + x * on, to[1] + y * on], deep = ground.high(at) - ground.high(past);
+    if (deep < HallThrown.drop.least || ground.stopped?.(past) || !HallSpace.goes(ground, at, past)) { return false; }
+    const pace = Math.max(HallThrown.drop.pace, Math.hypot(...flight.by));
+    Object.assign(flight, { falls: deep, way: [x, y], by: [x * pace, y * pace] });
+    return true;
   }
   // Past an edge nothing bears them, and they go down there once they are no longer in the air.
   private sinks(flight: Flight): boolean {
@@ -151,8 +183,8 @@ export class HallThrown {
   private stops(flight: Flight, [x, y]: Place): boolean {
     const { body } = flight, { ground } = this.fight, to: Place = [body.at[0] + x, body.at[1] + y];
     const stood = ground.stood(to, body.round);
-    const over = this.over(flight, to, stood);
-    if (ground.clear(body.at, to) && (over || HallSpace.far(stood, to) < 0.05)) {
+    const over = this.over(flight, to, stood), up = HallSpace.goes(ground, body.at, to);
+    if (up && (over || HallSpace.far(stood, to) < 0.05 || this.drops(flight, to))) {
       if (over) { flight.from ??= body.at; }
       body.at = to;
       this.fight.passes(to, body.round, HallThrown.way(flight.by));

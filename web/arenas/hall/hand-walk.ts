@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import type { Ground } from '../../../src/survival/hall-types';
 import { ArenaGait } from '../arena-gait';
 import type { ArenaGround } from '../arena-ground';
 
@@ -27,8 +28,16 @@ export class HandWalk {
   private static readonly rises = { least: 0.7, each: 0.09 } as const;
   // How high they are now.
   up = 0;
+  // How high that is which they are over, where the floor is not all of one height: of a leap from one to another, as
+  // far as they have come between the two.
+  get floor(): number | undefined {
+    const { ground, leap, at } = this;
+    if (!ground.high || !leap) { return ground.high?.(at); }
+    const from = ground.high(leap.from);
+    return from + (ground.high(leap.to) - from) * Math.min(1, leap.since / leap.lasts);
+  }
   private side = 1;
-  constructor(private readonly ground: ArenaGround, start: Point) { this.at = ground.stood(start); }
+  constructor(private readonly ground: ArenaGround & Partial<Ground>, start: Point) { this.at = ground.stood(start); }
   // To a place, round what is between; where that is, if there is a way.
   to(place: Point): Point | undefined { this.way = this.ground.way(this.at, place); return this.goal; }
   get goal(): Point | undefined { return this.way.at(-1); }
@@ -58,7 +67,7 @@ export class HandWalk {
   // else along their way. Whether they went.
   on(ms: number, heading?: Point): boolean {
     if (this.aloft(ms)) { return false; }
-    const from = this.at, far = this.full * ms / 1000;
+    const from = this.at, far = this.full * (this.ground.slows?.(from) ?? 1) * ms / 1000;
     if (heading) { this.way = []; }
     if (heading?.some(Boolean)) { this.goes(heading, far); } else { this.along(far); }
     const went = Math.hypot(this.at[0] - from[0], this.at[1] - from[1]), pace = Math.min(1, went / (far || 1));

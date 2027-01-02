@@ -37,8 +37,8 @@ export class HallCrowd {
     if (size) { this.ways = { near: new HallWays(ground, size, 3), off: new HallWays(ground, size, 15) }; }
   }
   // How far one goes in a tick, with whatever slows it; and whether it goes at all, which one that is held does not.
-  private static pace({ pace, slow = 1, quick = 1, cold = 1, slips = 1 }: Body): number {
-    return pace * slow * quick * cold * slips / HallClock.ticks;
+  private pace({ at, pace, slow = 1, quick = 1, cold = 1, slips = 1 }: Body): number {
+    return pace * slow * quick * cold * slips * (this.ground.slows?.(at) ?? 1) / HallClock.ticks;
   }
   private static goes(this: void, { pace, slow = 1, cold = 1 }: Body): boolean { return pace * slow * cold > 0; }
   static large({ round }: Body): boolean { return round >= this.heavy; }
@@ -49,7 +49,7 @@ export class HallCrowd {
   }
   private flies(foe: Body, [x, y]: Place): void {
     const to: Place = [foe.at[0] + x, foe.at[1] + y], { lasts } = HallCrowd;
-    if (this.ground.clear(foe.at, to)) { foe.at = to; }
+    if (HallSpace.treads(this.ground, foe.at, to)) { foe.at = to; }
     foe.flung = Math.hypot(x, y) < 0.05 ? undefined : [x * lasts, y * lasts];
   }
   // A tick of all who can go, each toward whom it takes for whoever plays, and all by the one field of ways to them.
@@ -66,7 +66,7 @@ export class HallCrowd {
       const to = whom(foe), far = own ? HallSpace.far(foe.at, own)
         : HallSpace.far(foe.at, to.at) - to.round - foe.round - Math.min(HallCrowd.close, (foe.reach ?? 1) / 2);
       if (far <= 0 || foe.to === 'stays') { continue; }
-      const by = HallCrowd.pace(foe) * (foe.quick ? 1 : this.free.get(foe) ?? 1);
+      const by = this.pace(foe) * (foe.quick ? 1 : this.free.get(foe) ?? 1);
       const goal = own ?? (to.image ? this.led(foe, to, you) : this.next(foe, at));
       foe.at = HallSpace.toward(foe.at, goal, Math.min(by, far));
     }
@@ -74,7 +74,7 @@ export class HallCrowd {
     for (const [i, foe] of going.entries()) {
       foe.at = this.stands(foe);
       if (foe.to === 'stays' || foe.flung) { continue; }
-      const went = HallSpace.far(from[i]!, foe.at) / HallCrowd.pace(foe), was = this.free.get(foe) ?? 1;
+      const went = HallSpace.far(from[i]!, foe.at) / this.pace(foe), was = this.free.get(foe) ?? 1;
       this.free.set(foe, Math.max(HallCrowd.least, Math.min(1, was + (went > was * 0.7 ? 0.15 : -0.15))));
     }
   }
@@ -90,7 +90,8 @@ export class HallCrowd {
   // Toward an image: straight, where there is nothing between; but round whoever plays, where they are in the way.
   private led(foe: Body, { at: to }: Target, { at, round }: Target): Place {
     const { near, past } = HallCrowd, least = round + foe.round + past;
-    if (HallSpace.far(foe.at, to) > near * 2 || !this.ground.clear(foe.at, to)) { return this.next(foe, at); }
+    const { ground } = this;
+    if (HallSpace.far(foe.at, to) > near * 2 || !HallSpace.treads(ground, foe.at, to)) { return this.next(foe, at); }
     if (HallSpace.past(foe.at, to, at) >= least || HallSpace.far(foe.at, to) < HallSpace.far(at, to)) { return to; }
     const [x, y] = HallSpace.way(foe.at, to), side = (foe.at[0] - at[0]) * -y + (foe.at[1] - at[1]) * x < 0 ? -1 : 1;
     const wide = (least + past) * side;
@@ -98,7 +99,7 @@ export class HallCrowd {
   }
   private next(foe: Body, to: Place): Place {
     const { ways, ground } = this, far = HallSpace.far(foe.at, to);
-    if (!ways || (far < HallCrowd.near && ground.clear(foe.at, to))) { return to; }
+    if (!ways || (far < HallCrowd.near && HallSpace.treads(ground, foe.at, to))) { return to; }
     const [x, y] = ways[far > HallCrowd.off ? 'off' : 'near'].next(foe.at) ?? to, [dx, dy] = foe.lane ?? [0, 0];
     // One that is held up leaves its lane, or a wall beside the way would keep it there.
     return (this.free.get(foe) ?? 1) < 0.6 ? [x, y] : [x + dx, y + dy];

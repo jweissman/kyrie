@@ -32,11 +32,11 @@ export class HallPlaced implements HallFloor {
   private roomed(): boolean { const { room } = this; this.room = false; return room; }
   async ready(): Promise<void> { await this.floors.ready(); }
   drop(): void { this.floors.drop(); this.standing.drop(); }
-  laid({ size, points, by, ms }: Seen): Laid {
+  laid({ size, points, by, ms, up }: Seen): Laid {
     const { lens, standing, storeys } = this, page: [number, number] = [...size];
     this.room = true;
     const jar = this.painter.rounds?.(this.arena, HallPlaced.jar) ? HallPlaced.jar : undefined;
-    const { place } = ArenaPlaced.laid({ storeys, standing }, { lens, size, points, at: by[0]! }, ms);
+    const { place } = ArenaPlaced.laid({ storeys, standing }, { lens, size, points, at: by[0]!, up }, ms);
     // Whoever plays is the fight's own, and stands first.
     const [, ...people] = standing.who(points, page);
     return { tiles: [], over: [], ...place && { place }, jar,

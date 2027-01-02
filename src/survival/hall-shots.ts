@@ -204,7 +204,7 @@ export class HallShots {
   }
   // Whether it got as far as a place, and was stopped by nothing.
   private goes(bolt: Bolt, to: Place, by: number): boolean {
-    if (!this.ground.clear(bolt.at, to)) { this.stops(bolt, 'wall'); return false; }
+    if (!HallSpace.goes(this.ground, bolt.at, to)) { this.stops(bolt, 'wall'); return false; }
     [bolt.at, bolt.left] = [to, bolt.left - by];
     return true;
   }

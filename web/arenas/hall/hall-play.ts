@@ -2,7 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallChoices } from '../../../src/survival/hall-choices';
 import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
-import type { Calling, Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
+import type { Calling, Ground, Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
 import { ArenaFigure } from '../arena-figure';
 import type { Loosing } from '../arena-painter';
 import type { ArenaGround } from '../arena-ground';
@@ -71,7 +71,7 @@ export class HallPlay {
   readonly casts = new HallCasts();
   readonly wields = new HallWields();
   readonly bolts = new HallBolts(this.where.bind(this), HallTaken.meets);
-  readonly ground: ArenaGround;
+  readonly ground: ArenaGround & Ground;
   // How many bolts and blows have met anything, and how many rats have fallen.
   done = { met: 0, fell: 0 };
   // What whoever plays has done by hand since the page was opened, so that they need not be told how any more: how far
@@ -102,6 +102,8 @@ export class HallPlay {
   constructor(private readonly rules: Runs, readonly room: Room = HallRoom.room(), hall?: HallPlay,
     private readonly plain = false) {
     this.ground = hall?.ground ?? HallRoom.ground(room);
+    const high = this.ground.high?.bind(this.ground);
+    for (const one of [this.rats, this.stones, this.balls, this.hexes, this.bolts]) { one.high = high; }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
     this.novas = new HallNovas();
     this.walk = new HandWalk(this.ground, room.start);

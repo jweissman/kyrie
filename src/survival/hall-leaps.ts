@@ -57,11 +57,15 @@ export class HallLeaps implements Mind {
     for (let i = 0; i < ways; i++) {
       const turn = first + i * 2 * Math.PI / ways, way: Place = [Math.cos(turn), Math.sin(turn)];
       let far = least;
-      while (far < most && ground.clear([x, y], [x + way[0] * (far + 1), y + way[1] * (far + 1)])) { far += 0.5; }
+      const [a, b] = way;
+      while (far < most && HallSpace.treads(ground, [x, y], [x + a * (far + 1), y + b * (far + 1)])) { far += 0.5; }
       const at: Place = [x + way[0] * far, y + way[1] * far];
-      if (far >= most || !ground.clear([x, y], at)) { continue; }
+      if (far >= most || !HallSpace.treads(ground, [x, y], at)) { continue; }
       if (HallSpace.far(ground.stood(at, foe.round), at) > 0.05) { continue; }
-      return { at, from: [at[0] + way[0] * 0.6, at[1] + way[1] * 0.6] };
+      const from: Place = [at[0] + way[0] * 0.6, at[1] + way[1] * 0.6];
+      // Nobody comes down who would have to come from lower: where whoever plays is over the rest, it is by the steps.
+      if (ground.high && ground.high([at[0] + way[0], at[1] + way[1]]) < ground.high(at) + 1) { continue; }
+      return { at, from };
     }
     return undefined;
   }

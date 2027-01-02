@@ -39,6 +39,7 @@ export class HallPieces {
       const back: Point = [-r.way[0] * 0.6, -r.way[1] * 0.6];
       this.throws({ at: r.at, of: 'stone', many: Math.min(9, Math.round(r.hard * 3.5)), pace: 2.4, way: back, up: 0.4 });
     }
+    if (r.kind === 'tumbles') { this.throws({ at: r.at, of: 'stone', many: 8, pace: 2.6, way: r.way }); }
     if (r.kind === 'sinks') {
       const after = HallFalls.sinks(r.deep), far = r.pace * after / 1000;
       this.throws({ at: [r.at[0] + r.way[0] * far, r.at[1] + r.way[1] * far], of: 'water', many: 26, pace: 4.2, up: 0.1,

@@ -17,7 +17,7 @@ const floors = [HarbourBay, PalaceCourt, KingsCourt, GroveCorner, WendingCross].
 
 // How many squares of each of the older places are still gone through: theirs to mend, and never more (OR-14428).
 const owed: Readonly<Record<string, number>> = { 'harbour-bay': 4, 'palace-court': 9, 'palace-court-terrace': 8,
-  'kings-court': 52, 'kings-court-gardens': 10, 'grove-corner': 44, 'grove-terrace': 12, 'grove-spring': 17 };
+  'kings-court': 4, 'kings-court-gardens': 10, 'grove-corner': 44, 'grove-terrace': 12, 'grove-spring': 17 };
 
 describe('what stands in a place of solids', () => {
   for (const laid of floors) {
