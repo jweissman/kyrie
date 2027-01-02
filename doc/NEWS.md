@@ -629,6 +629,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The nova is one sphere** (OR-14414): it goes out through everybody, pillar or no pillar, and what one has stacked is in its skin: fire, cold or lightning; a charm in its slot makes a second follow, or draws them in first, or lets it stand.
 - **People are better made** (DR-769, DR-770): grown proportions, hands that close on what they hold, cloth that goes with the knee; and nine are modelled from their paintings, each kept by its painting's id.
 - **The hall opens without a hitch** (OR-14392): in the middle of five tries the longest picture is 30 ms, where it was 483; and one command measures from the key to the picture.
+- **Every fire is the one fire** (OR-14413): a brazier's sits in its bowl, and flames begin where the fuel is.
+- **One fights on the village green** (OR-14437, DR-772): the run is the hall's, drawn in the place's own daylight among its people; the quay and the terraces are next.
+- **Thatch, turf and paths are drawn from close to** (OR-14424): straw in courses, tufts of grass, and earth with stones in it.
+- **The road to Dun Rierdan is walked from end to end** (OR-14429, DR-757): five countries over a ground that rises and falls, each in a later light. The wood is bare yet.
 
 ## Next to land
 
