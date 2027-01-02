@@ -1,4 +1,4 @@
-import { Bone } from './bones';
+import { Bone, Bones } from './bones';
 import { Ink } from './inks';
 import type { Mesh } from './mesh';
 import { Space, type V } from './space';
@@ -9,8 +9,7 @@ import type { Tailor } from './tailor';
 export class ArmsMesh {
   private readonly hand: V;
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
-    const { hand, end } = to.j.arms[1];
-    this.hand = Space.between(hand, end, 0.55);
+    this.hand = Bones.grip(to.j.arms[1]);
     by.part('staff', () => { this.staff(); });
     by.part('club', () => { this.club(); });
     by.part('sword', () => { this.sword(); });
@@ -43,12 +42,12 @@ export class ArmsMesh {
     const blade = [this.ring([4, 2.1, 0.7], steel, 4), this.ring([38, 1.6, 0.5], steel, 4)];
     to.limbs(blade);
     by.shut(blade[1]!, this.point(45, 40, steel));
-    const guard = [this.ring([2.8, 5.6, 1], gold, 4), this.ring([4.4, 5.6, 1], gold, 4)],
+    const guard = [this.ring([3.48, 5.6, 1], gold, 4), this.ring([4.95, 5.6, 1], gold, 4)],
       end = this.ring([-5.4, 1.7], gold, 5);
     to.limbs(guard);
     by.shut(guard[0]!);
     by.shut(guard[1]!);
-    by.tube(this.ring([-4, 0.9], leather, 4), this.ring([2.8, 0.9], leather, 4));
+    by.tube(this.ring([-4, 1.2], leather, 4), this.ring([3.48, 1.2], leather, 4));
     by.shut(end, this.point(-3.8, -5.4, gold));
     by.shut(end, this.point(-7, -5.4, gold));
   }

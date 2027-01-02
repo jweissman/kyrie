@@ -10,8 +10,9 @@ import { Rig } from '../../web/arenas/beasts/rig';
 import { SnakeBone } from '../../web/arenas/beasts/snake-frame';
 import { TwoBone } from '../../web/arenas/beasts/two-frame';
 import { Bone, Bones } from '../../web/arenas/figure/bones';
+import { Callings } from '../../web/arenas/figure/callings';
 import { FigureMesh } from '../../web/arenas/figure/figure-mesh';
-import { Looks, type Face, type Look } from '../../web/arenas/figure/inks';
+import { Ink, Looks, type Face, type Look } from '../../web/arenas/figure/inks';
 import { Mesh, type Made } from '../../web/arenas/figure/mesh';
 import { PersonPlayed, type Played } from '../../web/arenas/figure/played';
 import { Poses } from '../../web/arenas/figure/poses';
@@ -23,7 +24,7 @@ import { Tailor } from '../../web/arenas/figure/tailor';
 
 export type Pose = 'stand' | 'walk' | 'run' | 'strike' | 'hurt' | 'fall';
 export type Focus = 'whole' | 'head' | 'left' | 'right' | 'chest' | 'feet';
-export interface Point { at: V; normal: V; ink: V; bone: number }
+export interface Point { grip?: boolean; at: V; normal: V; ink: V; bone: number }
 export interface Study { points: Point[]; faces: number[][]; head: number }
 
 export class Sitter {
@@ -110,7 +111,8 @@ export class Sitter {
     const y = adult ? side - axis * (1 - Stature.across) : side;
     const normal = Space.unit(Space.from([m[3]!, m[7]!, m[11]!], Rig.put(m, [p[6]!, p[7]!, p[8]!])));
     const i = p[12]! * 4, ink: V = [row[i]! * p[13]!, row[i + 1]! * p[13]!, row[i + 2]! * p[13]!];
-    return { at: [x * wide, y * wide, z * tall], bone, normal, ink };
+    const grip = adult && bone === Bone.right && p[12] === Ink.skin;
+    return { at: [x * wide, y * wide, z * tall], bone, normal, ink, grip };
   }
   // The shared rest pose keeps the eyes level across stances.
   bust(): Study {
@@ -133,9 +135,11 @@ export class Sitter {
   // Strip off boots, hair, weapons and hats for the anatomical landmarks. Keep the same face and build.
   neutral(plain = false, original = false): Study {
     const rest = Bones.of(Bones.rest);
-    if (!plain) { return this.posed(rest, rest, 0, { adult: !original }); }
+    if (!plain && !this.parts['right grip']) { return this.posed(rest, rest, 0, { adult: !original }); }
     const faces: number[][] = [];
-    const parts = ['trunk', 'trunk.under', 'left fingers', 'right fingers', 'legs', 'feet', 'portrait', 'scalp'];
+    const parts = plain ? ['trunk', 'trunk.under', 'left fingers', 'right fingers', 'legs', 'feet', 'portrait', 'scalp']
+      : [...this.look.parts.filter(p =>
+        p !== 'right grip' && !Callings.weapons.includes(p)), 'right fingers'];
     for (const part of parts) {
       const [first, count] = this.mesh.parts[part]!;
       for (let i = first * 3; i < (first + count) * 3; i += 3) {

@@ -7264,3 +7264,11 @@ Trade-off: things compete with spells for five places, so a place has to be wort
   the bare rig and the other peoples.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-human-cut.md). Revises DR-757. Row OR-14320.
+
+### DR-760 · Join the thumb to the palm and close the fingers around the haft · 2027-01-01 · active
+
+The human thumb grows from the palm. A hand holding a weapon turns with its socket through the stroke.
+The fingers cross the haft, leaving a clear passage for it between palm and fingertips. The guard and pommel
+sit outside the hand. Preserve the grip when the load calls for simpler clothing.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-grip.md). Adds to DR-759. Row OR-14320.

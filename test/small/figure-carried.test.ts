@@ -22,6 +22,23 @@ const staff = (move: Move, part: number): [V, V, V] => {
   return [-58, 0, 64].map(up => Bones.moved(rows, Bone.right, [hand[0], hand[1], hand[2] + up])) as [V, V, V];
 };
 
+test('the wrist stays behind the knuckles through both a sword stroke and a thrust', () => {
+  const poses = new Poses();
+  for (const stance of ['square free blade shield', 'square free staff empty'] as const) {
+    let last: V | undefined;
+    for (let i = 0; i <= 32; i++) {
+      const [a, b, t] = poses.once('strike', i / 32, stance);
+      const rows = poses.rows.slice(a * Bones.wide, (a + 1) * Bones.wide)
+        .map((x, k) => x + t * (poses.rows[b * Bones.wide + k]! - x));
+      const wrist = Bones.moved(rows, Bone.hand + 1, rest.hand), centre = Bones.moved(rows, Bone.right, hand);
+      const forward = Space.unit(Bones.moved(rows, Bone.right, [1, 0, 0], true));
+      expect(Space.dot(Space.from(wrist, centre), forward), stance).toBeGreaterThan(4);
+      if (last) { expect(Space.dot(forward, last), stance).toBeGreaterThan(0.7); }
+      last = forward;
+    }
+  }
+});
+
 describe('a staff, as its bearer goes', () => {
   // It is square to the fore-arm, or nearly so, or nobody could have hold of it.
   test('at a run it is aslant in the fist, its head before them and up, and clear of the floor', () => {

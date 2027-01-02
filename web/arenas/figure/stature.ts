@@ -11,7 +11,7 @@ export class Stature {
   static readonly centre: V = [Bones.still.head[0], 0, 100];
 
   private static readonly arms = Bones.still.arms;
-  static readonly weapon = Space.between(this.arms[1].hand, this.arms[1].end, 0.55);
+  static readonly weapon = Bones.grip(this.arms[1]);
   static readonly shield = Space.between(this.arms[0].elbow, this.arms[0].hand, 0.55);
 
   static fixed(bone: number, ink: number): V | undefined {

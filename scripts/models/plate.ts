@@ -25,13 +25,13 @@ export class Plate {
     canvas.height = h;
     canvas.getContext('2d')!.putImageData(new ImageData(pixels, w, h), 0, 0);
   }
-  private static project({ at, normal, ink, bone }: Point, { yaw, pitch, mode }: View): Vertex {
+  private static project({ at, normal, ink, bone, grip }: Point, { yaw, pitch, mode }: View): Vertex {
     const { f, r, u } = Space.turned(yaw, -pitch);
     const n = Space.dot(normal, f), light = 0.64 + Space.dot(normal, u) * 0.46
       + Space.dot(normal, r) * 0.36 + Math.max(0, n) * 0.25 + 0.22 * (1 - Math.abs(n)) ** 4;
     const k = Math.max(0.32, light);
     if (mode === 'Clay') { ink = [199, 176, 148]; }
-    return { x: -Space.dot(at, r), y: -Space.dot(at, u), z: Space.dot(at, f), bone,
+    return { x: -Space.dot(at, r), y: -Space.dot(at, u), z: Space.dot(at, f), bone: grip ? Bone.hand + 1 : bone,
       rgb: mode === 'Silhouette' ? [28, 31, 32] : [ink[0] * k, ink[1] * k, ink[2] * k] };
   }
   private frame(pts: Vertex[], { focus, zoom }: View, head: number): void {

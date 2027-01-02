@@ -38,32 +38,37 @@ export class Callings {
     const { look, stance } = this.clad(calling, on, inks);
     return { stance, look: this.human(look) };
   }
+  static readonly weapons: readonly string[] = ['staff', 'sword', 'spear', 'axe', 'hammer', 'club'];
   // Once the whole outfit is known, choose the hands for its grips. Mail with a shield and a cloak leaves
   // little room for trimmings. The common bare rig and other peoples keep their own parts.
   static human(look: Look): Look {
     const { parts } = look, worn = new Set(parts);
-    if (worn.has('trunk') || !worn.has('hands')) { return { ...look, adult: true }; }
-    const weapon = ['staff', 'sword', 'spear', 'axe', 'hammer', 'club'].some(p => worn.has(p));
+    const weapon = this.weapons.some(p => worn.has(p));
+    if (!worn.has('hands') || (worn.has('trunk') && !weapon)) { return { ...look, adult: true }; }
     const mail = worn.has('mail'), coat = mail || worn.has('jerkin'), covered = worn.has('cloak.mail');
     const heavy = (mail || covered) && worn.has('shield');
-    const fine = !coat && !worn.has('shield') && !worn.has('cloak') && !worn.has('cowl') && !worn.has('hood');
+    const fine = !worn.has('trunk') && !coat && !worn.has('shield')
+      && !worn.has('cloak') && !worn.has('cowl') && !worn.has('hood');
     const boots = worn.has('shoes') && !(heavy && (worn.has('cowl') || worn.has('hood')));
     const tucked = boots && worn.has('hose') && worn.has('shafts');
     const on = parts.filter(p => p !== 'hands' && !(boots && p === 'shoes') && !(fine && p === 'head')
       && !(tucked && p === 'hose'));
     if (tucked) { on.push(worn.has('robe') ? 'stockings' : 'breeches'); }
     if (fine && !worn.has('portrait')) { on.push('portrait'); }
-    if (heavy && mail && worn.has('stones')) { on.push('hands'); } else {
-      on.push(worn.has('shield') ? 'left grip' : 'left fingers', weapon ? 'right grip' : 'right fingers');
-    }
+    on.push(worn.has('shield') ? 'left grip' : 'left fingers', weapon ? 'right grip' : 'right fingers');
     if (boots) { on.push('boots'); }
-    if (!heavy) {
+    if (!heavy && !worn.has('trunk') && !worn.has('stones')) {
       on.push(worn.has('girdle') ? 'buckle' : 'clasp');
       if (!worn.has('cowl') && !worn.has('hood')) { on.push(coat ? 'gorget' : 'collar'); }
-      if (worn.has('tunic') && !(mail && worn.has('stones'))) { on.push('cuffs'); }
+      if (worn.has('tunic') && !(mail && covered)) { on.push('cuffs'); }
       if (fine && worn.has('tunic')) { on.push('laces'); }
     }
-    const cut = on.map(p => /^(tunic|robe|mail|jerkin)(\.|$)/.test(p) ? 'fitted ' + p : p);
+    // Keep the socket even on a heavily laden figure. Simplify the sleeves hidden under
+    // armour first, then the coat under a cloak.
+    const cut = on.map(p => {
+      if ((coat && p === 'tunic') || (covered && worn.has('stones') && p === 'mail')) { return p; }
+      return /^(tunic|robe|mail|jerkin)(\.|$)/.test(p) ? 'fitted ' + p : p;
+    });
     return { ...look, parts: cut, adult: true };
   }
   static clad(calling: string, on: Readonly<Record<string, string | undefined>>, inks: Partial<Inks> = {}): Dressed {

@@ -50,7 +50,7 @@ export class Stances {
   // Where a thing in the right hand is held, how far the hand keeps to it, and the way the thing stands from it: to the
   // right, before them, and up. A blade is held low, its point before them.
   private static readonly blade: Readonly<Record<'stand' | 'walk', readonly [V, number, V]>> = {
-    stand: [[26, 8, 58], 1, [0.2, 0.72, -0.5]], walk: [[24, 6, 58], 0.6, [0.15, 0.8, -0.4]] };
+    stand: [[25, 5, 55], 1, [0.13, 1, -0.12]], walk: [[24, 5, 55], 0.8, [0.15, 1, -0.08]] };
   private static holding(right: 'staff' | 'blade', move: Move, pose: Pose): Pose {
     const [left, own] = pose.arms, [to, by, way] = move === 'run' ? this.carried(right, pose) : right === 'staff'
       ? this.staff(move, pose) : this.blade[move];
