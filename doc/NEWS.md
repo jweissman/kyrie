@@ -655,6 +655,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A flask of oil goes in a place, as the rope does** (OR-14435): thrown, laid as a pool, or broken on whoever strikes. It is next to nothing alone, and three times the harm of any fire.
 - **A web lies on the floor as high as it is there** (OR-14437), holds to the side of what it meets, and stops at an edge. Gold that lies close together is seen as one larger piece (OR-14393).
 - **One blow never fells whoever plays from full health** (OR-14444): it leaves one point, and the next one fells.
+- **The view of a fight stops at the edge of a small place** (OR-14437), so that the quay's wall goes on to both sides of the page, and nobody dead is drawn standing.
 
 ## Next to land
 
