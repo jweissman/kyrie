@@ -9,6 +9,8 @@ import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import type { Frame, Thing } from '../web/arenas/arena-painter';
 import { HallHigh } from '../web/arenas/hall/hall-high';
 import { HallRoom } from '../web/arenas/hall/hall-room';
+import { WebGrounds } from '../web/arenas/hall/web-grounds';
+import { WebHung } from '../web/effects/spells/web-hung';
 
 // The king's court and his gardens over it, as the one floor that a fight is had on (DR-772, OR-14437).
 const floor = (kind: string): ReturnType<typeof HallRoom.sheet> =>
@@ -28,6 +30,18 @@ const begun = (foes: readonly Body[], at: Place, signs = true): HallFight => {
 const gardens: Place = [7.6, 17];
 
 describe('a fight on the terraces', () => {
+  test('a web lies on the floor as high as it is there, and no rope of it goes over an edge or what stands', () => {
+    for (const [i, at] of [gardens, [8.6, 11], [18, 11.5]].entries()) {
+      const { ropes } = WebHung.hung(`web/${i}`, new WebGrounds(ground, at as Place, 4));
+      expect([ropes.length > 12, ropes.every(r => r.laid)]).toEqual([true, true]);
+      for (const { from, to, frays } of ropes) {
+        for (let n = 0; n <= 20; n++) {
+          const part = n / 20, on = (k: 0 | 1): number => from.at[k] + (to.at[k] - from.at[k]) * part;
+          expect(!ground.stopped([on(0), on(1)]) || frays && part > 0.8).toBe(true);
+        }
+      }
+    }
+  });
   test('is on both floors, begun from either, and a stair goes evenly from the one to the other', () => {
     const above = floor('kings-court-gardens');
     expect([above.step, above.doors]).toEqual([court.step, court.doors]);

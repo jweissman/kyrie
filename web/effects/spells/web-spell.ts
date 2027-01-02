@@ -4,8 +4,9 @@ import { Flame } from './flame';
 import type { Piece } from './piece';
 import { WebHung, type Hung, type Pair, type Rope } from './web-hung';
 
-// Somebody in it: where, how wide and how tall they are, and for how many seconds it has had them.
-export interface Caught { key: string; at: Point; round: number; tall: number; since: number }
+// Somebody in it: where, how wide and how tall they are, and for how many seconds it has had them. apart: whether they
+// are past an edge from it, so that no rope goes to them but those about them.
+export interface Caught { key: string; at: Point; round: number; tall: number; since: number; apart?: boolean }
 // gone: for how many seconds it has been going, if it is, and fire: the place that fire came to it from, if one did.
 export interface Webbed extends Hung { caught: readonly Caught[]; gone?: number; fire?: Point | undefined }
 type Out = Record<'under' | 'among', Piece[]>;
@@ -57,6 +58,7 @@ export class WebSpell {
   private static pulled({ knots, caught, gone }: Webbed, t: number): ReadonlyMap<Held, Held> {
     const out = new Map<Held, Held>();
     for (const one of gone === undefined ? caught : []) {
+      if (one.apart) { continue; }
       const { at: [x, y], tall, since } = one, high = tall * 0.55, pull = this.pull(one, t);
       for (const [i, knot] of WebHung.near({ at: [x, y], up: high }, knots).slice(0, 2).entries()) {
         if (i && since > this.snaps(one)) { continue; }
@@ -113,7 +115,7 @@ export class WebSpell {
   private static film(web: Webbed, [a, b]: Pair, [t, own]: Point, out: Piece[]): void {
     const torn = web.fire ? 0 : web.gone ?? 0, much = F.soft((t - a.flung - 0.18) / 0.3) * (1 - F.soft(torn / 0.25));
     if (much <= 0) { return; }
-    const line: Held[] = [], how = { t, torn: 0, free: 0 }; let wide = 0;
+    const line: Held[] = [], how = { t, torn: 0, free: 0 }, { laid } = a; let wide = 0;
     for (const u of [0, 0.24, 0.48, 0.72]) {
       const p = this.place(a, u, how), q = this.place(b, u, how);
       line.push({ at: [(p.at[0] + q.at[0]) / 2, (p.at[1] + q.at[1]) / 2], up: (p.up + q.up) / 2 });
@@ -121,8 +123,9 @@ export class WebSpell {
     }
     const [knot, end] = [line[0]!, line[3]!], from = this.burnt(web, knot.at), to = this.burnt(web, end.at);
     if (from > 0.5 && to > 0.5) { return; }
-    out.push({ of: 'webSilk', at: knot.at, row: Math.min(knot.at[1], end.at[1]) - 0.06, box: [0, 0, 0, 0], line,
-      wides: [0.02, wide], form: [0, WebHung.off(knot, end), much, own * 3.7], turned: [from, to, 0, 0] });
+    out.push({ of: 'webSilk', at: knot.at, row: this.row(knot, end, a.laid) - 0.01, box: [0, 0, 0, 0], line,
+      wides: [0.02, wide], form: [0, WebHung.off(knot, end), much, own * 3.7],
+      turned: [from, to, 0, 0], ...laid && { laid } });
   }
   // Where a part of a rope is. free: how near that is to an end that has come loose.
   private static place({ from, to, sag, flung, stirs = 0, own: [a, b] }: Rope & { stirs?: number }, u: number,
@@ -140,7 +143,7 @@ export class WebSpell {
   // So high, but never under the floor, on which it comes to lie with no sharp bend.
   private static above(up: number): number { return 0.02 + (up + Math.sqrt(up * up + 0.03)) / 2; }
   // Its lengths, by rows of the floor, and the shade beneath.
-  private static lies({ wide, own: [, b], from, to, frays }: Rope, line: readonly Held[], { ages, much, out }:
+  private static lies({ wide, own: [, b], from, to, frays, laid }: Rope, line: readonly Held[], { ages, much, out }:
   { ages: readonly number[]; much: number; out: Out }): void {
     if (ages.every(age => age > 0.55)) { return; }
     const long = WebHung.off(from, to) * 1.05, each = long / this.nodes, box = [0, 0, 0, 0] as const;
@@ -149,11 +152,16 @@ export class WebSpell {
       const form = [i * each, (i + 2) * each, much, b] as const, turned = [ages[i]!, ages[i + 2]!, frays ? 1 : 0,
         long] as const;
       const [w, x] = [i ? 0.5 * wide : wide, i + 2 < this.nodes ? 0.5 * wide : wide];
-      const row = Math.min(part[0]!.at[1], part[2]!.at[1]) - 0.05, { at } = part[1]!;
-      out.among.push({ of: 'webSilk', at, row, box, line: part, wides: [w, x], turns: [before, after], form, turned });
-      out.under.push({ of: 'webShade', at, box, line: part.map(this.floored), wides: [w * 1.3, x * 1.3], form, turned,
+      const row = this.row(part[0]!, part[2]!, laid);
+      const on = { at: part[1]!.at, box, ...laid && { laid } };
+      out.among.push({ of: 'webSilk', ...on, row, line: part, wides: [w, x], turns: [before, after], form, turned });
+      out.under.push({ of: 'webShade', ...on, line: part.map(this.floored), wides: [w * 1.3, x * 1.3], form, turned,
         turns: [before && this.floored(before), after && this.floored(after)] });
     }
+  }
+  // Behind whoever stands at the further end of it; but what lies on the ground is before all the floor that it is on.
+  private static row(a: Held, b: Held, laid?: true): number {
+    return laid ? Math.max(a.at[1], b.at[1]) + 0.1 : Math.min(a.at[1], b.at[1]) - 0.05;
   }
   private static floored(this: void, { at: [x, y], up }: Held): Held {
     return { at: [x + up * 0.16, y + up * 0.1], up: 0 };
@@ -175,7 +183,7 @@ export class WebSpell {
     const come = F.soft(since / 0.25), much = gone === undefined || fire ? 1 : 1 - F.soft(gone / 0.3), b = F.own(`${key}/${own}`)[1];
     const age = this.burnt(web, [x, y]), pulls = 0.05 * this.jerk(caught, t);
     if (much <= 0 || come < 0.05 || age > 0.5) { return out; }
-    for (const p of age < 0 ? this.leads(web, caught, t, [come, much]) : []) { out.push(p); }
+    for (const p of age < 0 && !caught.apart ? this.leads(web, caught, t, [come, much]) : []) { out.push(p); }
     for (const [i, part] of [0.18, 0.38, 0.58, 0.8].entries()) {
       const tilt = (F.part(`${key}/${own}/${i}`) - 0.5) * 0.35 * tall, wide = round * (i === 1 || i === 2 ? 1.2 : 1);
       const line = [0, 0.25, 0.5, 0.75, 1].map((u): Held => ({ at: [x + Math.cos(Math.PI * u * come) * wide, y],

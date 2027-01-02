@@ -11,9 +11,10 @@ export type Drawn = 'flame' | 'roll' | 'nova' | 'fireBody' | 'fireFloor' | 'fire
 // of them its head, and half as wide as that at the most; it has no box. wides: half of how wide it is at its two
 // ends, where it is the length of a stream; turns: the places before its first and after its last, by which it is
 // turned there as the next length is. floor: how high the floor is that it is over, where that is not the one beneath
-// it (HallHigh).
+// it (HallHigh). laid: whether each place of its line is so high over the floor beneath that very place, as of what
+// lies on a stair; any other goes straight from the floor at the one end to the floor at the other.
 export interface Piece { of: Drawn; at: Point; up?: number; box: Box; way?: Point; row?: number; floor?: number;
-  line?: readonly Air[]; wide?: number; wides?: Point; turns?: readonly [Air?, Air?];
+  laid?: true; line?: readonly Air[]; wide?: number; wides?: Point; turns?: readonly [Air?, Air?];
   form: Four; turned?: Four; self?: Four; stood?: Three }
 export interface Air { at: Point; up: number }
 export type Four = readonly [number, number, number, number];

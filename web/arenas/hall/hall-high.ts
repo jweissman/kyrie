@@ -70,12 +70,12 @@ export class HallHigh {
     const high = one.floor ?? this.heights.at(one.at);
     return this.same(high) ? one : { ...one, row: one.row ?? one.at[1], at: this.seen(one.at, high) };
   }
-  // A missile's trail tells how high it is over the floor at each of its places; any other goes straight from the one
-  // end to the other.
+  // A missile's trail, and what is laid, tell how high they are over the floor at each of their places; any other goes
+  // straight from the one end to the other.
   private ribbon(one: Piece, line: readonly Air[]): Piece {
     const { heights } = this, [a, b] = [line[0]!, line.at(-1)!] as const;
     const [from, to] = [one.floor ?? heights.at(a.at), one.floor ?? heights.at(b.at)] as const;
-    const straight = one.of !== 'boltTail', last = line.length - 1;
+    const straight = one.of !== 'boltTail' && !one.laid, last = line.length - 1;
     if (straight && this.same(from) && this.same(to)) { return one; }
     const put = this.put.bind(this, straight ? [from, to] : undefined);
     const [first, next] = one.turns ?? [];

@@ -109,7 +109,7 @@ describe('the spells on the page', () => {
     expect(spells.balls.size).toBe(0);
   });
   test('a web hangs in the air from what stands near it, burns from where the fire came, and is gone', () => {
-    const webs = new HallWebs((_, [x]) => x < 7), rats = new Map();
+    const webs = new HallWebs({ clear: (_, [x]) => x < 7 }), rats = new Map();
     webs.told({ kind: 'spins', web: 1, at: [5, 5], far: 4, lasts: 24 });
     webs.on(1000, rats);
     const shown = (): Shown => webs.shown(rats, false, [0, 0, 20, 20]), { among } = shown();
