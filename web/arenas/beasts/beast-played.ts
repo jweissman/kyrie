@@ -16,7 +16,10 @@ export class BeastPlayed implements Played {
   private static readonly whirls = 2.6;
   static readonly blow = { back: 0.32, home: 0.52 } as const;
   constructor(private readonly poses: Poses, private readonly name: string, private readonly goes: Goes) {}
-  get joints(): Jointed | undefined { return this.goes.joints; }
+  // Put together once: it is asked for of everybody who is thrown in every frame, and by it the ties of a body are
+  // known to be those of another (LooseBody).
+  private joined?: Jointed | undefined;
+  get joints(): Jointed | undefined { return this.joined ??= this.goes.joints; }
   async ready(wait: () => Promise<unknown>): Promise<void> {
     const all: Partial<Body>[] = [{}, { pace: 0.4 }, { pace: 1 }, { swing: 0.5 }, { lies: 1 }, { hurt: 0.2 }];
     if (this.goes.whirl) { all.push({ whirls: 0 }); }

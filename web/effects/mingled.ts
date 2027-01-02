@@ -48,7 +48,7 @@ export class Mingled {
     const { of, at, up = 0, box, way, line } = one, { x, y, scale } = view;
     if (line) { this.ribbon(out, one, view); return; }
     const c = way ? way[0] : 1, s = way ? way[1] : 0, mx = (box[0] + box[2]) / 2, my = (box[1] + box[3]) / 2;
-    const far = way ? Math.hypot(box[2] - box[0], box[3] - box[1]) / 2 : 0;
+    const far = way ? Math.sqrt((box[2] - box[0]) ** 2 + (box[3] - box[1]) ** 2) / 2 : 0;
     const wide = (way ? far : (box[2] - box[0]) / 2) * scale, tall = (way ? far : (box[3] - box[1]) / 2) * scale;
     const px = x + (at[0] + mx * c - my * s) * scale, py = y + (at[1] - up - mx * s - my * c) * scale;
     out.add(of, one, [px - wide, py - tall, px + wide, py + tall]);

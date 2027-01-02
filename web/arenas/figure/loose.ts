@@ -40,7 +40,10 @@ export class Loose {
     return played.pose({ ...body, lies: 0, hurt: 0 }, seconds);
   }
   private begun(body: Body, thrown: Thrown, { who, had }: { who: Who; had: Kept | undefined }): Kept | undefined {
-    const taken = new Set([...this.all.values()].map(k => k.row)), { first, many } = this.poses.loose;
+    const { first, many } = this.poses.loose;
+    // Late in a fight there are more of them than rows, and each without one asks in every frame.
+    if (!had && this.all.size >= many) { return undefined; }
+    const taken = new Set([...this.all.values()].map(k => k.row));
     const row = had?.row ?? Array.from({ length: many }, (_, i) => first + i).find(n => !taken.has(n));
     if (row === undefined) { return undefined; }
     const [a, b, t] = Loose.up(body, who), start = this.poses.row(had ? had.row : t < 0.5 ? a : b).slice();

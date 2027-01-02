@@ -34,10 +34,18 @@ export class HallTaken {
   }
   // How long since, in seconds, all of a blow is seen for whoever asks for less motion.
   private static readonly rests = 0.08;
-  private static struck({ id, who, at, met, since, ...how }: Dealt, still: boolean): Struck {
-    const { up, large } = HallTaken.meets(who);
-    return { ...how, key: `blow/${id}`, at: met?.at ?? at, up: met?.up ?? up, large, since: still ? this.rests
-      : since / 1000 };
+  private static struck(dealt: Dealt, still: boolean): Struck {
+    const known = this.blows.get(dealt) ?? this.dealt(dealt);
+    known.since = still ? this.rests : dealt.since / 1000;
+    return known;
+  }
+  // Nothing of a blow but its age is another from frame to frame: so each is told once.
+  private static readonly blows = new WeakMap<Dealt, Struck>();
+  private static dealt(dealt: Dealt): Struck {
+    const { id, who, at, met, ...how } = dealt, { up, large } = HallTaken.meets(who);
+    const told = { ...how, key: `blow/${id}`, at: met?.at ?? at, up: met?.up ?? up, large };
+    this.blows.set(dealt, told);
+    return told;
   }
   // The places that one has lately come through, the last of them where it is.
   private static through({ arc, flown }: Pick<Bolt, 'arc' | 'flown'>, was: number): Held[] {

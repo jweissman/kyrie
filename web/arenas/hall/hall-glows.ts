@@ -29,8 +29,10 @@ export class HallGlows {
   held([x, y]: Point): Thing { return this.thing({ at: [x, y - 0.01], up: 0 }, HallGlows.box(1, 0), 2.6, false); }
   // Gold, a glint by its own light, which throws none on the floor.
   gold(at: Point, size: number, up: number): Thing {
-    return { ...this.thing({ at, up }, HallGlows.box(5, 0), 0.42 * Math.max(0.1, size), false), glows: true };
+    return { ...this.thing({ at, up }, HallGlows.glint, 0.42 * Math.max(0.1, size), false), glows: true };
   }
+  // One picture for all of them, by which it is known that they are alike (FigureSheet.light).
+  private static readonly glint = HallGlows.box(5, 0);
   // A blow that goes on from whoever it was struck at to another: a crooked line of lights, which dies from its first
   // end.
   shares([x, y]: Point, { shares }: HallSelves): Thing[] {

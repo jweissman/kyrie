@@ -123,20 +123,38 @@ export class HallScene {
           pale: 0.18 };
     });
   }
-  private sparks({ size: [wide, tall], lit: glows, still }: Page): Thing[] {
-    const { size: [w, h], unit, foot } = HallPictures.spark, { lens, play: { sparks: { all } } } = this;
-    const out: Thing[] = [], [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
-    for (const lit of all.values()) {
-      const [x, y] = lit.at;
+  private sparks({ size, lit: glows, still }: Page): Thing[] {
+    const { lens, play: { sparks: { stirs } } } = this, out: Thing[] = [], [l, t] = lens.square([0, 0]),
+      [r, b] = lens.square(size);
+    for (const lit of stirs.values()) {
+      const { at, at: [x, y] } = lit;
       if (x < l || x > r || y < t || y > b) { continue; }
-      if (glows) {
-        out.push(this.glows.gold(lit.at, HallSparks.size(lit), still ? 0.18 : HallSparks.up(lit)));
-        continue;
-      }
-      // Small as it comes, and so more points to a square.
-      out.push({ key: 'hall/spark', picture: this.spark, cut: [0, 0, w, h], shade: [w, 0, w, h], foot,
-        unit: unit / Math.max(0.1, HallSparks.size(lit)), at: lit.at, up: 0.18, wide: 0.15 });
+      out.push(glows ? this.glows.gold(at, HallSparks.size(lit), still ? 0.18 : HallSparks.up(lit))
+        : this.small(at, HallSparks.size(lit)));
     }
+    return out;
+  }
+  // Those that lie still, each the same thing in every frame, the furthest from the eye first.
+  private lying({ size, lit: glows }: Page): Thing[] {
+    const { lens, play: { sparks } } = this, all = sparks.lying(lens.square([0, 0]), lens.square(size));
+    return glows ? all.map(lit => lit.rests ??= this.glows.gold(lit.at, 1, 0.18))
+      : all.map(({ at }) => this.small(at, 1));
+  }
+  // Small as it comes, and so more points to a square.
+  private small(at: Point, size: number): Thing {
+    const { size: [w, h], unit, foot } = HallPictures.spark;
+    return { key: 'hall/spark', picture: this.spark, cut: [0, 0, w, h], shade: [w, 0, w, h], foot,
+      unit: unit / Math.max(0.1, size), at, up: 0.18, wide: 0.15 };
+  }
+  // Two that are each in order already, as one that is; of those in one row, what lies still is the first.
+  private static merged(some: readonly (Stood | Thing)[], lying: readonly Thing[]): (Stood | Thing)[] {
+    const out: (Stood | Thing)[] = [];
+    let i = 0;
+    for (const one of some) {
+      while (i < lying.length && lying[i]!.at[1] <= one.at[1]) { out.push(lying[i++]!); }
+      out.push(one);
+    }
+    while (i < lying.length) { out.push(lying[i++]!); }
     return out;
   }
   // What they have lost of late, over whoever stands by them. It stands where they do, a hair nearer the eye, and is
@@ -175,8 +193,8 @@ export class HallScene {
   private foes({ points, size: [wide, tall], still, lit }: Page): (Stood | Thing)[] {
     const { lens, play: { rats: { all } } } = this, [l, t] = lens.square([0, 0]), [r, b] = lens.square([wide, tall]);
     return [...all]
-      .filter(([, rat]) => !(lit && HallFalls.burnt(rat) === 1))
       .filter(([, { kind, at: [x, y] }]) => kind !== 'rat' && x > l - 2 && x < r + 2 && y > t - 1 && y < b + 4)
+      .filter(([, rat]) => !(lit && HallFalls.burnt(rat) === 1))
       .flatMap(([n, rat]) => {
         const at = HallFalls.at(rat, still), held = rat.held && !lit && rat.dead === undefined;
         const unit = lens.scale * points, [x, y] = this.put(at, points);
@@ -256,14 +274,14 @@ export class HallScene {
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const spells = lit ? this.burns(page) : undefined;
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
-    const things = [...this.rats(page, made), ...this.sparks(page), ...who,
+    const some = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
       ...play.found.things(), ...play.pieces.things([...lens.square([0, 0]), ...lens.square(size)], !jar),
       ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
       ...lit ? [] : [...this.shields(page), ...this.globes(page)], ...this.alike(points),
       ...this.glows.shares(at, play.selves),
       ...this.fires.things(play.spells, at, lit), ...floor.things]
-      .sort((a, b) => a.at[1] - b.at[1]);
+      .sort((a, b) => a.at[1] - b.at[1]), things = HallScene.merged(some, this.lying(page));
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }
     // A place that is walked has its own light; any other is in the dusk.
