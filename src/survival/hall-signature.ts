@@ -6,7 +6,7 @@ import type { Signature, Slot } from './hall-types';
 export class HallSignature {
   // How many squares it throws whoever it meets, and how far out it goes at the first level, and for each after that.
   private static readonly back = 3;
-  private static readonly goes = { first: 7, more: 0.1, most: 9.8 } as const;
+  private static readonly goes = { first: 8.5, more: 0.1, most: 10.5 } as const;
   // What a level makes of it: the further, and the heavier, by what the spell's own blows come to there.
   static grown(level: number, blows: number): { far: number; times: number } {
     const { first, more, most } = this.goes;
