@@ -1,0 +1,16 @@
+{
+  "basement: a card taken at once": {"sign":59,"whole":59},
+  "basement: a card taken": {"sign":33,"whole":33},
+  "basement: start, who walks": {"sign":20,"whole":20},
+  "basement: start, the view": {"sign":20,"whole":31},
+  "basement: turn, who walks": {"sign":30,"whole":30},
+  "basement: turn, the view": {"sign":30,"whole":30},
+  "basement: stop, who walks": {"sign":27,"whole":27},
+  "basement: strike": {"sign":28,"whole":28},
+  "basement: signature": {"sign":32,"whole":32},
+  "life: e on a person": {"sign":35,"whole":52},
+  "life: a word chosen": {"sign":30,"whole":30},
+  "opening: the hall seen, and walked in": {"sign":492,"whole":3447},
+  "opening: the longest picture after": {"sign":38},
+  "opening: how many over 25 ms": {"sign":2}
+}

@@ -109,6 +109,10 @@ export class ArenaPage {
       if (next) { ArenaTiles.warm(next); }
     }
     this.words();
+    // The run's rules have a thread of their own, and the page stands while it is begun: so that is done under the
+    // first picture, and not as somebody walks to the stair.
+    const { runs } = this.given, under = way === undefined && this.find(runs?.within ?? '');
+    if (under) { runs!.warms(under, this.person.of); }
   }
   // It is this one that is walked in from now on.
   private turns(play: ArenaPlay, way?: string): void {
