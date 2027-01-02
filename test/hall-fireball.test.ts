@@ -59,7 +59,7 @@ describe('a ball of fire in the hall', () => {
     expect(foes.some((f, i) => HallSpace.far(f.at, were[i]!) > 1)).toBe(true);
     expect(played(begun(crowd(), { ...open, clear: () => false }), 3).some(r => r.kind === 'gathers')).toBe(false);
   });
-  test('is offered at the fifth level though every slot is full, and takes the place of the last', () => {
+  test('is offered at the fifth level though every slot is full, and takes the place it is made for where no charm is upon any', () => {
     const self = new HallSelf(HallCast.you([0, 0]));
     for (const spell of ['burning_hands', 'web', 'force_shield'] as const) { self.rises(); if (spell === 'web') { self.learns(spell); } }
     for (const spell of ['burning_hands', 'force_shield'] as const) { self.learns(spell); }
@@ -67,7 +67,7 @@ describe('a ball of fire in the hall', () => {
     self.rises();
     expect(self.lessons).toEqual(['fireball', 'lightning_bolt']);
     self.learns('fireball');
-    expect(self.pack.sockets.map(s => s.spell)).toEqual(['magic_missile', 'web', 'burning_hands', 'fireball']);
+    expect(self.pack.sockets.map(s => s.spell)).toEqual(['magic_missile', 'fireball', 'burning_hands', 'force_shield']);
     expect(self.lessons).toEqual([]);
   });
 });

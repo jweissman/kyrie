@@ -2858,6 +2858,13 @@ Feature: Fights that cost
     Sources: OR-14444 (the lead, 2 January, from a run played; DR-775)
     Status: closed (2 Jan): of 40 runs by a plain hand, 4 had ended by one ogre's blow at fifteen points of fifteen, and now none does
 
+  @OR-14445 @P1
+  Scenario: Once every place is taken a level offers two charms and one spell, which goes where least is built
+    Spec: test/hall-self.test.ts
+    Test: once every place is taken a level offers two charms on what there is and one spell, which goes where least is built
+    Sources: OR-14445 (the lead, 2 January, from a run played to level 14; DR-776)
+    Status: closed (2 Jan): from the eleventh level on, each of 178 spells offered in twelve runs would have gone to the one place
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

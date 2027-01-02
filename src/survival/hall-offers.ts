@@ -34,7 +34,9 @@ export class HallOffers {
   private lesser(level: number, self: HallSelf): Offered | undefined {
     if (level === HallOffers.signs && !self.charms.slots?.signature) { return this.signature(level); }
     const spells = this.some(self.lessons, level), { most } = HallOffers;
-    const charms = this.grafts(level, self, HallOffers.charms.includes(level) ? most : most - spells.length);
+    // Once every place is taken, what there is grows: a spell would put another out, and is one of the three at most.
+    const many = HallOffers.charms.includes(level) ? most : self.taken ? most - 1 : most - spells.length;
+    const charms = this.grafts(level, self, many);
     if (!charms) {
       const all = this.more(spells, self, { level, many: most });
       return all.length ? { spells: all } : undefined;
