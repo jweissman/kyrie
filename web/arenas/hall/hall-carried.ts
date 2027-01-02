@@ -1,4 +1,5 @@
 import { PackPage } from '../pack/pack-page';
+import type { Standing } from '../../../src/survival/hall-types';
 import type { HallRules } from './hall-rules';
 import type { HallSound } from './hall-sound';
 
@@ -9,8 +10,8 @@ export class HallCarried {
   private readonly page: PackPage;
   // Whether the hall stands still for it, from the press that opens it; it is seen as soon as the rules have told it.
   open = false;
-  // Whether it was ever opened with something found in it, so that the key need not be said any more.
-  known = false;
+  // Whether it was ever opened with something found in it, and with anything learned, so that the key need not be said.
+  private readonly known = { found: false, has: false };
   // leaves: out of the hall, and the run with it, which is only ever pressed for here.
   constructor(private readonly rules: HallRules, private readonly on: { stops(still: boolean): void; leaves(): void;
     sound: HallSound }) {
@@ -53,10 +54,17 @@ export class HallCarried {
     if (this.open) { this.shut(); return true; }
     if (!this.rules.you || this.rules.none) { return false; }
     this.open = true;
-    this.known ||= !!this.rules.you.things;
+    const { level, things } = this.rules.you;
+    this.known.has ||= level > 1;
+    this.known.found ||= !!things;
     this.on.stops(true);
     this.rules.packs('shown');
     return true;
+  }
+  // What there is to be told of its key: that something was found, or that there is something to be seen there.
+  asks(you: Standing | undefined): 'found' | 'has' | undefined {
+    const { found, has } = this.known;
+    return !found && you?.things ? 'found' : !has && (you?.level ?? 1) > 1 ? 'has' : undefined;
   }
   // Whether something of them is in the hand, which Escape lets go of first.
   get holds(): boolean { return this.open && !!this.box.querySelector('[data-holds]'); }

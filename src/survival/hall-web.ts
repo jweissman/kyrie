@@ -43,6 +43,7 @@ export class HallWeb implements Stands {
       if (!held.has(who)) {
         held.add(who);
         around.falls(this.ability, foe, { when: String(id) });
+        around.lays(foe, { of: 'strung', laid: 2, from: this.ability });
       }
       foe.slow = HallWeb.has(foe) ? 0 : HallWeb.slow;
     }
@@ -72,12 +73,12 @@ export class HallWeb implements Stands {
     for (const web of this.all) { this.goes(web); }
     this.around.player.slow = undefined;
   }
-  burns(at: Place, far: number): void {
+  burns(at: Place, far: number, by: string): void {
     for (const web of this.all) {
       if (HallSpace.far(at, web.at) > HallWeb.far + far) { continue; }
       const caught = this.around.foes().filter(this.in.bind(this, web));
       this.goes(web, at);
-      for (const foe of caught) { this.around.ignites(foe, String(web.id)); }
+      for (const foe of caught) { this.around.ignites(foe, String(web.id), { of: this.ability, by }); }
     }
   }
 }

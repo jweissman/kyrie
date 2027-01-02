@@ -3,6 +3,7 @@ import { Content } from '../content';
 import type { ItemInstance } from '../creature';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Amounts, type Die } from '../rules/amounts';
+import type { SlotName } from '../rules/charms';
 import { Spellcasting } from '../rules/spellcasting';
 import { HallCast } from '../survival/hall-cast';
 import { HallPack, type Made, type Reading, type Readings } from '../survival/hall-pack';
@@ -10,7 +11,7 @@ import { HallSignature } from '../survival/hall-signature';
 import { DrawnEmblems } from './drawn-emblems';
 import { EmblemCategories } from './emblem-categories';
 import { MechanicsText } from './mechanics-text';
-import { PackSpells, type Volley } from './pack-spells';
+import { PackSpells } from './pack-spells';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
 import { WearTold } from './wear-told';
@@ -30,10 +31,13 @@ export interface PackThing { id: string; name: string; picture?: string; mark?: 
 export interface PackPlace { does?: string; not?: string }
 // A place of the body: the catalogue's slot, the cell it is drawn in, and the thing there.
 export interface PackCell { slot: string; cell: string; label: string; thing?: string }
-// A spell's slot, the first the signature's, and the cells of it and of its socket: the spell that stands there and
-// what it does now, and the charm set in it.
-export interface PackSpell { cell: string; socket: string; name?: string; does: string; thing?: string; charm?: string;
-  signature?: true }
+// A slot of theirs, in the words of a level's card (HallLessons): which it is (slot, label); the spell there, by its
+// own name (of) and how it is called, or what a charm alone is called; what it does; how many of it go off at once, in
+// words; every charm on it; and for how many more there is room. Where things can be put in it, the cells of it and of
+// its socket, and the thing in each: the signature is the missiles', and has none.
+export interface PackSpell { slot: SlotName; label: string; of?: string; name?: string; says: string; many?: string;
+  charms: readonly PackCharm[]; room: number; cell?: string; socket?: string; thing?: string; charm?: string }
+export interface PackCharm { of: string; name: string; says: string }
 export interface PackTold { numbers: readonly PackNumber[]; cells: readonly PackCell[]; pack: readonly string[];
   things: Readonly<Record<string, PackThing>>; spells: readonly PackSpell[]; load: string }
 // What a hand asks of the pack. off: what is to come off for it, where one of two was pointed at; at: the cell, for a
@@ -45,8 +49,9 @@ export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: 
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
-  // What the signature is at the level that they are.
-  private get volley(): Volley {
+  // How many missiles the signature has at the most, at the level that they are, and how many of the spell's each of
+  // them is worth.
+  private get volley(): { many: number; times: number } {
     const { base: { level } } = this.pack.creature;
     return { many: HallSignature.many(level), times: HallCast.missiles(level) };
   }
@@ -69,7 +74,7 @@ export class PackTelling {
   }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack, this.volley), set = pack.sockets.map(s => s.charm);
+    const spells = new PackSpells(pack), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: this.called(id), ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
     cells: this.cells(), spells: spells.told,
