@@ -49,8 +49,9 @@ describe('a run in the hall', () => {
     const [first, second, third] = came as [number, number, number];
     expect([first > 90, second > first, third > second]).toEqual([true, true, true]);
   });
-  test('the first rats are left behind by whoever plays, for a minute and more, and those who come later are quicker (OR-14451)', () => {
-    const part = HallCast.rat.pace / HallCast.mage.pace, at = (s: number) => part * HallTide.quickens(s * HallClock.ticks);
+  test('the first rats are left behind for a minute and more, and those who come later are quicker (OR-14451)', () => {
+    const part = HallCast.rat.pace / HallCast.mage.pace;
+    const at = (s: number) => part * HallTide.quickens(s * HallClock.ticks);
     expect([at(0) < 0.75, at(60) < 0.9, at(180) > 1, HallTide.quickens(0)]).toEqual([true, true, true, 1]);
   });
   test('whoever stands has a rat at their heels in five seconds, and is down in a minute', () => {

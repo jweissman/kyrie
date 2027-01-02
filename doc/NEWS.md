@@ -672,6 +672,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Whoever walks under a tree is seen** (OR-14421): the leaves before them open close about them, where both they and who was with them had been lost.
 - **Four spells are worth more in the first place** (OR-14433, DR-758): thin rays of frost go out one for each of the nearest, lightning leaps among them, Fireball goes there as small balls, and flames are held on whoever is close. Scorching Ray goes there as small rays, at whoever does not burn yet. Frost alone is still well behind the missile.
 - **Wards and webs take charms of their own** (OR-14433): a web can be two, draw in who is near, or take fire; and what a shield, a globe or the ward against arrows stops can go back to whoever sent it, or throw all who are near.
+- **The road is walked from the village to the city** (OR-14429, DR-757): out of Gosses by the east road, through the forest, and in at the gatehouse, and back again. Whoever walks is let out at the edge of a floor, and goes through no wall at a run.
+- **One pace for whoever is walked, and running** (OR-14451, DR-779): the same pace in the hall, the village and the city; Shift runs everywhere but in the hall's fight; companions hurry to keep up; the first rats are left behind.
+- **A great boar charges in a straight line**: the line is marked first, and the boar cannot turn in it.
+- **Frost freezes whoever it strikes twice as one**, and a talk's page holds the answer and what can be said next, and no more.
 
 ## Next to land
 
