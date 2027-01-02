@@ -64,7 +64,7 @@ export class HallRules {
     whom.hp = 1;
     const those = this.events.splice(from).filter(e => e.type !== 'death' || e.actor !== whom.id);
     const last = those.findLast(e => e.type === 'damage' && e.target === whom.id);
-    this.events.push(...those.map(e => e === last && e.type === 'damage' ? { ...e, amount: e.amount - 1, hp: 1 } : e));
+    for (const e of those) { this.events.push(e === last && e.type === 'damage' ? { ...e, amount: e.amount - 1, hp: 1 } : e); }
   }
   // By the books whoever saves against a Flaming Sphere has stepped aside of it; here it is as tall as they are and
   // comes on, and so they have half of it (DR-749).
