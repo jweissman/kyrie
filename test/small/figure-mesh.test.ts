@@ -126,8 +126,9 @@ describe('the joints as they go', () => {
     for (let i = 0; i < 8; i++) {
       const rows = Bones.of(Poses.of('learned skirt staff empty', 'stand', i / 8)),
         held = new Joints(0, Bones.rest).arms[1];
-      const foot = Bones.moved(rows, Bone.right, [held.hand[0], held.hand[1], held.hand[2] - 58]);
-      expect(foot[2]).toBeWithin(-3, 6);
+      const [x, y, z] = Bones.grip(held);
+      const foot = Bones.moved(rows, Bone.right, [x, y, z - Bones.shaft]);
+      expect(foot[2]).toBeCloseTo(0, 3);
     }
   });
   test('a blow goes round before whoever strikes, from their right to their left, and ends where it began', () => {

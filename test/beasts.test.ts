@@ -21,7 +21,7 @@ import { TwoFrame } from '../web/arenas/beasts/two-frame';
 import { Bone } from '../web/arenas/figure/bones';
 import { Callings } from '../web/arenas/figure/callings';
 import { FigureMesh } from '../web/arenas/figure/figure-mesh';
-import { Looks, Trait } from '../web/arenas/figure/inks';
+import { Ink, Looks, Trait } from '../web/arenas/figure/inks';
 import { Mesh } from '../web/arenas/figure/mesh';
 import { PersonPlayed } from '../web/arenas/figure/played';
 import { Poses } from '../web/arenas/figure/poses';
@@ -201,6 +201,21 @@ test('each triangle of the grasp clears the shaft and turns with the weapon betw
   }
 });
 
+test('the sword keeps its length and stays in the same grasp between sampled poses', () => {
+  const guard = new Sitter('woman', 'Guard');
+  const span = (part: number): number[] => {
+    const { points } = guard.study('strike', part);
+    const held = points.filter(p => p.bone === Bone.right), finger = held.find(p => p.grip)!;
+    return held.map(p => Math.hypot(...Space.from(finger.at, p.at)));
+  };
+  const before = span(0);
+  expect(Math.max(...before)).toBeGreaterThan(40);
+  for (const part of [0.14, 0.25, 0.42, 0.56, 0.70, 0.86]) {
+    const during = span(part);
+    for (const [i, d] of before.entries()) { expect(during[i]).toBeCloseTo(d, 4); }
+  }
+});
+
 test('every carried shaft fits the opening, including the taper of the staff', () => {
   const mesh = FigureMesh.mesh();
   new PeopleMesh(mesh, new Tailor(mesh));
@@ -260,6 +275,56 @@ test('the painting follows its model through the workshop and the arena', () => 
   expect(Peoples.dressed('human').look.sitting).toBeUndefined();
   expect(Peoples.dressed('human', { sitting: 'unknown' })).toEqual(Peoples.dressed('human'));
   expect(Peoples.dressed('dwarf', { sitting: 'sitting-merlin' })).toEqual(Peoples.dressed('dwarf'));
+});
+
+// Ink changes at the hairline and iris. Position, bone weights and every displacement
+// must still match there, so the two sides coincide at any pose and slider setting.
+function headEdges(mesh: Mesh, name: string, ink?: number): Map<string, number> {
+  const edges = new Map<string, number>();
+  for (const face of mesh.faced(name)) {
+    if (ink !== undefined && mesh.told(face[0]).ink !== ink) { continue; }
+    const corners = face.map(n => {
+      const { at, bones, traits } = mesh.told(n);
+      return JSON.stringify([at, bones, traits]);
+    });
+    for (const [i, a] of corners.entries()) {
+      const edge = [a, corners[(i + 1) % 3]!].sort().join('/');
+      edges.set(edge, (edges.get(edge) ?? 0) + 1);
+    }
+  }
+  return edges;
+}
+
+test('every edge around a beard meets the lip, cheek or jaw, including the underside', () => {
+  const mesh = FigureMesh.mesh();
+  for (const part of ['trimmed', 'full beard', 'beard', 'great beard']) {
+    const close = part === 'trimmed' || part === 'full beard';
+    const head = headEdges(mesh, close ? 'portrait' : 'head'), beard = headEdges(mesh, part);
+    const rim = [...beard].filter(([, count]) => count === 1);
+    expect(rim.length, part).toBeGreaterThan(0);
+    for (const [edge] of rim) { expect(head.has(edge), part).toBe(true); }
+    if (!close) { continue; }
+    for (const [edge, count] of headEdges(mesh, 'moustache')) {
+      if (count === 1) { expect(head.has(edge) || beard.has(edge), part).toBe(true); }
+    }
+  }
+  const { look } = Peoples.dressed('human', { n: 1 });
+  expect(look.parts).toContain('portrait');
+  expect(look.parts).toContain('trimmed');
+});
+
+test('on both heads the irises meet the whites and lids throughout the eye opening', () => {
+  const mesh = FigureMesh.mesh();
+  for (const name of ['head', 'portrait']) {
+    const skin = headEdges(mesh, name, Ink.skin), lips = headEdges(mesh, name, Ink.lip);
+    const white = headEdges(mesh, name, Ink.white), eye = headEdges(mesh, name, Ink.eye);
+    let shared = 0;
+    for (const [edge, count] of eye) {
+      if (count !== 1) { continue; }
+      if (white.has(edge)) { shared++; } else { expect(skin.has(edge) || lips.has(edge), name).toBe(true); }
+    }
+    expect(shared, name).toBeGreaterThanOrEqual(8);
+  }
 });
 
 test('the arena can tell the outside of every face of the cap, knot and headcloth', () => {

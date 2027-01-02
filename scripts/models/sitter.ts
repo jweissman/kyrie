@@ -148,10 +148,21 @@ export class Sitter {
     }
     return this.posed(rest, rest, 0, { adult: !original, faces });
   }
+  // Mirror the weapon frame in crowd-words, preserving the wrist through interpolation.
+  private static rigid(m: number[]): number[] {
+    const pivot = Stature.wrist, at = Rig.put(m, pivot);
+    const f = Space.unit([m[0]!, m[4]!, m[8]!]), r = Space.unit(Space.cross([m[2]!, m[6]!, m[10]!], f));
+    const u = Space.cross(f, r);
+    return at.flatMap((v, i) => {
+      const row: V = [f[i]!, r[i]!, u[i]!];
+      return [...row, v - Space.dot(row, pivot)];
+    });
+  }
   private posed(a: Float32Array, b = a, t = 0, options?: { adult: boolean; faces?: number[][] }): Study {
     const { adult = !!this.look.adult, faces = this.faces } = options ?? {};
     const bones = Array.from({ length: a.length / 12 }, (_, k) =>
       Array.from({ length: 12 }, (__, n) => a[k * 12 + n]! * (1 - t) + b[k * 12 + n]! * t));
+    if (adult && this.parts['right grip']) { bones[Bone.right] = Sitter.rigid(bones[Bone.right]!); }
     const points: Point[] = [];
     const indices = faces === this.faces ? this.indices : new Set(faces.flat());
     for (const n of indices) { points[n] = this.point(n, bones, adult); }

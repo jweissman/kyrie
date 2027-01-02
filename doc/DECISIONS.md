@@ -7272,3 +7272,19 @@ The fingers cross the haft, leaving a clear passage for it between palm and fing
 sit outside the hand. Preserve the grip when the load calls for simpler clothing.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-grip.md). Adds to DR-759. Row OR-14320.
+
+### DR-761 · Fit facial hair to the moving face · 2027-01-01 · active
+
+Every cut of beard meets the lip, cheek, jaw and throat on the same edges, including their movements
+with the measurements. The eyes have a shared rim with their lids. Judge the face in profile, from
+under the chin and at the arena's angle as well as beside the painting.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-faces.md). Adds to DR-755 and DR-756. Row OR-14320.
+
+### DR-762 · Carry the weapon from the wrist through a stroke · 2027-01-01 · active
+
+The guard winds up from the carrying stance and returns to it. The elbow and forearm guide the
+knuckles, with the shaft turning in the same hand. The wrist stays at its joint even between
+sampled poses, and the weapon keeps its length.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-wrist.md). Adds to DR-760. Row OR-14320.
