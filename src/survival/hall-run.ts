@@ -70,6 +70,7 @@ export class HallRun {
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.things = new HallThings(ground, this.draws, this.say.bind(this));
     [this.missile, this.storm, this.reach] = [slot, signature, slot.reach];
+    this.signature.costs = this.costs;
   }
   // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still.
   // What is put on or taken off there tells in the fight once it has been read again (dressed).
@@ -85,7 +86,12 @@ export class HallRun {
     // The missile goes off by itself only as it stands in the first place.
     this.missile.reach = all.some(s => s.of === this.missile.ability) ? this.reach : 0;
     this.fight.arms?.holds(this.self.arms);
+    this.signature.costs = this.costs;
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
+  }
+  // What it costs to let go, for a great sphere, or for the leap of whoever fights with arms, beside the small ones.
+  private get costs(): number {
+    return this.calling !== 'mage' || this.fight.slots.signs.sphere ? HallSignature.sphere : 1;
   }
   // Each spell and tool of theirs that stands in a place, and which.
   get stands(): readonly { slot: SlotName; of: string }[] {

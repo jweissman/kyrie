@@ -58,7 +58,7 @@ export class BuildPage {
     this.root.replaceChildren(...told.places.length ? [places] : [],
       this.section('build-kept', 'What you have', told.kept));
     // One stays on the thing, wherever it has gone.
-    const at = told.places.find(p => p.thing === thing)?.cell ?? thing;
+    const at = thing && (told.places.find(p => p.thing === thing)?.cell ?? thing);
     this.on = [at, this.on, told.places[0]?.cell, told.kept[0]].find(k => !!k && this.lines.has(k)) ?? '';
     if (first || focused) { this.lines.get(this.on)?.focus({ preventScroll: true }); }
     this.shows();

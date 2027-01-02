@@ -15,23 +15,27 @@ export class HallSignature {
     return { far: Math.min(most, first + more * (level - 1)), times: blows + 1,
       many: Math.min(this.missiles.most, this.missiles.first + level - 1) };
   }
-  // What a level needs, in sparks; and how much one who falls is worth to it, by what they are.
-  private static readonly first = 45;
-  private static readonly more = 32;
+  // What a level needs, in sparks, for the small missiles; and how many times as much for one great sphere, so that it
+  // is let go as seldom as it is strong.
+  private static readonly first = 14;
+  private static readonly more = 10;
+  static readonly sphere = 3.2;
+  costs = 1;
   private got = 0;
   // How many can be held at once (Masteries).
   holds = 1;
   static of(slot: Slot): Signature { return { ...slot, back: this.back, ...this.grown(1, 1) }; }
   static needs(level: number): number { return this.first + this.more * (level - 1); }
+  private needs(level: number): number { return HallSignature.needs(level) * this.costs; }
   fills(by: number, level: number): void {
-    this.got = Math.min(HallSignature.needs(level) * this.holds, this.got + by);
+    this.got = Math.min(this.needs(level) * this.holds, this.got + by);
   }
   // How full it is, from 0 to 1, and to 2 where two can be held; a level has it fill more slowly, and takes nothing
   // from one that is held.
-  part(level: number): number { return Math.min(this.holds, this.got / HallSignature.needs(level)); }
-  spends(level: number): void { this.got = Math.max(0, this.got - HallSignature.needs(level)); }
+  part(level: number): number { return Math.min(this.holds, this.got / this.needs(level)); }
+  spends(level: number): void { this.got = Math.max(0, this.got - this.needs(level)); }
   rises(level: number): void {
-    const held = Math.floor(this.got / HallSignature.needs(level - 1));
-    this.got = Math.max(this.got, held * HallSignature.needs(level));
+    const held = Math.floor(this.got / this.needs(level - 1));
+    this.got = Math.max(this.got, held * this.needs(level));
   }
 }
