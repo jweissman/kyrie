@@ -2632,7 +2632,7 @@ Feature: Fights that cost
     Spec: test/small/hand-to-eye.test.ts
     Test: what is kept of the measure only goes down, and whatever is slower is told
     Spec: test/small/hall-making.test.ts
-    Test: nobody at a door waits for a spell, and none is made as a hall is walked; where there is a fight they are
+    Test: nobody at a door waits for a spell, and none is made as a hall is walked; in a fight they are while a level is chosen
     Sources: OR-14392: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" (the owner, 1 January;
       asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
     Calls: scripts/arenas/hand-to-eye.ts times each act from the key to the picture, and keeps the numbers (hand-to-eye.json). At 1622 by 1138,

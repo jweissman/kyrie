@@ -14,7 +14,7 @@ type Values = readonly number[] | Float32Array;
 export interface Target { picture: WebGLTexture; frame: WebGLFramebuffer; wide: number; tall: number }
 type Shown = HTMLCanvasElement | ImageBitmap;
 // A program by its two texts: how each point is coloured, and how its corners are placed where not as the card's are.
-export interface Shaders { source: string; corners?: string }
+export interface Shaders { source: string; corners?: string; boxed?: true }
 
 // The graphics card, as all that is drawn on a canvas speaks to it: its programs, each made once when it is first asked
 // for; its pictures; and what is told of each corner, four numbers to a name. Without such a card it cannot be made.
@@ -243,7 +243,7 @@ export class GlCard {
   // A program before any picture wants it, a step at a time: asked for; and then, once the card has it, used, since a
   // card does the last of its making at its first use. Nothing more is asked of a card that is still at the last, or
   // they would all be one long stop. Whether there is no more to do.
-  made({ source, corners = this.corners }: Shaders): boolean {
+  made({ source, corners = this.corners, boxed }: Shaders): boolean {
     const { gl } = this, had = this.programs.get(corners)?.has(source), program = this.begun(source, corners);
     if (program.known || gl.isContextLost()) { return true; }
     if (had && this.busy) { return false; }
@@ -251,10 +251,19 @@ export class GlCard {
     if (!had || (this.asks && !gl.getProgramParameter(program.made, this.asks.COMPLETION_STATUS_KHR))) { return false; }
     this.blank ??= this.picture(new Uint8Array(1), [1, 1]);
     this.use(source, {}, { blank: this.blank }, corners);
-    this.draw(new Float32Array(12 * this.each.length));
+    if (boxed) { this.boxedFirst(); } else { this.draw(new Float32Array(12 * this.each.length)); }
     this.last = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
     gl.flush();
     return true;
+  }
+  // A card may make a program again for each way that it is used: so a spell's is used here as it is in a fight, by
+  // boxes told once, over what is there and among whoever stands there.
+  private boxedFirst(): void {
+    const { gl } = this;
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(false); gl.depthFunc(gl.LEQUAL);
+    this.boxes(new Float32Array(GlCard.box.wide));
   }
   // Until the card has come to the end of what was last made.
   private get busy(): boolean {

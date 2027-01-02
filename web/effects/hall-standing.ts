@@ -67,6 +67,7 @@ export class HallStanding {
     // A ring that is seen through whatever hides it is drawn again there, and there alone.
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
+    this.edged(people, hall, { points, by });
     this.stood(hall, { loose, people }, by, frame.spells);
     if (frame.spells?.over.length) {
       clock.at('spells');
@@ -85,6 +86,12 @@ export class HallStanding {
       by.things.things(lit.filter(t => t.says), hall);
     }
     gl.depthFunc(gl.LEQUAL);
+  }
+  // Whoever is low, by day, with a pale line about them and a dark one about that, beneath their own picture.
+  private edged(people: readonly Placed[], { edges, deep }: Hall, { points, by }: { points: number; by: With }): void {
+    const low = edges ? people.filter(({ glows, one: { tall, burnt, body } }) =>
+      !glows && !burnt && !body?.lies && tall < edges) : [];
+    if (low.length) { by.things.outlined(low, { wide: 0.9 * points, colour: [226, 204, 168], part: 0.8, deep }); }
   }
   // How much of those who stand before whoever plays is not seen, just about them, and how far about, in squares.
   private static readonly thins = 0.6;

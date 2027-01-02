@@ -50,6 +50,8 @@ export class SolidLit implements Pick<LitFigure, 'shadows' | 'lit'> {
     return [x / long, y / long];
   }
   private static readonly sun: Warm['colour'] = [255, 206, 140];
+  // Whoever is lower than so much, in squares, is of the colour of the earth by day, and is told from it by an edge.
+  get edges(): number { return this.place.day ? 0.8 : 0; }
   shadows(there: There): Shadow[] {
     const { strong, open, way } = this.near(there), [x, y] = SolidLit.flat(way), up = this.high(there.at);
     const { lamp } = SolidDays.at(this.place, there.at[0] - this.from[0]);
@@ -63,8 +65,9 @@ export class SolidLit implements Pick<LitFigure, 'shadows' | 'lit'> {
   lit(there: There): ReturnType<LitFigure['lit']> {
     const { strong, open, way } = this.near(there);
     if (this.place.day) {
-      return { dim: 0, bright: 0.95 + 0.3 * open + 0.55 * strong, warm: strong > 0.03 ? [{ from: SolidLit.flat(way),
-        strong: 0.3 * strong, colour: SolidLit.sun }] : [] };
+      const bright = (0.95 + 0.3 * open + 0.55 * strong) * (there.tall < this.edges ? 1.2 : 1);
+      return { dim: 0, bright, warm: strong > 0.03 ? [{ from: SolidLit.flat(way), strong: 0.3 * strong,
+        colour: SolidLit.sun }] : [] };
     }
     return { dim: Math.max(0.05, 0.42 - 0.26 * open - 0.4 * strong),
       warm: strong > 0.03 ? [{ from: SolidLit.flat(way), strong: Math.min(0.9, strong * 1.3),

@@ -102,7 +102,7 @@ export class HallPainter implements ArenaPainter {
     const { card, card: { gl, clock } } = this, view = this.seen(frame), { seconds, quiet } = frame;
     const spared = quiet ? HallLedger.gives.length : frame.spared ?? 0;
     const { mists, floor, pools, press, things, effects, thrown, wants, fires: kept } = this.of(frame.arena);
-    const has = this.making.ready(wants), sky = quiet ? HallPainter.day : HallPainter.left(frame.dusk);
+    const has = this.making.ready(wants, frame.part), sky = quiet ? HallPainter.day : HallPainter.left(frame.dusk);
     const fires = HallPainter.burning(quiet ? HallPainter.none : kept, frame);
     this.spared = spared;
     clock.at('light');
@@ -117,7 +117,7 @@ export class HallPainter implements ArenaPainter {
     const solid = frame.storeys && this.solids.light(frame.arena, frame.storeys.up);
     const light = solid ?? (frame.storeys && this.storeys.light(frame, fires));
     const hall = { view, field: this.field.picture, sky, fires, seconds, net, deep: HallPainter.deep(frame.arena),
-      ...light && { light }, ...frame.opens && { opens: frame.opens } };
+      ...light && { light }, ...solid && { edges: solid.edges }, ...frame.opens && { opens: frame.opens } };
     clock.at('under');
     card.onto(undefined, this.standing.ground);
     if (frame.storeys && !solid) { this.storeys.under(frame, hall); }
