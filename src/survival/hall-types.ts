@@ -80,7 +80,8 @@ export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: num
 // A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
 // (Charms.next); force: with how much of its spell's. burst: how many squares about whoever it strikes it reaches;
 // staying: for how many seconds something of it lies there.
-export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
+// all: it is one of the signature's, which go all at once.
+export interface Bolt { all?: true; id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number; through?: number; back?: number; times?: number; wide?: number;
   met?: string[]; on?: readonly Step[]; force?: number; burst?: number; staying?: number }
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
@@ -126,7 +127,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // answers: a spell that is always about one goes off at somebody, for a blow.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
-    from?: string; parts: BoltParts }
+    from?: string; parts: BoltParts; all?: true }
   | { kind: 'signs'; at: Place }
   | { kind: 'novas'; nova: number; at: Place; far: number; after: number; skins: Skins }
   | { kind: 'stays'; bolt: number; ability: string; at: Place; far: number; lasts: number }

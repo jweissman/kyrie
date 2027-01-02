@@ -55,7 +55,8 @@ export class HallTaken {
       const { law, volley, since, at, up } = bolt, { times: { gathers } } = Bolts, now = since / 1000;
       const waits = volley === undefined ? 0 : Bolts.leaves(law.lands, law.after);
       if (now < waits) {
-        out.push(Bolts.gathers(bolt.with, { at, up }, 1 - Math.min(1, (waits - now) / Math.min(waits, gathers))));
+        out.push(Bolts.gathers(bolt.with, { at, up }, bolt.round === undefined
+          ? 1 - Math.min(1, (waits - now) / Math.min(waits, gathers)) : Math.min(1, now / gathers)));
       } else { for (const p of Bolts.flies(this.flying(bolt, still))) { out.push(p); } }
     }
     for (const one of bolts.broken) { this.ended(one, still, [out, under]); }

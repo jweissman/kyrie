@@ -17,9 +17,9 @@ export interface Left { key: string; at: Point; since: number; with: string; far
 // Every bolt there is, drawn by its parts alone (OR-14434): a plain ball of light that bursts on whoever it meets, and
 // for each part that it has one thing about it that is seen.
 export class Bolts {
-  // For how long it is drawn in at the hand, and how much later each of those goes that are loosed together, in
-  // seconds.
-  static readonly times = { gathers: 0.07, after: 0.035 } as const;
+  // For how long it is drawn in at the hand, and how much later each of those goes that are loosed together; and
+  // how much longer all of those stand that go at once, in seconds.
+  static readonly times = { gathers: 0.07, after: 0.035, stands: 0.15 } as const;
   // How large a plain one is, from its middle to its edge, in squares.
   private static readonly round = 0.21;
   // For how long it is at the hand, of one that comes there at a time; so that one loosed at somebody near is as quick.

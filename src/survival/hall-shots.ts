@@ -73,7 +73,7 @@ export class HallShots {
   // One of many that go at once, which goes as any other of its kind.
   private each(slot: Signature, at: Place, to: Body): void {
     this.looses({ ...slot, times: 1, cast: this.slots.find(s => s.ability === slot.ability)?.cast ?? slot.cast },
-      { at, to: to.fighter.id, left: slot.far * HallShots.after });
+      { at, to: to.fighter.id, left: slot.far * HallShots.after, all: true });
   }
   // The signature, from where whoever plays stands, by the spell that is in its place.
   signed(): boolean {
@@ -98,7 +98,7 @@ export class HallShots {
   }
   // What is grafted on a spell, and the charm in the socket of its slot, which springs on to so many others.
   private looses({ ability, pace, through, back, times, wide, cast }: Slot,
-    where: Pick<Bolt, 'at' | 'to' | 'toward' | 'left'>): void {
+    where: Pick<Bolt, 'at' | 'to' | 'toward' | 'left' | 'all'>): void {
     const { player: { fighter: { shots } } } = this.fight, charm = shots?.[ability], springs = charm?.springs;
     this.sends({ ability, pace: pace / HallClock.ticks, ...where, times, wide,
       back: HallShots.sum(back, charm?.back), through: HallShots.sum(through, charm?.through),
@@ -112,7 +112,7 @@ export class HallShots {
     const id = ++this.many, { ability, at, to, toward } = bolt, { at: own, fighter } = this.fight.player;
     this.bolts.push({ ...bolt, id });
     this.fight.say({ kind: 'looses', bolt: id, ability, by: from || at === own ? fighter.id : 'double', at,
-      ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id },
+      ...to === undefined ? { toward } : { to }, ...from ? { from: from.fighter.id } : bolt.all && { all: true },
       parts: HallParts.of(bolt, HallCast.flies / HallClock.ticks) });
   }
   // The most that are in the air at once.
