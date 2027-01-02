@@ -2585,6 +2585,16 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14443 @P2 @requirement
+  Scenario: One waterside street of Iscoed says by its shape how it was built and who works there
+    Wanted: "making the geometry express how the place was built and used, rather than simply adding detail" | a reviewer, passed on by the
+      owner, 1 January (asks/2027-01-01-how-a-place-was-built.md; DR-774)
+    How: one place of solids: ground that drains, three buildings, a yard, a few things and one person; and the same houses on the board, with
+      gables. Acceptance: with no words, from the board and from the eyes, three are told apart by use; every door has a way to it, every
+      chimney a hearth and every floor a footing, by spec; a person passes each door and stair at their own size
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
