@@ -130,7 +130,7 @@ export class ArenaView {
   // going on till then. It is then seen at once and from as near as they were, and not drawn in from the whole of it.
   async show(play: ArenaPlay, by?: () => Promise<void>): Promise<void> {
     const { arena } = play;
-    const near = this.lens.scale, first = !by && !this.shown && !ArenaView.town(arena) && !this.painters.now.ahead;
+    const near = this.lens.nearing, first = !by && !this.shown && !ArenaView.town(arena) && !this.painters.now.ahead;
     await this.turns.take(async () => {
       const next = first ? await this.made(play, this.painters.now)
         : await this.beyond.take(play, this.painters.now) ?? await this.drawnBy(play);

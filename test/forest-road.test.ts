@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { GroundHeights, LooseThings, PlanStops, Reach } from 'kyr-cartographer';
+import { ArenaLinks } from '../src/topology/arenas/arena-links';
 import { ForestGround } from '../src/topology/road/forest-ground';
 import { ForestPlan } from '../src/topology/road/forest-plan';
 import { ForestRoad } from '../src/topology/road/forest-road';
@@ -43,5 +44,9 @@ describe('the road through the forest (DR-757, OR-14429)', () => {
     const easts = ForestDays.all.map(({ lamp }) => lamp[0]);
     expect(easts).toEqual([...easts].sort((a, b) => b - a));
     expect(ForestPlan.countries.map(c => c.day)).toEqual(ForestPlan.countries.map(c => c.day).sort((a, b) => a - b));
+  });
+  it('begins where the village\'s east road ends, and that begins where it ends', () => {
+    expect([ArenaLinks.to('wending-cross', 'east_road'), ArenaLinks.to('forest-road', 'to_the_village')]).toEqual([
+      { arena: 'forest-road', way: 'to_the_village' }, { arena: 'wending-cross', way: 'east_road' }]);
   });
 });

@@ -89,3 +89,10 @@ test('a view that says how near it is stays so near, whatever was seen by its le
   lens.given([1622, 1138], 57);
   expect([lens.scale, lens.square([811, 569])]).toEqual([57, lens.at]);
 });
+// Whoever left a place while it was still being come near to had the next one from as far off (OR-14429).
+test('it is told how near it is going to be from the first of its way there, and not how near it is yet', () => {
+  const lens = Looking.of(), to = lens.scale * 3;
+  lens.glide([20, 20], to, 1500);
+  lens.step(16.7);
+  expect([lens.scale < to / 2, lens.nearing]).toEqual([true, to]);
+});

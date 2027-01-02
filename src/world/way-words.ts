@@ -33,6 +33,9 @@ export class WayWords {
     'gatehouse-over east_wall': { title: 'The east wall', says: 'Only the watch goes on from here.' },
     'gatehouse-under cellar_stair': { title: 'The cellar stair', says: 'Up to the store.' },
     'gatehouse-under lock_up_stair': { title: 'The stair from the lock-up', says: 'Up to the porter\'s lodge.' },
+    'wending-cross east_road': { title: 'The east road', says: 'Through the forest, to Dun Rierdan.' },
+    'forest-road to_the_village': { title: 'The road to Wending Cross' },
+    'forest-road to_the_city': { title: 'The road to Dun Rierdan', says: 'There is a bar across it, and nobody by it.' },
     // Of its north wall, from the west.
     'hall-of-the-tree gate_4': { title: 'The king\'s lodging' },
     'hall-of-the-tree gate_6': { title: 'The queen\'s garden' },
