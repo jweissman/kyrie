@@ -1,5 +1,5 @@
 {
-  "about": "How each people is drawn on the one body that everybody has (web/arenas/figure; DR-714). size: how broad and how tall they are, to a man's 1. skins, hairs: the colours that one of them may have. parts: what they have besides; some: what one in so many has. face: the numbers of it (Trait). robe: they wear one; bald: they have no hair. dyes: what their cloth is dyed with; hoses, trims, coats, hoods: and what those are, where they are not as the cloth; body, heads: what they wear there, by the catalogue's names, one of them in so many bare where it says none. A trade may say any of these again for its own. like: those that they are like but for what is said. met: those who may be in a crowd, by the names that they go by there (Body.of): of what people, what they hold, and whether they are soldiers.",
+  "about": "How each people is drawn on the one body that everybody has (web/arenas/figure; DR-714). size: how broad and how tall they are, to a man's 1. skins, hairs: the colours that one of them may have. parts: what they have besides; some: what one in so many has. face: the numbers of it (Trait). metal: what their mail, their helms and their shields are of; robe: they wear one; bald: they have no hair. dyes: what their cloth is dyed with; hoses, trims, coats, hoods: and what those are, where they are not as the cloth; body, heads: what they wear there, by the catalogue's names, one of them in so many bare where it says none. A trade may say any of these again for its own. like: those that they are like but for what is said. met: those who may be in a crowd, by the names that they go by there (Body.of): of what people, what they hold, and whether they are soldiers.",
   "met": {
     "guard": { "people": "human", "arms": "spear", "soldier": true, "body": "leather", "heads": ["iron_helm"],
       "dyes": ["blue"], "coats": ["blue"], "trims": ["gold"], "hoses": ["gall"], "parts": ["halves"] },
@@ -15,7 +15,8 @@
     "hill giant": { "people": "hill_giant", "arms": "club", "body": "leather", "parts": ["patches"],
       "hoods": ["walnut", "gall"] },
     "frost giant": { "people": "frost_giant", "arms": "axe", "soldier": true },
-    "fire giant": { "people": "fire_giant", "arms": "blade", "soldier": true }
+    "fire giant": { "people": "fire_giant", "arms": "blade", "soldier": true },
+    "captain": { "people": "hobgoblin", "arms": "pike", "soldier": true, "shield": true, "parts": ["crest", "great shield"] }
   },
   "peoples": {
     "human": { "size": [1, 1], "skins": [[205, 158, 122], [176, 128, 94], [142, 98, 72], [214, 170, 138]],
@@ -48,6 +49,11 @@
     "half_orc": { "like": "human", "size": [1.12, 1.04], "skins": [[126, 128, 98], [140, 130, 108]],
       "hairs": [[38, 34, 32]], "face": { "jaw": 1, "brow": -0.9, "slope": 0.6, "ears": 0.5, "chin": 0.8 }, "dyes": ["gall", "russet"],
       "coats": ["gall"] },
+    "hobgoblin": { "like": "human", "size": [0.98, 1.06], "skins": [[158, 84, 56], [142, 74, 52]],
+      "hairs": [[34, 28, 28]], "parts": ["points"], "some": [], "bald": true,
+      "face": { "jaw": 0.5, "brow": -1, "slope": 0.9, "ears": 1, "chin": 0.5, "nose": 0.5, "cheeks": -0.6 },
+      "dyes": ["scarlet", "madder"], "trims": ["gall", "walnut"], "hoses": ["gall", "walnut"],
+      "hoods": ["scarlet"], "body": "ring", "heads": ["iron_helm"], "metal": [122, 78, 42] },
     "aasimar": { "like": "human", "skins": [[222, 190, 158]], "hairs": [[206, 190, 150]], "some": [["locks", 1]],
       "dyes": ["linen"], "trims": ["gold"], "coats": ["gold"] },
     "tiefling": { "like": "human", "skins": [[164, 104, 92], [134, 96, 104]], "hairs": [[40, 32, 36]],

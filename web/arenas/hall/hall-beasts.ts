@@ -4,6 +4,7 @@ import type { Body, Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
 import { Beasts } from '../beasts/beasts';
+import { HallCaptain } from './hall-captain';
 import { HallFalls } from './hall-falls';
 import { HallMarks } from './hall-marks';
 import { HallRats, type Rat } from './hall-rats';
@@ -23,6 +24,11 @@ export class HallBeasts {
   static body(rat: Rat, still: boolean): Body | undefined {
     const { kind } = rat;
     if (kind === 'rat') { return undefined; }
+    if (kind === 'captain') {
+      const pace = !HallRats.runs(rat) ? 0 : rat.captain?.guards === undefined ? 1 : HallBeasts.walks;
+      return HallCaptain.body(rat, { facing: HallFalls.facing(rat, still), gone: rat.gone, pace,
+        lies: HallRats.down(rat), hurt: still || rat.flies ? 0 : HallMarks.hurt(rat) });
+    }
     const slow = kind === 'ogre' || kind === 'zombie', swing = HallBeasts.swing(rat), hurt = HallMarks.hurt(rat);
     const draws = kind === 'adept' ? undefined : HallBeasts.draws(rat);
     return { of: HallBeasts.of[kind], facing: HallFalls.facing(rat, still), gone: rat.gone,

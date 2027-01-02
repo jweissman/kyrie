@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { HallFlown } from '../../../src/survival/hall-flown';
 import { Force } from '../../effects/spells/force';
 import type { Body } from '../arena-painter';
+import { HallCaptain } from './hall-captain';
 import { HallRats, type Flies, type Rat } from './hall-rats';
 import { HallTaken } from './hall-taken';
 
@@ -12,7 +13,7 @@ export class HallFalls {
   // How far each kind is thrown, in squares: struck, and killed.
   private static readonly back = { rat: [0.32, 0.6], slinger: [0.24, 0.5], trapper: [0.24, 0.5], archer: [0.26, 0.5],
     ogre: [0.06, 0.2], goblin: [0.26, 0.5], wolf: [0.24, 0.5], zombie: [0.2, 0.4], gnoll: [0.14, 0.35],
-    adept: [0.26, 0.5] } as const;
+    adept: [0.26, 0.5], captain: [0.12, 0.45] } as const;
   // How long it takes to turn about as it dies, for how long it is pale, and how long a club shakes the floor; all in
   // milliseconds.
   private static readonly lasts = { dies: 300, pale: 170, shake: 380 } as const;
@@ -29,6 +30,7 @@ export class HallFalls {
     const { flies } = rat, s = flies ? Math.min(1, flies.since / flies.lasts) : 1;
     if (rat.lifted) { return HallFalls.lifted(rat.lifted); }
     if (!flies && rat.dead === undefined) {
+      if (rat.captain?.leaps) { return still ? 0 : HallCaptain.up(rat); }
       return still ? 0 : (rat.hung ?? 0) ** 2 * (rat.kind === 'ogre' ? 0.05 : 0.24);
     }
     return still || !flies ? 0 : HallFalls.arc(flies) * 4 * s * (1 - s) + (flies.high ?? 0) * (1 - s);

@@ -13,6 +13,7 @@ import type { Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import { Callings } from '../figure/callings';
 import { HallBurnt } from './hall-burnt';
+import { HallCaptain } from './hall-captain';
 import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
 import { HallFalls } from './hall-falls';
@@ -201,7 +202,7 @@ export class HallScene {
       lights: HallBurnt.lights(rats.all, still) };
     const cold = { ...HallChilled.pieces(rats.all, still, view), lights: [] };
     const casts = FireParts.both(cold, play.casts.shown(rats, still));
-    const shown = [jets, seen, burning, casts, play.selves.shown(still),
+    const shown = [jets, HallCaptain.shown(rats.all, still), seen, burning, casts, play.selves.shown(still),
       play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f))]
@@ -243,9 +244,12 @@ export class HallScene {
     const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points);
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const spells = lit ? this.burns(page) : undefined;
+    const hand = { put: this.put.bind(this), points, unit: lens.scale * points, still };
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const things = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
+      ...play.spears.things(rats.all),
+      ...play.spears.stood(rats.all, hand), ...lit ? [] : play.spears.held(rats.all, hand),
       ...play.found.things(), ...play.pieces.things([...lens.square([0, 0]), ...lens.square(size)]),
       ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
       ...lit ? [] : [...this.shields(page), ...this.globes(page)], ...this.alike(points),

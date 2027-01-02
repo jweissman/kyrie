@@ -96,19 +96,21 @@ export class Poses {
     return [now[now[2] < 0.5 ? 0 : 1], this.round(name, [1, 0], bones)[0], u * u * (3 - 2 * u)];
   }
   // Of whoever does what no kept moment has, as an arm flung at any place there is: a row that is written anew each
-  // time, for one of them in a frame.
+  // time, for a few of them in a frame; any more than that go as the last of those does.
   lives(bones: Float32Array): Between {
-    const row = this.kept('whoever lives', 1, () => bones);
+    const { lives } = Poses, first = this.kept('whoever lives', lives, () => bones);
+    const row = first + Math.min(this.living, lives - 1);
     this.rows.set(bones, row * Bones.wide);
-    this.living = row;
+    this.living++;
     return [row, row, 0];
   }
-  private living?: number;
-  // That row, if it was written since this was last asked.
-  again(): number | undefined {
-    const { living } = this;
-    this.living = undefined;
-    return living;
+  private static readonly lives = 12;
+  private living = 0;
+  // Those rows, as many of them as were written since this was last asked, as fresh has them.
+  again(): readonly [from: number, many: number] {
+    const many = Math.min(Poses.lives, this.living);
+    this.living = 0;
+    return [this.first['whoever lives'] ?? 0, many];
   }
   // The rows that were reckoned since this was last asked: where they begin, and how many.
   fresh(): readonly [from: number, many: number] {

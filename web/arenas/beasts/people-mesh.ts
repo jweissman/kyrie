@@ -1,6 +1,7 @@
 import { Bone } from '../figure/bones';
 import { Ink } from '../figure/inks';
 import type { Mesh } from '../figure/mesh';
+import { SpearHeld } from '../figure/spear-held';
 import { Space, type V } from '../figure/space';
 import type { Tailor } from '../figure/tailor';
 import { Hide } from './hide';
@@ -14,16 +15,18 @@ type Row = readonly V[];
 export class PeopleMesh {
   private readonly hand: V;
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
-    const { hand, end } = to.j.arms[1], { short, long } = PeopleMesh;
+    const { hand, end } = to.j.arms[1], { short, flowing } = PeopleMesh;
     this.hand = Space.between(hand, end, 0.55);
     by.part('locks', () => { this.locks(); }, true);
     by.part('beard', () => { this.beard(short); }, true);
-    by.part('great beard', () => { this.beard([...short.slice(0, 2), ...long]); }, true);
+    by.part('great beard', () => { this.beard([...short.slice(0, 2), ...flowing]); }, true);
     by.part('horns', () => { for (const side of [-1, 1]) { this.horn(side); } });
     by.part('points', () => { for (const side of [-1, 1]) { this.point(side); } });
     by.part('axe', () => { this.axe(); });
     by.part('hammer', () => { this.hammer(); });
     by.part('spear', () => { this.spear(); });
+    by.part('pike', () => { this.pike(); });
+    by.part('crest', () => { this.crest(); });
     for (const wings of ['feather', 'skin'] as const) {
       by.part(`${wings} wings`, () => { this.wings(wings); });
     }
@@ -60,7 +63,7 @@ export class PeopleMesh {
     [[0, 11.1, -6.6], [3.4, 9.7, -6], [6.5, 6.4, -3], [7.9, 0.6, -0.6]],
     [[0, 11.9, -9.8], [3.8, 10, -9.6], [6.8, 5.6, -7.6], [7.4, 0.8, -6]],
     [[0, 9.6, -15.6], [2.6, 8.6, -14], [4.4, 5, -12], [4.8, 2, -10]]];
-  private static readonly long: readonly Row[] = [
+  private static readonly flowing: readonly Row[] = [
     [[0, 13, -16], [4.6, 11, -15.4], [6.8, 6.6, -13], [5.6, 3.4, -11]],
     [[0, 11.6, -27], [2, 11, -25], [3.6, 9.4, -21], [4, 7, -16]]];
   // How high each row of long hair is, how far out it lies, and how far it hangs on the chest and not on the head.
@@ -104,8 +107,8 @@ export class PeopleMesh {
     return this.by.hoop({ on: Space.plus(this.hand, Space.up, up), r: [0, 1, 0], f: [1, 0, 0], w, d,
       bones: [Bone.right], ink }, 4);
   }
-  private shaft(low: number, high: number): void {
-    const rings = [this.ring(low, [1.2, 1.2], Ink.wood), this.ring(high, [1.2, 1.2], Ink.wood)];
+  private shaft(low: number, high: number, w = 1.2): void {
+    const rings = [this.ring(low, [w, w], Ink.wood), this.ring(high, [w, w], Ink.wood)];
     this.to.limbs(rings);
     this.by.shut(rings[1]!);
   }
@@ -140,5 +143,28 @@ export class PeopleMesh {
     this.to.limbs([foot, wide]);
     by.shut(wide, by.corner({ at: Space.plus(hand, Space.up, 82), on: Space.plus(hand, Space.up, 72),
       bones: [Bone.right], ink: Ink.steel }));
+  }
+  // A captain's, half as long again as they are: held nearer its foot, its head long and broad, and a knot of red under
+  // that, by which it is seen from above.
+  private pike(): void {
+    const { by, hand } = this, { steel, hood } = Ink, tip = Space.plus(hand, Space.up, PeopleMesh.long.point);
+    this.shaft(-PeopleMesh.long.foot, 94, 1.8);
+    const knot = [this.ring(82, [1.9, 1.9], hood), this.ring(87, [4.8, 4.8], hood), this.ring(93, [2, 2], hood)];
+    this.to.limbs(knot);
+    const blade = [this.ring(93, [2.2, 1.7], steel), this.ring(102, [6.4, 1.9], steel)];
+    this.to.limbs(blade);
+    by.shut(blade[1]!, by.corner({ at: tip, on: Space.plus(hand, Space.up, 106), bones: [Bone.right], ink: steel }));
+  }
+  // How far its foot and its point are from the hand.
+  private static readonly long = { foot: 64, point: SpearHeld.long } as const;
+  // Of a helm: a ridge of horsehair from the brow over the crown and down behind, by how far before the middle of the
+  // head it is, how high its foot is, and its top.
+  private crest(): void {
+    const { by, to: { j: { head, face } } } = this, bones = [Bone.head] as const, ink = Ink.hood;
+    const rows = ([[9.4, 9, 13], [6, 14, 24], [-1, 17, 29.5], [-8, 14.6, 28], [-14, 7, 21], [-17.5, -3, 9]] as const)
+      .map(([before, low, high], i) => ([[-2.3, low], [0, high], [2.3, low]] as const).map(([x, up]) =>
+        by.corner({ at: Space.off(head, face, [x, before * (up === high ? 1.16 : 1), up]), bones, ink,
+          on: Space.off(head, face, [0, before, low - 2]), dark: i % 2 ? 1 : 0.9 })));
+    for (let i = 1; i < rows.length; i++) { by.sheet(rows[i - 1]!, rows[i]!); }
   }
 }

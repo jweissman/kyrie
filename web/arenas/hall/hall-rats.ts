@@ -7,6 +7,7 @@ import type { Body, FoeKind, Happening, Missile } from '../../../src/survival/ha
 import { HallWeb } from '../../../src/survival/hall-web';
 import { LooseBody } from '../figure/loose-body';
 import type { Dealt } from './hall-blows-seen';
+import { HallCaptain, type Captain } from './hall-captain';
 
 // A blow that can be seen coming: where it falls, how far about that, how many milliseconds since, and for how many it
 // is up before it does.
@@ -26,12 +27,12 @@ export interface Rat { was: Point; at: Point; since: number; facing: number; gon
   large?: number; crouches?: number; snaps?: number; held?: boolean; hung?: number; dead?: number; struck?: Hit;
   burns?: number; alight?: number; quenched?: number; lick?: Point; flies?: Flies; waits?: boolean;
   deep?: number; chilled?: number; cracked?: number; acid?: number;
-  lifted?: { since: number; lasts: number; from: Point } }
+  lifted?: { since: number; lasts: number; from: Point }; captain?: Captain }
 // burns: how long since a great fire came upon it. alight, quenched: how long since it caught fire, and since it
 // burnt out (HallBurning); and lick: where the one was that it caught it of. waits: it is thrown, and the bolt
 // that does it is not seen to have come yet. deep, chilled: how deep the cold in it is, and since when; cracked: how
 // long since it was broken; and acid: since acid last told on it. lifted: whoever plays has hold
-// of it, since when, and for how long; and where it was.
+// of it, since when, and for how long; and where it was. captain: what one is at with its spear.
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
 // when it lies, and since when it gets up; high: how high it was as that began.
 export interface Flies { since: number; way: Point; far: number; lasts: number; from: Point; lies?: number;
@@ -50,7 +51,7 @@ export class HallRats {
   private static readonly takes = { falling: 260, standing: 130 } as const;
   static is(id: string): boolean { return id !== HallNames.you; }
   private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'trapper', 'archer', 'ogre', 'goblin', 'wolf', 'zombie',
-    'gnoll', 'adept'];
+    'gnoll', 'adept', 'captain'];
   clear(): void { this.all.clear(); }
   // What is told of one to the page: its number, across and down, whether a web holds it and whether it is a dire rat,
   // and its kind.
@@ -104,6 +105,7 @@ export class HallRats {
     for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses'] as const) {
       delete rat[what];
     }
+    HallCaptain.stops(rat);
     rat.flies = { since: 0, way, far, lasts: lasts * 1000, from: HallRats.seen(rat),
       ...rat.lifted && { high: HallRats.held } };
     delete rat.lifted;
@@ -115,6 +117,7 @@ export class HallRats {
     for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses', 'flies'] as const) {
       delete rat[what];
     }
+    HallCaptain.stops(rat);
     if (rat.dead !== undefined) { rat.dead = 0; }
     rat.lifted = { since: 0, lasts: lasts * 1000, from: HallRats.seen(rat) };
   }
@@ -122,6 +125,7 @@ export class HallRats {
   does(r: Happening): void {
     const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
     if (!rat) { return; }
+    if (rat.kind === 'captain') { HallCaptain.hears(rat, r); }
     if (r.kind === 'seizes') { HallRats.seized(rat, r.lasts); }
     if (r.kind === 'drops') { delete rat.waits; }
     if (rat.flies) {
@@ -148,7 +152,7 @@ export class HallRats {
     }
     if (r.kind === 'raises') { rat.raised = { at: r.at, wide: r.wide, since: 0, up: HallRats.up(rat.kind) }; }
     if (r.kind === 'smites') {
-      [rat.smote, rat.raised] = [{ at: r.at, wide: rat.raised?.wide ?? 1, since: 0, up: 0 }, undefined];
+      [rat.smote, rat.raised] = [{ at: r.at, wide: r.wide ?? rat.raised?.wide ?? 1, since: 0, up: 0 }, undefined];
     }
   }
   // For how long the blow of a kind is up, as the rules have it, in milliseconds.
@@ -170,6 +174,7 @@ export class HallRats {
   // So much longer at what it does; and one that stands looks at whoever plays.
   private passes(rat: Rat, ms: number, you?: Point): void {
     HallRats.hangs(rat, ms);
+    HallCaptain.on(rat, ms);
     if (rat.crouches && (rat.crouches -= ms) <= 0) { HallRats.snap(rat); }
     if (rat.snaps !== undefined && (rat.snaps += ms) > HallRats.snaps) { delete rat.snaps; }
     if (rat.bites !== undefined && (rat.bites += ms) > HallRats.bites) { delete rat.bites; }
@@ -178,7 +183,8 @@ export class HallRats {
     if (rat.looses !== undefined && (rat.looses += ms) > HallRats.looses) { delete rat.looses; }
     if (rat.raised) { rat.raised.since += ms; }
     if (rat.smote && (rat.smote.since += ms) > HallRats.smites) { delete rat.smote; }
-    if (you && !HallRats.runs(rat)) {
+    const way = HallCaptain.faces(rat, you);
+    if (way) { HallRats.turns(rat, way, ms * 2); } else if (you && !HallRats.runs(rat)) {
       HallRats.turns(rat, [you[0] - rat.at[0], you[1] - rat.at[1]], ms);
     }
   }
@@ -246,9 +252,12 @@ export class HallRats {
       const [dx, dy] = [rat.at[0] - rat.was[0], rat.at[1] - rat.was[1]], far = Math.hypot(dx, dy);
       rat.stood = far > 0.03 ? 0 : rat.stood + ms;
       // One that is only jostled does not turn about for it.
-      if (far > 0.03) { HallRats.turns(rat, [dx, dy], ms); }
+      if (far > 0.03 && !HallCaptain.faces(rat, you)) { HallRats.turns(rat, [dx, dy], ms); }
       this.passes(rat, ms, you);
-      if (rat.since < HallRats.each) { rat.gone += far * Math.min(ms, HallRats.each - rat.since) / HallRats.each; }
+      if (rat.since < HallRats.each) {
+        rat.gone += far * Math.min(ms, HallRats.each - rat.since) / HallRats.each
+          * (HallCaptain.backs(rat, [dx, dy]) ? -1 : 1);
+      }
       rat.since += ms;
     }
   }

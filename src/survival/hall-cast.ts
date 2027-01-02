@@ -38,6 +38,8 @@ export class HallCast {
   static readonly wolf = { round: 0.36, pace: 5.8 } as const;
   static readonly zombie = { round: 0.38, pace: 2.2 } as const;
   static readonly gnoll = { round: 0.45, pace: 4.9 } as const;
+  // Quicker than a man at a run, and never for long (DR-745).
+  static readonly captain = { round: 0.36, pace: 7.4 } as const;
   static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // The callings that a run can be begun in, by their names in the rules.
   static readonly callings = ['mage', 'warrior'] as const;
@@ -67,7 +69,7 @@ export class HallCast {
   }
   private static readonly books = { slinger: 'kobold_guard', trapper: 'kobold_guard', archer: 'goblin',
     ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf', zombie: 'zombie', gnoll: 'gnoll_guard',
-    adept: 'goblin' } as const;
+    adept: 'goblin', captain: 'hobgoblin' } as const;
   private static readonly ones: Record<string, Fighter | undefined> = {};
   private static shoots(one: Fighter, what?: Missile): Fighter {
     if (!what || what === 'spell') { return one; }

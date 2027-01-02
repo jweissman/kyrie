@@ -1,16 +1,19 @@
 import { ArtsHeld, type Held, type Track } from './arts-held';
 import { Joints, type ArmPose, type Pose } from './joints';
 import type { V } from './space';
+import { SpearHeld, type Speared } from './spear-held';
 
 // What somebody does with the weapon in their right hand, or with one whom they have hold of (HallWields), since so
 // many seconds: a stroke, from their right or their left, the third of a row (beat 2) the greatest, which lands so many
 // seconds after it was begun, out of a full run (charges), or after the blade has turned a blow (turned); once round,
 // or twice, each so long after the last (again); a leap, which comes down after so many seconds; somebody taken hold of
-// and lifted, in so many seconds; and thrown; or nothing but how they stand, or run. was: how they held themselves as
+// and lifted, in so many seconds; and thrown; something done with a spear
+// (SpearHeld); or nothing but how they stand, or run. was: how they held themselves as
 // it began, where they were at something like it still; rests: what they go back to after it.
 export type Wielding = ({ does: 'strokes'; side: 1 | -1; beat: number; up: number; charges?: boolean; turned?: boolean }
   | { does: 'circles'; up: number; rounds: number; again: number } | { does: 'leaps'; lasts: number }
   | { does: 'holds'; how: 'planted' | 'charges' }
+  | { does: 'spears' } & Omit<Speared, 'since'>
   | { does: 'seizes'; lasts: number } | { does: 'heaves' }) & { since: number; was?: Held | undefined;
     rests?: Held | undefined };
 
@@ -57,6 +60,7 @@ export class Wields {
       case 'leaps': return what.lasts + after;
       case 'seizes': return what.lasts + 0.3;
       case 'holds': return Infinity;
+      case 'spears': return SpearHeld.lasts(what);
       default: return 0.3 + back;
     }
   }
@@ -88,6 +92,7 @@ export class Wields {
     }
     if (what.does === 'holds') { return ArtsHeld[what.how]; }
     if (what.does === 'leaps') { return this.leap(what, what.lasts); }
+    if (what.does === 'spears') { return SpearHeld.held(what, what.rests ?? this.rest); }
     const all = what.does === 'seizes' ? this.grips : this.throws,
       at = what.since / (what.does === 'seizes' ? what.lasts : 1);
     const [when, last] = all.at(-1)!, rest = what.rests ?? this.rest;
@@ -134,16 +139,26 @@ export class Wields {
     const blade: V = [Math.sin(to) * flat, Math.cos(to) * flat, Math.sin(rise)];
     // The other hand is flung back against the blow, or has hold with this one.
     const free: V = [-22 - 6 * left, 12 - 26 * left, 74 - 8 * left], has: V = [hand[0] - 15, hand[1] + 2, hand[2]];
-    const held = free.map((n, i) => n + (has[i]! - n) * both) as unknown as V;
+    const across = what.does === 'spears' ? SpearHeld.shields(what) : 0;
+    const held = free.map((n, i) => n + (has[i]! - n) * both + (this.across[i]! - n) * across) as unknown as V;
     return { ...pose, down: (pose.down ?? 0) + down * given * (still ? 1 : 0.5), lean: (pose.lean ?? 0) + lean * given,
       twist: (pose.twist ?? 0) * less + twist * given, sway: (pose.sway ?? 0) + sway * given * (still ? 1 : 0.4),
       nod: (pose.nod ?? 0) - lean * 0.5 * given, look: -twist * 0.25 * given,
+      ...what.does === 'spears' && { left: this.before.map((n, i) => n * (0.3 + 0.7 * across) + (i === 2 ? 1 : 0)) as unknown as V },
       arms: [Wields.arm(one, held, given), Wields.arm(other, hand, given)],
       right: was.map((n, k) => n * less + blade[k]! * given) as unknown as V,
-      feet: what.does === 'leaps' && what.since < what.lasts
-        ? ArtsHeld.tucked(pose.feet, Math.sin(Math.PI * what.since / what.lasts) ** 0.6)
+      feet: this.aloft(what) ? ArtsHeld.tucked(pose.feet, this.aloft(what))
         : still ? this.feet(pose.feet, { step, given, twist }) : pose.feet };
   }
+  // How far their legs are drawn up, who are off the floor.
+  private static aloft(what: Wielding): number {
+    return what.does === 'spears' ? SpearHeld.tucked(what)
+      : what.does === 'leaps' && what.since < what.lasts ? Math.sin(Math.PI * what.since / what.lasts) ** 0.6 : 0;
+  }
+  // Where the left hand is that has a shield before the whole of the breast.
+  private static readonly across: V = [-2, 31, 57];
+  // And how far its top is to them, for it to be seen from above.
+  private static readonly before: V = [0, -0.8, 0];
   private static arm(own: ArmPose, to: V, given: number): ArmPose {
     const { to: had, by = had ? 1 : 0 } = own;
     return had ? { ...own, to: had.map((n, i) => n + (to[i]! - n) * given) as unknown as V, by: by + (1 - by) * given }
@@ -160,10 +175,10 @@ export class Wields {
         turn: 0.35 * given }];
   }
   // Where the blade is from, in its hilt, and to, at its point: to the right of them, before them and up, in hundredths
-  // of a square, for somebody who stands.
-  static blade(pose: Pose, what: Wielding): readonly [V, V] {
+  // of a square, for somebody who stands. long: how far that is.
+  static blade(pose: Pose, what: Wielding, long = 45): readonly [V, V] {
     const { arms: [, { hand }], pose: { right = [0, 1, 0] } } = new Joints(0, this.pose(pose, what, true));
-    const [x, y, z] = right, by = 45 / Math.hypot(x, y, z);
+    const [x, y, z] = right, by = long / Math.hypot(x, y, z);
     return [[hand[1], hand[0], hand[2]], [hand[1] + x * by, hand[0] + y * by, hand[2] + z * by]];
   }
 }

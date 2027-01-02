@@ -12,6 +12,7 @@ import { FigureMesh } from './figure-mesh';
 import { Looks, type Look } from './inks';
 import { PersonPlayed, type Played } from './played';
 import type { Mesh } from './mesh';
+import { SpearHeld } from './spear-held';
 import { Tailor } from './tailor';
 import { Loose } from './loose';
 import { Poses, type Between } from './poses';
@@ -92,15 +93,19 @@ export class FigurePlayed implements Crowd {
       return [name, { looks: [BeastMade.look(name, beast.colours)], played }];
     }));
   }
-  // The people who may be met there, on the body that everybody has; what they alone wear and hold is made only where
+  // The people who may be met there, on the body that everybody has; a captain once more without their spear, and that
+  // spear by itself; what they alone wear and hold is made only where
   // one of them is wanted.
   private met(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
-    const names = Object.keys(Peoples.met).filter(name => this.wanted?.includes(name) ?? true);
+    const names = [...Object.keys(Peoples.met), SpearHeld.unarmed]
+      .filter(name => this.wanted?.includes(name) ?? true);
     if (names.length) { new PeopleMesh(mesh, new Tailor(mesh)); }
-    return Object.fromEntries(names.map(name => {
-      const all = Peoples.crowd(name);
+    const spear: Record<string, Omit<Worn, 'n'>> = names.includes('captain') ? { spear: { looks: [{ parts: ['pike'], inks: Looks.plain }],
+      played: new PersonPlayed(this.poses, 'easy free staff empty') } } : {};
+    return { ...spear, ...Object.fromEntries(names.map(name => {
+      const bare = name === SpearHeld.unarmed, all = Peoples.crowd(bare ? 'captain' : name, bare);
       return [name, { looks: all.map(({ look }) => look), played: new PersonPlayed(this.poses, all[0]!.stance) }];
-    }));
+    })) };
   }
   private static readonly rat: Look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
     skin: [150, 116, 104], eye: [13, 10, 9] } };
