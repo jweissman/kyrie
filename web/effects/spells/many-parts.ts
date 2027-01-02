@@ -6,10 +6,11 @@ import type { Piece } from './piece';
 
 // A spell as it is seen going off (DR-737): a name for it; from where, or upon where; how far about; for how long it
 // goes, and since when, in seconds; which way, or through which places; and for how long it has been going, if it lay
-// there and is, and from where the fire came, if one did. lit: where the light is that shines on it; slid: who slides
+// there and is, and from where the fire came, if one did; burns: how much longer it
+// burns than it else would. lit: where the light is that shines on it; slid: who slides
 // in it.
 export interface Went { key: string; at: Point; far: number; lasts: number; since: number; way?: Point;
-  line?: readonly Held[]; gone?: number; burnt?: Point; lit?: Point; slid?: readonly Slid[] }
+  line?: readonly Held[]; gone?: number; burnt?: Point; burns?: number; lit?: Point; slid?: readonly Slid[] }
 // Somebody who slides: a name for it; from where, and to where by now; for how many seconds; and how much of it is left
 // to be seen.
 export interface Slid { key: string; from: Point; to: Point; since: number; left: number }

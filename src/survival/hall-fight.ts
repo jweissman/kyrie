@@ -22,7 +22,7 @@ import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing, Target } from './hall-standing';
 import { HallThrown, type Sunk } from './hall-thrown';
-import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Signed, Slot, SpellId } from './hall-types';
+import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Signed, Slot, SpellId, VesselId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
 // by themselves at whoever is nearest (HallShots), and foes who come on (HallCrowd) and strike. It goes by ticks of one
@@ -215,6 +215,8 @@ export class HallFight {
     if (!this.rules.burning(ability)) { return; }
     this.cold.thaws(on);
     this.lights(on, when);
+    // And so does whatever burns under them.
+    this.burns(on.at, on.round);
   }
   // A foe's own blow, as the rules have that, on whoever it is turned against.
   private gives(by: Body, on: Body, { when, force, from = this.player.at, back }: Falls): void {
@@ -254,12 +256,12 @@ export class HallFight {
     this.rules.kindles(this.player.fighter, on.fighter, when);
     this.told({ with: 'burning' });
   }
-  // Grease burns as a web does, and it is on them, and so they may burn on.
-  private ignites(on: Body, when: string, of: SpellId = 'web'): void {
+  // Grease and oil burn as a web does, and are on them, and so they may burn on.
+  private ignites(on: Body, when: string, of: SpellId | VesselId = 'web'): void {
     this.say({ kind: 'touches', ability: of, who: on.fighter.id });
     this.rules.burns(this.player.fighter, 'web', on.fighter, { when, level: this.level });
     this.told({ with: of });
-    if (of === 'grease') { this.burning.lights(on, when); }
+    if (of !== 'web') { this.burning.lights(on, when); }
   }
   private say(what: Happening): void {
     this.receipts.push({ ...what, tick: this.tick });

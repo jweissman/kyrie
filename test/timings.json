@@ -3327,6 +3327,7 @@
     "test/hall-places.test.ts": 900,
     "test/hall-left.test.ts": 100,
     "test/hall-line.test.ts": 300,
+    "test/hall-vessel.test.ts": 700,
     "test/hall-films-always.test.ts": 7800,
     "test/hall-films-often.test.ts": 4200,
     "test/hall-films-struck.test.ts": 3400,

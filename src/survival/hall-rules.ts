@@ -4,6 +4,7 @@ import { BattleAbilities } from '../battle-abilities';
 import { Content } from '../content';
 import type { EffectContext } from '../effect-context';
 import { Effects } from '../effects';
+import { ItemCatalog } from '../item-catalog';
 import { KindDefenses } from '../kind-defenses';
 import type { CombatEvent, Fighter } from '../model';
 import { Muster } from '../muster';
@@ -60,7 +61,8 @@ export class HallRules {
   // comes on, and so they have half of it (DR-749).
   private static readonly halves = 'flaming_sphere';
   private act(ability: string): ArenaAbility {
-    const book = this.kit.get(ability);
+    // Or what a thing does that is thrown, by the catalogue.
+    const book = this.kit.get(ability) ?? ItemCatalog.canon.use(ability);
     const act = ability === HallRules.halves ? this.halved ??= HallRules.half(book) : book;
     if (!act) { throw new Error(`There is no ${ability} in the rules`); }
     return act;

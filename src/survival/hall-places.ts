@@ -9,10 +9,11 @@ export type Tool = 'line' | 'vessel' | 'light';
 export type Kind = Family | Tool | 'worn';
 // How it goes off there: as its own kind does; oftener, and less at a time; on whoever strikes by hand; or about one,
 // at a blow; or all of it at whoever strikes, and then it rests (answers); or, of a field, left all along one's way
-// (trails), or a ball that goes oftener, for a shorter while (rolls); or, of a line, how it takes hold. all, sphere:
+// (trails), or a ball that goes oftener, for a shorter while (rolls); or, of a line, how it takes hold; or, of a
+// vessel, how it breaks. all, sphere:
 // let go by the hand, as many small ones at once, or as one great sphere.
 export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds' | 'answers' | 'trails'
-  | 'rolls' | 'all' | 'sphere';
+  | 'flings' | 'pools' | 'breaks' | 'rolls' | 'all' | 'sphere';
 // A kind in one of the places: how it goes off there, and the words for that; and what each charm upon it does there,
 // where that is another thing than elsewhere.
 // large: of a sphere, what part of the greatest it is.
@@ -46,6 +47,12 @@ export class HallPlaces {
       primary: { goes: 'heaves', says: 'Catches the nearest, and throws them into others.', on: {} },
       area: { goes: 'lassoes', says: 'Goes round the thickest, and hurls them together.', on: {} },
       reaction: { goes: 'binds', says: 'Binds whoever strikes you, hand and foot.', on: {} },
+    },
+    // What is in a vessel is for a fire that comes from another place.
+    vessel: {
+      primary: { goes: 'flings', says: 'Thrown, and breaks. Fire harms them threefold.', on: {} },
+      area: { goes: 'pools', says: 'A pool that any fire sets alight.', on: {} },
+      reaction: { goes: 'breaks', says: 'Breaks on whoever strikes you. Fire does more.', on: {} },
     },
     worn: {},
   };
@@ -91,7 +98,7 @@ export class HallPlaces {
       reaction: { ...this.answers, says: 'The whole breath, at whoever strikes you.' }, signature: this.sphere },
   };
   // The tools, by what each is in the catalogue. All else that is not a spell is worn, or only carried.
-  private static readonly tools: Readonly<Record<string, Tool>> = { rope: 'line' };
+  private static readonly tools: Readonly<Record<string, Tool>> = { rope: 'line', oil_flask: 'vessel' };
   static tool(id: string): boolean { return id in this.tools; }
   static kind(id: string): Kind { return HallLessons.has(id) ? HallLessons.family(id) : this.tools[id] ?? 'worn'; }
   // What is in the table for a thing in a place; nothing, where it cannot go there.

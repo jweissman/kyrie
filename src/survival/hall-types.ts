@@ -61,6 +61,8 @@ export interface Rolling { id: number; at: Place; round?: number }
 // double that casts.
 export interface Likeness { id: string; as: 'image' | 'likeness' | 'double'; at: Place }
 // A spell that stands in a slot (HallSlots), by its name in the rules; the missile stands in the first.
+// What is thrown, and is drawn as a spell is as it goes off.
+export type VesselId = 'oil_flask';
 export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flaming_sphere' | 'web' | 'fireball'
   | 'ray_of_frost' | 'scorching_ray' | 'lightning_bolt' | 'cone_of_cold' | 'ice_storm' | 'grease' | 'gust_of_wind'
   | 'acid_arrow' | 'shatter' | 'invulnerability' | 'protection_from_arrows';
@@ -147,7 +149,8 @@ export type Happening =
   | { kind: 'heaves'; who: string; at: Place; way: Place }
   | { kind: 'binds'; who: string; lasts: number; goes: string }
   | { kind: 'frees'; who: string; burnt?: true }
-  | { kind: 'spent'; of: string }
+  | { kind: 'spent'; of: string; burnt?: true }
+  | { kind: 'wanes'; of: string }
   | { kind: 'braces'; set: boolean }
   | { kind: 'charges'; set: boolean }
   | { kind: 'circles'; at: Place; up: number; far: number; rounds: number; again: number }
@@ -161,9 +164,9 @@ export type Happening =
   | { kind: 'ebbs' }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
   | { kind: 'frays'; web: number; burnt: boolean; from?: Place }
-  | { kind: 'casts'; id: number; ability: SpellId; at: Place; way?: Place; line?: readonly Place[]; to?: string;
+  | { kind: 'casts'; id: number; ability: SpellId | VesselId; at: Place; way?: Place; line?: readonly Place[]; to?: string;
     far: number; lasts: number }
-  | { kind: 'ceases'; id: number; ability: SpellId; burnt?: Place }
+  | { kind: 'ceases'; id: number; ability: SpellId | VesselId; burnt?: Place }
   | { kind: 'chills'; who: string; deep: number }
   | { kind: 'splits'; who: string; at: Place }
   | { kind: 'gathers'; ability: string; lasts: number }

@@ -2782,7 +2782,8 @@ Feature: Fights that cost
       of oil and the lantern. Acceptance: counted in ten seeded runs, each of the three does what its words say; somebody is seen caught,
       swung and thrown, and those they meet go down; the rope in the area is worth keeping at the sixteenth level; the same table takes
       the flask with no code of its own in the page
-    Status: open (1 Jan)
+    Status: open (1 Jan); the rope and the flask of oil are in (test/hall-line, test/hall-vessel), the oil strong beside a fire and
+      weak alone in ten runs at levels 8 and 16; the lantern is not begun
     When: M22-beta, Game
 
   @OR-14437 @P1 @requirement

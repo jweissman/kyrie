@@ -171,11 +171,14 @@ export class HallSelf {
     this.reads();
     return use;
   }
-  // A tool, to the last of the places that it can go to where nothing is yet: the spells have the first.
+  // A tool, to the last of the places that it can go to where nothing is yet: the spells have the first. One like it
+  // that was used up has left its place to it, where nothing has come there but the first spell of all.
   private stands(id: string, to?: SlotName): boolean {
     const { pack, pack: { sockets }, charms: { slots = {} } } = this, kind = pack.kind(id);
     if (!HallPlaces.tool(kind)) { return false; }
-    const at = to ?? HallPlaces.all(kind).findLast(s => !slots[s]
+    const was = to ?? this.was.get(kind), n = was ? slotNames.indexOf(was) : -1, { spell, thing } = sockets[n] ?? {};
+    const left = was && !slots[was] && !thing && (!spell || spell === HallPack.first) ? was : undefined;
+    const at = to ?? left ?? HallPlaces.all(kind).findLast(s => !slots[s]
       && !sockets.some((o, n) => HallSelf.at(n) === s && (o.spell ?? o.thing)));
     return !!at && pack.puts(id, slotNames.indexOf(at)) === undefined;
   }
@@ -186,14 +189,20 @@ export class HallSelf {
   }
   // A spell in the signature's place, as a run is taken up with it: in that and in no other.
   signs(spell: string): void { this.pack.leaves(spell); this.pack.puts(spell, HallPack.signature); }
-  // One that is used up is gone out of its place, and from among their things.
+  // The place that each tool stood in that was used up.
+  private readonly was = new Map<string, SlotName>();
+  // One that is used up is gone out of its place, and from among their things; and whoever had it in the hand has the
+  // first spell of all there again, if that stands nowhere.
   loses(of: string): void {
-    const gone = this.pack.things.find(i => i.definition === of);
+    const gone = this.pack.things.find(i => i.definition === of), { pack, tools, calling } = this;
     if (!gone) { return; }
+    const stood = tools.find(t => t.of === of)?.slot;
+    if (stood) { this.was.set(of, stood); }
     this.changes(({ state }) => {
       state.inventory = state.inventory!.filter(i => i.id !== gone.id);
       state.sockets = this.pack.sockets.map(s => s.thing === gone.id ? {} : s);
     });
+    if (stood === 'primary' && calling === 'mage' && pack.at(HallPack.first) < 0) { pack.puts(HallPack.first, 0); }
     this.reads();
   }
   // Whether anything is the better for wearing it, and nothing the worse.
