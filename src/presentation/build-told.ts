@@ -60,11 +60,12 @@ export class BuildTelling {
   // A spell, with each place that it can go to.
   private fits(id: SpellId | ArmId, n: number, into: (spell: SpellId) => number): Partial<BuildThing> {
     if (!HallLessons.has(id)) { return {}; }
-    const at = this.cells.filter(c => HallPlaces.of(id, c.slot)).map(c => {
+    // It may go by itself to a place that the table has no way of its own for, and does there as it does in its own.
+    const first = into(id), at = this.cells.filter(c => c.n === first || HallPlaces.of(id, c.slot)).map(c => {
       const line = this.line(id, c);
       return [`place-${c.n}`, { ...line, offered: { n, card: line.says } }];
     });
-    return { at: Object.fromEntries(at) as BuildThing['at'], first: `place-${into(id)}` };
+    return { at: Object.fromEntries(at) as BuildThing['at'], first: `place-${first}` };
   }
   // One of them by its name and its words; and a charm with each place that it can go to.
   private offer({ charm, slots = [] }: Offered, n: number, all: readonly Choice[]): Pick<BuildThing, 'name' | 'says' | 'at' | 'first'> {
@@ -178,7 +179,7 @@ export class BuildTelling {
     if (this.socket(id)) { return { id, name, dots, says: [this.worn.says(item!.definition)], at: this.sets(id) }; }
     if (kind !== 'worn') {
       // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.
-      const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot)
+      const cells = this.cells.filter(c => (pack.at(id) === c.n || HallPlaces.of(pack.kind(id), c.slot))
         && (id !== HallPack.first || c.n !== HallPack.signature || pack.stood(c.n)));
       return { id, name, dots, says: [], at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
     }
@@ -188,8 +189,8 @@ export class BuildTelling {
     const { pack } = this, from = pack.at(id), same = from === n, swaps = !same && pack.swaps(id, n);
     const comes = swaps ? pack.stood(n) : !same && from === HallPack.signature ? BuildTelling.own : undefined;
     const then = same || swaps ? undefined : this.then(n);
-    return { says: HallPlaces.of(pack.kind(id), slot)!.says, charms: this.on(id, slot), ...then && { then },
-      ...comes && { comes } };
+    const of = pack.kind(id), own = HallPlaces.of(of, slot) ?? HallPlaces.of(of, HallLessons.slot(of as SpellId));
+    return { says: own!.says, charms: this.on(id, slot), ...then && { then }, ...comes && { comes } };
   }
   // What becomes of whatever stands where a thing would come to.
   private then(n: number): string | undefined {

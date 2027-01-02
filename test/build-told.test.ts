@@ -81,4 +81,18 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     build.does({ turns: ring });
     expect(build.told.things[ring]).toMatchObject({ name: 'Ring of Protection, worn', put: 'off' });
   });
+  // A level whose spell went where the table has no way for it was never told, and the run stood still for good.
+  test('whatever is learned, the place that the next spell goes to has words for it, and so has each that it stands in', () => {
+    for (let n = 0; n < 4; n++) {
+      const self = new HallSelf(HallCast.you([0, 0]));
+      for (let level = 1; level < 20; level++) { self.rises(); }
+      for (let k = 0; k < 8 && self.lessons.length; k++) {
+        const { lessons: spells } = self, build = new BuildTelling(self.pack);
+        const told = build.offered({ spells }, self.into.bind(self)), all = told.offers!.map(id => told.things[id]!);
+        expect(all.filter(t => !t.at[t.first!]?.offered?.card).map(t => t.name)).toEqual([]);
+        expect(told.places.filter(p => p.thing && !told.things[p.thing]!.at[p.cell]?.says)).toEqual([]);
+        self.learns(spells[(n * 5 + k * 7) % spells.length]!);
+      }
+    }
+  });
 });
