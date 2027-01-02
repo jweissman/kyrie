@@ -123,6 +123,8 @@ export interface ArenaPainter {
   // somebody waits for it to be seen, and not for what only a fight would want.
   ahead?(what: Pick<Frame, 'arena' | 'canvas'> & { fought?: boolean; waited?: boolean }, wait: () => Promise<unknown>,
     idle: () => boolean): Promise<void>;
+  // Whether what is loose, of such a kind, is drawn in the round in an arena that it has made, and by no picture.
+  rounds?(arena: Arena, kind: string): boolean;
   // Whether another frame is wanted, nothing else having changed. One that throws is done without from then on.
   paint(frame: Frame): boolean;
   // A picture that will be wanted, handed over before it is, one to a frame: sent as it is first drawn, a whole row of

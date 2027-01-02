@@ -15,7 +15,7 @@ class Making {
   readonly hall = new HallMaking({ has: this.had.bind(this), made: this.made.bind(this),
     asked: () => undefined } as unknown as GlCard,
     { ahead: async (): Promise<void> => { this.people++; return Promise.resolve(); } } as unknown as FigureSheet);
-  readonly wants = HallMaking.wants({} as Arena, [{ piers: [], fires: [] }]);
+  constructor(readonly wants = HallMaking.wants({} as Arena, [{ piers: [], fires: [] }])) {}
   private static named({ source, corners = '' }: Shaders): string { return corners + source; }
   static in(making: Making, one: Shaders): boolean { return making.had(one); }
   private had(one: Shaders): boolean { return this.has.has(Making.named(one)); }
@@ -59,4 +59,11 @@ test('nobody at a door waits for a spell, and none is made as a hall is walked; 
   await making.ahead(false, { fought: true });
   walks();
   expect(spells()).toBe(making.wants.spells.length);
+});
+test('a place of solids waits for what draws whoever is there, and no spell is made for it', async () => {
+  const making = new Making(HallMaking.wants({ storeyed: { up: 0, solids: { of: 'green', at: [0, 0] } } } as unknown as Arena, []));
+  await making.ahead(true);
+  expect([making.has.size, making.hall.ready(making.wants).flames]).toEqual([7, true]);
+  await making.ahead(true, { fought: true });
+  expect(making.wants.spells.every(s => Making.in(making, s))).toBe(true);
 });
