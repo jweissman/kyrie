@@ -2419,6 +2419,13 @@ Feature: Dungeons and sites
     Then each terrain is met by itself, with its own ground, plants, light and beasts, and no bars
     And a beast is where its wants have brought it at that hour, and comes nearer to whoever stands still
 
+  @OR-14415 @P1 @requirement
+  Scenario: A stair has volume: one that goes down is a cut in the floor with sides and a dark, and one that goes up stands on the floor
+    Given the stairs of the hall, the castle, the grove and the quay
+    When one comes up to them from any side
+    Then each step has a tread and a riser with its own light, the sides of the cut are seen to go down, and one's own shadow bends on it
+    And whoever goes down is hidden by its edge, step by step
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
