@@ -135,7 +135,7 @@ export class WendingThings {
     of.turned([72.1, 41.6, 1.9], [[0.3, 0], [0.13, 0.42], [0.14, 0.5], [0.36, 0.95], [0, 1]], 'sack', { sides: 14, shade: 1.5 });
   }
   private chapel(): void {
-    for (const y of [15.5, 18.5, 21.5]) { for (const [x, a] of [[59.5, 1.5], [63, 1]] as const) {
+    for (const y of [15.5, 18.5, 21.5]) { for (const [x, a] of [[58.95, 0.85], [63.05, 0.85]] as const) {
       this.box([x, y, 0.46], [a, 0.2, 0.05], wood); this.box([x, y + 0.24, 0.72], [a, 0.04, 0.24], wood);
       for (const s of [-1, 1]) { this.box([x + s * (a - 0.1), y, 0.22], [0.06, 0.2, 0.22], wood); }
     } }

@@ -49,7 +49,7 @@ export class WendingPlan {
     stable: { at: [89, 46, 9, 7], ridge: 'east', floors: 1, doors: [[92, 46, 2, 1], [92, 52, 2, 1]] },
     chapel: { at: [56, 12, 10, 14], ridge: 'south', floors: 1, doors: [[60, 25, 2, 1]] },
     shop: { at: [38, 49, 10, 10], ridge: 'east', floors: 1, doors: [[43, 49, 2, 1], [41, 58, 2, 1]] },
-    mill: { at: [42, 9, 10, 11], ridge: 'east', floors: 2, doors: [[46, 19, 2, 1], [42, 11, 1, 2]], stair: { at: [45, 16, 4, 2], up: 0 } },
+    mill: { at: [42, 9, 10, 11], ridge: 'east', floors: 2, doors: [[46, 19, 2, 1], [42, 11, 1, 2]], stair: { at: [45, 10, 4, 2], up: 0 } },
     cottage_1: { at: [59, 62, 8, 6], ridge: 'east', floors: 1, shut: true },
     cottage_2: { at: [58, 71, 7, 6], ridge: 'east', floors: 1, shut: true },
     cottage_3: { at: [44, 72, 8, 6], ridge: 'east', floors: 1, shut: true },
@@ -57,8 +57,8 @@ export class WendingPlan {
     cottage_5: { at: [12, 70, 7, 6], ridge: 'south', floors: 1, shut: true },
   } as const satisfies Readonly<Record<string, House>>;
   // Low walls, and hedges, which nobody goes through: each by its two ends.
-  static readonly walls: readonly (readonly [number, number, number, number])[] = [[50, 9, 72, 9], [50, 9, 50, 14],
-    [50, 16, 50, 29], [50, 29, 60, 29], [62, 29, 71, 29], [71, 9, 71, 17], [71, 20, 71, 29],
+  static readonly walls: readonly (readonly [number, number, number, number])[] = [[52, 9, 72, 9],
+    [50, 20, 50, 29], [50, 29, 60, 29], [62, 29, 71, 29], [71, 9, 71, 17], [71, 20, 71, 29],
     [90, 32, 98, 32], [98, 32, 98, 57], [88, 57, 92, 57], [94, 57, 98, 57], [88, 47, 88, 57]];
   static readonly hedges: readonly (readonly Point[])[] = [[[1, 43], [14, 41.3], [26.5, 39.6]], [[1, 49.2], [6, 48.6]],
     [[11, 48.2], [27, 45.7]], [[27, 18], [27, 36.5]], [[2, 18], [27, 18]], [[69.5, 64], [85, 64.6], [98, 65.6]],
@@ -79,7 +79,7 @@ export class WendingPlan {
     bell_hatch: { on: [58, 24, 1, 1], from: [59.4, 23.4], facing: 2 }, mill_wheel: { from: [43.6, 14.5], facing: 2 },
     thorn: { from: [83.5, 21.5], facing: 3, up: 1 } };
   static readonly furniture: readonly Rect[] = [[75, 34, 3, 1], [79, 34, 1, 5], [75, 41, 2, 2], [78, 41, 2, 1], [84, 34, 2, 1],
-    [58, 15, 3, 1], [62, 15, 2, 1], [58, 18, 3, 1], [62, 18, 2, 1], [58, 21, 3, 1], [62, 21, 2, 1], [60, 13, 2, 1],
+    [58, 15, 2, 1], [62, 15, 2, 1], [58, 18, 2, 1], [62, 18, 2, 1], [58, 21, 2, 1], [62, 21, 2, 1], [60, 13, 2, 1],
     [39, 53, 5, 1], [39, 50, 1, 3], [45, 56, 2, 2], [45, 12, 3, 3], [90, 47, 1, 5], [95, 47, 2, 2], [96, 34, 1, 2]];
   static readonly people: Readonly<Record<string, readonly [x: number, y: number, facing: 0 | 1 | 2 | 3, up?: 1]>> = {
     the_cross: [51.5, 41.4, 0], at_the_bar: [80.7, 36.5, 2], by_the_chapel_door: [63.4, 23.3, 2], behind_the_counter: [41.5, 51.9, 1],
