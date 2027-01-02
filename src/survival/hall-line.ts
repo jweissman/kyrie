@@ -1,9 +1,9 @@
-import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
 import type { Goes } from './hall-places';
 import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
+import { HallThrowing } from './hall-throwing';
 import type { Body, Place } from './hall-types';
 
 // Somebody whom it has hold of: until which tick; and to where they are drawn meanwhile.
@@ -23,12 +23,12 @@ export class HallLine implements Stands {
   private static readonly lasso = { near: 7.5, wide: 1.9, least: 2, most: 7, every: 6, holds: 0.7, draws: 0.14,
     far: 7, many: 2 } as const;
   // And for how long it binds whoever strikes, and one who is heavy; how many at once; how far off.
-  private static readonly binds = { holds: 3.5, heavy: 1.2, every: 0.8, many: 2, near: 3 } as const;
+  private static readonly answers = { holds: 3.5, heavy: 1.2, every: 0.8, many: 2, near: 3 } as const;
   private bound: Bound[] = [];
   private ready = 0;
   private burnt = false;
   constructor(readonly ability: string, private readonly around: Around, private readonly goes: Goes) {}
-  holds(body: Body): boolean { return this.bound.some(b => b.body === body); }
+  binds(body: Body): boolean { return this.bound.some(b => b.body === body); }
   ends(): void { for (const one of [...this.bound]) { this.frees(one); } }
   on(tick: number): void {
     if (this.burnt) { return; }
@@ -44,7 +44,7 @@ export class HallLine implements Stands {
     if (this.goes === 'lassoes') { this.gathers(tick); }
   }
   blown(by: Body, tick: number): void {
-    const { holds, heavy, every, many, near } = HallLine.binds, { player: { at } } = this.around;
+    const { holds, heavy, every, many, near } = HallLine.answers, { player: { at } } = this.around;
     if (this.goes !== 'binds' || this.burnt || tick < this.ready || this.bound.length >= many || !this.free(by)
       || HallSpace.far(by.at, at) - by.round > near) { return; }
     this.ready = tick + every * HallClock.ticks;
@@ -52,7 +52,7 @@ export class HallLine implements Stands {
   }
   // One whom nothing has yet, and no fire.
   private free(one: Body): boolean {
-    return !this.holds(one) && !this.around.flies(one) && !this.around.alight(one) && HallRules.up(one.fighter);
+    return !this.binds(one) && !this.around.flies(one) && !this.around.alight(one) && HallRules.up(one.fighter);
   }
   private takes(body: Body, tick: number, lasts: number, to?: Place): void {
     this.bound.push({ body, until: tick + Math.round(lasts * HallClock.ticks), ...to && { to } });
@@ -65,9 +65,9 @@ export class HallLine implements Stands {
   }
   // All who are near enough, the nearest first.
   private near(far: number): Body[] {
-    const { foes, player: { at }, ground } = this.around, off = (f: Body): number => HallSpace.far(at, f.at);
-    return foes().filter(f => f.round <= HallLine.noose.round && off(f) < far && this.free(f)
-      && ground.clear(at, f.at)).sort((a, b) => off(a) - off(b));
+    const { foes, player: { at }, ground } = this.around;
+    return foes().filter(f => f.round <= HallLine.noose.round && HallSpace.far(at, f.at) < far && this.free(f)
+      && ground.clear(at, f.at)).sort((a, b) => HallSpace.far(at, a.at) - HallSpace.far(at, b.at));
   }
   private catches(tick: number): void {
     const { near, every, holds } = HallLine.noose, [one] = this.near(near);
@@ -84,8 +84,9 @@ export class HallLine implements Stands {
     }
     if (best.length < least) { return; }
     this.ready = tick + Math.round(every * HallClock.ticks);
-    const some = best.slice(0, most), sum = some.reduce(([x, y], { at }) => [x + at[0], y + at[1]], [0, 0] as Place);
-    for (const one of some) { this.takes(one, tick, holds, [sum[0] / some.length, sum[1] / some.length]); }
+    const some = best.slice(0, most), middle: Place = [0, 1].map(i => some.reduce((n, f) => n + f.at[i]!, 0)
+      / some.length) as [number, number];
+    for (const one of some) { this.takes(one, tick, holds, middle); }
   }
   private frees({ body }: Bound): void {
     this.bound = this.bound.filter(b => b.body !== body);
@@ -98,7 +99,7 @@ export class HallLine implements Stands {
     if (this.goes === 'binds') { return; }
     const { far, many } = this.goes === 'heaves' ? HallLine.noose : HallLine.lasso;
     const those = new Set(done.map(d => d.body)), from = done[0]!.body.at, off = HallSpace.way(at, from);
-    const way = HallAim.toward(from, far, foes().filter(f => !those.has(f)), { ground, way: off }) ?? off;
+    const way = HallThrowing.toward(from, far, foes().filter(f => !those.has(f)), { ground, way: off }) ?? off;
     for (const body of those) {
       around.heaves(body, way, { squares: far, far, many: many + Math.floor(level() / HallLine.noose.more) });
     }

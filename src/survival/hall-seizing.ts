@@ -1,9 +1,9 @@
-import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
 import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
 import type { HallStance } from './hall-stance';
 import type { Armed, Stands } from './hall-standing';
+import { HallThrowing } from './hall-throwing';
 import type { Body, Place } from './hall-types';
 
 // Whoever is near enough, and is not too heavy, is taken hold of, lifted, and thrown at the rest (DR-737, OR-14369):
@@ -72,7 +72,7 @@ export class HallSeizing implements Stands {
   // The way in which the most of them stand, and of two that are alike the nearer to where whoever throws faces.
   private toward(one: Body): Place | undefined {
     const { foes, player: { at }, way, ground } = this.around;
-    return HallAim.toward(at, this.far(), foes().filter(f => f !== one), { ground, way: way() });
+    return HallThrowing.toward(at, this.far(), foes().filter(f => f !== one), { ground, way: way() });
   }
   private hurls(one: Body, tick: number): void {
     const { around, around: { player, player: { at }, way } } = this, { is } = HallSeizing,

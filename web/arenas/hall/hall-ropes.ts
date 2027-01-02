@@ -39,7 +39,8 @@ export class HallRopes {
       const hand: Held = { at: you, up: 0.9 }, on: Held = { at, up }, { wide, sag } = HallRopes.is;
       const rope: Rope = { from: hand, to: on, wide, sag, flung: 0, own: [7, 20], frays: false };
       const web = { key: `rope/${n}`, at, far: 1, knots: led ? [hand] : [], ropes: led ? [rope] : [], films: [],
-        caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since }], ...gone !== undefined && { gone, fire: at } };
+        caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since }],
+        ...gone !== undefined && { gone, fire: at } };
       return [still ? WebSpell.still(web, since) : WebSpell.at(web, since)];
     })]);
   }

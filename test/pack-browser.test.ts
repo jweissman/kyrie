@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { afterAll, beforeAll, describe, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -13,7 +13,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the build and the pack by hand', ()
   const place = (n: number): Locator => page.locator(`[data-key="place-${n}"]`);
   const kept = (name: string): Locator => page.locator('.build-kept .build-line', { hasText: name });
   const opens = async (): Promise<unknown> => page.goto(`http://localhost:${server.port}/arenas/pack/index.html`);
-  const has = async (n: number, words: string): Promise<void> => place(n).filter({ hasText: words }).waitFor({ timeout: 10000 });
+  const has = async (n: number, words: string): Promise<void> =>
+    place(n).filter({ hasText: words }).waitFor({ timeout: 10000 });
   // The engine has answered when the thing is no more among the others.
   const gone = async (name: string): Promise<void> => kept(name).waitFor({ state: 'detached', timeout: 10000 });
   beforeAll(async () => {

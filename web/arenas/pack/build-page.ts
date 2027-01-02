@@ -108,7 +108,8 @@ export class BuildPage {
     const says = at ? [at.says, ...at.charms, ...on && this.held && at.then ? [at.then] : []] : id ? [] : [wants];
     const why = on && this.not ? [this.not] : [];
     BuildDrawn.line(this.lines.get(cell)!, { name: thing?.name ?? 'Nothing yet', dots: thing?.dots ?? 0, when, slot, on,
-      quiet: !thing || (!!this.held && !this.of(this.held)!.at[cell] && !on), words: on || (moved && !!id) ? [...why, ...says] : [] });
+      quiet: !thing || (!!this.held && !this.of(this.held)!.at[cell] && !on),
+      words: on || (moved && !!id) ? [...why, ...says] : [] });
   }
   // Of a thing that stands nowhere: what it would do in each place; or what wearing it changes.
   private says(key: string): string[] {
@@ -201,13 +202,13 @@ export class BuildPage {
     const from = all.find(el => el === document.activeElement) ?? now, column = from?.parentElement;
     const mine = all.filter(el => el.parentElement === column), n = mine.indexOf(from!);
     const other = all.filter(el => el.parentElement !== column);
-    const side = (el: HTMLElement): number => el.getBoundingClientRect().left;
     const to = by ? mine[n + by] ?? (column?.matches('nav') ? all.find(el => this.lines.has(el.dataset.key ?? '')) : by < 0
       ? other.find(el => el.parentElement!.matches('nav')) : undefined)
-      : other.filter(el => from && (key === 'ArrowLeft' ? side(el) < side(from) : side(el) > side(from)))
+      : other.filter(el => from && (BuildPage.side(el) - BuildPage.side(from)) * (key === 'ArrowLeft' ? -1 : 1) > 0)
         .sort((a, b) => this.near(a, from!) - this.near(b, from!))[0];
     to?.focus();
   }
+  private static side(el: HTMLElement): number { return el.getBoundingClientRect().left; }
   private near(a: HTMLElement, b: HTMLElement): number {
     return Math.abs(a.getBoundingClientRect().top - b.getBoundingClientRect().top);
   }

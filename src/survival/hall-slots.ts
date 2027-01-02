@@ -134,7 +134,7 @@ export class HallSlots {
   blown(by: Body, tick: number): void { for (const one of this.standing.values()) { one.blown?.(by, tick); } }
   // Whether somebody is bound by anything there.
   binds(one: Body): boolean {
-    for (const own of this.standing.values()) { if (own.holds?.(one)) { return true; } }
+    for (const own of this.standing.values()) { if (own.binds?.(one)) { return true; } }
     return false;
   }
   // Whether a ward takes a blow that somebody strikes.

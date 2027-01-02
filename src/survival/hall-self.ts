@@ -49,9 +49,10 @@ export class HallSelf {
     fighter.hp = Math.min(maxHp, fighter.hp + Math.max(0, maxHp - fighter.maxHp));
     Object.assign(fighter, { maxHp, shots, equipment: structuredClone(equipment) });
     if (this.calling !== 'mage') { fighter.level = this.level; }
-    const set = pack.sockets.map(s => s.charm);
-    this.found = pack.things.filter(i => !i.equipped && !this.came.has(i.id) && !set.includes(i.id)
-      && !this.tools.some(t => t.of === i.definition) && (HallPlaces.tool(i.definition) || catalog.get(i.definition).slot ?? catalog.get(i.definition).socket)).length;
+    const set = pack.sockets.flatMap(s => [s.charm, s.thing]);
+    this.found = pack.things.filter(({ id, equipped, definition }) => !equipped && !this.came.has(id)
+      && !set.includes(id) && (HallPlaces.tool(definition) || !!(catalog.get(definition).slot
+        ?? catalog.get(definition).socket))).length;
     this.body.pace = HallCast.pace(this.level, fighter,
       Burden.load(catalog, creature) > Burden.capacity(catalog, creature));
   }
@@ -80,7 +81,8 @@ export class HallSelf {
   learns(spell: SpellId | ArmId, to?: SlotName): void {
     if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
     const { spells, tools, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
-    const free = [own, 'area', 'aura', 'reaction'] as const, at = to ?? free.find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
+    const free = [own, 'area', 'aura', 'reaction'] as const;
+    const at = to ?? free.find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
     this.changes(creature => {
@@ -144,7 +146,8 @@ export class HallSelf {
   private stands(id: string, to?: SlotName): boolean {
     const { pack, pack: { sockets }, charms: { slots = {} } } = this, kind = pack.kind(id);
     if (!HallPlaces.tool(kind)) { return false; }
-    const at = to ?? HallPlaces.all(kind).findLast(s => !slots[s] && !sockets.some((o, n) => HallSelf.at(n) === s && (o.spell ?? o.thing)));
+    const at = to ?? HallPlaces.all(kind).findLast(s => !slots[s]
+      && !sockets.some((o, n) => HallSelf.at(n) === s && (o.spell ?? o.thing)));
     return !!at && pack.puts(id, slotNames.indexOf(at)) === undefined;
   }
   // A tool that is taken up with a run, where it stood.
