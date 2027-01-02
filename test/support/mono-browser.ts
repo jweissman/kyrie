@@ -11,6 +11,10 @@ export class MonoBrowser {
   // A page opened from its file, let read the pictures beside it: without it the Spectrum's painter is refused their
   // pixels, and every contact sheet of its fight showed no foes (OR-12570).
   static readonly pictures = ['--allow-file-access-from-files'];
+  // No error of the page's: a browser's own word that what it was told of a size had changed another, which is told in
+  // the next frame. Both engines send it to the window, and Playwright tells of it in WebKit alone (2 January: the
+  // gold's walk had been red there on it, and the same page silent in Chromium).
+  static readonly resized = 'ResizeObserver loop completed with undelivered notifications.';
   static async launch(args: string[] = []) {
     if (process.env.KYRIE_ENGINE === 'webkit') { return webkit.launch(); }
     const path = process.env.KYRIE_CHROMIUM;
@@ -22,7 +26,7 @@ export class MonoBrowser {
       ...(options.pointer ? { hasTouch: true } : {}),
       ...(options.reduced ? { reducedMotion: 'reduce' as const } : {}) });
     const errors: string[] = [];
-    page.on('pageerror', e => errors.push(e.message));
+    page.on('pageerror', e => { if (e.message !== MonoBrowser.resized) { errors.push(e.message); } });
     await page.goto(`file://${join(options.site ?? resolve(import.meta.dir, '../../out/site'), 'mono.html')}`
       + MonoBrowser.dressed(options.query));
     await page.evaluate(() => { try { localStorage.clear(); } catch { /* file:// may refuse storage */ } });
