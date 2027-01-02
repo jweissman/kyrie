@@ -677,6 +677,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A great boar charges in a straight line**: the line is marked first, and the boar cannot turn in it.
 - **Frost freezes whoever it strikes twice as one**, and a talk's page holds the answer and what can be said next, and no more.
 - **No file is over 24 KB but those that were** (DR-782): code, stylesheets, Kyr and guides alike, held by the quick check; 287 longer ones may only shrink.
+- **A spell put where another stands puts nothing out of use** (OR-14460, OR-14462): what stood there goes to an empty place that it can take, and the page says which; and a level's rows stand still while a thing is carried, so that it goes where it is let go.
+- **The renderer keeps what has not changed**: effects, programs and loose things tell the card less, its warming up leaves nothing behind, and very large places can be measured (doc/dev/rendering-instruments.md).
 
 ## Next to land
 
