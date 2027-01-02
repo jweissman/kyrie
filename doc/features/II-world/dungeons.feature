@@ -2242,6 +2242,15 @@ Feature: Dungeons and sites
     Status: open (31 Dec)
     When: M22-gamma, Game, in the first cut of the survival game
 
+  Scenario: A drawn substance keeps its fixed values across frames and other substances
+    Spec: test/small/effects.test.ts
+    In: The values a substance tells the card
+    Test: keeps its uniforms across frames and other substances, with the same colours and body
+
+  Scenario: Monumental rendering fixtures repeat a whole great tree and contain their geometry
+    Spec: test/solid-blocks.test.ts
+    Test: stress places include their geometry in their bounds and repeat the whole tree
+
   @OR-14214 @P1 @requirement
   Scenario: The whole hall with every effect is drawn in less than half of a frame, so that there is room for more
     Wanted: "I can definitely feel a perceptual difference in responsiveness/framerate with fx on ... make sure we have headroom for

@@ -2,6 +2,7 @@ import { describe, expect, it } from 'bun:test';
 import { BlowMarks } from '../../web/effects/blow-marks';
 import { Blocks } from '../../web/effects/blocks';
 import { EffectPlan } from '../../web/effects/effect-plan';
+import { EffectPainter } from '../../web/effects/effect-painter';
 import { EffectPlaces } from '../../web/effects/effect-places';
 import { EffectSheet } from '../../web/effects/effect-sheet';
 import type { Effect, Point, View } from '../../web/effects/effect-types';
@@ -180,6 +181,66 @@ describe('Still water', () => {
     for (let x = 9; x < 12; x += 0.02) {
       expect(Math.abs(pools.sunk([x + 0.02, 15]) - pools.sunk([x, 15]))).toBeLessThan(0.02);
     }
+  });
+
+  describe('The values a substance tells the card', () => {
+    it('keeps its uniforms across frames and other substances, with the same colours and body', () => {
+      const said: Readonly<Record<string, readonly number[] | Float32Array>>[] = [];
+      const card = { wide: view.wide, tall: view.tall, clock: { at(_part: string): void { return; } },
+        use(_source: string, values: Readonly<Record<string, readonly number[] | Float32Array>>): void {
+          said.push(values);
+        },
+        boxes(_all: Float32Array): void { return; } } as GlCard;
+      const painter = new EffectPainter(card, new FireLight()), deep = () => 0;
+      for (const kind of ['smoke', 'dust', 'smoke']) {
+        painter.cells(EffectPlan.cells([{ ...fire, substance: kind }], view, 5), deep);
+      }
+      expect(said).toHaveLength(3);
+      expect(said[2]).toBe(said[0]);
+      expect(said[1]).not.toBe(said[0]);
+      const smoke = substances.smoke!;
+      expect(said[0]!.colours).toEqual(smoke.colours.flatMap(c => GlCard.part(c)));
+      expect(said[0]!.body).toEqual([smoke.rises, smoke.widens, smoke.sways, smoke.starts ?? 0]);
+    });
+    it('keeps empty mist holes but updates moving walkers independently of its fixed uniforms', () => {
+      const said: Readonly<Record<string, readonly number[] | Float32Array>>[] = [];
+      const card = { wide: view.wide, tall: view.tall, clock: { at(_part: string): void { return; } },
+        use(_source: string, values: Readonly<Record<string, readonly number[] | Float32Array>>): void {
+          said.push(values);
+        },
+        boxes(_all: Float32Array): void { return; } } as GlCard;
+      const painter = new EffectPainter(card, new FireLight());
+      const cells = EffectPlan.cells([{ ...fire, substance: 'mist' }], view, 5), deep = () => 0;
+      for (const walkers of [[], [], [[10, 10]], [[11, 10]], []] as readonly (readonly Point[])[]) {
+        painter.cells(cells, deep, walkers);
+      }
+      expect(said).toHaveLength(5);
+      expect(said[0]!.holes).toBe(said[1]!.holes);
+      expect(said[4]!.holes).toBe(said[0]!.holes);
+      expect(said[2]!.holes!.slice(0, 4)).toEqual([10, 10, 1.25, 0.85]);
+      expect(said[3]!.holes!.slice(0, 4)).toEqual([11, 10, 1.25, 0.85]);
+      for (const values of said) { expect(values.body).toBe(said[0]!.body); }
+    });
+    it('keeps a light colour while its position and strength change', () => {
+      const said: Readonly<Record<string, readonly number[] | Float32Array>>[] = [], boxes: Float32Array[] = [];
+      const card = { wide: view.wide, tall: view.tall, clock: { at(_part: string): void { return; } },
+        gl: { blendFuncSeparate(_a: number, _b: number, _c: number, _d: number): void { return; },
+          blendFunc(_a: number, _b: number): void { return; } },
+        picture(_of: HTMLCanvasElement | ImageBitmap | Uint8Array): WebGLTexture { return {}; },
+        read(_filter: number, _wrap: number): void { return; },
+        use(_source: string, values: Readonly<Record<string, readonly number[] | Float32Array>>): void {
+          said.push(values);
+        },
+        boxes(all: Float32Array): void { boxes.push(all.slice()); } } as GlCard;
+      const painter = new EffectPainter(card, new FireLight());
+      for (const [n, at] of ([[10, 10], [12, 10]] as const).entries()) {
+        painter.lights(EffectPlan.lights([{ ...fire, at, strong: 1 - n * 0.5 }], view, 5 + n));
+      }
+      expect(said).toHaveLength(2);
+      expect(said[1]!.light).toBe(said[0]!.light);
+      expect(said[0]!.light).toEqual(GlCard.part(substances.fire!.light!.colour));
+      expect(boxes[1]).not.toEqual(boxes[0]);
+    });
   });
   it('throws all its light on whoever stands in it or at its edge, and none on those a few steps off', () => {
     const at: Point[] = [[15, 15], [20, 15], [21.5, 15], [23, 15], [24, 15], [22.9, 22.9]];
