@@ -46,7 +46,7 @@ vec3 pooled(vec3 L, float air, float fall) {
   // What is turned over in it.
   vec3 R = reflect(-V, normalize(vec3(W.xy * .22, 1.))); float to = (p.y - from) / max(.05, -R.y); vec2 hit = vec2(p.x + R.x * to * 2., at.z + R.z * to);
   float white = smoothstep(falls.y * 1.1, falls.y * .3, abs(hit.x - falls.x)) * (.35 + .5 * noise(vec3(hit.x * 3.4, hit.y * .5 + t * 2., 1.)));
-  float stone = noise(vec3(hit * vec2(.9, 1.6), 4.)), clear = .09 + .8 * pow(1. - max(0., dot(W, V)), 2.);
+  float stone = noise(vec3(hit * vec2(.9, 1.6), 4.)), clear = .09 + .8 * pow(1. - clamp(dot(W, V), 0., 1.), 2.);
   c += clear * mix(vec3(.03, .045, .04) * (.3 + 1.1 * stone) + skyInk * .05 * air, vec3(.3, .36, .38), runs ? white * .25 : white * .8);
   // The sun on it, in small pieces.
   c += lampInk * sun * pow(max(0., dot(W, normalize(L + V))), 340.) * .9;
