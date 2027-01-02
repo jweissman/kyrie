@@ -22,6 +22,20 @@ It leaves 25 gold, and always a thing.
 
 By the books: the catalogue has no hobgoblin yet, and so it is a gnoll of some levels as a warrior, with a spear, drawn as a hobgoblin. Its leap is the books' Jump: a Globe of Invulnerability stops it. Protection from Arrows stops the spear in the air. What is turned, and what the fall does, are the rules' own harm and armour. That its spear can be taken up by whoever fells it is wanted, and not built.
 
+## The run: a great boar
+
+The second who asks a thing of his own (DR-772). He can do one thing, and it is a terrible one. **Get out of his line, and let him run into something.**
+
+| What he does | How one sees it | What one can do |
+| --- | --- | --- |
+| **Lowers his head,** turning with one, for a third of a second | The tusks go down, and he scrapes the floor | See what is behind one |
+| **Marks his line,** which he keeps to, for 0.6 s | It is drawn on the floor to where he will end, as wide as he is | Go out of it, to the side |
+| **Runs,** straight, faster than anybody, and cannot turn | Dust. The lesser in his way are bowled aside | Nothing. It is too late, or he is past |
+| **Meets a wall or a pillar,** and is stunned for two seconds | The stones shake, and he stands with his head hanging | Strike: all harm tells twice. This is the best moment there is |
+| **Goes over the edge** of a quay | He goes into the water | He is gone, and what he leaves lies on the quay |
+
+It is the books' dire boar, its hit dice grown with the level as the books let them. It comes from the tenth level, and thirty seconds after the last is down; from the eighteenth there may be two. It never comes while a captain is there, nor a captain while it is. At the brink of a terrace it stops and rests.
+
 ## Waves, each with a face
 
 Until now a little of everything comes all the while, and more and more. From here they come in waves of a minute or so, and **each is one thing that is asked of one**.
@@ -35,6 +49,7 @@ Until now a little of everything comes all the while, and more and more. From he
 | The dead | Many, slow, from all sides, and ogres | Can you keep a way open? |
 | The circle | Adepts, with a guard who will not leave them | Whom do you take first? |
 | The spear | One captain, and few | Can you fight? |
+| The run | A great boar | What is behind you? |
 | Two together | Any two of these that help each other | All of it |
 
 - No two alike follow one another, and by the seventh minute one has met them all. Which comes next is drawn by the run's own key.

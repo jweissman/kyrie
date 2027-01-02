@@ -111,7 +111,8 @@ export class HallWords {
       trapper: 'The arrow of a kobold killed you', archer: 'The arrow of a goblin killed you',
       ogre: 'The club of a dead ogre killed you', goblin: 'The blow of a goblin killed you',
       wolf: 'The bite of a wolf killed you', adept: 'The spell of a goblin adept killed you', zombie: 'The hands of a dead man killed you',
-      gnoll: 'The axe of a gnoll killed you' }[who.split('-')[0]!] ?? 'A blow killed you';
+      gnoll: 'The axe of a gnoll killed you', captain: 'The spear of a captain killed you',
+      boar: 'The tusks of a great boar killed you' }[who.split('-')[0]!] ?? 'A blow killed you';
     return `${how}${about > 2 ? `, with ${about} of them about you` : ''}.`;
   }
   private static way(says: string, goes: () => void): HTMLElement {

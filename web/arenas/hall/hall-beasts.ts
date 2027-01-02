@@ -4,6 +4,7 @@ import type { Body, Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
 import { Beasts } from '../beasts/beasts';
+import { HallBoar } from './hall-boar';
 import { HallCaptain } from './hall-captain';
 import { HallFalls } from './hall-falls';
 import { HallMarks } from './hall-marks';
@@ -15,7 +16,7 @@ import { HallRats, type Rat } from './hall-rats';
 export class HallBeasts {
   static readonly of = { slinger: 'slinger', trapper: 'trapper', archer: 'archer', ogre: 'ogre', goblin: 'goblin',
     wolf: 'wolf', zombie: 'dead', gnoll: 'gnoll',
-    adept: 'adept' } as const;
+    adept: 'adept', boar: 'great_boar' } as const;
   static readonly names: readonly string[] = Object.values(HallBeasts.of);
   // Those that walk, with how much of a full pace.
   private static readonly walks = 0.5;
@@ -31,11 +32,12 @@ export class HallBeasts {
     }
     const slow = kind === 'ogre' || kind === 'zombie', swing = HallBeasts.swing(rat), hurt = HallMarks.hurt(rat);
     const draws = kind === 'adept' ? undefined : HallBeasts.draws(rat);
-    return { of: HallBeasts.of[kind], facing: HallFalls.facing(rat, still), gone: rat.gone,
+    const body = { of: HallBeasts.of[kind], facing: HallFalls.facing(rat, still), gone: rat.gone,
       pace: HallRats.runs(rat) ? slow ? HallBeasts.walks : 1 : 0, lies: HallRats.down(rat),
         swing: rat.flies ? 0 : swing,
       ...rat.whirls !== undefined && { whirls: rat.whirls / 1000 }, ...draws !== undefined && { draws },
       ...!still && !swing && !rat.flies && { hurt } };
+    return kind === 'boar' ? HallBoar.body(rat, body) : body;
   }
   // How far through its blow one is: drawn back, held there, and home as the blow falls.
   static swing(rat: Rat): number {

@@ -22,6 +22,7 @@ export class HallTaken {
     adept: { large: 0.76, up: 0.64, round: 0.24 },
     zombie: { large: 1, up: 0.86, round: 0.3 }, gnoll: { large: 1.15, up: 0.98, round: 0.34 },
     captain: { large: 1.16, up: 0.98, round: 0.3 },
+    boar: { large: 1.6, up: 0.72, round: 0.6 },
     ogre: { large: 1.95, up: 1.5, round: 0.62 } };
   static kind(who: string): FoeKind { return who.slice(0, who.lastIndexOf('-')) as FoeKind; }
   static meets(this: void, who: string): { large: number; up: number; round: number } {

@@ -39,7 +39,7 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true; t
 // come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips: how much of its
 // pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds).
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
-  | 'adept' | 'captain';
+  | 'adept' | 'captain' | 'boar';
 export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
@@ -148,6 +148,9 @@ export interface Bolt { all?: true; id: number; ability: string; to?: string; to
 // that turns a blow, from a place; aims: it stands side on with its arm back, and lets go after so long; flings: its
 // spear is in the air for so long, and then stands in the floor; sticks: it has come down sooner, by
 // whoever it met; arms: it has it again.
+// lowers: a boar's head goes down, toward whoever it is meant for, so long before it runs; lines: the line that it will
+// run along is marked on the floor, so wide to either side, until it does; rushes: it runs, for so long if
+// nothing slows it; crashes: it has come to a wall, and is stunned for so long.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string; parts: BoltParts; all?: true }
@@ -212,6 +215,10 @@ export type Happening =
   | { kind: 'flings'; who: string; at: Place; to: Place; lasts: number }
   | { kind: 'sticks'; who: string; at: Place }
   | { kind: 'arms'; who: string }
+  | { kind: 'lowers'; who: string; way: Place; up: number }
+  | { kind: 'lines'; who: string; at: Place; to: Place; wide: number; up: number }
+  | { kind: 'rushes'; who: string; at: Place; to: Place; lasts: number }
+  | { kind: 'crashes'; who: string; at: Place; way: Place; lasts: number }
   | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;
     kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }

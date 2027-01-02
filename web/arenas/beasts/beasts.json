@@ -31,6 +31,14 @@
       "colours": {
         "hide": [74, 58, 48], "under": [92, 74, 62], "bare": [58, 44, 42], "mane": [40, 32, 30],
         "horn": [214, 204, 180] } },
+    "great_boar": {
+      "like": "boar", "high": 108, "hump": 18, "long": 96, "girth": 56, "deep": 73, "croup": 0.74, "waist": 0.8,
+      "limb": 1.85, "neck": 16, "head": 69, "ear": 12, "horn": 32, "mane": 19, "tail": 26, "brush": 2,
+      "colours": {
+        "hide": [62, 42, 34], "under": [84, 60, 46], "bare": [72, 50, 44], "mane": [122, 70, 40],
+        "horn": [232, 222, 196]
+      }
+    },
     "bear": {
       "like": "wolf", "high": 82, "hump": 9, "long": 66, "girth": 42, "deep": 50, "croup": 0.94, "waist": 0.94,
       "limb": 1.75, "neck": 15, "rise": 0.16, "droop": 0.42, "head": 35, "broad": 0.37, "snout": 0.36, "jaw": 1,

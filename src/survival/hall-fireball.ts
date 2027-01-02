@@ -110,8 +110,9 @@ export class HallFireball implements Stands {
       this.flies.push({ ...one, id, at: tick + ticks + n * HallClock.ticks, force: one.force / 2 ** n, on: [] });
     }
   }
-  // Where one will be once it has flown there, if they come on as they do.
-  private soon({ at: [x, y], pace, slow = 1 }: Body): Place {
+  // Where one will be once it has flown there, if they come on as they do; and where they are, if they stand.
+  private soon({ at: [x, y], pace, slow = 1, to }: Body): Place {
+    if (to === 'stays') { return [x, y]; }
     const [a, b] = this.around.player.at, off = HallSpace.far([x, y], [a, b]) || 1;
     const on = Math.min(off, pace * slow * off / HallFireball.pace) / off;
     return this.around.ground.stood([x + (a - x) * on, y + (b - y) * on], 0.3);

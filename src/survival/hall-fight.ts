@@ -5,6 +5,7 @@ import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
 import { HallBurning } from './hall-burning';
 import { HallCaptain } from './hall-captain';
+import { HallCharger } from './hall-charger';
 import { HallCold } from './hall-cold';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
@@ -47,6 +48,7 @@ export class HallFight {
   private readonly ogres: HallOgres;
   private readonly leaps: HallLeaps;
   private readonly captain: HallCaptain;
+  readonly charger: HallCharger;
   private readonly ring: HallRing;
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
@@ -80,14 +82,15 @@ export class HallFight {
     const nerves = { ground, player, say: this.say.bind(this), whom: this.whom.bind(this),
       those: this.those.bind(this), strikes: this.meets.bind(this),
       casts: this.cast.bind(this), stops: this.stops.bind(this), hangs: this.hangs.bind(this),
-      sees: this.seen.bind(this), soon: this.soon.bind(this), scatters: this.scatters.bind(this) };
+      sees: this.seen.bind(this), soon: this.soon.bind(this), scatters: this.scatters.bind(this),
+      rams: { throws: this.bowled.bind(this), knocks: this.knocked.bind(this), sinks: this.sinks.bind(this) } };
     this.darts = new HallDarts(nerves);
     this.shooters = new HallShooters(nerves);
     this.blows = new HallBlows(nerves);
     this.hunts = new HallHunts(nerves);
     this.ogres = new HallOgres(nerves, this.blows, sparks);
     this.leaps = new HallLeaps(nerves);
-    [this.captain, this.ring] = [new HallCaptain(nerves), new HallRing(nerves)];
+    [this.captain, this.ring, this.charger] = [new HallCaptain(nerves), new HallRing(nerves), new HallCharger(nerves)];
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this),
@@ -142,11 +145,12 @@ export class HallFight {
     this.cold.on(this.tick, this.foes);
     const able = this.standing(), sane = able.filter(f => !this.burning.wild(f));
     for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres, this.leaps, this.ring,
-      this.captain]) {
+      this.captain, this.charger]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
     // Whoever can do nothing is put back all the same.
-    this.crowd.comes(this.foes.filter(f => (f.flung !== undefined || able.includes(f)) && !this.captain.aloft(f)),
+    this.crowd.comes(this.foes.filter(f => (f.flung !== undefined || able.includes(f)) && !this.captain.aloft(f)
+      && !this.charger.runs(f)),
       this.player, this.whom.bind(this));
     if (!this.over) { this.bites.on(sane, this.tick); }
     return this.receipts;
@@ -234,6 +238,8 @@ export class HallFight {
     if (back && HallRules.up(on.fighter) && !this.thrown.has(on)) { this.thrown.throws(on, way, { squares: back }); }
   }
   private throws(on: Body, way: Place, squares: number): void { this.thrown.throws(on, way, { squares }); }
+  // Aside, out of the way of whoever runs them down; and they strike nobody, least of all that one.
+  private bowled(on: Body, way: Place, squares: number): void { this.thrown.throws(on, way, { squares, many: 0 }); }
   // Down, and on along the floor; and nobody is struck by it.
   private slips(on: Body, way: Place, squares: number): void {
     if (!this.thrown.has(on)) { this.thrown.throws(on, way, { squares, many: 0, low: true }); }
@@ -274,6 +280,7 @@ export class HallFight {
     this.receipts.push({ ...what, tick: this.tick });
     if (what.kind === 'bursts') { this.breaks(what.at, what.far); }
     if (what.kind === 'smites') { this.breaks(what.at, 1); }
+    if (what.kind === 'crashes') { this.breaks(what.at, 1.2); }
     if (what.kind === 'treads') { this.breaks(what.at, what.far); }
   }
   private breaks(at: Place, far: number, way?: Place): void { this.jars?.breaks(at, far, this.say.bind(this), way); }
