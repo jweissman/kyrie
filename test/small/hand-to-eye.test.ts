@@ -102,7 +102,7 @@ describe('a level\'s card', () => {
   const was = globalThis.document;
   beforeAll(() => { Object.assign(globalThis, { document: { createElement: () => Both.any({ style: {}, dataset: {} }) },
     matchMedia: () => ({ matches: false }) }); });
-  afterAll(() => { again({ document: was }); });
+  afterAll(() => { again({ document: was, matchMedia: undefined }); });
   test('is taken by its number as soon as it is seen: no number is a key of the hall\'s (OR-14405)', () => {
     const took: number[] = [], words = new HallWords({ level: { lays: () => [], away: () => undefined } as never,
       takes: which => { took.push(which); }, begins: () => undefined, opens: () => undefined });

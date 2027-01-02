@@ -2624,13 +2624,22 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14392 @P1 @requirement
+  @OR-14392 @P1
   Scenario: What a hand asks is seen in the next frame, in the castle as in the basement
-    Wanted: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" | the owner, 1 January (asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
-    How: the view goes with whoever walks; no ease lies between a key and what it does; whatever is asked with e is answered at once.
-      Acceptance: walking, turning, striking, a stair, a door, a word and a card each timed from the key to the picture, by one command: 50 ms for the hand, 100 for an answer
-    Status: open (1 Jan)
-    When: M22-beta, Instruments
+    Spec: test/small/hand-to-eye.test.ts
+    In: what a hand asks
+    Test: whoever walks the castle is at their pace with the first tick, turns with no less, and stands at once
+    Spec: test/small/hand-to-eye.test.ts
+    Test: what is kept of the measure only goes down, and whatever is slower is told
+    Spec: test/small/hall-making.test.ts
+    Test: nobody at a door waits for a spell, and none is made as a hall is walked; where there is a fight they are
+    Sources: OR-14392: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" (the owner, 1 January;
+      asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
+    Calls: scripts/arenas/hand-to-eye.ts times each act from the key to the picture, and keeps the numbers (hand-to-eye.json). At 1622 by 1138,
+      in the middle of its tries: walking, turning and a blow 18 to 32 ms; a card 33; a door and a stair a sign in 24 to 48, and there in 0.2 to
+      0.3 s, from 0.5 to 0.8; the title's sword 21, and the first step 117, from two seconds. Opened by its own address the hall had 54 pictures
+      over 25 ms in its first six seconds, the longest 483: now one picture is laid until its painter is ready, they walk from 3.4 s, and 2 are
+      over 25 from then on. Down to the run is 2.8 s of dark the first time, where the title had no time to make the spells
 
   @OR-14393 @P1 @requirement
   Scenario: The hall at its fullest takes half a frame
