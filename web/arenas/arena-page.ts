@@ -420,12 +420,13 @@ export class ArenaPage {
     }
     this.reading = undefined;
     const { title, lines } = ArenaWords.of(at, shown?.pointed?.find(p => p.what === 'room' && p.name === at.room));
-    const use = shown && ArenaUses.of(at, shown, this), { play } = this, thing = play?.thing(at.name);
+    const use = shown && ArenaUses.of(at, shown, this), { play, given } = this, thing = play?.thing(at.name);
+    const near = play?.beside(at.name);
     if (use?.act?.does === 'keeps') { this.asks(); return; }
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];
     this.card.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
-      { verb: play?.beside(at.name) ? use?.verb : undefined, goes: this.does.bind(this, at),
-        ways: play?.beside(at.name) ? (use?.more ?? []).map(m => [m.verb, () => { this.given.acted(m.act); }]) : [] });
+      { verb: near ? use?.verb : undefined, goes: this.does.bind(this, at),
+        ways: (near && use?.more || []).map(m => [m.verb, given.acted.bind(given, m.act)]) });
   }
   // Whether what is tried is to be kept, for as long as that is not answered and nothing else is looked at.
   private asks(): void {
