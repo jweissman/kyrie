@@ -1,20 +1,27 @@
 #!/usr/bin/env bun
 import { ArenaFrames } from '../../web/arenas/arena-frames';
+import type { Arena } from '../../web/arenas/arena-types';
+import type { Lying } from '../../web/arenas/arena-painter';
 import { GlCard } from '../../web/effects/gl-card';
 import type { Effect } from '../../web/effects/effect-types';
 import { SolidGlows } from '../../web/solids/solid-glows';
 import { SolidProgram } from '../../web/solids/solid-program';
 import { SolidWarm } from '../../web/solids/solid-warm';
+import { SolidBlocks } from '../../web/solids/solid-blocks';
+import { SolidLoose } from '../../web/solids/solid-loose';
+import type { SolidScene } from '../../web/solids/solid-scene';
+import type { Block } from '../../web/solids/solid-types';
 
 interface Counts {
   uniforms: number; samplers: number; extensions: number; links: number; buffers: number; arrays: number
 }
+interface LooseCounts { draws: number; sum: number; fixed: number; flats: number }
 
 // CPU selection and recording-context call counts, not GPU or whole-frame times.
 class Rendering {
   static run(): void {
     console.log(JSON.stringify({ programs: this.programs(), warm: this.warm(), history: this.history(),
-      glows: [8, 128, 1024].map(n => this.glows(n)) }, null, 2));
+      glows: [8, 128, 1024].map(n => this.glows(n)), culling: this.culling(), loose: this.loose() }, null, 2));
   }
   private static card() {
     const counts: Counts = { uniforms: 0, samplers: 0, extensions: 0, links: 0, buffers: 0, arrays: 0 };
@@ -99,6 +106,68 @@ class Rendering {
     times.sort((a, b) => a - b);
     return { lights: many, medianUs: times[500]! * 1000, p95Us: times[949]! * 1000, checksum };
   }
+  private static culling() {
+    const blocks = Array.from({ length: 512 }, (_, i): Block => ({ from: i * 36, many: 36,
+      lo: [i % 32 * 16, Math.floor(i / 32) * 16, 0],
+      hi: [i % 32 * 16 + 16, Math.floor(i / 32) * 16 + 16, 4 + i % 24] }));
+    const camera = { head: [20, 10, 1.5, 1], looks: [Math.PI / 2, 0.15, 1 / Math.tan(0.525), 1],
+      page: [500, 400, 1000, 800], flip: [-9, 0, 0, 0] };
+    for (let i = 0; i < 100; i++) { SolidBlocks.seen(blocks, camera); }
+    const times = [];
+    let checksum = 0;
+    for (let i = 0; i < 300; i++) {
+      const start = performance.now(), seen = SolidBlocks.seen(blocks, camera);
+      times.push((performance.now() - start) * 1000);
+      checksum += seen.reduce((sum, b) => sum + b.from, 0);
+    }
+    times.sort((a, b) => a - b);
+    return { blocks: blocks.length, medianUs: times[150], p95Us: times[284], checksum };
+  }
+  private static loose() {
+    const counts: LooseCounts = { draws: 0, sum: 0, fixed: 0, flats: 0 };
+    const scene: Pick<SolidScene, 'shaped' | 'shape'> = { shaped: this.object,
+      shape: this.shape.bind(this, counts) };
+    const loose = new SolidLoose(scene, [0, 0]), active: Lying[] = [];
+    for (let floor = 0; floor < 4; floor++) {
+      const arena: Arena = { key: `${floor}`, kind: `floor/${floor}`, name: 'Probe', asks: '',
+        box: [0, 0, 10, 10], picture: { units: [1], tile: 16, over: 0 }, storeyed: { up: floor * 3, all: [] },
+        start: { at: [1, 1] }, wide: 10, tall: 10, fine: 1, step: [],
+        loose: Array.from({ length: 25 }, (_, i) => ({ name: 'Urn', kind: 'urn', at: [i % 10, Math.floor(i / 10)],
+          foot: 0.23, high: 0.83, turn: 0, of: 'clay', weight: 1 })) };
+      loose.ahead(arena);
+      if (!floor) { active.push(...arena.loose!.map(({ kind, at }) => ({ kind, at, up: 0, turn: 0 }))); }
+    }
+    this.looseFrame(loose, active, counts);
+    const held: Map<string, readonly object[]> = Reflect.get(loose, 'lie'), before = held.get('floor/0')!;
+    const fixed = Number.prototype.toFixed, flat = Array.prototype.flat;
+    Number.prototype.toFixed = new Proxy(fixed, { apply: this.fixed.bind(this, counts) });
+    Array.prototype.flat = new Proxy(flat, { apply: this.flat.bind(this, counts) });
+    counts.draws = 0; counts.sum = 0;
+    try { this.looseFrame(loose, active, counts); }
+    finally { Number.prototype.toFixed = fixed; Array.prototype.flat = flat; }
+    const operations = { ...counts, reusedRows: before.filter((one, i) => one === held.get('floor/0')![i]).length };
+    const times = [];
+    for (let i = 0; i < 100; i++) { this.looseFrame(loose, active, counts); }
+    for (let i = 0; i < 300; i++) {
+      const start = performance.now(); this.looseFrame(loose, active, counts);
+      times.push((performance.now() - start) * 1000);
+    }
+    times.sort((a, b) => a - b);
+    return { floors: 4, objects: 100, ...operations, medianUs: times[150], p95Us: times[284] };
+  }
+  private static looseFrame(loose: SolidLoose, active: readonly Lying[], counts: LooseCounts): void {
+    loose.lies('floor/0', active);
+    void loose.told;
+    for (let pass = 0; pass < 3; pass++) { loose.each(this.pose.bind(this, counts)); }
+  }
+  private static pose(counts: LooseCounts, moved: readonly number[]): void {
+    for (const n of moved) { counts.sum += n; }
+  }
+  private static shape(counts: LooseCounts): void { counts.draws++; }
+  private static fixed(counts: LooseCounts, of: typeof Number.prototype.toFixed, receiver: unknown,
+    args: unknown[]): string { counts.fixed++; return Reflect.apply(of, receiver, args); }
+  private static flat(counts: LooseCounts, of: typeof Array.prototype.flat, receiver: unknown,
+    args: unknown[]): unknown[] { counts.flats++; return Reflect.apply(of, receiver, args); }
 }
 
 Rendering.run();

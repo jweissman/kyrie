@@ -39,12 +39,14 @@ export class SolidBlocks {
   // water, or from somebody's own eyes. Each corner of a block's box is put where the shader puts it, and the block is
   // left out only where all of them are past the same side of the view.
   static seen(blocks: readonly Block[], told: Told): Block[] {
-    const put = (told.looks?.[3] ? this.eyes : this.over).bind(undefined, told);
+    if (!blocks.length) { return []; }
+    if (told.looks?.[3]) { return this.eyed(blocks, told); }
+    const put = this.over.bind(undefined, told);
     return blocks.filter(({ lo, hi }) => {
       const past = [true, true, true, true, true, true];
       for (let i = 0; i < 8; i++) {
         const [x, y, w] = put([i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]]);
-        const out = [x > w, x < -w, y > w, y < -w, w <= 0, w > this.far * (told.looks?.[3] ? 1 : Infinity)];
+        const out = [x > w, x < -w, y > w, y < -w, w <= 0, w > Infinity];
         for (const [n, is] of out.entries()) { past[n] &&= is; }
       }
       return !past.includes(true);
@@ -58,11 +60,21 @@ export class SolidBlocks {
     const [a, b] = [left + x * scale - mx, top + (y - 1.15 * high) * scale - my];
     return [(mx * w + a) / wide * 2 - w, (my * w + b) / tall * 2 - w, w];
   }
-  private static eyes(this: void, { head = [], looks = [], page = [], flip = [] }: Told, [x, y, z]: V): V {
-    const [yaw, pitch, lens] = looks as unknown as V, [c, s] = [Math.cos(yaw), Math.sin(yaw)];
-    const [n, m] = [Math.cos(pitch), Math.sin(pitch)], thin = lens * page[3]! / page[2]!;
-    const [p, q, r] = [x - head[0]!, y - head[1]!, (flip[1]! > 0.5 ? 2 * flip[0]! - z : z) - head[2]!];
-    return [(q * c - p * s) * thin, (r * n - (p * c + q * s) * m) * lens, (p * c + q * s) * n + r * m];
+  private static eyed(blocks: readonly Block[], { head = [], looks = [], page = [], flip = [] }: Told): Block[] {
+    const [yaw, pitch, lens] = looks, c = Math.cos(yaw!), s = Math.sin(yaw!);
+    const n = Math.cos(pitch!), m = Math.sin(pitch!), thin = lens! * page[3]! / page[2]!;
+    return blocks.filter(({ lo, hi }) => {
+      let right = true, left = true, top = true, bottom = true, behind = true, far = true;
+      for (let i = 0; i < 8; i++) {
+        const p = (i & 1 ? hi[0] : lo[0]) - head[0]!, q = (i & 2 ? hi[1] : lo[1]) - head[1]!;
+        const z = i & 4 ? hi[2] : lo[2], r = (flip[1]! > 0.5 ? 2 * flip[0]! - z : z) - head[2]!;
+        const x = (q * c - p * s) * thin, y = (r * n - (p * c + q * s) * m) * lens!;
+        const w = (p * c + q * s) * n + r * m;
+        right &&= x > w; left &&= x < -w; top &&= y > w; bottom &&= y < -w;
+        behind &&= w <= 0; far &&= w > this.far;
+      }
+      return !(right || left || top || bottom || behind || far);
+    });
   }
   // Those that a lamp reaches, which sees so far.
   static near(blocks: readonly Block[], [x, y, z]: V, far: number): Block[] {
