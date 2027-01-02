@@ -169,7 +169,7 @@ export class HallPage implements OnStage {
   private films(ms: number, now: number): void {
     const { reels, painters, page: { points }, still } = this;
     if (!reels.held.isConnected) { this.hall(ms, now); reels.holds(painters.now.canvas); }
-    reels.draws(ms, { points, seconds: now / 1000, lit: this.isLit(), still, floor: this.floor(painters.now),
+    reels.draws(ms, { points, lit: this.isLit(), still, floor: this.floor(painters.now),
       paints: this.paints.bind(this) });
   }
   private paints(frame: Frame): HTMLCanvasElement | undefined {

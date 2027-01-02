@@ -39,17 +39,20 @@ class HallWorker {
   // no more of them once one has been taken, so that the run never waits for what nobody will see.
   private static films(run: HallRun, { offers, level, grafts }: Pick<HallRun, 'offers' | 'level' | 'grafts'> = run,
     n = 0): void {
-    const film = offers && run === this.run && run.offers === offers
-      ? HallFilm.of(offers, { level, grafts, start: this.floor.start }, n) : undefined;
+    if (!offers || run !== this.run || run.offers !== offers) { return; }
+    const how = { level, grafts, start: this.floor.start }, film = HallFilm.of(offers, how, n);
     if (!film) { return; }
-    this.say({ film: this.filmed(film), n });
+    const long = HallFilm.long(offers, i => HallFilm.of(offers, how, i));
+    this.say({ film: this.filmed(film, HallFilm.of(offers, { ...how, without: true }, n)!, long), n });
     setTimeout(() => { this.films(run, { offers, level, grafts }, n + 1); });
   }
-  private static filmed(film: HallFilm): Film {
-    return { across: film.across, all: Array.from({ length: film.lasts }, () => {
+  private static filmed(film: HallFilm, without: HallFilm, long: number): Film {
+    const all = Array.from({ length: film.lasts }, () => {
       const receipts = film.on();
       return { receipts, you: film.standing, rats: this.rats(film), at: film.at };
-    }) };
+    });
+    const tells = HallFilm.tells(all.map(({ receipts }) => receipts), all.map(() => without.on())) ?? all.length / 3;
+    return { across: film.across, tells, share: film.lasts / long, all };
   }
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
