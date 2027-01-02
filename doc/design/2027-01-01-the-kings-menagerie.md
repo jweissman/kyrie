@@ -48,3 +48,7 @@ who is near. A visitor who runs sees tails. One who stands still is, after a whi
 4. The aviary, last, since it is the dearest to draw and asks for birds that fly round a stair.
 
 Only the country that is in view, and the next, are drawn and lived. The whole is held to the garden's own measure of frames.
+
+## Its people, and their words
+
+Thirza Corbold, her round, the country that is empty, what standing still brings, and one thing that each country teaches are in [the people of the king's gardens](2027-01-01-the-people-of-the-kings-gardens.md).
