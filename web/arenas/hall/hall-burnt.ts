@@ -18,9 +18,9 @@ interface Lit { n: number; at: Point; strong: number; s: number }
 export class HallBurnt {
   // How tall each kind is for a flame, and how wide about its middle, in squares.
   private static readonly tall = { rat: 0.42, slinger: 0.9, trapper: 0.9, archer: 0.9, ogre: 2.3, goblin: 0.9,
-    wolf: 0.75, zombie: 1.2, gnoll: 1.3, adept: 0.95 } as const;
+    wolf: 0.75, zombie: 1.2, gnoll: 1.3, adept: 0.95, captain: 1.35 } as const;
   private static readonly wide = { rat: 0.24, slinger: 0.3, trapper: 0.3, archer: 0.3, ogre: 0.72, goblin: 0.3,
-    wolf: 0.5, zombie: 0.36, gnoll: 0.42, adept: 0.3 } as const;
+    wolf: 0.5, zombie: 0.36, gnoll: 0.42, adept: 0.3, captain: 0.34 } as const;
   // How black they are at the most; when that begins to wear off and has, in seconds; and what stays of it on whoever
   // was alight.
   private static readonly soot = { most: 0.74, from: 5, to: 9, stays: 0.55 } as const;

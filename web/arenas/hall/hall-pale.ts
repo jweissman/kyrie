@@ -13,6 +13,8 @@ export class HallPale {
   private static readonly lit = { near: [0.38, 3], far: [0.18, 11], rest: 0.85, gathers: 0.34 } as const;
   static of(rat: Rat, [x, y]: Point): number {
     if (rat.dead !== undefined) { return 0; }
+    // Red and bronze, whole, wherever it is: one knows at once who has come.
+    if (rat.kind === 'captain') { return 1; }
     const { near: [most, from], far: [least, to], rest, gathers } = HallPale.lit, [ax, ay] = HallRats.seen(rat);
     const off = Math.max(0, Math.min(1, (Math.hypot(ax - x, ay - y) - from) / (to - from)));
     const light = (most + (least - most) * off) * (rat.kind === 'rat' ? 1 : rest);

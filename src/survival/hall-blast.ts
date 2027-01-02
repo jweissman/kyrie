@@ -48,7 +48,7 @@ export class HallBlast extends HallRested implements Stands {
     if (this.by) { return HallSpace.way(at, this.by.at); }
     let best: Place | undefined, most = least - 1;
     for (const foe of all) {
-      const way = HallSpace.way(at, foe.at), many = all.filter(f => this.in(f, at, way)).length;
+      const way = HallSpace.way(at, foe.at), many = HallAim.many(all.filter(f => this.in(f, at, way)));
       if (many > most) { [best, most] = [way, many]; }
     }
     return best;

@@ -1,3 +1,4 @@
+import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
 import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
@@ -58,7 +59,7 @@ export class HallWeb extends HallRested implements Stands {
     const all = (by || trails ? [off] : [off, (off + HallWeb.is.near) / 2, HallWeb.is.near]).map(edge => {
       const at = ground.stood([x + dx * (far + edge), y + dy * (far + edge)], 0.3);
       const clear = ground.clear(own, at);
-      return { at, many: clear ? free.filter(this.in.bind(this, { at, far })).length : -1 };
+      return { at, many: clear ? HallAim.many(free.filter(this.in.bind(this, { at, far }))) : -1 };
     });
     // Where the most of them are whom it would reach, and of those alike the furthest off; and never past a wall.
     const { at, many } = all.reduce((a, b) => b.many > a.many ? b : a);

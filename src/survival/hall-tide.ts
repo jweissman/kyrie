@@ -43,11 +43,11 @@ export class HallTide {
   get throws(): number | undefined { return this.hall.throws; }
   // The next that comes in is of that number.
   follows(born: number): void { this.born = born; }
-  // How many come in by a tick, where there are so many already.
-  many(tick: number, here: number): number {
+  // How many come in by a tick, where there are so many already; and with what part of the rest, for a while.
+  many(tick: number, here: number, part = 1): number {
     if (!tick) { return HallTide.first; }
     const { at, by, faster } = HallTide.more, tens = 10 * HallClock.ticks, past = Math.floor(tick / tens);
-    this.owed = Math.min(HallTide.most - here, this.owed + (at + by * past + faster * past ** 2) / tens);
+    this.owed = Math.min(HallTide.most - here, this.owed + part * (at + by * past + faster * past ** 2) / tens);
     const many = Math.max(0, Math.floor(this.owed));
     this.owed -= many;
     return many;
@@ -107,7 +107,7 @@ export class HallTide {
     this.was = from;
     this.alone = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees)) ? 0
       : this.alone + 1;
-    const free = foes.filter(foe => foe.slow !== 0 && foe.kind !== 'ogre');
+    const free = foes.filter(foe => foe.slow !== 0 && foe.kind !== 'ogre' && foe.kind !== 'captain');
     if (!this.hall.indoors || !free.length || this.alone < HallTide.quiet) { return; }
     const last = free.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
     const at = this.beyond(from, sees, { n: tick, round: last.round, ahead });

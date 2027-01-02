@@ -14,6 +14,7 @@ export class ArmsMesh {
     by.part('club', () => { this.club(); });
     by.part('sword', () => { this.sword(); });
     by.part('shield', () => { this.shield(); });
+    by.part('great shield', () => { this.great(); });
   }
   private at(up: number): V { return Space.plus(this.hand, Space.up, up); }
   private ring([up, w, d = w]: readonly [number, number, number?], ink: number, n: number): number[] {
@@ -66,14 +67,26 @@ export class ArmsMesh {
   }
   // A round shield on the outer side of the left fore-arm: wood and hide, with iron at its rim and its boss.
   private shield(): void {
-    const { by, to, to: { j } } = this, { elbow, hand, front, way } = j.arms[0], out = Space.cross(way, front);
-    const on = Space.plus(Space.between(elbow, hand, 0.55), out, 5), { shield, steel, wood } = Ink;
-    const rings = ([[0.4, 16.5, steel], [1.6, 16.5, steel], [2, 14.6, steel], [2, 14.6, shield], [3.6, 4.6, shield],
-      [4, 4.6, steel], [0.4, 16.5, wood]] as const).map(([off, w, ink]) =>
-      by.hoop({ on: Space.plus(on, out, off), r: front, f: way, w, d: w, bones: [Bone.fore], ink }, 12));
+    const { elbow, hand, front, way } = this.to.j.arms[0], out = Space.cross(way, front);
+    this.round({ on: Space.plus(Space.between(elbow, hand, 0.55), out, 5), out, r: front, f: way }, Bone.fore,
+      { wide: 16.5, deep: 1, field: Ink.shield, iron: Ink.steel });
+  }
+  // A larger and a deeper one, which the left hand has by a grip at its middle: it stands as that says (Pose.left).
+  private great(): void {
+    const { hand, end } = this.to.j.arms[0];
+    this.round({ on: Space.plus(Space.between(hand, end, 0.55), [1, 0, 0], 3), out: [1, 0, 0], r: [0, 1, 0],
+      f: Space.up }, Bone.left, { wide: 26, deep: 2.8, field: Ink.hood, iron: Ink.gold });
+  }
+  private round({ on, out, r, f }: Record<'on' | 'out' | 'r' | 'f', V>, bone: number,
+    { wide, deep, field, iron }: Record<'wide' | 'deep' | 'field' | 'iron', number>): void {
+    const { by, to } = this, { wood } = Ink, large = wide / 16.5, rim = wide - 1.9 * large, boss = 4.6 * large;
+    const top = 2 + 1.6 * deep, rings = ([[0.4, wide, iron], [1.6, wide, iron], [2, rim, iron], [2, rim, field],
+      [top, boss, field], [top + 0.4, boss, iron], [0.4, wide, wood]] as const).map(([off, w, ink]) =>
+      by.hoop({ on: Space.plus(on, out, off), r, f, w, d: w, bones: [bone], ink }, 12));
     to.limbs(rings.slice(0, 3));
     by.tube(rings[3]!, rings[4]!);
-    by.shut(rings[5]!, by.corner({ at: Space.plus(on, out, 7), on, bones: [Bone.fore], ink: steel }));
+    by.shut(rings[5]!, by.corner({ at: Space.plus(on, out, top + 3 * large), on, bones: [bone], ink: iron }));
+    for (const n of rings[6]!) { by.about(n, Space.plus(on, out, 6)); }
     by.shut(rings[6]!);
   }
 }

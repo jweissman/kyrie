@@ -2654,7 +2654,14 @@ Feature: Fights that cost
     Wanted: "a really fast/aggressive adversary, who jumps into combat, deals area damage to you and starts doing spear attacks (he backs into defensive posture and throws if you aggress.)" | the owner, 1 January (asks/2027-01-01-the-spear-and-the-breath-between-waves.md; DR-745)
     How: leap, three thrusts, ground given with the point forward, a throw, and a run for the spear, each told beforehand.
       Acceptance: four hands (who circles, who closes, who stands, who aims) each see it do another thing most; each thing it does has an opening that a hand can use; filmed near; the frames hold
-    Status: open (1 Jan)
+    Status: open (2 Jan); it is in, by the rules and by the page (test/hall-duel, test/hall-captain): who stands is leapt at the most, who keeps off
+      is thrown at the most, and who closes and strikes meets the shield; each is told half a second beforehand or longer; a leap ends where one
+      can stand in the hall, on the quay, the terraces and the green; and each of the spells does something to it. While one is there half as many of the others come.
+      Over 30 runs each: in the hall 63 came at the plain hand and 54 fell, 6 of 30 deaths are theirs, and the middle level is 11 with them and 11
+      without; on the quay 96, 91 and 1 of 30, and 13 and 13. At the careful hand in the hall, over 29 runs, 33, 27 and 1 of 29, and 10 and 10;
+      on the quay 116, 110 and 1 of 27, and 12 and 15, where the runs of either end anywhere from the fourth level to the thirtieth.
+      At 1622 by 1138 and level 12 a picture is 16.7 ms at the middle and 16.8 at ninety-nine in a hundred, in the hall, on the quay and on the green.
+      Who aims from afar has not been counted as a hand of its own yet, and its spear cannot be taken up
     When: M22-beta, Game
 
   @OR-14396 @P1 @requirement
@@ -2803,7 +2810,7 @@ Feature: Fights that cost
     How: the captain with the spear first, from the branches it is on; then a charge in a line, a flight over what is laid, one who raises the fallen,
       one who hides and seizes, and one whom others keep alive. Acceptance: in stills at the size of play each is told from the others;
       in ten runs, each fells one who plays as if it were a rat, and not one who answers it; no wave is of one kind alone after the third
-    Status: open (1 Jan)
+    Status: open (2 Jan); the captain with the spear is in (OR-14394), and the other five are not begun
     When: M22-beta, Game
 
   @OR-14439 @P1 @requirement

@@ -2,6 +2,7 @@ import { HallPainter } from '../../effects/hall-painter';
 import type { ArenaPainter } from '../arena-painter';
 import type { Arena } from '../arena-types';
 import { HallBeasts } from './hall-beasts';
+import { HallCaptain } from './hall-captain';
 import { FigurePlayed } from '../figure/figure-played';
 import { HallPage } from './hall-page';
 import { HallRoom, type Room } from './hall-room';
@@ -38,7 +39,8 @@ class HallMain {
   // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it. met: the peoples of
   // whoever stands there besides.
   private static full(this: void, met: readonly string[]): ArenaPainter {
-    return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'warrior', 'rat', ...HallBeasts.names, ...met]));
+    return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'warrior', 'rat', ...HallBeasts.names,
+      ...HallCaptain.names, ...met]));
   }
   private static asked(what: string): string | null { return new URLSearchParams(location.search).get(what); }
   // To the arenas, and the one of them that it was come from.

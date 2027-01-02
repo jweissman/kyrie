@@ -46,6 +46,7 @@ export class HallSound {
   }
   told(r: Happening, rats: HallRats, you: Point): void {
     const at = 'at' in r ? r.at : 'who' in r && r.who ? rats.stands(r.who) : undefined;
+    if (at) { this.spears(r, at, you); }
     if (!at || (r.kind !== 'draws' && r.kind !== 'whirls' && r.kind !== 'throws' && r.kind !== 'breaks'
       && r.kind !== 'strokes' && r.kind !== 'heaves' && r.kind !== 'circled' && r.kind !== 'parries'
       && r.kind !== 'leaps' && r.kind !== 'treads' && r.kind !== 'sinks')) { return; }
@@ -77,6 +78,27 @@ export class HallSound {
   private splashes(on: AudioContext, to: AudioNode, after: number): void {
     this.hiss(on, to, { from: 900, to: 220, narrow: 0.7, loud: 0.42, after, long: 0.34 });
     this.hiss(on, to, { from: 2600, to: 1100, narrow: 1.2, loud: 0.12, after: after + 0.3, long: 0.5 });
+  }
+  // A captain and its spear (OR-14394): the air as it springs, and the floor as it comes down; the point as it goes out
+  // and as it is thrown; and its shield.
+  private spears(r: Happening, at: Point, you: Point): void {
+    const its = r.kind === 'springs' || r.kind === 'thrusts' || r.kind === 'flings' || r.kind === 'fends';
+    if (!its && !(r.kind === 'smites' && r.wide)) { return; }
+    const on = this.context(), to = on && HallSound.from(on, at, you);
+    if (!on || !to) { return; }
+    switch (r.kind) {
+      case 'springs': this.hiss(on, to, { from: 260, to: 800, narrow: 1.3, loud: 0.24, long: r.lasts }); break;
+      case 'thrusts': {
+        const after = Math.max(0, r.up - 0.08);
+        this.hiss(on, to, { from: 1300 + 300 * r.nth, to: 3200, narrow: 1.6, loud: 0.24, after, long: 0.12 });
+        break;
+      }
+      case 'flings': this.hiss(on, to, { from: 2400, to: 700, narrow: 1.5, loud: 0.26, long: r.lasts }); break;
+      case 'fends': this.rings(on, to); break;
+      default:
+        HallSound.note(on, to, { from: 74, to: 30, loud: 0.7, long: 0.34 });
+        this.hiss(on, to, { from: 800, to: 130, narrow: 0.8, loud: 0.44, long: 0.28 });
+    }
   }
   // The wind of a blade, the lower of the greatest of three; and a dull beat under it where it has met anybody.
   private cuts(on: AudioContext, to: AudioNode, great: boolean, met: number): void {

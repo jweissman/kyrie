@@ -20,6 +20,8 @@ export class HallLevels {
   static body(level: number): number { return level - this.past(level); }
   // The level of those who come against whoever plays at one, in the books' own levels of such.
   static foes(level: number): number { return 1 + Math.max(0, Math.floor((level - 12) / 3)); }
+  // A captain has two more than whoever plays.
+  static captain(level: number): number { return this.body(level) + 2; }
   // How many sparks make the next, by a table of our own: each more than the last, and past the books' by less, as no
   // more foes come there than did; and no number does past the last.
   static needs(level: number): number {

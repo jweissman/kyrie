@@ -14,6 +14,7 @@ import { ArenaPerson } from '../arena-person';
 import { Callings } from '../figure/callings';
 import { HallBehind } from './hall-behind';
 import { HallBurnt } from './hall-burnt';
+import { HallCaptain } from './hall-captain';
 import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
 import { HallFalls } from './hall-falls';
@@ -236,7 +237,8 @@ export class HallScene {
       play.novas.shown(still), play.aura.shown(at, play.guarded, rats, still)]);
     const all = FireParts.all([HallTaken.shown(play, still), HallHigh.level(own, floor),
       balls.shown(at, facing, still), burning, { ...HallChilled.pieces(rats.all, still, view), lights: [] },
-      play.casts.shown(rats, still), play.selves.shown(still), play.hexes.shown(rats.all, still),
+      HallCaptain.shown(rats.all, still), play.casts.shown(rats, still), play.selves.shown(still),
+      play.hexes.shown(rats.all, still),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f)),
       play.ropes.shown(rats.all, at, still),
       play.rollings.shown(play.spells, still),
@@ -280,9 +282,12 @@ export class HallScene {
     const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points, page.small);
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const spells = lit ? this.burns(page) : undefined;
+    const hand = { put: this.put.bind(this), points, unit: lens.scale * points, still };
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const some = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
+      ...play.spears.things(rats.all),
+      ...play.spears.stood(rats.all, hand), ...lit ? [] : play.spears.held(rats.all, hand),
       ...play.found.things(), ...play.pieces.things(this.seen(size), !jar),
       ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
       ...lit ? [] : [...this.shields(page), ...this.globes(page)], ...this.alike(points),

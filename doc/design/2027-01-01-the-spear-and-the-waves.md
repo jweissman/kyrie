@@ -10,16 +10,17 @@ All who come now come on. This is the first who fights. There is one of them, an
 | --- | --- | --- |
 | **Leaps in,** from out of sight or over the crowd, and comes down with the spear | A shadow on the floor that closes in, for 0.8 s; the crowd scatters from it | Be elsewhere. The stones crack for two squares about, and whoever stands there is thrown |
 | **Thrusts,** three times, each further than the last | The elbow goes back before each, and the point catches the light | Go to its side: a thrust is long and narrow. After the third it is over-reached for most of a second |
-| **Backs off,** if one comes at it or strikes it hard, point forward and low, shield up | It gives ground facing one, in a half circle | What comes from before it is turned. What comes from the side, or falls from above, is not |
+| **Backs off,** if one comes at it, strikes at it from near by, or strikes it very hard from afar, point forward and low, shield up | It gives ground facing one, in a half circle | What comes from before it is turned. What comes from the side, or falls from above, is not |
 | **Throws,** if one goes on coming | It stands sideways, with its arm drawn back, for half a second | Step aside. It has no spear then |
 | **Goes for the spear,** which stands in the floor where it fell | It runs for it, and looks at nothing else | This is the best moment there is. Or stand upon the spear |
 
-It is quicker than whoever plays, and never for long. Each thing it does leaves it open to something, and it does them in no fixed order but by what one does: who runs is leapt at, who closes is kept off, who stands is thrust at.
-So each way to play meets another captain.
+It is quicker than whoever plays, and never for long. Each thing it does leaves it open to something, and it does them in no fixed order but by what one does: who stands still is leapt at, who keeps off has the spear thrown
+at them, who is near is thrust at, and who comes at it and strikes meets the shield. So each way to play meets another captain.
 
-It comes first at about the third minute, alone with a few. Later there are two, and they do not leap at once.
+It comes never before the eighth level, and one at a time: another comes forty seconds after the last is down. While it is there fewer of the others come.
+It leaves 25 gold, and always a thing.
 
-By the books: a hobgoblin of some levels as a fighter, with a shortspear, Dodge, and a leap that is its own. What is turned, and what the fall does, are the rules' own harm and armour. When it is down the spear stays, and can be taken up.
+By the books: the catalogue has no hobgoblin yet, and so it is a gnoll of some levels as a warrior, with a spear, drawn as a hobgoblin. Its leap is the books' Jump: a Globe of Invulnerability stops it. Protection from Arrows stops the spear in the air. What is turned, and what the fall does, are the rules' own harm and armour. That its spear can be taken up by whoever fells it is wanted, and not built.
 
 ## Waves, each with a face
 

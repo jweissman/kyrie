@@ -15,13 +15,15 @@ export class HallAim {
   }
   // Those with the most left of them first, and of two that are alike the nearer.
   strongest(all: readonly Body[]): Body[] { return this.nearest(all).sort((a, b) => b.fighter.hp - a.fighter.hp); }
+  // As how many they count for a spell that waits for a crowd: one captain is worth a great spell by itself (DR-745).
+  static many(all: readonly Body[]): number { return all.reduce((n, f) => n + (f.kind === 'captain' ? 4 : 1), 0); }
   // Where most of them are within so far of one of them, and how many; least: how far off it has to be.
   thickest(all: readonly Body[], far: number, least = 0): { at: Place; many: number } | undefined {
     const { player } = this.around;
     let best: { at: Place; many: number } | undefined;
     for (const { at } of all) {
       if (HallSpace.far(at, player.at) < least) { continue; }
-      const many = all.filter(o => HallSpace.far(o.at, at) <= far).length;
+      const many = HallAim.many(all.filter(o => HallSpace.far(o.at, at) <= far));
       if (many > (best?.many ?? 0)) { best = { at, many }; }
     }
     return best;

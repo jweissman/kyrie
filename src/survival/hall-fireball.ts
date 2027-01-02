@@ -1,4 +1,5 @@
 import { Charms, type Cast, type Step } from '../rules/charms';
+import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
 import { HallNames } from './hall-names';
 import { HallSpace } from './hall-space';
@@ -43,7 +44,7 @@ export class HallFireball implements Stands {
     this.lands(tick);
     if (this.flies.length || tick < this.ready) { return; }
     if (this.held === undefined) {
-      if (around.foes().filter(this.seen.bind(this)).length < least) { return; }
+      if (HallAim.many(around.foes().filter(this.seen.bind(this))) < least) { return; }
       this.held = tick + Math.round((gathers + this.cast.when) * HallClock.ticks);
       around.say({ kind: 'gathers', ability: this.ability, lasts: gathers });
     }
@@ -72,7 +73,9 @@ export class HallFireball implements Stands {
   // such place it stays in the hand.
   private throws(tick: number): void {
     const { around: { casters }, far, cast: { many, on, force } } = this, { every, gathers } = HallFireball;
-    const all = this.around.foes().filter(this.seen.bind(this)).map(f => this.soon(f));
+    const seen = this.around.foes().filter(this.seen.bind(this));
+    // Where each will be, as often as they count.
+    const all = seen.flatMap(f => Array.from({ length: HallAim.many([f]) }, () => this.soon(f)));
     const first = this.thickest(all, HallFireball.least, []);
     if (!first) { return; }
     [this.held, this.ready] = [undefined, tick + Math.round((every - gathers) * HallClock.ticks)];
