@@ -78,7 +78,7 @@ export class HallPlaces {
       signature: { says: 'One great sphere of fire, out from you.' } },
     invulnerability: { reaction: { ...this.answers, says: 'Up at a blow. Spells die on it.' } },
     protection_from_arrows: { reaction: { ...this.answers, says: 'Up at a blow. The next shafts drop.' } },
-    ray_of_frost: { primary: { says: 'Thin rays, through the nearest and on.' },
+    ray_of_frost: { primary: { says: 'Thin rays. Struck twice, they stand frozen.' },
       aura: { ...this.thorns, says: 'Chills whoever strikes you.' },
       reaction: { ...this.answers, says: 'A ray through whoever strikes you, and on.' },
       signature: { ...this.ring, says: 'A lesser sphere of frost, out from you.' } },

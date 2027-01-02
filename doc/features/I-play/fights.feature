@@ -2768,10 +2768,11 @@ Feature: Fights that cost
     How: one table by the kind of spell and the place, with cells by hand over it; fireball first, in the area, the aura and the reaction; then
       burning hands, the ray of frost and the missile. Acceptance: each of the three fireballs fells and sets alight in ten seeded runs, and
       its words are true of what it did; no place is the best of them for every other build
-    Status: open (2 Jan): as one goes, none is a trap now, but none is as good there as the missile. Of six runs begun at the fifth level
+    Status: open (2 Jan): as one goes, none is a trap now, but most are not as good there as the missile. Of six runs begun at the fifth level
       with that one spell and no other, and stopped five minutes on, the mean of when they ended was 291 seconds for the missile,
       254 for Ray of Frost (130 before), 252 for Scorching Ray (104), 209 for Burning Hands, 195 for Fireball and 153 for
-      Lightning Bolt. In ten whole runs of seven minutes, put there at the fifth level with two or three others learned before it, the
+      Lightning Bolt. Frost did not hold on other seeds, and now freezes whoever it strikes twice: on eighteen that it was not
+      made by, the middle one of them lasted 150 seconds and more, and the missile's about 100. In ten whole runs of seven minutes, put there at the fifth level with two or three others learned before it, the
       missile, Frost, Scorching Ray (three before) and Lightning lasted ten, Burning Hands nine and Fireball eight. Cone of Cold
       and Gust of Wind are not mended there yet
     When: M22-beta, Game

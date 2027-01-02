@@ -7,9 +7,10 @@ import type { Around, Stands } from './hall-standing';
 import type { Body, Place, SpellId } from './hall-types';
 
 // How a ray goes: how many seconds from one to the next; how far; how long it is seen; how much it chills; at which
-// levels there is one more of it at once; and with how much of its force. often: in the first place.
+// levels there is one more of it at once; with how much of its force; and how near to whoever it
+// strikes others are chilled too. often: in the first place.
 interface Way { every: number; reach: number; lasts: number; chills?: number; more: readonly number[]; force?: number;
-  often: Partial<Way> }
+  spreads?: number; often: Partial<Way> }
 interface Struck { force: number; tick: number; on: readonly Step[]; had: Set<Body> }
 
 // A ray in a slot: straight, at once, at one. Scorching Ray is for whoever has the most left of them, and is seldom;
@@ -21,7 +22,8 @@ export class HallRays extends HallRested implements Stands {
   private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
     scorching_ray: { every: 3.4, reach: 9, lasts: 0.5, more: [7, 11],
       often: { every: 0.75, reach: 7, lasts: 0.25, force: 0.5, more: [2, 4, 6, 9] } },
-    ray_of_frost: { every: 0.75, reach: 7, lasts: 0.85, chills: 1, more: [], often: { more: [3, 6, 9, 12] } },
+    ray_of_frost: { every: 0.75, reach: 7, lasts: 0.85, chills: 1, more: [],
+      often: { more: [3, 6, 9, 12], chills: 1.5, spreads: 1.2 } },
   };
   private static readonly springs = 4.5;
   private readonly aim: HallAim;
@@ -59,13 +61,17 @@ export class HallRays extends HallRested implements Stands {
     }
   }
   private strikes(from: Place, foe: Body, { force, tick, on, had }: Struck): void {
-    const { around, aim, ability, way: { lasts, chills } } = this, { at, fighter: { id: to } } = foe, id = ++this.many;
+    const { around, aim, ability, way: { lasts, chills, spreads = 0 } } = this, id = ++this.many;
+    const { at, fighter: { id: to } } = foe;
     had.add(foe);
     around.say({ kind: 'casts', id, ability, at: from, line: [from, chills ? this.end(from, at) : at], to, far: 0, lasts });
     around.falls(ability, foe, { when: `${tick}:${id}`, force, from });
     for (const one of chills ? this.crossed(from, at) : []) {
       around.chills(one, one === foe ? chills! : chills! / 2);
       if (this.often && one !== foe) { around.falls(ability, one, { when: `${tick}:${id}:${one.fighter.id}`, force, from }); }
+    }
+    for (const one of spreads ? around.foes() : []) {
+      if (one !== foe && HallSpace.far(one.at, at) <= spreads) { around.chills(one, chills! / 2); }
     }
     const next = Charms.next(on, force);
     for (let n = 0; n < (next?.many ?? 0); n++) {
