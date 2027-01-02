@@ -7,14 +7,13 @@ import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
-import type { Family } from '../rules/spell-family';
 import { HallArms } from './hall-arms';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
-import type { ArmId, Body, Calling, SpellId, Use } from './hall-types';
+import type { ArmId, Body, Calling, Goes, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
 // (pack), and the body of them that fights, which is read again from it at a level and whenever what they wear has
@@ -73,15 +72,32 @@ export class HallSelf {
     const books = Advancement.learnable(creature), full = sockets.every(s => s.spell);
     const first = HallLessons.first.filter(id => books.length && !creature.state.learnedAbilities.includes(id));
     const all = [...first, ...books];
-    return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
+    const { slots = {} } = this.charms;
+    // A ward has one place, which a charm alone may have.
+    return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id)
+      && !(HallLessons.family(id) === 'ward' && slots[HallLessons.slot(id)]));
   }
-  // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
-  learns(spell: SpellId | ArmId): void {
-    if (HallArms.is(spell)) { this.arms = [...this.arms, spell]; return; }
-    const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
+  // Where a spell that is learned goes: into the slot that its family is for, or else the next that has neither a spell
+  // nor a charm (DR-727); and a ward nowhere but into its own. instead: whose place it takes, where there is none.
+  goes(spell: SpellId): Goes {
+    const { slot, instead } = this.place(spell);
+    return { slot, ...instead && { instead } };
+  }
+  private place(spell: SpellId): Goes & { n: number } {
+    const { spells, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
+    if (HallLessons.family(spell) === 'ward') {
+      const had = spells[own];
+      return { n: slotNames.indexOf(own), slot: own, ...had && { instead: had } };
+    }
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
+    const had = this.pack.sockets[n]!.spell as SpellId | undefined;
+    return { n, slot: n < HallSelf.second ? slotNames[n]! : 'area', ...had && { instead: had } };
+  }
+  learns(spell: SpellId | ArmId): void {
+    if (HallArms.is(spell)) { this.arms = [...this.arms, spell]; return; }
+    const { n } = this.place(spell);
     this.changes(creature => {
       if (!HallLessons.first.includes(spell)) { Advancement.learn(creature, spell); return; }
       creature.state.learnedAbilities.push(spell); creature.state.advances!.spells--;
@@ -92,13 +108,6 @@ export class HallSelf {
     const not = first && this.pack.stands(spell, n);
     if (not) { throw new Error(not); }
     this.reads();
-  }
-  private static slot(spell: SpellId): SlotName {
-    const family = HallLessons.family(spell);
-    return HallLessons.all[spell].slot ?? HallSelf.of(family);
-  }
-  private static of(family: Family): SlotName {
-    return family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area';
   }
   // From which place on they are a second in a slot, which is the area's (Masteries).
   private static readonly second = 4;

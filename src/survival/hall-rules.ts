@@ -12,6 +12,7 @@ import { Expressions } from '../rules/expressions';
 import { Nonlethal } from '../rules/nonlethal';
 import { Shots } from '../rules/shots';
 import { ShakingOff } from '../rules/shaking-off';
+import type { Blast } from '../rules/coats';
 import { SpellAreas } from '../spell-areas';
 import { HallNames } from './hall-names';
 
@@ -105,6 +106,14 @@ export class HallRules {
     const { triggerSave: difficulty, triggerTurns: duration } = RuleConstants.combat, context = this.context(`${when}:${on.id}`, actor);
     if (Effects.save(on, Effects.status('burning').saveKind!, difficulty, context)) { return; }
     Effects.condition({ kind: 'apply', status: 'burning', duration, target: 'enemy' }, on, context);
+  }
+  // What lay on somebody has gone off, upon them or whoever is beside them, who has a half of it: nobody's spell.
+  blasts(actor: Fighter, on: Fighter, { harm, dice }: Blast, { when, half }: { when: string; half: boolean }): void {
+    if (!HallRules.up(on)) { return; }
+    const what = `${actor.id}:${when}:${on.id}`, expression = half ? `ceil((${dice}) / 2)` : dice;
+    AbilityUse.effectOn({ kind: 'damage', target: 'enemy', damageType: harm, amount: { kind: 'deem', expression } }, on,
+      { expressions: this.dice.keyed(what), ability: 'blast', context: { ...this.context(what, actor),
+        areas: undefined } });
   }
   private effect(actor: Fighter, effect: Effect, on: Fighter, { when, level, of }: { when: string; level: number;
     of: ArenaAbility }): void {

@@ -25,11 +25,11 @@ export class HallStroke extends HallRested implements Stands {
     this.aim = new HallAim(around);
   }
   on(tick: number): void {
-    const { ticks } = HallClock, { every, least, waits } = HallStroke;
+    const { ticks } = HallClock, { every, waits } = HallStroke;
     for (const force of this.later.due(tick)) { this.goes(tick, force); }
     if (tick < this.ready) { return; }
     const best = this.best();
-    if (!best || best.many < (tick > this.ready + waits * ticks ? 1 : least)) { return; }
+    if (!best || best.many < (tick > this.ready + waits * ticks ? 1 : this.least(HallStroke.least))) { return; }
     this.rests(tick, every);
     this.later.sets(tick, this.cast);
   }

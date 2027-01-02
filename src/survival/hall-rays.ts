@@ -54,8 +54,11 @@ export class HallRays extends HallRested implements Stands {
     const { around, aim, ability, way: { lasts, chills } } = this, { at, fighter: { id: to } } = foe, id = ++this.many;
     had.add(foe);
     around.say({ kind: 'casts', id, ability, at: from, line: [from, chills ? this.end(from, at) : at], to, far: 0, lasts });
-    around.falls(ability, foe, { when: `${tick}:${id}`, force, from });
-    if (chills) { for (const one of this.crossed(from, at)) { around.chills(one, one === foe ? chills : chills / 2); } }
+    around.falls(ability, foe, { when: `${tick}:${id}`, force, from, ...chills && { deep: chills } });
+    // It does harm to one, and goes on through: whoever is in its way is colder for it.
+    for (const one of chills ? this.crossed(from, at) : []) {
+      if (one !== foe) { around.lays(one, { of: 'rimed', laid: chills! / 2, from: ability }); }
+    }
     const next = Charms.next(on, force);
     for (let n = 0; n < (next?.many ?? 0); n++) {
       const other = aim.next(foe, HallRays.springs, had);

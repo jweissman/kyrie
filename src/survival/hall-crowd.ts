@@ -37,8 +37,8 @@ export class HallCrowd {
     if (size) { this.ways = { near: new HallWays(ground, size, 3), off: new HallWays(ground, size, 15) }; }
   }
   // How far one goes in a tick, with whatever slows it; and whether it goes at all, which one that is held does not.
-  private static pace({ pace, slow = 1, quick = 1, cold = 1, slips = 1 }: Body): number {
-    return pace * slow * quick * cold * slips / HallClock.ticks;
+  private static pace({ pace, slow = 1, quick = 1, cold = 1, slips = 1, stiff = 1 }: Body): number {
+    return pace * slow * quick * cold * slips * stiff / HallClock.ticks;
   }
   private static goes(this: void, { pace, slow = 1, cold = 1 }: Body): boolean { return pace * slow * cold > 0; }
   // One is thrown so many squares one way, at once and ever more slowly; one that is heavy, less far.

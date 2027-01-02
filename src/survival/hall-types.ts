@@ -1,6 +1,8 @@
 import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
+import type { Coat, Substance } from '../rules/coats';
 import type { MasteryName } from '../rules/masteries';
+import type { Word } from './hall-sentence';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -21,14 +23,14 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // both, where that is less than most have (HallSpace.blow). slow: how much of its pace is left it, from 0, where
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
-// come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips: how much of its
-// pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds).
+// come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips, stiff: how much of
+// its pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds), and spilt oil.
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
   | 'adept';
 export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
-  to?: Place | 'stays'; heads?: Place; cold?: number | undefined; slips?: number | undefined }
+  to?: Place | 'stays'; heads?: Place; cold?: number | undefined; slips?: number | undefined; stiff?: number | undefined }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 // through: to how many more each goes on, past the first it meets. back: how many squares whoever it meets is thrown.
@@ -57,12 +59,21 @@ export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flam
 export type Calling = 'mage' | 'warrior';
 // What one who fights with arms can learn (HallArms).
 export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry';
+// What is spilt upon the floor, so far about and for so many seconds; and what it lays on whoever goes through it.
+export interface Poured { at: Place; far: number; lasts: number; coat: Coat }
+// What one thing makes and another uses (HallJoins): something that lies on a foe, or a heap of them. makes: the one on
+// offer makes it, and the one that whoever plays has uses it; or else the other way about. carries: it carries it on.
+export interface Works { with: SpellId; of: Substance | 'heap'; makes?: true; carries?: true }
+// Which slot a spell would stand in, and instead of which other, if the slot is not free.
+export interface Goes { slot: SlotName; instead?: SpellId }
 // What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
 // charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does; or, past
-// the books' last level, one of these masteries.
+// the books' last level, one of these masteries. goes: where each of the spells would go; works: with what of one's own
+// each of them works; words: what would stand in the slot then, with what is new in it lit (HallSentence).
 export interface Offered { spells: readonly (SpellId | ArmId)[]; again?: readonly ArmId[]; charm?: CharmName;
   masteries?: readonly MasteryName[];
-  slots?: readonly { slot: SlotName; spell?: SpellId }[] }
+  slots?: readonly { slot: SlotName; spell?: SpellId }[]; goes?: readonly Goes[];
+  works?: readonly (Works | undefined)[]; words?: readonly (readonly Word[])[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is
@@ -70,10 +81,10 @@ export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // takes: which of what is offered.
 export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
 // A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
-// (Charms.next); force: with how much of its spell's.
+// (Charms.next); force: with how much of its spell's. carries: what it has on it of whoever it came to last.
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number; through?: number; back?: number; times?: number; wide?: number;
-  met?: string[]; on?: readonly Step[]; force?: number }
+  met?: string[]; on?: readonly Step[]; force?: number; carries?: readonly Coat[] }
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. gathers,
 // hurls, bursts: a ball of fire is gathered in the hand, is thrown, for so many seconds, and has come down. whirls,
@@ -112,6 +123,10 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // by; at whom, if at one; and how far about. ceases: one that lay there is gone, and where the fire came from, if it
 // burnt. chills: how deep the cold in somebody is now, three being frozen; and splits: one that was frozen has been
 // broken.
+// coats: so much of a substance lies on a foe now, which came first of one thing (from), and was laid, worked in or
+// passed on by another (by). lifts: it is gone, and nothing came of it. blasts: it has gone off, with all that was
+// laid, so far about; from: whose it was; by: what set it off. after: of a harm, what had driven or held together
+// whoever it fell on, where that was something else.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -135,7 +150,7 @@ export type Happening =
   | { kind: 'leaps'; at: Place; to: Place; lasts: number }
   | { kind: 'treads'; at: Place; far: number; met: number }
   | { kind: 'touches'; ability: string; who: string }
-  | { kind: 'fans'; at: Place; way: Place; far: number; lasts?: number; turned?: number }
+  | { kind: 'fans'; ability?: string; at: Place; way: Place; far: number; lasts?: number; turned?: number }
   | { kind: 'sweeps'; way: Place }
   | { kind: 'ebbs' }
   | { kind: 'spins'; web: number; at: Place; far: number; lasts: number }
@@ -161,8 +176,11 @@ export type Happening =
   | { kind: 'breaks'; stone: number; at: Place; in: 'floor' | 'wall' | 'body' }
   | { kind: 'raises'; who: string; at: Place; wide: number }
   | { kind: 'smites'; who: string; at: Place }
+  | { kind: 'coats'; who: string; of: Substance; laid: number; from: string; by: string }
+  | { kind: 'lifts'; who: string; of: Substance; by: string }
+  | { kind: 'blasts'; who: string; of: Substance; laid: number; from: string; by: string; at: Place; far: number }
   | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;
-    kills: boolean; bolt?: number }
+    kills: boolean; bolt?: number; after?: string }
   | { kind: 'falls'; who: string; at: Place }
   | { kind: 'flies'; who: string; at: Place; way: Place; far: number; lasts: number }
   | { kind: 'knocks'; who: string; on: string; at: Place }
@@ -170,8 +188,8 @@ export type Happening =
   | { kind: 'drops'; who: string; at: Place }
   | { kind: 'rises'; who: string }
   | { kind: 'descends'; who: string; from: Place; at: Place; lasts: number }
-  | { kind: 'jars'; all: readonly { jar: number; at: Place }[] }
-  | { kind: 'shatters'; jar: number; at: Place; way: Place }
+  | { kind: 'jars'; all: readonly { jar: number; at: Place; oil?: true }[] }
+  | { kind: 'shatters'; jar: number; at: Place; way: Place; oil?: true }
   | { kind: 'wards'; who: string; left: number }
   | { kind: 'turned'; who: string; from: Place; pane: number; way: number; covers: number; until: number }
   | { kind: 'returns'; who: string; from: Place; to: Place }

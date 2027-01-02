@@ -43,7 +43,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pack by hand', () => {
     await page.mouse.up();
     await shows('pace', '102%');
     // A charm where it can do nothing is refused in words, and where it can the spell says what it does now.
-    const spell = (n: number, says: string): Promise<void> => cell(`spell-${n}`).filter({ hasText: says }).waitFor();
+    const spell = (n: number, says: string): Promise<void> =>
+      page.locator('.pack-spell', { has: cell(`spell-${n}`) }).filter({ hasText: says }).waitFor();
     await drags(thing('Burning Hands'), cell('spell-1'));
     await page.mouse.up();
     await spell(1, 'Burning Hands');

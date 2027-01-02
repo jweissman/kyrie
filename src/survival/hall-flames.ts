@@ -12,7 +12,8 @@ interface Held { since: number; last: number; met: Set<string>; times: number; a
 // plays may turn over the foes. Everyone whom they come upon is burnt once in each burning. It waits for somebody, and
 // so one has to go at them, or turn and stand. As it is forked they go out to other sides too, and all turn together.
 //
-// In the first slot it is a fire that is fed: held for as long as there is somebody in it to burn, and each of them
+// In the first slot, and in the aura's, it is a fire that is fed: held for as long as there is somebody in it to burn,
+// and each of them
 // burnt again every so often; and it is let go a moment after the last.
 export class HallFlames implements Stands {
   // The books' fifteen feet, in squares, and a quarter of a turn; and how many seconds to the next.
@@ -32,7 +33,7 @@ export class HallFlames implements Stands {
   // it; and how long at the most.
   private static readonly fed = { again: 0.6, starves: 0.6, most: 7 } as const;
   pace = 1;
-  private ready = 0;
+  ready = 0;
   // turns: how far round they are swept in a second, however quickly whoever holds them turns about.
   private static readonly turns = 4;
   private held?: Held;
@@ -44,7 +45,8 @@ export class HallFlames implements Stands {
     if (this.feeds) { return HallFlames.fed.most; }
     return HallFlames.lasts * (1 + this.cast.again) + this.cast.stays / 2;
   }
-  private get feeds(): boolean { return this.pace < 1; }
+  private feeds = false;
+  always(): void { this.feeds = true; }
   again(tick: number): void { this.ready = tick; }
   // Each way that they go out, where they are held one way.
   private ways([x, y]: Place): { way: Place; turned: number }[] {
@@ -62,7 +64,7 @@ export class HallFlames implements Stands {
       aim: Math.atan2(to[1], to[0]) };
     for (const from of around.casters()) {
       for (const { way, turned } of this.ways(to)) {
-        around.say({ kind: 'fans', at: from, way, far: this.far, lasts: this.lasts, ...turned && { turned } });
+        around.say({ kind: 'fans', ability: this.ability, at: from, way, far: this.far, lasts: this.lasts, ...turned && { turned } });
       }
     }
   }
@@ -86,7 +88,7 @@ export class HallFlames implements Stands {
     for (const from of this.around.casters()) {
       for (const { way: [x, y] } of this.ways([Math.cos(held.aim), Math.sin(held.aim)])) {
         if (this.sears(held, from, [x, y], gone)) { held.last = tick; }
-        if (marks) { this.around.fire([from[0] + x * far / 2, from[1] + y * far / 2], far / 2); }
+        if (marks) { this.around.fire([from[0] + x * far / 2, from[1] + y * far / 2], far / 2, this.ability); }
       }
     }
   }

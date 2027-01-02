@@ -52,10 +52,10 @@ export class HallGrounds extends HallRested implements Stands {
   // Upon the thickest of them, where it is not upon whoever casts it; or, where they are to slide, before them on their
   // way.
   private where(): Place | undefined {
-    const { around: { player: { at, round } }, aim, way: { least, reach, slides }, far } = this;
+    const { around: { player: { at, round } }, aim, way: { reach, slides }, far } = this;
     const foes = aim.seen(reach).filter(f => f.slips === undefined);
     const to = aim.thickest(foes, far, slides ? 2 : far + round + 0.5);
-    if (!to || to.many < least) { return undefined; }
+    if (!to || to.many < this.least(this.way.least)) { return undefined; }
     const off = HallSpace.far(at, to.at);
     return slides ? HallSpace.toward(at, to.at, Math.max(far + 0.8, off - far * 0.7)) : to.at;
   }
@@ -77,8 +77,11 @@ export class HallGrounds extends HallRested implements Stands {
   private tells({ id, at }: Laid, tick: number): void {
     const { around, ability, way, cast } = this, { slips: { far } } = HallGrounds;
     for (const foe of this.in(at)) {
-      around.falls(ability, foe, { when: `${id}:${tick}`, force: way.slides ? 1 : cast.force * way.force, from: at });
-      if (!way.slides) { around.chills(foe, 0.5); } else if (HallGrounds.slipped(foe)) {
+      around.falls(ability, foe, { when: `${id}:${tick}`, force: way.slides ? 1 : cast.force * way.force, from: at,
+        ...!way.slides && { deep: 0.5 } });
+      if (!way.slides) { continue; }
+      around.lays(foe, { of: 'oiled', laid: 2, from: ability });
+      if (HallGrounds.slipped(foe)) {
         HallCrowd.flings(foe, HallSpace.way(foe.at, around.player.at), far);
       }
     }
@@ -93,12 +96,15 @@ export class HallGrounds extends HallRested implements Stands {
     this.all = this.all.filter(l => l !== one);
     this.around.say({ kind: 'ceases', id: one.id, ability: this.ability, ...burnt && { burnt } });
   }
-  burns(at: Place, far: number): void {
+  burns(at: Place, far: number, by: string): void {
     for (const one of this.way.slides ? this.all : []) {
       if (HallSpace.far(at, one.at) > this.far + far) { continue; }
       const caught = this.in(one.at);
       this.goes(one, at);
-      for (const foe of caught) { this.around.ignites(foe, `${this.ability}:${one.id}`, this.ability); }
+      for (const foe of caught) {
+        this.around.lays(foe, { of: 'oiled', laid: 1, from: this.ability });
+        this.around.ignites(foe, `${this.ability}:${one.id}`, { of: this.ability, by });
+      }
     }
   }
   ends(): void {
