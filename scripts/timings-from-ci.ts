@@ -12,6 +12,8 @@ import { join } from 'node:path';
 interface Timings { version: number; files: Record<string, number> }
 export class TimingsFromCi {
   static readonly path = 'test/timings.json';
+  // The browser specs' apart (scripts/kept-time.ts), from their own lane's reports.
+  static readonly browser = 'test/browser-timings.json';
   // Each file's whole time, from its file-level suite (bun names it by the file).
   static times(xml: string): Map<string, number> {
     const out = new Map<string, number>();
@@ -40,7 +42,8 @@ export class TimingsFromCi {
     if (!run) { console.error('usage: bun scripts/timings-from-ci.ts <run id> [--all]'); return 2; }
     const dir = mkdtempSync(join(tmpdir(), 'kyrie-junit-'));
     try {
-      const got = Bun.spawnSync(['gh', 'run', 'download', run, '--pattern', 'junit-shard-*', '--dir', dir]);
+      const got = Bun.spawnSync(['gh', 'run', 'download', run, '--pattern', 'junit-shard-*',
+        '--pattern', 'junit-browser-*', '--dir', dir]);
       if (got.exitCode !== 0) { console.error(got.stderr.toString()); return 1; }
       const times = new Map<string, number>();
       for (const shard of readdirSync(dir)) {
@@ -48,10 +51,13 @@ export class TimingsFromCi {
           for (const [file, ms] of this.times(readFileSync(join(dir, shard, report), 'utf8'))) { times.set(file, ms); }
         }
       }
-      const kept = JSON.parse(readFileSync(this.path, 'utf8')) as Timings;
-      const { timings, changed } = this.merge(kept, times, args.includes('--all'));
-      writeFileSync(this.path, `${JSON.stringify(timings, null, 2)}\n`);
-      console.log(`${times.size} files timed in run ${run}; ${changed} written to ${this.path}`);
+      for (const path of [this.path, this.browser]) {
+        const own = new Map([...times].filter(([file]) => file.endsWith('-browser.test.ts') === (path === this.browser)));
+        const kept = JSON.parse(readFileSync(path, 'utf8')) as Timings;
+        const { timings, changed } = this.merge(kept, own, args.includes('--all'));
+        writeFileSync(path, `${JSON.stringify(timings, null, 2)}\n`);
+        console.log(`${own.size} files timed in run ${run}; ${changed} written to ${path}`);
+      }
       return 0;
     } finally { rmSync(dir, { recursive: true, force: true }); }
   }

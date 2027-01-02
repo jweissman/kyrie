@@ -103,7 +103,7 @@ export class Reds {
     });
   }
   static kept(): Kept {
-    return Object.assign({}, ...['test/timings.json', 'test/small-warm.json'].map(p =>
+    return Object.assign({}, ...['test/timings.json', 'test/browser-timings.json', 'test/small-warm.json'].map(p =>
       (JSON.parse(readFileSync(join(this.root, p), 'utf8')) as { files: Kept }).files)) as Kept;
   }
   private static gh(...args: string[]): string {

@@ -11,6 +11,12 @@ describe('the suite\'s kept time', () => {
     expect(KeptTime.held()).toBeLessThanOrEqual(kept['suite.minutes'].value);
     expect([KeptTime.held({ a: 30 * 60_000 }), KeptTime.held({ a: 30 * 60_000, b: 1 })]).toEqual([30, 60]);
   });
+  it('has the browser specs apart, each once and by their own ratchet', () => {
+    const suite = Object.keys(KeptTime.times()), browser = KeptTime.times(KeptTime.browser), own = Object.keys(browser);
+    expect([suite.filter(s => s.endsWith('-browser.test.ts')), own.filter(s => !s.endsWith('-browser.test.ts'))])
+      .toEqual([[], []]);
+    expect(KeptTime.held(browser)).toBeLessThanOrEqual(kept['browser.minutes'].value);
+  });
   it('is of each spec a scenario names, and not the last of them alone', () => {
     const file = FeatureFiles.parse('Feature: F\n\n  Scenario: S\n    Spec: one\n    Test: t\n    Spec: two\n    Test: u\n',
       'I-play/a.feature');

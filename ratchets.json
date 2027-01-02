@@ -35,6 +35,7 @@
   "book-repetition.perks": {"direction":"min","value":44},
   "book-repetition.plants": {"direction":"min","value":24},
   "book-sources.untraced": {"direction":"min","value":43},
+  "browser.minutes": {"direction":"min","value":150},
   "canon-reads.client ancestries": {"direction":"min","value":2},
   "canon-reads.client backgroundKinds": {"direction":"min","value":1},
   "canon-reads.client backgrounds": {"direction":"min","value":2},

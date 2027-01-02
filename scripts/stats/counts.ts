@@ -20,7 +20,8 @@ export class StatsCounts {
     try { return [...new Glob('test/**/*.test.ts').scanSync(Recorded.root)].sort(); } catch { return []; }
   }
   static tests(): StatGroup {
-    const specs = this.specs(), kept = Recorded.json<Timings>(this.timings)?.files ?? {};
+    const specs = this.specs(), kept = { ...Recorded.json<Timings>(this.timings)?.files,
+      ...Recorded.json<Timings>('test/browser-timings.json')?.files };
     const lanes = Recorded.json<Lanes>('test/lanes.json'), held = Object.keys(Recorded.json<{ files: object }>(
       'test/quarantine.json')?.files ?? {}), canary = Recorded.json<{ specs: object[] }>('test/canary.json')?.specs ?? [];
     const at = Recorded.day(this.timings), lines: StatLine[] = [];
