@@ -1,0 +1,13 @@
+import { expect, test } from 'bun:test';
+import '../src/boot/preload';
+import { HallRuns } from '../scripts/survival/hall-runs';
+import { HallSignature } from '../src/survival/hall-signature';
+test('5 22 16 weaves', () => {
+  const s = HallSignature as unknown as { missiles: { first: number; most: number }; first: number; more: number };
+  s.missiles = { first: 5, most: 24 }; s.first = 22; s.more = 16;
+  HallRuns.in('hall-of-the-tree');
+  const all = Array.from({ length: 24 }, (_, i) => HallRuns.played(`run-${i}`, 'weaves', undefined, 330));
+  const by = all.map(r => r.level).sort((x, y) => x - y), secs = all.map(r => Math.round(r.seconds)).sort((x, y) => x - y);
+  console.log('MEASURE', '5 22 16', 'weaves', 'under16', by.filter(l => l < 16).length, 'levels', by.join(','), 'secs', secs.join(','));
+  expect(all.length).toBeGreaterThan(0);
+}, 3000000);
