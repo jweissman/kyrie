@@ -22,6 +22,13 @@ const halls = (id: string) => id.startsWith(`${stair}_halls_`);
 const town = (id: string) => /^region__s1_/.test(id) && !id.startsWith(stair) && !/_wood_/.test(id);
 // The move at which the walk had first stood in every room of the first level it ever stood in.
 const whole = (h: Hour) => Math.max(...[...new Set(h.places.filter(barrow))].map(p => h.places.indexOf(p)));
+// The level's rooms: its mouth, its passage, the cross-chamber, the recess and the back-stone.
+const rooms = 5;
+const home = (places: readonly string[]) => {
+  const seen = new Set(places.filter(barrow));
+  const last = Math.max(...[...seen].map(p => places.indexOf(p)));
+  return seen.size >= rooms && places.slice(last + 1).some(town);
+};
 // Led on, even where it ends her: with Hob beside her the mage is led down from the back-stone into a hard fight, said
 // to be one on its row, and falls there (DR-397, OR-11133: a company is led to a hard fight it should win).
 const led = (h: Hour) => {
@@ -29,22 +36,18 @@ const led = (h: Hour) => {
   expect(h.log.filter(l => /\(nothing led\)/.test(l))).toEqual([]);
   const seen = whole(h), after = [...h.places.slice(seen + 1), h.end];
   expect(seen).toBeGreaterThan(0);
+  expect(new Set(h.places.filter(barrow)).size).toBeGreaterThanOrEqual(rooms);
   expect(after.some(p => halls(p) || town(p) || !!AdventureCensus.inside(p))).toBe(true);
 };
 describe('World › The first level led on', () => {
-  // Ninety-five moves, not eighty, since 25 December: the beetles of the back-stone are beaten without her falling
-  // under them (harm adds up against their gathered bite: OR-11144), so that she goes home, comes back with Thea for
-  // the robbers' camp, and has the level whole at her 77th move. A hundred and five since 27 December: a door that
-  // leads on into the halls is no way out (OR-12830), so she sees them from the stair foot first, has the level whole
-  // at her 88th move, and is home from it by the hundredth. A hundred and eighteen since 28 December: what lies here
-  // for the taking is had before the way on, and what it is worth is got for it at the store (OR-13070), so she has the
-  // level whole at her 100th move and is home by her 109th.
+  // Walked until the claim is seen, the level whole and the town's own ground stood on after it, and no further: the
+  // walks had been lengthened from eighty moves to a hundred and eighteen as what lies here came to be had on the way
+  // (OR-11144, OR-12830, OR-13070), and went on through another adventure once she had been home from a level now
+  // whole at her 40th move. The most stays, for a walk that has not seen it.
   it('as a mage: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('mage', 118));
+    led(await FirstHour.walk('mage', { most: 118, until: home }));
   }, 120000);
-  // The monk's walk the longer: since the first level pays (OR-7354), the debt is met from it, and the walk goes
-  // home to pay it before it has seen the level whole (its back-stone at the 91st move, not the 79th), then led on.
   it('as a monk: led on from the first level, never twice between two rooms with nothing changed', async () => {
-    led(await FirstHour.walk('monk', 110));
+    led(await FirstHour.walk('monk', { most: 110, until: home }));
   }, 120000);
 });

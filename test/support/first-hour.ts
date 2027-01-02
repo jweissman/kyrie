@@ -91,7 +91,7 @@ export class FirstHour {
     for (let i = 0; i < most && c.running; i++) {
       // A turn of the loop, or no limit of a spec's could stop a walk: nothing else here waits on anything.
       await Bun.sleep(0);
-      for (const r of PlayerView.choices(c)) { offered.add(r.choice.name); }
+      for (const r of PlayerView.frameRows(c)) { offered.add(r.choice.name); }
       const here = c.world.one('at', 'party') ?? '', lead = h.glanced.glance.acts[0];
       places.push(here);
       if (until?.(places)) { break; }
