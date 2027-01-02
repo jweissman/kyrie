@@ -23,9 +23,10 @@ describe('the Atlas\'s claims in the first act', () => {
     expect(w.earned.filter(s => s === 'the_map')).toEqual([]);
     expect(w.diamond.flatMap(d => d.aspects.filter(a => !d.why?.some(y => y.aspect === a && y.source))
       .map(a => `${d.step} ${a}`))).toEqual([]);
-    // OR-2036: from the aim followed (step 4, on the green), every step at a place has a row in its gold, toward the
+    // OR-2036: from the aim followed (on the green), every step at a place has a row in its gold, toward the
     // stair, as far as the stair itself; in a talk, nothing need be.
-    expect(w.gold.filter(g => g.step >= 4 && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
+    const followed = AtlasCensus.steps.indexOf('follow:origin__errand') + 1;
+    expect(w.gold.filter(g => g.step >= followed && !g.talk && !g.rows.length).map(g => `${g.step} ${g.at}`)).toEqual([]);
   }, 180000);
   // Every reason a life made on s0 may be drawn to begin by (CreationFlow.circumstance: the owner, 30 November, the
   // opening varied), set out strictly: its first page claims nothing the life has no grounds for.
