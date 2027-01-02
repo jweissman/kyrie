@@ -322,7 +322,7 @@ void main() {
     c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
   // What is pointed at, within its own box: a little lighter, and most along its edges.
   vec3 within = step(chosen[0].xyz, at) * step(at, chosen[1].xyz); float told = within.x * within.y * within.z;
-  c += told * (c * .45 + vec3(.05, .042, .028) * (.5 + 2.2 * pow(1. - max(0., dot(N, V)), 3.) + 1.4 * step(.5, edge)));
+  c += told * (c * .45 + vec3(.05, .042, .028) * (.5 + 2.2 * pow(1. - clamp(dot(N, V), 0., 1.), 3.) + 1.4 * step(.5, edge)));
   colour = vec4(mix(none, c, faded(at) * smoothstep(-.6, -2.6, at.z - lo.z - span.z)
     * smoothstep(-.1, -2.4, at.y - lo.y - span.y)), far());
 }`];
