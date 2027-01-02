@@ -3324,6 +3324,6 @@
     "test/hall-worth.test.ts": 26000,
     "test/hall-sphere.test.ts": 1650,
     "test/hall-nova.test.ts": 950,
-    "test/hall-films.test.ts": 4200
+    "test/hall-films.test.ts": 3200
   }
 }

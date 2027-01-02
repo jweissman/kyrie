@@ -16,6 +16,8 @@ import type { ArmId, Body, FoeKind, Ground, Hand, Offered, Place, Receipt, Spell
 interface Subject { slot: SlotName; spell?: SpellId | undefined; beside?: SpellId; grafts: CharmName[];
   arms?: readonly ArmId[] | undefined; alone?: CharmName; twice?: true;
   signs?: string | undefined }
+// One thing that is seen in a tick.
+type Seen = Readonly<{ kind: string }>;
 // As whoever plays is, whom it is for: where they stand, with nothing near; their level, what is grafted on each of
 // their spells, and the spell in the signature's place; and into which place one would go that they learned now.
 // without: the same film without what it is of, which is what it is measured against.
@@ -31,6 +33,8 @@ interface Scene { goes: number; foes: readonly Place[]; kind?: FoeKind; slow?: n
 // is chosen in, so that what it does is seen before it is taken. Whoever plays has all they have there, but is not
 // hurt.
 export class HallFilm {
+  // How tall the picture of one is, to its width.
+  private static readonly tall = 5 / 8;
   private static readonly near: readonly Place[] = [[3.4, -0.5], [3.7, 0.6], [4.4, 0]];
   private static readonly open: Ground = { stood: HallFilm.stood, clear: HallFilm.clear };
   private static stood(this: void, at: Place): Place { return at; }
@@ -50,6 +54,9 @@ export class HallFilm {
   // Four of them, one in each corner.
   private static readonly fours: readonly Place[] = [[5.6, 3], [5.6, -3], [-5.6, 3], [-5.6, -3]].flatMap(([x, y]) =>
     [[0, 0], [0.9, 0.3], [0.3, 0.9], [-0.6, 0.6], [0.6, -0.6]].map(([a, b]): Place => [x! + a!, y! + b!]));
+  // Many of them on one side, near enough one another for whatever goes on from one of them to the next.
+  private static readonly file: readonly Place[] = [[4.2, 0], [4.9, -1], [5, 1], [5.5, 0.2], [5.9, -1.9], [5.9, 1.9],
+    [6.3, -0.7], [6.4, 1], [6.9, 0.1], [7.3, -1.6], [7.4, 1.8], [7.8, -0.5], [8, 0.8], [8.6, 0]];
   // Those who come after the first have gone.
   private static readonly late: readonly Place[] = [[12.5, -1.6], [13, 1.2], [13.4, 0], [14.6, -0.8], [15, 1], [16, 0],
     [17, -1.2], [17.6, 0.8]];
@@ -61,7 +68,7 @@ export class HallFilm {
     });
   }
   private static readonly scenes: Readonly<Record<string, Scene>> = {
-    missile: { goes: 0, foes: [...this.ahead, [9.6, 0.4], [9.9, -0.7], [10.4, 1]], slow: 0.6, lasts: 2 },
+    missile: { goes: 0, foes: this.file, slow: 0.4, across: 14, lasts: 2.4 },
     servant: { goes: 2.6, foes: [...this.ahead, [11, -0.4], [11.6, 0.9]], slow: 0.5, lasts: 2.6 }, 
     field: { goes: 1.2, foes: this.behind, across: 17, lasts: 3.4 },
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
@@ -141,13 +148,13 @@ export class HallFilm {
         : { slot: to(one), spell: one, grafts: [] });
   }
   // How long all of those together are, in ticks.
-  static long({ spells, slots, charm, masteries }: Offered, of: (n: number) => HallFilm | undefined): number {
-    const many = (masteries ?? (charm ? slots : undefined) ?? spells).length;
-    return Array.from({ length: many }, (_, n) => of(n)?.lasts ?? 0).reduce((all, one) => all + one, 0);
+  static long(offers: Offered, how: Filming): number {
+    return this.subjects(offers, how).reduce((all, one) => all + this.ticks(this.shown(one)), 0);
   }
+  private static ticks({ lasts = 3.6 }: Scene): number { return lasts * HallClock.ticks; }
   // At which tick of one the most is seen of what it is a film of: where what comes of it in a fifth of a second is
   // least like what would come without it. Nothing, where the two are the same throughout.
-  static tells(of: readonly (readonly Receipt[])[], without: readonly (readonly Receipt[])[]): number | undefined {
+  static tells(of: readonly (readonly Seen[])[], without: readonly (readonly Seen[])[]): number | undefined {
     const apart = of.map((receipts, n) => this.apart(receipts, without[n] ?? [])), long = HallClock.ticks / 5;
     const near = apart.map((_, n) => apart.slice(n, n + long).reduce((all, one) => all + one, 0));
     const most = near.reduce((a, b) => Math.max(a, b), 0);
@@ -157,10 +164,10 @@ export class HallFilm {
     return first < 0 ? undefined : Math.min(of.length - 1, first + HallClock.ticks / 2);
   }
   // How many more there are of each kind of thing in the one than in the other, either way.
-  private static apart(...both: [readonly Receipt[], readonly Receipt[]]): number {
-    const [a, b] = both.map(all => all.map(r => r.kind === 'rules' ? r.event.type : r.kind));
-    return [...new Set([...a!, ...b!])].reduce((all, kind) =>
-      all + Math.abs(a!.filter(k => k === kind).length - b!.filter(k => k === kind).length), 0);
+  private static apart(a: readonly Seen[], b: readonly Seen[]): number {
+    const many = (all: readonly Seen[], kind: string): number => all.filter(one => one.kind === kind).length;
+    return [...new Set([...a, ...b].map(one => one.kind))]
+      .reduce((all, kind) => all + Math.abs(many(a, kind) - many(b, kind)), 0);
   }
   // A subject without the last thing that was chosen of it.
   private static less({ slot, spell, beside, arms, grafts, twice, signs }: Subject): Subject {
@@ -173,8 +180,17 @@ export class HallFilm {
       : mastery === 'third' ? { slot: 'primary', spell: 'magic_missile', grafts: ['fork', 'fork', 'fork'] }
         : { slot: 'signature', grafts: [], twice: true };
   }
+  // All that can be seen in it at a tick, of which so much came: what happens somewhere, and not past the edge of the
+  // picture; a blow that is turned; and the panes and the likenesses that stand there.
+  seen(receipts: readonly Receipt[]): Seen[] {
+    const { at: [x, y], across, standing: { panes = [], likenesses = [] } } = this;
+    return [...receipts.filter(r => r.kind === 'rules' ? r.event.type === 'turned'
+      : 'at' in r && Array.isArray(r.at) && Math.abs(r.at[0]! - x) < across / 2
+        && Math.abs(r.at[1]! - y) < across * HallFilm.tall / 2),
+    ...panes.map(() => ({ kind: 'pane' })), ...likenesses.map(() => ({ kind: 'likeness' }))];
+  }
   // How many ticks there are of it.
-  get lasts(): number { return (this.scene.lasts ?? 3.6) * HallClock.ticks; }
+  get lasts(): number { return HallFilm.ticks(this.scene); }
   get across(): number { return this.scene.across ?? 9; }
   get foes(): readonly Body[] { return this.fight.foes; }
   get corpses(): readonly Body[] { return this.fight.corpses; }

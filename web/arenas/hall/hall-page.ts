@@ -67,7 +67,7 @@ export class HallPage implements OnStage {
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
     this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
-    this.reels = new HallReels(this.play, this.lens);
+    this.reels = new HallReels(this.play, this.lens, this.scene);
     const level = new HallLevel(this.reels, which => { this.words.takes(which); });
     this.words = new HallWords({ level, takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this), ...given.leads && { leaves } });
@@ -169,7 +169,7 @@ export class HallPage implements OnStage {
   private films(ms: number, now: number): void {
     const { reels, painters, page: { points }, still } = this;
     if (!reels.held.isConnected) { this.hall(ms, now); reels.holds(painters.now.canvas); }
-    reels.draws(ms, { points, lit: this.isLit(), still, floor: this.floor(painters.now),
+    reels.draws({ points, seconds: now / 1000, lit: this.isLit(), still, floor: this.floor(painters.now),
       paints: this.paints.bind(this) });
   }
   private paints(frame: Frame): HTMLCanvasElement | undefined {
