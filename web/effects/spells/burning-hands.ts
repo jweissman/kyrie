@@ -88,12 +88,17 @@ export class BurningHands {
       flow: t * 5, heat: 0.7 + 0.5 * part, strong: part * off });
   }
   // How old the last of a stream is that is still seen: what a wall has stopped is soon spent there, and no longer one
-  // with what goes by the wall since.
+  // with what goes by the wall since. And where whoever holds them has turned so fast that what left them before lies
+  // far aside of what left them after, it is torn off, or one length of it would be drawn across all between.
   private static whole({ aimed, far }: Jets, t: number, last: number): number {
-    for (let age = 0, before = 0; age < last; age += 0.01) {
-      const all = far * this.past * this.out(age), go = Math.min(all, this.opened(this.when(aimed, t - age)));
-      if (all - go > 0.55 || Math.abs(go - before) > 0.14 * far) { return age; }
-      before = go;
+    for (let age = 0, before = 0, p = 0, q = 0; age < last; age += 0.01) {
+      const then = this.when(aimed, t - age), { a: { way: [x, y] }, b: { way: [v, w] }, u } = then;
+      const all = far * this.past * this.out(age), go = Math.min(all, this.opened(then));
+      const east = x + (v - x) * u, south = y + (w - y) * u, off = Math.sqrt(east * east + south * south) || 1;
+      const aside = age && Math.sqrt((east / off - p) ** 2 + (south / off - q) ** 2) * go;
+      const torn = Math.abs(go - before) > 0.14 * far || aside > 0.1 * far;
+      if (torn || all - go > 0.55) { return Math.max(0, age - 0.01); }
+      [before, p, q] = [go, east / off, south / off];
     }
     return last;
   }
