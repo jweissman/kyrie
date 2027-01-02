@@ -72,7 +72,8 @@ export class WardRough {
       of.turned([x + Math.cos(turn + half) * (wide + 0.8), y + Math.sin(turn + half) * (wide + 0.8), 0],
         [[0.5, 0], [0.5, 0.3], [0.36, 0.4], [0.33, 2.9], [0.52, 3.15], [0.52, 3.35]], 'wall',
           { sides: 10, shade: 1.45 });
-      if (i % 2) { of.piece({ stuff: 'pane', ways, round: 0, at: this.off(turn, wide + 0.3, 6), half: [0.03, 0.42, 0.9] }); }
+      if (i % 2) { of.piece({ stuff: 'pane', ways, round: 0, at: this.off(turn, wide + 0.3, 6),
+        half: [0.03, 0.42, 0.9] }); }
     }
   }
   // Dry: leaves and dust lie in it, and seven stone people hold up a bowl that nothing falls from.

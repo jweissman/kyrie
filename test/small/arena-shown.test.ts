@@ -83,6 +83,7 @@ describe('what stands loose in an arena', () => {
       gl: Both.any({ getParameter: () => 4 }),
       target: () => ({ wide: 1024, tall: 512, picture: {}, frame: {} }) }) as GlCard;
     const sheet = new FigureSheet(card, { ahead: async () => Promise.resolve(), draws: one => !!one.body,
+      stand: () => undefined,
       draw: all => { by.push(...all.map(c => `${c.one.id} in the round`)); } });
     const somebody = (id: string, x: number, body?: Stood['body']): Stood => ({ id, at: [x, 5], put: [x * 20, 100],
       unit: 20, tall: 1.4, wide: 0.4, draw: () => { by.push(`${id} by hand`); }, ...(body && { body }) });

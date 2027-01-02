@@ -16,6 +16,8 @@ uniform sampler2D looks;
 uniform vec4 lens;
 uniform vec2 canvas, rows;
 uniform vec3 fall;
+uniform vec4 eyes, looks_;
+uniform float across;
 uniform float black, time;
 out vec3 colour, turned;
 mat3x4 bone(int row, int n) {
@@ -58,6 +60,15 @@ void main() {
   vec3 own = texelFetch(looks, ivec2(${Looks.beast}, int(pose.w)), 0).rgb * vec3(1, 255. / 64., 255. / 64.);
   vec2 size = own.yz;
   float high = p.z * size.y + place.z, deep;
+  // From somebody's own eyes, as the solids about them are seen (OwnEyes).
+  if (looks_.w > .5) {
+    vec3 d = vec3(place.xy + p.xy * (own.x > .5 ? 1. : size.x), high) - eyes.xyz;
+    vec2 c = cos(looks_.xy), s = sin(looks_.xy);
+    float z = dot(d, vec3(c.x * c.y, s.x * c.y, s.y)), aside = dot(d.xy, vec2(-s.x, c.x));
+    float over = dot(d, vec3(-c.x * s.y, -s.x * s.y, c.y));
+    gl_Position = vec4(aside * looks_.z / across, over * looks_.z, (z / 40. - 1.) * z, z);
+    return;
+  }
   vec2 page;
   if (fall.z > 0.) {
     page = place.xy + p.xy * size.x + fall.xy * max(0., high);

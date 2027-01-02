@@ -56,6 +56,7 @@ export class ArenaPage {
     this.view = new ArenaView(frame, this.moved.bind(this), [...given.painters ?? [], ArenaPage.plain], find);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
+      solid: () => !!this.play?.arena.storeyed?.solids,
       use: this.use.bind(this), frames: this.view.measured.bind(this.view),
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));

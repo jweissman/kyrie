@@ -1,4 +1,4 @@
-import { OwnEyes } from '../arenas/own-eyes';
+import { OwnEyes, type Eyed } from '../arenas/own-eyes';
 import { ArenaCanvas } from '../arenas/arena-canvas';
 import type { ArenaPainter, Cost, Frame, Picture } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
@@ -133,7 +133,7 @@ export class HallPainter implements ArenaPainter {
       clock.at('sky');
       floor.light(hall);
     }
-    if (solid && OwnEyes.on) { clock.done(); return true; }
+    if (solid && OwnEyes.told) { this.eyed(frame, OwnEyes.told); clock.done(); return true; }
     clock.at('net');
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
@@ -151,6 +151,14 @@ export class HallPainter implements ArenaPainter {
     if (frame.aloft?.length) { things.things(frame.aloft, hall); }
     clock.done();
     return !wants.ready || !frame.still && (fires.length > 0 || !!low || !!solid || pools.pools.all.length > 0);
+  }
+  // Whoever is there, as they are seen from the eyes of one of them, who sees nothing of their own but on the way in.
+  private eyed({ storeys, arena: { storeyed }, who, canvas, seconds }: Frame, eyed: Eyed): void {
+    const { at: from } = storeyed!.solids!, { up } = storeys!, { card: { gl } } = this, [x, y, z] = eyed.head;
+    gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
+    this.sheet.stand(who.filter(({ id, at }) => id !== 'walker' || Math.hypot(at[0] - from[0] - x!, at[1] - from[1] - y!, z! - up - 1.5) > 2.5),
+      { from, up, canvas, seconds, eyed });
+    gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
   }
   // The sky's light, and how much that of the fires counts for: they are as bright as ever, whatever it is that they
   // are laid over is darker, and so they are taken so many times more of it.

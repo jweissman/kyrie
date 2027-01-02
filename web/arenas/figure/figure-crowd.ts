@@ -1,3 +1,4 @@
+import type { Eyed } from '../own-eyes';
 import { lit, moved } from './crowd-words';
 import { Looks, type Look } from './inks';
 import { Mesh, type Made } from './mesh';
@@ -9,7 +10,7 @@ import { Poses } from './poses';
 // round somebody does. over: with the first row at the foot, as in a picture that is drawn from.
 export interface Sight { left: number; top: number; unit: number; canvas: readonly [number, number];
     rows: readonly [number, number]; time?: number;
-    over?: boolean }
+    over?: boolean; eyed?: Eyed | undefined }
 // Somebody: where they stand, how high off the floor, and which way they face; the two poses they are between and how
 // far (Poses.at); how they look, by number; and how far they lean along the floor, so much to each of their height.
 export interface Somebody { at: readonly [number, number]; up?: number; facing: number;
@@ -24,6 +25,7 @@ interface Group { from: number; many: number; first: number; faces: number; open
 // context with nothing bound and the depth's mask off.
 export class FigureCrowd {
   static readonly each = 12;
+  private static readonly none = [0, 0, 0, 0];
   private readonly program: WebGLProgram;
   private readonly given: Given;
   private readonly people: WebGLBuffer;
@@ -183,7 +185,8 @@ export class FigureCrowd {
       else { gl.drawElementsInstanced(gl.TRIANGLES, faces * 3, gl.UNSIGNED_SHORT, first * 6, many); }
     }
   }
-  private begun({ left, top, unit, canvas, rows, time = 0, over = false }: Sight, people: readonly Somebody[]): void {
+  private begun(sight: Sight, people: readonly Somebody[]): void {
+    const { left, top, unit, canvas, rows, time = 0, over = false, eyed } = sight;
     const { gl } = this, { each } = FigureCrowd;
     const many = this.grouped(people);
     gl.useProgram(this.program);
@@ -200,6 +203,9 @@ export class FigureCrowd {
     gl.uniform4f(this.where('lens'), left, top, unit, over ? 1 : -1);
     gl.frontFace(over ? gl.CW : gl.CCW);
     gl.uniform2f(this.where('canvas'), ...canvas);
+    gl.uniform4fv(this.where('eyes'), eyed?.head ?? FigureCrowd.none);
+    gl.uniform4fv(this.where('looks_'), eyed?.looks ?? FigureCrowd.none);
+    gl.uniform1f(this.where('across'), canvas[0] / canvas[1]);
     gl.uniform2f(this.where('rows'), rows[0], rows[1] - rows[0]);
     gl.enable(gl.DEPTH_TEST);
     gl.depthMask(true);

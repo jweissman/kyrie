@@ -86,8 +86,8 @@ export class SolidPainter {
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
-      ...OwnEyes.told(who, tall), when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun,
-        crown: place.crown ?? [0, 0, 1, 0],
+      ...OwnEyes.tells(who, tall), when: [seconds % 6400, 0, 0, 0],
+      ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };

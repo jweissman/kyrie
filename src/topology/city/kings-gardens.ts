@@ -44,7 +44,8 @@ export class KingsGardens {
     const [broad, narrow, higher, logs] = ([[1, 14, 2, 5], [17, 9, 2, 4], [4, 3, 3, 4],
       [18, 4, 2, 3]] as const).map(grove);
     // The great stone by the pool stops one, and the way goes on both sides of it.
-    const plots = [[[1, 21, 20, 9], [1, 19, 2, 2], [7, 19, 14, 2], [3, 16, 7, 1], [7, 17, 3, 2], [7, 15, 3, 1], [8, 12, 11, 3], [17, 15, 4, 4]], [[1, 7, 20, 8]],
+    const plots = [[[1, 21, 20, 9], [1, 19, 2, 2], [7, 19, 14, 2], [3, 16, 7, 1], [7, 17, 3, 2],
+      [7, 15, 3, 1], [8, 12, 11, 3], [17, 15, 4, 4]], [[1, 7, 20, 8]],
       [[1, 1, 20, 6]], []] as const satisfies readonly (readonly Rect[])[];
     const own = [[broad!, narrow!], [broad!, narrow!, higher!, logs!], [higher!, logs!], []];
     for (const [i, [id, name]] of ([['gardens', 'the gardens'], ['terrace', 'the terrace'], ['spring', 'the spring'],

@@ -62,7 +62,7 @@ describe('the walk of the gardens', () => {
       expect([to, Walked.seen('kings-gardens', [33, 53.5, storey + 1.6], to)]).toEqual([to, true]);
     }
   });
-  test('hides the heart from whoever is in the labyrinth, and shows the fountain from the lawn through the gate', () => {
+  test('hides the heart from who is in the labyrinth, and shows the fountain from the lawn through the gate', () => {
     expect(Walked.seen('kings-gardens', [30, 67.5, 1.6], [house[0] + 2, house[1] + 2, 1.6])).toBe(false);
     expect(Walked.seen('kings-gardens', [112, 63, 1.6], [gate[0] + 10, 63, 3])).toBe(true);
   });
