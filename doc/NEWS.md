@@ -627,6 +627,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Stairs have depth** (OR-14415, OR-14417): one sees down into them, and no shade falls from under a floor.
 - **A card at the Salt Quay says Speak** (OR-14402), and a way far off waits under More, where it says whose aim it is.
 - **The nova is one sphere** (OR-14414): it goes out through everybody, pillar or no pillar, and what one has stacked is in its skin: fire, cold or lightning; a charm in its slot makes a second follow, or draws them in first, or lets it stand.
+- **People are better made** (DR-769, DR-770): grown proportions, hands that close on what they hold, cloth that goes with the knee; and nine are modelled from their paintings, each kept by its painting's id.
+- **The hall opens without a hitch** (OR-14392): in the middle of five tries the longest picture is 30 ms, where it was 483; and one command measures from the key to the picture.
 
 ## Next to land
 
