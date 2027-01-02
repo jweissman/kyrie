@@ -17,24 +17,47 @@ export class ArenaCompany {
   private static readonly is = { behind: 1.3, each: 0.25, sets: 0.7, stands: 0.2, near: 0.75, lost: 12 } as const;
   private all: Follower[] = [];
   private of?: readonly Along[] | undefined;
+  // Who of them is walked, and not whoever plays themselves.
+  private as?: Along | undefined;
   // The way that was walked, the newest last.
   private trail: Point[] = [];
-  constructor(private readonly arena: Arena, private readonly ground: ArenaGround, private readonly lead: ArenaWalk) {}
+  constructor(private readonly arena: Arena, private readonly ground: ArenaGround, private readonly lead: ArenaWalk,
+    private readonly own: () => Along['looks']) {}
+  // Who is walked, as they are clothed and called.
+  get played(): Along | undefined { this.told(); return this.as; }
   get moving(): boolean { return this.told().some(f => f.comes || f.walk.moving); }
   // Beside whoever they follow, who has come in, or been set down elsewhere.
   enters(): void { [this.trail, this.all, this.of] = [[], [], undefined]; }
+  // Whether it is another of them that is walked from now on, by what has been told.
+  turned(): boolean { const { as } = this; this.told(); return as !== this.as; }
   private told(): readonly Follower[] {
-    const { arena: { along }, of, all: had } = this;
-    if (along === of) { return had; }
-    this.all = (along ?? []).map((one, n) => {
-      const was = had.find(f => f.one.id === one.id);
-      if (was) { return { ...was, one }; }
+    const { arena: { along = ArenaCompany.nobody, plays }, of, as: was, all: had } = this;
+    if (along === of && plays === was?.id) { return had; }
+    const to = along.find(a => a.id === plays), left = this.goes(had, to?.id ?? ArenaCompany.you, was);
+    this.as = to;
+    this.of = along;
+    const you: Along = { id: ArenaCompany.you, name: '', looks: this.own() };
+    this.all = (to ? [you, ...along.filter(a => a !== to)] : along).map((one, n) => {
+      const kept = [...left, ...had].find(f => f.one.id === one.id);
+      if (kept) { return { ...kept, one }; }
       const walk = new ArenaWalk(this.ground, this.begins(one, n));
       walk.facing = this.lead.facing;
       return { one, walk, comes: false };
     });
-    this.of = along;
     return this.all;
+  }
+  private static readonly nobody: readonly Along[] = [];
+  private static readonly you = 'you';
+  // Another of them is walked from where that one stands, and whoever was is left standing where they were.
+  private goes(had: readonly Follower[], id: string, was?: Along): readonly Follower[] {
+    const { lead } = this, to = had.find(f => f.one.id === id);
+    if (!to) { return []; }
+    const walk = new ArenaWalk(this.ground, lead.at);
+    walk.facing = lead.facing;
+    lead.set(to.walk.at);
+    lead.facing = to.walk.facing;
+    this.trail = [];
+    return [{ one: was ?? { ...to.one, id: ArenaCompany.you }, walk, comes: false }];
   }
   // Where somebody is first seen: where they stood as they joined, if that is near; or else behind whoever is walked.
   private begins({ stand }: Along, n: number): Point {

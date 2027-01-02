@@ -2496,7 +2496,9 @@ Feature: Dungeons and sites
     Status: open (1 Jan). Built, on the pages: Bettrys Isgar the wright, won by word of her father, and Lem Coyle of the players, won by walking
       in beside him; the bell and the mill's wheel want her, the slab wants him and the bear, and the cross wants them both (data/adventures/gosses-company/road/met.kyr,
       data/goings-on/players, test/gosses-company-leads.test.ts). Whoever joins is
-      seen to walk with one from where they stood, and lets one by (test/arena-people.test.ts). To come: the portraits, the playing of each, and who asks by who is played: it goes by who is along
+      seen to walk with one from where they stood, and lets one by (test/arena-people.test.ts). A portrait each stands down the
+      right side of the floor, and a press on one, or its number, and it is that one who is walked, and whoever was is left there and follows (on the page: 50 thousandths
+      of a second). To come: what is asked is asked by whoever is played, and not by who is along; to tell one to stay; and where each is, kept after a load
     When: M22-beta, Game
 
   @OR-14422 @P1 @requirement

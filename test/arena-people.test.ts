@@ -73,6 +73,22 @@ describe('whoever else is in an arena', () => {
     goes([0, 0], 60);
     expect(Math.min(...far())).toBeGreaterThan(0.5);
   });
+  test('is walked in place of whoever plays, from where they stand, and is followed by them; and back', () => {
+    const arena = quay(), play = new ArenaPlay(arena), { company } = play;
+    const all = () => company.stood(() => [0, 0], 1, 0).map(({ id, at, body }) => [id, [...at], body!.of]);
+    arena.along = [{ id: 'bett', name: 'Bett', looks: ['wright', 0], stand: 'slab' }];
+    expect(company.turned()).toBe(false);
+    const was = [...play.walk.at];
+    arena.plays = 'bett';
+    expect([company.turned(), company.played?.name, [...play.walk.at], all()])
+      .toEqual([true, 'Bett', [5, 5], [['you', was, 'commoner']]]);
+    play.head([1, 0]);
+    for (let i = 0; i < 40; i++) { play.tick(); }
+    const [[, [x]]] = all() as [[string, number[], string]];
+    expect(x).toBeGreaterThan(was[0]! + 1);
+    arena.plays = undefined;
+    expect([company.turned(), company.turned(), company.played, play.walk.at[0], all()[0]![0]]).toEqual([true, false, undefined, x!, 'bett']);
+  });
   test('is clothed as somebody there are clothes for', () => {
     const [of] = ExploredPlaces.stand('pentrice__salt_quay', 'pentrice__herring_wife')!.looks;
     expect(Object.keys(Peoples.met)).toContain(of);

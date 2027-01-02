@@ -20,3 +20,10 @@
   :root[data-walked="talk"] .talk[data-above] .sitter { background: var(--ground); }
   :root[data-walked="talk"] .talk :is(.speaker, .dialogue, .answer) { background: var(--ground); }
 }
+/* The company, a portrait each down the right side: whoever is played is ringed. */
+.walked-company { position: fixed; right: 24px; top: 50%; transform: translateY(-50%); display: grid; gap: 14px; z-index: 2; }
+.walked-company button { position: relative; width: 72px; height: 72px; min-width: 0; padding: 0; margin: 0; border-radius: 50%; border: 2px solid rgba(7, 8, 10, .8);
+  background: #14161b; overflow: hidden; cursor: pointer; opacity: .8; }
+.walked-company button[aria-pressed="true"] { opacity: 1; border-color: #e9e2d0; }
+.walked-company .aside-likeness { inset: 0; }
+@media (max-width: 700px) { .walked-company { right: 12px; gap: 10px; } .walked-company button { width: 52px; height: 52px; } }

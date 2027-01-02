@@ -81,7 +81,8 @@ export interface Kept { units: number[]; tile: number; over: number; tiles?: rea
 export interface Stand { id: string; at: Point; facing: number }
 export interface Somebody { id: string; name: string; note?: string; stand: string; looks: readonly [string, number];
   row?: string }
-// Somebody who goes along with whoever is walked. stand: where they were as they joined, if it was here.
+// Somebody who goes along with whoever is walked; and of an arena, plays: which of them it is that is walked instead.
+// stand: where they were as they joined, if it was here.
 export interface Along { id: string; name: string; looks: readonly [string, number]; stand?: string }
 // A thing of a life that is walked: what it is called and said to be there, and the rows that it answers to.
 export interface Something { id: string; name: string; says: readonly string[];
@@ -108,7 +109,7 @@ export interface Arena {
   // rats: how many it has. wakes: where one who falls there wakes, if not where one comes in.
   rats?: number; wakes?: WayTo;
   // people: whoever is there now besides who plays, told from outside (ArenaLife).
-  stands?: readonly Stand[]; people?: readonly Somebody[]; along?: readonly Along[];
+  stands?: readonly Stand[]; people?: readonly Somebody[]; along?: readonly Along[]; plays?: string;
   // things: what a life has there, by their names in the record; abroad: how what stands out of doors stands.
   things?: readonly Something[]; abroad?: Readonly<Record<string, string>>;
   // parts: the places of a life that are parts of it; whoever is in none is in the one that it is all of.

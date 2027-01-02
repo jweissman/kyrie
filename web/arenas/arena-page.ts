@@ -198,6 +198,8 @@ export class ArenaPage {
   }
   pictured(asked: (picture: Blob) => void): void { this.view.pictured(asked); }
   private changed(): void {
+    // Another of the company is walked, if the life has told so.
+    if (this.play?.company.turned()) { this.view.over(this.play); }
     this.card.again();
     this.beside();
     this.view.wake();
@@ -301,9 +303,9 @@ export class ArenaPage {
   private rest(): void {
     clearTimeout(this.until);
     this.until = 0;
-    const { person } = this;
+    const { person, play } = this, { played } = play?.company ?? {};
     if (person.tried) { this.asks(); return; }
-    this.card.say(person.name, [this.card.life], { quiet: true });
+    this.card.say(played?.name ?? person.name, played ? [] : [this.card.life], { quiet: true });
   }
   private fold(fold = true): void {
     if (fold && this.until) { this.rest(); }

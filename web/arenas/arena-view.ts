@@ -316,6 +316,8 @@ export class ArenaView {
     const [wide] = this.page.size, across = this.shown?.standing.play.arena.storeyed?.solids?.across ?? 24;
     return this.lens.whole(wide / (wide < 600 ? across / 2 : across));
   }
+  // Gone over to where whoever plays is now, who has not walked there.
+  over(play: ArenaPlay): void { this.lens.glide(this.towards(play), this.lens.going, 260, true); this.wake(); }
   // What the view is over when whoever plays is at a place.
   private readonly lean = new ArenaLean();
   private towards({ arena: { kind, storeyed }, walk }: ArenaPlay, [x, y]: Point = walk.at, ms = 0): Point {

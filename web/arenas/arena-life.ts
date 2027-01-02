@@ -7,9 +7,9 @@ import type { Act } from './arena-uses';
 // row is told by its id alone, and is pressed by that.
 // ashore: the stand that whoever plays comes on to it at first. place: which of the life's places they are in, by its
 // name there; and of a way, to: the place it goes to, where that is of the same arena. came: what was said of the last
-// thing done. along: whoever goes with them.
+// thing done. along: whoever goes with them; plays: which of those is walked, and not whoever plays themselves.
 export interface LifeTold { arena: string; place: string; ashore?: string; people: readonly Somebody[]; held: boolean;
-  along: readonly Along[]; things: readonly Something[]; abroad: Readonly<Record<string, string>>;
+  along: readonly Along[]; plays?: string; things: readonly Something[]; abroad: Readonly<Record<string, string>>;
   came: readonly string[];
   ways: readonly { way: string; row: string; label: string; to?: string }[] }
 
@@ -32,6 +32,10 @@ export class ArenaLife {
     window.addEventListener('message', ({ source, data }: MessageEvent<{ kyrie?: string; told?: LifeTold }>) => {
       if (source === parent && data.kyrie === 'life' && data.told) { this.hears(data.told); }
     });
+    window.addEventListener('keydown', e => {
+      const n = Number(/^Digit([1-9])$/.exec(e.code)?.[1]);
+      if (n && !e.repeat) { parent.postMessage({ kyrie: 'life-plays', who: n - 1 }, '*'); }
+    });
     parent.postMessage({ kyrie: 'life-ready' }, '*');
   }
   // A way with nothing beyond it here is walked out by all the same: the ground behind whoever comes in by it.
@@ -53,7 +57,8 @@ export class ArenaLife {
     for (const kind of ArenaLife.storeys(arena)) {
       const a = arenas.find(one => one.kind === kind);
       if (!a) { continue; }
-      Object.assign(a, { people: told.people, along: told.along, things: told.things, abroad: told.abroad });
+      const { people, along, plays, things, abroad } = told;
+      Object.assign(a, { people, along, plays, things, abroad });
       for (const w of a.spawns ?? []) {
         const row = ArenaLife.out(told, w.id);
         if (w.to?.arena === ArenaLife.beyond) { w.told = { title: row?.label ?? 'Nobody goes by here now' }; }

@@ -71,7 +71,7 @@ export class ArenaPlay {
     this.people = new ArenaPeople(arena, this.ground);
     this.birds = new ArenaBirds(arena.roosts ?? [], this.ground, this.draws);
     this.walk = new ArenaWalk(this.ground, arena.start.at, this.stairs.pace.bind(this.stairs));
-    this.company = new ArenaCompany(arena, this.ground, this.walk);
+    this.company = new ArenaCompany(arena, this.ground, this.walk, () => [person.of, 0]);
   }
   // Come in by a way of it, facing in; or where one comes in first.
   enters(way?: string): void {

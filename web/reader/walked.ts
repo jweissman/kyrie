@@ -25,6 +25,10 @@ export class Walked {
   static pressed(data: unknown): string | undefined {
     return this.word(data) === 'life-press' ? (data as { row: string }).row : undefined;
   }
+  // Which of the company is to be played, by where they stand in it: a number pressed on the floor.
+  static plays(data: unknown): number | undefined {
+    return this.word(data) === 'life-plays' ? (data as { who: number }).who : undefined;
+  }
   static shows(frame?: Frame): Shows {
     const came = frame && Explored.came(frame);
     return !came || came.page ? 'page' : came.talk ? 'talk' : 'floor';
@@ -45,11 +49,12 @@ export class Walked {
     delete talk.onward;
     return { ...frame, question: { ...question, talk } };
   }
-  static told(frame: Frame): LifeTold | undefined {
+  // plays: who of the company is walked, by their name there.
+  static told(frame: Frame, plays?: string): LifeTold | undefined {
     const { here: { arena, ashore, people, place, things, ways }, talk, told } = Explored.came(frame);
     if (arena === undefined) { return undefined; }
     return { arena, place: ExploredPlaces.local(place.id), ...ashore && { ashore }, held: !!talk, came: told,
-      abroad: frame.abroad ?? {}, along: Explored.along(frame),
+      abroad: frame.abroad ?? {}, along: Explored.along(frame), ...plays !== undefined && { plays },
       things: things.map(({ id, name, says, rows }) =>
         ({ id, name, says, rows: rows.map(r => ({ row: r.id, label: r.label })) })),
       ways: ways.map(({ way, to, row }) => ({ way, row: row.id, label: row.label,

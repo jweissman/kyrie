@@ -7,7 +7,7 @@ import { Glob } from 'bun';
 // should be strictly forbidden"). A "Back out to the map" of the page's own stood beside the engine's "Open the world
 // map". Every <button the page still writes is named here by its kind (its data-control, else its data-action), file
 // by file, with why it is allowed: a new kind of button fails, and so does one burnt and left listed (OR-94).
-type Why = 'row' | 'lens' | 'map' | 'book' | 'before play' | 'notice' | 'unreached' | 'developer' | 'way out';
+type Why = 'walked' | 'row' | 'lens' | 'map' | 'book' | 'before play' | 'notice' | 'unreached' | 'developer' | 'way out';
 const why: Record<Why, string> = {
   row: 'the one row: an engine choice (Act.View) or a row of the menu (ChoiceRow.Button), its kinds pinned below',
   lens: 'a lens\'s instrument: its mark on the rail, a tile of its strip, a likeness of who is here',
@@ -19,6 +19,7 @@ const why: Record<Why, string> = {
   developer: 'the oracle (OR-1151): a developer\'s, drawn in a dev build or under ?oracle alone, never in a player\'s game',
   'way out': 'the party\'s aside (DR-382, OR-4480): the engine\'s mark (OpeningPages.mark) on the painted page, unfolding it'
     + ' (its rows are the one row\'s); in the Spectrum, which has none, a press on where one is (StandingPage, DR-630)',
+  walked: 'the company on a floor that is walked, a portrait each (DR-752): who of them is walked, and no act of the life',
   unreached: 'drawn by no page since the panel over a place went (Wayfinder.View, rendered only by specs: AT-07 I6)',
 };
 const allowed: Record<string, [string, Why][]> = {
@@ -71,6 +72,7 @@ const allowed: Record<string, [string, Why][]> = {
   // The engine's stages of a long act (Stages, OR-2256: creation's), a stage done gone back to from the rail.
   'web/reader/stages-rail.tsx': [['stage', 'before play']],
   'web/reader/stage/wayfinder.tsx': [['way-row', 'unreached']],
+  'web/reader/walked-company.tsx': [['walked-as', 'walked']],
   // The Spectrum's (OR-2222): its one row, every engine row drawn by it.
   'web/reader/spectrum/zx-rows.tsx': [['zx-row', 'row']],
   // And the rail's marks in its console line (the title's, OpeningPages.rail, OR-4850; the person lens, RailMarks),
@@ -182,9 +184,11 @@ describe('the page\'s own controls', () => {
   // rule read in place are rows of the frame's menu (SheetMenu).
   // 47 with the × a talk is left by (OR-9744, DR-332), the engine's dismiss, in place of a row on every page of it.
   // 46 with the Spectrum's diamond gone (DR-631).
-  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 46 now', async () => {
+  // 47 with the company's portraits on a floor that is walked (OR-14421, DR-752; the owner, 1 January: "you can control
+  // them/switch to them by their portraits along the right-hand side"), one kind for them all: whose feet one is on.
+  it('count no more than they did: 70 in 28 files on 18 November, 53 on the 19th, 35 on the 25th, 47 now', async () => {
     const drawn = await Source.scan(Source.controls);
-    expect(Object.values(drawn).flat().length).toBe(46);
+    expect(Object.values(drawn).flat().length).toBe(47);
   });
   it('make rows of the one row of no kind not named', async () => {
     const drawn = await Source.scan(src => Source.tags(src, '<ChoiceRow.Button').map(t => Source.row(t)));

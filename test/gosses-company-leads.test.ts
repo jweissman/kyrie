@@ -336,6 +336,7 @@ describe('the green, explored', () => {
     await say('to join');
     await press(frame.question!.talk!.dismiss);
     expect([told().along, told().people]).toEqual([[expect.objectContaining({ name: 'Bettrys Isgar', looks: ['wright', 0], stand: 'in_the_mill' })], []]);
+    expect(Walked.told(frame, told().along[0]!.id)!.plays).toBe('met__bettrys');
     const { rows: [row] } = wheel();
     expect(row!.label).toBe('Ask Bettrys to let the water on to the wheel');
     await press(Walked.rows(frame).find(r => r.id === row!.row));
