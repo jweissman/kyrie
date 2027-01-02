@@ -5,6 +5,10 @@
 // that a cheap spec lands without another cut for it, and an hour of dear ones does not. By aspect it is said and not
 // held: a spec's time falls to the aspects whose scenarios name it (doc/features), shared alike among them, and to
 // nobody where none does.
+// The browser specs' times are kept apart (test/browser-timings.json), by which the browser lane's shards are balanced,
+// and held by a ratchet of their own (browser.minutes): of 121 of them 67 had no time, and most of the others one of a
+// run that had skipped them, some tenths of a second for minutes, so that all of them together told for five minutes of
+// the suite's and were nearer to 146.
 //   bun scripts/kept-time.ts
 import { readFileSync } from 'node:fs';
 import { FeatureFiles, type FeatureFile } from './features/file';
@@ -13,8 +17,9 @@ export type Times = Readonly<Record<string, number>>;
 export interface Spent { aspect: string; minutes: number; specs: number }
 export class KeptTime {
   static readonly path = 'test/timings.json';
+  static readonly browser = 'test/browser-timings.json';
   static readonly nobody = 'named by no scenario';
-  static times(): Times { return (JSON.parse(readFileSync(this.path, 'utf8')) as { files: Times }).files; }
+  static times(path = this.path): Times { return (JSON.parse(readFileSync(path, 'utf8')) as { files: Times }).files; }
   static minutes(times = this.times()): number {
     return Math.ceil(Object.values(times).reduce((n, ms) => n + ms, 0) / 60_000);
   }
@@ -51,6 +56,7 @@ export class KeptTime {
 }
 if (import.meta.main) {
   const times = KeptTime.times();
-  console.log(`the suite's kept time: ${KeptTime.minutes(times)} minutes\n`);
+  console.log(`the suite's kept time: ${KeptTime.minutes(times)} minutes, and the browser specs' ${
+    KeptTime.minutes(KeptTime.times(KeptTime.browser))}\n`);
   console.log(KeptTime.table(KeptTime.byAspect(times, KeptTime.named(FeatureFiles.all('.')))));
 }

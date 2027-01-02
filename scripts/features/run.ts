@@ -24,8 +24,9 @@ export class FeatureRunner {
   private static times?: Record<string, number>;
   private static kept(root: string): Record<string, number> {
     if (!this.times) {
-      const f = join(root, 'test/timings.json');
-      this.times = existsSync(f) ? (JSON.parse(readFileSync(f, 'utf8')) as { files?: Record<string, number> }).files ?? {} : {};
+      this.times = Object.assign({}, ...['test/timings.json', 'test/browser-timings.json'].map(p => join(root, p))
+        .filter(f => existsSync(f)).map(f => (JSON.parse(readFileSync(f, 'utf8')) as { files?: object }).files ?? {})
+      ) as Record<string, number>;
     }
     return this.times;
   }

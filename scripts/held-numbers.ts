@@ -40,7 +40,8 @@ export class HeldNumbers {
       ...this.of('layers', this.edges(Layers.edges())), ...this.of('cycles', this.edges(Cycles.edges())),
       ...this.doors(),
       'spec-horizons.horizon': horizons.horizon, 'spec-horizons.rules': horizons.rules,
-      'untimed-specs': Ratchets.untimed(), 'suite.minutes': KeptTime.held(), 'small.whole': SmallLane.whole(),
+      'untimed-specs': Ratchets.untimed(), 'suite.minutes': KeptTime.held(),
+      'browser.minutes': KeptTime.held(KeptTime.times(KeptTime.browser)), 'small.whole': SmallLane.whole(),
       'world-starters': WorldStarters.list().length, 'pages-unread': PagesUnread.list().length };
   }
   // The names that had a line within the month and have none now, of the families where a count at nothing keeps none

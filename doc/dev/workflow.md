@@ -256,6 +256,8 @@ A spec leaves the quarantine by being rewritten lower, or by passing there run a
 ### Timings
 
 [test/timings.json](../../test/timings.json) (`{version, files}`, in ms) balances the shards and decides the push lane.
+The browser specs' times are apart, in [test/browser-timings.json](../../test/browser-timings.json), which balances the
+browser lane; `suite.minutes` holds the one file and `browser.minutes` the other.
 A new or moved spec lands with a real kept time in the same commit. In practice:
 
 - Measure it (`bun test <file>` prints the time) and add one line for the file by hand. **Do not run

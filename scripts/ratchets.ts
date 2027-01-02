@@ -104,6 +104,7 @@ if (import.meta.main) {
       'kyr-writers.templates': { direction: 'min' as const, value: writers.templates },
       'untimed-specs': { direction: 'min' as const, value: Ratchets.untimed() },
       'suite.minutes': { direction: 'min' as const, value: KeptTime.held() },
+      'browser.minutes': { direction: 'min' as const, value: KeptTime.held(KeptTime.times(KeptTime.browser)) },
       'small.whole': { direction: 'min' as const, value: SmallLane.held(Ratchets.read('ratchets.json')['small.whole']!.value) },
       ...Ratchets.falling('sound', await SoundHeld.count()),
       'world-starters': { direction: 'min' as const, value: WorldStarters.list().length },

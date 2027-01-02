@@ -780,10 +780,14 @@ jobs:
           restore-keys: kyrie-parse-${{ hashFiles('kyrie/packages/kyr-lang/src/**', 'kyrie/src/canon/**', 'kyrie/src/rules/catalog-schema.ts', 'kyrie/src/rules/background-catalog.ts', 'kyrie/data/catalog/**') }}-
       - run: bun scripts/heads-build.ts
       - run: bunx playwright-core install --with-deps chromium
-      - run: bun test --shard=${{ matrix.shard }}/6 --timings=test/timings.json $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
+      - run: bun test --shard=${{ matrix.shard }}/6 --timings=test/browser-timings.json $(bun scripts/test-lane.ts browser) --reporter=junit --reporter-outfile=junit.xml
         env: { KYRIE_BROWSER: "1" }
       - if: always()
         run: bun scripts/test-summary.ts junit.xml --title "Browser specs, shard ${{ matrix.shard }} of 6" --none-skipped
+      # Kept, as the suite's are: bun scripts/timings-from-ci.ts <run id> reads them into test/browser-timings.json.
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "junit-browser-${{ matrix.shard }}", path: kyrie/junit.xml, retention-days: 14, if-no-files-found: ignore }
   # The first hour in Playwright's WebKit (OR-9664): set out, a life begun and its first press answered as the site is
   # served (OR-13485: opened from its file, no world made ahead is taken), the gold walked on the page. A
   # rehearsal of Safari's engine for the owner's iPad hang (OR-9660), never the iPad itself: WebKit's APIs and its

@@ -3292,7 +3292,6 @@
     "test/hall-joined-browser.test.ts": 340,
     "test/hall-fork.test.ts": 1500,
     "test/arena-people.test.ts": 300,
-    "test/walked-browser.test.ts": 340,
     "test/hall-globe.test.ts": 900,
     "test/hall-arrows.test.ts": 900,
     "test/hall-thrown.test.ts": 600,
