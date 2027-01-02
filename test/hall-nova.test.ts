@@ -41,9 +41,10 @@ test('one sphere goes out through everybody, harms and throws each as it comes t
   expect(new Set(of(said, 'flies').map(r => r.who)).size).toBe(4);
   expect(said.filter(r => ['looses', 'lands', 'hurls'].includes(r.kind))).toEqual([]);
 });
-test('a wall lets it through to nobody, and a level makes it larger and heavier', () => {
+// It was stopped by every pillar at first, and met two of nine who were in it (1 January).
+test('it goes through pillar and wall to all who are in it, and a level makes it larger and heavier', () => {
   const walled: Ground = { stood: at => at, clear: (_, to) => to[0] < 3 };
-  expect(of(gone(ring, { ground: walled }).said, 'passes')).toHaveLength(3);
+  expect(of(gone(ring, { ground: walled }).said, 'passes')).toHaveLength(4);
   const [young, old] = [1, 20].map(level => HallSignature.grown(level, HallCast.missiles(level)));
   expect([old!.far > young!.far + 1, old!.times > young!.times + 2]).toEqual([true, true]);
   expect(HallWave.wide(1, old!.far)).toBeCloseTo(old!.far);

@@ -30,7 +30,8 @@ export class HallShots {
   constructor(private readonly fight: Fight, private readonly ground: Ground, private readonly slots: readonly Slot[],
     private readonly signature?: Signature) {
     this.ready = slots.map(() => 0);
-    this.nova = new HallNova({ names: this.names.bind(this), near: this.near.bind(this), say: fight.say,
+    this.nova = new HallNova({ names: this.names.bind(this), near: this.near.bind(this),
+      about: this.about.bind(this), say: fight.say,
       strikes: fight.lands, breaks: fight.breaks, ...fight.nova });
   }
   // Each slot that is ready goes off, if there is anybody to go off at. It waits for somebody, and is not wasted.
@@ -70,9 +71,12 @@ export class HallShots {
   private names(): number { return ++this.many; }
   // Those who are seen from there, and are in reach.
   private near(at: Place, reach: number): readonly Body[] {
-    return this.fight.foes().filter(f => HallRules.up(f.fighter) && HallSpace.far(at, f.at) <= reach
-      && this.seen(f.at) && this.ground.clear(at, f.at))
+    return this.about(at, reach).filter(f => this.seen(f.at) && this.ground.clear(at, f.at))
       .sort((a, b) => HallSpace.far(at, a.at) - HallSpace.far(at, b.at));
+  }
+  // Whoever is up and no further off, behind a pillar or not.
+  private about(at: Place, reach: number): readonly Body[] {
+    return this.fight.foes().filter(f => HallRules.up(f.fighter) && HallSpace.far(at, f.at) <= reach);
   }
   // What is grafted on a spell, and the charm in the socket of its slot, which springs on to so many others.
   private looses({ ability, pace, through, back, times, wide, cast }: Slot,
