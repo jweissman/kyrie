@@ -36,6 +36,26 @@ describe('a spell that goes off as one goes', () => {
     expect([1, 5, 12].map(l => first('primary', l))).toEqual([1, 2, 5]);
     expect(first('area', 12)).toBe(1);
   });
+  test('thin rays harm all that they cross, and one in the area only whoever it is for', () => {
+    const file: Place[] = [[3, 0], [4, 0], [5, 0]];
+    const harmed = (slot: 'primary' | 'area'): number => {
+      const all = played('ray_of_frost', slot, file, { level: 1 }), [first] = of(all, 'casts');
+      return new Set(of(all, 'touches').filter(t => t.tick === first!.tick).map(t => t.who)).size;
+    };
+    expect([harmed('primary'), harmed('area')]).toEqual([3, 1]);
+  });
+  test('small hot rays go at whoever does not burn yet, and at the nearest of them first', () => {
+    const all = played('scorching_ray', 'primary', [[2, 0], [3, 0], [4, 0], [5, 0], [6, 0]], { seconds: 2 });
+    const burns = new Map<string, number>(), casts = of(all, 'casts');
+    for (const c of of(all, 'catches')) { burns.set(c.who, Math.min(c.tick, burns.get(c.who) ?? Infinity)); }
+    expect(burns.size).toBeGreaterThan(1);
+    // While there is one who does not burn, none goes at one who did before that round of them.
+    const many = casts.filter(c => c.tick === casts[0]!.tick).length, first = burns.keys().next().value!;
+    expect(casts[0]!.to).toBe(casts.toSorted((a, b) => Math.hypot(...a.line![1]!) - Math.hypot(...b.line![1]!))[0]!.to);
+    expect(many).toBeLessThan(5);
+    const next = casts.filter(c => c.tick > burns.get(first)!);
+    expect(next.slice(0, 5 - burns.size).some(c => c.to === first)).toBe(false);
+  });
   test('lightning waits for no file, and leaps from the nearest to whoever is next to them, again and again', () => {
     const near: Place[] = [[3, 0], [3, 3], [0, 4], [-3, 4], [-6, 4]], all = played('lightning_bolt', 'primary', near), lines = of(all, 'casts');
     expect(lines[0]!.line).toEqual([[0, 0], ...near.slice(0, 4)]);
