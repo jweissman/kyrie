@@ -16,7 +16,8 @@ export interface Measures extends Winged { high: number; girth: number; deep: nu
 // croup: how high its hips are, and waist how
 // deep it is before them, in parts of its shoulder; rise: how steep its neck goes up; droop: how far its head hangs
 // down from that, both by an angle; mane: how long its hair stands along its neck; brush: how thick its tail is.
-export interface Four extends Measures { kind: 'four'; muzzle?: number; long: number; hump: number; broad: number; croup: number; waist: number; rise: number; droop: number;
+export interface Four extends Measures { kind: 'four'; muzzle?: number; long: number; hump: number;
+  broad: number; croup: number; waist: number; rise: number; droop: number;
   mane: number; brush: number; foot: 'paw' | 'hoof' | 'pad'; trunk?: number; beak?: true; horns?: 'antlers' | 'bull' | 'ram' | 'tusks'; ears: 'up' | 'round' | 'side';
   blow: Blow; colours: Colours }
 // On two legs. wide: across its shoulders; hips, belly: across those, and how far that stands out; arm, leg: how
