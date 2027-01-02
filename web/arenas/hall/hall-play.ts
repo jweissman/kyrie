@@ -189,7 +189,7 @@ export class HallPlay {
     this.wields.on(ms, walk);
     this.novas.on(held);
     this.aura.on(held);
-    for (const { ends, way, met } of bolts.on(held, this.hand)) { this.came(ends, way, met); }
+    for (const { ends, way, met } of bolts.on(held, { ...this.hand, about: walk.at })) { this.came(ends, way, met); }
     // Standing, they turn to what they shoot at.
     if (!went && this.arm > 0) { walk.turn(cast.aim, ms); }
     if (this.wields.throwing || (!went && this.wields.turns)) { walk.turn(this.wields.aim, ms); }
@@ -314,7 +314,7 @@ export class HallPlay {
     if (from) { this.bolts.looses(bolt, { at: from, up: 0.2, springs: bolt.to !== undefined }); return; }
     // Those loosed together go off one arm, which is flung toward the first of them.
     if (cast.since) { Object.assign(cast, { aim: Math.atan2(dy, dx), was: this.given, since: 0 }); }
-    this.bolts.looses(bolt, this.hand);
+    this.bolts.looses(bolt, { ...this.hand, ...bolt.all && { about: at } });
   }
   // One whom a blow has told on is seen to take it, the way that it went.
   private met(harm: Harms, last = false, on?: Aloft): void {

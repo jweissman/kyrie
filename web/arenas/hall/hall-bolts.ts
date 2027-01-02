@@ -16,6 +16,8 @@ export interface Shown extends Aloft { id: number; with: string; parts: BoltPart
   arc: Arc; flown: number; way: Point; to?: string; ends?: End;
   // Of those loosed by a hand, the tick at which they were: who flies together is told by it.
   volley?: number;
+  // Which it is of those that stand about whoever lets them all go at once.
+  round?: number;
   // How many milliseconds since it was loosed; and by what law it flies (Bolts.flown).
   since: number; law: { long: number; lands: number; after: number } }
 // One that has broken: where, which way it went, and how many milliseconds since.
@@ -52,7 +54,7 @@ export class HallBolts {
   private static rat(): Meets { return { up: 0.2, round: 0.25 }; }
   // from: what it leaves, a hand or the foe that it springs from, and how high that is.
   looses({ bolt: id, to, toward, from, tick, parts, ability }: Loosed,
-    { at, up, springs }: Aloft & { springs?: boolean }): void {
+    { at, up, springs, about }: Aloft & { springs?: boolean; about?: Point }): void {
     const { flies, springs: high } = HallBolts.high, { reach, sides, swing } = HallBolts;
     const seen = to === undefined ? undefined : this.where(to), [x, y] = toward ?? [1, 0];
     const arc: Arc = { from: at, leaves: up, to: seen ?? [at[0] + x * reach, at[1] + y * reach], bend: 0,
@@ -60,14 +62,25 @@ export class HallBolts {
     // One that is sent a way, and not after anybody, goes straight.
     if (seen) { arc.bend = sides[id % sides.length]! * Math.min(swing.most,
       (swing.each + swing.seeks * Math.min(1, parts.seeking)) * HallArc.long(arc)); }
-    this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), since: 0, law: this.law(arc, from, tick),
-      parts, with: ability,
+    const round = about && this.all.filter(b => b.volley === tick && b.round !== undefined).length;
+    this.all.push({ id, arc, at, up, flown: 0, way: HallArc.way(arc, 0), since: 0, parts, with: ability,
+      law: this.law(arc, from, about ? undefined : tick), ...round !== undefined && { round },
       ...to !== undefined && { to }, ...from === undefined && { volley: tick } });
   }
-  // Those loosed together go one after the other; and one that springs from a foe is at no hand.
+  // Where one of so many is about them, before they go: in one ring, or where they are many in two.
+  private ring({ round = 0, volley }: Shown, [x, y]: Point): Point {
+    const { far, more, tall } = HallBolts.about;
+    const many = this.all.filter(b => b.volley === volley && b.round !== undefined).length;
+    const turn = round / many * 2 * Math.PI, off = far + (many > 9 && round % 2 ? more : 0);
+    return [x + Math.cos(turn) * off, y + Math.sin(turn) * off * tall];
+  }
+  private static readonly about = { far: 0.85, more: 0.5, tall: 0.62, up: 0.75 } as const;
+  // Those loosed together go one after the other, but for those that go all at once; and one that springs
+  // from a foe is at no hand.
   private law(arc: Arc, from?: string, tick?: number): Shown['law'] {
     const long = HallArc.long(arc), { times } = Bolts, { pace, least, told } = HallBolts;
-    const after = from === undefined ? this.all.filter(b => b.volley === tick).length * times.after : -times.gathers;
+    const last = tick === undefined ? times.stands : this.all.filter(b => b.volley === tick).length * times.after;
+    const after = from === undefined ? last : -times.gathers;
     return { long, lands: Math.max(least, long / pace) + told + Math.max(0, after), after };
   }
   // The soonest that one comes there, in seconds, however near that is.
@@ -110,7 +123,7 @@ export class HallBolts {
   }
   // So many milliseconds on. What came of those that have come to their end, and where they did. hand: where the hand
   // is that looses them, which one is at until it goes.
-  on(ms: number, hand?: Aloft): { ends: End; way: Point; met: Aloft }[] {
+  on(ms: number, hand?: Aloft & { about?: Point }): { ends: End; way: Point; met: Aloft }[] {
     for (const b of this.broken) { b.since += ms; }
     for (const l of this.left) { l.since += ms / 1000; }
     this.left = this.left.filter(l => l.since < l.lasts);
@@ -120,7 +133,8 @@ export class HallBolts {
       const { arc, ends, law } = bolt, to = ends?.at ?? (bolt.to !== undefined && this.where(bolt.to));
       bolt.since += ms;
       if (hand && bolt.volley !== undefined && bolt.since / 1000 < Bolts.leaves(law.lands, law.after)) {
-        [arc.from, arc.leaves] = [hand.at, hand.up];
+        [arc.from, arc.leaves] = bolt.round !== undefined && hand.about
+          ? [this.ring(bolt, hand.about), HallBolts.about.up] : [hand.at, hand.up];
       }
       if (to) { arc.to = this.near(bolt, to); }
       const long = HallArc.long(arc);

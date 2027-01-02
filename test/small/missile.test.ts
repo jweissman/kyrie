@@ -3,6 +3,7 @@ import { Aura } from '../../web/effects/spells/aura';
 import { Force, type Struck } from '../../web/effects/spells/force';
 import { HallParts } from '../../src/survival/hall-parts';
 import { Bolts, type Flying } from '../../web/effects/spells/bolt';
+import { HallBolts } from '../../web/arenas/hall/hall-bolts';
 
 const blow: Struck = { key: 'a blow', at: [3, 4], up: 0.6, way: [1, 0], with: 'magic_missile', hard: 0.4, share: 0.2,
   kills: false, last: false, large: 1, since: 0 };
@@ -23,6 +24,18 @@ describe('a missile of magic', () => {
     expect(Bolts.bursts({ ...ended, parts: { ...HallParts.none, burst: 1 } })!.box[2])
       .toBeGreaterThan(Bolts.bursts(ended)!.box[2] * 1.4);
     expect(Bolts.left({ key: 'one', at: [3, 4], since: 1, with: 'magic_missile', far: 0.8, lasts: 1 })).toBeUndefined();
+  });
+  test('that goes at once with others stands with them about whoever let them go, and they leave together (OR-14441)', () => {
+    const bolts = new HallBolts(() => [9, 0]), hand = { at: [0.3, 0] as const, up: 1, about: [0, 0] as const };
+    for (let bolt = 0; bolt < 5; bolt++) {
+      bolts.looses({ kind: 'looses', bolt, ability: 'magic_missile', by: 'you', to: 'a', at: [0, 0], tick: 1, all: true,
+        parts: HallParts.none }, hand);
+    }
+    bolts.on(50, hand);
+    expect(new Set(bolts.all.map(b => b.at.map(n => n.toFixed(2)).join())).size).toBe(5);
+    expect(bolts.all.every(b => b.flown === 0 && Math.hypot(...b.at) < 1)).toBe(true);
+    bolts.on(200, hand);
+    expect(bolts.all.every(b => b.flown > 0)).toBe(true);
   });
   test('waits at the hand, goes quicker and quicker, and is there when the rules have it there', () => {
     const law = { long: 9, lands: 0.5 }, went = frames.slice(0, 31).map(t => Bolts.flown(t, law));
