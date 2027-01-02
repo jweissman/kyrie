@@ -51,14 +51,14 @@ export class HallBuilds {
     ways: { level: 4, tick: 60 * HallClock.ticks, got: 1e6, found: [], spells: ['burning_hands'], charms: {} },
     choice: { level: 6, tick: 90 * HallClock.ticks, got: 1e6, found: [], spells: ['burning_hands', 'fireball'],
       places: { fireball: 'aura' }, charms: { grafts: { magic_missile: ['fork'] } } },
-    rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['burning_hands', 'fireball'],
-      places: { rope: 'primary', fireball: 'aura' }, charms: {}, holds: true },
+    rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['ray_of_frost'],
+      places: { rope: 'primary', ray_of_frost: 'area' }, charms: {}, holds: true },
   };
   // The run that is kept, taken up by one of them.
   static of(name: string, kept: Kept): Kept {
     const tried = this.tried[name];
     if (tried) {
-      const foes = tried.level === 1 ? this.rats(kept.at) : kept.foes.slice(0, 12);
+      const foes = tried.level === 1 || name === 'rope' ? this.rats(kept.at) : kept.foes.slice(0, 12);
       return { ...kept, got: 0, foes, gold: [], ...tried };
     }
     const build = (this.all as Readonly<Record<string, Build>>)[name];

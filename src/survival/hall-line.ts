@@ -32,7 +32,8 @@ export class HallLine implements Stands {
   ends(): void { for (const one of [...this.bound]) { this.frees(one); } }
   on(tick: number): void {
     if (this.burnt) { return; }
-    this.bound = this.bound.filter(b => HallRules.up(b.body.fighter));
+    // It lets go of the fallen.
+    for (const one of this.bound) { if (!HallRules.up(one.body.fighter)) { this.frees(one); } }
     if (this.bound.some(b => this.around.alight(b.body))) { this.parts(); return; }
     for (const { body, to } of this.bound) {
       if (to) { body.at = this.drawn(body, to); }

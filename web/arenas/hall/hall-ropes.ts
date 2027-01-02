@@ -1,6 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Happening } from '../../../src/survival/hall-types';
+import type { Piece } from '../../effects/spells/piece';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
 import type { Rope } from '../../effects/spells/web-hung';
 import { WebSpell } from '../../effects/spells/web-spell';
@@ -13,11 +14,11 @@ import { HallTaken } from './hall-taken';
 interface Roped { since: number; led: boolean; gone?: number }
 
 // The rope of whoever plays (HallLine) as it is seen: turned about whoever it holds, and from there to their hand where
-// it was flung. It is laid as the ropes of a web are (WebSpell).
+// it was flung. It is laid as the ropes of a web are (WebSpell), but of hemp (webSilk).
 export class HallRopes {
   private readonly all = new Map<number, Roped>();
   // How thick it is, and how much it hangs.
-  private static readonly is = { wide: 0.15, sag: 0.35 } as const;
+  private static readonly is = { wide: 0.085, sag: 0.3, hemp: 200, flung: 3 } as const;
   clear(): void { this.all.clear(); }
   told(r: Happening): void {
     if (r.kind === 'binds') { this.all.set(HallNames.number(r.who), { since: 0, led: r.goes !== 'binds' }); }
@@ -32,16 +33,22 @@ export class HallRopes {
       if (WebSpell.over({ gone: one.gone ?? 0, fire: [0, 0] })) { this.all.delete(n); }
     }
   }
+  private static hemp(all: readonly Piece[]): Piece[] {
+    return all.map(({ form: [from, to, much, own] = [0, 0, 1, 0], ...p }) => p.of === 'webSilk'
+      ? { ...p, form: [from, to, much, own + this.is.hemp] } : { ...p, form: [from, to, much, own] });
+  }
   shown(rats: ReadonlyMap<number, Rat>, you: Point, still: boolean): Shown {
-    return FireParts.all([FireParts.nothing, ...[...this.all].flatMap(([n, { since, led, gone }]) => {
-      const rat = rats.get(n), { round, up } = HallTaken.of[rat?.kind ?? 'rat'], at = rat && HallFalls.at(rat, still);
+    return FireParts.all([FireParts.nothing, ...[...this.all].flatMap(([n, { since: held, led, gone }]) => {
+      const rat = rats.get(n), since = held * HallRopes.is.flung, { round, up } = HallTaken.of[rat?.kind ?? 'rat'], at = rat && HallFalls.at(rat, still);
       if (!at) { return []; }
       const hand: Held = { at: you, up: 0.9 }, on: Held = { at, up }, { wide, sag } = HallRopes.is;
       const rope: Rope = { from: hand, to: on, wide, sag, flung: 0, own: [7, 20], frays: false };
       const web = { key: `rope/${n}`, at, far: 1, knots: led ? [hand] : [], ropes: led ? [rope] : [], films: [],
         caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since }],
         ...gone !== undefined && { gone, fire: at } };
-      return [still ? WebSpell.still(web, since) : WebSpell.at(web, since)];
+      // It is flung far quicker than a web is hung: they are held by it for no longer than that takes.
+      const all = still ? WebSpell.still(web, since) : WebSpell.at(web, since);
+      return [{ ...all, under: HallRopes.hemp(all.under), among: HallRopes.hemp(all.among) }];
     })]);
   }
 }
