@@ -76,7 +76,8 @@ export interface CampaignManifest {
   composition?: Realised; lazy?: import('./pending-placements').LazyUnit[];
   // Where the company begins, as the country names it (its town), where its company comes in after the country (a
   // part: ModuleExtension): what is held back is held by its distance from there.
-  start?: string;
+  // begins: where a life of a standing begins, where that is not with its company's own module (BegunWhere).
+  start?: string; begins?: Readonly<Record<string, string>>;
   // What the country's own files are, as its assembler wrote them (a hash): a country made once is taken up again for
   // a life whose manifest names the same (CountryCache).
   // And the version of the drawing a generated world was drawn by (WorldAssembler.generation): its provenance only.

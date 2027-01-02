@@ -2,6 +2,7 @@ import type { LifeTold } from '../arenas/arena-life';
 import type { Frame } from '../../src/creation/protocol';
 import type { Choice } from '../../src/presentation/choice-list';
 import { Explored } from '../../src/frame/explored';
+import { WalkedWays } from './walked-ways';
 
 // What is shown of a life that is walked (WalkedReader): the floor, with the talk over it or not; or the storybook's
 // page.
@@ -9,7 +10,7 @@ export type Shows = 'floor' | 'talk' | 'page';
 
 // The words between a life's page and the arenas' page that it is walked on (ArenaLife), and where it is opened.
 export class Walked {
-  static readonly address = 'mono.html?walked&campaign=data/campaigns/dun-rierdan.campaign.json';
+  static readonly address = WalkedWays.city;
   static readonly floor = 'arenas/index.html?life';
   static asked(query: URLSearchParams): boolean { return query.has('walked'); }
   private static word(data: unknown): string | undefined { return (data as { kyrie?: string } | null)?.kyrie; }
