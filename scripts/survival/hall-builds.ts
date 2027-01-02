@@ -23,7 +23,7 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 
 // Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
-//     --build=<first|second|sphere|ring|found|ways|choice|rope|oil>   and others that are only to be tried
+//     --build=<first|second|sphere|ring|found|ways|choice|rope|oil|grown>   and others that are only to be tried
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
@@ -56,6 +56,10 @@ export class HallBuilds {
       places: { fireball: 'aura' }, charms: { grafts: { magic_missile: ['fork'] } } },
     rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['ray_of_frost'],
       places: { rope: 'primary', ray_of_frost: 'area' }, charms: {}, holds: true },
+    grown: { level: 14, tick: 240 * HallClock.ticks, got: 1e6, found: [], spells: ['fireball', 'ray_of_frost', 'burning_hands'],
+      places: { ray_of_frost: 'aura', burning_hands: 'reaction' }, charms: { slots: { signature: 'echo' }, grafts: {
+        magic_missile: ['fork', 'chain'], fireball: ['widen', 'chain'], ray_of_frost: ['fork', 'widen'],
+        burning_hands: ['widen', 'linger'] } } },
     oil: { level: 8, tick: 120 * HallClock.ticks, found: ['oil_flask'], spells: ['fireball', 'burning_hands'],
       places: { oil_flask: 'area', fireball: 'aura', burning_hands: 'reaction' }, charms: {}, holds: true },
   };

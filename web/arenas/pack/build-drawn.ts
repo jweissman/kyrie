@@ -2,11 +2,12 @@ import type { SlotName } from '../../../src/rules/charms';
 
 // One line of the page, as it is to be seen now. quiet: nothing is there, or nothing of it can be done; words: what is
 // said under it, the first the more of account.
-export interface Line { name: string; dots: number; when?: string; slot?: SlotName; on: boolean; quiet: boolean;
-  words: readonly string[] }
+export interface Line { name: string; dots: number; room?: number; when?: string; slot?: SlotName; on: boolean;
+  quiet: boolean; words: readonly string[] }
 
 // The lines of the page of one's things (DR-759): a place has its own shape, and is told by that and by its words and
-// never by a colour; a thing is its name, and a dot for each charm that is on it.
+// never by a colour; a thing is its name, a dot for each charm that is on it, and a ring for each more
+// that there is room for.
 export class BuildDrawn {
   private static readonly space = 'http://www.w3.org/2000/svg';
   // On a square of a hundred, its middle at nothing.
@@ -27,10 +28,11 @@ export class BuildDrawn {
     mark.append(path);
     return mark;
   }
-  private static dots(many: number): HTMLElement {
+  private static dots(many: number, room = 0): HTMLElement {
     const all = this.made('span', 'dots');
-    all.setAttribute('aria-label', many ? `${many} charm${many > 1 ? 's' : ''}` : '');
-    all.append(...Array.from({ length: many }, () => this.made('i', '')));
+    all.setAttribute('aria-label', [many ? `${many} charm${many > 1 ? 's' : ''}` : '',
+      room ? `room for ${room} more` : ''].filter(Boolean).join(', '));
+    all.append(...Array.from({ length: many + room }, (_, n) => this.made('i', n < many ? '' : 'room')));
     return all;
   }
   // One of what a level offers: its picture, its number, its name, and what it does where it would go.
@@ -47,7 +49,7 @@ export class BuildDrawn {
   }
   // What is there stays there, and only its words are made again: a press that began on a part which is gone before it
   // ends is no press to the browser.
-  static line(of: HTMLElement, { name, dots, when, slot, on, quiet, words }: Line): void {
+  static line(of: HTMLElement, { name, dots, room = 0, when, slot, on, quiet, words }: Line): void {
     of.toggleAttribute('data-on', on);
     of.toggleAttribute('data-quiet', quiet);
     if (!of.firstChild) {
@@ -56,7 +58,7 @@ export class BuildDrawn {
     }
     const [title, all] = [of.querySelector('b')!, of.querySelector('.dots')!], said = [...of.querySelectorAll('.says')];
     if (title.textContent !== name) { title.textContent = name; }
-    if (all.childElementCount !== dots) { all.replaceWith(this.dots(dots)); }
+    if (all.childElementCount !== dots + room || all.querySelectorAll('.room').length !== room) { all.replaceWith(this.dots(dots, room)); }
     if (said.map(s => s.textContent).join('\n') === words.join('\n')) { return; }
     for (const one of said) { one.remove(); }
     of.append(...words.map(w => this.made('span', 'says', w)));

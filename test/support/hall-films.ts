@@ -54,6 +54,16 @@ export class Films {
         [`${[...had, charm].join(', ')} on ${spell}, ${slot}`, { spells: [], charm, slots: [{ slot, spell, charm }] },
           { grafts: { [spell]: had } }])))]);
   }
+  // And each as the third, after every two others that it can come after (DR-777).
+  static get thirds(): Asked[] {
+    const all = Object.keys(HallLessons.charms) as CharmName[], none = { had: [] };
+    return (Object.keys(HallLessons.all) as SpellId[]).flatMap(spell => HallPlaces.all(spell).flatMap(slot =>
+      all.flatMap((a, n) => all.slice(n + 1).map(b => [a, b]))
+        .filter(([a, b]) => HallPlaces.takes(spell, slot, a!, none)
+        && HallPlaces.takes(spell, slot, b!, { had: [a!] })).flatMap(had => all.filter(c =>
+        HallPlaces.takes(spell, slot, c, { had })).map((charm): Asked => [`${[...had, charm].join(', ')} on ${spell}, ${slot}`,
+        { spells: [], charm, slots: [{ slot, spell, charm }] }, { grafts: { [spell]: had } }]))));
+  }
   static get signature(): Asked[] {
     return Object.keys(HallLessons.signature).flatMap(c => [undefined, 'fireball', 'cone_of_cold', 'lightning_bolt'].map(
       (signs): Asked => [`${c}, ${signs}`, { spells: [], charm: c as CharmName,

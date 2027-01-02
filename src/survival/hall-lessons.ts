@@ -74,7 +74,7 @@ export class HallLessons {
           burning_hands: 'Flames go out behind you too.',
           flaming_sphere: 'The ball parts in two where it strikes.', force_shield: 'A second shield stands behind you.',
           fireball: 'Two lesser balls, at two crowds.',
-          ray_of_frost: 'Two thinner rays at once.', scorching_ray: 'Twice as many rays, each of half the heat.',
+          ray_of_frost: 'Two thinner rays at once.', scorching_ray: 'Twice as many rays, each half as hot.',
           acid_arrow: 'The acid spatters on to two more.', grease: 'Two lesser pools, side by side.',
           gust_of_wind: 'It blows out behind you too.', shatter: 'Two notes, at two places.',
           lightning_bolt: 'A second stroke, to the side.', ice_storm: 'Two lesser storms.',
@@ -103,7 +103,7 @@ export class HallLessons {
   // The masteries that the hall has a way for, each of which takes away a limit.
   static readonly masteries: Readonly<Partial<Record<MasteryName, { name: string; says: string }>>> = {
     second: { name: 'Two in One Slot', says: 'Your area slot holds a second spell.' },
-    third: { name: 'A Third Charm', says: 'Each spell has room for three charms.' },
+    third: { name: 'One Charm More', says: 'Each spell has room for one charm more.' },
     twice: { name: 'Held Twice', says: 'Your signature can be held twice.' },
   };
 }

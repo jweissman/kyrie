@@ -2881,6 +2881,13 @@ Feature: Fights that cost
     Status: closed (2 Jan): it lay seven squares behind whoever spun it, be there a wall between or not. From the kept crowd of the sixteenth
       level 23 webs of 23 met somebody, where with the crowd no longer jammed in walls 7 of 24 had
 
+  @OR-14447 @P1
+  Scenario: From the fifteenth level every spell has room for a third charm, which is seen on the page and in its film
+    Spec: test/hall-growth.test.ts
+    Test: with two charms on each spell, a level offers spells alone at the fourteenth, and two charms from the fifteenth
+    Sources: OR-14447 (the lead, 2 January; DR-777): "It helps from level 9 to 14, and from about level 15 most charms have no room left"
+    Status: closed (2 Jan): over 24 careful runs 36 of 54 things offered at the fifteenth level are charms, where it was 19 of 54; 27 of 51 at the sixteenth, where it was 24 of 45; and after that it is as it was, as no charm left would do anything there
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

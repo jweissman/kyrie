@@ -1,4 +1,4 @@
-import { slotNames, type CharmName, type SlotName } from '../rules/charms';
+import { Charms, slotNames, type CharmName, type SlotName } from '../rules/charms';
 import type { ItemInstance } from '../creature';
 import { HallChoices, type Choice } from '../survival/hall-choices';
 import { HallLessons } from '../survival/hall-lessons';
@@ -18,13 +18,14 @@ export interface BuildLine { says: string; charms: readonly string[]; then?: str
 // One of the places (DR-759): by its cell, which is its own, and the slot that it is; when it goes off; what stands
 // there, and what would if nothing does.
 export interface BuildPlace { cell: string; slot: SlotName; when: string; thing?: string; wants: string }
-// One of their things, wherever it is: how many charms are on it; what it does in each place that it can go to; or, of
+// One of their things, wherever it is: how many charms are on it, and for how many more there is room where it
+// stands (room); what it does in each place that it can go to; or, of
 // one that is worn, what wearing it changes, or why it cannot be worn. put: what a press of it does, where it is worn;
 // stays: it is moved by nobody. acts: a spell or a tool, which can be seen at work.
 // first: the place that it goes to, where no other is chosen.
-export interface BuildThing { id: string; name: string; dots: number; at: Readonly<Record<string, BuildLine>>;
-  says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true; acts?: true;
-  first?: string }
+export interface BuildThing { id: string; name: string; dots: number; room?: number;
+  at: Readonly<Record<string, BuildLine>>; says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true;
+  acts?: true; first?: string }
 // The whole of it: the places, always in one order; what they have besides, in the order that it is drawn; and, at a
 // level, what is offered.
 export interface BuildTold { places: readonly BuildPlace[]; kept: readonly string[];
@@ -158,11 +159,22 @@ export class BuildTelling {
     const { pack } = this, id = HallPack.first;
     return { id: BuildTelling.own, name: pack.name(id), dots: this.charms(id).length + this.ways, says: [], stays: true,
       acts: true,
+      room: this.room(id, pack.at(id) < 0 ? 'signature' : HallPack.slot(pack.at(id))),
       at: { [`place-${HallPack.signature}`]: { says: HallPlaces.of(id, 'signature')!.says,
         charms: this.on(id, 'signature') } } };
   }
   // A way that the signature goes off by is a charm of its place, and is seen on whatever stands there.
   private get ways(): number { return this.pack.creature.state.charms?.slots?.signature ? 1 : 0; }
+  // For how many more charms there is room on a spell in a place: of those alone that do something there.
+  private room(id: string, slot: SlotName): number {
+    const { base: { level }, state: { charms } } = this.pack.creature, sign = charms?.slots?.signature;
+    if (!HallLessons.has(id)) { return 0; }
+    const had = [...this.charms(id)], own = had.length, most = Charms.room(charms, level);
+    for (const c of Object.keys(HallLessons.charms) as CharmName[]) {
+      if (had.length < most && HallPlaces.takes(id, slot, c, { had, sign })) { had.push(c); }
+    }
+    return had.length - own;
+  }
   private charms(id: string): readonly CharmName[] {
     return (this.pack.creature.state.charms?.grafts?.[this.pack.kind(id)] ?? []) as readonly CharmName[];
   }
@@ -185,7 +197,7 @@ export class BuildTelling {
       // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.
       const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot)
         && (id !== HallPack.first || c.n !== HallPack.signature || pack.stood(c.n)));
-      return { id, name, dots, says: [], acts: true,
+      return { id, name, dots, ...at >= 0 && { room: this.room(id, HallPack.slot(at)) }, says: [], acts: true,
         at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
     }
     return { id, name: item?.equipped ? `${name}, worn` : name, dots, at: {}, ...this.wears(id) };

@@ -3340,6 +3340,8 @@
     "test/hall-ropes.test.ts": 100,
     "test/water-and-hedges.test.ts": 900,
     "test/hall-duel.test.ts": 4100,
-    "test/hall-captain.test.ts": 800
+    "test/hall-captain.test.ts": 800,
+    "test/hall-growth-films.test.ts": 5300,
+    "test/hall-growth.test.ts": 5600
   }
 }
