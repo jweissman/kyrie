@@ -55,7 +55,7 @@ describe('a rope by the place that it stands in (DR-759)', () => {
   test('a fire on whoever it holds burns it through, and it is gone', () => {
     const biter = rat([0.8, 0], 2), fight = begun('reaction', [biter]);
     while (!of(played(fight, 0.05), 'binds').length) { /* until it has them */ }
-    fight.burning.lights(biter, 'test');
+    for (let n = 0; !fight.burning.has(biter); n++) { fight.burning.lights(biter, `test-${n}`); }
     const all = played(fight, 5);
     expect(of(all, 'spent')).toEqual([expect.objectContaining({ of: 'rope' })]);
     expect(of(all, 'binds')).toEqual([]);

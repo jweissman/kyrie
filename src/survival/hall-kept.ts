@@ -21,9 +21,11 @@ export class HallKept {
   private static round(n: number): number { return Math.round(n * 100) / 100; }
   private static place([x, y]: Place): [number, number] { return [this.round(x), this.round(y)]; }
   static of({ fight, fight: { tick, player, foes }, level, got, pack, arms, sparks, things, stands }: HallRun): Kept {
+    const { charms } = pack.creature.state;
     return { tick, at: this.place(player.at), level, got,
-      spells: [...pack.sockets.flatMap(s => s.spell && s.spell !== 'magic_missile' ? s.spell : []), ...arms],
-      places: Object.fromEntries(stands.map(s => [s.of, s.slot])), charms: pack.creature.state.charms,
+      spells: [...pack.sockets.flatMap(s => s.spell && s.spell !== 'magic_missile' ? s.spell : []),
+        ...charms?.signs ? [charms.signs] : [], ...arms],
+      places: Object.fromEntries(stands.map(s => [s.of, s.slot])), charms,
       found: pack.things.filter(i => i.id.startsWith('found-')).map(i => i.definition),
       foes: foes.filter(f => f.fighter.hp > 0 && !fight.over).map(({ kind = 'rat', great = false, at, fighter }) =>
         [kind, great, this.number(fighter.id), ...this.place(at), fighter.hp]),

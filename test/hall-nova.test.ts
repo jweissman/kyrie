@@ -5,26 +5,25 @@ import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallLessons } from '../src/survival/hall-lessons';
 import { HallSignature } from '../src/survival/hall-signature';
-import { HallSkins } from '../src/survival/hall-skins';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt } from '../src/survival/hall-types';
 import { HallWave } from '../src/survival/hall-wave';
 
-// The nova is one sphere, whatever is stacked on it (DR-750, OR-14414).
+// What stands in the signature's place goes off as it does there (DR-773, OR-14441): a missile as many small ones at
+// once, and a ball, cold or lightning as one great sphere (OR-14414).
 const open: Ground = { stood: at => at, clear: () => true };
 const straw = (at: Place, n: number): Body => {
   const foe = HallCast.comes('goblin', n, at), { fighter } = foe;
   return { ...foe, pace: 1e-3, fighter: { ...fighter, hp: 500, maxHp: 500 } };
 };
-interface Dress { spells?: readonly string[]; charm?: CharmName; level?: number; ground?: Ground; seconds?: number }
+interface Dress { spell?: string; charm?: CharmName; grafts?: CharmName[]; level?: number; ground?: Ground; seconds?: number }
 // Let go in the first tick by one who stands in the middle, and does nothing else.
-const gone = (places: readonly Place[], { spells = [], charm, level = 1, ground = open, seconds = 2 }: Dress = {}): {
+const gone = (places: readonly Place[], { spell = 'fireball', charm, grafts = [], level = 1, ground = open, seconds = 2 }: Dress = {}): {
   said: Receipt[]; foes: readonly Body[]; ids: readonly string[] } => {
   const foes = places.map(straw), ids = foes.map(f => f.fighter.id), { signature } = HallCast.spells();
   const fight = new HallFight('nova', ground, { ...HallCast.you([0, 0]), wards: 1e6 }, { foes, slots: [],
     signature: { ...signature, ...HallSignature.grown(level, HallCast.missiles(level)) } });
-  fight.slots.holds(spells, charm && { slots: { signature: charm } });
-  for (const one of fight.slots.standing.values()) { one.on = () => undefined; }
+  fight.slots.holds([], { ...charm && { slots: { signature: charm } }, grafts: { [spell]: grafts }, signs: spell });
   return { ids, foes, said: Array.from({ length: seconds * HallClock.ticks }, (_, i) =>
     fight.on([0, 0], i ? {} : { signs: [1, 0] })).flat() };
 };
@@ -51,21 +50,32 @@ test('it goes through pillar and wall to all who are in it, and a level makes it
 });
 test('fire in its skin lights them, cold slows and then freezes them, and lightning leaps on from its edge', () => {
   const many = Array.from({ length: 24 }, (_, n): Place => [3 * Math.cos(n / 4), 3 * Math.sin(n / 4)]);
-  const plain = gone(many).said, lit = gone(many, { spells: ['fireball'] }).said;
-  expect([of(plain, 'catches').length, of(plain, 'chills').length]).toEqual([0, 0]);
+  const lit = gone(many).said;
+  expect(of(lit, 'chills')).toEqual([]);
   expect(of(lit, 'catches').length).toBeGreaterThan(4);
-  const cold = of(gone([[2, 0]], { spells: ['cone_of_cold'] }).said, 'chills').map(r => r.deep);
+  const cold = of(gone([[2, 0]], { spell: 'cone_of_cold' }).said, 'chills').map(r => r.deep);
   expect(cold.slice(0, 2)).toEqual([1, 3]);
-  const beyond: Place[] = [[6, 0], [9, 0]], leapt = of(gone(beyond, { spells: ['lightning_bolt'] }).said, 'passes');
+  const beyond: Place[] = [[6, 0], [9, 0]], leapt = of(gone(beyond, { spell: 'lightning_bolt' }).said, 'passes');
   expect([of(gone(beyond).said, 'passes').length, leapt.length]).toEqual([1, 2]);
 });
-test('two things stacked on it are both in the one sphere, and both do their work on whom it passes', () => {
-  const { said } = gone([[2, 0], [0, 2], [-2, 0], [0, -2], [2, 1], [-2, 1]], { spells: ['fireball', 'ice_storm'],
-    charm: 'echo' });
-  const all = of(said, 'novas');
-  expect(all.map(n => n.skins)).toEqual([{ all: ['fire', 'cold'], goes: 'follows' }, { all: ['fire', 'cold'],
-    goes: 'follows' }]);
-  expect([of(said, 'catches').length > 0, of(said, 'chills').length > 0]).toEqual([true, true]);
+test('with the missile there, a few small ones go at once, one to each who is near, and a level makes them more', () => {
+  const places = Array.from({ length: 12 }, (_, n): Place => [4 * Math.cos(n / 2), 4 * Math.sin(n / 2)]);
+  const all = (level: number, dress: Dress = {}): Extract<Receipt, { kind: 'looses' }>[] =>
+    of(gone(places, { spell: 'magic_missile', level, ...dress }).said, 'looses');
+  const [young, old] = [all(1), all(9)];
+  expect([new Set(young.map(b => b.to)).size, new Set(young.map(b => b.tick)).size]).toEqual([young.length, 1]);
+  expect(young.length).toBeLessThan(7);
+  expect(old.length).toBe(young.length + 8);
+  expect(of(gone(places, { spell: 'magic_missile' }).said, 'novas')).toEqual([]);
+  // And as many again by the charm of the place, or a few at a time for a while.
+  expect(all(1, { charm: 'echo' }).length).toBeGreaterThan(young.length);
+  expect(new Set(all(1, { charm: 'linger', seconds: 4 }).map(b => b.tick)).size).toBe(5);
+});
+test('what is on a ball does its work there too: a second follows, it stands, or it goes further', () => {
+  expect(of(gone(ring, { grafts: ['fork'] }).said, 'novas')).toHaveLength(2);
+  expect(of(gone(ring, { grafts: ['linger'] }).said, 'novas')[0]!.skins).toEqual({ all: ['fire'], goes: 'stands' });
+  const [plain, wide] = [[], ['widen'] as CharmName[]].map(grafts => of(gone(ring, { grafts }).said, 'novas')[0]!.far);
+  expect(wide).toBeCloseTo(plain! * 1.5);
 });
 test('by the charm in its slot a second follows, they are drawn in before it, or it stands and lets nobody in', () => {
   const follows = of(gone([[3, 0]], { charm: 'echo' }).said, 'novas').map(r => r.after);
@@ -77,10 +87,7 @@ test('by the charm in its slot a second follows, they are drawn in before it, or
   const stood = gone([[2, 0]], { charm: 'linger', seconds: 1 }), { foes: [one] } = stood;
   expect(HallSpace.far(one!.at, [0, 0])).toBeGreaterThan(HallWave.is.wall - 0.5);
 });
-test('its card says it in a sentence, and then what is stacked on it', () => {
-  expect(HallSkins.says(HallSkins.of([]))).toBe('');
-  expect(HallSkins.says(HallSkins.of(['web', 'fireball', 'ray_of_frost', 'lightning_bolt'], 'echo')))
-    .toBe(' It lights whom it passes, and slows them and then freezes them; a second follows it.');
+test('a level offers how it goes off, in words that hold whatever stands there', () => {
   const offers = HallLessons.told({ spells: [], charm: 'echo', slots: [{ slot: 'signature', charm: 'return' }] });
   expect(offers.map(o => [o.slot, o.name])).toEqual([['Signature', 'The Drawing In']]);
 });

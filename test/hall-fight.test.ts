@@ -99,6 +99,7 @@ describe('a fight in a hall with no page', () => {
       return { ...one, pace: 1e-3, fighter: { ...one.fighter, id: `straw-${i}` } };
     });
     const fight = new HallFight('one', new Hall(), you, { foes, slots: [], signature });
+    fight.slots.holds([], { signs: 'fireball' });
     return Array.from({ length: 30 }, (_, i) => fight.on([0, 0], i ? {} : { signs: [3, 0] })).flat();
   };
   test('the sphere of the signature comes to each in their turn, the nearest first, and throws them back', () => {

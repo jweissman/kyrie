@@ -23,7 +23,7 @@ type Change = (this: void, cast: Cast) => Cast;
 // What a creature has of them: one alone in a slot, and those grafted on each of its spells, which stay there; and the
 // limits that it has outgrown (Masteries).
 export interface Charmed { slots?: Partial<Record<SlotName, CharmName>>; grafts?: Record<string, CharmName[]>;
-  masteries?: MasteryName[] }
+  masteries?: MasteryName[]; signs?: string }
 
 // What a charm does to a casting (DR-726, DR-727): one change of its parts for every family of spell, and here and
 // there one of its own for a family, which goes before it. So a new charm is good for every spell there is, and a new

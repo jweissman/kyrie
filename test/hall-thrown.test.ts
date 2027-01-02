@@ -12,7 +12,9 @@ const straw = (at: Place, hp = 9000, kind?: Body['kind']): Body => {
 };
 const begun = (foes: readonly Body[], ground = open): HallFight => {
   const { signature } = HallCast.spells();
-  return new HallFight('one', ground, HallCast.you([0, 0]), { foes, slots: [], signature });
+  const fight = new HallFight('one', ground, HallCast.you([0, 0]), { foes, slots: [], signature });
+  fight.slots.holds([], { signs: 'fireball' });
+  return fight;
 };
 const of = <K extends Happening['kind']>(all: readonly Receipt[], kind: K): (Extract<Happening, { kind: K }>
   & { tick: number })[] => all.filter(r => r.kind === kind) as (Extract<Happening, { kind: K }> & { tick: number })[];

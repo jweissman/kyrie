@@ -155,6 +155,8 @@ export class HallSelf {
     const one = this.pack.things.find(i => i.definition === of);
     if (one) { this.stands(one.id, to); }
   }
+  // A spell in the signature's place, as a run is taken up with it: in that and in no other.
+  signs(spell: string): void { this.pack.leaves(spell); this.pack.puts(spell, HallPack.signature); }
   // One that is used up is gone out of its place, and from among their things.
   loses(of: string): void {
     const gone = this.pack.things.find(i => i.definition === of);

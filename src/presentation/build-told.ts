@@ -3,7 +3,6 @@ import type { ItemInstance } from '../creature';
 import { HallLessons } from '../survival/hall-lessons';
 import { HallPack } from '../survival/hall-pack';
 import { HallPlaces } from '../survival/hall-places';
-import { HallSkins } from '../survival/hall-skins';
 import { PackTelling } from './pack-told';
 import { Words } from './words';
 
@@ -28,7 +27,7 @@ export type BuildAsked = { puts: string; at: string } | { leaves: string } | { t
 // do is told with it, in the words of the table that the rules go by (HallPlaces).
 export class BuildTelling {
   private readonly worn: PackTelling;
-  private static readonly nova = 'nova';
+  private static readonly own = 'first';
   private static readonly when: Readonly<Record<SlotName, string>> = { primary: 'As you go', area: 'Every few seconds',
     aura: 'Always about you', reaction: 'When you are struck', signature: 'When you let it go' };
   private static readonly wants: Readonly<Record<SlotName, string>> = { primary: 'A spell to be cast again and again.',
@@ -58,7 +57,8 @@ export class BuildTelling {
   // The places in the order that they are told in, a second in one slot being after the first.
   private get cells(): { n: number; slot: SlotName }[] {
     const all = this.pack.sockets.map((_, n) => ({ n, slot: HallPack.slot(n) }));
-    return [...all.slice(0, 2), ...all.slice(HallPack.second), ...all.slice(2, HallPack.second)];
+    return [...all.slice(0, 2), ...all.slice(HallPack.second), ...all.slice(2, HallPack.second),
+      { n: HallPack.signature, slot: 'signature' }];
   }
   get told(): BuildTold {
     const { pack, pack: { armed } } = this, places = armed ? [] : this.cells.map(c => this.place(c));
@@ -68,10 +68,8 @@ export class BuildTelling {
     const mine = all.map((i, n) => ({ i, by: order[n]! })).filter(({ by }) => by < 9).sort((a, b) => a.by - b.by);
     const things = [...pack.known.filter(() => !armed), ...pack.things.map(i => i.id)].map(id => this.thing(id));
     const lone = armed ? [] : this.cells.flatMap(({ n, slot }) => this.alone(n, slot) ?? []);
-    return { places: [...places, ...armed ? [] : [{ cell: BuildTelling.nova, slot: 'signature' as const,
-      when: BuildTelling.when.signature, thing: BuildTelling.nova, wants: '' }]],
-    kept: [...spells, ...mine.map(({ i }) => i.id)],
-    things: Object.fromEntries([...things, ...lone, ...armed ? [] : [this.sphere]].map(t => [t.id, t])) };
+    return { places, kept: [...spells, ...mine.map(({ i }) => i.id)],
+    things: Object.fromEntries([...things, ...lone, ...armed ? [] : [this.first]].map(t => [t.id, t])) };
   }
   // Tools, then charms, then what could be put on, and what is worn last; and 9, for what is only carried.
   private rank(i: ItemInstance): number {
@@ -83,8 +81,8 @@ export class BuildTelling {
     return !!item && !!this.pack.catalog.get(item.definition).socket;
   }
   private place({ n, slot }: { n: number; slot: SlotName }): BuildPlace {
-    const { spell, thing } = this.pack.sockets[n]!, alone = this.pack.creature.state.charms?.slots?.[slot];
-    const of = spell ?? thing ?? (alone && n < HallPack.second ? `alone:${slot}` : undefined);
+    const alone = this.pack.creature.state.charms?.slots?.[slot];
+    const of = this.pack.stood(n) ?? (n === HallPack.signature ? BuildTelling.own : alone && n < HallPack.second ? `alone:${slot}` : undefined);
     return { cell: `place-${n}`, slot, when: BuildTelling.when[slot], ...of && { thing: of },
       wants: BuildTelling.wants[slot] };
   }
@@ -96,21 +94,22 @@ export class BuildTelling {
     return { id: `alone:${slot}`, name: of.named[slot] ?? of.name, dots: 0, says: [], stays: true,
       at: { [`place-${n}`]: { says, charms: [] } } };
   }
-  private get sphere(): BuildThing {
-    const { pack: { creature: { state: { charms } }, sockets } } = this, charm = charms?.slots?.signature;
-    const skins = HallSkins.of(sockets.flatMap(s => s.spell ?? [])), sign = charm && HallLessons.signature[charm];
-    const fork = charm && HallLessons.charms[charm]?.alone.signature;
-    return { id: BuildTelling.nova, name: 'Nova', dots: charm ? 1 : 0, says: [], stays: true, at: { [BuildTelling.nova]: {
-      says: `A sphere goes out of you, and throws them back.${HallSkins.says(skins)}`,
-      charms: sign ? [sign.says] : fork ? [fork] : [] } } };
+  // The first spell of all where nothing else is in the signature's place: it stands there as well as where it is, and
+  // is not taken from there.
+  private get first(): BuildThing {
+    const { pack } = this, id = HallPack.first;
+    return { id: BuildTelling.own, name: pack.name(id), dots: this.charms(id).length, says: [], stays: true,
+      at: { [`place-${HallPack.signature}`]: { says: HallPlaces.of(id, 'signature')!.says,
+        charms: this.on(id, 'signature') } } };
   }
   private charms(id: string): readonly CharmName[] {
     return (this.pack.creature.state.charms?.grafts?.[this.pack.kind(id)] ?? []) as readonly CharmName[];
   }
   // What is on a thing, in a place: each charm by its name, and what it does there.
   private on(id: string, slot: SlotName): string[] {
-    const { pack } = this, set = pack.sockets[pack.at(id)]?.charm;
-    return [...this.charms(id).flatMap(c => {
+    const { pack } = this, set = pack.sockets[pack.at(id)]?.charm, own = pack.creature.state.charms?.slots?.signature;
+    const sign = slot === 'signature' && own && (HallLessons.signature[own]?.says ?? HallLessons.charms[own]?.alone[slot]);
+    return [...sign ? [sign] : [], ...this.charms(id).flatMap(c => {
       const says = HallPlaces.charm(pack.kind(id), slot, c);
       return says ? [`${HallLessons.charms[c]?.name ?? Words.upper(c)}: ${says[0]!.toLowerCase()}${says.slice(1)}`] : [];
     }), ...set ? [`${pack.name(set)}: ${PackTelling.socketed(pack.catalog.get(pack.kind(set)).socket!)}`] : []];
@@ -118,25 +117,29 @@ export class BuildTelling {
   private thing(id: string): BuildThing {
     const { pack } = this, item = pack.thing(id), kind = HallPlaces.kind(pack.kind(id));
     const name = Words.upper(pack.name(id)), at = pack.at(id);
-    const dots = this.charms(id).length + (at >= 0 && pack.sockets[at]!.charm ? 1 : 0);
+    const dots = this.charms(id).length + (pack.sockets[at]?.charm ? 1 : 0);
     if (this.socket(id)) { return { id, name, dots, says: [this.worn.says(item!.definition)], at: this.sets(id) }; }
     if (kind !== 'worn') {
-      const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot));
+      // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.
+      const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot)
+        && (id !== HallPack.first || c.n !== HallPack.signature || pack.stood(c.n)));
       return { id, name, dots, says: [], at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
     }
     return { id, name: item?.equipped ? `${name}, worn` : name, dots, at: {}, ...this.wears(id) };
   }
   private line(id: string, { n, slot }: { n: number; slot: SlotName }): BuildLine {
-    const { pack } = this, was = pack.sockets[n]!, other = was.spell ?? was.thing, same = pack.at(id) === n;
-    const comes = !same && pack.swaps(id, n) ? other : undefined, then = same || comes ? undefined : this.then(n);
+    const { pack } = this, from = pack.at(id), same = from === n, swaps = !same && pack.swaps(id, n);
+    const comes = swaps ? pack.stood(n) : !same && from === HallPack.signature ? BuildTelling.own : undefined;
+    const then = same || swaps ? undefined : this.then(n);
     return { says: HallPlaces.of(pack.kind(id), slot)!.says, charms: this.on(id, slot), ...then && { then },
       ...comes && { comes } };
   }
   // What becomes of whatever stands where a thing would come to.
   private then(n: number): string | undefined {
-    const { pack } = this, was = pack.sockets[n]!, other = was.spell ?? was.thing, slot = HallPack.slot(n);
+    const { pack } = this, other = pack.stood(n), slot = HallPack.slot(n);
     const alone = pack.creature.state.charms?.slots?.[slot];
     if (other) { return `${Words.upper(pack.name(other))} goes back among your things.`; }
+    if (n === HallPack.signature) { return `${pack.name(HallPack.first)} is not let go by hand.`; }
     const of = alone && HallLessons.charms[alone];
     return of && n < HallPack.second ? `${of.named[slot] ?? of.name} is given up for it.` : undefined;
   }

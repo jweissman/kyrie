@@ -83,11 +83,11 @@ export class HallLessons {
           lightning_bolt: 'A second stroke, to the side.', ice_storm: 'Two lesser storms.',
           cone_of_cold: 'It goes out behind you too.' } },
     };
-  // How the sphere of the signature goes, by the charm in its slot (HallSkins).
+  // How the signature goes off, by the charm in its place, whatever spell stands there (HallSkins).
   static readonly signature: Readonly<Partial<Record<CharmName, { name: string; says: string }>>> = {
-    echo: { name: 'A Second Sphere', says: 'Another goes out after the first.' },
-    return: { name: 'The Drawing In', says: 'It draws them to you, and then goes out.' },
-    linger: { name: 'The Standing Sphere', says: 'It stays a while, and lets nobody in.' },
+    echo: { name: 'And Again', says: 'It goes off once more, after the first.' },
+    return: { name: 'The Drawing In', says: 'It draws them to you, and then goes off.' },
+    linger: { name: 'The Lingering', says: 'It goes on about you for a while.' },
   };
   // The masteries that the hall has a way for, each of which takes away a limit.
   static readonly masteries: Readonly<Partial<Record<MasteryName, { name: string; says: string }>>> = {

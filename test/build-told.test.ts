@@ -18,16 +18,16 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     const { places } = mage().told;
     expect(places.map(p => p.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
     expect(new Set(places.map(p => p.when)).size).toBe(5);
-    expect(stands(mage().told)).toEqual(['magic_missile', 'burning_hands', 'fireball', undefined, 'nova']);
+    expect(stands(mage().told)).toEqual(['magic_missile', 'burning_hands', 'fireball', undefined, 'first']);
   });
   test('says of a thing what it does in each place, and what is on it goes with it', () => {
     const build = mage(), { at, dots } = build.told.things.fireball!;
-    expect([dots, Object.keys(at)]).toEqual([1, ['place-1', 'place-2', 'place-3']]);
+    expect([dots, Object.keys(at)]).toEqual([1, ['place-1', 'place-2', 'place-3', 'place-9']]);
     expect(at['place-2']).toEqual({ says: 'Sets fire to whoever strikes you.',
       charms: ['Fork: somebody else near you is, too.'] });
     expect(at['place-3']!.says).not.toBe(at['place-1']!.says);
     expect(build.does({ puts: 'fireball', at: 'place-3' })).toBeUndefined();
-    expect(stands(build.told)).toEqual(['magic_missile', 'burning_hands', undefined, 'fireball', 'nova']);
+    expect(stands(build.told)).toEqual(['magic_missile', 'burning_hands', undefined, 'fireball', 'first']);
     expect(build.told.things.fireball!.dots).toBe(1);
   });
   test('what stood there comes to where the other was, or goes back among the things, and the page says which', () => {
@@ -39,6 +39,16 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     expect(build.does({ puts: 'magic_missile', at: 'place-2' })).toBe('Magic Missile does not go there');
     build.does({ leaves: 'fireball' });
     expect(build.told.kept).toContain('fireball');
+  });
+  test('the missile is let go by the hand until another spell is, which goes from where it was', () => {
+    const build = mage(), { first, fireball } = build.told.things;
+    expect([first!.name, first!.at['place-9']!.says]).toEqual(['Magic Missile', 'All at once, one to each near you.']);
+    expect(fireball!.at['place-9']!.then).toBe('Magic Missile is not let go by hand.');
+    build.does({ puts: 'fireball', at: 'place-9' });
+    expect(stands(build.told)).toEqual(['magic_missile', 'burning_hands', undefined, undefined, 'fireball']);
+    expect(build.told.things.magic_missile!.at['place-9']!.then).toBe('Fireball goes back among your things.');
+    build.does({ puts: 'fireball', at: 'place-1' });
+    expect(stands(build.told)).toEqual(['magic_missile', 'fireball', undefined, undefined, 'first']);
   });
   test('a thing that is worn has no place, and says what it changes', () => {
     const build = BuildTelling.mage(), { kept, things } = build.told, ring = kept.find(k => things[k]!.name === 'Ring of Protection')!;

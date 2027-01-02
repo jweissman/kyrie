@@ -1,16 +1,19 @@
 import type { Signature, Slot } from './hall-types';
 
 // What whoever plays lets go by their own hand (OR-14293): it fills as foes fall and as gold comes in, and never by
-// waiting; one is held when it is full, and not two, but by whoever has mastered it. Then one sphere goes out through
-// them all, and harms and throws each as it passes (HallNova).
+// waiting; one is held when it is full, and not two, but by whoever has mastered it. Then the spell that
+// stands in its place goes off as it does there: many small missiles at once (HallVolley), or one sphere (HallNova).
 export class HallSignature {
   // How many squares it throws whoever it meets, and how far out it goes at the first level, and for each after that.
   private static readonly back = 3;
   private static readonly goes = { first: 8.5, more: 0.1, most: 10.5 } as const;
-  // What a level makes of it: the further, and the heavier, by what the spell's own blows come to there.
-  static grown(level: number, blows: number): { far: number; times: number } {
+  // How many missiles go at once at the first level, and one more for each after that, to so many.
+  private static readonly missiles = { first: 5, most: 24 } as const;
+  // What a level makes of it: the further; the heavier, by what the spell's own blows come to there; and the more.
+  static grown(level: number, blows: number): { far: number; times: number; many: number } {
     const { first, more, most } = this.goes;
-    return { far: Math.min(most, first + more * (level - 1)), times: blows + 1 };
+    return { far: Math.min(most, first + more * (level - 1)), times: blows + 1,
+      many: Math.min(this.missiles.most, this.missiles.first + level - 1) };
   }
   // What a level needs, in sparks; and how much one who falls is worth to it, by what they are.
   private static readonly first = 45;

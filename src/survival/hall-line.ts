@@ -60,7 +60,7 @@ export class HallLine implements Stands {
   }
   private drawn({ at, round }: Body, to: Place): Place {
     const { draws } = this.goes === 'heaves' ? HallLine.noose : HallLine.lasso;
-    return HallSpace.far(at, to) < 1 ? at
+    return HallSpace.far(at, to) < 0.6 ? at
       : this.around.ground.stood([at[0] + (to[0] - at[0]) * draws, at[1] + (to[1] - at[1]) * draws], round);
   }
   // All who are near enough, the nearest first.

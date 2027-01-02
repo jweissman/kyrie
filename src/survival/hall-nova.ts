@@ -5,12 +5,12 @@ import { HallWave } from './hall-wave';
 
 // What it asks of the shots and of the fight: a name for what strikes; whom one can see from a place and no further
 // off than so many squares, the nearest first, or whoever is there, seen or not; to be told; to have the rules settle
-// what it does to somebody; that it has come to a place; and to have somebody lit, chilled, thrown a way, or drawn
+// what it does to somebody; that it has come to a place; and to have somebody chilled, thrown a way, or drawn
 // along the floor.
 export interface Novas { names(): number; near(at: Place, reach: number): readonly Body[];
   about(at: Place, reach: number): readonly Body[]; say(what: Happening): void;
   strikes(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void;
-  lights(on: Body, when: string): void; chills(on: Body, by: number): void;
+  chills(on: Body, by: number): void;
   throws(on: Body, way: Place, squares: number): void; draws(on: Body, way: Place, squares: number): void }
 // One sphere: from where, how far it will go, whom it has met, and with what part of its force; for how many ticks it
 // has gone, which is less than none while it waits.
@@ -20,9 +20,9 @@ interface Sphere { id: number; at: Place; far: number; of: Signature; skins: Ski
 interface Bites { on: Body; at: number }
 interface Wall { at: Place; wide: number; until: number; met: Map<Body, number> }
 
-// The nova (DR-750, OR-14414): one sphere that grows out of whoever lets it go, through everybody, and harms and throws
+// The sphere of a ball, or of cold or lightning, in the signature's place (DR-773, OR-14414): one sphere that grows out of whoever lets it go, through everybody, and harms and throws
 // each of them as its skin passes them; no pillar or wall hides them. What is stacked on it is done by that same skin:
-// fire lights, cold slows and then freezes, lightning leaps on from its edge to those it did not come to.
+// fire lights (the rules' own), cold slows and then freezes, lightning leaps on from its edge to those it did not come to.
 export class HallNova {
   // How far cold goes into one as it passes, and once more so many seconds after.
   private static readonly cold = { first: 1.6, then: 1.5, after: 0.7 } as const;
@@ -52,7 +52,7 @@ export class HallNova {
     this.fight.say({ kind: 'novas', nova: id, at, far, after: -since / HallClock.ticks, skins });
   }
   // All in its reach are brought near, before it goes.
-  private drawn(at: Place, far: number): void {
+  drawn(at: Place, far: number): void {
     const { to, most } = HallNova.draws;
     for (const foe of this.fight.about(at, far)) {
       const off = HallSpace.far(at, foe.at) - to;
@@ -91,7 +91,6 @@ export class HallNova {
     const { fight } = this, bolt = fight.names();
     fight.say({ kind: 'passes', bolt, on: foe.fighter.id, at: foe.at });
     fight.strikes({ id: bolt, ability, at: foe.at, left: 0, pace: 0, times, back, toward: way }, foe);
-    if (all.includes('fire')) { fight.lights(foe, `nova:${bolt}`); }
     if (all.includes('cold')) {
       const { first, after } = HallNova.cold;
       fight.chills(foe, first);

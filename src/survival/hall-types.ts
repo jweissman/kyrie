@@ -37,12 +37,14 @@ export interface Body { fighter: Fighter; at: Place; round: number; pace: number
 // goes off with what is grafted on it.
 export interface Slot { ability: string; every: number; reach: number; pace: number; many?: number; through?: number;
   back?: number; times?: number; wide?: number; cast?: Cast }
-// A spell let go by the hand and not by itself: a sphere of it, that goes so far out.
+// A spell let go by the hand and not by itself: so many of it at once, or one sphere of it, that goes so far out.
 export interface Signature extends Slot { far: number }
 // What that sphere is clothed in, and how it goes: a second one follows it, it draws them in before it goes, or it
 // stands for a while (HallSkins).
 export type Skin = 'fire' | 'cold' | 'lightning';
 export interface Skins { all: readonly Skin[]; goes?: 'follows' | 'draws' | 'stands' }
+// What stands in the signature's place, and how that goes there (HallPlaces). large: how far out, one being its own.
+export interface Signed { spell: SpellId; sphere: boolean; skins: Skins; large: number }
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
 // bleed; which way from them each pane of force stands that is up; the balls of fire that roll; all who look like them;

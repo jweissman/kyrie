@@ -20,7 +20,7 @@ import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands, Target } from './hall-standing';
 import { HallStroke } from './hall-stroke';
 import { HallThorns } from './hall-thorns';
-import type { Body, Likeness, Place, Rolling, Skins, SpellId } from './hall-types';
+import type { Body, Likeness, Place, Rolling, Signed, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
 
@@ -130,8 +130,13 @@ export class HallSlots {
   signed(at: Place, tick: number): void {
     if (this.has('signature', 'fork')) { this.double.signed(at, tick); }
   }
-  // What its sphere is clothed in, and how it goes.
-  get skins(): Skins { return HallSkins.of(this.standing.keys(), this.held.slots?.signature); }
+  // What stands in its place, which is the first spell of all until there is another.
+  get signs(): Signed {
+    const { slots, grafts, signs } = this.held, spell = signs && HallLessons.has(signs) ? signs : HallLessons.first[0]!;
+    const on = grafts?.[spell] ?? [];
+    return { spell, sphere: HallPlaces.goes(spell, 'signature') === 'sphere', skins: HallSkins.of(spell, slots?.signature, on),
+      large: 1 + on.filter(c => c === 'widen').length / 2 };
+  }
   // Somebody strikes at whoever plays, whether it tells on them or not.
   blown(by: Body, tick: number): void { for (const one of this.standing.values()) { one.blown?.(by, tick); } }
   // Whether somebody is bound by anything there.

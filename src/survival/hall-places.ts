@@ -7,8 +7,9 @@ import { HallLessons } from './hall-lessons';
 export type Tool = 'line' | 'vessel' | 'light';
 export type Kind = Family | Tool | 'worn';
 // How it goes off there: as its own kind does; oftener, and less at a time; on whoever strikes by hand; or about one,
-// at a blow; or, of a line, how it takes hold.
-export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds';
+// at a blow; or, of a line, how it takes hold. all,
+// sphere: let go by the hand, as many small ones at once, or as one great sphere.
+export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds' | 'all' | 'sphere';
 // A kind in one of the places: how it goes off there, and the words for that; and what each charm upon it does there,
 // where that is another thing than elsewhere.
 export interface Cell { goes: Goes; says: string; on: Readonly<Partial<Record<CharmName, string>>> }
@@ -25,6 +26,8 @@ export class HallPlaces {
       reaction: { goes: 'outburst', says: 'Bursts from you, and throws them back.', on: {
         fork: 'And bursts where the blow came from.', chain: 'Then bursts on the next of them.',
         widen: 'Half as far again.' } },
+      signature: { goes: 'sphere', says: 'One great sphere goes out from you.', on: {
+        fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } },
     },
     cone: { primary: { goes: 'often', says: 'Held on whoever is close.', on: {} } },
     ward: { primary: { goes: 'often', says: 'Stands up again the sooner.', on: {} } },
@@ -37,8 +40,15 @@ export class HallPlaces {
     },
     worn: {},
   };
+  private static readonly sphere: Cell = { goes: 'sphere', says: 'One great sphere of cold, out from you.',
+    on: { fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } };
   private static readonly hand: Readonly<Record<string, Partial<Record<SlotName, Partial<Cell>>>>> = {
-    fireball: { aura: { says: 'Sets fire to whoever strikes you.' } },
+    magic_missile: { signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
+    fireball: { aura: { says: 'Sets fire to whoever strikes you.' },
+      signature: { says: 'One great sphere of fire, out from you.' } },
+    ice_storm: { signature: { says: this.sphere.says } },
+    cone_of_cold: { signature: this.sphere },
+    lightning_bolt: { signature: { ...this.sphere, says: 'A sphere of lightning, which leaps on from its edge.' } },
   };
   // The tools, by what each is in the catalogue. All else that is not a spell is worn, or only carried.
   private static readonly tools: Readonly<Record<string, Tool>> = { rope: 'line' };
@@ -48,7 +58,8 @@ export class HallPlaces {
   static of(id: string, slot: SlotName): Cell | undefined {
     const cell: Cell | undefined = HallLessons.has(id) && slot === HallLessons.slot(id)
       ? { goes: 'itself', says: HallLessons.all[id].says, on: {} } : this.kinds[this.kind(id)]?.[slot];
-    return cell && { ...cell, ...this.hand[id]?.[slot] };
+    const all: Partial<Cell> = { ...cell, ...this.hand[id]?.[slot] }, { goes, says, on = {} } = all;
+    return goes && says ? { goes, says, on } : undefined;
   }
   // The places that it can go to, in the order that they are always told in.
   static all(id: string): SlotName[] { return slotNames.filter(slot => this.of(id, slot)); }
@@ -56,7 +67,7 @@ export class HallPlaces {
   // What a charm upon it does there; nothing, where it does nothing.
   static charm(id: string, slot: SlotName, charm: CharmName): string | undefined {
     const own = this.of(id, slot);
-    return own?.on[charm] ?? (own && ['itself', 'often'].includes(own.goes) && HallLessons.has(id)
+    return own?.on[charm] ?? (own && ['itself', 'often', 'all'].includes(own.goes) && HallLessons.has(id)
       ? HallLessons.charms[charm]?.on[id] : undefined);
   }
 }
