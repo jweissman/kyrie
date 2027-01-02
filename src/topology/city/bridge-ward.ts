@@ -6,7 +6,7 @@ import type { Rect } from './squares';
 import { Ward } from './ward';
 import { WardSeen } from './ward-seen';
 
-interface Floor { floor: number; name: string; asks: string; start: Point }
+interface Floor { floor: number; name: string; asks: string; start: Point; own: NonNullable<Laid['own']> }
 
 // The first ward of the city (OR-14312): a canal down the middle of it, and over that, from the south to the north,
 // a street, a raised walk, a high street with houses on its bridge and the walk over the roofs, each higher than the
@@ -15,23 +15,21 @@ interface Floor { floor: number; name: string; asks: string; start: Point }
 export class BridgeWard {
   private static readonly size: Point = [64, 64];
   private static readonly floors: Readonly<Record<string, Floor>> = {
-    'ward-street': { floor: 0,
-      own: { thing: 'a ladder', who: 'the poster-paster asleep under it' }, name: 'The street', asks: 'Two streets and a market, under three others.',
-      start: [33, 43] },
-    'ward-canal': { floor: -1,
-      own: { thing: 'three piles of coin by a stool', who: 'the beggar who counts them' }, name: 'The quays',
+    'ward-street': { floor: 0, name: 'The street',
+      asks: 'Two streets and a market, under three others.',
+      start: [33, 43], own: { thing: 'a ladder', who: 'the poster-paster asleep under it' } },
+    'ward-canal': { floor: -1, name: 'The quays',
       asks: 'A narrow quay on either hand of deep water, and arches over it.',
-      start: [37, 30] },
-    'ward-walk': { floor: 1,
-      own: { thing: 'a pawnbroker\'s sign', who: 'the pawnbroker' }, name: 'The raised walk', asks: 'A walk over the street, from house to house.',
-      start: [46, 35] },
-    'ward-high': { floor: 2,
-      own: { thing: 'the abacus', who: 'Master Isidore Mauger' }, name: 'The high street', asks: 'A street of bridges: what falls from it falls far.',
-     
-      start: [33, 15] },
-    'ward-roofs': { floor: 3,
-      own: { thing: 'the bell-ropes', who: 'Brother Ambros' }, name: 'The roofs', asks: 'One way from roof to roof, and the city below it.',
-      start: [33, 4.5] } };
+      start: [37, 30], own: { thing: 'three piles of coin by a stool', who: 'the beggar who counts them' } },
+    'ward-walk': { floor: 1, name: 'The raised walk',
+      asks: 'A walk over the street, from house to house.',
+      start: [46, 35], own: { thing: 'a pawnbroker\'s sign', who: 'the pawnbroker' } },
+    'ward-high': { floor: 2, name: 'The high street',
+      asks: 'A street of bridges: what falls from it falls far.',
+      start: [33, 15], own: { thing: 'the abacus', who: 'Master Isidore Mauger' } },
+    'ward-roofs': { floor: 3, name: 'The roofs',
+      asks: 'One way from roof to roof, and the city below it.',
+      start: [33, 4.5], own: { thing: 'the bell-ropes', who: 'Brother Ambros' } } };
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static readonly kindsBy: ReadonlyMap<number, string> =
     new Map(Object.entries(this.floors).map(([kind, { floor }]) => [floor, kind]));
@@ -43,10 +41,10 @@ export class BridgeWard {
       theme: 'dusk' });
   }
   static laid(key: string, kind: string): Laid {
-    const { floor, name, asks, start } = this.floors[kind]!, record = this.record();
+    const { floor, name, asks, start, own } = this.floors[kind]!, record = this.record();
     const plan = StructurePlan.of(record, { floor });
     const spawns = plan.leaving.map(l => this.way(kind, l));
-    return { key, kind, name, asks, plan, spawns, start, storeyed: WardSeen.of(record, this.kindsBy, floor) };
+    return { key, kind, name, asks, plan, spawns, start, own, storeyed: WardSeen.of(record, this.kindsBy, floor) };
   }
   private static way(kind: string, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
     if (by === 'stair') { return { ...ArenaDraft.end(id, at, side), to: ArenaLinks.to(kind, id)! }; }
