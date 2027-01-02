@@ -1,9 +1,13 @@
 import { type Laying, Masonry } from './masonry';
 import { quay } from './quay-measures';
+import type { Sides } from './solid-types';
 import type { Solids } from './solids';
 
 // The stone of a bay of a quay: its edge and the wall under that, the paving, and the store's front with its arch.
 export class QuayStones {
+  // What is seen of any stone of it, from over the water: its front, its top, and its two ends in the joints. Its back
+  // and its underside are not made.
+  private static readonly seen: Sides = [[1, 1], [2, 1], [0, -1], [0, 1]];
   private readonly masonry: Masonry;
   constructor(private readonly of: Solids) { this.masonry = new Masonry(of); }
   put(): void { this.edge(); this.paved(); this.walls(); this.within(); }
@@ -16,14 +20,14 @@ export class QuayStones {
       this.masonry.row(from + r.of(-0.5, 0), to, [0.85, 1.6], (a, b) => {
         of.piece({ at: [(a + b) / 2, edge - 0.3 + 0.03 * k + r.of(-0.02, 0.02), top - 0.26],
           half: [(b - a) / 2 - joint, 0.32, 0.26 - joint], round: 0.055, rough: 0.03, stuff: 'wet',
-          shade: r.of(0.82, 1.14) });
+          shown: QuayStones.seen, shade: r.of(0.82, 1.14) });
       });
     }
     // The great worn stones along its top.
     this.masonry.row(from, to, [1.5, 2.3], (a, b) => {
       of.piece({ at: [(a + b) / 2, edge - 0.42 + r.of(-0.02, 0.02), -0.18 + r.of(-0.012, 0.01)],
         half: [(b - a) / 2 - 0.014, 0.5, 0.19], round: 0.075, rough: 0.028, fine: 0.36, stuff: 'wet',
-        shade: r.of(1.05, 1.25), ways: Masonry.tilted(of, 0.006) });
+        shown: QuayStones.seen, shade: r.of(1.05, 1.25), ways: Masonry.tilted(of, 0.006) });
     });
   }
   private paved(): void {
@@ -37,7 +41,8 @@ export class QuayStones {
       this.masonry.row(from + r.of(-1.2, 0), to, [0.95, 2.5], (a, b) => {
         of.piece({ at: [(a + b) / 2, middle + r.of(-0.012, 0.012), -0.11 + r.of(-0.022, 0.014)],
           half: [(b - a) / 2 - r.of(0.012, 0.026), half - r.of(0.012, 0.03), 0.1], round: 0.05, rough: 0.024,
-          fine: 0.8, stuff: 'paving', shade: r.of(0.84, 1.14), ways: Masonry.tilted(of, 0.01) });
+          fine: 0.8, stuff: 'paving', shown: QuayStones.seen, shade: r.of(0.84, 1.14),
+          ways: Masonry.tilted(of, 0.01) });
       });
       y += deep;
     }
@@ -45,7 +50,7 @@ export class QuayStones {
   private static readonly courses = { low: [0.56, 0.4, 0.5, 0.34, 0.52, 0.44, 0.38, 0.46],
     high: [0.5, 0.4, 0.56, 0.36, 0.5] } as const;
   private static readonly rough: Laying = { long: [0.45, 1.5], out: [-0.04, 0.03], parted: 0.28,
-    look: { stuff: 'wall', round: 0.07, rough: 0.036, fine: 0.75, shade: 0.97 } };
+    look: { stuff: 'wall', round: 0.07, rough: 0.036, fine: 0.75, shade: 0.97, shown: QuayStones.seen } };
   private walls(): void {
     const { masonry } = this, { from, to, wall, loft, up, mouth } = quay;
     const { rough, courses: { low, high } } = QuayStones;

@@ -1,7 +1,7 @@
 import { SolidBlocks } from './solid-blocks';
 import { SolidChance } from './solid-chance';
-import { type Block, type Body, type Finish, type Hung, type Line, type Piece, type Steps, stuffs, type Tube,
-  type Turned, type U, type V } from './solid-types';
+import { type Block, type Body, type Finish, type Hung, type Line, type Piece, type Sides, type Steps, stuffs,
+  type Tube, type Turned, type U, type V } from './solid-types';
 import { BallBody } from './ball-body';
 import { SquaredBody } from './solid-body';
 import { SolidTube } from './solid-tube';
@@ -85,14 +85,21 @@ export class Solids {
     const many = Math.max(1, Math.round((half - round) * 2 / fine));
     return [-half, ...Array.from({ length: many + 1 }, (_, i) => (half - round) * (2 * i / many - 1)), half];
   }
+  // Of what is seen from one end of a way alone, the worn edge at its other end is not made either.
+  private static seen(parts: number[], way: number, shown?: Sides): number[] {
+    const [low, high] = [-1, 1].map(end => !shown || shown.some(([w, e]) => w === way && e === end));
+    return low === high || parts.length < 4 ? parts : low ? parts.slice(0, -1) : parts.slice(1);
+  }
   piece(piece: Piece): void {
-    const { at, half, round = 0.03, ways = Ways.plain, stuff, shade = 1, cast = true, fine = 0.5, whole } = piece;
+    const { at, half, round = 0.03, ways = Ways.plain, stuff, shade = 1, cast = true, fine = 0.5, whole,
+      shown } = piece;
     const own = this.chance.next(), r = round < 0.012 ? 0 : half.reduce((n, h) => Math.min(n, h * 0.9), round);
-    const parts = half.map(h => Solids.parts(h, r, fine));
+    const parts = half.map((h, way) => Solids.seen(Solids.parts(h, r, fine), way, shown));
     const told = [stuffs.indexOf(stuff), own + (whole ? 1 : 0), 0, shade];
     for (const axis of [0, 1, 2]) {
       const [b, c] = [(axis + 1) % 3, (axis + 2) % 3];
       for (const side of [-1, 1]) {
+        if (shown && !shown.some(([way, end]) => way === axis && end === side)) { continue; }
         const ids = parts[b]!.flatMap(s => parts[c]!.map(t => {
           const p: [number, number, number] = [0, 0, 0];
           [p[axis], p[b], p[c]] = [side * half[axis]!, s, t];
