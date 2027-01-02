@@ -9,6 +9,7 @@ export const kinds = { ray: { fire: 0, cold: 1, lightning: 2, air: 3, acid: 4, s
 // in squares; how strongly it is seen; and how far it has run. turned: its substance; how long the whole of it is; and
 // a number of its own.
 export const ray = `${noise}
+uniform vec4 day;
 vec4 fires(float s, float x, float own) {
   float n = noise(vec2(s * 2.6 - form.w * 9.0, x * 1.4 + own)), fine = noise(vec2(s * 7.0 - form.w * 15.0, x * 3.0 + own));
   float h = 0.92 - abs(x) * (1.2 + 0.7 * n) + 0.36 * fine; h -= 0.9 * (1.0 - min(1.0, form.z * 1.6));
@@ -23,8 +24,10 @@ vec4 colds(float s, float x, float own) {
   return vec4(mix(vec3(0.34, 0.6, 0.92), vec3(0.96, 1.0, 1.05), max(core, glints)) * (a1 + haze) / max(0.01, a1 + haze * 0.5), a1 + haze * 0.5);
 }
 vec4 bolts(float s, float x, float own) {
-  float thick = 0.13 + 0.07 * noise(vec2(s * 1.7, own)) , core = smoothstep(thick + 0.1, thick * 0.5, abs(x)), glow = exp(-x * x * 5.0) * 0.5 * smoothstep(1.0, 0.6, abs(x));
-  return vec4((vec3(1.05, 1.1, 1.2) * core + vec3(0.34, 0.42, 1.0) * glow) / max(0.01, core + glow * 0.55), core + glow * 0.55);
+  float thick = 0.13 + 0.07 * noise(vec2(s * 1.7, own)) , core = smoothstep(thick + 0.1, thick * 0.5, abs(x)), glow = exp(-x * x * 5.0) * mix(0.5, 1.0, day.x) * smoothstep(1.0, 0.6, abs(x));
+  // By day it has a deep blue edge, or it would be a white thread on a bright floor.
+  float hides = mix(0.55, 0.8, day.x) * (1.0 - core * day.x); vec3 blue = mix(vec3(0.34, 0.42, 1.0), vec3(0.16, 0.14, 0.62), day.x);
+  return vec4((vec3(1.05, 1.1, 1.2) * core + blue * glow * mix(1.0, hides, day.x)) / max(0.01, core + glow * hides), min(1.0, core + glow * hides));
 }
 vec4 airs(float s, float x, float own) {
   float n = noise(vec2(s * 1.6 - form.w * 5.0, x * 2.2 + own)), a = (1.0 - x * x) * smoothstep(-0.5, 0.5, n) * 0.62;
@@ -86,6 +89,7 @@ vec4 cracks(vec2 at, float r) {
 // A thin slick: the stones are seen through it, a little darker, as they are when they are wet; what shines on it is a
 // light that stands at a place from its middle (turned), and so the sheen goes about with that; its rim is a thin line,
 // brightest toward the light and away from it; and past that lie drops of it, fewer and smaller the further out.
+uniform vec4 day;
 float swell(vec2 p) { return noise(p * 0.8 + vec2(self.z * 0.05, 0.0)) + 0.35 * noise(p * 2.1 - vec2(0.0, self.z * 0.07)); }
 vec3 wet(vec2 at, vec2 way, float near) {
   vec2 e = vec2(0.07, 0.0); float h = swell(at), on = dot(vec2(swell(at + e.xy) - h, swell(at + e.yx) - h) / e.x, way);
@@ -94,13 +98,15 @@ vec3 wet(vec2 at, vec2 way, float near) {
 }
 vec4 slick(vec2 at, float edge, vec2 own) {
   vec2 to = turned.xy - at, way = to / max(0.01, length(to)), out_ = normalize(at + 0.001);
-  float near = 0.3 + turned.z * exp(-dot(to, to) * 0.045), body = smoothstep(1.0, 0.985, edge), rim, drop;
+  float near = 0.3 + 0.9 * day.x + turned.z * exp(-dot(to, to) * 0.045), body = smoothstep(1.0, 0.985, edge), rim, drop;
   rim = smoothstep(0.962, 0.982, edge) * body; vec2 g = at * 2.7 + own, i = floor(g), r = pick(i), off = fract(g) - 0.3 - 0.4 * pick(i + 9.0);
   float wide = 0.26 * r.x * r.x * smoothstep(1.55, 1.0, edge) * step(1.02, edge), d = length(off * vec2(1.0, 1.1));
   drop = smoothstep(wide, wide - 0.03, d) * step(0.05, wide); rim = max(rim, drop * smoothstep(wide - 0.07, wide - 0.03, d));
   vec2 n = drop > 0.0 ? off / max(0.01, d) : out_; float side = dot(n, way), lit = (0.1 + 0.6 * smoothstep(0.1, 1.0, side) + 0.25 * smoothstep(0.3, 1.0, -side)) * smoothstep(-0.7, 0.5, noise(at * 1.9 + own));
   float a = max(body, drop); vec3 shine = wet(at + own, way, near) * body + vec3(0.72, 0.68, 0.52) * rim * lit * near;
-  return vec4(vec3(0.07, 0.06, 0.03) + shine / 0.24, a * 0.24);
+  // By day it is as thick oil is, brown and gold, for a wet place would be only a shade on the grass.
+  float hides = mix(0.24, 0.62, day.x);
+  return vec4(mix(vec3(0.07, 0.06, 0.03), vec3(0.15, 0.1, 0.03), day.x) + shine * mix(1.0, 1.15, day.x) / hides, a * hides);
 }
 void main() {
   float R = form.x * max(0.02, form.y), k = form.z, r = length(at) / R; vec2 own = self.xy, q = at + own; vec4 c;

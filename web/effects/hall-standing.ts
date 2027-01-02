@@ -38,6 +38,7 @@ export class HallStanding {
   draw(frame: Frame, whole: Hall, by: With): void {
     const { marks, card: { gl } } = this, { view, deep } = whole, { points } = frame, { deeps } = HallStanding;
     const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view)), { clock } = this.card;
+    this.pieces.lies(!frame.dusk);
     clock.at('people');
     // Until the card can draw flames, whatever has a picture besides is seen by that, or it would not be seen at all.
     const seen = all.filter(t => 'draw' in t || !(t.mark && by.has.flames));

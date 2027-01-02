@@ -4,6 +4,7 @@
 // not. form: how much of it there is; whether it shines; how many times longer than wide it is. turned, self: its
 // colour, and its heart's.
 export const bit = `precision highp float; varying vec2 at; varying vec4 form, turned, self, stood;
+uniform vec4 day;
 void main() {
   float x = at.x * form.z, end = form.z - 1.0, p = length(vec2(max(0.0, abs(x) - end),
     at.y / mix(0.35, 1.0, at.x * 0.5 + 0.5)));
@@ -11,7 +12,9 @@ void main() {
     tail = mix(1.0, smoothstep(-1.1, 0.6, at.x), form.y);
   vec3 c = mix(turned.rgb, self.rgb, form.y > 0.5 ? heart : smoothstep(0.4, -0.5, at.y));
   float a = body * tail * form.x;
-  gl_FragColor = vec4(c * a, a * mix(0.95, 0.6, form.y));
+  // By day one that shines has a deep edge, and hides what it flies over.
+  c = mix(c, turned.rgb * 0.55, day.x * form.y * (1.0 - heart));
+  gl_FragColor = vec4(c * a, a * mix(0.95, mix(0.6, 0.95, day.x), form.y));
 }`;
 
 // The way that a blade has gone, as a ribbon along it: at.x across it, at.y from 0 at its end to 1 at the blade. It is
