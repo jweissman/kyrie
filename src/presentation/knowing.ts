@@ -48,8 +48,8 @@ export class Knowing {
     return this.campaign.readout.creatures.find(c => c.id === id)?.state.hp ?? 0;
   }
   // How something stands that is seen from where the company is, by the name of the state (SeenAbroad).
-  static stands(campaign: CampaignView, id: string): string | undefined {
-    const state = campaign.world.one('state', id);
+  stands(id: string): string | undefined {
+    const state = this.world.one('state', id);
     return state && RegionIds.bare(state);
   }
   static here(campaign: CampaignView): string | undefined {

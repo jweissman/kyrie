@@ -7,7 +7,7 @@ import { ExploredPlaces } from './explored-places';
 export class SeenAbroad {
   static of(campaign: CampaignView, place = Knowing.here(campaign) ?? ''): { abroad?: Record<string, string> } {
     const all = ExploredPlaces.abroad(place).flatMap(id => {
-      const state = Knowing.stands(campaign, id);
+      const state = Knowing.of(campaign).stands(id);
       return state ? [[ExploredPlaces.local(id), state]] : [];
     });
     return all.length ? { abroad: Object.fromEntries(all) as Record<string, string> } : {};
