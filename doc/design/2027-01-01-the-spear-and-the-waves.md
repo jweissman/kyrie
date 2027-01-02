@@ -31,10 +31,10 @@ The second who asks a thing of his own (DR-772). He can do one thing, and it is 
 | **Lowers his head,** turning with one, for a third of a second | The tusks go down, and he scrapes the floor | See what is behind one |
 | **Marks his line,** which he keeps to, for 0.6 s | It is drawn on the floor to where he will end, as wide as he is | Go out of it, to the side |
 | **Runs,** straight, faster than anybody, and cannot turn | Dust. The lesser in his way are bowled aside | Nothing. It is too late, or he is past |
-| **Meets a wall or a pillar,** and is stunned for two seconds | The stones shake, and he stands with his head hanging | Strike: all harm tells twice. This is the best moment there is |
+| **Meets a wall or a pillar,** and is stunned for two seconds | The stones shake; he is down on his breast and shakes his head, and three pale stars go round over it | Strike: all harm tells twice. This is the best moment there is |
 | **Goes over the edge** of a quay | He goes into the water | He is gone, and what he leaves lies on the quay |
 
-It is the books' dire boar, its hit dice grown with the level as the books let them. It comes from the tenth level, and thirty seconds after the last is down; from the eighteenth there may be two. It never comes while a captain is there, nor a captain while it is. At the brink of a terrace it stops and rests.
+It is the books' dire boar, its hit dice grown with the level as the books let them. It is ferocious: from when it comes until its first run is over, harm tells half on it, and so it is not shot down before it has asked anything. It comes from the tenth level, and thirty seconds after the last is down; from the eighteenth there may be two. It never comes while a captain is there, and takes none of a captain's time: a captain comes as often as if there were no boar. At the brink of a terrace it stops and rests.
 
 ## Waves, each with a face
 

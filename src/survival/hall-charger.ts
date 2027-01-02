@@ -25,17 +25,21 @@ export interface Charge { from: Place; to: Place; wide: number; after: number }
 export class HallCharger implements Mind {
   // When one comes into a run (HallDuels), and from which level there are two.
   static readonly comes = { level: 10, first: 8, again: 30, two: 18 } as const;
-  // All lengths are in squares, and all times in seconds. From how near it charges; for how long its head goes down,
-  // while it turns with them, and for how long its line is marked, which turns no more; how far it goes in a second,
-  // and at the most, and past whoever it is meant for, so that it is in sight as it ends; how long it rests after; for
-  // how long it is stunned by a wall, and how hard it meets that, as of one who is thrown (HallThrown.harm); and how
-  // far it throws the lesser.
-  private static readonly is = { near: 10, lowers: 0.35, lines: 0.6, pace: 14, most: 17, past: 7, rests: 0.7,
+  // All lengths are in squares, and all times in seconds. From how near it charges, if it can run so far at the least,
+  // or as far as to them; for how long its head goes down, while it turns with them, and for how long its line is
+  // marked, which turns no more; how far it goes in a second, and at the most, and past whoever it is meant for, so
+  // that it is in sight as it ends; how long it rests after; for how long it is stunned by a wall, and how hard it
+  // meets
+  // that, as of one who is thrown (HallThrown.harm); and how far it throws the lesser.
+  private static readonly is = { near: 13, least: 4, lowers: 0.35, lines: 0.6, pace: 14, most: 17, past: 7, rests: 0.7,
     stunned: 2.2, hard: 8, throws: 3.4 } as const;
-  // How finely a way is looked along; and how far a wall may put it aside before that stops it.
-  private static readonly looks = { step: 0.25, aside: 0.12, drop: 0.6 } as const;
-  // All harm is twice as much to one who is stunned.
-  private static readonly open: Defense = { kind: 'resistance', to: ['all'], amount: -1, mode: 'fraction' };
+  // How finely a way is looked along; how far a wall may put it aside before that stops it; how far down a brink is;
+  // and how wide it makes itself where it stands in less room than it has need of (HallCrowd.stoops), or it could not
+  // run from there.
+  private static readonly looks = { step: 0.25, aside: 0.12, drop: 0.6, stoops: 0.45 } as const;
+  // Harm is twice as much to one that is stunned; and half as much from when it comes until its first run is over, as
+  // it is the books' ferocious beast, which fights on through whatever is done to it.
+  private static readonly bears = { open: -1, fierce: 0.5 } as const;
   private readonly does = new Map<Body, Does>();
   constructor(private readonly nerves: Nerves) {}
   // Whether it runs: nobody puts it aside then.
@@ -51,6 +55,7 @@ export class HallCharger implements Mind {
     for (const foe of all) { if (foe.kind === 'boar') { this.goes(foe, this.of(foe, tick), { tick, all }); } }
   }
   private of(foe: Body, tick: number): Does {
+    if (!this.does.has(foe)) { this.bears(foe, 'fierce'); }
     const does = this.does.get(foe) ?? { seen: tick, at: 'comes', until: 0, way: [1, 0], most: 0, gone: 0, met: new Set(),
       course: { to: foe.at, ends: 'spent', far: 0 } };
     // Whoever was held or thrown in the middle of it begins anew.
@@ -74,7 +79,7 @@ export class HallCharger implements Mind {
     Object.assign(does, { at, until: tick + HallCharger.ticks(seconds) });
   }
   private ends(foe: Body, does: Does, tick: number, rests = 0): void {
-    this.opens(foe, false);
+    if (does.gone) { this.bears(foe); }
     foe.to = rests ? 'stays' : undefined;
     this.begins(does, 'comes', tick, rests);
   }
@@ -85,13 +90,14 @@ export class HallCharger implements Mind {
   }
   // On after them, until it is near and has a straight way to them, and then its head goes down.
   private comes(foe: Body, does: Does, tick: number): void {
-    const { whom, ground, say } = this.nerves, { near, lowers, lines } = HallCharger.is, { slow = 1, cold = 1 } = foe;
+    const { whom, ground, say } = this.nerves, { near, least, lowers, lines, most } = HallCharger.is,
+      { slow = 1, cold = 1 } = foe;
     foe.to = tick < does.until ? 'stays' : undefined;
     if (foe.to || slow * cold < 0.5) { return; }
     const one = whom(foe), far = HallSpace.far(foe.at, one.at);
     if (far > near || !ground.clear(foe.at, one.at)) { return; }
     const way = HallSpace.way(foe.at, this.ahead(foe, one, lowers + lines));
-    if (HallCharger.course(ground, foe, way, HallCharger.is.most).far < far) { return; }
+    if (HallCharger.course(ground, foe, way, most).far < Math.min(far, least)) { return; }
     this.begins(does, 'lowers', tick, lowers);
     foe.to = 'stays';
     say({ kind: 'lowers', who: foe.fighter.id, way, up: lowers + lines });
@@ -115,8 +121,9 @@ export class HallCharger implements Mind {
   }
   // Straight on from where it stands: so far at the most, or to whatever ends it. Past an edge it goes on
   // until nothing bears it.
-  static course(ground: Ground, { at, round }: Pick<Body, 'at' | 'round'>, [x, y]: Place, most: number): Course {
-    const { step, aside, drop } = this.looks;
+  static course(ground: Ground, { at, round: whole }: Pick<Body, 'at' | 'round'>, [x, y]: Place, most: number): Course {
+    const { step, aside, drop, stoops } = this.looks;
+    const round = HallSpace.far(ground.stood(at, whole), at) > aside / 2 ? Math.min(whole, stoops) : whole;
     let was = at;
     for (let far = step; far <= most; far += step) {
       const to: Place = [at[0] + x * far, at[1] + y * far], on = round + 0.1;
@@ -178,15 +185,17 @@ export class HallCharger implements Mind {
     this.begins(does, 'stunned', tick, stunned);
     say({ kind: 'crashes', who, at: foe.at, way, lasts: stunned });
     rams.knocks(foe, who, { way, rest: hard });
-    this.opens(foe, true);
+    this.bears(foe, 'open');
   }
   // By the books' own word for whoever some harm is the worse for; what is known of a body is known by which it is, and
   // so it has another for as long (GatheredModifiers).
   private readonly own = new WeakMap<Body, Fighter['equipment']['body']>();
-  private opens(foe: Body, open: boolean): void {
+  private bears(foe: Body, how?: keyof typeof HallCharger.bears): void {
     const { fighter: { equipment } } = foe, own = this.own.get(foe) ?? equipment.body;
     if (!own) { return; }
     this.own.set(foe, own);
-    equipment.body = open ? { ...own, defenses: [...own.defenses ?? [], HallCharger.open] } : own;
+    const defense: Defense | undefined = how
+      && { kind: 'resistance', to: ['all'], amount: HallCharger.bears[how], mode: 'fraction' };
+    equipment.body = defense ? { ...own, defenses: [...own.defenses ?? [], defense] } : own;
   }
 }

@@ -8,7 +8,7 @@ import type { Goes } from './beast-made';
 // gone is in squares; a blow is drawn back by 0.32 of it, and home at 0.52 (BeastPlayed.blow).
 export class BeastPlayed implements Played {
   private static readonly moments = { still: 8, walk: 16, run: 16, strike: 14, falls: 8, whirl: 12,
-    draws: 16, looses: 5 } as const;
+    draws: 16, looses: 5, dazed: 32 } as const;
   // From how much of its full pace it runs; how many seconds it stands before it stands so again.
   private static readonly runs = 0.65;
   private static readonly stands = 3.2;
@@ -30,9 +30,13 @@ export class BeastPlayed implements Played {
     }
   }
   pose(body: Body, seconds: number): Between {
-    const { lies = 0, hurt = 0 } = body;
+    const { lies = 0, hurt = 0, dazed } = body;
+    if (dazed !== undefined && this.goes.dazed) { return this.stunned(dazed); }
     return lies ? this.once('falls', lies)
       : this.poses.hurt(`${this.name} hurt`, this.does(body, seconds), hurt, () => this.goes.hurt());
+  }
+  private stunned(part: number): Between {
+    return this.poses.through(`${this.name} dazed`, [BeastPlayed.moments.dazed, part], p => this.goes.dazed!(p));
   }
   private does({ gone, pace, swing = 0, whirls, draws }: Body, seconds: number): Between {
     const { strides: [walk, run], whirl } = this.goes;

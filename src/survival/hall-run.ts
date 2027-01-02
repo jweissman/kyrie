@@ -172,16 +172,16 @@ export class HallRun {
       this.enters(HallCast.foe(born, door, dire));
     }
     const here = this.here.bind(this), { tick } = fight;
-    // Never the two of them at once.
-    const alone = here('captain') + here('boar');
-    if (this.charges.comes(tick, this.level, alone) && !this.duels.comes(tick, this.level, alone)) {
+    if (this.duels.comes(tick, this.level, here('captain'))) {
+      const { n, at: from } = tide.place(at, this.sees, HallCast.captain.round);
+      this.enters(HallCast.comes('captain', n, from, HallLevels.alone('captain', this.level)));
+    }
+    // A boar never comes while a captain is there, and takes none of a captain's time.
+    if (this.charges.comes(tick, this.level, here('boar'), here('captain'))) {
       for (let i = this.level < HallCharger.comes.two ? 1 : 2; i > 0; i--) {
         const { n, at: from } = tide.place(at, this.sees, HallCast.boar.round, 'about');
         this.enters(HallCast.comes('boar', n, from, HallLevels.alone('boar', this.level)));
       }
-    } else if (this.duels.comes(tick, this.level, alone)) {
-      const { n, at: from } = tide.place(at, this.sees, HallCast.captain.round);
-      this.enters(HallCast.comes('captain', n, from, HallLevels.alone('captain', this.level)));
     }
     const bands = [...this.answers.come(tick, this.level, here), ...HallBands.come(tick, here, tide.throws)];
     const room = Math.min(Math.ceil(bands.length * part), HallBands.all - fight.foes.length);

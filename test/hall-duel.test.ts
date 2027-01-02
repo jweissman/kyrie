@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { ArenaBook } from '../scripts/arenas/arena-book';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
+import { HallCharger } from '../src/survival/hall-charger';
 import { HallDuels } from '../src/survival/hall-duels';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallLessons } from '../src/survival/hall-lessons';
@@ -148,5 +149,23 @@ describe('a captain with a spear', () => {
     expect(until(9000, 0)).toBe(first);
     expect(until(9000 + first * ticks, 1)).toBe(Infinity);
     expect(until(9000 + (first + 200) * ticks, 0)).toBeCloseTo(again, 0);
+  });
+  test('is there as often where a boar comes too, and never does the boar come beside it', () => {
+    const count = (boars: boolean): { captains: number; boars: number } => {
+      const own = new HallDuels(), charges = new HallDuels(HallCharger.comes), came = { captains: 0, boars: 0 };
+      // Until when each is there, if each lasts for ten seconds.
+      let [captain, boar] = [0, 0];
+      for (let t = 1; t < 300 * ticks; t++) {
+        if (own.comes(t, 20, Number(t < captain))) { captain = t + 10 * ticks; came.captains++; }
+        if (boars && charges.comes(t, 20, Number(t < boar), Number(t < captain))) {
+          expect(t).toBeGreaterThanOrEqual(captain);
+          boar = t + 10 * ticks;
+          came.boars++;
+        }
+      }
+      return came;
+    };
+    expect(count(true).captains).toBe(count(false).captains);
+    expect(count(true).boars).toBeGreaterThanOrEqual(5);
   });
 });

@@ -15,12 +15,11 @@ export interface Boar { does?: 'lowers' | 'rushes' | 'lies' | undefined; since: 
   met?: { at: Point; since: number } | undefined }
 
 // The boar that charges (DR-772, OR-14438): its head goes down, a plain line is on the floor for as long as it is yet
-// to be run along, dust flies up behind it, and by a wall it goes down on its knees and sways. None of it flashes.
+// to be run along, dust flies up behind it, and by a wall it goes down on its breast and shakes its head. None of it
+// flashes.
 export class HallBoar {
-  // For how long its head goes down and how far, as a part of a blow (BeastPlayed.blow); how far its legs give under
-  // it, as a part of a fall, how soon they do and how soon it is up again; and how far its head sways, and how often.
-  private static readonly is = { lowers: 260, low: 0.18, gives: 0.3, falls: 160, rises: 380, sways: 0.13,
-    often: 260 } as const;
+  // For how long its head goes down and how far, as a part of a blow (BeastPlayed.blow).
+  private static readonly is = { lowers: 260, low: 0.18 } as const;
   // How long dust is seen, how often some of it flies up, and how wide; and for how long the line takes to be drawn.
   private static readonly dust = { lasts: 460, each: 65, wide: 0.55, thick: 0.5 } as const;
   private static readonly draws = 200;
@@ -66,9 +65,8 @@ export class HallBoar {
     if (does === 'lowers') {
       return { ...how, pace: 0, swing: is.low * Math.max(0.01, Math.min(1, since / is.lowers)) };
     }
-    const down = Math.min(1, since / is.falls, Math.max(0, lasts - since) / is.rises);
-    return { ...how, pace: 0, swing: 0, lies: Math.max(0.01, is.gives * down), hurt: 0,
-      facing: how.facing + is.sways * down * Math.sin(since / is.often) };
+    // Down on its breast, and its head is shaken (FourPoses.dazed, HallDazed).
+    return { ...how, pace: 0, swing: 0, hurt: 0, dazed: since / lasts };
   }
   // What flies up behind it as it runs, and from the wall that it meets.
   static marks(rats: ReadonlyMap<number, Rat>, still: boolean): Effect[] {

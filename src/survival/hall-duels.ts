@@ -10,12 +10,15 @@ export class HallDuels {
   private next?: number;
   // By those times, or by another's: from which level, how long after that is come to, and how long after the last.
   constructor(private readonly when: { level: number; first: number; again: number } = HallDuels.is) {}
-  // Whether one comes in at a tick, with so many of them there.
-  comes(tick: number, level: number, here: number): boolean {
+  // Whether one comes in at a tick, with so many of them there. others: how many there are of those that it does not
+  // come beside. It waits for them, and a breath more; and they wait for none of it, or the two would share one clock,
+  // and whichever is the sooner back would be the only one that ever came.
+  comes(tick: number, level: number, here: number, others = 0): boolean {
     const { level: least, first, again } = this.when;
     if (level < least) { return false; }
     this.next ??= tick + first * HallClock.ticks;
     if (here) { this.next = tick + again * HallClock.ticks; return false; }
+    if (others) { this.next = Math.max(this.next, tick + first * HallClock.ticks); return false; }
     return tick >= this.next;
   }
 }

@@ -81,26 +81,28 @@ describe('a great boar', () => {
     expect(struck(stood.all).length).toBeLessThanOrEqual(of(stood.all, 'rushes').length);
     expect([of(went.all, 'rushes').length > 1, struck(went.all)]).toEqual([true, []]);
   });
-  test('is stunned by a wall, and everything tells twice on it then', () => {
+  test('is stunned by a wall, and everything tells twice on it then, and half until its first run is over', () => {
     const at: Place = [34, 40], { all } = fought(aside, { at, ground: wall, seconds: 2.2 }), [met] = of(all, 'crashes');
     expect(met!.at[0]).toBeLessThan(31);
     expect(of(all, 'harms').filter(h => h.who === 'boar-1' && h.with === 'thrown').length).toBe(1);
-    const hurts = (stunned: boolean): number => {
-      const told = fought(aside, { at, ground: wall, seconds: 60, spell: 'magic_missile' }).all;
-      const hits = of(told, 'harms').filter(h => h.with === 'magic_missile'
-        && stunned === of(told, 'crashes').some(c => h.tick > c.tick && h.tick < c.tick + c.lasts * ticks));
-      expect(hits.length).toBeGreaterThan(5);
-      return hits.reduce((n, h) => n + h.harm, 0) / hits.length;
-    };
-    expect(hurts(true) / hurts(false)).toBeCloseTo(2, 0);
-    // It is the worse for it only until it is up again.
-    const open = new Set<string>();
-    fought(aside, { at, ground: wall, seconds: 9, each: ({ boar: { fighter }, all: told }) => {
-      const last = told.findLast(r => ['lowers', 'rushes', 'crashes'].includes(r.kind))?.kind;
-      if (last) { open.add(`${last} ${fighter.equipment.body!.defenses?.length ?? 0}`); }
+    const sum = { open: [0, 0], fierce: [0, 0] }, seen = new Set<string>();
+    fought(aside, { at, ground: wall, seconds: 60, spell: 'magic_missile', each: ({ boar: { fighter }, all: told }) => {
+      const now = told.at(-1)?.tick, last = told.findLast(r => ['lowers', 'lines', 'rushes', 'crashes'].includes(r.kind));
+      const how = fighter.equipment.body!.defenses?.map(d => 'amount' in d ? d.amount : 0).join() ?? '';
+      if (last) { seen.add(`${last.kind} ${how}`); }
+      if (how !== '-1' && how !== '0.5') { return; }
+      for (const h of of(told, 'harms').filter(r => r.tick === now && r.with === 'magic_missile')) {
+        const to = sum[how === '-1' ? 'open' : 'fierce'];
+        to[0]! += h.harm; to[1]!++;
+      }
     } });
-    expect([open.has('crashes 1'), open.has('rushes 0'), open.has('lowers 1'), open.has('rushes 1')])
-      .toEqual([true, true, false, false]);
+    expect(Math.min(sum.open[1]!, sum.fierce[1]!)).toBeGreaterThan(5);
+    expect(sum.open[0]! / sum.open[1]!).toBeGreaterThan(3 * sum.fierce[0]! / sum.fierce[1]!);
+    // Each only as long as it lasts, and then it has its own hide again.
+    for (const one of ['lowers 0.5', 'lines 0.5', 'rushes 0.5', 'crashes -1', 'crashes ', 'rushes ']) {
+      expect([one, seen.has(one)]).toEqual([one, true]);
+    }
+    expect([...seen].filter(one => one === 'lowers -1' || one === 'rushes -1')).toEqual([]);
   });
   test('goes over the edge of a quay if nobody is there to stop it, and what it leaves lies on the quay', () => {
     const { all, fight, boar } = fought(aside, { at: [34, 40], ground: quay, seconds: 4 });

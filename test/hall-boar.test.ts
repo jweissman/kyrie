@@ -2,6 +2,9 @@ import { beforeEach, describe, expect, test } from 'bun:test';
 import type { Happening } from '../src/survival/hall-types';
 import { BeastMade } from '../web/arenas/beasts/beast-made';
 import { Beasts } from '../web/arenas/beasts/beasts';
+import { FourBone, FourFrame } from '../web/arenas/beasts/four-frame';
+import { FourPoses } from '../web/arenas/beasts/four-poses';
+import type { Four } from '../web/arenas/beasts/kinds';
 import { HallBeasts } from '../web/arenas/hall/hall-beasts';
 import { HallBoar } from '../web/arenas/hall/hall-boar';
 import type { Rat } from '../web/arenas/hall/hall-rats';
@@ -46,15 +49,26 @@ describe('a great boar', () => {
     told(crashes);
     expect(seen()).toBe(false);
   });
-  test('by a wall its legs give, it sways, and it is up again when the rules have it so', () => {
+  test('by a wall it is stunned for as long as the rules have it so, and not a moment more', () => {
     told(lowers, lines, rushes, crashes);
-    on(0.5);
-    expect(body().lies).toBeGreaterThan(0.2);
-    expect(body().lies).toBeLessThan(0.5);
-    const ways = new Set([0, 1, 2, 3].map(() => { on(0.2); return Math.sign(body().facing); }));
-    expect(ways.size).toBe(2);
-    on(1);
-    expect(body().lies).toBe(0);
+    for (let i = 1; i < 11; i++) { on(0.2); expect(body().dazed).toBeCloseTo(i / 11, 5); }
+    on(0.3);
+    expect(body().dazed).toBeUndefined();
+  });
+  test('stunned, its head is near the floor, and goes to one side and the other, slowly', () => {
+    const frame = new FourFrame(Beasts.all.great_boar as Four), goes = new FourPoses(frame), row = FourBone.head * 12;
+    // Where the end of its snout is: how far to a side, and how high.
+    const head = (rows: Float32Array): [number, number] => {
+      const [x, y, z] = frame.face;
+      const put = (n: number): number => rows[row + n]! * x + rows[row + n + 1]! * y + rows[row + n + 2]! * z
+        + rows[row + n + 3]!;
+      return [put(4), put(8)];
+    };
+    const [, stands] = head(goes.still(0)), all = Array.from({ length: 33 }, (_, i) => head(goes.dazed(i / 32)));
+    for (const [, up] of all.slice(5, 27)) { expect(up).toBeLessThan(stands * 0.6); }
+    const sides = all.slice(3, 28).map(([side]) => Math.sign(side));
+    expect(sides.filter((s, i) => i && s !== sides[i - 1]).length).toBeLessThanOrEqual(5);
+    expect(Math.max(...all.map(a => a[0])) - Math.min(...all.map(a => a[0]))).toBeGreaterThan(15);
   });
   test('is at nothing of it any more once it is thrown, or a web has it', () => {
     told(lowers, lines);

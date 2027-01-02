@@ -126,6 +126,16 @@ export class FourPoses {
       head: -0.3, look: 0.5, tail: [-0.5, 0.2, 1],
       steps: this.feet([[-2, 0], [2, 0], [2, 0], [-4, high * 0.05, -0.3]]) });
   }
+  // It has run its head against something: down upon its breast with its forelegs apart and its haunches up, its head
+  // hung to the floor and shaken slowly, twice and a half; and then it gets up.
+  dazed(part: number): Float32Array {
+    const { high } = this.to.m, down = Rig.eased(part, 0, 0.08) * (1 - Rig.eased(part, 0.86, 1));
+    const shakes = Math.sin(part * 5 * Math.PI) * down;
+    return this.row({ root: this.moved(-0.26 * down, [0, -high * 0.15 * down], 0.05 * shakes), bend: -0.08 * down,
+      neck: -0.14 * down, nape: -0.02 * down, head: 0.14 * down, jaw: 0.1 * down, look: shakes,
+      tail: [-0.5 * down, 0.1, 1], steps: this.feet([[-high * 0.06 * down, 0], [high * 0.04 * down, 0],
+        [high * 0.34 * down, 0, 0, 0.3 * down], [high * 0.28 * down, 0, 0, -0.3 * down]]) });
+  }
   // Its legs go from under it, and it comes down on its side.
   falls(part: number): Float32Array {
     const { m: { high, girth }, back } = this.to, down = Math.min(1, part / 0.45),
