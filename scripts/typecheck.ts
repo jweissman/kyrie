@@ -13,6 +13,8 @@
 // them.
 //   bun scripts/typecheck.ts [--fresh] [packages/kyr-lang …]      (run by `bun run typecheck`, in a slot)
 //     --fresh: with nothing kept, as CI does; a package named: it and its specs alone
+//     --tsc: by tsc itself, a process to a part, with nothing kept, as the night does (`bun run typecheck:tsc`): over
+//       the root in one program it had run out of node's own 4 GB
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { HiddenTypes } from './hidden-types';
@@ -24,7 +26,11 @@ export class Typecheck {
   // Every source read, by its path.
   readonly texts = new Map<string, string>();
   private shapes?: string[];
-  constructor(readonly root = '.') {}
+  // Where a compiler keeps what it found: each its own, for neither reads the other's.
+  readonly kept: string;
+  constructor(readonly root = '.', readonly by: 'tsgo' | 'tsc' = 'tsgo') {
+    this.kept = by === 'tsgo' ? Typecheck.kept : 'node_modules/.cache/tsc/parts-tsc';
+  }
   private glob(...patterns: string[]): string[] {
     return patterns.flatMap(p => [...new Bun.Glob(p).scanSync(this.root)]).filter(f => !f.includes('node_modules/')).sort();
   }
@@ -93,7 +99,7 @@ export class Typecheck {
   }
   // A part's project: read by others, it writes its declarations; read by nobody, it writes nothing.
   private config({ name, files, reads, read, base }: Part): string {
-    const { kept } = Typecheck, at = dirname(join(kept, name));
+    const { kept } = this, at = dirname(join(kept, name));
     return JSON.stringify({ extends: relative(at, base), include: [], exclude: [],
       files: files.map(f => relative(at, f)),
       references: reads.map(r => ({ path: relative(at, join(kept, `${r}.json`)) })),
@@ -108,7 +114,7 @@ export class Typecheck {
   write(parts = this.parts()): void {
     const whole = JSON.stringify({ files: [], references: parts.map(p => ({ path: `./${p.name}.json` })) });
     for (const [name, text] of [...parts.map(p => [p.name, this.config(p)] as const), ['whole', whole] as const]) {
-      const path = join(this.root, Typecheck.kept, `${name}.json`);
+      const path = join(this.root, this.kept, `${name}.json`);
       if (existsSync(path) && readFileSync(path, 'utf8') === text) { continue; }
       mkdirSync(dirname(path), { recursive: true });
       writeFileSync(path, text);
@@ -117,22 +123,25 @@ export class Typecheck {
   // Two checkers and one part at a time: four are five seconds sooner, and as much as half a gigabyte more. tsgo is
   // told to gather sooner above 2.5 GB (GOMEMLIMIT), so that it stays in the 3 GB `bun run typecheck` asks for.
   command(names = ['whole']): string[] {
-    return [resolve('node_modules/.bin/tsgo'), '-b', ...names.map(n => join(Typecheck.kept, `${n}.json`)),
-      '--checkers', '2', '--builders', '1'];
+    return [resolve('node_modules/.bin', this.by), '-b', ...names.map(n => join(this.kept, `${n}.json`)),
+      ...this.by === 'tsgo' ? ['--checkers', '2', '--builders', '1'] : []];
   }
   static main(argv: string[]): number {
-    const check = new Typecheck(), asked = argv.filter(a => !a.startsWith('--')).map(a => a.replace(/\/$/, ''));
+    const check = new Typecheck('.', argv.includes('--tsc') ? 'tsc' : 'tsgo'), asked = argv.filter(a => !a.startsWith('--')).map(a => a.replace(/\/$/, ''));
     const unknown = asked.filter(a => !check.packages().has(a));
     if (unknown.length) { throw new Error(`No package ${unknown.join(', ')}: ${[...check.packages().keys()].join(', ')}`); }
-    if (argv.includes('--fresh')) { rmSync(Typecheck.kept, { recursive: true, force: true }); }
+    if (check.by === 'tsc' || argv.includes('--fresh')) { rmSync(check.kept, { recursive: true, force: true }); }
     const parts = check.parts();
     check.write(parts);
     const hidden = HiddenTypes.found(check.texts, new Set(parts.filter(p => p.read).flatMap(p => p.files)));
     for (const place of hidden) { console.error(`${place}: a private member, which no other part can read the type of`); }
     const names = asked.flatMap(a => [a, `${a}-specs`]).filter(n => parts.some(p => p.name === n));
-    const { exitCode } = Bun.spawnSync(check.command(names.length ? names : undefined),
-      { stdout: 'inherit', stderr: 'inherit', env: { GOMEMLIMIT: '2500MiB', ...process.env } });
-    return exitCode || (hidden.length ? 1 : 0);
+    // A part after those beneath it; what stands on one that fails is told of it, and the rest are still checked.
+    const runs = check.by === 'tsc' ? (names.length ? names : parts.map(p => p.name)).map(n => [n])
+      : [names.length ? names : undefined];
+    const exits = runs.map(run => Bun.spawnSync(check.command(run),
+      { stdout: 'inherit', stderr: 'inherit', env: { GOMEMLIMIT: '2500MiB', ...process.env } }).exitCode);
+    return exits.find(e => e !== 0) ?? (hidden.length ? 1 : 0);
   }
 }
 if (import.meta.main) { process.exitCode = Typecheck.main(process.argv.slice(2)); }
