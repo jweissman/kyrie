@@ -33,7 +33,8 @@ describe('a ball of fire in the hall', () => {
     expect([gathers.length, hurls.length, bursts.length]).toEqual([1, 1, 1]);
     expect(hurls[0]!.tick - gathers[0]!.tick).toBe(Math.round(HallFireball.gathers * HallClock.ticks));
     expect(bursts[0]!.tick - hurls[0]!.tick).toBe(Math.round(hurls[0]!.lasts * HallClock.ticks));
-    const burnt = of(all, 'harms');
+    // By the burst itself: some of them burn on after it (OR-14410).
+    const burnt = of(all, 'harms').filter(h => h.with !== 'burning');
     expect(new Set(burnt.map(h => h.who))).toEqual(new Set(near.map(b => b.fighter.id)));
     for (const { with: what, way, who } of burnt) {
       // Each is struck outward from the middle of it, and not from whoever threw it.

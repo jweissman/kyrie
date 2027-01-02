@@ -195,7 +195,14 @@ export class HallFight {
     this.rules.falls(this.player.fighter, ability, on.fighter, { when, level: this.level, force });
     const more = this.player.fighter.shots?.[ability]?.back ?? 0;
     this.told({ with: ability, way: HallSpace.way(from, on.at), back: back + more });
-    if (this.rules.burning(ability)) { this.cold.thaws(on); }
+    this.warms(ability, on, when);
+  }
+  // Fire catches (DR-749): whoever a fire has come to thaws by it, and burns on if they have lived through it and no
+  // save of theirs keeps it off.
+  private warms(ability: string, on: Body, when: string): void {
+    if (!this.rules.burning(ability)) { return; }
+    this.cold.thaws(on);
+    if (HallRules.up(on.fighter)) { this.burning.lights(on, when); }
   }
   // A foe's own blow, as the rules have that, on whoever it is turned against.
   private gives(by: Body, on: Body, { when, force, from = this.player.at, back }: Falls): void {
@@ -253,6 +260,7 @@ export class HallFight {
       this.rules.does(player.fighter, act, foe.fighter.id, id + i * 1e6);
       this.told({ with: ability, way, bolt: id, back });
     }
+    this.warms(ability, foe, String(id));
   }
   // A stroke of whoever fights with arms has come to somebody.
   private hews(on: Body, { when, way, back, act = 'melee', force = 1 }: { when: string; way: Place; back: number;
