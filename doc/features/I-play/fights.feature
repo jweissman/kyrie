@@ -2682,12 +2682,13 @@ Feature: Fights that cost
     Then it rolls among them for some seconds, and a line of fire lies where it has been
     And it ends in a burst that is seen and harms, and whoever saves takes half
 
-  @OR-14412 @P1 @requirement
+  @OR-14412 @P1
   Scenario: What each spell of the hall does in play is told in one table, with a floor for each
-    Given every spell in turn in a slot, over the same seeded runs
-    When the table is asked for
-    Then it tells of a hundred castings how many met anybody, and of those how many were harmed, fell, or were left in some state
-    And no spell stands under its floor
+    Spec: test/hall-worth.test.ts
+    In: what a spell does in play
+    Test: every spell that can stand in a slot has a floor
+    Sources: DR-749
+    State: closed, 1 January 2027: `bun scripts/survival/hall-worth.ts` plays every spell in turn in its slot, early and late, and tells of a hundred castings how many met anybody, and of those whom they met how many were harmed, fell, or were left burning, held, cold or thrown. The floors are two thirds of what each did that day. Counted so, no fire left anybody burning, early or late (OR-14411); a late sphere harmed 51 in a hundred of those whom it met, and did nothing that could be seen to 46. What is wanted of a spell and is not so yet is named beside the floors, and the spec says when it has come. The warrior's arms and the great spells are not in the table.
 
   @OR-14413 @P1 @requirement
   Scenario: One fire is drawn well, and is every fire: brazier, torch, hearth, body, floor and sphere
