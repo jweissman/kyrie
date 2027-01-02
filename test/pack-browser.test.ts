@@ -39,11 +39,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the build and the pack by hand', ()
     await place(3).click();
     await gone('Fireball');
     await has(1, 'Burning Hands');
-    // By the keys it goes along the places that are its own, and what stood there is told before it is moved.
+    // By the keys it goes along the places that are its own, and what stood there is seen where it would go instead:
+    // to where the other was, which has a way for it too.
     await page.keyboard.press('Enter');
     await page.keyboard.press('ArrowUp');
     await page.keyboard.press('ArrowUp');
-    await has(1, 'Burning Hands goes back among your things.');
+    await has(1, 'Fireball');
+    await has(3, 'Burning Hands');
     await page.keyboard.press('Escape');
     await has(3, 'Fireball');
     await has(1, 'Burning Hands');
