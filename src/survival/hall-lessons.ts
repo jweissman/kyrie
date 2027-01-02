@@ -97,6 +97,13 @@ export class HallLessons {
   };
   private static readonly slots: Readonly<Record<SlotName, string>> = { primary: 'Primary', area: 'Area', aura: 'Aura',
     reaction: 'Reaction', signature: 'Signature' };
+  // What stands over the places of a charm, and what is asked there: of the signature's own charms each is another, and
+  // only the place is the same.
+  static over({ charm }: Offered): { name: string; asks: string } | undefined {
+    if (!charm) { return undefined; }
+    return this.signature[charm] ? { name: 'Your Signature', asks: 'How does it go?' }
+      : { name: this.charms[charm]!.name, asks: 'Where?' };
+  }
   // What is offered, in words, each in the order it is taken by.
   static told({ spells, charm, slots = [], masteries, again }: Offered): Choice[] {
     if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
