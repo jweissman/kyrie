@@ -2535,7 +2535,13 @@ Feature: Fights that cost
     Wanted: "Develop the elementary combat mechanisms, virtues, charms and buildlets" | the owner, 1 January (asks/2027-01-01-two-goals-and-thirty-levels.md; DR-737)
     How: at the fifth level and the fifteenth: a thing one is rewarded for doing, a way to begin, and a change to the signature; with the forms of DR-592.
       Acceptance: with one virtue changed and all else alike, a hand that plays to it does other things and does better
-    Status: open (1 Jan)
+    Status: open (1 Jan). In the hall (hall-virtue-0101; test/hall-virtues.test.ts, test/small/virtues.test.ts): four virtues, one offered at the fifth level
+      and another at the fifteenth. The tree rewards who stands, the moon who goes, the sword who has foes close about them, and the eye who is not harmed.
+      Each lays a condition of the rules on whoever plays while they do so, brings a spell or a charm, and changes the signature.
+      One mage of the fifteenth level with one virtue changed (12 seeds of 20 s each, how many fell, the middle): the hand that stands 389 with the tree, and
+      337 to 374 with the others; the hand among them 366 with the sword, and 117 to 343; the one that weaves 212 with the moon, 136 with the tree, but 248
+      with the sword and 322 with the eye; the one that keeps clear 281 with the eye, 198 and 207 with two, but 299 with the sword. So two of the four do
+      best with their own. Not done: that the moon and the eye do
     When: M22-beta, Game
 
   @OR-14371 @P1 @requirement
