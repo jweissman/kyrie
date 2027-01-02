@@ -133,7 +133,7 @@ float shaded(vec3 p, vec3 n) {
 }
 ${sunWords}`;
 // The same where the day goes on along a place (SolidDays): each point has the sun and the sky of where it is.
-const daysLit = `${DaysShader.light}${sunWords}`;
+export const daysLit = `${DaysShader.light}${sunWords}`;
 // The sky, by which way one looks, as light: about a low sun (lamp) by day, and dark with no sun.
 const heavens = `vec3 heaven(vec3 way) {
   float high = max(0., way.z), to = max(0., dot(way, normalize(lamp.xyz))), day = lamp.w < 6. ? 1. : 0.;
@@ -151,6 +151,11 @@ export const inPlace = `${owned}uniform highp sampler3D open, back; uniform vec4
 #define V (looks.w > .5 ? normalize(head.xyz - at) : vec3(0., .7546, .6562))
 #define none (looks.w > .5 ? heaven(normalize(at - head.xyz)) : unlit)
 ${heavens}
+// What is far off is lost in the air, for whoever sees it from their own eyes.
+vec3 hazed(vec3 c) {
+  if (haze.w <= 0. || looks.w < .5) { return c; }
+  return mix(c, heaven(normalize(vec3(at.xy - head.xy, 12.))), 1. - exp(-max(0., distance(at, head.xyz) - 9.) / haze.w));
+}
 float faded(vec3 p) { return smoothstep(1.1, 4.2, p.x - lo.x) * smoothstep(-.8, -4., p.x - lo.x - span.x); }`;
 export const lights = inPlace + lampLit;
 
@@ -332,7 +337,7 @@ void main() {
   // What is pointed at, within its own box: a little lighter, and most along its edges.
   vec3 within = step(chosen[0].xyz, at) * step(at, chosen[1].xyz); float told = within.x * within.y * within.z;
   c += told * (c * .45 + vec3(.05, .042, .028) * (.5 + 2.2 * pow(1. - clamp(dot(N, V), 0., 1.), 3.) + 1.4 * step(.5, edge)));
-  if (haze.w > 0. && looks.w > .5) { c = mix(c, heaven(normalize(vec3(at.xy - head.xy, 12.))), 1. - exp(-max(0., px * head.w - 9.) / haze.w)); }
+  c = hazed(c);
   colour = vec4(mix(none, c, faded(at) * smoothstep(-.6, -2.6, at.z - lo.z - span.z)
     * smoothstep(-.1, -2.4, at.y - lo.y - span.y)), far());
 }`; }

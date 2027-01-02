@@ -1,5 +1,5 @@
 import { wells } from '../effects/well-shader';
-import { grain, inPlace, seeing, sunLit } from './solid-shader';
+import { grain, inPlace, seeing } from './solid-shader';
 
 // What hangs in the air of a garden and what falls through it: mist, on a few wide sheets that lie along the sun's
 // way, so that whatever light comes down through the crown is seen on them as shafts; and falling water, on sheets
@@ -16,9 +16,9 @@ void main() {
   vec2 page2 = (gl_Position.xy * .5 + .5) * page.zw; bool gone = look.x > 1.5 && left(well, vec3(middle.z - flip.z - .6, middle.y - rows.z, 0.), page2) < .6;
   if (looks.w > .5 ? when.y > .5 : gone || before != when.y > .5) { gl_Position = vec4(2., 2., 2., 1.); }
 }`;
-export const airInks = `#version 300 es
+export const airInks = (light: string): string => `#version 300 es
 precision highp float; precision highp int; in vec3 at; in vec2 q; flat in vec4 told; out vec4 colour; uniform vec4 flip;
-${grain}${inPlace}${sunLit}
+${grain}${inPlace}${light}
 vec4 misted() {
   float far = gone(at.xy), k = gust(at.xy); vec3 p = vec3(at.xy - windy * far * .55, at.z - when.x * .07);
   float thick = noise(p * vec3(.42, .42, .6) + told.w) * .62 + noise(p * vec3(1.1, 1.1, 1.5) - told.w) * .3 + noise(p * 2.7) * .12;

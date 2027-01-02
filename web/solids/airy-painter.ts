@@ -19,11 +19,12 @@ export class AiryPainter {
   private readonly air: SolidProgram;
   private readonly kept = new Map<Airy, Drawn>();
   private sheet?: WebGLTexture;
-  constructor(private readonly card: GlCard) {
+  // light: the card's words for the light of the places that it is for.
+  constructor(private readonly card: GlCard, light: string) {
     const { gl } = card;
     this.near = new SolidProgram(gl, leafCorners, leafNear);
-    this.leaf = new SolidProgram(gl, leafCorners, leafInks);
-    this.air = new SolidProgram(gl, airCorners, airInks);
+    this.leaf = new SolidProgram(gl, leafCorners, leafInks(light));
+    this.air = new SolidProgram(gl, airCorners, airInks(light));
   }
   get ready(): boolean { return this.near.ready && this.leaf.ready && this.air.ready; }
   private of(airy: Airy): Drawn {
@@ -87,6 +88,7 @@ export class AiryPainter {
   // How far off each point is stays as it was.
   mist(airy: Airy, told: Told, pictures: Pictures): void {
     const { gl } = this.card, { sheets, of } = this.of(airy);
+    if (!of) { return; }
     this.air.use(told, pictures);
     gl.enable(gl.BLEND); gl.blendFuncSeparate(gl.ONE, gl.ONE_MINUS_SRC_ALPHA, gl.ZERO, gl.ONE); gl.depthMask(false);
     gl.bindVertexArray(sheets); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, of);

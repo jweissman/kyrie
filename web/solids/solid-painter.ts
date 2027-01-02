@@ -13,8 +13,7 @@ import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
-import { dayed, heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned,
-  sunSees } from './solid-shader';
+import { dayed, daysLit, heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunLit, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
 import type { Block, Four, SolidPlace, V } from './solid-types';
 import { SolidWarm } from './solid-warm';
@@ -37,7 +36,10 @@ export class SolidPainter {
   private readonly asked = new Set<string>();
   // Those for a lamp, and those for the sun.
   // And for what a garden has besides.
-  private airy?: AiryPainter;
+  private readonly airs: Partial<Record<Light, AiryPainter>> = {};
+  private airy(by: Light): AiryPainter {
+    return this.airs[by] ??= new AiryPainter(this.card, by === 'days' ? daysLit : sunLit);
+  }
   private readonly programs: Partial<Record<Light, Programs>> = {};
   private last?: { kept: Kept; told: Told };
   private static readonly none = Array<number>(12).fill(-99);
@@ -75,7 +77,7 @@ export class SolidPainter {
       const place = await this.warmed(name, made, { canvas, wait });
       const [w, h, d] = SoftLight.size(place);
       if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
-      if (place.airy) { this.airy!.ahead(place.airy); }
+      if (place.airy) { this.airy(by).ahead(place.airy); }
       const scene = new SolidScene(this.card, place, light, { lamp: made.lamp, net }), loose = new SolidLoose(scene,
         told.at);
       loose.ahead(arena);
@@ -87,7 +89,7 @@ export class SolidPainter {
   private static readonly soon = 900;
   private async warmed(name: string, made: Programs, { canvas, wait }: Pick<Frame, 'canvas'>
     & { wait: () => Promise<unknown> }): Promise<SolidPlace> {
-    const airy = SolidPlaces.leafy(name) ? this.airy ??= new AiryPainter(this.card) : undefined;
+    const airy = SolidPlaces.leafy(name) ? this.airy(SolidPlaces.light(name)) : undefined;
     const all = [...Object.values(made), ...airy ? [airy] : []], { card } = this, warm = new SolidWarm(card);
     const end = performance.now() + SolidPainter.soon;
     let ready = false;
@@ -184,9 +186,9 @@ export class SolidPainter {
       this.nearest(kept, told, seen);
       gl.depthFunc(gl.EQUAL);
       this.solids(kept, told, seen);
-      if (place.airy) { this.airy!.coloured(place.airy, told, scene.pictures); }
+      if (place.airy) { this.airy(place.days ? 'days' : 'sun').coloured(place.airy, told, scene.pictures); }
       gl.depthFunc(gl.LEQUAL);
-      if (place.airy) { this.airy!.mist(place.airy, told, scene.pictures); }
+      if (place.airy) { this.airy(place.days ? 'days' : 'sun').mist(place.airy, told, scene.pictures); }
       if (!wet) { return; }
       kept.by.water.use(told, { ...scene.pictures, glass: [gl.TEXTURE_2D, this.glass!.laid.picture] });
       scene.drawWater();
@@ -197,9 +199,9 @@ export class SolidPainter {
   before(): void {
     const { last, card: { gl } } = this;
     if (!last?.kept.scene.place.airy) { return; }
-    const { kept: { scene: { place: { airy }, pictures } }, told } = last;
+    const { kept: { scene: { place, pictures } }, told } = last;
     gl.disable(gl.DEPTH_TEST);
-    this.airy!.mist(airy, told, pictures);
+    this.airy(place.days ? 'days' : 'sun').mist(place.airy!, told, pictures);
     gl.enable(gl.BLEND);
   }
   // The box of what is pointed at, by the place's own squares: none of somebody, who is lit by whoever draws them.
@@ -224,7 +226,7 @@ export class SolidPainter {
     by.near.use(told);
     scene.draw(seen);
     loose.each(moved => { by.near.use({ moved }); });
-    if (scene.place.airy) { this.airy!.nearest(scene.place.airy, told); }
+    if (scene.place.airy) { this.airy(scene.place.days ? 'days' : 'sun').nearest(scene.place.airy, told); }
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
   }
   private solids({ scene, by, loose }: Kept, told: Told, seen: readonly Block[]): void {

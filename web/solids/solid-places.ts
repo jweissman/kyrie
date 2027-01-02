@@ -4,6 +4,7 @@ import { CourtStair } from './court-stair';
 import { CourtWalls } from './court-walls';
 import { ForestDays } from './forest-days';
 import { ForestLands } from './forest-lands';
+import { ForestLeaves } from './forest-leaves';
 import { ForestLie } from './forest-lie';
 import { ForestThings } from './forest-things';
 import { ForestTrees } from './forest-trees';
@@ -46,7 +47,7 @@ export class SolidPlaces {
     return name === 'quay-bay' || name === 'palace-court' ? 'lamp' : name === 'forest-road' ? 'days' : 'sun';
   }
   // And whether anything in it has leaves (Airy).
-  static leafy(name: string): boolean { return name === 'grove-corner' || name === 'wending-cross'; }
+  static leafy(name: string): boolean { return ['grove-corner', 'wending-cross', 'forest-road'].includes(name); }
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }
@@ -98,14 +99,13 @@ export class SolidPlaces {
   }
   // From morning in the fields to dusk on the heath (DR-757).
   private static forest(): SolidPlace {
-    const of = new Solids(), [wide, tall] = ForestPlan.size, { past } = ForestLie, days = ForestDays.all;
+    const of = new Solids(), leaves = new Leafage(), [wide, tall] = ForestPlan.size, { past } = ForestLie, days = ForestDays.all;
     new ForestLands(of).put(); new ForestThings(of).put(); new ForestTrees(of).put();
+    new ForestLeaves(of, leaves, ForestTrees.high).put();
     const { floats, faces, bodies, stairs } = of;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit(days[0]!.lamp), bright: days[0]!.bright,
-      water: -9,
-      edge: Infinity, foot: -50, lo: [-past, -past, -4.5], hi: [wide + past, tall + past - 1, 31.5], day: true,
-        each: 1.5, days,
-      falls: [-99, 0.9, 15, 3] };
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit(days[0]!.lamp), bright: days[0]!.bright, water: -9,
+      edge: Infinity, foot: -50, lo: [-past, -past, -4.5], hi: [wide + past, tall + past - 1, 31.5], day: true, each: 1.5, days,
+      falls: [-99, 0.9, 15, 3], airy: { leaves: leaves.cards, sheets: new Float32Array() } };
   }
   private static bay(): SolidPlace {
     const of = new Solids();
