@@ -2276,6 +2276,16 @@ Feature: Dungeons and sites
     In: the strongest lights on solids
     Test: matches full stable selection for mixed lights, attenuation, heights and daylight
 
+  Scenario: Cached solid readiness still reports a lost context
+    Spec: test/small/arena-painters.test.ts
+    In: solid programs and their warm-up
+    Test: reports context loss even after a program was successfully made
+
+  Scenario: A failed solid warm draw releases its temporaries and restores drawing
+    Spec: test/small/arena-painters.test.ts
+    In: solid programs and their warm-up
+    Test: releases all warm-up temporaries and restores drawing after a failed warm draw
+
   Scenario: Prepared own-eyes culling keeps reflection and boundary decisions
     Spec: test/solid-blocks.test.ts
     Test: prepared own-eyes culling preserves reflected and boundary clip decisions

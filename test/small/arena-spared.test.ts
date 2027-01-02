@@ -45,7 +45,8 @@ describe('what an arena does without', () => {
     expect(drawn.filter(part => !HallLedger.parts[part])).toEqual([]);
   });
   test('keeps a bounded recent frame history while its diagnostics are hidden, without drawing their table', () => {
-    const was = { document: globalThis.document, PerformanceObserver: globalThis.PerformanceObserver };
+    const was = { document: Object.getOwnPropertyDescriptor(globalThis, 'document'),
+      PerformanceObserver: Object.getOwnPropertyDescriptor(globalThis, 'PerformanceObserver') };
     const element = () => ({ append: () => undefined, hidden: false });
     Object.assign(globalThis, { document: { createElement: element },
       PerformanceObserver: { supportedEntryTypes: [] } });
@@ -65,7 +66,10 @@ describe('what an arena does without', () => {
       expect(ArenaFrames.late(gaps)).toEqual({ late: 6, longest: 100, rate: 60 });
     } finally {
       shown.mockRestore(); late.mockRestore();
-      Object.assign(globalThis, was);
+      for (const [name, descriptor] of Object.entries(was)) {
+        if (descriptor) { Object.defineProperty(globalThis, name, descriptor); }
+        else { Reflect.deleteProperty(globalThis, name); }
+      }
     }
   });
 });

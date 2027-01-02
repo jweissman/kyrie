@@ -15,6 +15,7 @@ export class SolidProgram {
   }
   // Whether the card has made it, where it can say so without one's waiting for it.
   get ready(): boolean {
+    if (this.gl.isContextLost()) { throw new Error('The card lost its context while making a program.'); }
     if (this.known) { return true; }
     const more = this.gl.getExtension('KHR_parallel_shader_compile');
     if (more && !(this.gl.getProgramParameter(this.made, more.COMPLETION_STATUS_KHR) as boolean)) { return false; }
