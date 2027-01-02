@@ -1,5 +1,7 @@
 import { grand } from './grand-measures';
+import { SquaredBody } from './solid-body';
 import type { Line, U, V } from './solid-types';
+import { Ways } from './solid-ways';
 import type { Solids } from './solids';
 
 // The king's gardens on their terraces: hedges cut low, so that nobody is hidden by one, in figures about a clipped
@@ -22,13 +24,19 @@ export class GrandGardens {
       const x = s < 0 ? 0.7 : wide - 0.7;
       of.piece({ at: [x, 16, 1.7], half: [0.3, 9.3, 1.7], stuff: 'wall', round: 0.05, fine: 3 });
       of.piece({ at: [x, 16, 3.45], half: [0.4, 9.4, 0.08], stuff: 'wall', shade: 1.3, round: 0.03, fine: 3 });
-      of.piece({ at: [x + s * 4.4, 14, up - 0.6], half: [4.1, 19, 0.2], stuff: 'leaf', shade: 0.9, round: 0, fine: 6 });
+      // Turf, and not the stuff of a hedge, whose clumps are square where they lie flat.
+      of.hung({ many: [2, 6], out: [0, 0, 1], stuff: 'grass', shade: 0.9,
+        at: GrandGardens.lawn.bind(undefined, x + s * 4.4 - 4.1) });
+      of.bodies.push(new SquaredBody([x + s * 4.4, 14, up - 0.6], [4.1, 19, 0.2], Ways.plain));
       for (let y = -3; y < 30; y += 2.9) {
         const size = r.of(1.5, 2.1);
         of.turned([x + s * r.of(2.4, 4.6), y, up - 0.4], GrandGardens.tree.map(([a, b]) => [a * size, b * size * 0.8]),
           'leaf', { sides: 12, shade: r.of(0.6, 0.9) });
       }
     }
+  }
+  private static lawn(this: void, left: number, a: number, b: number): V {
+    return [left + 8.2 * a, 38 * b - 5, grand.up - 0.4];
   }
   private hedge([x, y]: U, [a, b]: U, high = 0.5): void {
     this.of.piece({ at: [x, y, grand.up + high / 2], half: [a, b, high / 2], stuff: 'leaf', round: 0.05, rough: 0.025,

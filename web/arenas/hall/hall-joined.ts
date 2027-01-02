@@ -41,10 +41,16 @@ export class HallJoined {
     const flight = stairs.find(({ at: [l, t, w, h] }) => x >= l && y >= t && x <= l + w && y <= t + h);
     if (flight) { return HallJoined.step(flight, [x, y]); }
     const across = wide * fine;
-    return floors.find(({ grid }) => [[0, 0], [-1, 0], [0, -1], [-1, -1]].some(([a, b]) => {
-      const i = Math.round(x * fine) + a!, j = Math.round(y * fine) + b!;
-      return i >= 0 && j >= 0 && i < across && j < tall * fine && !grid[j * across + i];
-    }))?.up ?? 0;
+    // Under what stands on a floor it is as high as that floor is about it.
+    for (let out = 0; out <= 2 * fine; out += fine / 4) {
+      const about = [-1 - out, 0, out].flatMap(a => [-1 - out, 0, out].map(b => [a, b] as const));
+      const on = floors.find(({ grid }) => about.some(([a, b]) => {
+        const i = Math.round(x * fine) + a, j = Math.round(y * fine) + b;
+        return i >= 0 && j >= 0 && i < across && j < tall * fine && !grid[j * across + i];
+      }));
+      if (on) { return on.up; }
+    }
+    return 0;
   }
   private static step({ at: [l, t, w, h], up, from, to }: Flight, [x, y]: Point): number {
     return from + (to - from) * [(x - l) / w, (y - t) / h, (l + w - x) / w, (t + h - y) / h][up]!;

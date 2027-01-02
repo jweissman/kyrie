@@ -46,7 +46,8 @@ export class HallRoom {
     return this.told(HallJoined.of(sheet(kind), sheet));
   }
   private static none(this: void): undefined { /* It has no other storey. */ }
-  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water' | 'brinks' | 'throws'> & Measured & Stands): Floor {
+  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water' | 'brinks' | 'throws'> & Measured & Stands
+    & Partial<Pick<Arena, 'bolt'>>): Floor {
     const step = Runs.laid(arena.step, arena.wide * arena.tall * arena.fine ** 2);
     for (const { at } of arena.water ?? []) { this.stops(step, arena, at); }
     const about = [...arena.storeyed ? this.about(arena) : [], ...(arena.brinks ?? []).map(b => this.round(b.at))];
@@ -56,7 +57,7 @@ export class HallRoom {
     if (sheer) { HallSheer.stops(step, arena, sheer); }
     if (arena.storeyed) { this.shut(step, arena); }
     const flies = sheer ? HallSheer.flies(arena, arena.pointed) : brinks ? this.past(arena, brinks)
-      : (arena.water || about.length) && arena.step;
+      : arena.storeyed?.solids?.wet ? arena.bolt : (arena.water || about.length) && arena.step;
     return { ...this.measured(arena), step: Runs.of(step), ...flies && { flies }, ...brinks && { brinks },
       ...throws && { throws }, ...sheer && { ground: sheer }, start: arena.start.at,
       doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
