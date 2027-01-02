@@ -17,7 +17,9 @@ class Walked {
     const { step, fine } = PlanStops.of(plan, stops ? { stops } : {}), wide = plan.width * fine;
     const at = from.map(([x, y]) => Math.floor(y * fine) * wide + Math.floor(x * fine)).filter(s => !step[s]);
     const seen = new Set(at);
-    for (const s of seen) { for (const n of [s - 1, s + 1, s - wide, s + wide]) { if (step[n] === 0) { seen.add(n); } } }
+    for (const s of seen) {
+      for (const n of [s - 1, s + 1, s - wide, s + wide]) { if (step[n] === 0) { seen.add(n); } }
+    }
     return { all: step.filter(s => !s).length / fine ** 2, come: seen.size / fine ** 2 };
   }
   // Whether anything stands between two places.
@@ -32,7 +34,8 @@ class Walked {
 }
 
 describe('a great place of the castle', () => {
-  for (const [name, place, least] of [['the king\'s gardens', KingsGardens, 8000], ['the great ward', GreatWard, 18000]] as const) {
+  for (const [name, place, least] of [['the king\'s gardens', KingsGardens, 8000],
+    ['the great ward', GreatWard, 18000]] as const) {
     test(`is as large as it is planned, and all of it is come to on foot: ${name}`, () => {
       const floors = Walked.floors(place);
       let all = 0;

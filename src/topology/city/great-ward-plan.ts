@@ -25,7 +25,8 @@ export class GreatWardPlan {
     coin: [148, 102, 9, 9],
     salt: [126, 163, 9, 9], bells: [60, 114, 9, 9], dust: [35, 118, 9, 9] };
   // How high each of them is, without its head.
-  static readonly highs: Readonly<Record<string, number>> = { law: 30, lamps: 34, coin: 27, salt: 24, bells: 32, dust: 28 };
+  static readonly highs: Readonly<Record<string, number>> = { law: 30, lamps: 34, coin: 27, salt: 24, bells: 32,
+    dust: 28 };
   static readonly houses: readonly WardHouse[] = [
     { id: 'sparrow', name: 'The Brazen Sparrow', at: [37, 64, 15, 12], door: 1, along: 7 },
     { id: 'draper', name: 'Mistress Pardew\'s', at: [58, 65, 11, 11], door: 1, along: 4 },

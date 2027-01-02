@@ -1,5 +1,7 @@
 import { GardenPlan } from '../../src/topology/city/garden-plan';
 import type { Rect } from '../../src/topology/city/squares';
+import { LevelWater } from './level-water';
+import { RoundFall } from './round-fall';
 import { SolidStair } from './solid-stair';
 import type { Finish, Line, U } from './solid-types';
 import type { Solids } from './solids';
@@ -103,14 +105,9 @@ export class GardensRough {
       landing[3]]] as const) {
       this.box(at, [-0.2, up - 0.14], wall); this.box(at, [up - 0.14, up], top);
     }
-    const rail = (at: Rect): void => {
-      this.box(at, [up, up + 0.75], { ...wall, shade: 1.3 });
-      this.box([at[0] - 0.06, at[1] - 0.06, at[2] + 0.12, at[3] + 0.12], [up + 0.75, up + 0.87],
-        { ...wall, shade: 1.6 });
-    };
     for (const at of [[x - 1, y + h - 0.3, 53, 0.3], [58, y + h - 0.3, 6, 0.3], [x + w - 0.3, y - 0.1, 0.3, h],
       [59, y, 5, 0.3],
-      [x - 1, 40, 0.3, 15], [x - 1, 39.8, 44, 0.3]] as const) { rail(at); }
+      [x - 1, 40, 0.3, 15], [x - 1, 39.8, 44, 0.3]] as const) { this.rail(at, up); }
     for (let a = x + 4; a < 52; a += 6) { this.box([a, y + h, 0.9, 0.45], [0, up - 0.2], { ...wall, shade: 1.15 }); }
     for (const [a, b, c, d] of beds) {
       this.box([a, b, c, d], [up, up + 0.35], { ...wall, shade: 1.2 });
@@ -147,9 +144,13 @@ export class GardensRough {
       d]] as const) {
       this.box(at, [0, 0.4], { stuff: 'wall', shade: 1.5 });
     }
-    of.hung({ many: [12, 6], out: [0, 0, 1], stuff: 'pool', shade: 9, worn: () => 0.8,
-      at: (u, v) => [a + 0.3 + (c - 0.6) * u,
-      b + 0.3 + (d - 0.6) * v, 0.28] });
+    of.hung(new LevelWater([a + 0.3, b + 0.3, c - 0.6, d - 0.6], 0.28, 0.8).sheet({ many: [12, 6], shade: 9 }));
+  }
+  private rail(at: Rect, up: number): void {
+    const wall = { stuff: 'wall', fine: 4 } as const;
+    this.box(at, [up, up + 0.75], { ...wall, shade: 1.3 });
+    this.box([at[0] - 0.06, at[1] - 0.06, at[2] + 0.12, at[3] + 0.12], [up + 0.75, up + 0.87],
+      { ...wall, shade: 1.6 });
   }
   tree([x, y]: U, size: number): void {
     const { of, of: { chance: r } } = this, tall = 5.2 * size;
@@ -169,9 +170,7 @@ export class GardensRough {
     of.turned(at, [[0.9, 0.5], [0.5, 1.4], [0.5, 2.3], [2.4, 2.9], [2.5, 3.05], [0.4, 3], [0.3, 4.4], [1.2, 4.8],
       [1.2, 4.9], [0, 4.9]], 'wall', pale);
     for (const [out, top, foot] of [[2.6, 3, 0.6], [1.35, 4.9, 3]] as const) {
-      of.hung({ many: [24, 4], stuff: 'fall', whole: true, about: d => [133, 63, top - (top - foot) * d],
-        at: (u, d) => [133 + Math.cos(u * 6.283) * (out + d * 0.5), 63 + Math.sin(u * 6.283) * (out + d * 0.5),
-          top - (top - foot) * d] });
+      of.hung(new RoundFall([133, 63], out, top, foot).sheet());
     }
   }
 }

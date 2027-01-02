@@ -1,6 +1,7 @@
 import { GardenPlan } from '../../src/topology/city/garden-plan';
 import { Squares, type Rect } from '../../src/topology/city/squares';
 import { GardensRough } from './gardens-rough';
+import { LevelWater } from './level-water';
 import { SolidStair } from './solid-stair';
 import type { U, V } from './solid-types';
 import type { Solids } from './solids';
@@ -11,22 +12,26 @@ export class GardensWaters {
   private static readonly over = 0.03;
   constructor(private readonly of: Solids) {}
   put(): void { this.stream(); this.lake(); this.stones(); this.decks(); this.ribs(); }
+  // Through the second and the third of four, so far on from the one to the other.
+  private static curve(this: void, t: number, [p, q, r, s]: readonly [number, number, number, number]): number {
+    return q + 0.5 * t * (r - p + t * (2 * p - 5 * q + 4 * r - s + t * (3 * (q - r) + s - p)));
+  }
+  private static shallow(this: void): number { return 0.55; }
   // So far down the stream, from 0 at the grove to 1 at the lake, and so far across it.
   private static on(this: void, across: number, down: number): V {
     const { stream, half } = GardenPlan, last = stream.length - 1;
     const far = Math.max(0, Math.min(last - 0.001, down * last)), i = Math.floor(far);
     const before = stream[Math.max(0, i - 1)]!, after = stream[Math.min(last, i + 2)]!;
     const [a, b] = stream[i]!, [c, d] = stream[i + 1]!;
-    const t = far - i, curve = (p: number, q: number, r: number, s: number): number => q + 0.5 * t * (r - p
-      + t * (2 * p - 5 * q + 4 * r - s + t * (3 * (q - r) + s - p)));
-    const way = [curve(before[0], a, c, after[0]), curve(before[1], b, d, after[1])] as const;
+    const t = far - i, { curve } = GardensWaters;
+    const way = [curve(t, [before[0], a, c, after[0]]), curve(t, [before[1], b, d, after[1]])] as const;
     const long = Math.hypot(c - a, d - b), out = (across - 0.5) * 2 * half;
     return [way[0] + (d - b) / long * out, way[1] - (c - a) / long * out, GardensWaters.over];
   }
   private stream(): void {
     const { of, of: { chance: r } } = this;
     of.hung({ many: [6, 70], out: [0, 0, 1], stuff: 'pool', shade: 109, whole: true, at: GardensWaters.on,
-      worn: () => 0.55 });
+      worn: GardensWaters.shallow });
     for (let i = 0; i < 64; i++) {
       for (const side of [-0.06, 1.06]) {
         const [x, y] = GardensWaters.on(side, (i + r.next()) / 64);
@@ -41,10 +46,12 @@ export class GardensWaters {
   }
   private lake(): void {
     const { of, of: { chance: r } } = this, { at: [x, y], wide, deep } = GardenPlan.lake;
-    const turned = (a: number, far: number): U => [x + Math.cos(a) * wide * far, y + Math.sin(a) * deep * far];
-    of.hung({ many: [40, 8], out: [0, 0, 1], stuff: 'pool', shade: 12, whole: true, worn: () => 0.8,
-      at: (a, b) => [...turned(a * 2 * Math.PI, 0.02 + b * 0.98), GardensWaters.over + 0.005] });
-    for (let i = 0; i < 54; i++) { this.rock(turned(i / 54 * 2 * Math.PI, 1.02), r.of(0.3, 0.7)); }
+    of.hung(new LevelWater([x - wide, y - deep, 2 * wide, 2 * deep], GardensWaters.over + 0.005, 0.8, true)
+      .sheet({ many: [40, 8], shade: 12 }));
+    for (let i = 0; i < 54; i++) {
+      const turn = i / 54 * 2 * Math.PI;
+      this.rock([x + Math.cos(turn) * wide * 1.02, y + Math.sin(turn) * deep * 1.02], r.of(0.3, 0.7));
+    }
   }
   private stones(): void {
     const { of, of: { chance: r } } = this;
@@ -59,9 +66,9 @@ export class GardensWaters {
     const { of } = this, { storey, stairs: { first_turn: first, second_turn: second }, size, aviary } = GardenPlan;
     const holes: readonly Rect[] = [first, second, first];
     for (const [i, hole] of holes.entries()) {
-      const up = (i + 1) * storey, near = ([x, y]: Rect): boolean => GardenPlan.far([x, y], aviary.at) < aviary.wide
-        + 2;
-      for (const [x, y, w, h] of new Squares(size, GardenPlan.floor(i + 1).filter(near)).less([hole]).rects()) {
+      const up = (i + 1) * storey, near = GardenPlan.floor(i + 1).filter(([x, y]) =>
+        GardenPlan.far([x, y], aviary.at) < aviary.wide + 2);
+      for (const [x, y, w, h] of new Squares(size, near).less([hole]).rects()) {
         of.piece({ at: [x + w / 2, y + h / 2, up - 0.1], half: [w / 2, h / 2, 0.1], stuff: 'wood', round: 0.01,
           fine: 3, shade: 1.3 });
       }
@@ -74,10 +81,11 @@ export class GardensWaters {
     }
   }
   private round(out: number, z: number, thick: number): void {
-    const { of } = this, [x, y] = GardenPlan.aviary.at, many = 24;
-    const on = (i: number): V => [x + Math.cos(i / many * 2 * Math.PI) * out, y + Math.sin(i / many * 2 * Math.PI)
-      * out, z];
-    for (let i = 0; i < many; i++) { of.beam(on(i), on(i + 1), [thick, thick], { stuff: 'iron', shade: 1.6, fine: 4 });
+    const [x, y] = GardenPlan.aviary.at, many = 24;
+    const ring = Array.from({ length: many + 1 }, (_, i): V => [x + Math.cos(i / many * 2 * Math.PI) * out,
+      y + Math.sin(i / many * 2 * Math.PI) * out, z]);
+    for (const [i, to] of ring.slice(1).entries()) {
+      this.of.beam(ring[i]!, to, [thick, thick], { stuff: 'iron', shade: 1.6, fine: 4 });
     }
   }
   // Its ribs, which meet over the tree in a crown; and the tree.

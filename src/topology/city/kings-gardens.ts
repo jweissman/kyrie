@@ -33,10 +33,14 @@ export class KingsGardens {
     .map(([x, y, w, h], i) => ({ id: `over_${i + 1}`, from: 1, to: 6, roof: 'flat' as const, stuff: 'timber' as const,
       outline: Ward.box([x!, y!, w!, h!]) }));
   static readonly kinds: readonly string[] = Object.keys(this.floors);
+  // A place of the grove, which has measures of its own, by those of the whole.
+  private static grove(this: void, [x, y, w, h]: Rect): Rect {
+    const [dx, dy] = GardenPlan.grove;
+    return [x + dx, y + dy, w, h];
+  }
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
-    const { size, storey, grove: [dx, dy], stairs } = GardenPlan, ward = new Ward(size, { 0: 'paving' }, storey);
-    const grove = ([x, y, w, h]: Rect): Rect => [x + dx, y + dy, w, h];
+    const { grove } = this, { size, storey, stairs } = GardenPlan, ward = new Ward(size, { 0: 'paving' }, storey);
     const [broad, narrow, higher, logs] = ([[1, 14, 2, 5], [17, 9, 2, 4], [4, 3, 3, 4],
       [18, 4, 2, 3]] as const).map(grove);
     // The great stone by the pool stops one, and the way goes on both sides of it.

@@ -1,5 +1,6 @@
 import { GreatWardPlan } from '../../src/topology/city/great-ward-plan';
 import type { Rect } from '../../src/topology/city/squares';
+import { LevelWater } from './level-water';
 import { SolidStair } from './solid-stair';
 import type { Finish, U, V } from './solid-types';
 import type { Solids } from './solids';
@@ -27,8 +28,7 @@ export class WardRough {
   private canal(): void {
     const { of, of: { chance: r } } = this, { canal: [x, y, w, h], bridges } = GreatWardPlan, { deep } = WardRough;
     for (let b = y - 5; b < y + h + 8; b += 10) {
-      of.hung({ many: [8, 8], out: [0, 0, 1], stuff: 'pool', shade: 111, worn: () => 0.85, whole: true,
-        at: (i, j) => [x + w * i, b + 10 * j, deep] });
+      of.hung(new LevelWater([x, b, w, 10], deep, 0.85).sheet({ many: [8, 8], shade: 111 }));
       for (const a of [x - 0.35, x + w - 0.25]) {
         this.box([a, b, 0.6, 9.96], [deep - 0.8, 0.02], { stuff: 'wall', shade: 0.85 });
         this.box([a - 0.08, b, 0.76, 9.96], [0.02, 0.24], { stuff: 'wall', shade: 1.3 });
@@ -53,23 +53,26 @@ export class WardRough {
     for (const s of [-2.1, 1.95]) { this.box([x - 0.75, y + s, 1.5, 0.15], [deep, deep + 0.6], look); }
   }
   // About the ring, where no street comes in: a wall on arches, all of one height.
+  private off(turn: number, far: number, up: number): V {
+    const { at: [x, y] } = GreatWardPlan.ring;
+    return [x + Math.cos(turn) * far, y + Math.sin(turn) * far, up];
+  }
   private arches(): void {
     const { at: [x, y], wide } = GreatWardPlan.ring, { of } = this, many = 66;
     for (let i = 0; i < many; i++) {
       const turn = i / many * 2 * Math.PI, half = Math.PI / many, [c, s] = [Math.cos(turn), Math.sin(turn)];
       if ([-1, 0, 1].some(k => GreatWardPlan.open([x + Math.cos(turn + k * half) * (wide + 2),
         y + Math.sin(turn + k * half) * (wide + 2)]))) { continue; }
-      const ways = [[c, s, 0], [-s, c, 0], [0, 0, 1]] as const satisfies readonly V[], far = (r: number,
-        z: number): V => [x + c * r, y + s * r, z];
+      const ways = [[c, s, 0], [-s, c, 0], [0, 0, 1]] as const satisfies readonly V[];
       const long = half * (wide + 2.4), stone = { stuff: 'wall', ways, round: 0.04, fine: 4 } as const;
-      of.piece({ ...stone, at: far(wide + 3.1, 4.3), half: [0.9, long + 0.14, 4.3], shade: 0.95 });
-      of.piece({ ...stone, at: far(wide + 1.3, 5.8), half: [1, long, 2.5], shade: 1.2 });
-      of.piece({ ...stone, at: far(wide + 1.25, 8.45), half: [1.25, long + 0.02, 0.17], shade: 1.5 });
-      of.piece({ ...stone, at: far(wide + 1.25, 3.45), half: [1.15, long, 0.13], shade: 1.5 });
+      of.piece({ ...stone, at: this.off(turn, wide + 3.1, 4.3), half: [0.9, long + 0.14, 4.3], shade: 0.95 });
+      of.piece({ ...stone, at: this.off(turn, wide + 1.3, 5.8), half: [1, long, 2.5], shade: 1.2 });
+      of.piece({ ...stone, at: this.off(turn, wide + 1.25, 8.45), half: [1.25, long + 0.02, 0.17], shade: 1.5 });
+      of.piece({ ...stone, at: this.off(turn, wide + 1.25, 3.45), half: [1.15, long, 0.13], shade: 1.5 });
       of.turned([x + Math.cos(turn + half) * (wide + 0.8), y + Math.sin(turn + half) * (wide + 0.8), 0],
         [[0.5, 0], [0.5, 0.3], [0.36, 0.4], [0.33, 2.9], [0.52, 3.15], [0.52, 3.35]], 'wall',
           { sides: 10, shade: 1.45 });
-      if (i % 2) { of.piece({ stuff: 'pane', ways, round: 0, at: far(wide + 0.3, 6), half: [0.03, 0.42, 0.9] }); }
+      if (i % 2) { of.piece({ stuff: 'pane', ways, round: 0, at: this.off(turn, wide + 0.3, 6), half: [0.03, 0.42, 0.9] }); }
     }
   }
   // Dry: leaves and dust lie in it, and seven stone people hold up a bowl that nothing falls from.
@@ -100,8 +103,8 @@ export class WardRough {
     for (const s of [x - 1, x + w + 0.5]) { this.box([s, y - 3, 0.5, h + 3], [up, up + 0.95], { ...wall, shade: 1.3 });
     }
     // Over it is the wall of the court, with its gate, and behind that the towers of the old fortress.
-    for (const [a, b] of [[-8, 112], [120, 112]] as const) { this.box([a === 120 ? 113 : a, -4, a === 120 ? 117 : 111,
-      1.5], [0, up + 4.6], { ...wall, fine: 12 }); void b; }
+    for (const [a, wide] of [[-8, 111], [113, 117]] as const) { this.box([a, -4, wide, 1.5], [0, up + 4.6], { ...wall,
+      fine: 12 }); }
     this.box([101, -4.4, 14, 2], [up + 4.6, up + 7], { ...wall, shade: 1.3 });
     for (const [a, size, high] of [[72, 11, 21], [88, 8, 17], [121, 8, 18], [135, 12, 24]] as const) {
       this.box([a, -18, size, size], [0, high], { ...wall, shade: 0.8, fine: 12 });

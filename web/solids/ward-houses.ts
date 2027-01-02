@@ -1,6 +1,6 @@
 import { GreatWardPlan, type WardHouse } from '../../src/topology/city/great-ward-plan';
 import type { Rect } from '../../src/topology/city/squares';
-import type { Finish, U } from './solid-types';
+import type { U } from './solid-types';
 import type { Solids } from './solids';
 import { WardRough } from './ward-rough';
 
@@ -48,19 +48,15 @@ export class WardHouses {
   }
   // Its walls stand about its floor, with the gap of its door, and its roof on those.
   private entered(house: WardHouse): void {
-    const { at, door, along } = house, [x, y, w, h] = at, high = Math.min(w, h) > 14 ? 6.4 : 4.4,
-      look = { stuff: 'wall', shade: 1.35, fine: 8 } as const;
+    const { at, door, along } = house, [x, y, w, h] = at, high = Math.min(w, h) > 14 ? 6.4 : 4.4;
     const sides: readonly (readonly [Rect, boolean])[] = [[[x + w - 1, y, 1, h], false], [[x, y + h - 1, w, 1], true],
       [[x, y, 1, h], false], [[x, y, w, 1], true]];
     for (const [i, [[a, b, c, d], level]] of sides.entries()) {
-      const wall = ([p, q, r, s]: Rect, z: U): void => { this.rough.box([p + 0.25, q + 0.25, r - 0.5, s - 0.5], z,
-        look); };
-      const grown = ([p, q, r, s]: Rect): Rect => level ? [p - 0.25, q, r + 0.5, s] : [p, q - 0.25, r, s + 0.5];
-      if (i !== door) { wall(grown([a, b, c, d]), [0, high]); continue; }
+      if (i !== door) { this.wall([a, b, c, d], level, [0, high]); continue; }
       const parts: readonly Rect[] = level ? [[a, b, along, d], [a + along + 3, b, c - along - 3, d]] : [[a, b, c,
         along], [a, b + along + 3, c, d - along - 3]];
-      for (const p of parts) { wall(grown(p), [0, high]); }
-      wall(grown(level ? [a + along, b, 3, d] : [a, b + along, c, 3]), [2.5, high]);
+      for (const p of parts) { this.wall(p, level, [0, high]); }
+      this.wall(level ? [a + along, b, 3, d] : [a, b + along, c, 3], level, [2.5, high]);
     }
     this.rough.box([x + 0.9, y + 0.9, w - 1.8, h - 1.8], [-0.1, 0.04], { stuff: 'wood', shade: 1, round: 0,
       cast: false });
@@ -69,6 +65,11 @@ export class WardHouses {
     const [p, q, r, s] = GreatWardPlan.doorway(house), sign = [[1.6, 1], [1, 1.4], [-1.6, 1], [1, -1.4]][door]!;
     this.rough.box([p + r / 2 + sign[0]! - 0.5, q + s / 2 + sign[1]!, 1, 0.1], [2.7, 3.4], { stuff: 'wood',
       shade: 1.6 });
+  }
+  // Half a square thick, and so much longer at both ends that it meets the next.
+  private wall([x, y, w, h]: Rect, level: boolean, z: U): void {
+    const [a, b] = level ? [0, 0.25] : [0.25, 0];
+    this.rough.box([x + a, y + b, w - 2 * a, h - 2 * b], z, { stuff: 'wall', shade: 1.35, fine: 8 });
   }
   // Against its north wall, where nobody walks into them: shelves, and a hearth.
   private furnished([x, y, w]: Rect): void {
