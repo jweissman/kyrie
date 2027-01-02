@@ -115,10 +115,13 @@ export class BuildPage {
     const on = this.held ? cell === this.aim : cell === this.on, moved = !!this.held && id !== place.thing;
     const says = at ? [at.says, ...at.charms, ...on && this.held && at.then ? [at.then] : []] : id ? [] : [wants];
     const why = on && this.not ? [this.not] : [];
+    // Of what is offered, how it is put there, which nothing else on the page tells.
+    const n = on && this.held ? (this.told!.offers ?? []).indexOf(this.held) + 1 : 0;
+    const puts = n ? [`Press ${n} again, or here, to take it.`] : [];
     const { name, dots } = (on ? at?.offered : undefined) ?? {};
     BuildDrawn.line(this.lines.get(cell)!, { name: name ?? thing?.name ?? 'Nothing yet', dots: dots ?? thing?.dots ?? 0, when, slot, on,
       quiet: !thing || (!!this.held && !this.of(this.held)!.at[cell] && !on),
-      words: on || (moved && !!id) ? [...why, ...says] : [] });
+      words: on || (moved && !!id) ? [...why, ...says, ...puts] : [] });
   }
   // Of a thing that stands nowhere: what it would do in each place; or what wearing it changes.
   private says(key: string): string[] {
