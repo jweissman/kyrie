@@ -50,6 +50,9 @@ export class HallFilm {
     [-8.4, 1]];
   private static readonly crowds: readonly Place[] = [[5, -1.6], [5.8, -2.2], [5.9, -1], [6.7, -1.7], [-5, 1.5],
     [-5.7, 0.8], [-5.9, 2.1], [-6.7, 1.4]];
+  // And so far off from one another that not the widest ball is over both.
+  private static readonly asunder: readonly Place[] = [[7.5, -2.6], [8.3, -3.2], [8.4, -2], [9.2, -2.7], [-7.5, 2.4],
+    [-8.2, 1.7], [-8.4, 3], [-9.2, 2.3]];
   // Two crowds of five, one to either side, and no further off than most spells go.
   private static readonly pairs: readonly Place[] = [1, -1].flatMap(way => [[5, 0], [5.6, -0.9], [5.7, 0.9],
     [6.5, -0.4], [6.6, 0.6]].map(([x, y]): Place => [x! * way, y!]));
@@ -91,7 +94,8 @@ export class HallFilm {
     thorns: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], lasts: 2.6 },
     'thorns more': { goes: 0, foes: [...this.round(2.4), ...this.round(5)], lasts: 3.2 },
     // What goes on from where it burst is seen where there is another crowd not far from there.
-    'ball chain': { goes: 0, foes: [...this.crowds, [6.4, 4.2], [7.2, 4.9], [6.1, 5.3], [7, 3.9]], slow: 0.2, across: 21 },
+    'ball fork': { goes: 0, foes: this.asunder, slow: 0.3, across: 21 },
+    'ball chain': { goes: 0, foes: [...this.asunder, [6.4, 4.2], [7.2, 4.9], [6.1, 5.3], [7, 3.9]], slow: 0.2, across: 21 },
     'outburst chain': { goes: 0, foes: [...this.near, [-3.4, 0.4], ...this.sidesAt(8), ...this.sidesAt(10)],
       slow: 0.9, across: 17, lasts: 3 },
     'flaming_sphere chain': { goes: 1.2, foes: [...this.ahead, ...this.round(9), ...this.round(11)],
