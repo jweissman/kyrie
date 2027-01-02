@@ -15,7 +15,7 @@ export class HallImages implements Stands {
   private static readonly is = { status: 'mirror_images', rests: 6, most: 4, off: 2.7, nearer: 0.45,
     least: 0.9 } as const;
   readonly ability = HallImages.spell;
-  private ready = 0;
+  ready = 0;
   private all: Image[] = [];
   private made = 0;
   // How many times they have stood up.

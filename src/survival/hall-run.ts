@@ -79,7 +79,9 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    const { standing } = this.self;
+    this.fight.slots.holds(standing.map(s => s.spell), this.self.charms,
+      Object.fromEntries(standing.map(s => [s.spell, s.slot])));
     this.fight.arms?.holds(this.self.arms);
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }

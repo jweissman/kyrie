@@ -325,6 +325,7 @@ export class HallFight {
   private hangs(by: Body, from: Place, to: Place): Place | undefined {
     const { player } = this, at = HallRules.up(player.fighter) ? this.slots.hangs(from, to) : undefined;
     if (at) {
+      this.slots.blown(this.tick);
       this.rules.does(by.fighter, this.rules.weaker('melee', 1), player.fighter.id, this.tick);
       this.told({ with: 'melee', way: HallSpace.way(by.at, player.at) });
     }
@@ -335,6 +336,7 @@ export class HallFight {
   private cast(by: Body, ability: string): boolean {
     const { player, player: { fighter } } = this, { hp } = fighter;
     if (!HallRules.up(fighter)) { return false; }
+    this.slots.blown(this.tick);
     if (player.wards) { this.say({ kind: 'wards', who: fighter.id, left: --player.wards }); return false; }
     this.rules.falls(by.fighter, ability, fighter, { when: String(this.tick), level: 3, force: 0.5 });
     this.told({ with: ability, way: HallSpace.way(by.at, player.at) });
@@ -354,6 +356,7 @@ export class HallFight {
     if (!HallRules.up(on.fighter)) { return false; }
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
+    if (on === this.player) { this.slots.blown(this.tick); }
     if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return false; }
     const you = on === this.player;
     if (you && (this.slots.turns(by) || this.arms?.turns(by))) { return false; }
