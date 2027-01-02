@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { Anatomy } from '../scripts/models/anatomy';
 import { Plate } from '../scripts/models/plate';
-import { Sitter } from '../scripts/models/sitter';
+import { Sitter, type Study } from '../scripts/models/sitter';
 import { CreaturesTold } from '../src/cli/creatures-told';
 import { SiteBuild } from '../src/cli/site-build';
 import { BeastList } from '../web/arenas/beasts/beast-list';
@@ -137,6 +137,37 @@ test('the study draws every body in the same six poses, including both rat rigs'
       expect(study.points.every(p => p.at.every(Number.isFinite)), id).toBe(true);
       const plate = new Plate(48, 48).draw(study, { focus: 'whole', yaw: 1, pitch: 0.2, mode: 'Silhouette', zoom: 1 });
       expect(plate.pixels.includes(255), id).toBe(true);
+    }
+  }
+});
+
+// Trace the outer arm at one-unit intervals down from the clavicle, after the
+// build and adult proportions have been applied. A pointed cap turns all at once.
+function breadth({ faces, points }: Study, side: number, height: number): number {
+  let wide = 0;
+  for (const face of faces) {
+    for (const [i, n] of face.entries()) {
+      const [, y, z] = points[n]!.at, [, other, low] = points[face[(i + 1) % 3]!]!.at;
+      if (z >= height && low < height) {
+        wide = Math.max(wide, side * (other + (y - other) * (height - low) / (z - low)));
+      }
+    }
+  }
+  return wide;
+}
+
+test('the shoulder rounds into the upper arm on both builds and under each cut of clothing', () => {
+  for (const id of ['human', 'woman']) {
+    for (const dress of ['study', 'Tunic', 'Robe', 'Guard']) {
+      const study = new Sitter(id, dress).neutral(dress === 'study');
+      for (const side of [-1, 1]) {
+        const span = Array.from({ length: 9 }, (_, i) => breadth(study, side, 91 - i));
+        const angles = span.slice(1).map((w, i) => Math.atan(w - span[i]!));
+        expect(angles[0]! - angles.at(-1)!, dress).toBeGreaterThan(Math.PI / 4);
+        for (const [i, angle] of angles.slice(1).entries()) {
+          expect(Math.abs(angles[i]! - angle), dress).toBeLessThan(Math.PI / 6);
+        }
+      }
     }
   }
 });

@@ -114,9 +114,12 @@ export class Deeds {
     // Both the approach and recovery start from the arm's target in this actual stance.
     const by = given + (right.to ? right.by ?? 1 : 0) * (1 - given);
     const to = right.to && by ? Space.between(right.to, arc, given / by) : arc;
+    // Withdraw the free arm as the butt of a long haft crosses the body.
+    const free = stance.endsWith('staff empty')
+      ? { ...left, swing: left.swing - 0.36 * given, out: left.out + 0.12 * given } : left;
     return { ...pose, down: (pose.down ?? 0) + (still ? 3 * given : 0), lean: (pose.lean ?? 0) + 0.16 * given,
       twist: (pose.twist ?? 0) * (still ? 1 : 1 - given) + 0.34 * (round - 0.3) * given,
-      arms: [left, { ...right, to, by }],
+      arms: [free, { ...right, to, by }],
       feet: still ? this.set(pose.feet, given) : pose.feet,
       stroke: { rest: new Joints(0, pose).arms[1], given } };
   }

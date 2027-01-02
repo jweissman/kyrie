@@ -101,9 +101,9 @@ export class Mesh {
   }
   // On a folded surface like the fingers or the underside of a beard a single centre cannot
   // distinguish inside from outside. Carry the first triangle's winding across shared edges.
-  skin(name: string, make: () => void): void {
+  skin(name: string, make: () => void, open = false): void {
     const start = this.faces.length;
-    this.part(name, make);
+    this.part(name, make, open);
     const faces = this.faces.slice(start), edges = new Map<number, number[]>(), base = this.corners.length;
     for (const [n, face] of faces.entries()) {
       for (const [i, a] of face.entries()) {

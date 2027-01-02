@@ -72,6 +72,28 @@ describe('the figure as a mesh', () => {
       at += many; }
     expect(at).toBe(made.many);
   });
+  test('the shoulder and chest seams close with matching weights, even where the colour changes', () => {
+    for (const part of ['trunk', 'fitted tunic', 'fitted robe', 'fitted jerkin', 'fitted mail']) {
+      const edges = new Map<string, number>();
+      for (const name of [part, part + '.mid', part + '.under']) {
+        for (const face of mesh.faced(name)) {
+          const row = face.map(n => {
+            const { at, bones, traits } = mesh.told(n);
+            // The waist, wrist and neck are openings for adjoining garments or skin.
+            return at[2] > 65 && at[2] < 91 ? JSON.stringify([at, bones, traits]) : undefined;
+          });
+          for (const [i, a] of row.entries()) {
+            const b = row[(i + 1) % 3];
+            if (!a || !b) { continue; }
+            const key = a < b ? a + b : b + a;
+            edges.set(key, (edges.get(key) ?? 0) + (a < b ? 1 : -1));
+          }
+        }
+      }
+      expect(edges.size, part).toBeGreaterThan(50);
+      expect([...edges.values()].every(balance => !balance), part).toBe(true);
+    }
+  });
   test('every corner hangs on a bone there is, and is turned some way', () => {
     for (let n = 0; n < made.corners.length; n += Mesh.wide) {
       const [x, y, z, one, two, part] = made.corners.subarray(n + 6, n + 12);

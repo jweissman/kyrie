@@ -59,17 +59,13 @@ export class Callings {
     if (boots) { on.push('boots'); }
     if (!heavy && !worn.has('trunk') && !worn.has('stones')) {
       on.push(worn.has('girdle') ? 'buckle' : 'clasp');
-      if (!worn.has('cowl') && !worn.has('hood')) { on.push(coat ? 'gorget' : 'collar'); }
-      if (worn.has('tunic') && !(mail && covered)) { on.push('cuffs'); }
+      if (worn.has('tunic') && !coat) { on.push('cuffs'); }
       if (fine && worn.has('tunic')) { on.push('laces'); }
     }
-    // Keep the socket even on a heavily laden figure. Simplify the sleeves hidden under
-    // armour first, then the coat under a cloak.
     // The portrait has another vertex on the lower lip. Match its seam even on a villager.
     const portrait = on.includes('portrait');
     const cut = on.map(p => {
       if (portrait && p === 'beard') { return 'trimmed'; }
-      if ((coat && p === 'tunic') || (covered && worn.has('stones') && p === 'mail')) { return p; }
       return /^(tunic|robe|mail|jerkin)(\.|$)/.test(p) ? 'fitted ' + p : p;
     });
     return { ...look, parts: cut, adult: true };

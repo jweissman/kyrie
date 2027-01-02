@@ -12,7 +12,7 @@ export class BodyMesh {
   static readonly sides = [0, 1] as const;
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
     const { sides } = BodyMesh, cut = { off: 0, ink: Ink.skin };
-    by.part('trunk', () => {
+    by.skin('trunk', () => {
       const { foot, sockets } = to.trunk(cut, 'trunk', 0, Ink.cloth);
       by.shut(foot);
       for (const side of sides) {
