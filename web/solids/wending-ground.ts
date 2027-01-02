@@ -61,13 +61,14 @@ export class WendingGround {
       + (level ? 0 : 0.12 * noise(x * 0.5, y * 0.5, 4));
   }
   // Trodden on a way, and by a door; and less than nothing by the water and under it, where it is earth.
-  private static worn( x: number, y: number): number {
+  private static worn(x: number, y: number): number {
     const bank = WendingPlan.bank(x, y);
     if (bank < 0.5) { return -Math.min(1, (0.5 - bank) / 1.2); }
     const { noise } = SolidChance, edge = 0.5 * noise(x * 0.6, y * 0.6, 7);
-    return Math.max(...WendingPlan.roads.map(r => this.near(r, [x, y], edge)),
-      ...WendingPlan.lanes.map(l => 0.85 * this.near(l, [x, y], edge)),
-      WendingPlan.in([89, 33, 9, 24], x, y) ? 0.9 : 0, Math.max(0, 1 - Math.hypot(x - 60, y - 47) / 3.2) * 0.8);
+    let most = WendingPlan.in([89, 33, 9, 24], x, y) ? 0.9 : Math.max(0, 1 - Math.hypot(x - 60, y - 47) / 3.2) * 0.8;
+    for (const road of WendingPlan.roads) { most = Math.max(most, this.near(road, [x, y], edge)); }
+    for (const lane of WendingPlan.lanes) { most = Math.max(most, 0.85 * this.near(lane, [x, y], edge)); }
+    return most;
   }
   private static near({ along, half }: Lane, [x, y]: U, edge: number): number {
     return Math.max(0, Math.min(1, (half + 0.55 - edge - WendingPlan.off(along, x, y)) / 0.7));

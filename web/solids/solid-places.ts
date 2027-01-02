@@ -31,6 +31,8 @@ import { WendingPlan } from '../../src/topology/village/wending-plan';
 export class SolidPlaces {
   private static readonly made = new Map<string, SolidPlace>();
   static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner', 'wending-cross'];
+  // Whether the sun is on one, which is known before it is made, for the card to begin on its programs.
+  static byDay(name: string): boolean { return name !== 'quay-bay' && name !== 'palace-court'; }
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }

@@ -1,10 +1,11 @@
 import type { GlCard } from '../effects/gl-card';
 import { Dapple } from './dapple';
 import { SoftLight } from './soft-light';
+import { SolidBlocks } from './solid-blocks';
 import { SolidGrain } from './solid-grain';
 import type { SolidLoose } from './solid-loose';
 import type { SolidProgram } from './solid-program';
-import type { SolidPlace, U, V } from './solid-types';
+import type { Block, SolidPlace, U, V } from './solid-types';
 import { Ways } from './solid-ways';
 
 type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain' | 'spots' | 'tile', readonly [number, WebGLTexture]>>;
@@ -18,6 +19,8 @@ export class SolidScene {
   private static readonly suns = 2048;
   // What is no loose thing is where it is.
   static readonly still = [0, 0, 0, 0] as const;
+  // And how far off, in squares (lampSees).
+  private static readonly reach = 30;
   readonly pictures: Pictures;
   private readonly faces: WebGLVertexArrayObject;
   private readonly water: WebGLVertexArrayObject;
@@ -54,10 +57,17 @@ export class SolidScene {
   shades(by: SolidProgram, loose: SolidLoose): void {
     if (this.place.day) { this.suns(by, this.pictures.dark[1], loose); this.back(); }
   }
-  draw(): void {
-    const { gl } = this.card, { order } = this.place.solids;
-    gl.bindVertexArray(this.faces); gl.drawElements(gl.TRIANGLES, order.length, gl.UNSIGNED_INT, 0);
+  draw(blocks: readonly Block[]): void {
+    const { gl } = this.card;
+    gl.bindVertexArray(this.faces);
+    for (const [from, many] of SolidBlocks.runs(blocks)) {
+      gl.drawElements(gl.TRIANGLES, many, gl.UNSIGNED_INT, from * 4);
+    }
   }
+  // Those that throw a shadow come first.
+  private get casters(): Block[] { return this.place.solids.blocks.filter(b => b.from < this.place.solids.casting); }
+  // How many faces were drawn for the lamp, all its six sides together, or for the sun.
+  cast = 0;
   drawWater(): void { const { gl } = this.card; gl.bindVertexArray(this.water); gl.drawArrays(gl.TRIANGLES, 0, 6); }
   private kept(corners: Float32Array, each: readonly number[], order?: Uint32Array): WebGLVertexArrayObject {
     const { gl } = this.card, made = gl.createVertexArray(), wide = each.reduce((a, b) => a + b, 0);
@@ -115,7 +125,8 @@ export class SolidScene {
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindVertexArray(this.faces);
     by.use({ to: this.sun, moved: SolidScene.still });
-    gl.drawElements(gl.TRIANGLES, this.place.solids.casting, gl.UNSIGNED_INT, 0);
+    this.draw(this.casters);
+    this.cast = this.place.solids.casting / 3;
     loose?.each(moved => { by.use({ moved }); });
     gl.deleteFramebuffer(frame);
   }
@@ -139,7 +150,8 @@ export class SolidScene {
     }
   }
   private seen(by: SolidProgram): WebGLTexture {
-    const { gl } = this.card, made = gl.createTexture(), { sees } = SolidScene, { lamp, solids } = this.place;
+    const { gl } = this.card, made = gl.createTexture(), { sees, reach } = SolidScene, { lamp } = this.place;
+    const blocks = SolidBlocks.near(this.casters, lamp, reach);
     gl.bindTexture(gl.TEXTURE_CUBE_MAP, made);
     gl.texStorage2D(gl.TEXTURE_CUBE_MAP, 1, gl.DEPTH_COMPONENT24, sees, sees);
     this.asked(gl.TEXTURE_CUBE_MAP);
@@ -152,7 +164,8 @@ export class SolidScene {
       gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_CUBE_MAP_POSITIVE_X + i, made, 0);
       gl.clear(gl.DEPTH_BUFFER_BIT);
       by.use({ to: SolidScene.looking(lamp, side), lamp: [...lamp, 0] });
-      gl.drawElements(gl.TRIANGLES, solids.casting, gl.UNSIGNED_INT, 0);
+      this.draw(blocks);
+      this.cast += SolidBlocks.faces(blocks);
     }
     gl.deleteFramebuffer(frame);
     return made;

@@ -30,7 +30,8 @@ describe('a place made of solids', () => {
   const most: Readonly<Record<string, number>> = { 'wending-cross': 260_000 };
   it('is drawn in fewer than a hundred thousand faces, or as many as a great place may have, each of corners that are there', () => {
     for (const name of SolidPlaces.names) {
-      const { solids: { floats, order, casting } } = SolidPlaces.of(name)!;
+      const { day, solids: { floats, order, casting } } = SolidPlaces.of(name)!;
+      expect([name, SolidPlaces.byDay(name)]).toEqual([name, !!day]);
       expect([name, order.length / 3 < (most[name] ?? 100_000), casting <= order.length]).toEqual([name, true, true]);
       expect(order.every(c => c < floats.length / Solids.wide) && floats.every(Number.isFinite)).toBe(true);
     }
