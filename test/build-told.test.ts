@@ -51,6 +51,13 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     build.does({ puts: 'fireball', at: 'place-1' });
     expect(stands(build.told)).toEqual(['magic_missile', 'fireball', undefined, undefined, 'first']);
   });
+  test('a way that the signature goes off by is a charm of whatever is let go, and is counted on it', () => {
+    const self = new HallSelf(HallCast.you([0, 0])), build = new BuildTelling(self.pack);
+    expect(build.told.things.first!.dots).toBe(0);
+    self.charmed('echo', { slot: 'signature' });
+    const { first } = build.told.things;
+    expect([first!.dots, first!.at['place-9']!.charms]).toEqual([1, ['It goes off once more, after the first.']]);
+  });
   test('at a level what is offered stands at the head, and goes only to where it does something', () => {
     const offers: Offered = { spells: [], charm: 'chain', slots: [{ slot: 'aura', spell: 'fireball', charm: 'chain' },
       { slot: 'primary', spell: 'magic_missile', charm: 'chain' }, { slot: 'reaction', charm: 'fork' }] };

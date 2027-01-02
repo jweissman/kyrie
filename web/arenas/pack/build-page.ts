@@ -50,7 +50,9 @@ export class BuildPage {
   // Done with, and nothing of the hand is heard any more.
   ends(): void { this.lets(); this.heard.abort(); }
   hears({ told, not }: BuildSaid): void {
-    const first = !this.told, thing = this.thing(this.on), focused = this.root.contains(document.activeElement);
+    // What was put down just now is followed, and else what one is on.
+    const first = !this.told, thing = this.waits?.held ?? this.thing(this.on);
+    const focused = this.root.contains(document.activeElement);
     this.told = told;
     // What was taken while the engine was at the one before stays in the hand.
     [this.waits, this.not] = [undefined, not];
@@ -102,7 +104,8 @@ export class BuildPage {
   // One of what is offered: what it does where it would go, or what it does there where it goes by itself.
   private card(id: string, n: number): void {
     const { name, at, says, first } = this.of(id)!, held = this.held === id, cell = held ? this.aim : first;
-    BuildDrawn.card(this.lines.get(id)!, { name, n, on: held, words: at[cell ?? '']?.offered?.card ?? says[0] ?? '' });
+    BuildDrawn.card(this.lines.get(id)!, { name, n, on: held, words: at[cell ?? '']?.offered?.card
+      ?? [says[0] ?? '', ...held ? [`Press ${n + 1} again to take it.`] : []].join(' ') });
   }
   // What a place has in it now, or would have were the thing in the hand put down.
   private stands({ cell, thing }: BuildPlace): string | undefined {
@@ -117,7 +120,8 @@ export class BuildPage {
     const why = on && this.not ? [this.not] : [];
     // Of what is offered, how it is put there, which nothing else on the page tells.
     const n = on && this.held ? (this.told!.offers ?? []).indexOf(this.held) + 1 : 0;
-    const puts = n ? [`Press ${n} again, or here, to take it.`] : [];
+    const puts = n ? [`Press ${n} again, or here, to take it.`] : moved && on ? ['Press here to put it down.']
+      : on && !this.held && id && this.moves(id) ? ['Press to move it.'] : [];
     const { name, dots } = (on ? at?.offered : undefined) ?? {};
     BuildDrawn.line(this.lines.get(cell)!, { name: name ?? thing?.name ?? 'Nothing yet', dots: dots ?? thing?.dots ?? 0, when, slot, on,
       quiet: !thing || (!!this.held && !this.of(this.held)!.at[cell] && !on),
@@ -126,8 +130,9 @@ export class BuildPage {
   // Of a thing that stands nowhere: what it would do in each place; or what wearing it changes.
   private says(key: string): string[] {
     const { at, says, not } = this.of(key)!, { places } = this.told!;
+    const puts = this.moves(key) ? ['Press to put it in a place.'] : [];
     return [...this.not ? [this.not] : [], ...says, ...says.length ? [] : places.flatMap(p => at[p.cell]
-      ? [`${p.when}: ${at[p.cell]!.says[0]!.toLowerCase()}${at[p.cell]!.says.slice(1)}`] : []), ...not ? [not] : []];
+      ? [`${p.when}: ${at[p.cell]!.says[0]!.toLowerCase()}${at[p.cell]!.says.slice(1)}`] : []), ...not ? [not] : [], ...puts];
   }
   private over(target: EventTarget | null): void {
     const key = BuildPage.key(target);
@@ -159,6 +164,9 @@ export class BuildPage {
     if (!held) { if (id) { this.pressed(id); } return; }
     // By the key it is put down where it has come to; and a finger goes to a place first, and then puts it there.
     if (!e.detail) { this.puts(); return; }
+    // Another of what is offered is taken instead of it; and a press on nothing is none.
+    if (key !== held && this.offered(key)) { this.lets(); this.pressed(key); return; }
+    if (!key && !(e.target as Element).closest('.build-kept')) { return; }
     this.aims(e.target);
     if (key === held && !from && !this.offered(held)) { this.lets(); } else if (this.aim === aim || (e as PointerEvent).pointerType !== 'touch') {
       this.puts();
@@ -176,13 +184,12 @@ export class BuildPage {
     return !put && !stays && Object.keys(at).length > 0;
   }
   private pressed(id: string): void {
-    const { at } = this.of(id)!, cells = Object.keys(at);
-    // Where there is one place for it and no more there is nothing to ask.
-    if (this.offered(id) && cells.length < 2) { this.ask({ puts: id, at: cells[0] ?? '' }); return; }
-    if (this.of(id)!.put) { this.ask({ turns: id }); } else if (this.moves(id)) { this.takes(id); }
+    if (this.of(id)!.put) { this.ask({ turns: id }); } else if (this.moves(id) || this.offered(id)) { this.takes(id); }
   }
   private puts(): void {
-    const { held, aim, from } = this;
+    const { held, from } = this, placeless = !!held && this.offered(held) && !Object.keys(this.of(held)!.at).length;
+    // What is offered and has no place is only taken.
+    const aim = this.aim ?? (placeless ? '' : undefined);
     if (!held || aim === undefined || aim === from) { this.lets(); return; }
     [this.waits, this.held, this.aim] = [{ held, aim }, undefined, undefined];
     this.on = this.lines.has(aim) ? aim : this.on;

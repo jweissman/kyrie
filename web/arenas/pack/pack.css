@@ -23,7 +23,7 @@ html, body { margin: 0; min-height: 100%; background: var(--ground); color: var(
 .build-line[data-on] svg { fill: currentColor; }
 .build-places .build-line[data-on] b { font-size: 26px; }
 .build-line .when + .says, .build-kept .build-line .dots + .says { color: var(--ivory); font-size: 18px; }
-.build-line:focus-visible b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.build-line[data-on]:focus-visible b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .pack-page[data-holds] .build-places .build-line[data-on] b { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
 @media (max-width: 1040px) { .pack-page { grid-template-columns: minmax(0, 590px); } }
 @media (max-width: 599px) {
