@@ -2768,7 +2768,9 @@ Feature: Fights that cost
     How: one table by the kind of spell and the place, with cells by hand over it; fireball first, in the area, the aura and the reaction; then
       burning hands, the ray of frost and the missile. Acceptance: each of the three fireballs fells and sets alight in ten seeded runs, and
       its words are true of what it did; no place is the best of them for every other build
-    Status: open (1 Jan)
+    Status: open (2 Jan): as one goes, each is as good now as in the area. Of ten whole runs of seven minutes each, by a careful hand that put
+      one there at the fifth level, Ray of Frost lasted ten (three before), Lightning Bolt ten (two), Burning Hands nine (seven) and Fireball
+      eight (it could not go there); in the area nine, ten, ten and eight. Scorching Ray, Cone of Cold and Gust of Wind are not mended there yet
     When: M22-beta, Game
 
   @OR-14434 @P1 @requirement

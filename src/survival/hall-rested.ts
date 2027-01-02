@@ -7,6 +7,8 @@ import type { Body } from './hall-types';
 export abstract class HallRested {
   pace = 1;
   answering = false;
+  // Whether it stands in the first place, and goes off again and again.
+  protected get often(): boolean { return this.pace < 1; }
   protected ready = 0;
   // Who struck last, and when.
   protected by?: Body | undefined;

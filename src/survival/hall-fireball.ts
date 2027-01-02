@@ -61,7 +61,7 @@ export class HallFireball implements Stands {
       this.flies.push({ id, to, far, at: at + n * HallClock.ticks, force: force / 2 ** n, on: n ? [] : on });
     }
   }
-  private seen({ at }: Body): boolean {
+  protected seen({ at }: Body): boolean {
     const { around: { player: { at: [x, y] }, ground, sees } } = this, [wide, tall] = sees();
     return Math.abs(at[0] - x) <= wide && Math.abs(at[1] - y) <= tall && HallSpace.far([x, y], at) <= HallFireball.reach
       && ground.clear([x, y], at);
@@ -101,7 +101,7 @@ export class HallFireball implements Stands {
     const by = far * 1.3 * Math.ceil(n / 2) * (n % 2 ? 1 : -1);
     return ground.stood([to[0] - y * by, to[1] + x * by], 0.3);
   }
-  private hurls(from: Place, one: Sent, tick: number): void {
+  protected hurls(from: Place, one: Sent, tick: number): void {
     const ticks = Math.max(1, Math.round(HallSpace.far(from, one.to) / HallFireball.pace * HallClock.ticks));
     const id = ++this.many, { again } = this.cast;
     this.flies.push({ ...one, id, at: tick + ticks });
@@ -111,7 +111,7 @@ export class HallFireball implements Stands {
     }
   }
   // Where one will be once it has flown there, if they come on as they do.
-  private soon({ at: [x, y], pace, slow = 1 }: Body): Place {
+  protected soon({ at: [x, y], pace, slow = 1 }: Body): Place {
     const [a, b] = this.around.player.at, off = HallSpace.far([x, y], [a, b]) || 1;
     const on = Math.min(off, pace * slow * off / HallFireball.pace) / off;
     return this.around.ground.stood([x + (a - x) * on, y + (b - y) * on], 0.3);

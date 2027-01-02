@@ -89,6 +89,9 @@ export class HallFilm {
     servant: { goes: 2.6, foes: [...this.ahead, [11, -0.4], [11.6, 0.9]], slow: 0.5, lasts: 2.6 }, 
     field: { goes: 1.2, foes: this.behind, across: 17, lasts: 3.4 },
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
+    // A small one after another is seen on many who are near one another.
+    'lightning_bolt often': { goes: 0, foes: [...this.file, ...this.round(3)], slow: 0.3, across: 15, lasts: 3.2 },
+    'ball often': { goes: 0, foes: this.file, slow: 0.3, across: 15, lasts: 3.2 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
     area: { goes: 0, foes: this.sides, across: 16, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
     invulnerability: { goes: 0, foes: [[4.4, -1.3], [4.8, 1.2], [-4.5, 0.3]], kind: 'adept', across: 13, lasts: 3.6 },
@@ -184,10 +187,12 @@ export class HallFilm {
     const { scenes } = this, name = spell ?? arm ?? slot;
     // A ward is seen as it ever is, by whoever it is for.
     const goes = spell && !(slot === 'reaction' && HallLessons.family(spell) === 'ward') && HallPlaces.goes(spell, slot);
-    const kind = goes && scenes[goes] ? [goes] : [name, spell && HallLessons.family(spell)], on = `${grafts.at(-1)}`;
+    const family = spell && HallLessons.family(spell), often = scenes[`${spell} ${goes}`] ?? scenes[`${family} ${goes}`];
+    if (often) { return often; }
+    const kind = goes && scenes[goes] ? [goes] : [name, family], on = `${grafts.at(-1)}`;
     const more = (grafts.length || again) && kind.map(k => (grafts.length > 2 ? scenes[`${k} third`] : undefined)
       ?? scenes[`${k} ${on}`] ?? scenes[`${k} more`]).find(Boolean);
-    return more || (goes && scenes[goes]) || scenes[name] || (spell && scenes[HallLessons.family(spell)])
+    return more || (goes && scenes[goes]) || scenes[name] || (family && scenes[family])
       || { goes: 0, foes: this.sides };
   }
   // One of the things that are offered, as a film of itself.

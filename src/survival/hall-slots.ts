@@ -4,6 +4,7 @@ import { HallArrow } from './hall-arrow';
 import { HallBlast } from './hall-blast';
 import { HallDecoys } from './hall-decoys';
 import { HallDouble } from './hall-double';
+import { HallEmbers } from './hall-embers';
 import { HallFireball } from './hall-fireball';
 import { HallFlames } from './hall-flames';
 import { HallGlobe } from './hall-globe';
@@ -81,7 +82,7 @@ export class HallSlots {
       case 'field': return new HallWeb(around, goes === 'trails');
       case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around)
         : id === 'protection_from_arrows' ? new HallArrows(id, around) : new HallWard(id, around, cast);
-      case 'ball': return new HallFireball(id, around, cast);
+      case 'ball': return slot === 'primary' ? new HallEmbers(id, around, cast) : new HallFireball(id, around, cast);
       default: return new HallWard(id, around, cast);
     }
   }
