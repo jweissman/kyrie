@@ -43,7 +43,9 @@ export class StairUp {
     body.finish();
   }
   // How high the top of its walls is, so far along.
-  private top(far: number, over: number = StairUp.over): number { return over + far / this.shape.long * this.shape.rise; }
+  private top(far: number, over: number = StairUp.over): number {
+    return over + far / this.shape.long * this.shape.rise;
+  }
   private toned(by: number): Colour { return [this.floor[0] * by, this.floor[1] * by, this.floor[2] * by]; }
   private at([a, b, high]: Place): Vertex {
     const { shape: { at: [x, y, w, h], side } } = this;
@@ -109,7 +111,8 @@ export class StairUp {
       }
     }
     const end = this.top(long);
-    this.face(this.toned(1.3), [[long, from, end], [long, to, end], [long, to, end + thick], [long, from, end + thick]]);
+    this.face(this.toned(1.3), [[long, from, end], [long, to, end], [long, to, end + thick],
+      [long, from, end + thick]]);
   }
   // A post, and the stone on its head.
   private post([a, b, long, wide]: readonly [number, number, number, number], high: number): void {
