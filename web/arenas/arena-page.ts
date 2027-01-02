@@ -399,8 +399,8 @@ export class ArenaPage {
     const act = ArenaUses.of(at, this.shown!, this)?.act;
     if (act && !this.play?.down) { this.given.acted(act); }
   }
-  private walked(to: Point): void {
-    this.play?.head(this.passing ? [0, 0] : to);
+  private walked(to: Point, runs: boolean): void {
+    this.play?.head(this.passing ? [0, 0] : to, runs);
     if (to[0] || to[1]) { [this.byKeys, this.bound] = [true, undefined]; this.view.peek(); this.go(); }
   }
   private go(): void { this.view.lens.follow = this.play?.walk.at; this.view.wake(); }

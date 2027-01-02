@@ -91,6 +91,7 @@
     "party": "party",
     "region": "vale",
     "road_end": "road_end",
+    "road_head": "road_head",
     "wheel": "wheel",
     "under_stage": "under_stage"
   },

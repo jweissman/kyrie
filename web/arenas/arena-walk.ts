@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import { Pace } from '../../src/rules/pace';
 import { ArenaGait } from './arena-gait';
 import type { ArenaGround } from './arena-ground';
 
@@ -15,7 +16,10 @@ interface Step {
 export class ArenaWalk {
   // Ticks to a second; squares walked in one; and how much of the way to their new pace the limbs get in a tick.
   static readonly ticks = 30;
-  static readonly full = 6.75;
+  static readonly full = Pace.foot;
+  // Run, and not jogged: how many times as fast, and how much longer each double step is. By the keys it is asked for;
+  // and a place so many squares of way off is run to, until it is as near as that.
+  static readonly runs = { times: 1.6, whole: 1.3, far: 18 } as const;
   private static readonly gather = 0.7;
   at: [number, number];
   facing = Math.PI / 2;
@@ -27,6 +31,7 @@ export class ArenaWalk {
   private static readonly furthest = 0.25;
   private static readonly soft = 100;
   private going: [number, number] = [0, 0];
+  quick = false;
   // How much of their full pace their limbs are at.
   private limbs = 0;
   private heading: Point = [0, 0];
@@ -39,6 +44,14 @@ export class ArenaWalk {
   }
   // By the keys: so much across and down, less than one of both where they are to walk. It ends any walk to a place.
   head(to: Point): void { this.heading = to; if (this.way.length && (to[0] || to[1])) { this.way = []; } }
+  // Whether they run, by the keys or on a long way.
+  get runs(): boolean { return this.asked && (this.quick || this.left > ArenaWalk.runs.far); }
+  private get left(): number {
+    return this.way.reduce((n, [x, y], i, all) => {
+      const [a, b] = all[i - 1] ?? this.at;
+      return n + Math.hypot(x - a, y - b);
+    }, 0);
+  }
   // To a place, as near as can be stood; where that is, if there is a way.
   to(place: Point): Point | undefined { this.way = this.ground.way(this.at, place); return this.way.at(-1); }
   get goal(): Point | undefined { return this.way.at(-1); }
@@ -57,12 +70,13 @@ export class ArenaWalk {
     if (!x && !y) { return { at: was, going, limbs: limbs < 0.05 ? 0 : limbs, gone, facing, side: by, way }; }
     const { at, side } = this.moved([going[0] * each, going[1] * each]);
     const went = Math.hypot(at[0] - was[0], at[1] - was[1]), turn = Math.atan2(y, x) - facing;
-    return { at, going, limbs, side, way, gone: gone + went / ArenaGait.of(limbs).whole,
+    const whole = ArenaGait.of(limbs).whole * (this.runs ? ArenaWalk.runs.whole : 1);
+    return { at, going, limbs, side, way, gone: gone + went / whole,
       facing: facing + Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.75 };
   }
   // How far a tick at full pace takes them that way: less where they are on a stair, or would be by the end of it.
   private stride([x, y]: Point): number {
-    const { at, paces } = this, full = ArenaWalk.full / ArenaWalk.ticks;
+    const { at, paces } = this, full = ArenaWalk.full * (this.runs ? ArenaWalk.runs.times : 1) / ArenaWalk.ticks;
     return full * (paces ? Math.min(paces(at), paces([at[0] + x * full, at[1] + y * full])) : 1);
   }
   // Where a step brings them: along whatever stops it, and round it where it all but stops them.
@@ -101,10 +115,10 @@ export class ArenaWalk {
   // Another way asked of somebody who is shown so much of a tick on: they are then where they are shown, and go on from
   // there. What was shown of the old way is not taken back, and nobody slips aside as they turn.
   turned(part: number, asked: () => void): void {
-    const { at: was, gone, facing } = this.ahead(part), { heading: [x0, y0], way } = this;
+    const { at: was, gone, facing } = this.ahead(part), { heading: [x0, y0], way, quick } = this;
     asked();
     const { heading: [x1, y1] } = this;
-    if (x0 === x1 && y0 === y1 && way === this.way) { return; }
+    if (x0 === x1 && y0 === y1 && way === this.way && quick === this.quick) { return; }
     Object.assign(this, { at: this.ground.stood(was), gone, facing, off: [0, 0] });
     const { at } = this.ahead(part);
     const x = was[0] - at[0], y = was[1] - at[1];

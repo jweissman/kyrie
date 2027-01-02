@@ -1,3 +1,4 @@
+import { Pace } from '../../../src/rules/pace';
 import type { Point } from 'kyr-cartographer';
 import { ArenaGait } from '../arena-gait';
 import type { Body } from '../arena-painter';
@@ -101,7 +102,7 @@ export class Carriage {
       }
       this.ran = { to, pace: fast, ago: 0 };
     }
-    this.pace = fast > 4.5 ? 1 : Math.max(pace, Math.min(1, fast / 6.75));
+    this.pace = fast > 4.5 ? 1 : Math.max(pace, Math.min(1, fast / Pace.foot));
     this.gone += fast * past / ArenaGait.of(this.pace).whole;
     this.turns = Math.sin(Math.PI * Math.min(1, this.turned.ago / about) ** 0.6) * 0.85;
   }

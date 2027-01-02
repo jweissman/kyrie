@@ -7418,3 +7418,24 @@ The owner, 2 January, with a review of the whole ("if it helps order our work at
 - **Old defects are counted apart** from those made and mended within the week.
 
 Trade-off: the hall has fewer new things in it for some days, which is what the owner has asked for most; it is taken because what is joined is played in both.
+
+### DR-779 · One pace on every floor, the pure pieces of the places in two packages, and a recipe drawn out of places made by hand · 2027-01-02 · active
+The owner, 2 January: "The rats tail you so closely? I think we need more speed"; "one engine"; "hand-crafting several locations and then abstracting/refactoring them into a _recipe_ for building similar locations with variations". The lead's calls, which can be taken back:
+
+- **Whoever is walked by the hand goes eight squares in a second,** in the hall and on every other floor, by one number of the rules (Pace.foot). On a floor that is walked they run with Shift held, or when sent a long way.
+- **The pure pieces go to two packages:** what has a grid, as plans, stops, ways and heights, to `kyr-cartographer`; how a place is made, its ground, its parts and what joins them, to `kyr-world`, which draws nothing and knows nothing of a page.
+  What draws stays with the page. Each piece moves when a second place uses it, behind the gate that DR-247 has; nothing is moved in r6.
+- **A recipe is drawn out of places, and not written before them.** Two or three of a kind are made by hand; what they share becomes the recipe, and what differs its choices; and the recipe is proved by making those same places again, and then one more that nobody drew.
+  Roads are the first kind, for the forest road is already told by its countries, its line and its heights.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-02-single-file.md). Adds to: DR-247, DR-756, DR-757. Rows: OR-14449, OR-14450, OR-14451.
+
+### DR-780 · What is found in the hall is a chest, opened at the end of a round for one thing of three; and most gear does something where it is placed, or by being carried · 2027-01-02 · active
+The owner, 2 January: "we need to pick up _both_ XP _and_ 'items' or random boxes ... at the end of a round we get to open the items we found"; "There should be a bonus effect of _most_ gear". The lead's calls, which can be taken back:
+
+- **Two things are picked up:** gold light, which is a level and its charm, at once as now; and chests, which are only counted until the round is over. No thing lies on the floor as its picture.
+- **A round ends when its captain falls.** The hall is still, the chests come open one after another, and of each three things are offered and one is kept. Nothing is found out of a chest in the midst of a fight.
+- **A chest is a solid,** of the same making as the floors' own chests, and is lit as it is come near to.
+- **Each thing says what it does, in one line, before it is chosen:** in which places of the build it goes, and what it does there; or what it does by being carried. One that does neither is not offered.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-02-chests-and-what-gear-does.md). Adds to: DR-758, DR-759. Rows: OR-14452, OR-14453.

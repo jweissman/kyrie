@@ -12,6 +12,7 @@ export class ArenaLinks {
     ['the-kings-road city_road', 'palace-court to_fortress'],
     ['palace-court house_front', 'gatehouse way_to_the_hall'],
     ['wending-cross east_road', 'forest-road to_the_village'],
+    ['forest-road to_the_city', 'gatehouse road_to_the_city'],
     ['gatehouse court_stair', 'gatehouse-over court_stair'], ['gatehouse tower_stair', 'gatehouse-over tower_stair'],
     ['gatehouse cellar_stair', 'gatehouse-under cellar_stair'],
     ['gatehouse lock_up_stair', 'gatehouse-under lock_up_stair'],

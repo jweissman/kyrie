@@ -13,8 +13,9 @@ interface Follower { one: Along; walk: ArenaWalk; comes: boolean }
 export class ArenaCompany {
   // How far behind the one before each comes, in squares; how far apart what is remembered of the way is; how far off
   // they are before they set out again, and stand; how near one is who must be let by; and how far off they are lost,
-  // and are beside one again.
-  private static readonly is = { behind: 1.3, each: 0.25, sets: 0.7, stands: 0.2, near: 0.75, lost: 12 } as const;
+  // and are beside one again; and hurries, how far behind they run.
+  private static readonly is = { behind: 1.3, each: 0.25, sets: 0.7, stands: 0.2, near: 0.75, lost: 12,
+    hurries: 2.5 } as const;
   private all: Follower[] = [];
   private of?: readonly Along[] | undefined;
   // Who of them is walked, and not whoever plays themselves.
@@ -98,6 +99,8 @@ export class ArenaCompany {
     f.comes = trail.length - 1 > to && left > (f.comes ? is.stands : is.sets);
     const [x, y] = trail[Math.min(to, from + 2)]!, dx = x - walk.at[0], dy = y - walk.at[1];
     const far = Math.hypot(dx, dy), pace = Math.min(1, Math.max(0.3, left));
+    // They run as whoever is before them does, and to make good what they have been left behind by.
+    walk.quick = lead.runs || left > is.hurries;
     walk.head(f.comes && far > 0.05 ? [dx / far * pace, dy / far * pace] : [0, 0]);
     walk.tick();
   }

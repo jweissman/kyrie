@@ -22,7 +22,7 @@ export class WayWords {
       says: 'Nobody goes down at night without a letter for the captain over the gate. ' +
         'One was written under the hall, and never sent.' },
     'gatehouse way_to_the_hall': { title: 'The road up the hill', says: 'To the King\'s Court, and the great gate above it.' },
-    'gatehouse road_to_the_city': { title: 'The road to the city', says: 'There is a bar across it until dawn.' },
+    'gatehouse road_to_the_city': { title: 'The road to the city', says: 'Over the heath, and through the forest to Wending Cross.' },
     'gatehouse court_stair': { title: 'The stair in the court', says: 'Up to the walk on the wall.' },
     'gatehouse tower_stair': { title: 'The tower stair', says: 'Up to the captain\'s room.' },
     'gatehouse cellar_stair': { title: 'The cellar stair', says: 'Down to the undercroft.' },
@@ -35,7 +35,8 @@ export class WayWords {
     'gatehouse-under lock_up_stair': { title: 'The stair from the lock-up', says: 'Up to the porter\'s lodge.' },
     'wending-cross east_road': { title: 'The east road', says: 'Through the forest, to Dun Rierdan.' },
     'forest-road to_the_village': { title: 'The road to Wending Cross' },
-    'forest-road to_the_city': { title: 'The road to Dun Rierdan', says: 'There is a bar across it, and nobody by it.' },
+    'forest-road to_the_city': { title: 'The road to Dun Rierdan', says: 'Down to the gate.' },
+    'forest-road kings_road': { title: 'The King\'s Road', says: 'It goes to Pentrice, and nobody is on it tonight.' },
     // Of its north wall, from the west.
     'hall-of-the-tree gate_4': { title: 'The king\'s lodging' },
     'hall-of-the-tree gate_6': { title: 'The queen\'s garden' },

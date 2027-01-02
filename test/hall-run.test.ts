@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { HallHand, type Plays } from '../scripts/survival/hall-hand';
+import { Pace } from '../src/rules/pace';
 import { HallCast } from '../src/survival/hall-cast';
 import type { CombatEvent, Fighter } from '../src/model';
 import { HallDraws } from '../src/survival/hall-draws';
@@ -48,9 +49,9 @@ describe('a run in the hall', () => {
     const [first, second, third] = came as [number, number, number];
     expect([first > 90, second > first, third > second]).toEqual([true, true, true]);
   });
-  test('the first rats are nearly as quick as whoever plays, and those who come later are quicker', () => {
-    const part = HallCast.rat.pace / HallCast.mage.pace, later = HallTide.quickens(180 * HallClock.ticks);
-    expect([part > 0.8, part < 1, part * later > 1, HallTide.quickens(0)]).toEqual([true, true, true, 1]);
+  test('the first rats are left behind by whoever plays, for a minute and more, and those who come later are quicker (OR-14451)', () => {
+    const part = HallCast.rat.pace / HallCast.mage.pace, at = (s: number) => part * HallTide.quickens(s * HallClock.ticks);
+    expect([at(0) < 0.75, at(60) < 0.9, at(180) > 1, HallTide.quickens(0)]).toEqual([true, true, true, 1]);
   });
   test('whoever stands has a rat at their heels in five seconds, and is down in a minute', () => {
     const at = HallRoom.start;
@@ -111,8 +112,9 @@ describe('a run in the hall', () => {
       const one = levelled();
       return { self: (one as unknown as { self: HallSelf }).self, run: one };
     })();
-    expect(run.fight.player.pace).toBeCloseTo(6.75 * 1.01, 9);
-    expect(HallCast.pace(11, run.fight.player.fighter)).toBeCloseTo(6.75 * 1.1, 9);
+    const { pace, fighter } = run.fight.player, bare = HallCast.you([0, 0]).fighter;
+    expect(pace).toBeCloseTo(HallCast.pace(2, fighter), 9);
+    expect([2, 11].map(level => HallCast.pace(level, bare) / Pace.foot)).toEqual([1.01, 1.1]);
     expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'ray_of_frost', 'grease']);
     self.rises();
     expect(self.lessons).toEqual(['burning_hands', 'force_shield', 'flaming_sphere', 'web', 'protection_from_arrows',

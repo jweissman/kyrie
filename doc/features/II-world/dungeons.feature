@@ -2614,6 +2614,19 @@ Feature: Dungeons and sites
     Status: open (2 Jan). In, and played on the page: all but that it is seen from the bridge, which trees stand before (test/gosses-company-leads.test.ts)
     When: M22-beta, Game and World
 
+  @OR-14449 @P2 @requirement
+  Scenario: The pure pieces of the walked places are in two packages, and every place is made from them
+    Wanted: "all the pure pieces this ultimately belongs somewhere between `kyr-world` ... and `kyr-cartographer`" | the owner, 2 January
+      (asks/2027-01-02-single-file.md; DR-779)
+    How: what has a grid goes to kyr-cartographer, how a place is made to kyr-world, and each piece when a second place uses it.
+      Acceptance: one walk, one set of hands and one page for the hall and every other floor; no place has its own.
+
+  @OR-14450 @P2 @requirement
+  Scenario: A kind of place is made by a recipe drawn out of those made by hand
+    Wanted: "hand-crafting several locations and then abstracting/refactoring them into a _recipe_ for building similar locations with variations" | the owner,
+      2 January (asks/2027-01-02-single-file.md; DR-779)
+    How: roads first. Acceptance: the recipe makes the forest road again, and then another road that nobody drew, which is walked from end to end.
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

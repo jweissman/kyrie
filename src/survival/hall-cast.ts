@@ -22,7 +22,7 @@ export class HallCast {
   // The books have a human go thirty feet in a round and a rat fifteen. The hall's round is played at a run, and both
   // go further in it than that, the rats by more (OR-14292): nobody walks away from them. A rat has no reach by them,
   // and bites only who it has come up against.
-  static readonly mage = { round: 0.42, pace: 6.75 } as const;
+  static readonly mage = { round: 0.42, pace: Pace.foot } as const;
   static readonly rat = { round: 0.25, pace: 5.6, reach: 0.2 } as const;
   // The books' dire rat, half as large again, with the hit points for a second missile.
   private static readonly dire = { round: 0.38, great: true } as const;

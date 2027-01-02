@@ -317,6 +317,7 @@ describe('the green, explored', () => {
     expect(things.map(t => [t.id, t.rows.length])).toEqual([['pump', 1], ['slab', 1], ['bridge', 1], ['wagon', 0],
       ['cross_stump', 0]]);
     expect(ways.map(w => `${w.way} ${w.to}`).sort()).toEqual(['chapel_door wending__chapel_room',
+      'east_road forest__forest_road',
       'mill_path wending__mill_room', 'sheaf_door wending__sheaf_taproom', 'shop_door wending__cobbet_room',
       'west_lane wending__road_out']);
   }, 60_000);
@@ -344,6 +345,25 @@ describe('the green, explored', () => {
     expect(wheel()).toMatchObject({ rows: [], says: [expect.stringContaining('The great wheel turns')] });
     await go('cross_green');
     expect(frame.abroad).toEqual({ mill_wheel: 'going' });
+  }, 60_000);
+});
+
+// The road to the city (DR-757, OR-14429), by the page's own rows: each of its ways is called what the floor calls it.
+describe('the forest road, explored', () => {
+  it('is gone by from the green to the gate of the city, and back', async () => {
+    const host = new EngineHost(() => undefined), went: string[] = [];
+    let frame = await host.handle({ kind: 'begin', campaign: country, seed: 'road',
+      apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame;
+    const way = (id: string) => Explored.here(frame).ways.find(w => w.way === id)!;
+    const over = (to: string) => Explored.here(frame).ways.find(w => w.to === to)!.row;
+    for (const by of [() => way('east_road').row, () => over('pentrice__road_head'), () => way('to_the_city').row,
+      () => way('road_to_the_city').row, () => over('forest__forest_road'), () => way('to_the_village').row]) {
+      frame = await host.handle(Explored.press(frame, by())!) as Frame;
+      const { arena, place } = Walked.told(frame)!;
+      went.push(`${arena} ${place}`);
+    }
+    expect(went).toEqual(['forest-road forest_road', 'forest-road road_head', 'gatehouse river_gate',
+      'forest-road road_head', 'forest-road forest_road', 'wending-cross cross_green']);
   }, 60_000);
 });
 

@@ -67,7 +67,9 @@ export class ForestPlan {
     // Its walls go on a little past it at both ends.
     if (x > from - 1.6 && x < to + 1.7 && aside > half - 0.5 && aside < half + 1.2) { return false; }
     if (ForestGround.decked(x, y, 1.6)) { return ForestGround.decked(x, y, -0.2); }
-    return x > 1 && y > 2 && x < wide - 1 && y < tall - 2 && ForestGround.slope(x, y) < ForestGround.steep
+    // The King's Road goes on out of it to the last.
+    const last = x > ForestGround.kings && x < ForestGround.kings + 4 ? 1 : 2;
+    return x > 1 && y > 2 && x < wide - 1 && y < tall - last && ForestGround.slope(x, y) < ForestGround.steep
       && !ForestGround.wet(x, y) && !this.hedges.some(h => ForestGround.far(h, x, y) < 0.8);
   }
 }

@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import { Pace } from '../../../src/rules/pace';
 import type { Ground } from '../../../src/survival/hall-types';
 import { ArenaGait } from '../arena-gait';
 import type { ArenaGround } from '../arena-ground';
@@ -8,7 +9,7 @@ import type { ArenaGround } from '../arena-ground';
 // their body and the swing of their limbs take a moment, as a body's do.
 export class HandWalk {
   // Squares in a second, for one who has chosen no quicker legs.
-  static readonly full = 6.75;
+  static readonly full = Pace.foot;
   // How long, in milliseconds, a body takes to turn most of the way, and its limbs to be at their new pace.
   private static readonly turns = 28;
   private static readonly limbs = 45;

@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { ArenaBook } from '../scripts/arenas/arena-book';
+import { Pace } from '../src/rules/pace';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallDuels } from '../src/survival/hall-duels';
@@ -15,7 +16,7 @@ import { HallRoom } from '../web/arenas/hall/hall-room';
 const open: Ground = { stood: at => at, clear: () => true, size: [80, 80] }, home: Place = [40, 40];
 type Goes = (you: Place, foe: Body, tick: number) => Place;
 type Kind = Receipt['kind'];
-const { ticks } = HallClock, pace = 6.75 / ticks;
+const { ticks } = HallClock, pace = Pace.foot / ticks;
 interface Seen { fight: HallFight; foe: Body; all: Receipt[] }
 interface How { seconds?: number; at?: Place; off?: Place; hp?: number; more?: Body[]; spell?: SpellId; ground?: Ground;
   hand?: Hand; each?: (seen: Seen) => void }

@@ -1,0 +1,14 @@
+Module forest "The road through the forest" {
+  // The east road from Wending Cross to Dun Rierdan, for the campaign played alone (DR-757): a day on foot, by the
+  // fields, the beeches, the ravine, the pines and the heath, to where the King's Road comes in above the River Gate.
+  // Whoever goes by Pentrice goes by the west road, and comes to the same gate.
+  Place green "Where the road leaves" is room.
+  Place head "Where the road comes in" is room.
+  Place east_way "the forest" is wilderness.
+  Place forest_road "the forest road" is room within east_way outdoors.
+  Passage east_road "the east road" is road between green and forest_road running east taking 10 minutes.
+  Passage heath_road "the road over the heath" is road between forest_road and head running east taking 9 hours.
+  Observe forest_scene at forest_road when not dark() "The east road goes out between hedges, and in under beeches so old that their roots cross it. Beyond them is the sound of water, and beyond that the ground rises to pines.".
+  Observe forest_dark at forest_road when dark() "The forest road by night: a little paler than the trees on either side, and no more than that. Water runs somewhere ahead.".
+  Goal false.
+}

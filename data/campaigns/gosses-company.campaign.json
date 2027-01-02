@@ -21,7 +21,9 @@
         "mill": "wending.mill", "west": "wending.road_out", "front": "pentrice.wheel", "under": "pentrice.under_stage", "priest": "wending.priest", "trader": "wending.trader",
         "lem": "players.lem", "bear": "players.the_bear" } },
     { "id": "westmarch", "bundle": "../adventures/gosses-company/road/link.json",
-      "imports": { "here": "wending.road_out", "there": "pentrice.road_end" } }
+      "imports": { "here": "wending.road_out", "there": "pentrice.road_end" } },
+    { "id": "forest", "bundle": "../adventures/gosses-company/road/forest.json",
+      "imports": { "green": "wending.green", "head": "pentrice.road_head" } }
   ],
   "party": [
     { "name": "Wren", "raceId": "human", "classId": "bard" }

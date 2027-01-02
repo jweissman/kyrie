@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "source": "forest.kyr",
+  "rules": ["world"],
+  "imports": ["green", "head"],
+  "roles": { "green": { "type": "place" }, "head": { "type": "place" } }
+}

@@ -2894,6 +2894,26 @@ Feature: Fights that cost
     Sources: OR-14447 (the lead, 2 January; DR-777): "It helps from level 9 to 14, and from about level 15 most charms have no room left"
     Status: closed (2 Jan): over 24 careful runs 36 of 54 things offered at the fifteenth level are charms, where it was 19 of 54; 27 of 51 at the sixteenth, where it was 24 of 45; and after that it is as it was, as no charm left would do anything there
 
+  @OR-14451 @P1 @requirement
+  Scenario: Whoever plays outruns the rats, in the hall, for as long as a run is young
+    Wanted: "The rats tail you so closely? I think we need more speed" | the owner, 2 January (asks/2027-01-02-single-file.md; DR-779)
+    How: eight squares in a second for whoever is walked. Acceptance: a rat that is after them is left behind in the first minute; runs are
+      counted before and after, on seeds that nothing was tuned on.
+
+  @OR-14452 @P1 @requirement
+  Scenario: Chests are picked up in the hall, and opened when the round is over, for one thing of three
+    Wanted: "mystery boxes/chests you pick up and then do a pick-three for which items you want to grab" | the owner, 2 January
+      (asks/2027-01-02-chests-and-what-gear-does.md; DR-780)
+    How: a chest is a solid. Acceptance: no thing lies on the floor as its picture; a round ends with its captain; each chest offers three
+      different things, each with a line of what it does.
+
+  @OR-14453 @P1 @requirement
+  Scenario: Most gear does something in a fight, where it is placed or by being carried
+    Wanted: "There should be a bonus effect of _most_ gear ... or just _having_ it in inventory gives some passive combat bonus" | the owner, 2 January
+      (asks/2027-01-02-chests-and-what-gear-does.md; DR-780)
+    How: by the rules' own effects, as a backpack by which more is dropped. Acceptance: everything a chest offers does one or the other, and
+      runs with it and without it are counted.
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

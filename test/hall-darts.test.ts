@@ -24,7 +24,7 @@ const darted = (aside: number): { said: Receipt[]; steps: number[] } => {
 test('a rat crouches still for a moment before it darts, and then goes quicker than whoever plays', () => {
   const { said, steps } = darted(0), tick = said.find(r => r.kind === 'crouches')!.tick;
   expect(steps.slice(tick + 1, tick + 7).every(s => s === 0)).toBe(true);
-  expect(Math.max(...steps) * HallClock.ticks).toBeGreaterThan(HallCast.mage.pace * 1.5);
+  expect(Math.max(...steps) * HallClock.ticks).toBeGreaterThan(HallCast.mage.pace * 1.4);
 });
 test('gold goes quicker the longer it has come, and never slower than whoever plays for long', () => {
   const goes = [0, 0.1, 0.3, 0.6, 2].map(HallSparks.goes.bind(HallSparks));

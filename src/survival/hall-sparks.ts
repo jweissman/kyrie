@@ -12,7 +12,7 @@ export class HallSparks {
   // From how far off one comes, in squares; and how far it goes in a second: slowly at first, and then quicker than any
   // legs.
   reach = 5;
-  private static readonly pace = { from: 4, more: 36, most: 26 } as const;
+  private static readonly pace = { from: 5, more: 43, most: 31 } as const;
   // How fast one goes that has come for so many seconds.
   static goes(seconds: number): number {
     const { from, more, most } = HallSparks.pace;

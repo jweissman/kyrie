@@ -36,7 +36,8 @@ export class Explored {
       .map(s => this.found(s));
     const ways = (question?.ways ?? []).flatMap(w => w.goes).flatMap(row => {
       const way = row.binds?.['way'];
-      return way ? [{ way: ExploredPlaces.local(way), ...row.to && { to: row.to }, row }] : [];
+      const own = ExploredPlaces.local(way ?? '');
+      return way ? [{ way: drawn?.ways?.[own] ?? own, ...row.to && { to: row.to }, row }] : [];
     });
     return { place: { id, name }, ...drawn && { arena: drawn.arena }, ...drawn?.ashore && { ashore: drawn.ashore },
       people, things, ways };

@@ -7,7 +7,9 @@ export interface Stood { stand: string; looks: readonly [string, number] }
 export interface Folk extends Stood { id: string; name: string; note: string }
 type Placed = Stood & Pick<Folk, 'name' | 'note'>;
 // ashore: the stand of it where a life first comes on to it, where that is not where the arena itself begins.
-export interface Drawn { arena: string; ashore?: string; stands: Readonly<Record<string, Stood>> }
+// ways: what the arena calls a way of the life's, where that is not the way's own name.
+export interface Drawn { arena: string; ashore?: string; ways?: Readonly<Record<string, string>>;
+  stands: Readonly<Record<string, Stood>> }
 
 export class ExploredPlaces {
   // Wending Cross is one arena, and the life has it in six places.
@@ -24,7 +26,11 @@ export class ExploredPlaces {
   }
   private static readonly all: Readonly<Record<string, Readonly<Record<string, Drawn>>>> = {
     pentrice: { salt_quay: { arena: 'harbour-bay', ashore: 'before_the_slab',
-      stands: { herring_wife: { stand: 'at_the_slab', looks: ['herring-wife', 4] } } } },
+      stands: { herring_wife: { stand: 'at_the_slab', looks: ['herring-wife', 4] } } },
+      road_head: { arena: 'forest-road', stands: {}, ways: { river_gate_way: 'to_the_city' } },
+      river_gate: { arena: 'gatehouse', stands: {},
+        ways: { river_gate_way: 'road_to_the_city', gate_concourse: 'way_to_the_hall' } } },
+    forest: { forest_road: { arena: 'forest-road', stands: {}, ways: { east_road: 'to_the_village' } } },
     wending: {
       cross_green: { arena: 'wending-cross', stands: this.green },
       sheaf_taproom: { arena: 'wending-cross', stands: {

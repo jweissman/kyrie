@@ -105,7 +105,9 @@ export class ArenaPlay {
   // Whether whoever walks there does anything.
   get acting(): boolean { return this.walk.moving || this.swing > 0 || this.lain > 0; }
   get down(): boolean { return this.lain > 0; }
-  head(to: Point): void { this.walk.turned(this.carried, () => { this.walk.head(this.down ? [0, 0] : to); }); }
+  head(to: Point, runs = false): void {
+    this.walk.turned(this.carried, () => { this.walk.head(this.down ? [0, 0] : to); this.walk.quick = runs; });
+  }
   to(place: Point): Point | undefined {
     let end: Point | undefined;
     if (!this.down) { this.walk.turned(this.carried, () => { end = this.walk.to(place); }); }

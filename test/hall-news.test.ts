@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { HallNews } from '../scripts/survival/hall-news';
 import { HallRuns } from '../scripts/survival/hall-runs';
+import { Pace } from '../src/rules/pace';
 import { HallBands } from '../src/survival/hall-bands';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
@@ -45,7 +46,7 @@ describe('what hurts', () => {
   test('a rat is seen to gather itself before it bites, and whoever has gone by then is not bitten', () => {
     const stays = played(begun([rat([0.8, 0])]), 0.6), gathers = stays.find(r => r.kind === 'crouches')!;
     expect(stays.find(r => r.kind === 'swings')!.tick - gathers.tick).toBe(Math.round(0.25 * HallClock.ticks));
-    const goes = played(begun([rat([0.8, 0])]), 0.6, tick => [-tick * 6.75 / HallClock.ticks, 0]);
+    const goes = played(begun([rat([0.8, 0])]), 0.6, tick => [-tick * Pace.foot / HallClock.ticks, 0]);
     expect([many(goes, 'crouches') > 0, many(goes, 'swings')]).toEqual([true, 0]);
   });
   test('of many who are about somebody, no two begin at once', () => {
@@ -59,7 +60,7 @@ describe('what hurts', () => {
     for (const kind of ['goblin', 'zombie', 'gnoll'] as const) {
       const foe = (): Body => HallCast.comes(kind, 1, [1, 0]), stays = played(begun([foe()]), 1.2);
       expect([kind, many(stays, 'raises') > 0, many(stays, 'swings') > 0]).toEqual([kind, true, true]);
-      const goes = played(begun([foe()]), 0.9, tick => [-tick * 6.75 / HallClock.ticks, 0]);
+      const goes = played(begun([foe()]), 0.9, tick => [-tick * Pace.foot / HallClock.ticks, 0]);
       expect([kind, many(goes, 'swings')]).toEqual([kind, 0]);
     }
   });

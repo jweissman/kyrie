@@ -23,13 +23,16 @@ export class ForestGround {
     [307, 30, 9.3], [318, 25, 9.7], [330, 25, 9.6], [342, 31, 8.8], [356, 41, 7.1], [372, 45, 5.1], [390, 39, 3],
       [406, 35, 1.8],
     [430, 35, 1.4]] };
+  // Where the King's Road comes in from the south, by its first row of squares: it meets this one on the heath.
+  static readonly kings = 402;
   // Down by the old road, through the water on stones, and up again; and from the sunk road up to the top of its bank,
   // along that among the beeches, and down.
   static readonly ways: readonly Way[] = [
     { half: 1.3, bank: 2.2, along: [[192, 32, 3.7], [199, 40, 2.4], [206, 48, 0.8], [214, 53, -1.2], [219, 54.5, -2.25],
       [229, 54, -2.25], [235, 50, -1], [243, 43, 1.9], [252, 38, 4.2], [264, 40, 6]] },
     { half: 1, bank: 1.6, along: [[127, 37.5, 2.3], [130, 32, 3.8], [136, 26, 5.2]] },
-    { half: 1, bank: 1.6, along: [[162, 37, 2.5], [164, 43, 4], [168, 48, 5.2]] }];
+    { half: 1, bank: 1.6, along: [[162, 37, 2.5], [164, 43, 4], [168, 48, 5.2]] },
+    { half: 1.9, bank: 2.4, along: [[406, 35, 1.8], [403, 48, 1.7], [404, 62, 1.5], [404, 90, 1.4]] }];
   // The bridge that the road goes over the ravine by: from which row of squares to which it stands free.
   static readonly bridge = { from: 217, to: 240, half: 1.9 } as const;
   static smooth(t: number): number { const n = Math.max(0, Math.min(1, t)); return n * n * (3 - 2 * n); }

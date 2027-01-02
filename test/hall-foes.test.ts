@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { Pace } from '../src/rules/pace';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
@@ -34,7 +35,7 @@ describe('a kobold with a sling', () => {
     const from = kobold.at[0];
     let x = 0;
     for (let i = 0; i < 4 * HallClock.ticks && kobold.at[0] - x > 1; i++) {
-      fight.on([x += 6.75 / HallClock.ticks, 0]);
+      fight.on([x += Pace.foot / HallClock.ticks, 0]);
     }
     expect([kobold.at[0] - x <= 1, kobold.at[0] > from]).toEqual([true, true]);
   });
@@ -52,7 +53,7 @@ describe('a kobold with a sling', () => {
     for (let i = 0; i < 90; i++) {
       since += of(all, 'throws').length ? 1 : 0;
       // A quarter of a second goes by before they stir.
-      all.push(...fight.on([0, Math.min(1.5, Math.max(0, since - 8) * 6.75 / HallClock.ticks)]));
+      all.push(...fight.on([0, Math.min(1.5, Math.max(0, since - 8) * Pace.foot / HallClock.ticks)]));
     }
     expect([of(all, 'throws').length, met(all)]).toEqual([1, 0]);
     expect(of(all, 'breaks')).toHaveLength(1);
@@ -116,7 +117,7 @@ describe('a dead ogre', () => {
     const [raised] = of(stays, 'raises'), [fallen] = of(stays, 'smites');
     expect(fallen!.tick - raised!.tick).toBe(up * HallClock.ticks);
     expect([raised!.at, raised!.wide, met(stays)]).toEqual([fallen!.at, wide, 1]);
-    const goes = played(begun([comes('ogre', [2.4, 0])]), 1.5, tick => [-Math.max(0, tick - 4) * 6.75 / 30, 0]);
+    const goes = played(begun([comes('ogre', [2.4, 0])]), 1.5, tick => [-Math.max(0, tick - 4) * Pace.foot / 30, 0]);
     expect([of(goes, 'smites').length, met(goes)]).toEqual([1, 0]);
   });
   test('has its club up for nine tenths of a second at the least', () => {

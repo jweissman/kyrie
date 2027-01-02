@@ -38,7 +38,8 @@ export class ForestRoad {
   private static laying(): { ward: WardFloors; ground: GroundTold } {
     const ward = new Ward(ForestPlan.size, { 0: 'paving' });
     ward.level(0, ['road', 'the road'], this.squares()).lays(0, ...this.trees());
-    ward.end(0, [1, 33, 1, 4], 'to_the_village').end(0, [418, 33, 1, 4], 'to_the_city');
+    ward.end(0, [1, 33, 1, 4], 'to_the_village').end(0, [418, 33, 1, 4], 'to_the_city')
+      .end(0, [ForestGround.kings, 74, 4, 1], 'kings_road');
     return { ward: new WardFloors({ ...ward.record({ id: this.kind, principle: 'five countries on one road',
       land: 'under',
       theme: 'palace' }), masses: [] }, this.floors),
@@ -48,7 +49,7 @@ export class ForestRoad {
     const { ward, ground } = this.made ??= this.laying(), laid = ward.laid(key, this.kind), [wide,
       tall] = ForestPlan.size;
     const at: Point = [0, 0];
-    return { ...laid, storeyed: { ...laid.storeyed!, masses: [], ground, solids: { of: this.kind, at, across: 36,
+    return { ...laid, parts: [{ id: 'road_head', at: [396, 0, 24, tall] }], storeyed: { ...laid.storeyed!, masses: [], ground, solids: { of: this.kind, at, across: 36,
       ahead: 2,
       seen: [-16, -18, wide + 32, tall + 32] } } };
   }

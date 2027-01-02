@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { Pace } from '../src/rules/pace';
 import { HallArts } from '../src/survival/hall-arts';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallFight } from '../src/survival/hall-fight';
@@ -31,7 +32,7 @@ const goes = (fight: HallFight, ticks: number, at: (tick: number) => Place, keep
     return fight.on(at(n), {});
   }).flat();
 };
-const pace = 6.75 / 30;
+const pace = Pace.foot / 30;
 
 // The three ways to win with arms, each worth nothing to whoever does not do it, and what goes with them (DR-737,
 // OR-14369).

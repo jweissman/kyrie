@@ -1,5 +1,4 @@
 import { expect, test } from 'bun:test';
-import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
@@ -20,7 +19,7 @@ class Near implements Far {
   onmessage: ((e: MessageEvent<Said>) => void) | null = null;
   readonly trod: Trod[] = [];
   readonly receipts: Receipt[] = [];
-  private run?: HallRun;
+  run?: HallRun;
   postMessage(told: Told): void {
     if ('key' in told) { this.run = begun(told.key); this.says({ ready: this.run.standing }); return; }
     if (!('trod' in told)) { return; }
@@ -44,8 +43,7 @@ test('a run of uneven frames, some of them late, goes by even ticks, and is the 
   const { trod, receipts } = near, steps = trod.slice(1).map(({ at }, i) => HallSpace.far(at, trod[i]!.at));
   expect(receipts.length).toBeGreaterThan(200);
   // A wall that puts them out of itself may add a hundredth to a step.
-  const level = receipts.filter(r => r.kind === 'level').length + 1;
-  const pace = HallCast.pace(level, HallCast.you([0, 0]).fighter);
+  const { pace } = near.run!.fight.player;
   expect(steps.reduce((a, b) => Math.max(a, b), 0)).toBeLessThan(pace * 1.01 / HallClock.ticks);
   // A rat bites no more than once in a round, however many frames there are to it.
   const bites = new Map<string, number>();

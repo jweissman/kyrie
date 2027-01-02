@@ -6,6 +6,9 @@ import type { Modifiers } from './modifiers';
 // belongings.kyr's laden). A fight by turns reads none of it, nor does a journey, which goes by the world's own measure
 // (ActionTime).
 export class Pace {
+  // How many squares that is in a second, for whoever is walked by the hand, in the hall and on every other floor: a
+  // rat that is after them is left behind (the owner, 2 January).
+  static readonly foot = 8;
   // In hundredths: for each level after the first.
   static readonly level = 1;
   static of({ level, modifiers, laden = false }: { level: number; modifiers: Pick<Modifiers, 'pace'>; laden?: boolean }):

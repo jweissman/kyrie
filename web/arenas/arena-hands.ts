@@ -5,7 +5,7 @@ import { OwnEyes } from './own-eyes';
 interface Finger { at: Point; id: number }
 // What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
 // that the picture has been moved by hand; a blow struck; and whatever is stood by put to its use.
-interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void;
+interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point, runs: boolean): void; moved(): void;
   // Whether the place is of solids, which can be seen from within.
   solid(): boolean;
   // Which way whoever is walked there faces.
@@ -16,7 +16,7 @@ interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point):
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
 // fingers on a trackpad or on the glass, by + and -, and by pressing twice, always about where the hand is; and whoever
-// is there is walked by the arrows, or by W, A, S and D, slowly with Shift held, strikes by the space bar, and uses
+// is there is walked by the arrows, or by W, A, S and D, at a run with Shift held, strikes by the space bar, and uses
 // what is before them by E.
 export class ArenaHands {
   private readonly down: Finger[] = [];
@@ -34,9 +34,7 @@ export class ArenaHands {
   private static readonly ways: Readonly<Record<string, Point>> = { ArrowLeft: [-1, 0], ArrowRight: [1, 0],
     ArrowUp: [0, -1], ArrowDown: [0, 1], KeyA: [-1, 0], KeyD: [1, 0], KeyW: [0, -1], KeyS: [0, 1] };
   private readonly held = new Set<string>();
-  // With Shift held they walk, at so much of their full pace.
-  private static readonly walks = 0.34;
-  private slow = false;
+  private quick = false;
   private lent = false;
   // How far the wheel has been turned past the nearest, or back from their own eyes; and how far is through.
   private pushed = 0;
@@ -49,7 +47,7 @@ export class ArenaHands {
     this.heard.abort();
     this.held.clear();
     this.down.splice(0);
-    [this.over, this.slow] = [undefined, false];
+    [this.over, this.quick] = [undefined, false];
   }
   takes(): void {
     const { view: { box } } = this, { signal } = this.heard = new AbortController();
@@ -162,13 +160,12 @@ export class ArenaHands {
   headed(): void {
     const ways = [...this.held].map(k => ArenaHands.ways[k]!);
     const [x, y] = [0, 1].map(i => Math.sign(ways.reduce((n, w) => n + w[i]!, 0))) as [number, number];
-    const by = this.slow ? ArenaHands.walks / (Math.hypot(x, y) || 1) : 1;
-    this.told.walk(OwnEyes.way([x * by, y * by]));
+    this.told.walk(OwnEyes.way([x, y]), this.quick);
   }
   // Whether Shift has gone down or up, while a way is asked for.
   private paced({ shiftKey }: KeyboardEvent): boolean {
-    const turned = shiftKey !== this.slow;
-    this.slow = shiftKey;
+    const turned = shiftKey !== this.quick;
+    this.quick = shiftKey;
     return turned && this.held.size > 0;
   }
   // Into their own eyes, where the mouse is lent to them, and out again (OwnEyes).
