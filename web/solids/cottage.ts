@@ -10,6 +10,10 @@ export interface Build { walls: SolidStuff; shade?: number; framed?: true; roof:
   stack?: readonly [x: number, y: number];
   shutters?: number; steep?: number }
 
+// How a roof lies: which way its ridge goes, from where to where and along what line; and of a slope of it, how far out
+// it goes, how far down, and how long it is.
+interface Lies { level: boolean; from: number; to: number; mid: number; run: number; drop: number; slope: number }
+
 // A house that is whole from every side and can be stood in: four walls with their doors and windows, a roof that comes
 // out over them, the floors inside, and a stair.
 export class Cottage {
@@ -119,33 +123,49 @@ export class Cottage {
       of.beam(Cottage.at(level, x, face, 0), Cottage.at(level, x, face, top), [0.18, 0.09], wood);
     }
   }
-  // Two slopes, in strips from the ridge to the eaves, and the ridge itself.
+  // Two slopes from the ridge to the eaves, of slates in rows or of thatch, and the ridge itself; and what bears them.
   private roof(): void {
-    const { of, of: { chance: r }, rise, top, build: { roof: stuff } } = this, { at: [l, t, w, h], ridge } = this.house,
-      { eaves } = Cottage;
+    const { of, rise, top, build: { roof: stuff } } = this, { at: [l, t, w, h], ridge } = this.house;
     const level = ridge === 'east', [from, to, half, mid] = level ? [l, l + w, h / 2 - 0.25, t + h / 2] : [t, t + h, w / 2 - 0.25, l + w / 2];
-    const run = half + eaves, drop = run * this.steep, slope = Math.hypot(run, drop), [c, s] = [run / slope,
-      drop / slope];
-    const thick = stuff === 'slate' ? 0.07 : 0.2, strips = stuff === 'slate' ? 1.1 : 1.5, many = Math.ceil((to - from + 0.8) / strips);
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < many; i++) {
-        const wide = (to - from + 0.8) / many, x = from - 0.4 + wide * (i + 0.5);
-        for (const [n, rows] of (stuff === 'slate' ? [0, 1, 2, 3, 4, 5, 6] : [0, 1]).map((a, _, all) => [a, all.length] as const)) {
-          const far = (n + 0.5) / rows, out = Cottage.at(level, 0, side * c, -s), up = Cottage.at(level, 0, side * s,
-            c);
-          of.piece({ at: Cottage.at(level, x, mid + side * run * far, top + rise - drop * far + thick * 0.8),
-            half: [wide / 2 + (stuff === 'slate' ? 0.005 : 0.09), slope / rows / 2 + 0.05, thick * r.of(0.96, 1.06)], ways: [Cottage.at(level, 1, 0, 0), out, up],
-            stuff, round: thick * 0.5, rough: 0.03, fine: 2.6, shade: (stuff === 'slate' ? 1.25 : 0.72) * r.of(0.9, 1.1) * (n && rows === 2 ? 0.94 : 1) });
-        }
-      }
-    }
-    of.beam(Cottage.at(level, from - 0.45, mid, top + rise + thick), Cottage.at(level, to + 0.45, mid,
-      top + rise + thick), [0.5, 0.3],
-      { stuff, shade: 0.6, round: 0.12 });
+    const run = half + Cottage.eaves, drop = run * this.steep, slope = Math.hypot(run, drop), lies: Lies = { level, from, to, mid, run, drop, slope };
+    for (const side of [-1, 1]) { if (stuff === 'slate') { this.slates(lies, side); } else { this.thatch(lies, side); } }
+    const thick = stuff === 'slate' ? 0.07 : 0.2, wide: U = stuff === 'slate' ? [0.5, 0.3] : [0.34, 0.2];
+    of.beam(Cottage.at(level, from - 0.45, mid, top + rise + thick * 1.1), Cottage.at(level, to + 0.45, mid, top + rise + thick * 1.1), wide,
+      { stuff, shade: stuff === 'slate' ? 0.6 : 0.85, round: 0.1 });
     for (let x = from + 0.5; x < to; x += 2.2) {
       for (const side of [-1, 1]) { of.beam(Cottage.at(level, x, mid, top + rise - 0.1), Cottage.at(level, x, mid + side * (half + 0.3), top - 0.35), [0.14, 0.18], { stuff: 'wood', shade: 0.6 }); }
       of.beam(Cottage.at(level, x, mid - half, top), Cottage.at(level, x, mid + half, top), [0.16, 0.2], { stuff: 'wood', shade: 0.6 });
     }
+  }
+  // A piece on a slope: how far along the ridge its middle is, how far down the slope it goes from and to, and how
+  // high over the slope its two faces are.
+  private on({ level, mid, run, drop, slope }: Lies, side: number, [x, wide, a, b, low, high]: readonly number[], look: Finish): void {
+    const { of, rise, top } = this, c = run / slope, s = drop / slope, far = (a! + b!) / 2, over = (low! + high!) / 2;
+    of.piece({ ...look, at: Cottage.at(level, x!, mid + side * (c * far + s * over), top + rise - s * far + c * over),
+      half: [wide! / 2, (b! - a!) / 2, (high! - low!) / 2], ways: [Cottage.at(level, 1, 0, 0), Cottage.at(level, 0, side * c, -s), Cottage.at(level, 0, side * s, c)] });
+  }
+  private slates(lies: Lies, side: number): void {
+    const { from, to, slope } = lies, { chance: r } = this.of, many = Math.ceil((to - from + 0.8) / 1.1), wide = (to - from + 0.8) / many;
+    for (let i = 0; i < many; i++) {
+      for (let n = 0; n < 7; n++) {
+        const thick = 0.07 * r.of(0.96, 1.06);
+        this.on(lies, side, [from - 0.4 + wide * (i + 0.5), wide + 0.01, slope * n / 7 - 0.05, slope * (n + 1) / 7 + 0.05, 0.04 - thick, 0.04 + thick],
+          { stuff: 'slate', round: 0.035, rough: 0.03, fine: 2.6, shade: 1.25 * r.of(0.9, 1.1) });
+      }
+    }
+  }
+  // Thatch is one thing from gable to gable; over its ridge a second coat is laid, cut in points, and two rods of hazel
+  // hold that down.
+  private thatch(lies: Lies, side: number): void {
+    const { from, to, slope } = lies, { chance: r } = this.of, long = to - from + 0.8, many = Math.ceil(long / 3), wide = long / many;
+    for (let i = 0; i < many; i++) {
+      this.on(lies, side, [from - 0.4 + wide * (i + 0.5), wide + 0.02, -0.05, slope + 0.05, -0.05, 0.34], { stuff: 'thatch', round: i && i < many - 1 ? 0 : 0.06, rough: 0.02, fine: 4 });
+    }
+    const cuts = Math.round(long / 0.62), each = long / cuts;
+    for (let i = 0; i < cuts; i++) {
+      this.on(lies, side, [from - 0.4 + each * (i + 0.5), each + 0.01, 0, i % 2 ? 0.95 : 1.2, 0.3, 0.44], { stuff: 'thatch', round: 0, fine: 9, shade: 1.12 * r.of(0.96, 1.04) });
+    }
+    for (const at of [0.35, 0.75]) { this.on(lies, side, [(from + to) / 2, long, at - 0.025, at + 0.025, 0.42, 0.47], { stuff: 'wood', fine: 9, round: 0, shade: 0.7 }); }
   }
   private floors(): void {
     const { of, of: { chance: r }, house: { at: [l, t, w, h], floors, stair }, build: { walls } } = this, stone = walls === 'wall';
