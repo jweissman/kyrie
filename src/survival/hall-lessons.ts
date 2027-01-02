@@ -19,7 +19,7 @@ export class HallLessons {
       family: 'cone' },
     force_shield: { name: 'Shield', says: 'Stands up at a blow, and takes it.',
       family: 'ward' },
-    flaming_sphere: { name: 'Flaming Sphere', says: 'A ball of fire rolls the way you go.',
+    flaming_sphere: { name: 'Flaming Sphere', says: 'A ball of fire rolls among them, and bursts.',
       family: 'servant' },
     web: { name: 'Web', says: 'Spun behind you. It holds them, and burns.',
       family: 'field' },

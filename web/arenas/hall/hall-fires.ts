@@ -1,5 +1,4 @@
 import type { Point } from 'kyr-cartographer';
-import type { Effect } from '../../effects/effect-types';
 import type { Held } from '../../effects/spells/fire-parts';
 import { WebHung } from '../../effects/spells/web-hung';
 import type { Thing, Tile } from '../arena-painter';
@@ -92,10 +91,10 @@ export class HallFires {
   // What lies on the floor of them.
   // drawn: for a painter of effects, which hangs webs in the air (HallWebs).
   tiles(spells: HallSpells, drawn: boolean): Tile[] {
+    if (drawn) { return []; }
     const { lights } = HallFires.ball;
     const lit = [...spells.balls.values()].map(({ at }): Tile => ({ key: 'hall/lit', picture: this.lit, part: 1,
       at: [at[0] - lights, at[1] - lights, lights * 2, lights * 2] }));
-    if (drawn) { return lit; }
     return [...lit, ...spells.webs.values().map((web): Tile => ({ key: web.burnt ? 'hall/web/burnt' : 'hall/web',
       picture: web.burnt ? this.burnt : this.spun, part: HallSpells.part(web),
       at: [web.at[0] - web.far, web.at[1] - web.far, web.far * 2, web.far * 2] }))];
@@ -103,8 +102,8 @@ export class HallFires {
   // What stands on it, about whoever plays.
   // lit: for a painter of effects, which has the flames of their hands otherwise (HallJets).
   things(spells: HallSpells, you: Point, lit: boolean): Thing[] {
-    return [...lit ? [] : spells.fans.map(f => this.flaming(HallSpells.from(f, you), f)),
-      ...[...spells.balls.values()].map(b => this.rolling(b.at, b.gone))];
+    return lit ? [] : [...spells.fans.map(f => this.flaming(HallSpells.from(f, you), f)),
+      ...[...spells.balls.values()].map(b => this.rolling(b.at, b.gone / b.round, b.round))];
   }
   // They go with whoever they go out from, and rats that they come upon stand before them, dark on the light.
   private flaming([x, y]: Point, fan: Fan): Thing {
@@ -118,15 +117,11 @@ export class HallFires {
     return { key, picture, cut: [n * one, 0, one, one], shade: [n * one, one, one, one],
       foot: [one / 2, one / 2 - back * unit], unit, at: [x, y - back], up: 0, wide: 0 };
   }
-  private rolling(at: Point, gone: number): Thing {
-    const { steps, unit, across } = HallFires.ball, one = across * unit, { round } = HallFires;
-    const n = Math.floor(gone / round / (2 * Math.PI) * steps) % steps;
+  // turned: how far round it has gone.
+  private rolling(at: Point, turned: number, wide: number): Thing {
+    const { steps, unit, across } = HallFires.ball, one = across * unit;
+    const n = Math.floor(turned / (2 * Math.PI) * steps) % steps;
     return { key: 'hall/sphere', picture: this.sphere, cut: [n * one, 0, one, one], shade: [n * one, one, one, one],
-      foot: [one / 2, one / 2], unit, at, up: round, wide: round };
-  }
-  // What there is besides for a painter of effects: flames upon each ball.
-  static marks(spells: HallSpells): Effect[] {
-    return [...spells.balls].map(([id, { at }]) => ({ key: `sphere/${id}`, at: [at[0], at[1] - 0.02], high: 0.3,
-      substance: 'fire', shape: 'ball', size: 0.4 }));
+      foot: [one / 2, one / 2], unit: unit * HallFires.round / wide, at, up: wide, wide };
   }
 }

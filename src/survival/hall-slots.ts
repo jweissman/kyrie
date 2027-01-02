@@ -133,6 +133,8 @@ export class HallSlots {
       ...this.of(HallDecoys)?.shown ?? []];
   }
   get panes(): readonly number[] { return this.of(HallWard)?.shown ?? []; }
-  get balls(): readonly Rolling[] { return (this.of(HallSphere)?.all ?? []).map(({ id, at }) => ({ id, at })); }
+  get balls(): readonly Rolling[] {
+    return (this.of(HallSphere)?.all ?? []).map(({ id, at, round }) => ({ id, at, round }));
+  }
   get webs(): readonly Place[] { return this.of(HallWeb)?.all.map(w => w.at) ?? []; }
 }

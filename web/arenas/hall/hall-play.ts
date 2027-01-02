@@ -30,6 +30,7 @@ import { HallSound } from './hall-sound';
 import { HallSpells } from './hall-spells';
 import { HallTaken } from './hall-taken';
 import { HallCasts } from './hall-casts';
+import { HallRollings } from './hall-rollings';
 import { HallScorched } from './hall-scorched';
 import { HallWebs } from './hall-webs';
 import { HallVolley } from './hall-volley';
@@ -58,6 +59,7 @@ export class HallPlay {
   readonly jets = new HallJets(this);
   webs: HallWebs;
   readonly scorched = new HallScorched();
+  readonly rollings = new HallRollings();
   readonly shield = new HallShield();
   readonly globe = new HallGlobed();
   readonly hexes = new HallHex();
@@ -104,8 +106,8 @@ export class HallPlay {
   opens(key: string, from?: Kept): void {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
-      this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched, this.pieces,
-      this.casts, this.volley, this.wields]) {
+      this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched,
+      this.pieces, this.rollings, this.casts, this.volley, this.wields]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
@@ -173,6 +175,7 @@ export class HallPlay {
     this.jets.on(held, walk.at);
     this.webs.on(ms, rats.all);
     this.scorched.on(ms, rats.all);
+    this.rollings.on(ms);
     this.shield.on(ms, rules.you?.panes);
     this.globe.on(ms);
     this.hexes.on(ms);
@@ -275,6 +278,7 @@ export class HallPlay {
     if (r.kind === 'leaps') { this.walk.leaps(r.to, r.lasts); }
     this.pieces.told(r, this.plain);
     this.balls.told(r);
+    this.rollings.told(r);
     this.jets.told(r, this.rules.you?.level, this.walk.at);
     this.webs.told(r);
     this.spelled(r);

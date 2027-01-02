@@ -2675,12 +2675,25 @@ Feature: Fights that cost
       87 of 179 by the Sphere, 50 of 112 by Burning Hands, 22 of 39 by Fireball, 25 of 62 by Scorching Ray; before, none by any
     When: M22-beta, Game
 
-  @OR-14411 @P1 @requirement
+  @OR-14411 @P1
   Scenario: A flaming sphere stays, goes for the thickest of them, lights whom it rolls over, and bursts at its end
-    Given a mage with a Flaming Sphere, and a crowd
-    When it is let go
-    Then it rolls among them for some seconds, and a line of fire lies where it has been
-    And it ends in a burst that is seen and harms, and whoever saves takes half
+    Spec: test/hall-sphere.test.ts
+    Test: goes for where they are thickest, rolls among them some seconds, and bursts at its end on all who are near
+    Spec: test/hall-sphere.test.ts
+    Test: leaves a line of fire where it has been, and whoever steps in that may burn
+    Spec: test/hall-sphere.test.ts
+    Test: rolls over the small, who are down by it, and shoves the large, who hold it up
+    Spec: test/hall-sphere.test.ts
+    Test: does half to whoever saves, and never nothing
+    Spec: test/hall-sphere.test.ts
+    Test: is turned by as much as it has rolled, whichever way that is
+    Sources: OR-14411 (the owner, 1 January; DR-749): "it doesn't seem to catch enemies on fire or explore or even deal damage, it just
+      kind of disappears? And it's not drawn very well"
+    Calls: each can be taken back. It is let go each nine seconds and stays four, and a little longer for each level up to three more. It
+      bends its way and never turns at once. Its line burns 2.6 seconds
+    Status: closed (1 Jan, sphere-0101): src/survival/hall-sphere, web/effects/spells/rolling and web/arenas/hall/hall-rollings. Over six
+      seeds 24 of them did 7570 points of harm, where Burning Hands did 3627 and Fireball 3184: the strongest of the fires, by its stay
+    When: M22-beta, Game
 
   @OR-14412 @P1
   Scenario: What each spell of the hall does in play is told in one table, with a floor for each

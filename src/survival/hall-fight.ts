@@ -89,7 +89,7 @@ export class HallFight {
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
       gives: this.gives.bind(this), alight: this.alight.bind(this), throws: this.throws.bind(this),
-      slips: this.slips.bind(this),
+      slips: this.slips.bind(this), lights: this.lights.bind(this),
       cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this) };
     this.slots = new HallSlots(around);
     this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
@@ -202,7 +202,7 @@ export class HallFight {
   private warms(ability: string, on: Body, when: string): void {
     if (!this.rules.burning(ability)) { return; }
     this.cold.thaws(on);
-    if (HallRules.up(on.fighter)) { this.burning.lights(on, when); }
+    this.lights(on, when);
   }
   // A foe's own blow, as the rules have that, on whoever it is turned against.
   private gives(by: Body, on: Body, { when, force, from = this.player.at, back }: Falls): void {
@@ -236,6 +236,8 @@ export class HallFight {
     this.told();
   }
   private alight(foe: Body): boolean { return this.burning.has(foe); }
+  // Somebody has stepped in a fire.
+  private lights(on: Body, when: string): void { if (HallRules.up(on.fighter)) { this.burning.lights(on, when); } }
   private kindles(on: Body, when: string): void {
     this.rules.kindles(this.player.fighter, on.fighter, when);
     this.told({ with: 'burning' });
