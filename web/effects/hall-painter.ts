@@ -153,18 +153,20 @@ export class HallPainter implements ArenaPainter {
     return !wants.ready || !frame.still && (fires.length > 0 || !!low || !!solid || pools.pools.all.length > 0);
   }
   // Whoever is there, as they are seen from the eyes of one of them, who sees nothing of their own but on the way in.
-  private eyed({ storeys, arena, arena: { storeyed }, who, canvas, seconds }: Frame, eyed: Eyed): void {
-    const light = HallPainter.shone.bind(HallPainter, this.solids.light(arena, storeys!.up), seconds);
+  private eyed({ storeys, arena, arena: { storeyed }, who, canvas, seconds, outlined }: Frame, eyed: Eyed): void {
+    const lit = this.solids.light(arena, storeys!.up);
+    const light = HallPainter.shone.bind(HallPainter, lit, { seconds, told: outlined?.name });
     const { at: from } = storeyed!.solids!, { up } = storeys!, { card: { gl } } = this, [x, y, z] = eyed.head;
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     this.sheet.stand(who.filter(({ id, at }) => id !== 'walker' || Math.hypot(at[0] - from[0] - x!, at[1] - from[1] - y!, z! - up - 1.5) > 2.5),
       { from, up, canvas, seconds, eyed, light });
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
   }
-  // How bright it is where somebody stands.
-  private static shone(from: Pick<LitFigure, 'lit'> | undefined, seconds: number, { at, tall }: Stood): number {
+  // How bright it is where somebody stands, and who is pointed at is lighter (told).
+  private static shone(from: Pick<LitFigure, 'lit'> | undefined, { seconds, told }: { seconds: number; told?: string | undefined },
+    { id, at, tall }: Stood): number {
     const { bright = 1, dim } = from?.lit({ at, tall, seconds }, []) ?? { dim: 0 };
-    return bright * (1 - dim);
+    return bright * (1 - dim) * (id === told ? 1.4 : 1);
   }
   // The sky's light, and how much that of the fires counts for: they are as bright as ever, whatever it is that they
   // are laid over is darker, and so they are taken so many times more of it.

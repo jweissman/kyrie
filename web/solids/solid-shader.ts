@@ -140,7 +140,7 @@ void main() {
   vec2 q = (on * 2. - 1.) * vec2(page.z / page.w, 1.) / looks.z;
   colour = vec4(heaven(normalize(toward() + rightward() * q.x + upward() * q.y)), .9);
 }`;
-export const inPlace = `${owned}uniform highp sampler3D open, back; uniform vec4 lo, span, lamp, when;
+export const inPlace = `${owned}uniform highp sampler3D open, back; uniform vec4 lo, span, lamp, when, chosen[2];
 #define V (looks.w > .5 ? normalize(head.xyz - at) : vec3(0., .7546, .6562))
 #define none (looks.w > .5 ? heaven(normalize(at - head.xyz)) : unlit)
 ${heavens}
@@ -320,6 +320,9 @@ void main() {
   if (${Kinds.is('pool')} && falls.y > 0.) { c = pooled(L, air, fall); }
   if (${Kinds.is('flame')}) { float core = clamp(dot(N, V), 0., 1.);
     c = mix(vec3(2.6, .95, .2), vec3(7., 4.4, 1.9), core * core); }
+  // What is pointed at, within its own box: a little lighter, and most along its edges.
+  vec3 within = step(chosen[0].xyz, at) * step(at, chosen[1].xyz); float told = within.x * within.y * within.z;
+  c += told * (c * .45 + vec3(.05, .042, .028) * (.5 + 2.2 * pow(1. - max(0., dot(N, V)), 3.) + 1.4 * step(.5, edge)));
   colour = vec4(mix(none, c, faded(at) * smoothstep(-.6, -2.6, at.z - lo.z - span.z)
     * smoothstep(-.1, -2.4, at.y - lo.y - span.y)), far());
 }`];

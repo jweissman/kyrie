@@ -50,7 +50,8 @@ export interface Arena { key: string; kind: string; name: string; asks: string; 
   storeyed?: Storeyed;
   // Where somebody may be given a place to stand, by name.
   stands?: readonly Stand[];
-  // The places of a life that are parts of it, each by its name there and its squares: whoever crosses into one is there.
+  // The places of a life that are parts of it, each by its name there and its squares: whoever crosses into one is
+  // there.
   parts?: readonly { id: string; at: Box }[];
   // What one storey of a place has that no other of it has, and who belongs there (DR-738).
   own?: { thing: string; who: string };

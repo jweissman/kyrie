@@ -2,6 +2,7 @@ import type { Point } from 'kyr-cartographer';
 import { ArenaHands } from './arena-hands';
 import type { ArenaPainter } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
+import { OwnEyes } from './own-eyes';
 import { ArenaPlain } from './arena-plain';
 import { ArenaPerson, type Rules } from './arena-person';
 import { ArenaPlay } from './arena-play';
@@ -56,7 +57,8 @@ export class ArenaPage {
     this.view = new ArenaView(frame, this.moved.bind(this), [...given.painters ?? [], ArenaPage.plain], find);
     this.hands = new ArenaHands(this.view, { look: this.look.bind(this), press: this.press.bind(this),
       walk: this.walked.bind(this), moved: this.fold.bind(this), strike: this.strike.bind(this),
-      solid: () => !!this.play?.arena.storeyed?.solids, faces: () => this.play?.bearing.facing,
+      solid: this.solid.bind(this), faces: this.faces.bind(this),
+      turned: this.beside.bind(this), takes: this.meant.bind(this),
       use: this.use.bind(this), frames: this.view.measured.bind(this.view),
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
@@ -282,7 +284,7 @@ export class ArenaPage {
     if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({
       does: 'through', thing: id, to: to! });
     }
-    if (this.byKeys) { this.beside(); } else { this.hands.again(); }
+    if (this.byKeys || OwnEyes.asked) { this.beside(); } else { this.hands.again(); }
   }
   private look(point: Point): void {
     this.byKeys = false;
@@ -301,14 +303,26 @@ export class ArenaPage {
     this.fold(!thing);
     if (play.ratBy(at)) { play.turns(at); this.strike(); return; }
     if (thing && thing.what !== 'room') {
-      if (!play.beside(thing.name)) { return; }
-      play.turns(at);
-      if (play.thing(thing.name)) { this.strike(); } else { this.does(thing); }
+      this.puts(thing, at);
       return;
     }
     this.bound = this.view.storey(point);
     if (this.onward() || play.to(at)) { this.go(); }
   }
+  // By a thing, it is put to its use, or struck if it is loose.
+  private puts(thing: Standing, at: Point): void {
+    const { play } = this;
+    if (!play?.beside(thing.name) || this.passing) { return; }
+    play.turns(at);
+    if (play.thing(thing.name)) { this.strike(); } else { this.does(thing); }
+  }
+  // The same of what they look at themselves; and where that is nothing, a blow that way.
+  private meant(): void {
+    const at = this.play?.eyed;
+    if (at) { this.puts(at, ArenaPicked.middle(at)); } else { this.strike(); }
+  }
+  private solid(): boolean { return !!this.play?.arena.storeyed?.solids; }
+  private faces(): number | undefined { return this.play?.bearing.facing; }
   // On their way to a place on another storey: to the next stair of it, or to the place itself once they are there.
   private bound?: Bound | undefined;
   private onward(): boolean {
@@ -319,10 +333,16 @@ export class ArenaPage {
     if (!way) { this.bound = undefined; }
     return !!way && !!play.to(ArenaRoute.end(way));
   }
-  private strike(): void { if (!this.passing) { this.play?.strike(); this.view.wake(); } }
+  private strike(): void {
+    const { play } = this, { looking: { way: [x, y] = [] } = {} } = OwnEyes;
+    if (this.passing || !play) { return; }
+    // From their own eyes a blow goes where they look.
+    if (x !== undefined) { play.turns([play.walk.at[0] + x, play.walk.at[1] + y!]); }
+    play.strike(); this.view.wake();
+  }
   private use(): void {
-    const at = this.play?.faced;
-    if (!at || this.passing) { return; }
+    const { play } = this, at = OwnEyes.asked ? play?.eyed : play?.faced;
+    if (!at || this.passing || (OwnEyes.asked && !play?.beside(at.name))) { return; }
     this.byKeys = true;
     this.beside();
     this.does(at);
@@ -339,11 +359,11 @@ export class ArenaPage {
   }
   private go(): void { this.view.lens.follow = this.play?.walk.at; this.view.wake(); }
   // By the keys, what they stand by is what is looked at.
-  private beside(): void { this.told(this.play?.faced); }
+  private beside(): void { this.told(OwnEyes.asked ? this.play?.eyed : this.play?.faced); }
   // What is looked at is outlined and said; where nothing is, the arena itself.
   // Whoever one could speak to is offered while nothing else is pointed at.
   private told(pointed?: Standing): void {
-    const { shown, play: here } = this, at = pointed ?? here?.people.by(here.walk.at);
+    const { shown, play: here } = this, at = pointed ?? (OwnEyes.asked ? undefined : here?.people.by(here.walk.at));
     this.view.point(at);
     // The arena's own words stand their while with nothing pointed at.
     if (!at) { if (!this.until) { this.rest(); } return; }

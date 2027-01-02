@@ -356,7 +356,10 @@ export class ArenaView {
     const { frame, more } = this.told(now, ms, shown);
     const { painters } = this, wants = painters.paint(frame);
     // Not from their own eyes, where a line on the floor's picture would lie beside the thing.
-    const flat = !painters.now.outlines && !OwnEyes.on;
+    // And of a place of solids, what stands there is lighter itself.
+    const { arena, outlined: of } = frame, lit = !!painters.now.ahead && arena.storeyed?.solids && of?.high
+      && of.kind !== 'somebody';
+    const flat = !painters.now.outlines && !OwnEyes.on && !lit;
     this.outline.drawn(flat ? frame.outlined : undefined, frame.canvas, frame.points);
     if (wants !== undefined) { return wants || more; }
     void this.inTurn(async () => this.set(shown.standing.play));
@@ -381,7 +384,8 @@ export class ArenaView {
     const about = storeys?.laid({ lens, size, points }, { at, up: (arena.storeyed?.up ?? 0) + stairs.lift(at),
       ...stair && { stair } }, ms, laid);
     const more = [floor, open, above, about].some(s => s?.more);
-    return { more, frame: { ...about && { storeys: about.storeys }, ...arena.storeyed?.solids && { loose: standing.lying() }, ...quiet && { quiet }, view: level, points, size,
+    return { more, frame: { ...about && { storeys: about.storeys }, ...arena.storeyed?.solids
+      && { loose: standing.lying() }, ...quiet && { quiet }, view: level, points, size,
       still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: floor ? [...floor.tiles, ...laid] : [], over: above.tiles,

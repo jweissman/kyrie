@@ -66,7 +66,8 @@ export class SolidPainter {
       if (place.airy) { this.airy ??= new AiryPainter(this.card); }
       while (Object.values(made).some(p => !p.ready) || this.airy?.ready === false) { await wait(); }
       if (place.airy) { this.airy!.ahead(place.airy); }
-      const scene = new SolidScene(this.card, place, light, { lamp: made.lamp, net }), loose = new SolidLoose(scene, told.at);
+      const scene = new SolidScene(this.card, place, light, { lamp: made.lamp, net }), loose = new SolidLoose(scene,
+        told.at);
       loose.ahead(arena);
       this.kept.set(name, { scene, loose, by: made, lit: new SolidLit(place, told.at, light) });
     } catch (e) { console.error('The place is not drawn in solids', e); }
@@ -108,7 +109,8 @@ export class SolidPainter {
     this.lies(kept, frame);
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
-    const told: Told = { moved: SolidScene.still, eye: [x + left * scale, y + over * scale, scale, focal],
+    const told: Told = { moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
+      eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
@@ -149,6 +151,15 @@ export class SolidPainter {
     this.airy!.mist(airy, told, pictures);
     gl.enable(gl.BLEND);
   }
+  // The box of what is pointed at, by the place's own squares: none of somebody, who is lit by whoever draws them.
+  private static chosen({ outlined, arena: { storeyed } }: Frame): readonly number[] {
+    const { at: [left, top] } = storeyed!.solids!, { up } = storeyed!;
+    if (!outlined?.high || outlined.kind === 'somebody') { return SolidPainter.nothing; }
+    const { at: [x, y, w, h], high } = outlined, more = 0.07;
+    return [x - left - more, y - top - more, up + 0.03, 0,
+      x - left + w + more, y - top + h + more, up + high / 1.15 + more, 0];
+  }
+  private static readonly nothing: readonly number[] = [0, 0, 0, 0, -1, -1, -1, 0];
   private heaven({ by }: Kept, told: Told): void {
     const { card: { gl } } = this;
     gl.disable(gl.DEPTH_TEST); gl.depthMask(false);

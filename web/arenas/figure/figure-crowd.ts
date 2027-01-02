@@ -201,7 +201,8 @@ export class FigureCrowd {
     }
         gl.uniform1f(this.where('time'), time);
     gl.uniform4f(this.where('lens'), left, top, unit, over ? 1 : -1);
-    gl.frontFace(over ? gl.CW : gl.CCW);
+    // From somebody's own eyes the picture is the right way up, whichever way the page's is laid.
+    gl.frontFace(over && !eyed ? gl.CW : gl.CCW);
     gl.uniform2f(this.where('canvas'), ...canvas);
     gl.uniform4fv(this.where('eyes'), eyed?.head ?? FigureCrowd.none);
     gl.uniform4fv(this.where('looks_'), eyed?.looks ?? FigureCrowd.none);

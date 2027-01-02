@@ -6,7 +6,8 @@ import { WardFloors, type WardFloor } from '../city/ward-floors';
 import { WendingLaid } from './wending-laid';
 import { WendingPlan, type House } from './wending-plan';
 
-// Wending Cross as it is walked (DR-752, OR-14420): the ground with the houses that stand open on it, and what lies over
+// Wending Cross as it is walked (DR-752, OR-14420): the ground with the houses that stand open on it, and what lies
+// over
 // that, which is the rise, the inn's chambers and the mill's loft. Of solids (web/solids).
 export class WendingCross {
   private static readonly all: readonly House[] = Object.values(WendingPlan.houses);
@@ -43,7 +44,8 @@ export class WendingCross {
       && !hedges.some(h => WendingPlan.off(h, x, y) < 0.8) && !trees.some(([a, b]) => Math.hypot(a - x, b - y) < 0.72);
   }
   // Within a house's walls, and in its doors, if anybody goes in.
-  private static room({ at: [l, t, w, h], doors = [], shut }: House, inner: readonly Rect[] = [], [x, y]: Point): boolean {
+  private static room({ at: [l, t, w, h], doors = [], shut }: House, inner: readonly Rect[] = [],
+    [x, y]: Point): boolean {
     const { in: within } = WendingPlan;
     return !shut && (doors.some(d => within(d, x, y)) || (within([l + 1, t + 1, w - 2, h - 2], x, y)
       && !inner.some(i => within(i, x, y))));
@@ -70,7 +72,8 @@ export class WendingCross {
   }
   // What may have to be opened for whoever is behind it or in it.
   private static over(): StructureMass[] {
-    return Object.entries<House>(WendingPlan.houses).map(([id, { at, floors }]) => ({ id, outline: Ward.box(at), from: 0,
+    return Object.entries<House>(WendingPlan.houses).map(([id, { at, floors }]) =>
+      ({ id, outline: Ward.box(at), from: 0,
       to: floors * WendingPlan.up + 2, roof: 'flat', stuff: 'timber' }));
   }
   static laid(key: string, kind: string): Laid {

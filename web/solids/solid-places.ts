@@ -73,7 +73,8 @@ export class SolidPlaces {
     const of = new Solids(), leaves = new Leafage(), { past } = WendingGround, [wide, tall] = WendingPlan.size;
     new WendingGround(of).put(); new WendingThings(of).put(); new WendingGrown(of, leaves).put();
     const { floats, faces, bodies, stairs } = of;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.66, 0.5, 0.6]), bright: 1.75, water: -9, edge: Infinity,
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.66, 0.5, 0.6]), bright: 1.75, water: -9,
+      edge: Infinity,
       foot: -50, lo: [-past, -past, -3], hi: [wide + past, tall + past, 14], day: true, each: 1,
       rooms: WendingThings.rooms(), airy: { leaves: leaves.cards, sheets: new Float32Array() } };
   }

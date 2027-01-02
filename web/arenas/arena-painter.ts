@@ -57,8 +57,10 @@ export interface Thing { key: string; picture: Picture; cut: Box; shade: Box; fo
   unit: number; at: Point; up: number; wide: number; body?: Body & { tall: number };
   kind?: string; mark?: Effect; glows?: true; says?: true; pale?: number; seen?: number; burnt?: number }
 // Something loose as it lies, whether it is in view or not, for a painter that has it in the round: how high off the
-// floor it is, and how far it is turned from how it is told of first, as an angle.
-export interface Lying { kind: string; at: Point; up: number; turn: number }
+// floor it is, and how far it is turned from how it is told of first, as an angle. broken: of a piece of one, which.
+export interface Lying { kind: string; at: Point; up: number; turn: number;
+  broken?: Broken }
+export interface Broken { piece: number; foot: Point; high: number }
 // A ring about a place on the floor, so wide; seen so faintly through whatever hides it, where it is seen so at all.
 // part: of one that fills as something grows ready, how much of it has, from the top of it round by the right.
 // thick: how many times as thick as another, and then so much the dimmer where it has yet to fill. row: as Stood's.

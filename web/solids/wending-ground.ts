@@ -9,7 +9,8 @@ import type { Solids } from './solids';
 
 type Plot = readonly [number, number, number, number];
 
-// The ground of Wending Cross, in one piece with the country about it: it goes down into the brook and the mill-pond, up
+// The ground of Wending Cross, in one piece with the country about it: it goes down into the brook and the mill-pond,
+// up
 // the flank of the rise, and far off into low hills; the water; and what one goes over that by.
 export class WendingGround {
   // How far the country goes on past the village, in squares.
@@ -24,7 +25,7 @@ export class WendingGround {
         const plot: Plot = [x, y, Math.min(12, wide + past - x), 13], far = x < -2 || y < -2 || x >= wide || y >= tall;
         const each = far ? 0.4 : WendingGround.bends(plot) ? 1.7 : 0.85;
         this.of.hung({ many: [Math.ceil(plot[2] * each), Math.ceil(plot[3] * each)], stuff: 'grass', out: [0, 0, 1],
-          at: (a, b) => WendingGround.lie(plot, a, b), worn: WendingGround.worn, whole: true });
+          at: WendingGround.lie.bind(WendingGround, plot), worn: WendingGround.worn.bind(WendingGround), whole: true });
       }
     }
     for (let x = -past; x < wide + past; x += 2) {
@@ -35,16 +36,18 @@ export class WendingGround {
     }
   }
   private static bends([x, y, w, h]: Plot): boolean {
-    return Array.from({ length: 36 }, (_, i) => [x + i % 6 * w / 5, y + Math.floor(i / 6) * h / 5] as const).some(([a, b]) =>
+    return Array.from({ length: 36 }, (_, i) => [x + i % 6 * w / 5, y + Math.floor(i / 6) * h / 5] as const).some(
+      ([a, b]) =>
       WendingPlan.bank(a, b) < 1 || (WendingPlan.risen(a, b) > 0 && WendingPlan.risen(a, b) < 1));
   }
   private static lie([x, y, w, h]: Plot, a: number, b: number): V {
     return [x + w * a, y + h * b, WendingGround.high(x + w * a, y + h * b)];
   }
+  private static soft(this: void, t: number): number { return t * t * (3 - 2 * t); }
   // How high it is at a place, under the water too.
   static high(x: number, y: number): number {
     const { noise } = SolidChance, { bed, up, climbs, houses, size: [wide, tall] } = WendingPlan;
-    const out = Math.max(0, -x, x - wide, -y, y - tall), soft = (t: number): number => t * t * (3 - 2 * t);
+    const out = Math.max(0, -x, x - wide, -y, y - tall), { soft } = WendingGround;
     const sunk = soft(Math.max(0, Math.min(1, (0.75 - WendingPlan.bank(x, y)) / 1.5)));
     const hills = soft(Math.min(1, out / 22)) * (3.4 + 4 * noise(x * 0.035, y * 0.035, 2)) * (1 - sunk);
     const climb = climbs.find(c => WendingPlan.in(c.at, x, y, 0.3));
@@ -58,33 +61,48 @@ export class WendingGround {
       + (level ? 0 : 0.12 * noise(x * 0.5, y * 0.5, 4));
   }
   // Trodden on a way, and by a door; and less than nothing by the water and under it, where it is earth.
-  private static worn(this: void, x: number, y: number): number {
+  private static worn( x: number, y: number): number {
     const bank = WendingPlan.bank(x, y);
     if (bank < 0.5) { return -Math.min(1, (0.5 - bank) / 1.2); }
     const { noise } = SolidChance, edge = 0.5 * noise(x * 0.6, y * 0.6, 7);
-    const on = ({ along, half }: Lane, hard: number): number => hard * Math.max(0, Math.min(1, (half + 0.55 - edge - WendingPlan.off(along, x, y)) / 0.7));
-    return Math.max(...WendingPlan.roads.map(r => on(r, 1)), ...WendingPlan.lanes.map(l => on(l, 0.85)),
+    return Math.max(...WendingPlan.roads.map(r => this.near(r, [x, y], edge)),
+      ...WendingPlan.lanes.map(l => 0.85 * this.near(l, [x, y], edge)),
       WendingPlan.in([89, 33, 9, 24], x, y) ? 0.9 : 0, Math.max(0, 1 - Math.hypot(x - 60, y - 47) / 3.2) * 0.8);
+  }
+  private static near({ along, half }: Lane, [x, y]: U, edge: number): number {
+    return Math.max(0, Math.min(1, (half + 0.55 - edge - WendingPlan.off(along, x, y)) / 0.7));
   }
   private water(): void {
     const { brook: { along }, water, pond: [x, y, w, h] } = WendingPlan;
     for (const [i, to] of along.slice(1).entries()) {
       const from = along[i]!, long = Math.hypot(to[0] - from[0], to[1] - from[1]);
-      this.of.hung({ many: [5, Math.ceil(long / 1.5)], stuff: 'pool', out: [0, 0, 1], whole: true, worn: () => 0.5,
-        at: (a, b) => WendingGround.along(i, [a, b], water) });
+      this.of.hung({ many: [5, Math.ceil(long / 1.5)], stuff: 'pool', out: [0, 0, 1], whole: true, worn: WendingGround.deep,
+        at: WendingGround.along.bind(WendingGround, [i, water]) });
     }
-    this.of.hung({ many: [14, 10], stuff: 'pool', out: [0, 0, 1], whole: true, worn: () => 0.9,
-      at: (a, b) => [x + (a * 2 - 1) * (w + 1), y + (b * 2 - 1) * (h + 1), water + 0.01] });
+    this.of.hung({ many: [14, 10], stuff: 'pool', out: [0, 0, 1], whole: true, worn: WendingGround.still,
+      at: WendingGround.pond.bind(undefined, [x - w - 1, y - h - 1, 2 * (w + 1), 2 * (h + 1)], water + 0.01) });
+  }
+  // How the brook goes, and the pond.
+  private static deep(this: void): number { return 0.5; }
+  private static still(this: void): number { return 0.9; }
+  private static pond(this: void, [x, y, w, h]: Plot, z: number, a: number, b: number): V {
+    return [x + w * a, y + h * b, z];
+  }
+  private static at(i: number): U {
+    const { brook: { along } } = WendingPlan;
+    return along[Math.max(0, Math.min(along.length - 1, i))]!;
+  }
+  // The way across it there.
+  private static square(i: number): U {
+    const [p, q] = [this.at(i - 1), this.at(i + 1)], long = Math.hypot(q[0] - p[0], q[1] - p[1]);
+    return [-(q[1] - p[1]) / long, (q[0] - p[0]) / long];
   }
   // On the brook's own sheet: so far down the nth piece of it, and across.
-  private static along(nth: number, [a, b]: U, z: number): V {
-    const { brook: { along } } = WendingPlan, at = (i: number): U => along[Math.max(0, Math.min(along.length - 1, i))]!;
-    const square = (i: number): U => {
-      const [p, q] = [at(i - 1), at(i + 1)], long = Math.hypot(q[0] - p[0], q[1] - p[1]);
-      return [-(q[1] - p[1]) / long, (q[0] - p[0]) / long];
-    };
-    const [c, d, e, f] = [at(nth), at(nth + 1), square(nth), square(nth + 1)], out = (0.5 - a) * 5.4;
-    return [c[0] + (d[0] - c[0]) * b + (e[0] + (f[0] - e[0]) * b) * out, c[1] + (d[1] - c[1]) * b + (e[1] + (f[1] - e[1]) * b) * out, z];
+  private static along([nth, z]: U, a: number, b: number): V {
+    const [c, d, e, f] = [this.at(nth), this.at(nth + 1), this.square(nth), this.square(nth + 1)];
+    const out = (0.5 - a) * 5.4;
+    return [c[0] + (d[0] - c[0]) * b + (e[0] + (f[0] - e[0]) * b) * out, c[1] + (d[1] - c[1]) * b
+      + (e[1] + (f[1] - e[1]) * b) * out, z];
   }
   // Of stone, with one low arch, and a wall on either side that rises to its middle.
   private bridge(): void {
@@ -97,7 +115,8 @@ export class WendingGround {
     for (const y of [t - 0.3, t + h + 0.3]) {
       for (let i = 0; i < 12; i++) {
         const turn = (i + 0.5) / 12 * Math.PI, [c, s] = [Math.cos(turn), Math.sin(turn)];
-        of.piece({ at: [l + w / 2 + c * 2.35, y, -1.5 + s * 1.3], half: [0.33, 0.34, 0.2], ways: [[-s, 0, c], [0, 1, 0], [c, 0, s]],
+        of.piece({ at: [l + w / 2 + c * 2.35, y, -1.5 + s * 1.3], half: [0.33, 0.34, 0.2], ways: [[-s, 0, c], [0, 1, 0],
+          [c, 0, s]],
           stuff: 'wall', round: 0.05, rough: 0.02, shade: r.of(1, 1.2), whole: true });
       }
       for (const side of [-1, 1]) {

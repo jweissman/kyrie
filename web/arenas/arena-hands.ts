@@ -10,6 +10,8 @@ interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point):
   solid(): boolean;
   // Which way whoever is walked there faces.
   faces(): number | undefined;
+  // From their own eyes: the head has been turned; and what is looked at is pressed.
+  turned(): void; takes(): void;
   strike(): void; use(): void; frames(): void; effects(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
@@ -77,7 +79,10 @@ export class ArenaHands {
       apart: Math.max(20, Math.hypot(a!.at[0] - b.at[0], a!.at[1] - b.at[1])) };
   }
   private pressed(e: PointerEvent): void {
-    if (OwnEyes.asked) { this.lends(); return; }
+    if (OwnEyes.asked) {
+      if (document.pointerLockElement && !e.button) { this.told.takes(); } else { this.lends(); }
+      return;
+    }
     if (e.button || this.down.length > 1) { return; }
     this.view.box.setPointerCapture(e.pointerId);
     this.view.lens.stop();
@@ -186,6 +191,7 @@ export class ArenaHands {
     if (leapt) { return; }
     OwnEyes.turn(movementX * 0.0026, -movementY * 0.0022);
     if (this.held.size) { this.headed(); }
+    this.told.turned();
     this.view.wake();
   }
   private keyed(e: KeyboardEvent): void {

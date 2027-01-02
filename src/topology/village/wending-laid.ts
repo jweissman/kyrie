@@ -10,7 +10,8 @@ export class WendingLaid {
   private static readonly high: Partial<Record<StructureThing, number>> = { counter: 1.18, barrel: 0.95, table: 0.85,
     bench: 0.47, stool: 0.5, settle: 1.6, hearth: 1.78, bed: 0.75, pew: 0.97, altar: 1.1, candlestand: 1.5, shelf: 2,
     coffin: 2.05, sacks: 0.75, urn: 0.72, crate: 0.75, chest: 0.65, hay: 0.85, manger: 0.6, trough: 0.75, handpump: 1.7,
-    wayside: 1.65, graveslab: 0.14, milestone: 0.95, millstone: 0.8, tomb: 0.9, handcart: 3.7, waterwheel: 3, mooringpost: 1.3 };
+    wayside: 1.65, graveslab: 0.14, milestone: 0.95, millstone: 0.8, tomb: 0.9, handcart: 3.7, waterwheel: 3,
+      mooringpost: 1.3 };
   private static lie(kind: StructureThing, [x, y, w = 1, h = 1]: readonly [number, number, number?, number?],
     facing: Lies['facing'] = 1, id?: string): Lies {
     return { kind, at: [x, y, w, h], facing, high: this.high[kind]!, ...id !== undefined && { id } };

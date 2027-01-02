@@ -37,4 +37,13 @@ describe('an arena pointed at', () => {
   test('by the keys is whatever the walker stands before, and not what is behind them', () => {
     expect([Math.PI, 0].map(facing => ArenaPicked.by(Floor.all, [10.8, 5], facing)?.name)).toEqual(['pier', 'books']);
   });
+  test('from one\'s own eyes is what is looked at first: whoever stands behind a bar, over it, and the bar under it', () => {
+    const bar = { ...Floor.of('bar', 'thing', 'counter', [3, 0, 1, 4]), high: 1.36 };
+    const host = { ...Floor.of('host', 'thing', 'somebody', [4.5, 1.7, 0.6, 0.6]), high: 1.42 };
+    const looks = (rises: number, wall = 9): string | undefined => ArenaPicked.before([bar, host], ([x]) => x > wall,
+      { from: [1, 2, 1.5], way: [1, 0, rises], far: 8 })?.name;
+    expect([-0.03, -0.3, 0.4].map(r => looks(r))).toEqual(['host', 'bar', undefined]);
+    // Nobody is seen through a wall, and nothing from too far off.
+    expect(looks(-0.03, 2)).toBeUndefined();
+  });
 });

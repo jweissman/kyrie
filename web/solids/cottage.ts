@@ -6,7 +6,8 @@ import type { Solids } from './solids';
 
 // How a house of the country is built: its walls, and whether posts and beams are seen in them; its roof; where smoke
 // goes out, and how far up that is; and whether it has shutters.
-export interface Build { walls: SolidStuff; shade?: number; framed?: true; roof: SolidStuff; stack?: readonly [x: number, y: number];
+export interface Build { walls: SolidStuff; shade?: number; framed?: true; roof: SolidStuff;
+  stack?: readonly [x: number, y: number];
   shutters?: number; steep?: number }
 
 // A house that is whole from every side and can be stood in: four walls with their doors and windows, a roof that comes
@@ -24,7 +25,8 @@ export class Cottage {
   get rise(): number { const [, , w, h] = this.house.at; return ((this.house.ridge === 'east' ? h : w) / 2 - 0.25) * this.steep; }
   put(): void {
     this.sides(); this.roof(); this.floors();
-    for (const [nth, all] of [this.house.inner ?? [], this.house.above ?? []].entries()) { this.parts(all, nth * Cottage.storey); }
+    for (const [nth, all] of [this.house.inner ?? [], this.house.above ?? []].entries()) { this.parts(all,
+      nth * Cottage.storey); }
     if (this.house.stair) {
       const { at, up } = this.house.stair;
       new SolidStair(this.of, { at, from: 0, rise: Cottage.storey, up, many: 12, look: { stuff: 'wood', shade: 1, round: 0.02 } }).steps();
@@ -38,7 +40,8 @@ export class Cottage {
   // Each wall between its corners, by the doors in it.
   private sides(): void {
     const { at: [l, t, w, h], doors = [], floors, ridge } = this.house, half = 0.5;
-    for (const [level, y, out] of [[true, t + half, -1], [true, t + h - half, 1], [false, l + half, -1], [false, l + w - half, 1]] as const) {
+    for (const [level, y, out] of [[true, t + half, -1], [true, t + h - half, 1], [false, l + half, -1],
+      [false, l + w - half, 1]] as const) {
       const [from, to] = level ? [l + half, l + w - half] : [t + half, t + h - half];
       const gaps = doors.filter(([a, b, c, d]) => level ? y > b && y < b + d && c > 0 : y > a && y < a + c)
         .map(([a, b, c, d]): U => level ? [a, a + c] : [b, b + d]).sort((a, b) => a[0] - b[0]);
@@ -48,12 +51,14 @@ export class Cottage {
         if (b > a) { this.wall({ level, y }, [a, b], [Cottage.door, this.top]); this.door({ level, y, out }, [a, b]); }
         at = b;
       }
-      for (let floor = 0; floor < floors; floor++) { this.windows({ level, y, out }, [from, to], floor ? [] : gaps, floor); }
+      for (let floor = 0; floor < floors; floor++) { this.windows({ level, y, out }, [from, to], floor ? [] : gaps,
+        floor); }
       if (this.build.framed) { this.frame({ level, y, out }, [from, to], gaps); }
       if (level === (ridge === 'south')) { this.gable({ level, y }, (from + to) / 2, (to - from) / 2 + 0.25); }
     }
   }
-  private static at(level: boolean, along: number, aside: number, z: number): V { return level ? [along, aside, z] : [aside, along, z]; }
+  private static at(level: boolean, along: number, aside: number, z: number): V { return level ? [along, aside, z]
+    : [aside, along, z]; }
   private wall({ level, y }: { level: boolean; y: number }, [a, b]: U, [low, high]: U): void {
     if (b - a < 0.02) { return; }
     this.of.piece({ ...this.look, at: Cottage.at(level, (a + b) / 2, y, (low + high) / 2),
@@ -61,22 +66,28 @@ export class Cottage {
   }
   private gable({ level, y }: { level: boolean; y: number }, middle: number, half: number): void {
     const { rise, top } = this;
-    this.of.piece({ ...this.look, at: Cottage.at(level, middle, y, top + rise / 2), half: [half, Cottage.thick / 2, rise / 2],
+    this.of.piece({ ...this.look, at: Cottage.at(level, middle, y, top + rise / 2), half: [half, Cottage.thick / 2,
+      rise / 2],
       taper: 0.985, round: 0, ...!level && { ways: [[0, 1, 0], [-1, 0, 0], [0, 0, 1]] } });
   }
   // Its jambs and its lintel, and the leaf standing open against the wall within.
   private door({ level, y, out }: { level: boolean; y: number; out: number }, [a, b]: U): void {
     const { of } = this, { door } = Cottage, wood = { stuff: 'wood', shade: 0.75, round: 0.03 } as const;
-    for (const x of [a + 0.08, b - 0.08]) { of.piece({ ...wood, at: Cottage.at(level, x, y, door / 2), half: Cottage.at(level, 0.1, 0.31, door / 2) }); }
-    of.piece({ ...wood, at: Cottage.at(level, (a + b) / 2, y, door + 0.08), half: Cottage.at(level, (b - a) / 2 + 0.2, 0.33, 0.12) });
+    for (const x of [a + 0.08, b - 0.08]) { of.piece({ ...wood, at: Cottage.at(level, x, y, door / 2),
+      half: Cottage.at(level, 0.1, 0.31, door / 2) }); }
+    of.piece({ ...wood, at: Cottage.at(level, (a + b) / 2, y, door + 0.08), half: Cottage.at(level, (b - a) / 2 + 0.2,
+      0.33, 0.12) });
     of.piece({ at: Cottage.at(level, (a + b) / 2, y + out * 0.1, -0.03), half: Cottage.at(level, (b - a) / 2, 0.5, 0.06), stuff: 'paving', round: 0.04 });
     if (this.house.shut) {
-      of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, (a + b) / 2, y, door / 2), half: Cottage.at(level, (b - a) / 2, 0.06, door / 2) });
+      of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, (a + b) / 2, y, door / 2), half: Cottage.at(level,
+        (b - a) / 2, 0.06, door / 2) });
       return;
     }
-    of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, a - (b - a) / 2 - 0.05, y - out * 0.31, door / 2), half: Cottage.at(level, (b - a) / 2, 0.05, door / 2 - 0.03) });
+    of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, a - (b - a) / 2 - 0.05, y - out * 0.31, door / 2),
+      half: Cottage.at(level, (b - a) / 2, 0.05, door / 2 - 0.03) });
   }
-  private windows({ level, y, out }: { level: boolean; y: number; out: number }, [from, to]: U, gaps: readonly U[], floor: number): void {
+  private windows({ level, y, out }: { level: boolean; y: number; out: number }, [from, to]: U, gaps: readonly U[],
+    floor: number): void {
     const { of } = this, many = Math.max(1, Math.round((to - from) / 3.6)), z = floor * Cottage.storey + 1.5;
     for (let i = 0; i < many; i++) {
       const x = from + (to - from) * (i + 0.5) / many;
@@ -85,14 +96,18 @@ export class Cottage {
       of.piece({ at: Cottage.at(level, x, y, z), half: Cottage.at(level, 0.42, 0.27, 0.45), stuff: 'pane', round: 0, cast: false });
       for (const side of [-1, 1]) {
         const face = y + side * 0.28;
-        for (const s of [-1, 1]) { of.piece({ ...wood, at: Cottage.at(level, x + s * 0.45, face, z), half: Cottage.at(level, 0.05, 0.04, 0.5) }); }
-        for (const s of [-0.48, 0, 0.48]) { of.piece({ ...wood, at: Cottage.at(level, x, face, z + s), half: Cottage.at(level, 0.46, 0.04, s ? 0.05 : 0.025) }); }
+        for (const s of [-1, 1]) { of.piece({ ...wood, at: Cottage.at(level, x + s * 0.45, face, z),
+          half: Cottage.at(level, 0.05, 0.04, 0.5) }); }
+        for (const s of [-0.48, 0, 0.48]) { of.piece({ ...wood, at: Cottage.at(level, x, face, z + s),
+          half: Cottage.at(level, 0.46, 0.04, s ? 0.05 : 0.025) }); }
         if (side !== out || !hue) { continue; }
-        for (const s of [-1, 1]) { of.piece({ ...wood, shade: hue, at: Cottage.at(level, x + s * 0.76, y + out * 0.29, z), half: Cottage.at(level, 0.24, 0.035, 0.5) }); }
+        for (const s of [-1, 1]) { of.piece({ ...wood, shade: hue, at: Cottage.at(level, x + s * 0.76, y + out * 0.29,
+          z), half: Cottage.at(level, 0.24, 0.035, 0.5) }); }
       }
     }
   }
-  private frame({ level, y, out }: { level: boolean; y: number; out: number }, [from, to]: U, gaps: readonly U[]): void {
+  private frame({ level, y, out }: { level: boolean; y: number; out: number }, [from, to]: U,
+    gaps: readonly U[]): void {
     const { of, top } = this, face = y + out * 0.27, wood = { stuff: 'wood', shade: 0.55, round: 0.02 } as const;
     for (const z of [0.12, ...this.house.floors === 2 ? [2.85] : [], top - 0.1]) {
       for (const [a, b] of z < 1 && gaps[0] ? [[from, gaps[0][0]], [gaps[0][1], to]] as const : [[from, to]] as const) {
@@ -106,22 +121,26 @@ export class Cottage {
   }
   // Two slopes, in strips from the ridge to the eaves, and the ridge itself.
   private roof(): void {
-    const { of, of: { chance: r }, rise, top, build: { roof: stuff } } = this, { at: [l, t, w, h], ridge } = this.house, { eaves } = Cottage;
+    const { of, of: { chance: r }, rise, top, build: { roof: stuff } } = this, { at: [l, t, w, h], ridge } = this.house,
+      { eaves } = Cottage;
     const level = ridge === 'east', [from, to, half, mid] = level ? [l, l + w, h / 2 - 0.25, t + h / 2] : [t, t + h, w / 2 - 0.25, l + w / 2];
-    const run = half + eaves, drop = run * this.steep, slope = Math.hypot(run, drop), [c, s] = [run / slope, drop / slope];
+    const run = half + eaves, drop = run * this.steep, slope = Math.hypot(run, drop), [c, s] = [run / slope,
+      drop / slope];
     const thick = stuff === 'slate' ? 0.07 : 0.2, strips = stuff === 'slate' ? 1.1 : 1.5, many = Math.ceil((to - from + 0.8) / strips);
     for (const side of [-1, 1]) {
       for (let i = 0; i < many; i++) {
         const wide = (to - from + 0.8) / many, x = from - 0.4 + wide * (i + 0.5);
         for (const [n, rows] of (stuff === 'slate' ? [0, 1, 2, 3, 4, 5, 6] : [0, 1]).map((a, _, all) => [a, all.length] as const)) {
-          const far = (n + 0.5) / rows, out = Cottage.at(level, 0, side * c, -s), up = Cottage.at(level, 0, side * s, c);
+          const far = (n + 0.5) / rows, out = Cottage.at(level, 0, side * c, -s), up = Cottage.at(level, 0, side * s,
+            c);
           of.piece({ at: Cottage.at(level, x, mid + side * run * far, top + rise - drop * far + thick * 0.8),
             half: [wide / 2 + (stuff === 'slate' ? 0.005 : 0.09), slope / rows / 2 + 0.05, thick * r.of(0.96, 1.06)], ways: [Cottage.at(level, 1, 0, 0), out, up],
             stuff, round: thick * 0.5, rough: 0.03, fine: 2.6, shade: (stuff === 'slate' ? 1.25 : 0.72) * r.of(0.9, 1.1) * (n && rows === 2 ? 0.94 : 1) });
         }
       }
     }
-    of.beam(Cottage.at(level, from - 0.45, mid, top + rise + thick), Cottage.at(level, to + 0.45, mid, top + rise + thick), [0.5, 0.3],
+    of.beam(Cottage.at(level, from - 0.45, mid, top + rise + thick), Cottage.at(level, to + 0.45, mid,
+      top + rise + thick), [0.5, 0.3],
       { stuff, shade: 0.6, round: 0.12 });
     for (let x = from + 0.5; x < to; x += 2.2) {
       for (const side of [-1, 1]) { of.beam(Cottage.at(level, x, mid, top + rise - 0.1), Cottage.at(level, x, mid + side * (half + 0.3), top - 0.35), [0.14, 0.18], { stuff: 'wood', shade: 0.6 }); }

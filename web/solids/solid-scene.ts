@@ -44,7 +44,8 @@ export class SolidScene {
     card.back();
   }
   // Something loose, kept by itself; and drawn, by the program that is taken up.
-  shaped(corners: Float32Array, order: Uint32Array): WebGLVertexArrayObject { return this.kept(corners, [3, 3, 3, 4], order); }
+  shaped(corners: Float32Array, order: Uint32Array): WebGLVertexArrayObject { return this.kept(corners, [3, 3, 3, 4],
+    order); }
   shape(faces: WebGLVertexArrayObject, many: number): void {
     const { gl } = this.card;
     gl.bindVertexArray(faces); gl.drawElements(gl.TRIANGLES, many, gl.UNSIGNED_INT, 0);

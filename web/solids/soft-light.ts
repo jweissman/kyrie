@@ -141,7 +141,8 @@ export class SoftLight {
         && x > r.at[0] && y > r.at[1] && x < r.at[0] + r.at[2] && y < r.at[1] + r.at[3]);
       if (!room) { continue; }
       raw[c * 6] = Math.max(raw[c * 6]!, 0.2);
-      const { hearth } = room, far = hearth ? (x - hearth[0]) ** 2 + (y - hearth[1]) ** 2 + (z - hearth[2]) ** 2 : Infinity;
+      const { hearth } = room, far = hearth ? (x - hearth[0]) ** 2 + (y - hearth[1]) ** 2 + (z - hearth[2]) ** 2
+        : Infinity;
       raw[c * 6 + 4] = Math.min(0.8, raw[c * 6 + 4]! + 0.05 + 1.4 / (1.5 + far));
     }
   }

@@ -46,6 +46,12 @@ export class OwnEyes {
     const { yaw } = this.kept, [c, s] = [Math.cos(yaw), Math.sin(yaw)];
     return [-s * aside - c * down, c * aside - s * down];
   }
+  // Where the eyes are, by the squares that the card was told them in, and which way they look.
+  static get looking(): { from: Three; way: Three } | undefined {
+    const { kept: { told, yaw, pitch }, asked } = this;
+    return asked && told ? { from: [told.head[0]!, told.head[1]!, told.head[2]!],
+      way: [Math.cos(yaw) * Math.cos(pitch), Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch)] } : undefined;
+  }
   // How far it has come down, from 0 to 1, gently at both ends. When it is out again, all is seen from above.
   private static come(): number {
     const { kept } = this, now = performance.now(), by = Math.min(60, now - kept.when) / this.over.lasts;

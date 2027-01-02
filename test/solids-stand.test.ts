@@ -47,7 +47,8 @@ class Standing {
     const many = Math.max(1, Math.ceil(Math.max(far(a, b), far(b, c), far(c, a)) / this.each));
     for (let i = 0; i <= many; i++) {
       for (let j = 0; j <= many - i; j++) {
-        const [x, y, z] = [0, 1, 2].map(k => (a[k]! * i + b[k]! * j + c[k]! * (many - i - j)) / many) as [number, number, number];
+        const [x, y, z] = [0, 1, 2].map(k => (a[k]! * i + b[k]! * j + c[k]! * (many - i - j)) / many) as [number,
+          number, number];
         if (z > low && z < high) { yield [x, y]; }
       }
     }
@@ -81,7 +82,8 @@ describe('what stands in a place of solids', () => {
   it('is moved by a blow as in the hall, where it is of a kind that is loose there', () => {
     for (const laid of Standing.floors) {
       const sheet = ArenaSheets.sheet(laid) as unknown as Arena, { loose } = new ArenaPlay(sheet, new ArenaPerson());
-      const kinds = laid.plan.fixtures.filter(f => LooseMade.of[f.kind]), by = { hp: 9, ac: 12, hit: 5, die: 8, plus: 3 };
+      const kinds = laid.plan.fixtures.filter(f => LooseMade.of[f.kind]), by = { hp: 9, ac: 12, hit: 5, die: 8,
+        plus: 3 };
       expect([laid.kind, loose.all.length]).toEqual([laid.kind, kinds.length]);
       const [one] = loose.all;
       if (!one) { continue; }

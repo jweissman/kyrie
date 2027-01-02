@@ -3,8 +3,8 @@ import type { Rect } from '../../src/topology/city/squares';
 import { WendingCross } from '../../src/topology/village/wending-cross';
 import { WendingPlan, type House } from '../../src/topology/village/wending-plan';
 
-// The mill's stair once went up across its door (the owner, 1 January 2027): whoever goes in at a door has as much clear
-// floor as it is wide, for two squares before them on either side of it, with no stair, wall or thing on that.
+// The mill's stair once went up across its door (the owner, 1 January 2027): whoever goes in at a door has as much
+// clear floor as it is wide, for two squares before them on either side of it, with no stair, wall or thing on that.
 describe('the doors of Wending Cross', () => {
   const houses = Object.entries<House>(WendingPlan.houses);
   const stairs = [...houses.flatMap(([, { stair }]) => stair ? [stair.at] : []), ...WendingPlan.climbs.map(c => c.at)];

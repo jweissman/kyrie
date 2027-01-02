@@ -42,10 +42,15 @@ export class ArenaPicked {
   // What one sees first who looks out from a place, by how each thing stands and not by its line on the page: the one
   // thing that answers from one's own eyes. Where a wall comes first, nothing does. from: in squares, and over the
   // floor; way: any length; stopped: whether what is at a place of the floor stops a body.
-  private static readonly step = 0.06;
+  private static readonly step = 0.08;
   // What is flat on the floor, and how much higher a thing is on the page than it stands.
   private static readonly flat = 0.15;
   private static readonly rise = 1.15;
+  // Somebody is drawn so many times as tall for one's own eyes (CrowdWords).
+  private static readonly grown = 1.3;
+  private static up({ kind, high = 0 }: Pointed): number {
+    return Math.max(this.flat, high / this.rise * (kind === 'somebody' ? this.grown : 1));
+  }
   static before<T extends Pointed>(all: readonly T[], stopped: (at: Point) => boolean,
     { from: [x, y, up], way: [dx, dy, rises], far }: Looking): T | undefined {
     const long = Math.hypot(dx, dy, rises), by = this.step / long, things = all.filter(p => p.what !== 'room'
@@ -53,11 +58,12 @@ export class ArenaPicked {
     for (let n = 1; n * this.step < far; n++) {
       const at: Point = [x + dx * by * n, y + dy * by * n], high = up + rises * by * n;
       const here = things.filter(p => Math.hypot(this.across(p, at[0]), this.down(p, at[1])) < 1e-6);
-      const hit = here.find(p => high <= Math.max(this.flat, (p.high ?? 0) / this.rise));
+      const hit = here.find(p => high <= this.up(p));
       if (hit || high < 0 || (!here.length && stopped(at))) { return hit; }
     }
     return undefined;
   }
+  static middle({ at: [x, y, w, h] }: Pointed): Point { return [x + w / 2, y + h / 2]; }
   // Whether somebody at a place stands by a thing.
   static close(at: Pointed | undefined, from: Point): boolean {
     return !!at && Math.hypot(this.across(at, from[0]), this.down(at, from[1])) < this.near;

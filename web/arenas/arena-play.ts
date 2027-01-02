@@ -16,6 +16,7 @@ import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaStairs } from './arena-stairs';
 import { ArenaTreads } from './arena-treads';
 import { ArenaThings, type Thing } from './arena-things';
+import { OwnEyes } from './own-eyes';
 import type { Arena, Flight, Standing, Way, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
 
@@ -220,8 +221,16 @@ export class ArenaPlay {
     return people.by(at) ?? ArenaPicked.by(pointed, at, facing);
   }
   // What is at the end of a look out of somebody's own eyes, from 0 over the floor they are on (ArenaPicked.before).
-  before(from: Looking['from'], way: Looking['way'], far = 12): Standing | undefined {
+  before(from: Looking['from'], way: Looking['way'], far = 8): Standing | undefined {
     return ArenaPicked.before(this.pointed, at => this.ground.stopped(at), { from, way, far });
+  }
+  // What they look at themselves, where the place is seen from their own eyes: those are told from where its solids
+  // begin.
+  get eyed(): Standing | undefined {
+    const { looking } = OwnEyes, { up = 0, solids } = this.arena.storeyed ?? {};
+    if (!looking || !solids) { return undefined; }
+    const { from: [x, y, z], way } = looking;
+    return this.before([x + solids.at[0], y + solids.at[1], z - up], way);
   }
   // Whether they stand by a thing, whichever way they face.
   beside(name: string): boolean {

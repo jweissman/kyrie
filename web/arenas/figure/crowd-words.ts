@@ -105,7 +105,7 @@ void main() {
   if (!gl_FrontFacing) { n = -n; }
   // From somebody's own eyes all sides are seen, and the sky and the sun are on each as it is turned.
   if (looks_.w > .5) {
-    shown = vec4(colour * (.58 + .2 * n.z + .5 * max(0., dot(n, vec3(-.63, .5, .6)))) * (gl_FrontFacing ? 1. : .62), 1);
+    shown = vec4(colour * (.38 + .12 * n.z + .3 * max(0., dot(n, vec3(-.63, .5, .6)))) * (gl_FrontFacing ? 1. : .62), 1);
     return;
   }
   const vec3 eye = vec3(0, .7546, .6562);

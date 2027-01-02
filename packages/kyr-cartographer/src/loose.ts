@@ -53,7 +53,8 @@ export class LooseThings {
   // The same thing lying across the page, facing the foot of it.
   private static first(f: PlanFixture): PlanFixture {
     const [long, deep] = this.long(f);
-    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.high !== undefined && { high: f.high }, ...f.prop && { prop: f.prop },
+    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.high !== undefined && { high: f.high }, ...f.prop
+      && { prop: f.prop },
       ...f.laid && { laid: f.laid } };
   }
   // One that lies the other way than it faces is turned as it lies.

@@ -30,7 +30,8 @@ export class ArenaTellings {
   private static readonly rats: Readonly<Record<string, number>> = { 'under-the-hall': 8, 'great-hall': 6,
     'gatehouse-under': 5 };
   static of({ bolt: _, ...sheet }: ArenaSheet): ArenaTold {
-    const { kind, pointed, spawns } = sheet, errands = this.errands(sheet), holes = this.holes(sheet), people = ExploredPlaces.folk(kind);
+    const { kind, pointed, spawns } = sheet, errands = this.errands(sheet), holes = this.holes(sheet),
+      people = ExploredPlaces.folk(kind);
     const told = spawns.map(s => {
       const opens = s.key && Errands.opened(kind, s.id);
       return { ...s, ...WayWords.of(kind, s.id), ...opens && { opens } };
