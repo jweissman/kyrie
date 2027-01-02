@@ -64,10 +64,14 @@ export class Deeds {
   }
   // Where a hand is as both are held out before them, side by side, and the chest leans into it. side: -1 for the left.
   static spread(side: number): V { const { tall } = this; return [side * 9 / tall, 38 / tall, 80 / tall]; }
+  // How far round from where they face both arms go at the most, held out toward something.
+  static across(aims: number): number {
+    return Math.max(-1.5, Math.min(1.5, Math.atan2(Math.sin(aims), Math.cos(aims))));
+  }
   // aims: how far to the right of where they face.
   static spreads(pose: Pose, given: number, aims = 0): Pose {
     const [left, right] = pose.arms, { tall } = this, [x, y, z] = this.spread(1);
-    const turn = Math.max(-1.5, Math.min(1.5, aims)), c = Math.cos(turn) * tall, s = Math.sin(turn) * tall;
+    const turn = this.across(aims), c = Math.cos(turn) * tall, s = Math.sin(turn) * tall;
     const more = 1 - given;
     return { ...pose, lean: (pose.lean ?? 0) + 0.2 * given, twist: (pose.twist ?? 0) * more + 0.6 * turn * given,
       down: (pose.down ?? 0) + 2 * given,

@@ -178,7 +178,7 @@ export class HallPlay {
     this.hurts.on(ms, !!rules.you?.bleeds);
     this.blows.on(held);
     this.balls.on(held);
-    this.jets.on(held, walk.at);
+    this.jets.on(held, walk.at, walk.facing);
     this.webs.on(ms, rats.all);
     this.scorched.on(ms, rats.all);
     this.rollings.on(ms);
