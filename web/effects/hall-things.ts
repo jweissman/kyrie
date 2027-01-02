@@ -17,6 +17,8 @@ export interface Hall { view: View; field: WebGLTexture; sky: readonly number[];
   net?: WebGLTexture;
   // How those who are between two storeys are lit, where somebody is.
   light?: Pick<LitFigure, 'shadows' | 'lit'>;
+  // Lower than how much, in squares, whoever stands there is edged, or they would be lost on sunlit earth.
+  edges?: number;
   // Whoever plays, where others stand before them (Press): where on the canvas, in points, and how far off; how far
   // about them those are thinner, and by how much of themselves.
   veil?: { at: Point; deep: number; far: number; part: number } }
@@ -130,12 +132,14 @@ export class HallThings {
     // Whoever is no nearer than they are is as they were.
     return { veil: [x, this.card.tall - y, far, deep * 0.5 + 0.4999], thins: [part, 0, 0, 0] };
   }
-  // Their outline over the press: so many points wide, in a colour, and so much of it.
-  outlined(all: readonly Placed[], { wide, colour, part }: { wide: number; colour: Rgb; part: number }): void {
+  // Their outline over the press: so many points wide, in a colour, and so much of it. deep: how far off it is for the
+  // card, by the row they stand on, where not before everything.
+  outlined(all: readonly Placed[], { wide, colour, part, deep }:
+  { wide: number; colour: Rgb; part: number; deep?: Hall['deep'] }): void {
     const { told } = this;
-    for (const { from, to, square: [across, down], one: { unit } } of all) {
+    for (const { from, to, square: [across, down], one: { unit, at: [, row] } } of all) {
       told.fill(0);
-      told[0] = wide * across / unit; told[1] = wide * down / unit; told[2] = part;
+      told[0] = wide * across / unit; told[1] = wide * down / unit; told[2] = part; told[15] = deep?.(row) ?? 0;
       for (let i = 0; i < 4; i++) { told[8 + i] = from[i]!; }
       this.quads.add(to, from, told);
     }

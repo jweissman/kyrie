@@ -12,6 +12,7 @@ import type { ArenaLens } from '../arena-lens';
 import type { Frame, Ring, Stood, Thing } from '../arena-painter';
 import { ArenaPerson } from '../arena-person';
 import { Callings } from '../figure/callings';
+import { HallBehind } from './hall-behind';
 import { HallBurnt } from './hall-burnt';
 import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
@@ -208,7 +209,8 @@ export class HallScene {
       play.rollings.shown(play.spells, still), play.novas.shown(still),
       play.aura.shown(at, play.guarded, rats, still),
       ...play.webs.any ? [play.webs.shown(rats.all, still, view)] : []]);
-    return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
+    if (!(all.under.length || all.among.length || all.over.length || all.lights.length)) { return undefined; }
+    return play.room.arena.storeyed ? HallBehind.of(all, play.ground.stopped.bind(play.ground)) : all;
   }
   // A globe, the side of it behind whoever plays and the one before them; and the spells of foes.
   private globes({ points, still }: Page): Stood[] {
