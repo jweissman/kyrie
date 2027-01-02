@@ -6,6 +6,7 @@ import { ArenaRatFigure } from '../arena-rat-figure';
 import { HallBeasts } from './hall-beasts';
 import { HallBow } from './hall-bow';
 import { HallKept } from './hall-kept';
+import { HallPosed } from './hall-posed';
 import { HallPoses } from './hall-poses';
 import { HallRats, type Rat } from './hall-rats';
 
@@ -49,16 +50,21 @@ export class HallFoes {
     'id' | 'at' | 'put' | 'unit' | 'pale' | 'seen' | 'burnt'>, still = false): Stood {
     const { tall, wide, up, down, lies } = HallFoes.room[rat.kind === 'rat' ? 'wolf' : rat.kind];
     const now = rat.dead !== undefined ? lies : rat.raised ? up : rat.smote ? down : wide;
-    const near = HallPoses.nearest(rat), draws = HallFoes.by(rat.kind).bind(HallFoes, near.rat);
+    // By hand it is drawn only where no body of it is, and nothing is made for that before it is asked for.
     return { id, at, put, unit, tall, wide: now, pale, seen, burnt, body: HallBeasts.body(rat, still),
-      draw: HallFoes.kept.lays({ who: id, key: near.key, tall: tall * 1.6, wide: Math.max(now, 1.2), draws }),
-      pose: { key: near.key, draw: draws } };
+      draw: HallFoes.laid.bind(HallFoes, rat, { who: id, tall: tall * 1.6, wide: Math.max(now, 1.2) }),
+      pose: new HallPosed(rat, HallFoes.by(rat.kind)) };
+  }
+  private static laid(rat: Rat, how: { who: string; tall: number; wide: number },
+    ...[on, put, unit]: Parameters<Stood['draw']>): void {
+    const pose = new HallPosed(rat, HallFoes.by(rat.kind));
+    HallFoes.kept.lays({ ...how, key: pose.key, draws: pose.draw.bind(pose) })(on, put, unit);
   }
   private static by(kind: Rat['kind']): typeof HallFoes.person {
-    return kind === 'ogre' ? this.ogre : kind === 'slinger' || kind === 'trapper' ? this.kobolds
-      : kind === 'wolf' ? this.wolf : this.person;
+    const { ogre, kobolds, wolf, person } = HallFoes;
+    return kind === 'ogre' ? ogre : kind === 'slinger' || kind === 'trapper' ? kobolds : kind === 'wolf' ? wolf : person;
   }
-  private static person(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
+  private static person(this: void, rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
     const size = unit * HallFoes.size[rat.kind as 'goblin'], swing = HallBeasts.swing(rat);
     HallFoes.shadow(on, put, [size * 0.36, size * 0.13]);
     ArenaFigure.draw(on, put, size, { ...HallFoes.bearing(rat, HallFoes.looks[rat.kind]!), ...swing && { swing },
@@ -74,7 +80,7 @@ export class HallFoes {
         { facing, draws });
     });
   }
-  private static wolf({ facing, gone, dead }: Rat, on: CanvasRenderingContext2D, put: Spot,
+  private static wolf(this: void, { facing, gone, dead }: Rat, on: CanvasRenderingContext2D, put: Spot,
     unit: number): void {
     ArenaRatFigure.draw(on, put, unit * 2.1, { facing, gone: gone / 2.1, dead: dead !== undefined });
   }
@@ -91,7 +97,7 @@ export class HallFoes {
     draw();
     on.restore();
   }
-  private static kobolds(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
+  private static kobolds(this: void, rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
     const size = unit * HallFoes.size.slinger, { whirls } = rat, up = whirls === undefined ? 0 : 1;
     const aims = HallBeasts.draws(rat) !== undefined;
     HallFoes.shadow(on, put, [size * 0.36, size * 0.13]);
@@ -148,7 +154,7 @@ export class HallFoes {
     on.fillStyle = 'rgba(8, 8, 12, .42)';
     on.fill();
   }
-  private static ogre(rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
+  private static ogre(this: void, rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
     const size = unit * HallFoes.size.ogre, { raised, smote } = rat;
     HallFoes.shadow(on, put, [size * 0.5, size * 0.17]);
     const to = raised?.at ?? smote?.at, here = HallRats.seen(rat);

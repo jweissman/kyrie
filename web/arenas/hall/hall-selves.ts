@@ -47,7 +47,7 @@ export class HallSelves {
   }
   // How those that were struck break, for a painter of effects; and where, for one without.
   shown(still: boolean): Shown {
-    return still ? FireParts.nothing : this.shivers.map(s => Shiver.at(s)).reduce(FireParts.both, FireParts.nothing);
+    return still ? FireParts.nothing : FireParts.all(this.shivers.map(s => Shiver.at(s)));
   }
   rings(): { at: Point; wide: number; part: number; thick: number }[] {
     return this.shivers.filter(s => s.since < 0.3)

@@ -1,5 +1,6 @@
-import type { Point, View } from '../effect-types';
-import { GlCard, type Shaders } from '../gl-card';
+import type { View } from '../effect-types';
+import type { GlCard, Shaders } from '../gl-card';
+import { Mingled } from '../mingled';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { fireClings, fireJet } from './jet-body';
@@ -24,19 +25,36 @@ export class PiecePainter {
   private static readonly stood = [0, 1, 0] as const;
   private readonly quads: Quads;
   constructor(private readonly card: GlCard) { this.quads = new Quads(card); }
-  // deep: how far from the eye a row of the floor is, or whatever lies on it.
-  draw(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {
-    if (!all.length) { return; }
-    const { gl } = this.card;
+  // In the order that they are told in. deep: how far from the eye a row of the floor is, or whatever lies on it.
+  draw(all: readonly Piece[], view: View, deep: (row: number) => number): void {
+    for (const go of Mingled.pieces(all, view)) { this.goes(go.all as Piece[], view, deep); }
+  }
+  // What flies over everybody: all of a kind together, and the kinds one over another in an order of their own, which
+  // never changes. It is as it comes that it is told, and none of it is behind any other.
+  over(all: readonly Piece[], view: View, deep: (row: number) => number): void {
+    const by: Partial<Record<Piece['of'], Piece[]>> = {};
+    for (const one of all) { (by[one.of] ??= []).push(one); }
+    for (const of of PiecePainter.kinds) { if (by[of]) { this.goes(by[of], view, deep); } }
+  }
+  private static readonly kinds: readonly Piece['of'][] = ['webShade', 'pool', 'fireFloor', 'webSilk', 'globePane',
+    'globeBody', 'globeFleck', 'mist', 'fireClings', 'fireJet', 'ray', 'forceTrail', 'fireBody', 'forceSplash',
+    'forceDart', 'bit', 'fireSpark', 'wardBody', 'wardFacet', 'wardThrown', 'wardFleck'];
+  // All of one kind, in one go.
+  goes(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {
+    const { gl } = this.card, { of } = all[0]!;
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    for (const [i, one] of all.entries()) {
+    ({ width: this.width, height: this.height } = this.card.canvas);
+    for (const one of all) {
       const far = deep(one.row ?? one.at[1]);
       if (one.line) { this.ribbon(one, view, far); } else { this.told(one, view, far); }
-      if (one.of === all[i + 1]?.of || this.quads.none) { continue; }
-      this.card.use(PiecePainter.sources[one.of], this.values(one.of, view, thins));
-      this.quads.sent();
     }
+    if (this.quads.none) { return; }
+    this.card.use(PiecePainter.sources[of], this.values(of, view, thins));
+    this.quads.sent();
   }
+  // How large the canvas is, asked once for all of them.
+  private width = 1;
+  private height = 1;
   // Those whose lines are as fine as the canvas has points.
   private static readonly finely: ReadonlySet<Piece['of']> = new Set(['wardBody', 'globeBody', 'globePane']);
   // What a program is told besides the pieces themselves.
@@ -55,64 +73,79 @@ export class PiecePainter {
   }
   // A ribbon along its line: a strip whose corners are shared, so that it bends and never breaks.
   private ribbon(piece: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
-    const { card: { canvas }, numbers } = this, { line = [] } = piece;
-    const across = canvas.width / wide, down = canvas.height / tall, on = { left, top, scale, across, down };
-    const sides = PiecePainter.sides(piece, line.map(PiecePainter.spot.bind(undefined, on)), on);
+    const { numbers, quads, width, height } = this, many = piece.line!.length, { edges } = PiecePainter;
+    PiecePainter.sides(piece, { left, top, scale, across: width / wide, down: height / tall });
     this.fills(piece, far);
-    for (let i = 1; i < sides.length; i++) {
-      for (const [a, b] of GlCard.six) {
-        const [x, y] = sides[i - 1 + b]![a as 0 | 1], along = (i - 1 + b) / (sides.length - 1);
-        numbers[0] = a * 2 - 1; numbers[1] = along;
-        this.quads.corner(x, y, numbers);
-      }
+    for (let n = 0, e = 0; n < many - 1; n++, e += 4) {
+      const x = edges[e]!, y = edges[e + 1]!, ax = edges[e + 2]! - x, ay = edges[e + 3]! - y, bx = edges[e + 4]! - x,
+        by = edges[e + 5]! - y;
+      quads.begins(x, y, -1, n / (many - 1));
+      quads.across(ax, ay, 2, 0);
+      quads.down(bx, by, 0, 1 / (many - 1));
+      quads.bends(edges[e + 6]! - x - ax - bx, edges[e + 7]! - y - ay - by);
+      quads.tells(numbers);
     }
   }
-  private static spot({ left, top, scale, across, down }: On, { at: [x, y], up }: Air): Point {
-    return [(left + x * scale) * across, (top + (y - up) * scale) * down];
+  // The places of a ribbon as they are seen, with the one before the first and the one after the last; and its two
+  // edges at each. There are some hundreds of places to a frame, and these are written again for each ribbon.
+  private static seen = new Float64Array(2 * 66);
+  private static edges = new Float64Array(4 * 64);
+  private static spot({ left, top, scale, across, down }: On, { at, up }: Air, n: number): void {
+    this.seen[n * 2] = (left + at[0] * scale) * across;
+    this.seen[n * 2 + 1] = (top + (at[1] - up) * scale) * down;
   }
   // The two edges of a ribbon at each of its places: to either side of the way from the one before to the one after;
   // and never wider than it is bent there, or it would be folded over itself.
-  private static sides({ wide = 0.1, wides, turns }: Piece, seen: readonly Point[],
-    on: On): (readonly [Point, Point])[] {
-    const before = turns?.[0], after = turns?.[1];
-    return seen.map(([x, y], i) => {
-      const a = seen[i - 1] ?? (before ? this.spot(on, before) : seen[0]!);
-      const b = seen[i + 1] ?? (after ? this.spot(on, after) : seen[i]!), [dx, dy] = [b[0] - a[0], b[1] - a[1]];
-      const part = i / (seen.length - 1);
+  private static sides({ wide = 0.1, wides, turns, line = [] }: Piece, on: On): void {
+    const last = line.length - 1;
+    if (this.seen.length < 2 * (last + 3)) {
+      [this.seen, this.edges] = [new Float64Array(4 * (last + 3)), new Float64Array(8 * (last + 1))];
+    }
+    const { seen, edges } = this, { min, max, abs, sqrt } = Math, widest = on.scale * on.across;
+    for (let i = 0; i <= last; i++) { this.spot(on, line[i]!, i + 1); }
+    this.spot(on, turns?.[0] ?? line[0]!, 0);
+    this.spot(on, turns?.[1] ?? line[last]!, last + 2);
+    for (let i = 0; i <= last; i++) {
+      const n = i * 2, ax = seen[n]!, ay = seen[n + 1]!, x = seen[n + 2]!, y = seen[n + 3]!, bx = seen[n + 4]!,
+        by = seen[n + 5]!, dx = bx - ax, dy = by - ay, part = i / last;
       const half = wides ? wides[0] + (wides[1] - wides[0]) * part : wide * (0.3 + 0.7 * part);
-      const long = Math.hypot(dx, dy) || 1, bent = Math.abs((x - a[0]) * (b[1] - y) - (y - a[1]) * (b[0] - x))
-        / (Math.hypot(x - a[0], y - a[1]) * Math.hypot(b[0] - x, b[1] - y) || 1);
-      const thin = Math.min(half * on.scale * on.across, 0.55 * long / Math.max(0.05, bent)) / long;
-      return [[x - dy * thin, y + dx * thin], [x + dy * thin, y - dx * thin]];
-    });
+      const long = sqrt(dx * dx + dy * dy) || 1;
+      const one = (x - ax) ** 2 + (y - ay) ** 2, two = (bx - x) ** 2 + (by - y) ** 2;
+      const bent = abs((x - ax) * (by - y) - (y - ay) * (bx - x)) / (sqrt(one * two) || 1);
+      const thin = min(half * widest, 0.55 * long / max(0.05, bent)) / long, e = i * 4;
+      edges[e] = x - dy * thin; edges[e + 1] = y + dx * thin;
+      edges[e + 2] = x + dy * thin; edges[e + 3] = y - dx * thin;
+    }
   }
   private static readonly away: Four = [-1e5, -1e5, 1, 0];
-  // The eighteen numbers of a corner after its place, written again for each: there are hundreds of pieces to a frame.
-  private readonly numbers = Array<number>(18).fill(0);
+  // The sixteen numbers that are the same for all of a piece, written again for each: there are hundreds to a frame.
+  private readonly numbers = Array<number>(16).fill(0);
   private told(one: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {
-    const { canvas: { width, height } } = this.card, { at, up = 0, box: [l, d, r, u], way } = one, { numbers } = this;
+    const { at, up = 0, box, way } = one, { numbers, quads, width, height } = this;
+    const l = box[0], d = box[1], r = box[2], u = box[3];
     const c = way ? way[0] : 1, s = way ? way[1] : 0, x = left + at[0] * scale, y = top + (at[1] - up) * scale;
     // Where its middle is, and how far it goes about that at the most, whichever way it is turned.
     const mx = (l + r) / 2, my = (d + u) / 2, half = Math.hypot(r - l, u - d) / 2 * scale;
     const px = x + (mx * c - my * s) * scale, py = y - (mx * s + my * c) * scale;
     if (px + half < 0 || py + half < 0 || px - half > wide || py - half > tall) { return; }
     this.fills(one, far);
-    for (const corner of GlCard.six) {
-      const a = corner[0], b = corner[1], ax = a ? r : l, ay = b ? u : d;
-      // What flies is told in parts of its own box, and everything else in squares.
-      numbers[0] = way ? a * 2 - 1 : ax; numbers[1] = way ? b * 2 - 1 : ay;
-      this.quads.corner((x + (ax * c - ay * s) * scale) / wide * width, (y - (ax * s + ay * c) * scale) / tall * height,
-        numbers);
-    }
+    const across = scale / wide * width, down = scale / tall * height, ax = (r - l) * across, ay = (r - l) * down,
+      bx = (u - d) * across, by = (u - d) * down;
+    // What flies is told in parts of its own box, and everything else in squares.
+    quads.begins(x / wide * width + (l * c - d * s) * across, y / tall * height - (l * s + d * c) * down, way ? -1 : l,
+      way ? -1 : d);
+    quads.across(ax * c, -ay * s, way ? 2 : r - l, 0);
+    quads.down(-bx * s, -by * c, 0, way ? 2 : u - d);
+    quads.tells(numbers);
   }
   // Those that are alike at every corner of a piece.
   private fills({ form, turned, self, stood }: Piece, far: number): void {
     const { numbers } = this, { none } = PiecePainter;
-    PiecePainter.put(numbers, 2, form, 4);
-    PiecePainter.put(numbers, 6, turned ?? none, 4);
-    PiecePainter.put(numbers, 10, self ?? none, 4);
-    PiecePainter.put(numbers, 14, stood ?? PiecePainter.stood, 3);
-    numbers[17] = far;
+    PiecePainter.put(numbers, 0, form, 4);
+    PiecePainter.put(numbers, 4, turned ?? none, 4);
+    PiecePainter.put(numbers, 8, self ?? none, 4);
+    PiecePainter.put(numbers, 12, stood ?? PiecePainter.stood, 3);
+    numbers[15] = far;
   }
   private static put(into: number[], from: number, these: readonly number[], many: number): void {
     for (let i = 0; i < many; i++) { into[from + i] = these[i]!; }

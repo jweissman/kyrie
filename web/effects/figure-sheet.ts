@@ -3,6 +3,7 @@ import { ArenaShelves, type Laid } from '../arenas/arena-shelves';
 import type { Box, View } from './effect-types';
 import type { GlCard, Target } from './gl-card';
 import { KeptPoses, type Drawing, type Slot } from './kept-poses';
+import { LitFigure } from './lit-figure';
 import { SmoothTarget } from './smooth-target';
 
 // Where somebody's picture is on the sheet, to a part of it; where it goes on the canvas, in points; where in it the
@@ -29,8 +30,6 @@ export interface Crowd {
 // rest by their own hand on a canvas, which the card is sent.
 export class FigureSheet {
   private readonly on = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
-  // How far from somebody the longest shadow goes, in squares.
-  private static readonly far = 5;
   private made?: Target;
   private readonly smooth: SmoothTarget;
   private readonly kept: KeptPoses;
@@ -121,8 +120,10 @@ export class FigureSheet {
     return { one, from: [x / w, y / h, (x + wide) / w, (y + tall) / h], to: [l, t, l + wide * by, t + tall * by],
       feet: [fx * by, fy * by], square: [one.unit / by / w, one.unit / by / h] };
   }
-  private near({ put: [x, y], unit }: Stood): boolean {
-    const { width, height } = this.card.canvas, far = FigureSheet.far * unit;
+  // Past a shadow's end there is a little more of it (HallThings.shadow), and it is as wide as they are.
+  private near({ put: [x, y], unit, tall, wide, body }: Stood): boolean {
+    const { width, height } = this.card.canvas, most = Math.max(LitFigure.reaches(tall), tall * 1.35);
+    const far = (1.1 * most + Math.max(wide * 1.2, tall) + (body?.thrown?.up ?? 0)) * unit;
     return x > -far && y > -far && x < width + far && y < height + far;
   }
   // No smaller than it has been, so that it is seldom made.

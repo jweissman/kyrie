@@ -1,15 +1,15 @@
 import { Rig, type Moved } from '../beasts/rig';
 import type { Chain, Jointed, Thrown } from './jointed';
-import { LoosePoints, type Point3, type Tie } from './loose-points';
+import { LoosePoints, type Point3, type Tie, type Ties } from './loose-points';
 import { Space, type V } from './space';
-import { Swing } from './swing';
+import { Swing, type Length } from './swing';
 
 // Three ways at right angles.
 type Ways = readonly [V, V, V];
 // A chain that hangs on a part of the trunk: its points, the first of them that one of the trunk's or none.
 interface Hung { chain: Chain; on: 'behind' | 'before'; points: readonly number[]; lengths: readonly Length[] }
-// A length of one, from where to where it was as it was struck, and the bones that go with it.
-interface Length { bones: readonly number[]; from: V; to: V }
+// What moves of a body: these two parts of its trunk, by their numbers, and after them each length that hangs on them.
+const parts = { behind: 0, before: 1 } as const;
 
 // A body that a blow has thrown (DR-729, OR-14347): from the very pose in which it was struck its trunk goes with the
 // blow, its limbs, its head and its tail trail after, and it comes down, slides and lies as it fell. Where it goes is
@@ -26,29 +26,35 @@ export class LooseBody {
   // Whether it lies still, and need not be reckoned any more.
   rests = false;
   // start: the pose it was struck in, of somebody who faces so; size: how much larger than it was made.
-  constructor(private readonly joints: Jointed, private readonly start: Float32Array,
+  constructor(private readonly joints: Jointed, start: Float32Array,
     { thrown, facing, size }: { thrown: Thrown; facing: number; size: number }) {
-    const turn = Rig.turned([0, 0, 0], { aside: facing }, [0, 0, (thrown.from ?? 0) * 100 / size]),
-      { limbs, trunk, head, tail } = joints;
-    this.was = Array.from({ length: start.length / 12 }, (_, n) =>
-      Rig.then(turn, [...start.subarray(n * 12, n * 12 + 12)]));
+    const turn = Float64Array.from(Rig.turned([0, 0, 0], { aside: facing }, [0, 0, (thrown.from ?? 0) * 100 / size]));
+    const { limbs, trunk, head, tail } = joints;
+    this.struck = new Float64Array(start.length);
+    for (let n = 0; n < start.length; n += 12) { Swing.then({ of: turn, a: 0 }, { by: start, b: n }, this.struck, n); }
+    this.goes = new Uint8Array(start.length / 12).fill(parts.before);
+    this.goes[trunk.behind] = parts.behind;
     const points: Point3[] = limbs.map(({ places: [top] }, i) =>
-      ({ at: Rig.put(this.was[i < 2 ? trunk.behind : trunk.before]!, top!), round: trunk.round, light: 0.3 }));
-    const ties: Tie[] = [], rest = limbs.map(l => l.places[0]!);
-    for (const [a, b] of LooseBody.pairs) { ties.push(LooseBody.tied([a, b], Space.from(rest[a]!, rest[b]!))); }
+      ({ at: this.stood(i < 2 ? trunk.behind : trunk.before, top!), round: trunk.round, light: 0.3 }));
     this.hung = [...limbs.map((chain, i): Hung => ({ chain, on: i < 2 ? 'behind' : 'before',
-      points: [i, ...this.adds(points, chain)], lengths: this.lengths(chain) })),
+      points: [i, ...this.adds(points, chain)], lengths: this.lengths(chain, i < 2 ? 'behind' : 'before') })),
       { chain: head, on: 'before', points: [-1, ...this.adds(points, head, true)], lengths: [this.whole(head)] },
       ...tail ? [{ chain: tail, on: 'behind', points: [-1, ...this.adds(points, tail)],
-        lengths: this.lengths(tail) } satisfies Hung] : []];
-    for (const one of this.hung) { LooseBody.ties(ties, one, rest); }
+        lengths: this.lengths(tail, 'behind') } satisfies Hung] : []];
+    for (const [bone, on] of joints.with ?? []) { this.goes[bone] = this.goes[on]!; }
+    this.all = new Float64Array(this.many * 12);
     const mid = LooseBody.middle(points.slice(0, 4).map(p => p.at));
-    this.points = new LoosePoints(points, ties, LooseBody.paces(points, mid, thrown, size));
+    this.points = new LoosePoints(points, this.held(points), LooseBody.paces(points, mid, thrown, size));
     this.off = [mid[0], mid[1]];
     this.first = { behind: this.part('behind'), before: this.part('before') };
     this.pull = LooseBody.pull(thrown) * 100 / size;
   }
-  private readonly was: readonly Moved[];
+  // How each bone stood, turned the way that they faced.
+  private readonly struck: Float64Array;
+  // With which of them each bone goes; how many there are; and how each has moved just now.
+  private readonly goes: Uint8Array;
+  private many = 2;
+  private readonly all: Float64Array;
   private readonly pull: number;
   private static readonly pairs = [[0, 1], [2, 3], [0, 2], [1, 3], [0, 3], [1, 2]] as const;
   private static middle(all: readonly V[]): V {
@@ -63,15 +69,37 @@ export class LooseBody {
     const ends = whole ? [[places.at(-1)!, bones.at(-1)!] as const]
       : places.slice(1).map((at, i) => [at, bones[i]!] as const);
     return ends.map(([at, bone]) =>
-      points.push({ at: Rig.put(this.was[bone]!, at), round, light: 1 }) - 1);
+      points.push({ at: this.stood(bone, at), round, light: 1 }) - 1);
   }
-  private lengths({ places, bones }: Chain): Length[] {
-    return bones.map((bone, i) => ({ bones: [bone], from: Rig.put(this.was[bone]!, places[i]!),
-      to: Rig.put(this.was[bone]!, places[i + 1]!) }));
+  // Each goes on from the one before it.
+  private lengths({ places, bones }: Chain, on: Hung['on']): Length[] {
+    return bones.map((bone, i) => this.length([bone], i ? this.many - 1 : parts[on], [places[i]!, places[i + 1]!]));
   }
   private whole({ places, bones }: Chain): Length {
-    return { bones, from: Rig.put(this.was[bones[0]!]!, places[0]!),
-      to: Rig.put(this.was[bones.at(-1)!]!, places.at(-1)!) };
+    return this.length(bones, parts.before, [places[0]!, places.at(-1)!]);
+  }
+  private length(bones: readonly number[], on: number, [from, to]: readonly [V, V]): Length {
+    const at = this.many++;
+    for (const bone of bones) { this.goes[bone] = at; }
+    return { at, on, from: this.stood(bones[0]!, from), to: this.stood(bones.at(-1)!, to) };
+  }
+  // Where a place of a bone was as they were struck.
+  private stood(bone: number, at: V): V {
+    const { spare: to } = Swing;
+    Swing.put(this.struck, bone, at, to);
+    return [to[0]!, to[1]!, to[2]!];
+  }
+  // The ties are the same of all who are put together alike, and worked out once.
+  private static readonly holds = new WeakMap<Jointed, Ties>();
+  private held(points: readonly Point3[]): Ties {
+    const { joints, hung } = this, known = LooseBody.holds.get(joints);
+    if (known) { return known; }
+    const ties: Tie[] = [], rest = joints.limbs.map(l => l.places[0]!);
+    for (const [a, b] of LooseBody.pairs) { ties.push(LooseBody.tied([a, b], Space.from(rest[a]!, rest[b]!))); }
+    for (const one of hung) { LooseBody.ties(ties, one, rest); }
+    const made = LoosePoints.ties(ties, points);
+    LooseBody.holds.set(joints, made);
+    return made;
   }
   // Each length keeps its own; no limb is folded flat; and what hangs on no point of the trunk is tied to three of
   // them.
@@ -126,14 +154,20 @@ export class LooseBody {
     const want = [0, 1].map(k => off[k]! * left + thrown.on[k]! * unit) as [number, number];
     const goal = to && this.places(to, want), risen = Math.min(1, (thrown.rises ?? 0) / LooseBody.rises);
     for (; this.spare >= LoosePoints.step; this.spare -= LoosePoints.step) {
-      points.steps(goal ? 0 : this.pull, () => {
-        const mid = LooseBody.middle([0, 1, 2, 3].map(n => points.at(n)));
-        points.shift(0, 4, [want[0] - mid[0], want[1] - mid[1], thrown.held ? thrown.up * unit - mid[2] : 0]);
-        if (goal) { points.drawn(goal, 0.06 + 0.5 * risen ** 2); }
-      });
+      points.falls(goal ? 0 : this.pull);
+      this.brought(want, thrown.held ? thrown.up * unit : undefined);
+      if (goal) { points.drawn(goal, 0.06 + 0.5 * risen ** 2); }
+      points.holds();
     }
     this.lain = points.moved < 0.12 && thrown.since > thrown.lasts ? this.lain + ms : 0;
     this.rests = !goal && (this.lain > 120 || thrown.since > thrown.lasts + 1800);
+  }
+  // The middle of its trunk, to a place; and to so high, where it is held there.
+  private brought([x, y]: readonly [number, number], up?: number): void {
+    const { points, points: { now } } = this;
+    points.shift(0, 4, [x - (now[0]! + now[3]! + now[6]! + now[9]!) / 4,
+      y - (now[1]! + now[4]! + now[7]! + now[10]!) / 4,
+      up === undefined ? 0 : up - (now[2]! + now[5]! + now[8]! + now[11]!) / 4]);
   }
   // How long it takes to get up, in milliseconds.
   static readonly rises = 300;
@@ -161,46 +195,43 @@ export class LooseBody {
   }
   // The bones of it, for somebody who faces so and stands where the rules have them, so high.
   rows(out: Float32Array, { on: [x, y], up }: Thrown, { facing, size }: { facing: number; size: number }): void {
-    const { joints, joints: { trunk }, hung, was } = this, unit = 100 / size, all: Moved[] = [];
-    const home = Rig.then(Rig.turned([0, 0, 0], { aside: -facing }), Rig.turned([0, 0, 0], {}, [-x * unit, -y * unit,
-      -up * unit]));
-    const homes = new Map<Moved, Moved>(), parts = { behind: this.turned('behind'), before: this.turned('before') };
-    all[trunk.behind] = parts.behind;
-    all[trunk.before] = parts.before;
-    for (const one of hung) { this.hangs(all, one, parts[one.on]); }
-    for (const [bone, on] of joints.with ?? []) { all[bone] = all[on]!; }
-    for (const [n, m] of was.entries()) {
-      const moved = all[n] ?? parts.before, now = homes.get(moved) ?? Rig.then(home, moved);
-      homes.set(moved, now);
-      LooseBody.put(out, n * 12, now, m);
+    const { hung, goes, all, many, struck } = this, unit = 100 / size, c = Math.cos(facing), s = Math.sin(facing);
+    const { home, homes } = LooseBody, east = -x * unit, south = -y * unit;
+    // Turned back to the east, and brought home.
+    home[0] = c; home[1] = s; home[3] = c * east + s * south;
+    home[4] = -s; home[5] = c; home[7] = c * south - s * east;
+    home[11] = -up * unit;
+    this.turned('behind');
+    this.turned('before');
+    for (const one of hung) { this.hangs(one); }
+    for (let n = 0; n < many; n++) { Swing.then({ of: home, a: 0 }, { by: all, b: n * 12 }, homes, n * 12); }
+    for (let n = 0; n < goes.length; n++) {
+      Swing.then({ of: homes, a: goes[n]! * 12 }, { by: struck, b: n * 12 }, out, n * 12);
     }
   }
-  // The same as Rig.then, straight into a row: forty of them are written in every frame.
-  private static put(out: Float32Array, at: number, a: Moved, b: Moved): void {
-    for (let row = 0; row < 12; row += 4) {
-      const x = a[row]!, y = a[row + 1]!, z = a[row + 2]!;
-      for (let k = 0; k < 4; k++) { out[at + row + k] = x * b[k]! + y * b[k + 4]! + z * b[k + 8]!; }
-      out[at + row + 3]! += a[row + 3]!;
-    }
-  }
+  private static readonly home = Float64Array.of(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0);
+  // Room for as many as any body has.
+  private static readonly homes = new Float64Array(64 * 12);
   // How a part of the trunk has moved since it was struck.
-  private turned(which: 'behind' | 'before'): Moved {
-    const { ways: was, mid: from } = this.first[which], { ways: now, mid: to } = this.part(which);
-    return LooseBody.moved([0, 1, 2].map(i => [0, 1, 2].map(k =>
-      now[0][i]! * was[0][k]! + now[1][i]! * was[1][k]! + now[2][i]! * was[2][k]!) as unknown as V) as unknown as Ways,
-    from, to);
+  private turned(which: 'behind' | 'before'): void {
+    const { ways: [f, r, u], mid: from } = this.first[which], { ways: [nf, nr, nu], mid: to } = this.part(which);
+    const { all } = this;
+    for (let i = 0, n = parts[which] * 12; i < 3; i++, n += 4) {
+      for (let k = 0; k < 3; k++) { all[n + k] = nf[i]! * f[k]! + nr[i]! * r[k]! + nu[i]! * u[k]!; }
+      all[n + 3] = to[i]! - all[n]! * from[0] - all[n + 1]! * from[1] - all[n + 2]! * from[2];
+    }
   }
-  private static moved(rows: Ways, from: V, to: V): Moved {
-    return rows.flatMap((row, i) => [...row, to[i]! - Space.dot(row, from)]);
-  }
+  private static readonly ends = new Float64Array(6);
   // Each bone with the one before it, and then swung to where its end is.
-  private hangs(all: Moved[], { points, lengths }: Hung, on: Moved): void {
-    let last = on, from = points[0] === -1 ? Rig.put(on, lengths[0]!.from) : this.points.at(points[0]!);
-    for (const [i, { bones, from: a, to: b }] of lengths.entries()) {
-      const to = this.points.at(points[i + 1]!);
-      last = Swing.to(last, [a, b], [from, to]);
-      for (const bone of bones) { all[bone] = last; }
-      from = to;
+  private hangs({ points: ends, lengths }: Hung): void {
+    const { all, points: { now } } = this, { ends: to } = LooseBody, [first] = ends;
+    if (first === -1) { Swing.put(all, lengths[0]!.on, lengths[0]!.from, to); } else {
+      for (let k = 0; k < 3; k++) { to[k] = now[first! * 3 + k]!; }
+    }
+    for (let i = 0; i < lengths.length; i++) {
+      for (let k = 0; k < 3; k++) { to[3 + k] = now[ends[i + 1]! * 3 + k]!; }
+      Swing.to(all, lengths[i]!, to);
+      for (let k = 0; k < 3; k++) { to[k] = to[3 + k]!; }
     }
   }
 }

@@ -23,12 +23,12 @@ export class MagicMissile {
   }
   // The palm as one is drawn in there, so far through that.
   static gathers(key: string, { at, up }: Held, part: number): Piece[] {
-    const out: Piece[] = [], tint = Force.tint('magic_missile');
+    const out: Piece[] = [], tint = Force.small(Force.tint('magic_missile'), 0.022 + 0.016 * part);
     for (let i = 0; i < 5; i++) {
       const [a, b] = F.own(`${key}/in/${i}`), turn = a / 32 * Math.PI, far = (0.28 + b / 160) * (1 - F.soft(part));
       const [x, y] = [Math.cos(turn) * far, Math.sin(turn) * far];
-      out.push(Force.bit({ at: [at[0] + x, at[1]], up: up + y }, [x * 0.55, y * 0.55],
-        { ...tint, wide: 0.022 + 0.016 * part, much: F.soft(part * 3) }));
+      out.push(Force.bit({ at: [at[0] + x, at[1]], up: up + y }, [x * 0.55, y * 0.55], tint,
+        F.soft(part * 3)));
     }
     return out;
   }

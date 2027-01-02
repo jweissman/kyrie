@@ -69,6 +69,7 @@ export class FigureCrowd {
   dress(n: number, look: Look): void {
     const { gl } = this;
     this.looked[n] = look;
+    this.haves = {};
     this.plainly();
     gl.bindTexture(gl.TEXTURE_2D, this.looks);
     gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, n, Looks.wide, 1, gl.RGBA, gl.UNSIGNED_BYTE,
@@ -135,6 +136,11 @@ export class FigureCrowd {
     gl.bindVertexArray(null);
     return { vao, wires: faces.length, parts };
   }
+  // Which of all the looks have a part on, looked up once for each and not for everybody in every frame.
+  private having(name: string): readonly boolean[] {
+    return this.haves[name] ??= this.looked.map(({ parts }) => parts.includes(name));
+  }
+  private haves: Record<string, readonly boolean[]> = {};
   // Everybody once for each part they have on, those with the same part together. Gives how many that is.
   private grouped(people: readonly Somebody[]): number {
     const { looked, given: { parts } } = this, { each } = FigureCrowd;
@@ -143,12 +149,12 @@ export class FigureCrowd {
     if (this.room.length < all * each) { this.room = new Float32Array(all * each * 2); }
     const { room } = this;
     this.groups = [];
-    for (const [name, [first, faces, open]] of Object.entries(parts)) {
-      const from = n;
+    for (const name in parts) {
+      const from = n, [first, faces, open] = parts[name]!, has = this.having(name);
       // There are some thousands of these to a frame, and nothing is made for one.
       for (const one of people) {
         const { at, pose, look, leans } = one;
-        if (!looked[look]!.parts.includes(name)) { continue; }
+        if (!has[look]) { continue; }
         const i = n++ * each;
         room[i] = at[0]; room[i + 1] = at[1]; room[i + 2] = one.up ?? 0; room[i + 3] = one.facing;
         room[i + 4] = pose[0]; room[i + 5] = pose[1]; room[i + 6] = pose[2]; room[i + 7] = look;

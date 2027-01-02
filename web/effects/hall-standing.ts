@@ -64,7 +64,7 @@ export class HallStanding {
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
     this.stood(hall, { loose, people }, by, frame.spells);
-    if (frame.spells) { this.pieces.draw(frame.spells.over, view, deep); }
+    if (frame.spells) { this.pieces.over(frame.spells.over, view, deep); }
     clock.at('marks');
     gl.depthFunc(gl.GREATER);
     marks.rings(through, view, { points, hidden: true, deep });
@@ -116,7 +116,11 @@ export class HallStanding {
   // Whatever is just behind a flame, before it; then the flames, all at once; and then the rest, the nearest last.
   private stood(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
     spells?: Pieces): void {
-    if (spells?.among.length) { this.amid(hall, { loose, people }, by, spells); return; }
+    if (spells?.among.length) {
+      by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
+      this.mingled(hall, { loose, people }, by, spells);
+      return;
+    }
     const far = { loose: [] as Thing[], people: [] as Placed[] };
     const near = { loose: [] as Thing[], people: [] as Placed[] };
     for (const t of loose) { (HallStanding.behind(by.flames, t.at) ? far : near).loose.push(t); }
@@ -128,16 +132,6 @@ export class HallStanding {
     clock.at('things');
     this.mingled(hall, near, by);
   }
-  // Where there is a spell among them: each piece of it after those who are behind it, and before whoever is drawn over
-  // it (Mingled.amid).
-  private amid(hall: Hall, crowd: { loose: readonly Thing[]; people: readonly Placed[] }, by: With,
-    { among, thins }: Pieces): void {
-    by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    for (const go of Mingled.amid(crowd, among, hall.view)) {
-      this.mingled(hall, go, by);
-      this.pieces.draw(go.among, hall.view, hall.deep, thins);
-    }
-  }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.
   private static behind(flames: readonly Cell[], at: Point): boolean {
     for (const { of: { at: fire } } of flames) {
@@ -146,11 +140,14 @@ export class HallStanding {
     }
     return false;
   }
-  private mingled(hall: Hall, { loose, people }: { loose: readonly Thing[]; people: readonly Placed[] },
-    { things, pools }: With): void {
-    for (const go of Mingled.goes(loose, people, hall.view)) {
-      things.things(go.loose, hall);
-      things.figures(go.people, hall, pools.pools);
+  // And where there is a spell among them, each piece of it after those who are behind it, and before whoever is drawn
+  // over it.
+  private mingled(hall: Hall, crowd: { loose: readonly Thing[]; people: readonly Placed[] }, { things, pools }: With,
+    { among, thins }: Partial<Pieces> = {}): void {
+    for (const go of Mingled.goes(crowd, among ?? [], hall.view)) {
+      if (go.kind === 'loose') { things.things(go.all, hall); } else if (go.kind === 'people') {
+        things.figures(go.all, hall, pools.pools);
+      } else { this.pieces.goes(go.all, hall.view, hall.deep, thins); }
     }
   }
 }

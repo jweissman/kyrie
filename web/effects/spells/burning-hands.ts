@@ -33,24 +33,30 @@ export class BurningHands {
     return (1 - Math.exp(-age * slows)) / (1 - Math.exp(-runs * slows));
   }
   static over({ lasts }: Pick<Jets, 'lasts'>): number { return lasts + this.times.smoulders + 0.6; }
-  private static when(aimed: readonly Aimed[], t: number): Aimed {
-    const i = aimed.findIndex(a => a.t >= t);
-    if (i <= 0) { return aimed[i ? aimed.length - 1 : 0]!; }
-    const [a, b] = [aimed[i - 1]!, aimed[i]!], u = (t - a.t) / (b.t - a.t || 1);
-    const [x, y] = this.mixed(a.way, b.way, u), off = Math.hypot(x, y) || 1;
-    return { t, hands: [this.held(a.hands[0], b.hands[0], u), this.held(a.hands[1], b.hands[1], u)],
-      way: [x / off, y / off], ...b.open === undefined ? {} : { open: (a.open ?? b.open) * (1 - u) + b.open * u } };
+  // The moment before a time and the one after it, and how far it is from the one to the other. It is asked for a
+  // hundred places of a stream in a frame (OR-14393), and so there is one of these, written again.
+  private static readonly two: { a: Aimed; b: Aimed; u: number } = { a: undefined!, b: undefined!, u: 0 };
+  private static when(aimed: readonly Aimed[], t: number): typeof BurningHands.two {
+    const { two } = this;
+    let i = aimed.length - 1;
+    while (i > 0 && aimed[i - 1]!.t >= t) { i--; }
+    two.b = aimed[i]!;
+    two.a = aimed[i > 0 && two.b.t >= t ? i - 1 : i]!;
+    two.u = two.a === two.b ? 0 : (t - two.a.t) / (two.b.t - two.a.t || 1);
+    return two;
+  }
+  private static opened({ a, b, u }: typeof BurningHands.two): number {
+    return b.open === undefined ? Infinity : (a.open ?? b.open) * (1 - u) + b.open * u;
   }
   private static mixed([a, b]: Point, [c, d]: Point, u: number): Point { return [a + (c - a) * u, b + (d - b) * u]; }
-  private static held(a: Held, b: Held, u: number): Held {
-    return { at: this.mixed(a.at, b.at, u), up: a.up + (b.up - a.up) * u };
-  }
   // Where what left one of the hands so long ago is now. side: -1 for the left.
   private static place({ aimed, far }: Jets, t: number, { age, side }: { age: number; side: number }): Held {
-    const n = side < 0 ? 0 : 1, { hands, way: [x, y], open = Infinity } = this.when(aimed, t - age);
-    const out = this.out(age);
+    const n = side < 0 ? 0 : 1, then = this.when(aimed, t - age), { a, b, u } = then, open = this.opened(then);
+    const out = this.out(age), one = a.hands[n], two = b.hands[n], up = one.up + (two.up - one.up) * u;
+    const [p, q] = this.mixed(a.way, b.way, u), off = Math.sqrt(p * p + q * q) || 1, x = p / off, y = q / off;
+    const from = this.mixed(one.at, two.at, u), now = this.when(aimed, t), { a: c, b: d } = now;
     // They go with whoever runs as they send them out, as what is thrown by a runner does.
-    const { up } = hands[n], at = this.mixed(hands[n].at, this.when(aimed, t).hands[n].at, this.carried);
+    const at = this.mixed(from, this.mixed(c.hands[n].at, d.hands[n].at, now.u), this.carried);
     // They draw together, and then part a little.
     const all = far * this.past * out, go = Math.min(all, open), more = all - go;
     // What a wall stops spreads along it and climbs.
@@ -85,7 +91,7 @@ export class BurningHands {
   // with what goes by the wall since.
   private static whole({ aimed, far }: Jets, t: number, last: number): number {
     for (let age = 0, before = 0; age < last; age += 0.01) {
-      const all = far * this.past * this.out(age), go = Math.min(all, this.when(aimed, t - age).open ?? Infinity);
+      const all = far * this.past * this.out(age), go = Math.min(all, this.opened(this.when(aimed, t - age)));
       if (all - go > 0.55 || Math.abs(go - before) > 0.14 * far) { return age; }
       before = go;
     }

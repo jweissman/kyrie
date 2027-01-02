@@ -64,7 +64,7 @@ export class ManyParts {
   }
   // Something hard, from a place on the screen to where it is.
   static hard(at: Held, from: Point, { tint, wide, much }: { tint: keyof typeof tints; wide: number; much: number }):
-  Piece[] { return [Force.bit(at, from, { ...tints[tint], shines: 0, wide, much })]; }
+  Piece[] { return [Force.bit(at, from, Force.small({ ...tints[tint], shines: 0 }, wide), much)]; }
   // Something hard that was thrown from a place so long ago: it falls, leaps once, and lies there as it pales.
   static thrown(key: string, { at, up }: Held, t: number, { tint, turn, spread, fast, rise, wide, lives }: Thrown &
     { tint: keyof typeof tints }): Piece[] {
@@ -74,8 +74,8 @@ export class ManyParts {
     const [now, was] = [this.flown(t, [far, high, up]), this.flown(Math.max(0, t - 0.05), [far, high, up])];
     const dx = (was[0] - now[0]) * Math.cos(go), dy = (was[0] - now[0]) * Math.sin(go);
     return [Force.bit({ at: [at[0] + Math.cos(go) * now[0], at[1] + Math.sin(go) * now[0]], up: now[1] },
-      [dx, was[1] - now[1] - dy], { ...tints[tint], shines: 0, wide: wide * (0.6 + 0.8 * F.part(`${key}/wide`)),
-        much: Math.min(1, (life - t) / (life * 0.4)) })];
+      [dx, was[1] - now[1] - dy], Force.small({ ...tints[tint], shines: 0 }, wide * (0.6 + 0.8 * F.part(`${key}/wide`))),
+      Math.min(1, (life - t) / (life * 0.4)))];
   }
   private static flown(t: number, [far, rise, up]: readonly [number, number, number]): readonly [number, number] {
     const weight = 13, first = (rise + Math.sqrt(rise * rise + 2 * weight * up)) / weight, next = t - first;

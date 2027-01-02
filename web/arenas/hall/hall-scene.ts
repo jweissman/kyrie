@@ -194,19 +194,15 @@ export class HallScene {
   private burns({ size, still }: Page): Shown | undefined {
     const { lens, play, play: { balls, rats, walk: { at, facing } } } = this;
     const view = [...lens.square([0, 0]), ...lens.square(size)] as const;
-    const seen = balls.shown(at, facing, still), on = HallBurnt.pieces(rats.all, still, view);
-    const cuts = FireParts.both(HallTaken.shown(play, still), play.wields.shown(at, facing, still));
-    const jets = FireParts.both(cuts, play.jets.shown(rats.all, still));
-    const burning = { ...FireParts.nothing, under: play.scorched.pieces(view), among: on,
-      lights: HallBurnt.lights(rats.all, still) };
-    const cold = { ...HallChilled.pieces(rats.all, still, view), lights: [] };
-    const casts = FireParts.both(cold, play.casts.shown(rats, still));
-    const shown = [jets, seen, burning, casts, play.selves.shown(still),
-      play.hexes.shown(rats.all, still),
+    const burning = { ...FireParts.nothing, under: play.scorched.pieces(view),
+      among: HallBurnt.pieces(rats.all, still, view), lights: HallBurnt.lights(rats.all, still) };
+    const all = FireParts.all([HallTaken.shown(play, still), play.wields.shown(at, facing, still),
+      play.jets.shown(rats.all, still),
+      balls.shown(at, facing, still), burning, { ...HallChilled.pieces(rats.all, still, view), lights: [] },
+      play.casts.shown(rats, still), play.selves.shown(still), play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
-      ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f))]
-      .reduce((all, one) => FireParts.both(all, one));
-    const all = play.webs.any ? FireParts.both(shown, play.webs.shown(rats.all, still, view)) : shown;
+      ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f)),
+      ...play.webs.any ? [play.webs.shown(rats.all, still, view)] : []]);
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
   }
   // A globe, the side of it behind whoever plays and the one before them; and the spells of foes.

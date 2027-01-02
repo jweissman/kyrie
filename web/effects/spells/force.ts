@@ -1,6 +1,6 @@
 import type { Effect, Point } from '../effect-types';
 import { FireParts as F, type Held } from './fire-parts';
-import type { Piece } from './piece';
+import type { Four, Piece } from './piece';
 
 // A blow as its force is seen: a name for it; where on whoever it met it landed, and how high; which way it went along
 // the floor, a length of one; with what; how hard it was, of what they had left and of all that they can have; whether
@@ -10,6 +10,12 @@ export interface Struck { key: string; at: Point; up: number; way: Point; with: 
   kills: boolean; last: boolean; large: number; since: number }
 type Rgb = readonly [number, number, number];
 interface Tint { hue: Rgb; heart: Rgb; shines: number; light?: string }
+interface Small { wide: number; shines: number; turned: Four; self: Four }
+// One thing that flies off: how fast, and which way along the floor; how fast up, and from how high; when it first
+// comes down; and for how long it is seen.
+interface Flung { go: Point; rise: number; up: number; first: number; life: number; tint: Small }
+// All that one blow throws off, and what of the blow that is a function of.
+interface Thrown extends Pick<Struck, 'with' | 'up' | 'way'> { strong: number; all: readonly Flung[] }
 
 // What every blow has, whatever it was struck with (DR-717): how far it throws whoever took it, and for how long it
 // holds them first; what it flings off them; and the light that leaps out of it and is slow to go. Each goes by how
@@ -52,42 +58,66 @@ export class Force {
   }
   // What it throws off them, on the side that it came from; and past them too, where it killed them. It falls, leaps
   // once, and lies there as it pales.
+  // What shines is drawn out behind itself; a chip of plain matter hardly is, or it would be as long as a dagger.
   static bits(one: Struck): Piece[] {
-    const { key, kills } = one, strong = this.strong(one), many = Math.round(2 + 11 * strong ** 1.3), out: Piece[] = [];
-    const t = one.since - this.holds(strong) * 0.5;
-    for (let i = 0; i < many && t >= 0; i++) {
-      const own = `${key}/bit/${i}`, life = 0.3 + 0.8 * (F.own(own)[1] / 64) ** 2 + 0.3 * strong;
-      if (t < life) { out.push(this.thrown(one, { own, t, strong, on: kills && i % 5 > 2, dull: i % 4 === 3,
-        much: Math.min(1, (life - t) / (life * 0.6)) })); }
+    const out: Piece[] = [], { at, since } = one, { strong, all } = this.thrown(one);
+    const t = since - this.holds(strong) * 0.5;
+    if (t < 0) { return out; }
+    for (const bit of all) {
+      const { life, go: [x, y], tint } = bit;
+      if (t >= life) { continue; }
+      const was = Math.max(0, t - (tint.shines ? 0.035 : 0.009)), on = this.along(bit, t), up = this.high(bit, t);
+      const ago = this.along(bit, was) - on;
+      out.push(this.bit({ at: [at[0] + x * on, at[1] + y * on], up },
+        [x * ago, this.high(bit, was) - up - y * ago], tint, Math.min(1, (life - t) / (life * 0.6))));
     }
     return out;
   }
-  // One of them. on: it goes past them; dull: it is their own dust, which does not shine.
-  private static thrown({ at, up, way: [x, y], with: what }: Struck, { own, t, strong, on, dull, much }:
-  { own: string; t: number; strong: number; on: boolean; dull: boolean; much: number }): Piece {
-    const [a] = F.own(own), turn = Math.atan2(-y, -x) + (on ? Math.PI : 0) + (a / 32 - 1) * (on ? 0.5 : 1.05);
-    const fast = (1.6 + 3.4 * F.part(`${own}/fast`)) * (0.7 + 0.8 * strong) * (on ? 1.3 : 1);
-    const how = [turn, fast, (1 + 2.6 * F.part(`${own}/up`)) * (0.7 + 0.6 * strong), up] as const;
-    const tint = this.tint(dull ? '' : what), { shines } = tint, wide = (shines ? 0.034 : 0.019) * (0.75 + 0.5 * strong);
-    // What shines is drawn out behind itself; a chip of plain matter hardly is, or it would be as long as a dagger.
-    const now = this.flung(how, t), was = this.flung(how, Math.max(0, t - (shines ? 0.035 : 0.009)));
-    return this.bit({ at: [at[0] + now.at[0], at[1] + now.at[1]], up: now.up },
-      [was.at[0] - now.at[0], was.up - was.at[1] - now.up + now.at[1]], { ...tint, wide, much });
+  // The blows of late by their names, and all that each throws off: worked out as it is first seen, and not in every
+  // frame, since each has a dozen of them (OR-14393).
+  private static readonly all = new Map<string, Thrown>();
+  private static thrown(one: Struck): Thrown {
+    const { all } = Force, { key, way, up, with: what } = one, had = all.get(key), strong = this.strong(one);
+    // One of another run may have the name of one of this.
+    if (had?.strong === strong && had.with === what && had.up === up && had.way[0] === way[0]
+      && had.way[1] === way[1]) { return had; }
+    if (all.size > 500) { all.clear(); }
+    const many = Math.round(2 + 11 * strong ** 1.3), made: Thrown = { strong, with: what, up, way,
+      all: Array.from({ length: many }, (_, i) => this.flung(one, strong, i)) };
+    all.set(key, made);
+    return made;
   }
   private static readonly weight = 13;
-  private static flung([turn, fast, rise, up]: readonly [number, number, number, number], t: number): Held {
-    const { weight } = this, first = (rise + Math.sqrt(rise * rise + 2 * weight * up)) / weight, next = t - first;
-    const on = next < 0 ? t : first + F.nears(next, 5) * 0.12, leap = rise * 0.28;
-    return { at: [Math.cos(turn) * fast * on, Math.sin(turn) * fast * on],
-      up: next < 0 ? up + rise * t - weight * t * t / 2 : Math.max(0.01, leap * next - weight * next * next / 2) };
+  // One of them. on: it goes past them; dull: it is their own dust, which does not shine.
+  private static flung({ key, kills, up, way: [x, y], with: what }: Struck, strong: number, i: number): Flung {
+    const own = `${key}/bit/${i}`, [a, b] = F.own(own), on = kills && i % 5 > 2, dull = i % 4 === 3, { weight } = this;
+    const turn = Math.atan2(-y, -x) + (on ? Math.PI : 0) + (a / 32 - 1) * (on ? 0.5 : 1.05);
+    const fast = (1.6 + 3.4 * F.part(`${own}/fast`)) * (0.7 + 0.8 * strong) * (on ? 1.3 : 1);
+    const rise = (1 + 2.6 * F.part(`${own}/up`)) * (0.7 + 0.6 * strong), tint = this.tint(dull ? '' : what);
+    return { go: [Math.cos(turn) * fast, Math.sin(turn) * fast], rise, up,
+      life: 0.3 + 0.8 * (b / 64) ** 2 + 0.3 * strong,
+      first: (rise + Math.sqrt(rise * rise + 2 * weight * up)) / weight,
+      tint: this.small(tint, (tint.shines ? 0.034 : 0.019) * (0.75 + 0.5 * strong)) };
+  }
+  // For how many seconds of its first pace it has gone along the floor, and how high it is.
+  private static along({ first }: Flung, t: number): number {
+    return t < first ? t : first + F.nears(t - first, 5) * 0.12;
+  }
+  private static high({ first, rise, up }: Flung, t: number): number {
+    const { weight } = this, next = t - first;
+    return next < 0 ? up + rise * t - weight * t * t / 2
+      : Math.max(0.01, rise * 0.28 * next - weight * next * next / 2);
+  }
+  // What is the same of many small things: how wide each is, and its colours as the card has them.
+  static small({ hue, heart, shines }: Pick<Tint, 'hue' | 'heart' | 'shines'>, wide: number): Small {
+    return { wide, shines, turned: [...hue, 0], self: [...heart, 0] };
   }
   // Something small that flies, from a place on the screen to where it is, or as it lies.
-  static bit({ at, up }: Held, [x, y]: Point, { wide, much, hue, heart, shines }: Tint & { wide: number;
-    much: number }): Piece {
-    const far = Math.hypot(x, y), long = Math.max(far, wide * 1.6), way: Point = far > 0.01 ? [-x / far, -y / far]
-      : [1, 0];
+  static bit({ at, up }: Held, [x, y]: Point, { wide, shines, turned, self }: Small, much: number): Piece {
+    const far = Math.sqrt(x * x + y * y), long = Math.max(far, wide * 1.6);
+    const way: Point = far > 0.01 ? [-x / far, -y / far] : [1, 0];
     return { of: 'bit', at, up, row: at[1] + 0.04, box: [-long / 2 - wide, -wide, long / 2 + wide, wide], way,
-      form: [much, shines, (long / 2 + wide) / wide, 0], turned: [...hue, 0], self: [...heart, 0] };
+      form: [much, shines, (long / 2 + wide) / wide, 0], turned, self };
   }
   // The light that leaps out of it, on the side that it came from: up in two frames, and a good while in going.
   static light(one: Struck): Effect | undefined {

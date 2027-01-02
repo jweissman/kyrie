@@ -3,6 +3,9 @@ import type { V } from './space';
 // Two points that keep their distance: no nearer than the least and no further than the most; and how much of what is
 // amiss is put right at once, from 0 to 1.
 export interface Tie { a: number; b: number; least: number; most: number; firm: number }
+// All the ties of a body as numbers alone, as a thousand of them are looked to for each body in a frame: which two; and
+// the least, the most, and how much of what is amiss each of the two goes.
+export interface Ties { pairs: Int32Array; holding: Float64Array }
 // A point of a body: where it is; how round the body is about it, and how light it is beside the others.
 export interface Point3 { at: V; round: number; light: number }
 
@@ -16,35 +19,54 @@ export class LoosePoints {
   private static readonly keeps = { along: 0.55, up: 0.28, air: 0.997 } as const;
   readonly now: Float64Array;
   private readonly was: Float64Array;
+  private readonly pairs: Int32Array;
+  private readonly holding: Float64Array;
   // How far any of them went in the last step, along one of the three ways.
   moved = Infinity;
-  constructor(private readonly points: readonly Point3[], private readonly ties: readonly Tie[], paces: readonly V[]) {
+  constructor(private readonly points: readonly Point3[], ties: Ties, paces: readonly V[]) {
     this.now = Float64Array.from(points.flatMap(p => p.at));
+    [this.pairs, this.holding] = [ties.pairs, ties.holding];
     this.was = this.now.map((n, i) => n - paces[Math.floor(i / 3)]![i % 3]! * LoosePoints.step);
   }
+  // The lighter goes the further.
+  static ties(all: readonly Tie[], points: readonly Pick<Point3, 'light'>[]): Ties {
+    return { pairs: Int32Array.from(all.flatMap(({ a, b }) => [a * 3, b * 3])),
+      holding: Float64Array.from(all.flatMap(({ a, b, least, most, firm }) => {
+        const one = points[a]!.light, other = points[b]!.light, whole = one + other;
+        return [least, most, firm / whole * one, firm / whole * other];
+      })) };
+  }
   at(n: number): V { return [this.now[n * 3]!, this.now[n * 3 + 1]!, this.now[n * 3 + 2]!]; }
-  // pull: how fast they fall. put: what whoever throws them has to say of where some of them are.
-  steps(pull: number, put: () => void): void {
-    const { now, was, ties } = this, { step, keeps, firm } = LoosePoints, down = pull * step * step;
+  // A step of their fall, by so much; after which whoever throws them may bring some of them elsewhere, before all are
+  // held together again (holds).
+  falls(pull: number): void {
+    const { now, was } = this, { step, keeps } = LoosePoints, down = pull * step * step;
     for (let i = 0; i < now.length; i++) {
       const at = now[i]!;
       now[i] = at + (at - was[i]!) * keeps.air - (i % 3 === 2 ? down : 0);
       was[i] = at;
     }
-    put();
-    for (let n = 0; n < firm; n++) { for (const tie of ties) { this.held(tie); } this.floor(n === firm - 1); }
+  }
+  holds(): void {
+    const { now, was } = this, { firm } = LoosePoints;
+    for (let n = 0; n < firm; n++) { this.tied(); this.floor(n === firm - 1); }
     let moved = 0;
     for (let i = 0; i < now.length; i++) { moved = Math.max(moved, Math.abs(now[i]! - was[i]!)); }
     this.moved = moved;
   }
-  private held({ a, b, least, most, firm }: Tie): void {
-    const { now, points } = this, [i, k] = [a * 3, b * 3];
-    const x = now[k]! - now[i]!, y = now[k + 1]! - now[i + 1]!, z = now[k + 2]! - now[i + 2]!;
-    const far = Math.sqrt(x * x + y * y + z * z) || 0.001, want = far < least ? least : far > most ? most : far;
-    if (want === far) { return; }
-    const one = points[a]!.light, other = points[b]!.light, by = (far - want) / far * firm / (one + other);
-    now[i]! += x * by * one; now[i + 1]! += y * by * one; now[i + 2]! += z * by * one;
-    now[k]! -= x * by * other; now[k + 1]! -= y * by * other; now[k + 2]! -= z * by * other;
+  // Every two that are too near or too far, brought so much of the way to where they should be.
+  private tied(): void {
+    const { now, pairs, holding } = this;
+    for (let n = 0, m = 0; n < pairs.length; n += 2, m += 4) {
+      const i = pairs[n]!, k = pairs[n + 1]!, least = holding[m]!, most = holding[m + 1]!;
+      const x = now[k]! - now[i]!, y = now[k + 1]! - now[i + 1]!, z = now[k + 2]! - now[i + 2]!;
+      const far2 = x * x + y * y + z * z;
+      if (far2 >= least * least && far2 <= most * most) { continue; }
+      const far = Math.sqrt(far2) || 0.001, by = (far - (far < least ? least : most)) / far;
+      const one = by * holding[m + 2]!, other = by * holding[m + 3]!;
+      now[i]! += x * one; now[i + 1]! += y * one; now[i + 2]! += z * one;
+      now[k]! -= x * other; now[k + 1]! -= y * other; now[k + 2]! -= z * other;
+    }
   }
   // None goes into the floor. last: what strikes it loses its pace, once in a step.
   private floor(last: boolean): void {
@@ -55,7 +77,8 @@ export class LoosePoints {
       const fell = was[i + 2]! - z;
       now[i + 2] = Math.max(z, round);
       if (!last) { continue; }
-      for (const k of [i, i + 1]) { was[k] = now[k]! - (now[k]! - was[k]!) * along; }
+      was[i] = now[i]! - (now[i]! - was[i]!) * along;
+      was[i + 1] = now[i + 1]! - (now[i + 1]! - was[i + 1]!) * along;
       if (fell > 0.3) { was[i + 2] = now[i + 2]! - fell * up; }
     }
   }
