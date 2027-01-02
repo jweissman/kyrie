@@ -23,6 +23,9 @@ export class WardFloors {
       ...stands && { stands }, ...own && { own }, ...roosts && { roosts },
       storeyed: WardSeen.of(record, this.kinds, floor) };
   }
+  // How far in from the floor a way out goes, in squares: a body stands no nearer the edge than its own width, and has
+  // to come more than half way along it.
+  private static readonly deep = 1.2;
   private way(floor: number, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
     if (by === 'stair') {
       const { rooms, ways } = this.record, { a, b } = ways.find(w => w.id === id)!;
@@ -31,8 +34,9 @@ export class WardFloors {
     }
     // Where these end the city goes on, and nobody is stopped by a gate; or the next place does (ArenaLinks).
     const [[x, y], , [r, b]] = line as [Point, Point, Point], [dx, dy] = ArenaDraft.toward[side];
-    const to = ArenaLinks.to(this.kinds.get(floor)!, id);
+    const to = ArenaLinks.to(this.kinds.get(floor)!, id), { deep } = WardFloors;
     return { id, at: [(x + r) / 2 - dx * 1.6, (y + b) / 2 - dy * 1.6], facing: (side + 2) % 4 as Spawn['facing'],
-      ...to && { to, through: [x, y, r - x, b - y] as const } };
+      ...to && { to, through: dx ? [dx > 0 ? x : r - deep, y, deep, b - y] as const
+        : [x, dy > 0 ? y : b - deep, r - x, deep] as const } };
   }
 }

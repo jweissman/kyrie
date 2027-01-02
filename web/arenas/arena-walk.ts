@@ -68,7 +68,7 @@ export class ArenaWalk {
     const { at: was, gone, facing, side: by, limbs: had } = this, going: [number, number] = [x, y];
     const limbs = had + (Math.hypot(x, y) - had) * gather, each = this.stride(going);
     if (!x && !y) { return { at: was, going, limbs: limbs < 0.05 ? 0 : limbs, gone, facing, side: by, way }; }
-    const { at, side } = this.moved([going[0] * each, going[1] * each]);
+    const { at, side } = this.steps([going[0] * each, going[1] * each]);
     const went = Math.hypot(at[0] - was[0], at[1] - was[1]), turn = Math.atan2(y, x) - facing;
     const whole = ArenaGait.of(limbs).whole * (this.runs ? ArenaWalk.runs.whole : 1);
     return { at, going, limbs, side, way, gone: gone + went / whole,
@@ -79,12 +79,20 @@ export class ArenaWalk {
     const { at, paces } = this, full = ArenaWalk.full * (this.runs ? ArenaWalk.runs.times : 1) / ArenaWalk.ticks;
     return full * (paces ? Math.min(paces(at), paces([at[0] + x * full, at[1] + y * full])) : 1);
   }
+  // No more than so far at a time, or a wall would be gone through (HandWalk).
+  private static readonly step = 0.2;
+  private steps([dx, dy]: Point): { at: [number, number]; side: number } {
+    const many = Math.ceil(Math.hypot(dx, dy) / ArenaWalk.step);
+    let now: { at: [number, number]; side: number } = { at: this.at, side: this.side };
+    for (let i = 0; i < many; i++) { now = this.moved([dx / many, dy / many], now); }
+    return now;
+  }
   // Where a step brings them: along whatever stops it, and round it where it all but stops them.
-  private moved([dx, dy]: Point): { at: [number, number]; side: number } {
-    const [x, y] = this.at, at = this.ground.stood([x + dx, y + dy]), long = Math.hypot(dx, dy), { side } = this;
+  private moved([dx, dy]: Point, now: { at: [number, number]; side: number }): { at: [number, number]; side: number } {
+    const { at: [x, y], side } = now, at = this.ground.stood([x + dx, y + dy]), long = Math.hypot(dx, dy);
     const got = ((at[0] - x) * dx + (at[1] - y) * dy) / (long || 1);
     if (long < 0.02 || got > long * 0.35) { return { at, side }; }
-    const round = this.ground.aside(this.at, [dx / long, dy / long], side);
+    const round = this.ground.aside([x, y], [dx / long, dy / long], side);
     if (!round) { return { at, side }; }
     return { at: this.ground.stood([x + round.to[0] * long, y + round.to[1] * long]), side: round.side };
   }

@@ -7439,3 +7439,16 @@ The owner, 2 January: "we need to pick up _both_ XP _and_ 'items' or random boxe
 - **Each thing says what it does, in one line, before it is chosen:** in which places of the build it goes, and what it does there; or what it does by being carried. One that does neither is not offered.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-02-chests-and-what-gear-does.md). Adds to: DR-758, DR-759. Rows: OR-14452, OR-14453.
+
+### DR-781 · The page of the build is an inventory: things are carried by hand into places, a charmed thing wears its charms wherever it is seen, and all is told in figures · 2027-01-02 · active
+The owner, 2 January: "The illegibility and vagueness is the key issue"; "the most important thing here is _reassembly_"; "every instance of that thing should be marked with the charm"; "I'd much rather crunch here". The lead's calls, which can be taken back:
+
+- **Two halves, both of tiles.** On one side the five places and the body, on the other all that one has: spells, tools, gear and charms that were found, each a tile with its picture. A tile is carried by the hand, or by a press and then a press, or by the keys.
+- **While a tile is held, every place that would take it is lit,** and over one the figures change there and then, each as it is and as it would be. What would be put out is seen to go. Let go, and it is done; nothing asks whether it was meant, for a tile can be carried back.
+- **A charm is put on for good,** and is the one thing that cannot be carried back: so the place says "for good" before it is let go.
+- **A charmed thing wears its charms,** each by its own drawn token and never by a dot: on the page, among one's things, on the strip in the fight, and on the cards of a level. It is one drawing, used at each.
+- **Figures first:** how often, how many, how much, how far, how long, and the harm of it all in a second; and beside each figure that a charm has changed, the token of that charm. What it did in the last minute stands by what it says it does.
+
+Trade-off: it has more on it than the page that it takes the place of, which was made bare when an earlier one was found busy. Tiles and figures in columns are what keep it quiet, and not the leaving out of what one came to see.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-02-the-page-of-the-build-again.md). Supersedes in part: DR-758, DR-759, DR-777. Adds to: DR-726, DR-780. Rows: OR-14454, OR-14455, OR-14456.

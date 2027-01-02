@@ -2914,6 +2914,26 @@ Feature: Fights that cost
     How: by the rules' own effects, as a backpack by which more is dropped. Acceptance: everything a chest offers does one or the other, and
       runs with it and without it are counted.
 
+  @OR-14454 @P0 @requirement
+  Scenario: The page of the build is an inventory, and spells, tools and gear are carried into its places by hand
+    Wanted: "drag and drop known spells/items/gear onto things etc. It should feel like an inventory and build config page" | the owner, 2 January
+      (asks/2027-01-02-the-page-of-the-build-again.md; DR-781)
+    How: tiles over the moves that the engine has. Acceptance: everything is moved by the mouse alone, by the keys alone and by a finger; every
+      place that takes what is held is lit; what would change is seen in figures before it is let go.
+
+  @OR-14455 @P0 @requirement
+  Scenario: A charmed thing wears its charms wherever it is seen
+    Wanted: "every instance of that thing should be marked with the charm, you should _see_ it clearly" | the owner, 2 January
+      (asks/2027-01-02-the-page-of-the-build-again.md; DR-781)
+    How: one token for each charm, drawn once. Acceptance: a spec finds a token for every charm on the page, on the strip of a fight and on a
+      level's cards, and no dots; a charm says that it is for good before it is put on.
+
+  @OR-14456 @P1 @requirement
+  Scenario: What a spell does is told in figures, and which charm each of them comes of
+    Wanted: "I'd much rather crunch here rather than some vague diagram" | the owner, 2 January (asks/2027-01-02-the-page-of-the-build-again.md; DR-781)
+    How: read from what the fight goes by, never written beside it. Acceptance: how often, how many, harm, reach and time of every spell in every
+      place that it goes to, and a spec that holds each figure to what a fight counts.
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

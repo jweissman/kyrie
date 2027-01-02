@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'bun:test';
 import { GroundHeights, LooseThings, PlanStops, Reach } from 'kyr-cartographer';
+import { ArenaBook } from '../scripts/arenas/arena-book';
 import { ArenaLinks } from '../src/topology/arenas/arena-links';
 import { ForestGround } from '../src/topology/road/forest-ground';
 import { ForestPlan } from '../src/topology/road/forest-plan';
@@ -48,5 +49,25 @@ describe('the road through the forest (DR-757, OR-14429)', () => {
   it('begins where the village\'s east road ends, and that begins where it ends', () => {
     expect([ArenaLinks.to('wending-cross', 'east_road'), ArenaLinks.to('forest-road', 'to_the_village')]).toEqual([
       { arena: 'forest-road', way: 'to_the_village' }, { arena: 'wending-cross', way: 'east_road' }]);
+  });
+  // A body comes no nearer the edge of a floor than its own width.
+  it('lets whoever walks up to it out at each of its ends, and out of the village by the east road', () => {
+    for (const [kind, ways] of [['forest-road', ['to_the_village', 'to_the_city']], ['wending-cross', ['east_road']],
+      ['palace-court', ['to_fortress', 'house_front']]] as const) {
+      const { spawns, plan, start } = ArenaBook.all.laid(kind, 'one');
+      const ground = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 0.84);
+      const far = ground.from(start);
+      for (const id of ways) {
+        const { through, facing } = spawns.find(w => w.id === id)!, [x, y, w, h] = through!;
+        const stands: number[] = [];
+        for (let a = x; a <= x + w; a += 0.1) {
+          for (let b = y; b <= y + h; b += 0.1) {
+            const on = [x + w - a, y + h - b, a - x, b - y][facing]! / [w, h, w, h][facing]!;
+            if (far[ground.point([a, b])]! >= 0) { stands.push(on); }
+          }
+        }
+        expect([kind, id, stands.some(part => part > 0.55)]).toEqual([kind, id, true]);
+      }
+    }
   });
 });

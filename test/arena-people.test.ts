@@ -93,4 +93,13 @@ describe('whoever else is in an arena', () => {
     const [of] = ExploredPlaces.stand('pentrice__salt_quay', 'pentrice__herring_wife')!.looks;
     expect(Object.keys(Peoples.met)).toContain(of);
   });
+  // At a run a tick is longer than a thin wall is thick.
+  test('goes through no wall at a run, however thin', () => {
+    const step = [20, 1, ...Array.from({ length: 39 }, () => [39, 1]).flat(), 19], arena = { ...quay(), step };
+    const play = new ArenaPlay(arena);
+    play.walk.set([2, 5]);
+    play.head([1, 0], true);
+    for (let i = 0; i < 60; i++) { play.tick(); }
+    expect([play.walk.runs, play.walk.at[0] < 5]).toEqual([true, true]);
+  });
 });
