@@ -46,19 +46,20 @@ export class HallRoom {
     return this.told(HallJoined.of(sheet(kind), sheet));
   }
   private static none(this: void): undefined { /* It has no other storey. */ }
-  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water' | 'brinks'> & Measured & Stands): Floor {
+  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water' | 'brinks' | 'throws'> & Measured & Stands): Floor {
     const step = Runs.laid(arena.step, arena.wide * arena.tall * arena.fine ** 2);
     for (const { at } of arena.water ?? []) { this.stops(step, arena, at); }
     const about = [...arena.storeyed ? this.about(arena) : [], ...(arena.brinks ?? []).map(b => this.round(b.at))];
     for (const at of about) { this.stops(step, arena, at); }
     // Of several heights, where its edges are sheer.
-    const { brinks, storeyed: { ground } = {} } = arena, sheer = ground?.fine ? ground : undefined;
+    const { brinks, throws, storeyed: { ground } = {} } = arena, sheer = ground?.fine ? ground : undefined;
     if (sheer) { HallSheer.stops(step, arena, sheer); }
     if (arena.storeyed) { this.shut(step, arena); }
     const flies = sheer ? HallSheer.flies(arena, arena.pointed) : brinks ? this.past(arena, brinks)
       : (arena.water || about.length) && arena.step;
     return { ...this.measured(arena), step: Runs.of(step), ...flies && { flies }, ...brinks && { brinks },
-      ...sheer && { ground: sheer }, start: arena.start.at, doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
+      ...throws && { throws }, ...sheer && { ground: sheer }, start: arena.start.at,
+      doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
   }
   // What nobody can come to from where they begin is as good as a wall: nothing stands there, and nobody comes by it.
   private static shut(step: Uint8Array,
@@ -101,9 +102,9 @@ export class HallRoom {
       y + out * Math.sin(i * Math.PI / 4)]);
   }
   // What the rules are told of one, and no more.
-  static floor({ start, doors, indoors, flies, brinks, ground, ...room }: Room): Floor {
+  static floor({ start, doors, indoors, throws, flies, brinks, ground, ...room }: Room): Floor {
     return { ...this.measured(room), start, doors, ...indoors && { indoors }, ...flies && { flies },
-      ...brinks && { brinks }, ...ground && { ground } };
+      ...throws && { throws }, ...brinks && { brinks }, ...ground && { ground } };
   }
   private static measured({ wide, tall, fine, step }: Measured): Measured {
     return { wide, tall, fine, step };

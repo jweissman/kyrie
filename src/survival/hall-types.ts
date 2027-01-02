@@ -27,7 +27,9 @@ export interface Ground { stood(at: Place, round: number): Place; clear(from: Pl
 export interface Parts { fits: Uint8Array; out: Int32Array }
 // What a run needs to be told of a hall besides its ground: where whoever plays begins; its doors; and whether all who
 // come after the first come in by those, or else anywhere out of sight.
-export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
+// throws: how many times as many come as elsewhere of those who harm from afar, where all of a place is in reach of
+// whoever plays; and each of them by the door that is furthest off.
+export interface Hall { start: Place; doors: readonly Place[]; indoors?: true; throws?: number }
 // Somebody in the hall: what the rules know of them; where they stand, and how wide they are, from their middle; and
 // how far they go in a second. lane: how far to a side of the common way it keeps, across and down, so that many do not
 // go in file. wards: how many blows yet do nothing to it. reach: how far off its own blow lands, past the width of

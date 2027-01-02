@@ -92,6 +92,7 @@ export interface Arena {
   fires?: readonly Fire[]; water?: readonly Pool[];
   // The edges that whoever is thrown over is gone by, and how far down it is there.
   brinks?: readonly { at: Box; deep: number }[];
+  throws?: number;
   overhead?: readonly Overhead[]; below?: Below; storeyed?: Storeyed; crystals?: readonly Crystal[];
   // held: what the shelves, the crates and the tombs hold, by the name of each (src/world/contents.ts).
   held?: Readonly<Record<string, Held>>;

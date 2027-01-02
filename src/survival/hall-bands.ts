@@ -34,12 +34,15 @@ export class HallBands {
     const { from, as, most } = this.grows, past = tick / HallClock.ticks - from;
     return Math.max(1, Math.min(most, 1 + past / as));
   }
+  // Whether a kind harms from afar.
+  static afar(kind: FoeKind): boolean { return kind === 'slinger' || kind === 'trapper' || kind === 'archer'; }
   // Those who come in at a tick, with so many of each kind here; each of a band by itself.
-  static come(tick: number, here: (kind: FoeKind) => number): { kind: FoeKind; about: boolean }[] {
+  static come(tick: number, here: (kind: FoeKind) => number, throws = 1): { kind: FoeKind; about: boolean }[] {
     return Object.entries(this.kinds).flatMap(([name, { from, every, band, most, about = false }]) => {
       const kind = name as FoeKind, since = tick - from * HallClock.ticks;
       if (since < 0 || since % (every * HallClock.ticks)) { return []; }
-      const rises = this.rises(tick), times = kind === 'zombie' || kind === 'ogre' ? 1 : rises;
+      const rises = this.rises(tick);
+      const times = (kind === 'zombie' || kind === 'ogre' ? 1 : rises) * (this.afar(kind) ? throws : 1);
       const room = Math.round(most * times) - here(kind);
       const more = kind === 'ogre' ? (Math.round(band * rises) - band) * this.instead : 0;
       return [...Array.from({ length: Math.min(Math.round(band * times), Math.max(0, room)) }, () => ({ kind, about })),
