@@ -1,9 +1,10 @@
-import { Bone } from '../../web/arenas/figure/bones';
+import { Bone, Bones } from '../../web/arenas/figure/bones';
 import { Scan } from '../../web/arenas/figure/scan';
 import { Space, type V } from '../../web/arenas/figure/space';
 import type { Focus, Point, Study } from './sitter';
 
-export interface View { yaw: number; pitch: number; focus: Focus; mode: string; zoom: number }
+export interface View { yaw: number; pitch: number; focus: Focus; mode: string; zoom: number; bust?: boolean;
+  roll?: number }
 interface Vertex { x: number; y: number; z: number; rgb: V; bone: number }
 
 // An orthographic inspection light. Depth is in model space even at the closest crop.
@@ -14,11 +15,21 @@ export class Plate {
     this.depth = new Float32Array(width * height).fill(-Infinity);
     this.pixels = new Uint8ClampedArray(width * height * 4);
   }
+  static paint(canvas: HTMLCanvasElement, study: Study, view: View, size?: [number, number]): void {
+    const dpr = Math.min(2, Math.max(1.25, devicePixelRatio));
+    const [w, h] = size ?? [Math.round(canvas.clientWidth * dpr), Math.round(canvas.clientHeight * dpr)];
+    if (!w || !h) { return; }
+    const { pixels } = new Plate(w, h).draw(study, view);
+    canvas.width = w;
+    canvas.height = h;
+    canvas.getContext('2d')!.putImageData(new ImageData(pixels, w, h), 0, 0);
+  }
   private static project({ at, normal, ink, bone }: Point, { yaw, pitch, mode }: View): Vertex {
     const { f, r, u } = Space.turned(yaw, -pitch);
     const n = Space.dot(normal, f), light = 0.64 + Space.dot(normal, u) * 0.46
       + Space.dot(normal, r) * 0.36 + Math.max(0, n) * 0.25 + 0.22 * (1 - Math.abs(n)) ** 4;
     const k = Math.max(0.32, light);
+    if (mode === 'Clay') { ink = [199, 176, 148]; }
     return { x: -Space.dot(at, r), y: -Space.dot(at, u), z: Space.dot(at, f), bone,
       rgb: mode === 'Silhouette' ? [28, 31, 32] : [ink[0] * k, ink[1] * k, ink[2] * k] };
   }
@@ -36,7 +47,16 @@ export class Plate {
   }
   draw({ points, faces, head }: Study, view: View): this {
     const pts = points.map(p => Plate.project(p, view));
-    this.frame(pts, view, head);
+    if (view.bust) {
+      const { r, u } = Space.turned(view.yaw, -view.pitch), scale = Math.min(this.height, this.width) * view.zoom / 35;
+      const x = Space.dot(Bones.still.head, r), y = Space.dot(Bones.still.head, u);
+      const c = Math.cos(view.roll ?? 0), s = Math.sin(view.roll ?? 0);
+      pts.forEach(p => {
+        const dx = p.x + x, dy = p.y + y;
+        p.x = (dx * c - dy * s) * scale + this.width / 2;
+        p.y = (dy * c + dx * s) * scale + this.height * 0.48;
+      });
+    } else { this.frame(pts, view, head); }
     for (const [a, b, c] of faces) { this.face(pts[a!]!, pts[b!]!, pts[c!]!, view.mode === 'Edges'); }
     return this;
   }

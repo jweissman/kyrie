@@ -7218,3 +7218,21 @@ area to lasso a big group and hurl them etc)". The lead's calls, which can be ta
 Trade-off: things compete with spells for five places, so a place has to be worth giving to a rope at every level, or none will keep it past the third.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Adds to: DR-727, DR-758. Rows: OR-14432, OR-14435.
+### DR-755 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
+
+- Keep a likeness by the id of the sitting. A human drawn from it carries the same face, build, colours
+  and personal details into the round. A name or a trade alone is no evidence for a particular sitting.
+- Judge the profile, the front and the turns between at one scale. Make the measurements visible and
+  try them on the shared mesh. A single painting leaves the other views to the sculptor's judgement.
+- Spend the extra faces of a likeness only on the figure wearing it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-head-studies.md). Adds to DR-748. Row OR-14320.
+
+### DR-756 · Give a sitting more planes where the face turns · 2027-01-01 · active
+
+- Spend the extra triangles on the rim of the eye, the nose in profile, the meeting of the lips and
+  the fold of the ear. The portrait replaces the common head. Keep the common body under five hundred.
+- Give temple width, forehead, nose width and lip fullness their own measurements. They cost one more
+  pixel per look. The stride of a vertex and the two displacements it can take stay the same.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-755. Row OR-14320.

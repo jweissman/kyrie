@@ -10,6 +10,7 @@ import { Beasts } from '../web/arenas/beasts/beasts';
 import { BirdFrame } from '../web/arenas/beasts/bird-frame';
 import { FourFrame } from '../web/arenas/beasts/four-frame';
 import type { Beast } from '../web/arenas/beasts/kinds';
+import { Likenesses } from '../web/arenas/beasts/likenesses';
 import { PeopleMesh } from '../web/arenas/beasts/people-mesh';
 import { Peoples } from '../web/arenas/beasts/peoples';
 import { Rig } from '../web/arenas/beasts/rig';
@@ -17,10 +18,11 @@ import { BeastRule, type Creature } from '../web/arenas/beasts/rule';
 import { SnakeFrame } from '../web/arenas/beasts/snake-frame';
 import { TwoFrame } from '../web/arenas/beasts/two-frame';
 import { FigureMesh } from '../web/arenas/figure/figure-mesh';
-import { Looks } from '../web/arenas/figure/inks';
+import { Looks, Trait } from '../web/arenas/figure/inks';
 import { Mesh } from '../web/arenas/figure/mesh';
 import { PersonPlayed } from '../web/arenas/figure/played';
 import { Poses } from '../web/arenas/figure/poses';
+import { Space } from '../web/arenas/figure/space';
 import { Tailor } from '../web/arenas/figure/tailor';
 import kin from '../web/arenas/beasts/kin.json';
 import books from '../data/sources/srd35/monsters.json';
@@ -121,7 +123,7 @@ test('the two human builds share clothes, grips, poses and the body budget', () 
 test('the study draws every body in the same six poses, including both rat rigs', () => {
   const ids = Object.values(Sitter.groups).flat();
   expect(new Set(ids).size).toBe(ids.length);
-  for (const id of [...Object.keys(Beasts.all), ...Peoples.names, 'woman', 'hall_rat']) {
+  for (const id of [...Object.keys(Beasts.all), ...Peoples.names, ...Sitter.groups.Sittings, 'woman', 'hall_rat']) {
     expect(ids).toContain(id);
     const sitter = new Sitter(id);
     for (const pose of ['stand', 'walk', 'run', 'strike', 'hurt', 'fall'] as const) {
@@ -132,6 +134,62 @@ test('the study draws every body in the same six poses, including both rat rigs'
       const plate = new Plate(48, 48).draw(study, { focus: 'whole', yaw: 1, pitch: 0.2, mode: 'Silhouette', zoom: 1 });
       expect(plate.pixels.includes(255), id).toBe(true);
     }
+  }
+});
+
+test('the painting follows its model through the workshop and the arena', () => {
+  for (const [sitting, portrait] of Object.entries(Likenesses.all)) {
+    const model = new Sitter(sitting), { look } = Peoples.dressed('human', { sitting });
+    expect(model.look).toEqual(look);
+    expect(look.sitting).toBe(sitting);
+    expect(look.face).toEqual(portrait.face);
+    expect(look.build).toBe(portrait.build);
+    expect(look.inks.skin).toEqual(portrait.inks.skin);
+    for (const part of portrait.hair) { expect(look.parts).toContain(part); }
+    expect(look.parts.filter(p => ['swept', 'hair', 'scalp', 'coif'].includes(p))).toHaveLength(1);
+    expect(look.parts).not.toContain('head');
+    expect(model.parts.portrait).toBeLessThan(200);
+    expect(model.study('stand', 0).faces.length, sitting).toBeLessThan(900);
+    const bust = model.bust();
+    expect(bust.faces.length).toBe(model.study('walk', 0).faces.length - (model.parts.spear ?? 0));
+    for (const yaw of [-Math.PI / 2, 0, Math.PI / 2, Math.PI]) {
+      const plate = new Plate(64, 64).draw(bust, { yaw, pitch: 0, zoom: 1, focus: 'head', mode: 'Lit', bust: true });
+      expect(plate.pixels[(32 * 64 + 32) * 4 + 3]).toBe(255);
+    }
+  }
+  expect(Peoples.dressed('human').look.parts).not.toContain('portrait');
+  expect(Peoples.dressed('human', { sitting: 'unknown' })).toEqual(Peoples.dressed('human'));
+  expect(Peoples.dressed('dwarf', { sitting: 'sitting-merlin' })).toEqual(Peoples.dressed('dwarf'));
+});
+
+test('the arena can tell the outside of every face of the cap, knot and headcloth', () => {
+  const mesh = FigureMesh.mesh();
+  new PeopleMesh(mesh, new Tailor(mesh));
+  for (const name of ['cap', 'knot', 'kerchief']) {
+    const faces = mesh.faced(name);
+    expect(faces.length).toBeGreaterThan(0);
+    for (const [a, b, c] of faces) {
+      const p = mesh.told(a), q = mesh.told(b), r = mesh.told(c);
+      const normal = Space.cross(Space.from(p.at, q.at), Space.from(p.at, r.at));
+      const out = Space.plus(Space.plus(Space.from(p.on, p.at), Space.from(q.on, q.at)), Space.from(r.on, r.at));
+      expect(Math.abs(Space.dot(normal, out)), name).toBeGreaterThan(0.001);
+    }
+  }
+});
+
+test('each head measurement moves the mesh independently in one look row', () => {
+  const mesh = FigureMesh.mesh();
+  expect(mesh.corners.every(c => (c.traits?.length ?? 0) <= 2)).toBe(true);
+  expect(new Set([...Object.values(Trait), Looks.build]).size).toBe(16);
+  for (const [key, index] of Object.entries(Trait)) {
+    const a = new Sitter('sitting-circe', 'Tunic', { [key]: -1 }), b = new Sitter(a.id, 'Tunic', { [key]: 1 });
+    const row = Looks.row(a.look), other = Looks.row(b.look);
+    expect(row).toHaveLength(28 * 4);
+    expect(row.flatMap((v, i) => v === other[i] ? [] : [i])).toEqual([Looks.colours * 4 + index]);
+    const first = a.bust(), last = b.bust();
+    expect(first.faces).toEqual(last.faces);
+    expect(first.points.some((p, i) => p.bone === first.head && p.at.some((x, k) =>
+      x !== last.points[i]!.at[k])), key).toBe(true);
   }
 });
 

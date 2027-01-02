@@ -4,6 +4,7 @@ import { Dyes, type DyeName } from '../figure/dyes';
 import type { Face, Inks } from '../figure/inks';
 import type { V } from '../figure/space';
 import type { Two } from './kinds';
+import { Likenesses } from './likenesses';
 import told from './peoples.json';
 
 // How somebody is clad, of their people or of their trade: the first of them is as the first of each of these says.
@@ -17,7 +18,7 @@ export type Arms = NonNullable<Two['holds']> | 'axe' | 'hammer';
 // One of them: what they hold; whether they are a soldier, in leather or in rings, with a shield beside all but a
 // spear; and which of them it is, by any number. What their trade says of their dress is heard before their people.
 // robe: they go in a long one.
-export interface Member extends Partial<Dress> { build?: 'woman' | 'man';
+export interface Member extends Partial<Dress> { sitting?: string; build?: 'woman' | 'man';
   arms?: Arms; soldier?: boolean; n?: number; robe?: true }
 
 // The peoples, on the body of the figure in the round, in its clothes and its hair (DR-714): a dwarf and a giant are
@@ -48,8 +49,10 @@ export class Peoples {
     return { ...like && this.of(like), ...own } as People;
   }
   private static one<T>(all: readonly T[], n: number): T { return all[n % all.length]!; }
-  static dressed(name: string, { build, arms, soldier = false, n = 0,
-    parts: also = [], ...trade }: Member = {}): Dressed {
+  static dressed(name: string, member: Member = {}): Dressed {
+    const portrait = name === 'human' && member.sitting ? Likenesses.find(member.sitting) : undefined;
+    const { sitting, build, arms, soldier = false, n = 0, parts: also = [], ...trade } =
+      { ...portrait?.dress, ...member };
     const people: People = { ...this.of(name), ...trade }, { face, size, robe, parts, some, body, heads } = people;
     const [as, drawn, part] = this.held[arms ?? 'sling'], clad = soldier || trade.body;
     const on = { body: clad ? body ?? (n % 3 === 2 ? 'ring' : 'leather') : 'cloth', weapon: as, feet: 'boots',
@@ -57,9 +60,17 @@ export class Peoples {
     const calling = robe ? 'mage' : soldier ? 'warrior' : 'commoner';
     const { look, stance } = Callings.dressed(calling, on, this.inks(people, n));
     const worn = look.parts.filter(p => p !== drawn);
-    const woman = build === 'woman' || (!build && name === 'human' && (n % 6 === 2 || n % 6 === 4));
-    const more = woman ? [] : some.filter(([, one]) => n % one === one - 1).map(([p]) => p);
+    const form = portrait?.build ?? build;
+    const woman = form === 'woman' || (!form && name === 'human' && (n % 6 === 2 || n % 6 === 4));
+    const more = portrait ? ['portrait', ...portrait.hair] : woman ? []
+      : some.filter(([, one]) => n % one === one - 1).map(([p]) => p);
     const all = [...new Set([...worn, ...parts, ...also, ...more, part])].filter(Boolean);
+    if (portrait) {
+      const cut = more.some(p => ['swept', 'scalp', 'coif'].includes(p));
+      const onHead = all.filter(p => p !== 'head' && (!cut || p !== 'hair'));
+      return { stance, look: { sitting, size, parts: onHead, build: portrait.build, face: portrait.face,
+        inks: { ...look.inks, ...portrait.inks } } };
+    }
     const features = woman ? { jaw: -0.7, cheeks: 0.55, nose: -0.32, brow: 0.4, eyes: 0.2, ...face } : face;
     return { stance, look: { ...look, face: features, size, parts: all, build: woman ? 'woman' : 'man' } };
   }
