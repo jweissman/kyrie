@@ -106,9 +106,9 @@ describe('a level\'s card', () => {
   beforeAll(() => { Object.assign(globalThis, { document: { createElement: () => Both.any({ style: {}, dataset: {} }) },
     matchMedia: () => ({ matches: false }) }); });
   afterAll(() => { again({ document: was, matchMedia: undefined }); });
-  test('is taken by its number as soon as it is seen: no number is a key of the hall\'s (OR-14405)', () => {
-    const took: number[] = [], words = new HallWords({ level: { lays: () => [], away: () => undefined } as never,
-      takes: which => { took.push(which); }, begins: () => undefined, opens: () => undefined });
+  test('is taken into the hand by its number as soon as it is seen: no number is a key of the hall\'s (OR-14405)', () => {
+    const took: number[] = [], words = new HallWords({ level: { lays: () => ({}), away: () => undefined,
+      press: (n: number) => { took.push(n); } } as never, takes: which => { took.push(which); }, begins: () => undefined, opens: () => undefined });
     words.says({ taken: [], fell: 0, had: [], edge: 0, none: false, asks: { walk: false, fan: false, things: false },
       offers: { spells: ['web'] } } as unknown as Saying);
     // The mouse walks there and is not believed yet.

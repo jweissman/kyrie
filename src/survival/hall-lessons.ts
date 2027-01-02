@@ -57,6 +57,7 @@ export class HallLessons {
   // A mage has the lesser ones, which no level of the books teaches, from their school; here it is one of the choices.
   static readonly first: readonly SpellId[] = ['ray_of_frost'];
   // The missile is known from the beginning.
+  static readonly own: SpellId = 'magic_missile';
   static readonly ids = (Object.keys(this.all) as SpellId[]).filter(id => id !== 'magic_missile');
   // Any of them, and the missile.
   static has(id: string): id is SpellId { return id in this.all; }

@@ -20,7 +20,7 @@ class Films {
     }).map(([name]) => name);
   }
   static get spells(): Asked[] {
-    return HallLessons.ids.flatMap(id => HallPlaces.all(id).filter(s => s !== 'signature').map((slot): Asked =>
+    return HallLessons.ids.flatMap(id => HallPlaces.all(id).map((slot): Asked =>
       [`${id}, ${slot}`, { spells: [id] }, { at: slot }]));
   }
   static get arts(): Asked[] {
