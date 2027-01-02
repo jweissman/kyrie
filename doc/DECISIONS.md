@@ -7399,6 +7399,7 @@ The owner, 1 January: "clear development of your build is the whole thing here";
 
 - **Every spell has room for a third charm from the fifteenth level,** and by the mastery for a fourth. It was chosen over a charm taken a step deeper, since a second of the same is only more of it (DR-773), while another one is another way to play that has its words and its film already.
 - **The room is seen on the page:** beside the full dots of a spell is a ring for each charm that would yet do something there. A spell that nothing more can be put on has none.
+- **What is always about one has an eighth of its force, where it had a fifth.** Fireball, Cone of Cold and Lightning Bolt lasted longest there in nearly every build tried; now Lightning Bolt does about as well in each place, and the other two stand nearer. Fireball is still best there in two builds of three.
 
 Counted in 24 careful runs, before and after: at the fifteenth level 36 of 54 things offered are charms, where it was 19 of 54. From the seventeenth on, half of them are, as before.
 

@@ -2761,7 +2761,9 @@ Feature: Fights that cost
     How: one table by the kind of spell and the place, with cells by hand over it; fireball first, in the area, the aura and the reaction; then
       burning hands, the ray of frost and the missile. Acceptance: each of the three fireballs fells and sets alight in ten seeded runs, and
       its words are true of what it did; no place is the best of them for every other build
-    Status: open (1 Jan)
+    Status: open (2 Jan): before what is about one lost half its force, over 8 runs of a minute at the sixteenth level, for 14 spells in 3 builds, 58 of a hundred last in the area, 53
+      always about one, 48 when struck, and 1 in the first place, which no one number mends. Since then Fireball is best always about one in two builds
+      of three (15 and 11 of 24 last, and 5 and 4 in the area)
     When: M22-beta, Game
 
   @OR-14434 @P1 @requirement
