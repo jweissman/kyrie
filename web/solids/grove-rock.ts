@@ -1,6 +1,7 @@
 import { Boulders } from './boulders';
 import { grove } from './grove-measures';
 import { SquaredBody } from './solid-body';
+import { SolidStair } from './solid-stair';
 import type { U, V } from './solid-types';
 import { Ways } from './solid-ways';
 import type { Solids } from './solids';
@@ -71,38 +72,42 @@ export class GroveRock {
   // Broad steps of stone on the west; and on the east, out of the hollow and up, narrow ones, the last of logs. They
   // are cut into the slope: nothing of it stands out past the wall beside them.
   private stairs(): void {
-    const { of, of: { chance: r } } = this, { stairs, rise } = grove;
+    const { of } = this, { stairs, rise } = grove, many = 14;
     for (const [i, { at: [x, y, w, h], foot }] of stairs.entries()) {
-      const many = 14, deep = h / many, log = i === 3;
-      for (let k = 0; k < many; k++) {
-        const high = foot + rise * (many - k) / many, at: V = [x + w / 2 + r.of(-0.02, 0.02),
-          y + deep * (k + 0.5) + 0.02, high - 0.2];
-        if (log) {
-          of.beam([x - 0.08, at[1], high - 0.09], [x + w + 0.08, at[1], high - 0.09], [0.24, 0.2], { stuff: 'wood',
-            round: 0.07, whole: true });
-        } else {
-          of.piece({ at, half: [w / 2 + 0.06, deep / 2 + 0.06, 0.2], stuff: 'paving', round: 0.05, rough: 0.03,
-            fine: 1.1, shade: r.of(0.78, 1.02), whole: true });
-        }
-      }
-      // The earth that it is laid on, close under it.
+      const log = i === 3, steps = new SolidStair(of, { at: [x - 0.06, y, w + 0.12, h], from: foot, rise, up: 3, many,
+        look: log ? { stuff: 'wood', round: 0.02, rough: 0.012, fine: 1.4, shade: 0.72 }
+          : { stuff: 'paving', round: 0.045, rough: 0.026, fine: 1.1, shade: 0.94 } });
+      steps.steps();
+      if (log) { this.logs(steps, many); }
+      // The rock that it is cut in, close under it and dark: nothing that grows is laid beneath a stair (OR-14417).
       of.hung({ many: [4, 14], at: GroveRock.slope.bind(undefined, [x - 0.06, y + 0.1, w + 0.12, h],
-        [foot + rise - (log ? 0.16 : 0.28), foot - (log ? 0.16 : 0.28)]), out: [0, 0.6, 0.8], stuff: log ? 'grass' : 'rock',
-      shade: log ? 0.8 : 0.6, whole: true });
+        [foot + rise - 0.34, foot - 0.34]), out: [0, 0.6, 0.8], stuff: 'rock', shade: 0.45, whole: true });
       this.cheeks([x, y, w, h], foot);
     }
   }
-  // What a stair goes up between: as far as it is cut in, the side of the cut, which ends under the turf; and past the
-  // wall's line, where it stands free, a low kerb that goes down with it.
+  // A log along the edge of each step of boards.
+  private logs(steps: SolidStair, many: number): void {
+    for (let k = 1; k <= many; k++) {
+      this.of.beam(steps.on((k - 0.98) / many, -1.05, 0.5 * grove.rise / many), steps.on((k - 0.98) / many, 1.05,
+        0.5 * grove.rise / many), [0.17, 0.17], { stuff: 'wood', round: 0.07, whole: true });
+    }
+  }
+  // What a stair goes up between: as far as it is cut in, the side of the cut, with a rim of stones on the turf; and past
+  // the wall's line, where it stands free, a low wall that goes down with it.
   private cheeks([x, y, w, h]: readonly [number, number, number, number], foot: number): void {
     const { of, of: { chance: r } } = this, { rise, terraces } = grove, top = foot + rise;
     const end = Math.min(y + h, terraces.find(t => t.up === top)!.lip - 0.25), many = Math.round((y + h - end) / 0.62);
     for (const side of [0, 1]) {
       const at = x + w * side + (side ? 0.13 : -0.13);
-      of.piece({ at: [at, (y + end) / 2, foot + rise / 2 - 0.1], half: [0.1, (end - y) / 2, rise / 2 - 0.02],
+      of.piece({ at: [at, (y + end) / 2, foot + rise / 2 - 0.1], half: [0.14, (end - y) / 2, rise / 2 - 0.02],
         stuff: 'rock', round: 0, whole: true });
+      const rim = Math.round((end - y) / 0.7);
+      for (let k = 0; k < rim; k++) {
+        of.piece({ at: [at + r.of(-0.03, 0.03), y + (end - y) * (k + 0.5) / rim, top + 0.02], half: [0.2, 0.34,
+          r.of(0.12, 0.17)], stuff: 'paving', round: 0.06, rough: 0.03, fine: 2, shade: r.of(0.8, 1), whole: true });
+      }
       for (let k = 0; k < many; k++) {
-        const row = end + (y + h - end) * (k + 0.5) / many, high = foot + rise * (y + h - row) / h + 0.24;
+        const row = end + (y + h - end) * (k + 0.5) / many, high = foot + rise * (y + h - row) / h + 0.42;
         of.piece({ at: [at + r.of(-0.02, 0.02), row, high / 2 - 0.1], half: [0.17, 0.3, high / 2 + 0.02],
           stuff: 'paving', round: 0.06, rough: 0.03, fine: 2, shade: r.of(0.72, 0.95), whole: true });
       }
