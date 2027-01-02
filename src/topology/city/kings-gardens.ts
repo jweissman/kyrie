@@ -25,7 +25,7 @@ export class KingsGardens {
       start: [95, 69], theme: 'palace', own: { thing: 'the highest perch', who: 'the oldest bird' } } };
   // How many squares are seen across from each, and how far to the north of whoever stands there the view is.
   private static readonly seen: Readonly<Record<string, readonly [across: number, ahead: number]>> = {
-    'kings-gardens': [26, 5], 'kings-gardens-terrace': [46, -9], 'kings-gardens-spring': [34, 4],
+    'kings-gardens': [26, 5], 'kings-gardens-terrace': [80, -22], 'kings-gardens-spring': [34, 4],
     'kings-gardens-crown': [64, 6] };
   // What opens about whoever is under it: the yews, the hedges of the labyrinth, and the trees.
   private static readonly over = [[61, 22, 28, 7], [5, 65, 56, 46], ...GardenPlan.trees.map(([x, y]) => [x - 3, y - 7,
