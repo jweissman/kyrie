@@ -10,6 +10,7 @@ export class CheckFast {
     ['typecheck', ['bun', 'scripts/typecheck.ts']],
     ['haystack', ['bun', 'run', 'haystack']],
     ['lint', ['bun', 'run', 'lint:fast']],
+    ['lengths', ['bun', 'scripts/file-lengths.ts']],
     ['ultrafast', ['bun', 'run', 'test:ultrafast']],
   ];
   static async main(): Promise<number> {

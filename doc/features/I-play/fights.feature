@@ -2977,7 +2977,7 @@ Feature: Fights that cost
   Scenario: The hall is quick: something is at the mage's heels at once, and they fall faster than can be counted
     Spec: test/hall-run.test.ts
     In: a run in the hall
-    Test: the first rats are nearly as quick as whoever plays, and those who come later are quicker
+    Test: the first rats are left behind for a minute and more, and those who come later are quicker (OR-14451)
     Sources: OR-14292 (the owner, 1 January; DR-709): "The enemies should be much faster; this all needs to be way more exciting?"; "you
       should absorb gold from a larger radius". The 10% card: "an insane bump, that should be gradual"
     Calls: each can be taken back. Rats run at 5.6 squares a second where the mage has 6.75, crouch for a moment and dart at twice that;

@@ -7452,3 +7452,8 @@ The owner, 2 January: "The illegibility and vagueness is the key issue"; "the mo
 Trade-off: it has more on it than the page that it takes the place of, which was made bare when an earlier one was found busy. Tiles and figures in columns are what keep it quiet, and not the leaving out of what one came to see.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-02-the-page-of-the-build-again.md). Supersedes in part: DR-758, DR-759, DR-777. Adds to: DR-726, DR-780. Rows: OR-14454, OR-14455, OR-14456.
+
+### DR-782 · No file of source or of a guide is over 24 KB, and those that are may only shrink · 2027-01-02 · active
+The owner, 2 January: "There should be global limits in lint on source file length". Eslint counts a TypeScript file's lines, its comments left out, and looks at no stylesheet, Kyr or guide. So scripts/file-lengths.ts, a part of check:fast and of every push, counts the bytes of every kind: TypeScript, stylesheets, scripts, Kyr and pages. The 287 files over the limit that day are kept in scripts/file-lengths.json at the size they had; none may pass it, and `--write` lowers the list and never raises it. Left out is what is looked up by name and only added to: this page, the news, the buglist, the record, the feature files and the asks. Eslint's own limits stand.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-02-how-long-a-file-may-be.md). Adds to: DR-521.

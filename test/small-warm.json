@@ -588,6 +588,7 @@
     "test/small/figments.test.ts": 133,
     "test/small/figure-carried.test.ts": 120,
     "test/small/figure-mesh.test.ts": 66,
+    "test/small/file-lengths.test.ts": 2,
     "test/small/files-handed-over.test.ts": 11,
     "test/small/find-in-a-box.test.ts": 343,
     "test/small/finds-first.test.ts": 733,

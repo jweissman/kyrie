@@ -676,6 +676,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **One pace for whoever is walked, and running** (OR-14451, DR-779): the same pace in the hall, the village and the city; Shift runs everywhere but in the hall's fight; companions hurry to keep up; the first rats are left behind.
 - **A great boar charges in a straight line**: the line is marked first, and the boar cannot turn in it.
 - **Frost freezes whoever it strikes twice as one**, and a talk's page holds the answer and what can be said next, and no more.
+- **No file is over 24 KB but those that were** (DR-782): code, stylesheets, Kyr and guides alike, held by the quick check; 287 longer ones may only shrink.
 
 ## Next to land
 
