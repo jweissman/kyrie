@@ -48,15 +48,18 @@ describe('what a hand asks', () => {
     const play = new HallPlay(rules as unknown as HallRules);
     play.on(16, { asked: [{ does: 'signature', at: [40, 20] }] });
     expect(asked).toEqual([{ signs: [40, 20] }]);
-    expect([play.feel.rings([0, 0], false).length, play.arm > 0, play.aim]).toEqual([1, true, 0]);
+    // Its light about them, and the view pushed back; the sphere itself is the rules' (HallNovas).
+    const lit = (hall: HallPlay): number => hall.feel.marks([0, 0]).find(m => m.key === 'felt/signed')?.bright ?? 0;
+    const pushed = Math.hypot(...play.feel.pushes(false));
+    expect([lit(play) > 0, pushed > 0, play.arm > 0, play.aim]).toEqual([true, true, true, 0]);
     play.feel.on(100);
-    const was = play.feel.rings([0, 0], false)[0]!.wide;
+    const was = lit(play);
     play.feel.told({ kind: 'signs', at: [40, 20] }, [30, 20]);
-    expect(play.feel.rings([0, 0], false)[0]!.wide).toBe(was);
-    // A warrior, who leaps and has no ring, turns to where they will come down.
+    expect([was > 0, lit(play)]).toEqual([true, was]);
+    // A warrior, who leaps and lets none go, turns to where they will come down.
     const warrior = new HallPlay({ ...rules, calling: 'warrior' } as unknown as HallRules), { at: [x, y] } = warrior.walk;
     warrior.on(16, { asked: [{ does: 'signature', at: [x - 9, y] }] });
-    expect([Math.abs(warrior.walk.facing), warrior.feel.rings([0, 0], false).length]).toEqual([Math.PI, 0]);
+    expect([Math.abs(warrior.walk.facing), lit(warrior)]).toEqual([Math.PI, 0]);
   });
 });
 
