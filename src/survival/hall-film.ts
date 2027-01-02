@@ -150,7 +150,7 @@ export class HallFilm {
   static tells(of: readonly (readonly Receipt[])[], without: readonly (readonly Receipt[])[]): number | undefined {
     const apart = of.map((receipts, n) => this.apart(receipts, without[n] ?? [])), long = HallClock.ticks / 5;
     const near = apart.map((_, n) => apart.slice(n, n + long).reduce((all, one) => all + one, 0));
-    const most = Math.max(...near);
+    const most = near.reduce((a, b) => Math.max(a, b), 0);
     if (most > 0) { return Math.min(of.length - 1, near.indexOf(most) + long / 2); }
     // As much comes of it, but not the same: a little after it begins to be otherwise.
     const first = of.findIndex((receipts, n) => JSON.stringify(receipts) !== JSON.stringify(without[n]));
