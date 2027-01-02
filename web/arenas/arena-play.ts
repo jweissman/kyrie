@@ -14,6 +14,7 @@ import { ArenaPerson } from './arena-person';
 import { ArenaPicked } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaStairs } from './arena-stairs';
+import { ArenaTreads } from './arena-treads';
 import { ArenaThings, type Thing } from './arena-things';
 import type { Arena, Flight, Standing, Way, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
@@ -28,6 +29,7 @@ export class ArenaPlay {
   readonly birds: ArenaBirds;
   readonly people: ArenaPeople;
   readonly stairs: ArenaStairs;
+  readonly treads: ArenaTreads;
   // Where they wake, once they have fallen and lain, if that is elsewhere.
   wakes?: WayTo;
   // A way that they have gone on to, and are not yet through.
@@ -53,7 +55,7 @@ export class ArenaPlay {
   constructor(readonly arena: Arena, readonly person = new ArenaPerson()) {
     const { rules: { rat } } = person;
     this.ground = new ArenaGround(arena);
-    this.stairs = new ArenaStairs(arena);
+    [this.stairs, this.treads] = [new ArenaStairs(arena), new ArenaTreads(arena)];
     this.ways = new ArenaLeads({ ...arena, spawns: arena.spawns?.filter(w => !this.stairs.leads(w.id)) ?? [] },
       person.had.bind(person));
     this.been = new ArenaBeen(arena, person.been(arena.kind));

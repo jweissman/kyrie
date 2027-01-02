@@ -10,7 +10,9 @@ export interface Spawn { id: string; at: Point; facing: Side; wide?: true; throu
   // What whoever goes by it carries: its gate is down to everybody else, and in its picture.
   key?: string;
   // It is a stair up.
-  up?: true }
+  up?: true;
+  // It is a stair in the floor itself: on which squares, and the side that it goes to.
+  steps?: { at: Box; side: Side } }
 // A stone set up in it that makes whoever touches it somebody (DR-691). name: as it is pointed at. of: the class it is
 // for, by its id. at: its middle; reach: how far its foot goes from that, which stops a step as a wall does. stand:
 // where whoever would touch it stands, and the side they face there, as near as one of four is.

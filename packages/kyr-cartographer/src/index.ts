@@ -40,6 +40,7 @@ export type { Brush, Colour } from './relief/brush';
 
 export { Reach } from './reach';
 export { Runs } from './runs';
+export { StairShape } from './stair-shape';
 export { StructurePlan, type StructureAsked } from './structure-plan';
 export { landscapes, type Landform, type WildPlant } from './landscapes';
 export { Sockets, type Socket } from './sockets';

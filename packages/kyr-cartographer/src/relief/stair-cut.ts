@@ -5,8 +5,9 @@ import { Dice } from './dice';
 import { Grain } from './grain';
 import { Surface } from './surface';
 
-// How a stair down is seen: lit, whether something burns at its foot.
-interface Look { floor: Colour; lit?: boolean | undefined }
+// How a stair down is seen: lit, whether something burns at its foot; walled, whether it goes down between walls that
+// stand already, and has no rim.
+interface Look { floor: Colour; lit?: boolean | undefined; walled?: boolean }
 
 // A stair that goes down through a floor, painted as the true hole that it is: each point of it is what the eye comes
 // to there, going down past the rim and to the north as it sees all things, and in a little toward the middle. So its
@@ -25,7 +26,10 @@ export class StairCut {
     this.tones = Array.from({ length: 97 }, () => dice.between(0.86, 1.12));
     this.open = shape.at;
   }
-  paint(): void { this.cut(); this.rim(); }
+  paint(): void {
+    this.cut();
+    if (!this.look.walled) { this.rim(); }
+  }
   private cut(): void {
     const { on, on: { from: { unit, left, top }, wide, tall }, open: [l, t, w, h] } = this;
     const [a, b, c, d] = [(l - left) * unit, (t - top) * unit, (l + w - left) * unit, (t + h - top) * unit]
