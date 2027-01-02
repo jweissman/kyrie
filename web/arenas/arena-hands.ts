@@ -8,6 +8,8 @@ interface Finger { at: Point; id: number }
 interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void;
   // Whether the place is of solids, which can be seen from within.
   solid(): boolean;
+  // Which way whoever is walked there faces.
+  faces(): number | undefined;
   strike(): void; use(): void; frames(): void; effects(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
@@ -167,7 +169,7 @@ export class ArenaHands {
   // Into their own eyes, where the mouse is lent to them, and out again (OwnEyes).
   private eyes(asked = !OwnEyes.asked): void {
     this.pushed = 0;
-    OwnEyes.ask(asked);
+    OwnEyes.ask(asked, this.told.faces());
     if (asked) { this.lends(); } else { document.exitPointerLock(); }
     this.headed();
     this.view.wake();
