@@ -41,11 +41,11 @@ export class HallBuilds {
   // And some that are no way of their own, to be tried: whoever has just begun, with what the signature is then; one
   // with a great sphere in its place (DR-773); and one with a rope (DR-759).
   private static readonly tried: Readonly<Record<string, Partial<Kept>>> = {
-    first: { level: 1, tick: 20 * HallClock.ticks, found: [], spells: [], charms: {}, things: [] },
+    first: { level: 1, tick: 20 * HallClock.ticks, found: [], spells: [], charms: {}, things: [], holds: true },
     sphere: { level: 8, tick: 120 * HallClock.ticks, found: [], spells: ['burning_hands', 'fireball'],
-      charms: { signs: 'fireball' } },
+      charms: { signs: 'fireball' }, holds: true },
     rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['burning_hands', 'fireball'],
-      places: { rope: 'primary', fireball: 'aura' }, charms: {} },
+      places: { rope: 'primary', fireball: 'aura' }, charms: {}, holds: true },
   };
   // The run that is kept, taken up by one of them.
   static of(name: string, kept: Kept): Kept {

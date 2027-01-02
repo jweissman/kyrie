@@ -13,7 +13,7 @@ import { HallJars } from './hall-jars';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallOffers } from './hall-offers';
-import type { HallPack } from './hall-pack';
+import { HallPack } from './hall-pack';
 import { HallRules } from './hall-rules';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
@@ -180,6 +180,8 @@ export class HallRun {
     for (const spell of spells) {
       this.self.learns(spell as SpellId | ArmId, spell === primary ? 'primary' : places[spell]);
     }
+    // Another in the missile's place that is not among their spells is nothing there.
+    if (primary && !spells.includes(primary)) { this.self.pack.leaves(HallPack.first); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
     for (const [of, slot] of Object.entries(places)) { if (found.includes(of)) { this.self.puts(of, slot); } }
     if (charms) { this.self.keeps(charms); }
@@ -195,6 +197,7 @@ export class HallRun {
     for (const place of gold) { this.sparks.lays(place); }
     for (const [of, x, y] of things) { this.things.lays([x, y], of); }
     this.whole = !!whole;
+    if (kept.holds) { this.signature.fills(Infinity, this.level); }
     return this.receipts;
   }
   private enters(foe: Body): void { this.fight.enters({ ...foe }); }
