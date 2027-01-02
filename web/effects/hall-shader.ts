@@ -178,11 +178,11 @@ void main() {
 
 // Somebody turned over in still water, from the line where they meet it: darker, and trembling more aside the further
 // from it. form: how much of the sheet a square is across; seconds. self: the box of their picture. stood: where it is
-// on the floor, and how far down from the line.
+// on the floor, and the row of that line.
 export const mirror = `${noise}
 uniform sampler2D shown;
 void main() {
-  float t = form.y, down = stood.z; vec2 p = at;
+  float t = form.y, down = stood.y - stood.z; vec2 p = at;
   p.x += form.x * (0.03 + 0.11 * down) * (noise(vec2(stood.x * 0.7 + t * 0.11, stood.y * 1.7 - t * 0.16))
     + 0.45 * noise(vec2(stood.x * 2.3 - t * 0.13, stood.y * 4.1 + t * 0.25)));
   vec2 in_ = step(self.xy, p) * step(p, self.zw); vec4 c = texture2D(shown, p) * in_.x * in_.y;

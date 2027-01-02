@@ -96,6 +96,38 @@ export class GlCard {
     this.gl.drawArrays(this.gl.TRIANGLES, 0, long);
     this.from(this.told);
   }
+  // So many boxes, each told once (Quads), in their order: their numbers and the card's own four corners. They are in
+  // rooms of their own, so that corners told one by one are as they were.
+  boxes(told: Float32Array): void {
+    const { gl } = this, { wide } = GlCard.box;
+    this.boxed ??= this.room();
+    gl.bindVertexArray(this.boxed.room);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.boxed.told);
+    gl.bufferData(gl.ARRAY_BUFFER, told, gl.STREAM_DRAW);
+    gl.drawArraysInstanced(gl.TRIANGLES, 0, 6, told.length / wide);
+    gl.bindVertexArray(null);
+    gl.bindBuffer(gl.ARRAY_BUFFER, this.told);
+  }
+  // What is told of a box after what is told of a corner: four numbers to each name but the last, which has two; and
+  // how many that is in all.
+  static readonly box = { names: ['across', 'down', 'more', 'bends'], corner: 'corner', wide: 34 } as const;
+  private boxed?: { room: WebGLVertexArrayObject; told: WebGLBuffer };
+  private room(): NonNullable<GlCard['boxed']> {
+    const { gl, each } = this, { box: { names, wide }, six } = GlCard, all = each.length + names.length;
+    const made = { room: gl.createVertexArray()!, told: gl.createBuffer()! };
+    gl.bindVertexArray(made.room);
+    gl.bindBuffer(gl.ARRAY_BUFFER, made.told);
+    for (let i = 0; i < all; i++) {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, i < all - 1 ? 4 : 2, gl.FLOAT, false, wide * 4, i * 16);
+      gl.vertexAttribDivisor(i, 1);
+    }
+    gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+    gl.bufferData(gl.ARRAY_BUFFER, Float32Array.from(six.flat()), gl.STATIC_DRAW);
+    gl.enableVertexAttribArray(all);
+    gl.vertexAttribPointer(all, 2, gl.FLOAT, false, 8, 0);
+    return made;
+  }
   draw(corners: readonly number[] | Float32Array): void {
     const { gl, each } = this;
     if (!corners.length) { return; }
@@ -223,7 +255,8 @@ export class GlCard {
       const shader = gl.createShader(kind)!;
       gl.shaderSource(shader, text); gl.compileShader(shader); gl.attachShader(made, shader);
     }
-    for (const [i, name] of each.entries()) { gl.bindAttribLocation(made, i, name); }
+    const names = [...each, ...GlCard.box.names, GlCard.box.corner];
+    for (const [i, name] of names.entries()) { gl.bindAttribLocation(made, i, name); }
     gl.linkProgram(made);
     return made;
   }

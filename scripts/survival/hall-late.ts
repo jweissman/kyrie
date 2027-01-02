@@ -14,18 +14,21 @@ import { HallRoom } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
 import { ArmsHand } from './arms-hand';
 import { HallBuilds } from './hall-builds';
+import { HallBudget, type Spread } from './hall-budget';
 import { HallHand } from './hall-hand';
 import { HallLateNames } from './hall-late-names';
-import type { Late, Seen, Took } from './hall-late-page';
+import type { Late, Says, Seen, Took } from './hall-late-page';
 
-// The hall at the sixteenth level, with the crowd, the gold and the spells of that time, from a real run (OR-14344):
-// for whoever judges what is seen or felt there, and for the measure of it. It is built anew from this tree each time,
-// so that it shows what the tree has.
+// The hall at the sixteenth level, or at the last, with the crowd, the gold and the spells of that time, from a real
+// run (OR-14344): for whoever judges what is seen or felt there, and for the measure of it. It is built anew from this
+// tree each time, so that it shows what the tree has.
 //   bun scripts/survival/hall-late.ts plays              an address to play it at
 //   bun scripts/survival/hall-late.ts shows <folder>     a hand plays it: a picture each half second, twelve of them
 //   bun scripts/survival/hall-late.ts measures           a hand plays it: how long its frames take, in under a minute
 //   bun scripts/survival/hall-late.ts seen               a hand plays it: whether whoever plays is seen in every frame
+//   bun scripts/survival/hall-late.ts holds              the same at both levels, and which part is over its budget
 //   bun scripts/survival/hall-late.ts keeps              the run written again (hall-late.json), once the rules change
+// --level=<16|30>; --update with holds: what it takes less of than it did is held to that from now on (HallBudget).
 //   --names   and which of the page's functions take the most of it
 // --pictures=<a built site that has the arenas drawn>, out/site if none is told; --spells=<by their ids, with commas>;
 // --build=<fire|shield|many>, a mage of the fifteenth level who went that one way (HallBuilds); --as=warrior, for one
@@ -34,8 +37,12 @@ import type { Late, Seen, Took } from './hall-late-page';
 // seen least>.
 class HallLate {
   private static readonly as = process.argv.includes('--as=warrior') ? 'warrior' : 'mage';
-  private static readonly kept = join(import.meta.dir, `hall-late${this.as === 'mage' ? '' : `-${this.as}`}.json`);
-  private static readonly level = 16;
+  private static readonly levels = [16, 30];
+  private static level = Number(this.told('level') ?? 16);
+  private static get kept(): string {
+    return join(import.meta.dir, `hall-late${this.as === 'mage' ? '' : `-${this.as}`}${
+      this.level === 16 ? '' : `-${this.level}`}.json`);
+  }
   // Whether the dearest of its functions are told by name too, in which it is slower.
   private static readonly names = process.argv.includes('--names');
   private static told(name: string): string | undefined {
@@ -44,19 +51,30 @@ class HallLate {
   static async start(): Promise<void> {
     const what = process.argv[2];
     if (what === 'keeps') { await this.keeps(); return; }
-    if (what !== 'plays' && what !== 'shows' && what !== 'measures' && what !== 'seen') {
-      throw new Error('plays, shows, seen, measures or keeps');
-    }
+    if (!['plays', 'shows', 'seen', 'measures', 'holds'].includes(what!)) { throw new Error('plays, shows, seen, measures, holds or keeps'); }
     const site = await mkdtemp(join(tmpdir(), 'kyrie-late-'));
     try {
       await SiteBuild.hall(site, !this.names);
-      const serve = await this.serves(site, what !== 'plays');
-      const at = `http://localhost:${serve.port}/arenas/hall/index.html?key=late&as=${this.as}`;
-      if (what === 'plays') { console.log(at); await new Promise(done => { process.once('SIGINT', done); }); }
-      else { await this.browses(at, { shows: this.shows, seen: this.sees, measures: this.measures }[what].bind(this)); }
-      await serve.stop(true);
+      if (what === 'holds') { await this.holds(site); } else { await this.does(site, what!); }
     } finally { await rm(site, { recursive: true, force: true }); }
   }
+  private static async does(site: string, what: string): Promise<void> {
+    const serve = await this.serves(site, what !== 'plays');
+    const at = `http://localhost:${serve.port}/arenas/hall/index.html?key=late&as=${this.as}`;
+    if (what === 'plays') { console.log(at); await new Promise(done => { process.once('SIGINT', done); }); }
+    else {
+      const does = { shows: this.shows, seen: this.sees }[what] ?? this.measures;
+      await this.browses(at, does.bind(this));
+    }
+    await serve.stop(true);
+  }
+  // Both levels, one after the other, and whether each part is within its budget (DR-744).
+  private static async holds(site: string): Promise<void> {
+    for (const level of this.levels) { this.level = level; await this.does(site, 'holds'); }
+    const over = await this.budget.told(process.argv.includes('--update'));
+    if (over) { throw new Error(over); }
+  }
+  private static readonly budget = new HallBudget();
   // A run by a simple hand to the level, and half a minute on. It is not hurt, or it would hardly come so far.
   private static async keeps(): Promise<void> {
     const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));
@@ -88,7 +106,8 @@ class HallLate {
       throw new Error(`No arena is drawn in ${pictures}: name a built site by --pictures`);
     }
     const build = this.told('build'), from = build ? HallBuilds.of(build, kept) : kept;
-    const spells = this.told('spells')?.split(','), whole = process.argv.includes('--whole');
+    const holds = process.argv[2] === 'holds', whole = holds || process.argv.includes('--whole');
+    const spells = this.told('spells')?.split(',') ?? (holds ? HallBudget.spells : undefined);
     const late: Late = { kept: { ...from, ...spells && { spells }, ...whole && { whole } }, hand };
     const page = await Bun.build({ entrypoints: [join(import.meta.dir, 'hall-late-page.ts')], target: 'browser',
       format: 'iife' });
@@ -106,10 +125,16 @@ class HallLate {
       return new Response(Bun.file(join(SiteBuild.root, 'web/reader/foundations.css')));
     }
     const own = await SiteBuild.serve(site, request);
+    if (pathname === '/arenas/hall/hall-rules.js') { return new Response(`${await own.text()};${this.watched}`, own); }
     if (pathname !== '/arenas/hall/index.html') { return own.ok ? own : SiteBuild.serve(pictures, request); }
     return new Response((await own.text()).replace('</body>', '<script src="../late.js"></script></body>'),
       { headers: { 'content-type': 'text/html' } });
   }
+  // What is put after the worker's own script: once it is told that it is watched, it tells how long each tick took it.
+  private static readonly watched = `(() => { const hears = self.onmessage; let on = false; self.onmessage = e => {
+    if (e.data.watched) { on = true; return; }
+    const began = performance.now(); hears(e);
+    if (on && e.data.trod) { self.postMessage({ tookEach: (performance.now() - began) / e.data.trod.length }); } }; })();`;
   private static async browses(at: string, does: (page: Page) => Promise<void>): Promise<void> {
     const path = process.env.KYRIE_CHROMIUM, [width,
       height] = (this.told('size') ?? '1622x1138').split('x').map(Number);
@@ -167,21 +192,22 @@ class HallLate {
   private static async measures(page: Page): Promise<void> {
     await this.says(page);
     await (this.names ? HallLateNames.told(page, this.long) : page.waitForTimeout(this.long));
-    const { took, answers, lives, lit } = await this.says(page);
+    const { took, answers, ticks, lives, lit } = await this.says(page);
     await page.evaluate(() => { (window as unknown as LateWindow).kyrieLatePage.costs(true); });
     await page.waitForTimeout(5000);
     const costs = await page.evaluate(() => (window as unknown as LateWindow).kyrieLatePage.costs());
     const [load] = (await Bun.file('/proc/loadavg').text()).split(' ');
-    console.log(`lights ${lit ? 'on' : 'off'}, ${took.length} frames, ${lives} lives, load ${load}`);
+    console.log(`level ${this.level}, lights ${lit ? 'on' : 'off'}, ${took.length} frames, ${lives} lives, load ${load}`);
     const rows = Object.fromEntries((['gap', 'script', 'play', 'scene', 'paint'] as const)
       .map(name => [name, this.spread(took.map(t => t[name]))]));
-    console.table({ ...rows, rules: this.spread(answers) });
+    console.table({ ...rows, answers: this.spread(answers), rules: this.spread(ticks) });
     this.grows(took);
     this.longest(took);
     console.table(costs.filter(c => (c.thread ?? 0) + (c.card ?? 0) > 0.05)
       .map(c => ({ part: c.is, thread: c.thread?.toFixed(2), card: c.card?.toFixed(2) })));
     const thread = costs.reduce((n, c) => n + (c.thread ?? 0), 0), card = costs.reduce((n, c) => n + (c.card ?? 0), 0);
     console.log(`painter: thread ${thread.toFixed(1)} ms, card ${card.toFixed(1)} ms`);
+    this.budget.takes(this.level, { script: rows.script!, card, rules: this.spread(ticks) });
   }
   // When the longest waits came, and how long the script of the frame before each took: a wait that no script explains
   // is the browser's, the card's or the machine's.
@@ -192,11 +218,11 @@ class HallLate {
     console.table(all.sort((a, b) => Number(b.gap) - Number(a.gap)).slice(0, 5));
   }
   private static get long(): number { return Number(this.told('seconds') ?? 30) * 1000; }
-  private static spread(all: readonly number[]): Record<string, number> {
+  private static spread(all: readonly number[]): Spread {
     const sorted = [...all].sort((a, b) => a - b);
     return Object.fromEntries(([['middle', 0.5], ['9 in 10', 0.9], ['99 in 100', 0.99], ['worst', 1]] as const)
       .map(([name, part]) => [name, Number((sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * part))] ?? 0)
-        .toFixed(1))]));
+        .toFixed(1))])) as unknown as Spread;
   }
   // What a frame's script takes with the fewest and with the most of each thing there, a quarter of the frames each.
   private static grows(took: readonly Took[]): void {
@@ -212,7 +238,6 @@ class HallLate {
     return Number((of.reduce((a, b) => a + b, 0) / (of.length || 1)).toFixed(1));
   }
 }
-interface Says { took: Took[]; answers: number[]; lives: number; tick: number; lit: boolean }
 interface LateWindow { kyrieHall: { lens: { scale: number } }; kyrieLatePage: { says(): Says; seen(): Seen;
   costs(on?: boolean): { is: string; thread?: number; card?: number }[] } }
 if (import.meta.main) { await HallLate.start(); }

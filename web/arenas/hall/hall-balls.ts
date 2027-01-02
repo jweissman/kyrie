@@ -60,15 +60,15 @@ export class HallBalls {
   }
   // All that is seen of them, by where whoever plays is, and faces.
   shown(at: Point, facing: number, still: boolean): Shown {
-    let out = FireParts.nothing;
+    const out: Shown[] = [];
     for (const { id, since, thrown } of this.all) {
       const t = since / 1000, { gathers } = HallBalls;
       const one: Thrown = thrown ? { key: `ball/${id}`, ...thrown }
         : { key: `ball/${id}`, from: at, up: 1, to: at, far: 1, held: HallBalls.drawing.bind(HallBalls, at, facing) };
       const now = thrown ? t : Math.min(t, gathers * 0.999);
-      out = FireParts.both(out, still ? Fireball.still(one, now) : Fireball.at(one, now));
+      out.push(still ? Fireball.still(one, now) : Fireball.at(one, now));
     }
-    return out;
+    return FireParts.all(out);
   }
   // For a painter without effects: a ring on the floor where one shall burst, and as it does.
   rings(): Ring[] {

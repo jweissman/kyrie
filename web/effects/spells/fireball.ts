@@ -31,12 +31,12 @@ export class Fireball {
     if (t < 0) { return F.nothing; }
     const coal = Fireball.gathered(one, 0.99), comes = F.soft(since / 0.25);
     if (since < 0) { return coal; }
-    if (comes < 1) { return F.both(F.faint(coal, 1 - comes), F.faint(FireBurst.at(one, fire), comes)); }
+    if (comes < 1) { return F.all([F.faint(coal, 1 - comes), F.faint(FireBurst.at(one, fire), comes)]); }
     const gone = F.soft((since - from) / (to - from)), rests = F.soft((since - 5) / 2);
     const here = F.faint(FireBurst.at(one, fire), 1 - gone);
     if (!gone) { return here; }
     const after = rests < 1 ? F.faint(FireBurst.at(one, left), gone * (1 - rests)) : F.nothing;
-    return gone === 1 ? after : F.both(after, here);
+    return gone === 1 ? after : F.all([after, here]);
   }
   // Sparks are drawn in to the hand, each on a turn of its own, and a coal is kindled there.
   private static gathered({ key, held, from, up }: Thrown, u: number): Shown {

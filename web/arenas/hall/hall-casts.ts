@@ -68,7 +68,7 @@ export class HallCasts {
     return [a![0] + (now[0] - a![0]) / off * far, a![1] + (now[1] - a![1]) / off * far];
   }
   shown(rats: HallRats, still: boolean): Shown {
-    let out = FireParts.nothing;
+    const out: Shown[] = [];
     for (const one of this.all) {
       const { ability, id, at, far, lasts, since, way, line, gone, burnt } = one,
         { draws, rests, after } = HallCasts.ways[ability]!;
@@ -77,9 +77,9 @@ export class HallCasts {
         ...gone !== undefined && !still && { gone }, ...burnt && { burnt } };
       const { soft } = FireParts,
         left = gone === undefined ? 1 - soft((since - lasts - after * 0.3) / (after * 0.6)) : 1 - soft(gone / 0.8);
-      out = FireParts.both(out, still ? FireParts.faint(draws(went), soft(since / 0.15) * left) : draws(went));
+      out.push(still ? FireParts.faint(draws(went), soft(since / 0.15) * left) : draws(went));
     }
-    return out;
+    return FireParts.all(out);
   }
   // For a painter without a card: a ring where each comes upon a place, and along the way of each that goes straight.
   rings(): Ring[] { return this.all.flatMap(HallCasts.marks); }

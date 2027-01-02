@@ -27,9 +27,12 @@ export class LitFigure {
     const known = this.shades.get(at);
     if (known !== undefined) { return known; }
     const { sun: [sx, sy], spots } = LitFigure, [x, y] = at;
-    const dark = spots.filter(([a, b]) => !this.blocks.clear([x + a, y + b], [x + a - sx * 1.6, y + b - sy * 1.6]));
-    this.shades.set(at, dark.length / spots.length);
-    return dark.length / spots.length;
+    let dark = 0;
+    for (const [a, b] of spots) {
+      if (!this.blocks.clear([x + a, y + b], [x + a - sx * 1.6, y + b - sy * 1.6])) { dark++; }
+    }
+    this.shades.set(at, dark / spots.length);
+    return dark / spots.length;
   }
   private readonly shades = new WeakMap<Point, number>();
   private static readonly spots: readonly Point[] = [[0, 0], [0.25, 0], [-0.25, 0], [0, 0.18], [0, -0.18]];
@@ -38,11 +41,22 @@ export class LitFigure {
     return LitFigure.shadows(there, this.shaded(there.at), this.near(there, fires));
   }
   static shadows(there: There, shaded: number, near: readonly Lit[]): Shadow[] {
-    const { sun: [sx, sy], dark, fall } = LitFigure, long = Math.hypot(sx, sy), light = 1 - shaded;
-    const by = there.tall / fall.tall;
-    return [{ way: [sx / long, sy / long], long: there.tall * long, dark: dark * (0.15 + 0.85 * light) },
-      ...near.slice(0, 3).map(({ from: [x, y], far, strong }): Shadow => ({ way: [-x, -y],
-        long: Math.min(fall.most, fall.least + fall.each * far) * by, dark: 0.55 * Math.min(1, 1.4 * strong) }))];
+    const { dark, fall, way, long } = LitFigure, light = 1 - shaded, by = there.tall / fall.tall;
+    const out: Shadow[] = [{ way, long: there.tall * long, dark: dark * (0.15 + 0.85 * light) }];
+    for (let i = 0; i < 3 && i < near.length; i++) {
+      const { from, far, strong } = near[i]!;
+      out.push({ way: [-from[0], -from[1]], long: Math.min(fall.most, fall.least + fall.each * far) * by,
+        dark: 0.55 * Math.min(1, 1.4 * strong) });
+    }
+    return out;
+  }
+  // How long the sun's are for each square that a thing is high, and which way they go, in a length of one.
+  private static readonly long = Math.hypot(...LitFigure.sun);
+  private static readonly way: Point = [LitFigure.sun[0] / LitFigure.long, LitFigure.sun[1] / LitFigure.long];
+  // How far from somebody the longest of theirs goes, in squares.
+  static reaches(tall: number): number {
+    const { long, fall } = LitFigure;
+    return tall * Math.max(long, fall.most / fall.tall);
   }
   // How much darker they are than they are drawn, and the two fires that light them most.
   lit(there: There, fires: readonly Effect[]): { dim: number; warm: readonly Warm[] } {

@@ -135,7 +135,7 @@ export class HallWields {
       since: what.since - lands, blade: HallWields.blade.bind(undefined, { ...one, what, lands }, at, facing) }));
     const met = this.clashes.map(one => Steel.clash({ key: `clash/${one.id}`, at: one.at, up: 0.85, way: one.way,
       since: one.since }));
-    return [...cuts, ...met].reduce(FireParts.both, FireParts.nothing);
+    return FireParts.all([...cuts, ...met]);
   }
   // Dust that goes out along the floor from where they came down, and that their heels have left.
   marks(still: boolean): Effect[] {

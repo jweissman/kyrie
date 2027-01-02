@@ -45,11 +45,12 @@ export class Bones {
   static of(pose: Pose, late: readonly [Pose, Pose] = [pose, pose]): Float32Array {
     const out = new Float32Array(this.wide), own = new Joints(0, pose);
     for (const [n, now] of this.frames(own).entries()) {
-      const was = this.first[n]!;
+      const { r, f, u, o: [x, y, z] } = this.first[n]!;
       for (let i = 0; i < 3; i++) {
-        const row = [0, 1, 2].map(k => now.r[i]! * was.r[k]! + now.f[i]! * was.f[k]! + now.u[i]!
-          * was.u[k]!) as unknown as V;
-        out.set([...row, now.o[i]! - Space.dot(row, was.o)], n * 12 + i * 4);
+        const at = n * 12 + i * 4, a = now.r[i]!, b = now.f[i]!, c = now.u[i]!;
+        const p = a * r[0] + b * f[0] + c * u[0], q = a * r[1] + b * f[1] + c * u[1],
+          s = a * r[2] + b * f[2] + c * u[2];
+        out[at] = p; out[at + 1] = q; out[at + 2] = s; out[at + 3] = now.o[i]! - p * x - q * y - s * z;
       }
     }
     const [one, two] = late.map(p => p === pose ? own : new Joints(0, p)) as [Joints, Joints];

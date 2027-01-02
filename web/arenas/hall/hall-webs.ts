@@ -55,13 +55,13 @@ export class HallWebs {
   // Those that are in sight.
   shown(rats: ReadonlyMap<number, Rat>, still: boolean,
     [l, t, r, b]: readonly [number, number, number, number]): Shown {
-    let out = FireParts.nothing;
+    const out: Shown[] = [];
     for (const one of this.all.values()) {
       const { hung, since, gone, fire, hung: { at: [x, y], far } } = one, most = far * 1.4;
       if (x + most < l || x - most > r || y + most < t || y - most - 2 > b) { continue; }
       const web = { ...hung, caught: this.caught(one, rats, still), ...gone !== undefined && { gone }, fire };
-      out = FireParts.both(out, still ? WebSpell.still(web, since) : WebSpell.at(web, since));
+      out.push(still ? WebSpell.still(web, since) : WebSpell.at(web, since));
     }
-    return out;
+    return FireParts.all(out);
   }
 }
