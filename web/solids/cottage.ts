@@ -130,7 +130,7 @@ export class Cottage {
   }
   private floors(): void {
     const { of, of: { chance: r }, house: { at: [l, t, w, h], floors, stair }, build: { walls } } = this, stone = walls === 'wall';
-    for (let x = l + 0.75; x < l + w - 0.7; x += 0.75) {
+    for (let x = l + 0.75; x < l + w - 0.76; x += 0.75) {
       const wide = Math.min(0.37, (l + w - 0.75 - x) / 2);
       for (let y = t + 0.75; y < t + h - 0.8; y += 2.5) {
         const long = Math.min(2.5, t + h - 0.75 - y) / 2;

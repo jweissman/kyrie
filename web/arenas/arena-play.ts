@@ -11,7 +11,7 @@ import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
 import { ArenaPeople } from './arena-people';
 import { ArenaPerson } from './arena-person';
-import { ArenaPicked } from './arena-picked';
+import { ArenaPicked, type Looking } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaStairs } from './arena-stairs';
 import { ArenaTreads } from './arena-treads';
@@ -218,6 +218,10 @@ export class ArenaPlay {
   get faced(): Standing | undefined {
     const { people, pointed, walk: { at, facing } } = this;
     return people.by(at) ?? ArenaPicked.by(pointed, at, facing);
+  }
+  // What is at the end of a look out of somebody's own eyes, from 0 over the floor they are on (ArenaPicked.before).
+  before(from: Looking['from'], way: Looking['way'], far = 12): Standing | undefined {
+    return ArenaPicked.before(this.pointed, at => this.ground.stopped(at), { from, way, far });
   }
   // Whether they stand by a thing, whichever way they face.
   beside(name: string): boolean {

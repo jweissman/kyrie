@@ -147,7 +147,7 @@ export type StructureThing = FixtureKind | RegionalPiece | StreetPiece | TownPie
   | 'tree' | 'cypress' | 'plant' | 'fir' | 'palm' | 'blossom' | 'willow' | 'oldtree'
   | 'handrail' | 'hedge' | 'flowers' | 'lily' | 'koi' | 'rock' | 'fountain'
   | 'piano' | 'billiard' | 'sofa' | 'greatbed' | 'books' | 'candles' | 'lantern' | 'panel' | 'console' | 'tank'
-  | 'millstone' | 'sacks' | 'hay' | 'manger' | 'trough' | 'nestboxes' | 'handcart' | 'logs' | 'sawbench'
+  | 'millstone' | 'sacks' | 'hay' | 'manger' | 'trough' | 'nestboxes' | 'handcart' | 'waterwheel' | 'logs' | 'sawbench'
   | 'bellows' | 'grindstone' | 'quintain' | 'shields' | 'well' | 'breadoven' | 'kneadingboard' | 'washstand'
   | 'skep' | 'herbbed' | 'dryingrack' | 'alembic' | 'phials' | 'lectern' | 'writingdesk' | 'scrollrack'
   | 'printingpress' | 'telescope' | 'sundial' | 'font' | 'vestments'

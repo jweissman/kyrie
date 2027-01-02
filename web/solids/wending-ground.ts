@@ -118,8 +118,8 @@ export class WendingGround {
       of.piece({ at: [x, t + h / 2, -0.05], half: [0.165, h / 2 + 0.1, 0.05], stuff: 'wood', shade: r.of(0.8, 1.1), round: 0.02 });
     }
     for (const y of [t + 0.2, t + h - 0.2]) { of.beam([l, y, -0.2], [l + w - 1, y, -0.2], [0.22, 0.2], { stuff: 'wood' }); }
-    of.beam([l + 0.3, t, 1], [l + w - 1.4, t, 1], [0.1, 0.12], { stuff: 'wood' });
-    for (let x = l + 0.4; x < l + w - 1; x += 2) { of.beam([x, t, -1.6], [x, t, 1.05], [0.16, 0.16], { stuff: 'wood' }); }
+    of.beam([l + 3.9, t, 1], [l + w - 1.4, t, 1], [0.1, 0.12], { stuff: 'wood' });
+    for (let x = l + 4; x < l + w - 1; x += 1.7) { of.beam([x, t, -1.6], [x, t, 1.05], [0.16, 0.16], { stuff: 'wood' }); }
     of.piece({ at: [l + 4.2, t - 0.3, -0.85], half: [1.6, 0.06, 0.7], stuff: 'wood', shade: 0.7 });
   }
   // Great flat stones at the ford, each on two others: whoever walks goes dry, and carts go through beside them.

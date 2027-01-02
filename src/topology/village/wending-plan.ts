@@ -57,11 +57,11 @@ export class WendingPlan {
     cottage_5: { at: [12, 70, 7, 6], ridge: 'south', floors: 1, shut: true },
   } as const satisfies Readonly<Record<string, House>>;
   // Low walls, and hedges, which nobody goes through: each by its two ends.
-  static readonly walls: readonly (readonly [number, number, number, number])[] = [[50, 9, 72, 9], [50, 9, 50, 14],
-    [50, 16, 50, 29], [50, 29, 60, 29], [62, 29, 71, 29], [71, 9, 71, 17], [71, 20, 71, 29],
+  static readonly walls: readonly (readonly [number, number, number, number])[] = [[52, 9, 72, 9],
+    [50, 20, 50, 29], [50, 29, 60, 29], [62, 29, 71, 29], [71, 9, 71, 17], [71, 20, 71, 29],
     [90, 32, 98, 32], [98, 32, 98, 57], [88, 57, 92, 57], [94, 57, 98, 57], [88, 47, 88, 57]];
   static readonly hedges: readonly (readonly Point[])[] = [[[1, 43], [14, 41.3], [26.5, 39.6]], [[1, 49.2], [6, 48.6]],
-    [[11, 48.2], [27, 45.7]], [[27, 18], [27, 36.5]], [[2, 18], [27, 18]], [[69.5, 64], [85, 64.6], [98, 65.6]],
+    [[11, 48.2], [27, 45.7]], [[27, 18], [27, 36.5]], [[2, 18], [27, 18]], [[0, 9.5], [24, 4]], [[69.5, 64], [85, 64.6], [98, 65.6]],
     [[69.5, 64], [69.5, 78]]];
   static readonly trees: readonly (readonly [x: number, y: number, size: number])[] = [[33.4, 20, 1.3], [33.4, 29, 1.2],
     [33, 35.5, 1.1], [41, 26.6, 1.1], [41, 34.6, 1.2], [27.5, 51.5, 1.2], [26, 57.5, 1.1], [34, 78, 1], [23.5, 76, 1.1],
@@ -84,7 +84,7 @@ export class WendingPlan {
     the_cross: [51.5, 41.4, 0], at_the_bar: [80.7, 36.5, 2], by_the_chapel_door: [63.4, 23.3, 2], behind_the_counter: [41.5, 51.9, 1],
     on_the_tailboard: [63.4, 45, 1], mending_the_cloak: [61, 42.4, 2], by_the_bear: [58.2, 47.4, 0], the_bears_ring: [60.2, 47.2, 2],
     at_the_trough: [54.5, 46, 3], in_the_mill: [49.5, 14, 2], in_the_stable: [93.5, 49.4, 1], by_the_thorn: [85, 21.8, 1, 1],
-    before_cottage_1: [62, 61.2, 3], before_cottage_2: [61, 70.2, 3], before_cottage_3: [48, 71.2, 3],
+    before_cottage_1: [62, 61.2, 1], before_cottage_2: [61, 70.2, 1], before_cottage_3: [48, 71.2, 3],
     before_cottage_4: [36.5, 72.2, 3], before_cottage_5: [15.5, 69.2, 3] };
   // The places of the life that are parts of it, by their names there; whoever is in none of them is on the green.
   static readonly parts: readonly { id: string; at: Rect }[] = [{ id: 'sheaf_taproom', at: [74, 34, 13, 12] },

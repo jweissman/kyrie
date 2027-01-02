@@ -62,7 +62,10 @@ void main() {
   float high = p.z * size.y + place.z, deep;
   // From somebody's own eyes, as the solids about them are seen (OwnEyes).
   if (looks_.w > .5) {
-    vec3 d = vec3(place.xy + p.xy * (own.x > .5 ? 1. : size.x), high) - eyes.xyz;
+    // Eyes are at one and a half squares, and a door is two and a quarter: whoever stands there is as tall as that asks.
+    const float whole_ = 1.3;
+    vec3 d = vec3(place.xy + p.xy * whole_ * (own.x > .5 ? 1. : size.x), place.z + p.z * size.y * whole_) - eyes.xyz;
+    colour *= leans.z;
     vec2 c = cos(looks_.xy), s = sin(looks_.xy);
     float z = dot(d, vec3(c.x * c.y, s.x * c.y, s.y)), aside = dot(d.xy, vec2(-s.x, c.x));
     float over = dot(d, vec3(-c.x * s.y, -s.x * s.y, c.y));
@@ -93,12 +96,18 @@ export const lit = `#version 300 es
 precision mediump float;
 in vec3 colour, turned;
 uniform vec4 shade;
+uniform highp vec4 looks_;
 out vec4 shown;
 void main() {
   if (shade.a > 0.) { shown = vec4(shade.rgb * shade.a, shade.a); return; }
   vec3 n = normalize(turned);
   // What is seen is turned to the eye, whatever its corners are; and from within, the other way.
   if (!gl_FrontFacing) { n = -n; }
+  // From somebody's own eyes all sides are seen, and the sky and the sun are on each as it is turned.
+  if (looks_.w > .5) {
+    shown = vec4(colour * (.58 + .2 * n.z + .5 * max(0., dot(n, vec3(-.63, .5, .6)))) * (gl_FrontFacing ? 1. : .62), 1);
+    return;
+  }
   const vec3 eye = vec3(0, .7546, .6562);
   float toward = dot(n, eye);
   if (toward < 0.) { n = normalize(n - eye * toward); }

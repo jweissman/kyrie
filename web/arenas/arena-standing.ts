@@ -8,6 +8,7 @@ import type { ArenaPlay } from './arena-play';
 import { ArenaRatFigure } from './arena-rat-figure';
 import { ArenaStrips } from './arena-strips';
 import { ArenaThings } from './arena-things';
+import { OwnEyes } from './own-eyes';
 
 type Both = readonly [number, number];
 
@@ -19,8 +20,14 @@ export class ArenaStanding {
     this.strips = new ArenaStrips(play, painter, wake);
   }
   drop(): void { this.strips.drop(); }
+  // How far off anything is drawn for the eyes of whoever is played, in squares, whichever way they look.
+  private static readonly far = 40;
   // Whether a place is in view, with so many squares over.
   private sees(at: Point, [wide, tall]: Both, more = 2): boolean {
+    if (OwnEyes.on) {
+      const { bearing: { at: [a, b] } } = this.play;
+      return Math.hypot(at[0] - a, at[1] - b) < ArenaStanding.far;
+    }
     const [x, y] = this.lens.view(at), by = more * this.lens.scale;
     return x > -by && y > -by && x < wide + by && y < tall + by;
   }
@@ -49,7 +56,7 @@ export class ArenaStanding {
         wide: ArenaRatFigure.wide, draw: ArenaRatFigure.as.bind(ArenaRatFigure, how),
         body: { of: 'rat', facing: r.facing, gone, pace: r.pace > 0 ? 1 : 0, lies: how.dead ? 1 : 0 } });
     }
-    return [...out, ...play.people.stood(at => this.put(at, points), unit)];
+    return [...out, ...play.people.stood(at => this.put(at, points), unit).filter(p => this.sees(p.at, size))];
   }
   // What is loose and in view.
   loose(size: Both): Thing[] {
