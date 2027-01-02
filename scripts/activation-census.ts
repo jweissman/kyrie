@@ -31,6 +31,7 @@ import sources from '../data/paintings/sources.json';
 import library from '../data/scenarios/library.json';
 import standing from '../data/scenarios/standing.json';
 import arts from '../data/generation/history/arts.json';
+import places from '../data/generation/tables/places.json';
 
 type Ledger = Record<string, Record<string, string>>;
 interface World {
@@ -167,17 +168,25 @@ export class ActivationCensus {
     const { stranded } = this.stages(await BestiaryReport.sample(seeds));
     const works = this.list('data/generation/works').filter(f => f.endsWith('.kyrt')).map(f => f.replace(/\.kyrt$/, ''));
     const registered = this.registered();
-    return { creatures: stranded, works: works.filter(f => !registered.has(f) && f !== 'riddle-door'),
+    return { creatures: stranded, works: works.filter(f => !registered.has(f)),
       scenarios: this.unlisted(), adventures: this.homeless(), abilities: this.unnamedAbilities() };
   }
+  // Every plan the world's writers read, whichever of them it is (RegionWorks, and RegionRenewal, RegionRiddles and
+  // RegionHomecoming, whose templates are theirs alone).
   private static registered(): Set<string> {
-    return new Set([...this.read('src/world/region-works.ts').matchAll(/works\/([\w_-]+)\.kyrt/g)].map(m => m[1]!));
+    return new Set(this.files('src/world').filter(f => f.endsWith('.ts')).flatMap(f =>
+      [...this.read(f).matchAll(/^import .*works\/([\w-]+)\.kyrt'/gm)].map(m => m[1]!)));
+  }
+  // The buildings a country has by the land it is (RegionStructures): a scenario listed there stands in a world.
+  private static ofLands(): Set<string> {
+    return new Set(Object.values(places.landStructure.groups).flat().map(id => `${id}.scenario.json`));
   }
   static unlisted(): string[] {
     const files = this.list('data/scenarios').filter(f => f.endsWith('.scenario.json'));
     const heralds = (countries.countries as Country[]).flatMap(c => c.herald ? [c.herald.scenario] : []);
     const cities = this.read('data/scenarios/cities.json'), listed = new Set([...library.scenarios, ...standing.scenarios]);
-    return files.filter(f => !listed.has(f) && !heralds.includes(f) && !cities.includes(f) && !this.owned().has(f))
+    const placed = new Set([...this.owned(), ...this.ofLands()]);
+    return files.filter(f => !listed.has(f) && !heralds.includes(f) && !cities.includes(f) && !placed.has(f))
       .map(f => f.replace(/\.scenario\.json$/, ''));
   }
   // What a country of the atlas or a city of the canon holds of its own, in every world it is drawn in.
@@ -217,15 +226,14 @@ export class ActivationCensus {
     const plans = new Set(worlds.flatMap(w => Object.keys(w.plans)));
     const rows = files.map(f => {
       const held = worlds.filter(w => w.plans[f]).length;
-      const state = imported.has(f) ? 'registered' : f === 'riddle-door' ? 'section library (RegionRiddles)'
-        : '**not registered**';
+      const state = imported.has(f) ? 'registered' : '**not registered**';
       return `| ${f} | ${state} | ${held} of ${worlds.length} |`;
     });
     const named = [...Object.values(arts.arts).flatMap(a => a.plans), ...arts.successors.kinds.flatMap(k => k.plans),
       ...arts.imperial.plans];
     const unnamed = files.filter(f => !named.includes(f) && f !== 'riddle-door' && !f.startsWith('great_'));
     return ['## Works (makers’ and successors’ places, `data/generation/works`)', '',
-      'Measured: file → registered in `region-works.ts` → named by an art, a successor kind or `imperial` in `arts.json` '
+      'Measured: file → read by a writer of `src/world` → named by an art, a successor kind or `imperial` in `arts.json` '
       + '→ present in sampled worlds (a work plan id seen on a site).', '',
       '| Plan file | Registered | Worlds holding one |', '|---|---|---:|', ...rows, '',
       unnamed.length ? `Registered but named by no art, successor kind or imperial list: ${unnamed.join(', ')}.` : '',
