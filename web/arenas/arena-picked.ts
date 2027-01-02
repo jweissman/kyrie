@@ -1,5 +1,8 @@
 import { Pointing, type Point, type Pointed } from 'kyr-cartographer';
 
+type Three = readonly [number, number, number];
+export interface Looking { from: Three; way: Three; far: number }
+
 // Which of the things on a drawn floor answers. From far off a room does; a thing does once it is drawn large enough to
 // be pointed at, so that what is pointed at follows the zoom and a small thing never takes the answer from under a hand
 // that could not have meant it.
@@ -36,6 +39,31 @@ export class ArenaPicked {
     const [l, t, r, b] = this.within(outline);
     return Math.max(r - l, b - t);
   }
+  // What one sees first who looks out from a place, by how each thing stands and not by its line on the page: the one
+  // thing that answers from one's own eyes. Where a wall comes first, nothing does. from: in squares, and over the
+  // floor; way: any length; stopped: whether what is at a place of the floor stops a body.
+  private static readonly step = 0.08;
+  // What is flat on the floor, and how much higher a thing is on the page than it stands.
+  private static readonly flat = 0.15;
+  private static readonly rise = 1.15;
+  // Somebody is drawn so many times as tall for one's own eyes (CrowdWords).
+  private static readonly grown = 1.3;
+  private static up({ kind, high = 0 }: Pointed): number {
+    return Math.max(this.flat, high / this.rise * (kind === 'somebody' ? this.grown : 1));
+  }
+  static before<T extends Pointed>(all: readonly T[], stopped: (at: Point) => boolean,
+    { from: [x, y, up], way: [dx, dy, rises], far }: Looking): T | undefined {
+    const long = Math.hypot(dx, dy, rises), by = this.step / long, things = all.filter(p => p.what !== 'room'
+      && Math.hypot(this.across(p, x), this.down(p, y)) < far);
+    for (let n = 1; n * this.step < far; n++) {
+      const at: Point = [x + dx * by * n, y + dy * by * n], high = up + rises * by * n;
+      const here = things.filter(p => Math.hypot(this.across(p, at[0]), this.down(p, at[1])) < 1e-6);
+      const hit = here.find(p => high <= this.up(p));
+      if (hit || high < 0 || (!here.length && stopped(at))) { return hit; }
+    }
+    return undefined;
+  }
+  static middle({ at: [x, y, w, h] }: Pointed): Point { return [x + w / 2, y + h / 2]; }
   // Whether somebody at a place stands by a thing.
   static close(at: Pointed | undefined, from: Point): boolean {
     return !!at && Math.hypot(this.across(at, from[0]), this.down(at, from[1])) < this.near;

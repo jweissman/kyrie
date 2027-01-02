@@ -1,6 +1,7 @@
+import { SolidBlocks } from './solid-blocks';
 import { SolidChance } from './solid-chance';
-import { type Body, type Finish, type Hung, type Line, type Piece, type Steps, stuffs, type Tube, type Turned, type U,
-  type V } from './solid-types';
+import { type Block, type Body, type Finish, type Hung, type Line, type Piece, type Steps, stuffs, type Tube,
+  type Turned, type U, type V } from './solid-types';
 import { BallBody } from './ball-body';
 import { SquaredBody } from './solid-body';
 import { SolidTube } from './solid-tube';
@@ -24,8 +25,9 @@ export class Solids {
   private readonly corners: number[] = [];
   private readonly nets: { net: Net; cast: boolean }[] = [];
   get floats(): Float32Array { return new Float32Array(this.corners); }
-  // All faces but those that lie against something, where nobody can see them: first those that throw a shadow.
-  get faces(): { order: Uint32Array; casting: number } {
+  // All faces but those that lie against something, where nobody can see them: first those that throw a shadow, block
+  // by block, and then the rest so.
+  get faces(): { order: Uint32Array; casting: number; blocks: readonly Block[] } {
     const [cast, late] = [[] as number[], [] as number[]];
     const near = this.near();
     for (const { net, cast: casts } of this.nets) {
@@ -37,7 +39,10 @@ export class Solids {
         to.push(a, b, c, a, c, d);
       }
     }
-    return { order: new Uint32Array(cast.concat(late)), casting: cast.length };
+    const { corners } = this, { wide } = Solids, [first, then] = [SolidBlocks.sorted(cast, corners, wide),
+      SolidBlocks.sorted(late, corners, wide, cast.length)];
+    return { order: new Uint32Array(first.order.concat(then.order)), casting: cast.length,
+      blocks: first.blocks.concat(then.blocks) };
   }
   // Which bodies there are over each square of the ground.
   private near(): ReadonlyMap<number, readonly Body[]> {

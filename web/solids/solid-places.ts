@@ -22,11 +22,17 @@ import { QuayTimbers } from './quay-timbers';
 import type { SolidPlace } from './solid-types';
 import { Ways } from './solid-ways';
 import { Solids } from './solids';
+import { WendingGround } from './wending-ground';
+import { WendingGrown } from './wending-grown';
+import { WendingThings } from './wending-things';
+import { WendingPlan } from '../../src/topology/village/wending-plan';
 
 // The places that are made of solids, by the name that an arena tells of its own.
 export class SolidPlaces {
   private static readonly made = new Map<string, SolidPlace>();
-  static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner'];
+  static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner', 'wending-cross'];
+  // Whether the sun is on one, which is known before it is made, for the card to begin on its programs.
+  static byDay(name: string): boolean { return name !== 'quay-bay' && name !== 'palace-court'; }
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }
@@ -34,7 +40,7 @@ export class SolidPlaces {
   }
   private static laid(name: string): SolidPlace | undefined {
     return name === 'quay-bay' ? this.bay() : name === 'palace-court' ? this.court()
-      : name === 'kings-court' ? this.grand() : name === 'grove-corner' ? this.corner() : undefined;
+      : name === 'kings-court' ? this.grand() : name === 'grove-corner' ? this.corner() : name === 'wending-cross' ? this.village() : undefined;
   }
   // Its water is the basin's alone, which is a solid.
   private static court(): SolidPlace {
@@ -63,6 +69,16 @@ export class SolidPlaces {
       falls: [grove.fall, 0.9, 15.4, 3.4],
       pools: GroveWater.pools, course: GroveWater.way, sounds: GroveWater.stones,
       airy: { leaves: leaves.cards, sheets: GroveGrown.sheets(lamp) } };
+  }
+  // Late in the afternoon, with the sun in the south-west, on the fronts of the chapel and the inn.
+  private static village(): SolidPlace {
+    const of = new Solids(), leaves = new Leafage(), { past } = WendingGround, [wide, tall] = WendingPlan.size;
+    new WendingGround(of).put(); new WendingThings(of).put(); new WendingGrown(of, leaves).put();
+    const { floats, faces, bodies, stairs } = of;
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.66, 0.5, 0.6]), bright: 1.75, water: -9,
+      edge: Infinity,
+      foot: -50, lo: [-past, -past, -3], hi: [wide + past, tall + past, 14], day: true, each: 1,
+      rooms: WendingThings.rooms(), airy: { leaves: leaves.cards, sheets: new Float32Array() } };
   }
   private static bay(): SolidPlace {
     const of = new Solids();

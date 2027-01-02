@@ -14,7 +14,7 @@ void main() {
   // Water that whoever plays is behind is laid over them, when all that stands there has been drawn (when.y).
   bool before = look.x > .5 && look.x < 1.5 && middle.y > rows.z + .2 && middle.z > flip.z && middle.z < flip.z + 3.;
   vec2 page2 = (gl_Position.xy * .5 + .5) * page.zw; bool gone = look.x > 1.5 && left(well, vec3(middle.z - flip.z - .6, middle.y - rows.z, 0.), page2) < .6;
-  if (gone || before != when.y > .5) { gl_Position = vec4(2., 2., 2., 1.); }
+  if (looks.w > .5 ? when.y > .5 : gone || before != when.y > .5) { gl_Position = vec4(2., 2., 2., 1.); }
 }`;
 export const airInks = `#version 300 es
 precision highp float; precision highp int; in vec3 at; in vec2 q; flat in vec4 told; out vec4 colour; uniform vec4 flip;

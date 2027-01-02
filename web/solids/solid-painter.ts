@@ -2,19 +2,23 @@ import type { Frame } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import { ArenaWell } from '../arenas/arena-well';
 import type { GlCard, Target } from '../effects/gl-card';
+import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
+import { SolidBlocks } from './solid-blocks';
 import { SolidLit } from './solid-lit';
+import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
-import { lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
+import { heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
+import type { Block, Four, SolidPlace, V } from './solid-types';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
-interface Kept { scene: SolidScene; lit: SolidLit; by: Programs }
+interface Kept { scene: SolidScene; lit: SolidLit; by: Programs; loose: SolidLoose; shaded?: string; was?: string }
 interface Glass { laid: Target; drawn: WebGLFramebuffer; held: readonly WebGLRenderbuffer[] }
-type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp', SolidProgram>>;
+type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp' | 'heaven', SolidProgram>>;
 type Told = Readonly<Record<string, readonly number[]>>;
 
 // A place that is made of solids (SolidPlaces), drawn whole by the card in the place of its floors' pictures: all of
@@ -33,26 +37,45 @@ export class SolidPainter {
   private readonly notes = new StoneNotes();
   private glass?: Glass;
   private full?: Glass;
+  // The house that whoever plays is in, or was in last, and how far it is opened.
+  private home?: { at: Four; open: number; when: number };
+  private housed({ rooms = [] }: SolidPlace, [x, y, up]: V, seconds: number): Told {
+    const now = rooms.find(({ at: [l, t, w, h] }) => x > l && y > t && x < l + w && y < t + h)?.at, { home } = this;
+    const by = Math.min(1, Math.max(0, seconds - (home?.when ?? 0)) / 0.28), same = !now || home?.at === now;
+    this.home = { at: now ?? home?.at ?? [0, 0, 0, 0], when: seconds,
+      open: Math.max(0, Math.min(1, (same ? home?.open ?? 0 : 0) + (now ? by : -by))) };
+    const { at: [l, t, w, h], open } = this.home;
+    return { home: [l - 0.8, t - 0.8, l + w + 0.8, t + h + 0.8], lid: [up + 1.25, open, 0, 0] };
+  }
+  // Of the last frame, for whoever measures it: how many blocks were asked for, and how many faces there are in those;
+  // and how many faces the lamp or the sun saw, which are drawn once and never again.
+  blocks = 0;
+  seen = 0;
+  cast = 0;
   constructor(private readonly card: GlCard) {}
   // Its programs, its faces and its light, before they are wanted.
-  async ahead({ storeyed }: Arena, wait: () => Promise<unknown>): Promise<void> {
-    const told = storeyed?.solids, name = told?.of;
-    if (!told || !name || this.asked.has(name)) { return; }
+  async ahead(arena: Arena, wait: () => Promise<unknown>): Promise<void> {
+    const { storeyed } = arena, told = storeyed?.solids, name = told?.of;
+    if (!told || !name) { return; }
+    this.kept.get(name)?.loose.ahead(arena);
+    if (this.asked.has(name)) { return; }
     this.asked.add(name);
     try {
       const file = await fetch(`made/${name}.light`);
       if (!file.ok) { return; }
       const light = new Uint8Array(await file.arrayBuffer());
-      const place = SolidPlaces.of(name)!, made = this.programs[place.day ? 'sun' : 'lamp'] ??= this.made(!!place.day);
-      const net = place.day ? await this.netted() : undefined;
+      const day = SolidPlaces.byDay(name), made = this.programs[day ? 'sun' : 'lamp'] ??= this.made(day);
+      const net = day ? await this.netted() : undefined, place = SolidPlaces.of(name)!;
       await wait();
       const [w, h, d] = SoftLight.size(place);
       if (light.length !== w * h * d * 6) { throw new Error(`The light of ${name} is not for this place.`); }
       if (place.airy) { this.airy ??= new AiryPainter(this.card); }
       while (Object.values(made).some(p => !p.ready) || this.airy?.ready === false) { await wait(); }
       if (place.airy) { this.airy!.ahead(place.airy); }
-      this.kept.set(name, { scene: new SolidScene(this.card, place, light, { lamp: made.lamp, net }),
-        by: made, lit: new SolidLit(place, told.at, light) });
+      const scene = new SolidScene(this.card, place, light, { lamp: made.lamp, net }), loose = new SolidLoose(scene,
+        told.at);
+      loose.ahead(arena);
+      this.kept.set(name, { scene, loose, by: made, lit: new SolidLit(place, told.at, light) });
     } catch (e) { console.error('The place is not drawn in solids', e); }
   }
   // The net of light, as the site's build made it; without that there is none on any bed.
@@ -62,7 +85,8 @@ export class SolidPainter {
   }
   private made(day: boolean): Programs {
     const { card: { gl } } = this;
-    return { near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners,
+    return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear),
+      solid: new SolidProgram(gl, solidCorners,
       day ? sunned : solid),
       water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
       lamp: new SolidProgram(gl, lampCorners, day ? sunSees : lampSees) };
@@ -73,18 +97,32 @@ export class SolidPainter {
     if (lit) { lit.up = up; }
     return lit;
   }
-  paint({ arena: { storeyed, box: [, top, , high] }, storeys, seconds }: Frame): void {
+  // Whether what is loose, of such a kind, is drawn here and by no picture.
+  has({ storeyed }: Arena, kind: string): boolean { return this.kept.get(storeyed?.solids?.of ?? '')?.loose.has(kind) ?? false; }
+  // Where all that is loose lies now; and its shadows, once nothing of it moves.
+  private lies(kept: Kept, { arena, loose = [] }: Frame): void {
+    kept.loose.ahead(arena);
+    kept.loose.lies(arena.kind, loose);
+    const { told } = kept.loose;
+    if (told === kept.was && told !== kept.shaded) { kept.shaded = told; kept.scene.shades(kept.by.lamp, kept.loose); }
+    kept.was = told;
+  }
+  paint(frame: Frame): void {
+    const { arena: { storeyed, box: [, top, , high] }, storeys, seconds } = frame;
     const { of, at: [left, over] } = storeyed!.solids!, kept = this.kept.get(of)!, { scene } = kept, { place } = scene;
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
     const [far, open] = ArenaWell.through(well, up), { lamp, bright, lo, hi } = place;
+    this.lies(kept, frame);
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
-    const told: Told = { eye: [x + left * scale, y + over * scale, scale, focal],
+    const told: Told = { moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
+      eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
-      when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
+      ...this.housed(place, who, seconds), ...OwnEyes.tells(who, tall), when: [seconds % 6400, 0, 0, 0],
+      ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };
@@ -92,14 +130,18 @@ export class SolidPainter {
     const wet = Number.isFinite(place.edge);
     if (wet) {
       this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
-      this.onto(this.glass, () => { this.solids(kept, { ...told, flip: [place.water, 1, up, 0] }); });
+      const turned = { ...told, flip: [place.water, 1, up, 0] };
+      this.onto(this.glass, () => { this.solids(kept, turned, SolidBlocks.seen(place.solids.blocks, turned)); });
     }
     this.full = this.sized(this.full, [wide, tall]);
+    const seen = SolidBlocks.seen(place.solids.blocks, told);
+    [this.blocks, this.seen, this.cast] = [seen.length, SolidBlocks.faces(seen), scene.cast];
     this.onto(this.full, () => {
+      if (OwnEyes.on) { this.heaven(kept, told); }
       // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
-      this.nearest(kept, told);
+      this.nearest(kept, told, seen);
       gl.depthFunc(gl.EQUAL);
-      this.solids(kept, told);
+      this.solids(kept, told, seen);
       if (place.airy) { this.airy!.coloured(place.airy, told, scene.pictures); }
       gl.depthFunc(gl.LEQUAL);
       if (place.airy) { this.airy!.mist(place.airy, told, scene.pictures); }
@@ -118,15 +160,36 @@ export class SolidPainter {
     this.airy!.mist(airy, told, pictures);
     gl.enable(gl.BLEND);
   }
-  private nearest({ scene, by }: Kept, told: Told): void {
+  // The box of what is pointed at, by the place's own squares: none of somebody, who is lit by whoever draws them.
+  private static chosen({ outlined, arena: { storeyed } }: Frame): readonly number[] {
+    const { at: [left, top] } = storeyed!.solids!, { up } = storeyed!;
+    if (!outlined?.high || outlined.kind === 'somebody') { return SolidPainter.nothing; }
+    const { at: [x, y, w, h], high } = outlined, more = 0.07;
+    return [x - left - more, y - top - more, up + 0.03, 0,
+      x - left + w + more, y - top + h + more, up + high / 1.15 + more, 0];
+  }
+  private static readonly nothing: readonly number[] = [0, 0, 0, 0, -1, -1, -1, 0];
+  private heaven({ by }: Kept, told: Told): void {
+    const { card: { gl } } = this;
+    gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    by.heaven.use(told);
+    gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+  }
+  private nearest({ scene, by, loose }: Kept, told: Told, seen: readonly Block[]): void {
     const { card: { gl } } = this;
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
     by.near.use(told);
-    scene.draw();
+    scene.draw(seen);
+    loose.each(moved => { by.near.use({ moved }); });
     if (scene.place.airy) { this.airy!.nearest(scene.place.airy, told); }
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
   }
-  private solids({ scene, by }: Kept, told: Told): void { by.solid.use(told, scene.pictures); scene.draw(); }
+  private solids({ scene, by, loose }: Kept, told: Told, seen: readonly Block[]): void {
+    by.solid.use(told, scene.pictures);
+    scene.draw(seen);
+    loose.each(moved => { by.solid.use({ moved }); });
+  }
   // On the canvas, with the depth of each point, and the card left as the rest of the hall has it.
   private laid({ by, scene: { place: { lamp: [x, y, z], day } } }: Kept, { eye, page, flip, well }: Told,
     shown: WebGLTexture): void {
@@ -136,7 +199,8 @@ export class SolidPainter {
       my + (b + (y - 1.15 * up) * scale - my) * k] as const;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wide, tall);
     gl.depthFunc(gl.ALWAYS);
-    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day ? 0 : 0.55], crisp: [day ? 0.55 : 0, 0, 0,
+    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day || OwnEyes.on ? 0 : 0.55],
+      crisp: [day ? 0.55 : 0, 0, 0,
       0] },
       { shown: [gl.TEXTURE_2D, shown] });
     gl.bindVertexArray(null);

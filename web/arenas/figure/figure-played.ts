@@ -1,4 +1,4 @@
-import type { Cast, Crowd } from '../../effects/figure-sheet';
+import type { Cast, Crowd, Standing } from '../../effects/figure-sheet';
 import type { Body, Stood } from '../arena-painter';
 import { BeastMade } from '../beasts/beast-made';
 import { BeastPlayed } from '../beasts/beast-played';
@@ -85,7 +85,7 @@ export class FigurePlayed implements Crowd {
   }
   // The beasts of the hall, each made in the same mesh as everybody else, and told of by its own name (Body.of).
   private static readonly foes = ['ogre', 'kobold', 'slinger', 'trapper', 'archer', 'goblin', 'skeleton', 'wolf',
-    'dead', 'gnoll', 'adept'] as const;
+    'dead', 'gnoll', 'adept', 'bear'] as const;
   private beasts(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
     return Object.fromEntries(FigurePlayed.foes.filter(name => this.wanted?.includes(name) ?? true).map(name => {
       const beast = Beasts.all[name], played = new BeastPlayed(this.poses, name, BeastMade.into(mesh, name, beast));
@@ -107,16 +107,28 @@ export class FigurePlayed implements Crowd {
   draws({ body }: Pick<Stood, 'body'>): boolean { return !!this.crowd && !!body && this.worn.has(body.of); }
   draw(all: readonly Cast[], [wide, tall]: readonly [number, number], seconds: number): void {
     const { unit } = all[0]!.one;
+    this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), this.moved(all.map(({ one, feet: [x, y] }) =>
+      [one, [x / unit, y / unit]] as const), seconds));
+  }
+  // On the floor itself, and not on a sheet, for whoever sees them from their own eyes. from: the first square of the
+  // place that the eyes are told by.
+  stand(all: readonly Stood[], { from: [x, y], up, canvas, seconds, eyed, light }: Standing): void {
+    const who = all.filter(one => this.draws(one));
+    if (!who.length) { return; }
+    const people = this.moved(who.map(one => [one, [one.at[0] - x, one.at[1] - y]] as const), seconds);
+    this.crowd!.draw({ ...FigurePlayed.sight(1, canvas, seconds), eyed },
+      people.map((p, i) => ({ ...p, up, light: light(who[i]!) })));
+  }
+  private moved(all: readonly (readonly [Stood, readonly [number, number]])[], seconds: number): Somebody[] {
     this.loose.begins();
-    const people = all.map(({ one: { id, at, body }, feet: [x, y] }): Somebody => {
+    return all.map(([{ id, at, body }, put]): Somebody => {
       const { n, looks, played } = this.worn.get(body!.of)!, by = id === 'walker' ? body!.borne ?? this.carriage
         : undefined, who = (body!.who ?? 0) % looks.length;
       by?.on(body!, at, seconds);
-      return { at: [x / unit, y / unit], facing: by?.facing ?? body!.facing, pose: by ? played.pose(body!, seconds, by)
+      return { at: put, facing: by?.facing ?? body!.facing, pose: by ? played.pose(body!, seconds, by)
         : this.posed(body!, played, [seconds, looks[who]!.size?.[0] ?? 1]),
         look: n + who, leans: by?.leans };
     });
-    this.crowd!.draw(FigurePlayed.sight(unit, [wide, tall], seconds), people);
   }
   private posed(body: Body, played: Played, [seconds, size]: readonly [number, number]): Between {
     const { thrown } = body, { joints } = played;

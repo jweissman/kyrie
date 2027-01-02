@@ -4,6 +4,7 @@ import { ArenaBelow } from './arena-below';
 import { ArenaCanvas } from './arena-canvas';
 import { ArenaFloors } from './arena-floors';
 import { ArenaFrames } from './arena-frames';
+import { ArenaLean } from './arena-lean';
 import { ArenaLens } from './arena-lens';
 import { ArenaLevel } from './arena-level';
 import { ArenaOpened } from './arena-opened';
@@ -17,6 +18,7 @@ import { ArenaRests } from './arena-rests';
 import { ArenaSpared } from './arena-spared';
 import { ArenaStanding } from './arena-standing';
 import { ArenaStoreys } from './arena-storeys';
+import { ArenaTurns } from './arena-turns';
 import type { Arena } from './arena-types';
 import { HallStage } from './hall/hall-stage';
 
@@ -43,6 +45,7 @@ export class ArenaView {
   // Whether a picture may yet be handed to the painter in this frame.
   private room = true;
   private readonly rests = new ArenaRests();
+  private readonly turns = new ArenaTurns();
   private readonly spared = new ArenaSpared();
   private last = 0;
   // How many times its own size the picture is drawn at the nearest, and does not yet look soft.
@@ -65,7 +68,7 @@ export class ArenaView {
   // Lent to a run, with its canvas and whoever draws on it. What was shown is let go: nothing of it is drawn, ticked or
   // held until the page is taken back and something is shown again.
   async lends(): Promise<HallStage> {
-    await this.inTurn(async () => {
+    await this.turns.take(async () => {
       cancelAnimationFrame(this.frame);
       if (this.shown) { ArenaAside.let(this.shown); }
       this.aside.drop();
@@ -101,7 +104,7 @@ export class ArenaView {
   async show(play: ArenaPlay, by?: () => Promise<void>): Promise<void> {
     const { arena } = play;
     const near = this.lens.scale, first = !by && !this.shown && !ArenaView.town(arena) && !this.painters.now.ahead;
-    await this.inTurn(async () => {
+    await this.turns.take(async () => {
       const next = first ? await this.made(play, this.painters.now) : await this.drawnBy(play);
       await by?.();
       this.put(next);
@@ -115,7 +118,7 @@ export class ArenaView {
     floors.well.again();
     if (by) { this.stands(near); } else if (first && this.effects) { void this.lit(play); } else { this.nearer(play); }
     this.wake();
-    setTimeout(() => void this.inTurn(async () => this.readied(play)), ArenaView.coming);
+    setTimeout(() => void this.turns.take(async () => this.readied(play)), ArenaView.coming);
   }
   private nearer(play: ArenaPlay): void {
     this.far = undefined;
@@ -130,7 +133,7 @@ export class ArenaView {
   private here(play: ArenaPlay): boolean { return this.shown?.standing.play === play; }
   private async lit(play: ArenaPlay): Promise<void> {
     this.far = play;
-    const turned = this.inTurn(async () => {
+    const turned = this.turns.take(async () => {
       if (!this.here(play) || this.painters.now.ahead || !this.painters.other()) { return; }
       await this.turn(true);
     });
@@ -158,7 +161,7 @@ export class ArenaView {
     const { nearing, painters: { now: by } } = this;
     if (nearing?.play === play && nearing.by === by) { return !!nearing.shown; }
     this.nearing = { play, by };
-    void this.inTurn(async () => {
+    void this.turns.take(async () => {
       const shown = await this.made(play, by), { nearing: now } = this;
       if (now?.play === play && now.by === by) { now.shown = shown; } else { ArenaAside.let(shown); }
     });
@@ -215,7 +218,7 @@ export class ArenaView {
     do { await new Promise(done => { setTimeout(done, this.unhurried ? 50 : 20); }); }
     while (this.unhurried && performance.now() - this.stirred < 500);
   }
-  private get unhurried(): boolean { return this.spare && this.waiting < 2; }
+  private get unhurried(): boolean { return this.spare && this.turns.waiting < 2; }
   // When whoever walks here last went anywhere, or the view did.
   private stirred = 0;
   // Every effect put on, or off again, in place: another painter has the floor (ArenaPainters), once all that it needs
@@ -224,7 +227,7 @@ export class ArenaView {
     const { shown, painters } = this;
     this.effects = !this.effects;
     if (shown && ArenaView.town(shown.standing.play.arena) && painters.now.ahead) { this.wake(); return; }
-    void this.inTurn(this.turn.bind(this));
+    void this.turns.take(this.turn.bind(this));
   }
   // softly: what was there is seen to go.
   private async turn(softly = false): Promise<void> {
@@ -237,15 +240,6 @@ export class ArenaView {
     if (next) { this.put(next); }
     this.wake();
   }
-  // One arena made ready at a time, and by one painter.
-  private turns: Promise<unknown> = Promise.resolve();
-  private waiting = 0;
-  private async inTurn(work: () => Promise<void>): Promise<void> {
-    this.waiting++;
-    const done = this.turns.then(work).finally(() => { this.waiting--; });
-    this.turns = done.catch(() => undefined);
-    return done;
-  }
   // Made ready for the painter there is, and then put in the place of what was shown.
   private async set(play: ArenaPlay): Promise<void> { this.put(await this.made(play, this.painters.now)); }
   private async made(play: ArenaPlay, painter: ArenaPainter,
@@ -256,7 +250,7 @@ export class ArenaView {
     const had = this.shown?.floors, goes = !!had?.has(play.arena, painter);
     const floors = goes ? had! : new ArenaFloors(play.arena, this.find, how);
     const storeys = ArenaStoreys.of(play.arena, floors);
-    const next = { by: painter, floors, ...storeys && { storeys }, 
+    const next = { by: painter, floors, ...storeys && { storeys },
       over: new ArenaOver(storeys ? { ...play.arena, overhead: [] } : play.arena, how),
       below: new ArenaBelow(play.arena, play.person.been(play.arena.below?.arena ?? ''), how),
       standing: new ArenaStanding(play, this.level, painter, how.wake), opened: new ArenaOpened(play, how) };
@@ -284,8 +278,10 @@ export class ArenaView {
     return this.lens.whole(wide / (wide < 600 ? across / 2 : across));
   }
   // What the view is over when whoever plays is at a place.
-  private towards({ arena: { storeyed }, walk }: ArenaPlay, [x, y]: Point = walk.at): Point {
-    return [x, y - (storeyed?.solids?.ahead ?? 0)];
+  private readonly lean = new ArenaLean();
+  private towards({ arena: { kind, storeyed }, walk }: ArenaPlay, [x, y]: Point = walk.at, ms = 0): Point {
+    const { page: { size }, lens } = this;
+    return [x, y - this.lean.at(kind, storeyed?.solids?.ahead ?? 0, size[1] / lens.going, ms)];
   }
   // The whole of it seen, or from there whoever walks in it.
   whole(): void {
@@ -329,7 +325,7 @@ export class ArenaView {
     if (lives) { play.on(ms); }
     this.lifted();
     const { acting } = play;
-    if (lens.follow) { lens.follow = this.towards(play, play.bearing.at); }
+    if (lens.follow) { lens.follow = this.towards(play, play.bearing.at, ms); }
     const moved = lens.step(ms);
     if (moved || lives) { this.moved(); }
     if (this.far && lens.follow) { this.nearer(this.far); }
@@ -354,9 +350,9 @@ export class ArenaView {
   private painted(now: number, ms: number, shown: Shown): boolean {
     const { frame, more } = this.told(now, ms, shown);
     const { painters } = this, wants = painters.paint(frame);
-    this.outline.drawn(painters.now.outlines ? undefined : frame.outlined, frame.canvas, frame.points);
+    this.outline.drawn(ArenaOutline.of(frame, painters.now), frame.canvas, frame.points);
     if (wants !== undefined) { return wants || more; }
-    void this.inTurn(async () => this.set(shown.standing.play));
+    void this.turns.take(async () => this.set(shown.standing.play));
     return true;
   }
   // For whoever is not seen, and has a picture to a frame of their own.
@@ -378,7 +374,8 @@ export class ArenaView {
     const about = storeys?.laid({ lens, size, points }, { at, up: (arena.storeyed?.up ?? 0) + stairs.lift(at),
       ...stair && { stair } }, ms, laid);
     const more = [floor, open, above, about].some(s => s?.more);
-    return { more, frame: { ...about && { storeys: about.storeys }, ...quiet && { quiet }, view: level, points, size,
+    return { more, frame: { ...about && { storeys: about.storeys }, ...arena.storeyed?.solids
+      && { loose: standing.lying() }, ...quiet && { quiet }, view: level, points, size,
       still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: floor ? [...floor.tiles, ...laid] : [], over: above.tiles,

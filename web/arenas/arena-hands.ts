@@ -1,10 +1,17 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaView } from './arena-view';
+import { OwnEyes } from './own-eyes';
 
 interface Finger { at: Point; id: number }
 // What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
 // that the picture has been moved by hand; a blow struck; and whatever is stood by put to its use.
 interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void;
+  // Whether the place is of solids, which can be seen from within.
+  solid(): boolean;
+  // Which way whoever is walked there faces.
+  faces(): number | undefined;
+  // From their own eyes: the head has been turned; and what is looked at is pressed.
+  turned(): void; takes(): void;
   strike(): void; use(): void; frames(): void; effects(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
@@ -30,6 +37,10 @@ export class ArenaHands {
   // With Shift held they walk, at so much of their full pace.
   private static readonly walks = 0.34;
   private slow = false;
+  private lent = false;
+  // How far the wheel has been turned past the nearest, or back from their own eyes; and how far is through.
+  private pushed = 0;
+  private static readonly through = 0.12;
   private static readonly keys: Readonly<Record<string, number>> = { '+': 1.35, '=': 1.35, '-': 1 / 1.35, _: 1 / 1.35 };
   constructor(private readonly view: ArenaView, private readonly told: Told) { this.takes(); }
   // Whether anything of the hands is heard here: not while the page is lent to a run, whose own hands are heard then.
@@ -68,6 +79,10 @@ export class ArenaHands {
       apart: Math.max(20, Math.hypot(a!.at[0] - b.at[0], a!.at[1] - b.at[1])) };
   }
   private pressed(e: PointerEvent): void {
+    if (OwnEyes.asked) {
+      if (document.pointerLockElement && !e.button) { this.told.takes(); } else { this.lends(); }
+      return;
+    }
     if (e.button || this.down.length > 1) { return; }
     this.view.box.setPointerCapture(e.pointerId);
     this.view.lens.stop();
@@ -77,6 +92,7 @@ export class ArenaHands {
     this.going = { x: 0, y: 0, nearer: 0, when: e.timeStamp };
   }
   private moved(e: PointerEvent): void {
+    if (OwnEyes.asked) { this.looked(e); return; }
     const at = this.at(e), finger = this.down.find(f => f.id === e.pointerId);
     if (e.pointerType === 'mouse') { this.over = at; }
     if (!finger) { this.again(); return; }
@@ -124,22 +140,59 @@ export class ArenaHands {
     e.preventDefault();
     // A trackpad's pinch comes as a wheel with Control held, in smaller steps; some mice count in lines.
     const by = e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 0.01 : 0.0017);
+    if (this.past(by)) { return; }
     this.told.moved();
     this.view.lens.nearer(Math.exp(-Math.max(-0.7, Math.min(0.7, by))), this.at(e));
     this.view.wake();
+  }
+  // As near as it comes from above, and nearer still: into their own eyes; and out of them again. A wheel tells of many
+  // small turns or of few great ones, and so they are added up. Whether the turn is taken so.
+  private past(by: number): boolean {
+    const { lens } = this.view, { asked } = OwnEyes;
+    if (!asked && (by > 0 || lens.going < lens.greatest * 0.999 || !this.told.solid())) {
+      this.pushed = 0;
+      return false;
+    }
+    this.pushed = Math.max(0, this.pushed + (asked ? by : -by));
+    if (this.pushed < ArenaHands.through) { return true; }
+    this.eyes(!asked);
+    return true;
   }
   // The way the keys held down now ask for, told again to whoever walks there.
   headed(): void {
     const ways = [...this.held].map(k => ArenaHands.ways[k]!);
     const [x, y] = [0, 1].map(i => Math.sign(ways.reduce((n, w) => n + w[i]!, 0))) as [number, number];
     const by = this.slow ? ArenaHands.walks / (Math.hypot(x, y) || 1) : 1;
-    this.told.walk([x * by, y * by]);
+    this.told.walk(OwnEyes.way([x * by, y * by]));
   }
   // Whether Shift has gone down or up, while a way is asked for.
   private paced({ shiftKey }: KeyboardEvent): boolean {
     const turned = shiftKey !== this.slow;
     this.slow = shiftKey;
     return turned && this.held.size > 0;
+  }
+  // Into their own eyes, where the mouse is lent to them, and out again (OwnEyes).
+  private eyes(asked = !OwnEyes.asked): void {
+    this.pushed = 0;
+    OwnEyes.ask(asked, this.told.faces());
+    if (asked) { this.lends(); } else { document.exitPointerLock(); }
+    this.headed();
+    this.view.wake();
+  }
+  // Asked for again at a press, as a browser lends the mouse only after one.
+  private lends(): void {
+    if (document.pointerLockElement) { return; }
+    void Promise.resolve(this.view.box.requestPointerLock()).catch(() => undefined);
+  }
+  // As the mouse is lent, or given back, it is told of as having leapt: that is no turn of the head.
+  private looked({ movementX, movementY }: PointerEvent): void {
+    const lent = !!document.pointerLockElement, leapt = lent !== this.lent || Math.hypot(movementX, movementY) > 240;
+    this.lent = lent;
+    if (leapt) { return; }
+    OwnEyes.turn(movementX * 0.0026, -movementY * 0.0022);
+    if (this.held.size) { this.headed(); }
+    this.told.turned();
+    this.view.wake();
   }
   private keyed(e: KeyboardEvent): void {
     const times = ArenaHands.keys[e.key], { box, lens } = this.view;
@@ -154,6 +207,7 @@ export class ArenaHands {
     }
     if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); this.told.strike(); return; }
     if (e.code === 'KeyE') { if (!e.repeat) { this.told.use(); } return; }
+    if (e.code === 'KeyV' && !e.repeat && this.told.solid()) { this.eyes(); return; }
     if (e.code === 'KeyF') { this.told.frames(); }
     if (e.code === 'KeyX' && !e.repeat) { this.told.effects(); }
     if (!times) { return; }

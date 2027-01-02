@@ -59,7 +59,8 @@ export class LitFigure {
     return tall * Math.max(long, fall.most / fall.tall);
   }
   // How much darker they are than they are drawn, and the two fires that light them most.
-  lit(there: There, fires: readonly Effect[]): { dim: number; warm: readonly Warm[] } {
+  // bright: how many times as bright they are as they are drawn, in the open by day, in place of how dim.
+  lit(there: There, fires: readonly Effect[]): { dim: number; warm: readonly Warm[]; bright?: number } {
     return LitFigure.lit(this.shaded(there.at), this.near(there, fires));
   }
   static lit(shaded: number, near: readonly Lit[]): { dim: number; warm: readonly Warm[] } {

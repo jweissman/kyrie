@@ -1,5 +1,8 @@
 export type V = readonly [x: number, y: number, z: number];
 export type U = readonly [number, number];
+// A part of a place, so many squares on each side: where its faces are in the order that the card has them in, and the
+// box that holds all of each of them, however far one goes out over its neighbour.
+export interface Block { from: number; many: number; lo: V; hi: V }
 // What solids are of, by the number that the card knows each by: its place among them.
 export const stuffs = ['wet', 'paving', 'wall', 'wood', 'clay', 'iron', 'flame', 'dirt', 'pool', 'leaf',
   'cloth', 'net', 'salt', 'gold', 'scale', 'sack', 'fall', 'pane', 'slate',
@@ -37,14 +40,17 @@ export interface Tube { along: readonly V[]; thick: readonly number[]; sides?: n
 export type Four = readonly [number, number, number, number];
 // What a place has besides what is solid: leaves (Leafage), and sheets of mist and of falling water (AirSheets).
 export interface Airy { leaves: Float32Array; sheets: Float32Array }
-// A place made of solids: those; where its lamp is, and how bright; how high its water lies, and from which row it is
-// open; the row of the wall that damp comes up at (foot); and the box that all of it is in. day: whether it is lit by
-// the sun, and lamp is then the way to that; each: how large the boxes are that its light is kept for, in squares,
-// where it is large. pools: three of them, each by its middle, how high it lies and half its width. course: the way of
-// whatever lies on its water, twelve places, each with how much of the time has gone by there; sounds: the stones that
-// give a note, each by its middle and how far it goes, the lowest note first.
+// A place made of solids, its faces in blocks (SolidBlocks): those; where its lamp is, and how bright; how high its
+// water lies, and from which row it is open; the row of the wall that damp comes up at (foot); and the box that all of
+// it is in. day: whether it is lit by the sun, and lamp is then the way to that; each: how large the boxes are that
+// its light is kept for, in squares, where it is large. pools: three of them, each by its middle, how high it lies and
+// half its width. course: the way of whatever lies on its water, twelve places, each with how much of the time has
+// gone by there; sounds: the stones that give a note, each by its middle and how far it goes, the lowest note first.
+// A house: its first corner and its size, how high it is lived in, and where its fire is.
+export interface Room { at: Four; high: number; hearth?: V }
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
-  bodies: readonly Body[]; stairs: readonly Steps[] };
+  blocks: readonly Block[]; bodies: readonly Body[]; stairs: readonly Steps[] };
   lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
-  day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
+  // rooms: the houses that can be gone into, each opened from over the head of whoever is in it.
+  rooms?: readonly Room[]; day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
   pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[] }

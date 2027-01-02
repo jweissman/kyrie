@@ -47,6 +47,8 @@ export class ArenaGround {
   private stops(i: number, j: number): boolean {
     return i < 0 || j < 0 || i >= this.wide || j >= this.tall || this.step[j * this.wide + i] === 1;
   }
+  // Whether what is at a place stops a body.
+  stopped([x, y]: Point): boolean { return this.stops(Math.floor(x * this.fine), Math.floor(y * this.fine)); }
   // Where a body stands that would be at a place: put out of whatever stops it, by the shortest way, so that it goes
   // along a wall and round a pillar and never sticks to either.
   // wide: how wide the body is, from its middle.

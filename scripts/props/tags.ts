@@ -50,7 +50,7 @@ export const fittings = {
   piano: 'leisure', billiard: 'leisure', sofa: 'seating', greatbed: 'rest', books: 'study', candles: 'light',
   lantern: 'light', panel: 'machinery', console: 'machinery', tank: 'machinery', millstone: 'production',
   sacks: 'storage', hay: 'husbandry', manger: 'husbandry', trough: 'husbandry', nestboxes: 'husbandry',
-  handcart: 'transport', logs: 'storage', sawbench: 'workshop', bellows: 'production', grindstone: 'production',
+  handcart: 'transport', waterwheel: 'production', logs: 'storage', sawbench: 'workshop', bellows: 'production', grindstone: 'production',
   quintain: 'defence', shields: 'defence', well: 'water', breadoven: 'food', kneadingboard: 'food',
   washstand: 'bathing', skep: 'husbandry', herbbed: 'garden', dryingrack: 'workshop', alembic: 'production',
   phials: 'workshop', lectern: 'study', writingdesk: 'study', scrollrack: 'study', printingpress: 'production',

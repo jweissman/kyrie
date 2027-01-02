@@ -11,7 +11,7 @@ ${seeing}${Breeze.words}${wells}
 void main() {
   vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float kind = look.x, t = when.x, size = put4.w, own = fract(dot(put4.xyz, vec3(3.1, 7.7, 5.3)));
   float k = gust(put4.xy), turn = look.y; bool grown = kind == 3. || kind == 4. || kind == 6., loose = kind == 5. || kind == 7.;
-  vec3 p = put4.xyz, X = vec3(1, 0, 0), Y = grown ? vec3(0., -.25, .97) : loose ? vec3(0, -1, 0) : vec3(0., -.6562, .7546);
+  vec3 p = put4.xyz, X = looks.w > .5 && look.x != 5. && look.x != 7. ? rightward() : vec3(1, 0, 0), Y = looks.w > .5 && !loose ? (grown ? vec3(0., 0., 1.) : upward()) : grown ? vec3(0., -.25, .97) : loose ? vec3(0, -1, 0) : vec3(0., -.6562, .7546);
   turn += look.w * k * (loose ? .0 : .1) * sin(t * (3.1 + own * 2.) + own * 40.);
   vec2 d = vec2(c.x * cos(turn) - c.y * sin(turn), c.x * sin(turn) + c.y * cos(turn));
   if (look.w < 0.) {
@@ -38,7 +38,7 @@ void main() {
   told = vec3(kind, look.z, abs(dark) * (.86 + .28 * own));
   // Those that are over whoever plays go one by one, each whole.
   vec3 root = look.w < 0. ? p : put4.xyz; vec4 middle = put(root); vec2 page2 = (middle.xy * .5 + .5) * page.zw;
-  float here = dark < 0. ? 1. : left(well, vec3(root.z - flip.z - (grown ? .6 : 2.2), root.y - rows.z, 0.), page2), goes = smoothstep(-.12, .12, here - .13 - .8 * fract(own * 7.3));
+  float here = dark < 0. || looks.w > .5 ? 1. : left(well, vec3(root.z - flip.z - (grown ? .6 : 2.2), root.y - rows.z, 0.), page2), goes = smoothstep(-.12, .12, here - .13 - .8 * fract(own * 7.3));
   at = root + (at - root) * goes; gl_Position = goes < .02 ? vec4(2., 2., 2., 1.) : put(at);
 }`;
 const shape = `uniform sampler2D leaves; in vec2 on;
@@ -66,5 +66,5 @@ void main() {
   vec3 c = ink * (skyInk * air * (.55 + .45 * N.z) + lampInk * fall * (.3 + .7 * max(0., to)))
     + through * lampInk * fall * (.55 + .45 * max(0., -to)) * (tuft ? .25 : .9);
   float y = at.y; c = mix(c, c * (1. + .5 * s.g), .5); if (told.z < .1) { c = vec3(.02, .05, .042) * (.5 + air); }
-  colour = vec4(mix(none, c, faded(at)), .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.));
+  colour = vec4(mix(none, c, faded(at)), looks.w > .5 ? dot(at - head.xyz, toward()) / 40. - 1. : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.));
 }`;

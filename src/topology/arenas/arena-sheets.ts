@@ -25,12 +25,11 @@ export class ArenaSheets {
     const { fine } = grid, step = Runs.of(grid.step), bolt = Runs.of(grid.bolt), { width: wide, height: tall } = plan;
     // Whoever is so broad comes in there with everything in its place.
     const { reach: two, far } = this.broad({ plan, start, stops });
-    // Of a place made of solids nothing is named that cannot be used, and nothing that stands in one can be as yet.
     return { ...arena, start: { at: start }, wide, tall, fine, step, bolt,
       fires: Fires.of(floor),
       spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true },
         ...this.stair(plan, s.id) })), loose,
-      pointed: PointedAt.all(plan).filter(p => p.what !== 'thing' || !arena.storeyed?.solids), box: PlanRelief.box(plan) };
+      pointed: PointedAt.all(plan), box: PlanRelief.box(plan) };
   }
   private static stair({ leaving }: FloorPlan, id: string): Pick<Spawn, 'up' | 'steps'> {
     const l = leaving.find(one => one.id === id);

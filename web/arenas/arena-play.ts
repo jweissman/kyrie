@@ -11,11 +11,12 @@ import { ArenaLeads } from './arena-leads';
 import { ArenaLoose } from './arena-loose';
 import { ArenaPeople } from './arena-people';
 import { ArenaPerson } from './arena-person';
-import { ArenaPicked } from './arena-picked';
+import { ArenaPicked, type Looking } from './arena-picked';
 import { ArenaRats, type Rat } from './arena-rats';
 import { ArenaStairs } from './arena-stairs';
 import { ArenaTreads } from './arena-treads';
 import { ArenaThings, type Thing } from './arena-things';
+import { OwnEyes } from './own-eyes';
 import type { Arena, Flight, Standing, Way, WayTo } from './arena-types';
 import { ArenaWalk } from './arena-walk';
 
@@ -206,7 +207,9 @@ export class ArenaPlay {
       if (!t) { return was.has(p.name) ? [] : [p]; }
       const pose = this.still.get(t);
       if (pose && !t.awake && !t.moved) { return [pose]; }
-      const outline = ArenaThings.outline(t, p, ArenaThings.look(t, this.arena.kinds ?? {}), this.thingAt(t));
+      // In a place of solids it is as high as it stands, and no picture of it is seen.
+      const look = this.arena.storeyed?.solids ? undefined : ArenaThings.look(t, this.arena.kinds ?? {});
+      const outline = ArenaThings.outline(t, p, look, this.thingAt(t));
       if (!t.moved) { this.still.set(t, outline); }
       return [outline];
     });
@@ -216,6 +219,18 @@ export class ArenaPlay {
   get faced(): Standing | undefined {
     const { people, pointed, walk: { at, facing } } = this;
     return people.by(at) ?? ArenaPicked.by(pointed, at, facing);
+  }
+  // What is at the end of a look out of somebody's own eyes, from 0 over the floor they are on (ArenaPicked.before).
+  before(from: Looking['from'], way: Looking['way'], far = 8): Standing | undefined {
+    return ArenaPicked.before(this.pointed, at => this.ground.stopped(at), { from, way, far });
+  }
+  // What they look at themselves, where the place is seen from their own eyes: those are told from where its solids
+  // begin.
+  get eyed(): Standing | undefined {
+    const { looking } = OwnEyes, { up = 0, solids } = this.arena.storeyed ?? {};
+    if (!looking || !solids) { return undefined; }
+    const { from: [x, y, z], way } = looking;
+    return this.before([x + solids.at[0], y + solids.at[1], z - up], way);
   }
   // Whether they stand by a thing, whichever way they face.
   beside(name: string): boolean {
