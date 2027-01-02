@@ -118,8 +118,8 @@ export class HallSelf {
     const at = this.room(spell);
     if (at >= 0) { return at; }
     const some = this.ways(spell).filter(s => !this.charms.slots?.[s]);
-    const least = Math.min(...some.map(s => this.upon(s)));
-    return slotNames.indexOf(some.find(s => this.upon(s) === least) ?? 'reaction');
+    const [least = 'reaction'] = some.sort((a, b) => this.upon(a) - this.upon(b));
+    return slotNames.indexOf(least);
   }
   // The places that it has a way for, its own first.
   private ways(spell: SpellId): SlotName[] {
