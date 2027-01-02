@@ -1,3 +1,4 @@
+import { OwnEyes } from '../arenas/own-eyes';
 import { ArenaCanvas } from '../arenas/arena-canvas';
 import type { ArenaPainter, Cost, Frame, Picture } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
@@ -132,6 +133,7 @@ export class HallPainter implements ArenaPainter {
       clock.at('sky');
       floor.light(hall);
     }
+    if (solid && OwnEyes.on) { clock.done(); return true; }
     clock.at('net');
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');

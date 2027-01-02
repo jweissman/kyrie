@@ -2,19 +2,20 @@ import type { Frame } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import { ArenaWell } from '../arenas/arena-well';
 import type { GlCard, Target } from '../effects/gl-card';
+import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
 import { SolidLit } from './solid-lit';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
-import { lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
+import { heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
 interface Kept { scene: SolidScene; lit: SolidLit; by: Programs }
 interface Glass { laid: Target; drawn: WebGLFramebuffer; held: readonly WebGLRenderbuffer[] }
-type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp', SolidProgram>>;
+type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp' | 'heaven', SolidProgram>>;
 type Told = Readonly<Record<string, readonly number[]>>;
 
 // A place that is made of solids (SolidPlaces), drawn whole by the card in the place of its floors' pictures: all of
@@ -62,7 +63,7 @@ export class SolidPainter {
   }
   private made(day: boolean): Programs {
     const { card: { gl } } = this;
-    return { near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners,
+    return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners,
       day ? sunned : solid),
       water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
       lamp: new SolidProgram(gl, lampCorners, day ? sunSees : lampSees) };
@@ -84,7 +85,7 @@ export class SolidPainter {
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
-      when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
+      ...OwnEyes.told(who, tall), when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };
@@ -96,6 +97,7 @@ export class SolidPainter {
     }
     this.full = this.sized(this.full, [wide, tall]);
     this.onto(this.full, () => {
+      if (OwnEyes.on) { this.heaven(kept, told); }
       // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
       this.nearest(kept, told);
       gl.depthFunc(gl.EQUAL);
@@ -118,6 +120,13 @@ export class SolidPainter {
     this.airy!.mist(airy, told, pictures);
     gl.enable(gl.BLEND);
   }
+  private heaven({ by }: Kept, told: Told): void {
+    const { card: { gl } } = this;
+    gl.disable(gl.DEPTH_TEST); gl.depthMask(false);
+    by.heaven.use(told);
+    gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
+  }
   private nearest({ scene, by }: Kept, told: Told): void {
     const { card: { gl } } = this;
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
@@ -136,7 +145,7 @@ export class SolidPainter {
       my + (b + (y - 1.15 * up) * scale - my) * k] as const;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wide, tall);
     gl.depthFunc(gl.ALWAYS);
-    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day ? 0 : 0.55], crisp: [day ? 0.55 : 0, 0, 0,
+    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day || OwnEyes.on ? 0 : 0.55], crisp: [day ? 0.55 : 0, 0, 0,
       0] },
       { shown: [gl.TEXTURE_2D, shown] });
     gl.bindVertexArray(null);
