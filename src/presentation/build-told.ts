@@ -205,14 +205,15 @@ export class BuildTelling {
   private line(id: string, { n, slot }: { n: number; slot: SlotName }): BuildLine {
     const { pack } = this, from = pack.at(id), same = from === n, swaps = !same && pack.swaps(id, n);
     const comes = swaps ? pack.stood(n) : !same && from === HallPack.signature ? BuildTelling.own : undefined;
-    const then = same || swaps ? undefined : this.then(n);
+    const then = same || swaps ? undefined : this.then(n, pack.makesRoom(id, n));
     return { says: HallPlaces.of(pack.kind(id), slot)!.says, charms: this.on(id, slot), ...then && { then },
       ...comes && { comes } };
   }
   // What becomes of whatever stands where a thing would come to.
-  private then(n: number): string | undefined {
+  private then(n: number, room: number): string | undefined {
     const { pack } = this, other = pack.stood(n), slot = HallPack.slot(n);
     const alone = pack.creature.state.charms?.slots?.[slot];
+    if (other && room >= 0) { return `${Words.upper(pack.name(other))} moves to "${BuildTelling.when[HallPack.slot(room)]}".`; }
     if (other) { return `${Words.upper(pack.name(other))} goes back among your things.`; }
     if (n === HallPack.signature) { return `${pack.name(HallPack.first)} is not let go by hand.`; }
     const of = alone && HallLessons.charms[alone];

@@ -60,7 +60,10 @@ export class BuildDrawn {
     if (title.textContent !== name) { title.textContent = name; }
     if (all.childElementCount !== dots + room || all.querySelectorAll('.room').length !== room) { all.replaceWith(this.dots(dots, room)); }
     if (said.map(s => s.textContent).join('\n') === words.join('\n')) { return; }
-    for (const one of said) { one.remove(); }
-    of.append(...words.map(w => this.made('span', 'says', w)));
+    of.querySelector('.said')?.remove();
+    if (!words.length) { return; }
+    const told = this.made('span', 'said');
+    told.append(...words.map(w => this.made('span', 'says', w)));
+    of.append(told);
   }
 }

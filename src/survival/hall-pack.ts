@@ -121,7 +121,22 @@ export class HallPack {
     const one = places[from] ?? (this.known.includes(id) ? { spell: id } : { thing: id });
     if (places[from]) { places[from] = back ? was ?? { spell: back } : {}; }
     if (places[to]) { places[to] = one; }
+    // What cannot come to where this one was goes to a place that is empty, rather than out of use.
+    const other = this.stood(to), room = this.makesRoom(id, to);
+    if (room >= 0) { places[room] = was ?? { spell: other! }; }
     return places;
+  }
+  // The empty place that whatever stands in one goes to, as a thing comes there from where it has no way to go off; or
+  // -1, and it goes out of use.
+  makesRoom(id: string, to: number): number {
+    const other = this.stood(to);
+    return other && this.at(id) !== to && !this.swaps(id, to) ? this.empty(other, this.sockets) : -1;
+  }
+  // The first place with nothing in it, nor any charm, that a thing has a way to go off in.
+  private empty(id: string, places: readonly Socket[]): number {
+    const { slots = {} } = this.creature.state.charms ?? {};
+    return places.findIndex((s, n) => !s.spell && !s.thing && !s.charm && !slots[HallPack.slot(n) as keyof typeof slots]
+      && !!HallPlaces.of(this.kind(id), HallPack.slot(n)));
   }
   private signed(id?: string): void { this.changes(state => { HallPack.signs(state, id); }); }
   private static signs(state: Creature['state'], id?: string): void {

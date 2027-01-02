@@ -2,6 +2,7 @@ import { describe, expect, test } from 'bun:test';
 import { BuildTelling, type BuildTold } from '../src/presentation/build-told';
 import type { Offered, SpellId } from '../src/survival/hall-types';
 import { HallCast } from '../src/survival/hall-cast';
+import { HallLessons } from '../src/survival/hall-lessons';
 import { HallPack } from '../src/survival/hall-pack';
 import { HallPlaces } from '../src/survival/hall-places';
 import { HallSelf } from '../src/survival/hall-self';
@@ -43,6 +44,23 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     build.does({ leaves: 'fireball' });
     expect(build.told.kept).toContain('fireball');
   });
+  test('nothing that is put in leaves another out of use while a place that it can take is empty (OR-14460)', () => {
+    const learnt = HallLessons.ids;
+    for (const one of learnt) {
+      for (const two of learnt.filter(id => id !== one)) {
+        for (const at of [0, 1, 2, 3].filter(n => HallPlaces.of(two, HallPack.slot(n)))) {
+          const { pack } = new HallSelf(HallCast.you([0, 0]));
+          const puts = (id: string, to: number) => { const room = pack.makesRoom(id, to), was = pack.stood(to);
+            return { room, was, not: pack.puts(id, to) }; };
+          const own = [0, 1, 2, 3].find(n => HallPlaces.of(one, HallPack.slot(n)) && !pack.stood(n));
+          if (own === undefined || puts(one, own).not) { continue; }
+          const { room, was, not } = puts(two, at);
+          if (not || !was || room < 0) { continue; }
+          expect([two, at, pack.stood(at), pack.stood(room)]).toEqual([two, at, two, was]);
+        }
+      }
+    }
+  });
   test('the missile is let go by the hand until another spell is, which goes from where it was', () => {
     const build = mage(), { first, fireball } = build.told.things;
     expect([first!.name, first!.at['place-9']!.says]).toEqual(['Magic Missile', 'All at once, one to each near you.']);
@@ -75,7 +93,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
   test('a spell that is offered says what it does in each place, and what would go out of it', () => {
     const told = mage().offered({ spells: ['web', 'ray_of_frost'] }, () => 1), ray = told.things['offer-1']!;
     expect([ray.first, Object.keys(ray.at)]).toEqual(['place-1', ['place-0', 'place-1', 'place-2', 'place-3', 'place-9']]);
-    expect(ray.at['place-1']).toMatchObject({ then: 'Burning Hands goes back among your things.', offered: { n: 1 } });
+    expect(ray.at['place-1']).toMatchObject({ then: 'Burning Hands moves to "When you are struck".', offered: { n: 1 } });
   });
   test('a thing that is worn has no place, and says what it changes', () => {
     const build = BuildTelling.mage(), { kept, things } = build.told, ring = kept.find(k => things[k]!.name === 'Ring of Protection')!;

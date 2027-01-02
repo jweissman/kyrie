@@ -2936,6 +2936,14 @@ Feature: Fights that cost
     How: read from what the fight goes by, never written beside it. Acceptance: how often, how many, harm, reach and time of every spell in every
       place that it goes to, and a spec that holds each figure to what a fight counts.
 
+  @OR-14461 @P1 @requirement
+  Scenario: Any spell goes off in any place, in a way of that place's own
+    Wanted: "assigning spells to any slot (eg _magic missile_ aura as a simple set of orbiting spheres that fly to closest enemy once you have three
+      _or_ absorbs a single attack etc)" | the owner, 2 January (asks/2027-01-02-any-spell-in-any-place.md)
+    How: the missile first, which has no way to go off every few seconds or when one is struck: about one, its spheres go round and gather, and three
+      fly at the nearest, or one is spent on a blow; then whatever else the table has no cell for. Acceptance: no spell is refused by any of the five
+      places, each way is seen in its film, and is counted in real runs.
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
