@@ -194,6 +194,7 @@ export class HallRun {
     for (const [of, slot] of Object.entries(places)) { if (found.includes(of)) { this.self.lays(of, slot); } }
     if (charms) { this.self.keeps(charms); }
     if (charms?.signs) { this.self.signs(charms.signs); }
+    fight.slots.fills(kept.left);
     this.dressed();
     [this.got, this.offers, this.receipts, fight.tick] = [got, undefined, [], tick];
     for (const [kind, great, n, x, y, hp] of foes) {
