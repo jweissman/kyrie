@@ -112,12 +112,12 @@ export class FigurePlayed implements Crowd {
   }
   // On the floor itself, and not on a sheet, for whoever sees them from their own eyes. from: the first square of the
   // place that the eyes are told by.
-  stand(all: readonly Stood[], { from: [x, y], up, canvas, seconds, eyed, light }: Standing): void {
+  stand(all: readonly Stood[], { from: [x, y], up, ground, canvas, seconds, eyed, light }: Standing): void {
     const who = all.filter(one => this.draws(one));
     if (!who.length) { return; }
     const people = this.moved(who.map(one => [one, [one.at[0] - x, one.at[1] - y]] as const), seconds);
     this.crowd!.draw({ ...FigurePlayed.sight(1, canvas, seconds), eyed },
-      people.map((p, i) => ({ ...p, up, light: light(who[i]!) })));
+      people.map((p, i) => ({ ...p, up: ground?.at(who[i]!.at) ?? up, light: light(who[i]!) })));
   }
   private moved(all: readonly (readonly [Stood, readonly [number, number]])[], seconds: number): Somebody[] {
     this.loose.begins();

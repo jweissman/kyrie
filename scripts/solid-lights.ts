@@ -1,6 +1,7 @@
 import { join } from 'node:path';
 import { ArenaBook } from './arenas/arena-book';
 import { SoftLight } from '../web/solids/soft-light';
+import { SolidFile } from '../web/solids/solid-file';
 import { SolidPlaces } from '../web/solids/solid-places';
 
 // The light that comes about corners in each place made of solids, worked out as the site is built (SoftLight), beside
@@ -10,7 +11,9 @@ export class SolidLights {
   static async put(site: string, shown: readonly { kind: string; key: string }[]): Promise<void> {
     const names = new Set(shown.flatMap(({ kind, key }) => ArenaBook.all.laid(kind, key).storeyed?.solids?.of ?? []));
     for (const name of names) {
-      await Bun.write(join(site, `arenas/made/${name}.light`), new SoftLight(SolidPlaces.of(name)!).bytes());
+      const place = SolidPlaces.of(name)!, to = join(site, `arenas/made/${name}`);
+      await Bun.write(`${to}.light`, new SoftLight(place).bytes());
+      if (SolidPlaces.filed.includes(name)) { await Bun.write(`${to}.solids`, SolidFile.bytes(place)); }
     }
   }
 }

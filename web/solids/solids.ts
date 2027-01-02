@@ -129,8 +129,8 @@ export class Solids {
       ways: [way, aside, Ways.cross(way, aside)], round: 0.018, rough: 0.008, fine: 0.9, ...look });
   }
   turned([x, y, z]: V, line: Line, stuff: Finish['stuff'], { sides = 18, shade = 1, lean: [a, b] = [0, 0],
-    cast = true }: Turned = {}): void {
-    const own = this.chance.next(), seed = own * 50, told = [stuffs.indexOf(stuff), own, 0, shade];
+    cast = true, aloft }: Turned = {}): void {
+    const own = this.chance.next(), seed = own * 50, told = [stuffs.indexOf(stuff), own + 2 * (aloft ?? 0), 0, shade];
     const ids = line.flatMap(([r, up], i) => {
       const was = line[Math.max(0, i - 1)]!, next = line[Math.min(line.length - 1, i + 1)]!;
       const [out, rise] = [next[0] - was[0], next[1] - was[1]];
@@ -145,8 +145,9 @@ export class Solids {
     if (cast) { this.bodies.push(new TurnedBody([x, y, z], line)); }
   }
   // What hangs, as so many places across and down.
-  hung({ many: [wide, tall], at, out = [0, 1, 0], about, worn, stuff, shade = 1, whole }: Hung): void {
-    const own = this.chance.next() + (whole ? 1 : 0), ids: number[] = [];
+  hung({ many: [wide, tall], at, out = [0, 1, 0], about, worn, stuff, shade = 1, whole, cast = !!about,
+    aloft }: Hung): void {
+    const own = this.chance.next() + (whole ? 1 : 0) + 2 * (aloft ?? 0), ids: number[] = [];
     for (let i = 0; i <= tall; i++) {
       for (let k = 0; k <= wide; k++) {
         const [a, b] = [k / wide, i / tall], here = at(a, b);
@@ -157,7 +158,7 @@ export class Solids {
           [stuffs.indexOf(stuff), own, worn?.(here[0], here[1]) ?? 0, shade]));
       }
     }
-    this.nets.push({ cast: !!about, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
+    this.nets.push({ cast, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
   }
   // What is long and round. It is known by balls along it, for the light about it.
   tube(tube: Tube): void {

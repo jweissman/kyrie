@@ -27,7 +27,7 @@ export class Dapple {
     return this.kept = Uint8Array.from(sum, n => Math.min(255, n * 200));
   }
   // crown: the middle of the ground that lies under it, how far it goes, and how much of the sun it takes.
-  static readonly words = `uniform sampler2D spots; uniform vec4 crown;
+  static readonly words = `uniform sampler2D spots;
 float dappled(vec3 p) {
   if (crown.w <= 0.) { return 1.; }
   vec2 c = p.xy + lamp.xy / lamp.z * (${this.high.toFixed(1)} - p.z); float k = gust(c), t = when.x;
@@ -42,7 +42,7 @@ float dappled(vec3 p) {
     return this.spots()[this.whole(x) + wide * this.whole(y)]! / 255;
   }
   private static whole(n: number): number { return Math.floor((n - Math.floor(n)) * this.wide); }
-  static at({ lamp, crown }: Pick<SolidPlace, 'lamp' | 'crown'>, [x, y, z]: V, t: number): number {
+  static at({ lamp, crown }: { lamp: V; crown?: SolidPlace['crown'] | undefined }, [x, y, z]: V, t: number): number {
     if (!crown) { return 1; }
     const far = (this.high - z) / lamp[2], c = [x + lamp[0] * far, y + lamp[1] * far] as const, k = Breeze.gust(c, t);
     const s = [Breeze.way[0] * k * 0.5 + k * 0.16 * Math.sin(t * 2.3 + c[1] * 0.9),

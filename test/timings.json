@@ -3287,7 +3287,7 @@
     "test/rat-goes.test.ts": 400,
     "test/hall-late.test.ts": 1200,
     "test/gate-town.test.ts": 2800,
-    "test/places-of-solids.test.ts": 6000,
+    "test/places-of-solids.test.ts": 6700,
     "test/hall-joined-browser.test.ts": 340,
     "test/hall-fork.test.ts": 1500,
     "test/arena-people.test.ts": 300,
@@ -3320,6 +3320,8 @@
     "test/small/zx-floor.test.ts": 1224,
     "test/hall-worth.test.ts": 42860,
     "test/hall-sphere.test.ts": 1650,
-    "test/hall-nova.test.ts": 950
+    "test/hall-nova.test.ts": 950,
+    "test/forest-road.test.ts": 5700,
+    "test/forest-stand.test.ts": 8500
   }
 }

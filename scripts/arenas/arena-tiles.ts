@@ -1,4 +1,4 @@
-import { readdirSync, rmSync } from 'node:fs';
+import { mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { Worker } from 'node:worker_threads';
 import { Overhead, StructurePlan, type FloorPlan, type Structure } from 'kyr-cartographer';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
@@ -26,6 +26,12 @@ export class ArenaTiles {
   static async write(folder: string, what: string, key: string, most = TileHands.most): Promise<void> {
     const { plan, sheet } = what.endsWith('.json') ? await this.kept(what) : this.arena(what, key), { kind } = sheet;
     const from = performance.now(), over = Overhead.of(plan), to = `${folder}/${kind}`;
+    // No flat picture shows ground that rises and falls: it is seen in solids alone.
+    if (sheet.storeyed?.ground) {
+      mkdirSync(to, { recursive: true });
+      await Bun.write(`${folder}/${kind}.json`, JSON.stringify({ ...sheet, picture: { ...TilePart.how, tiles: [] } }));
+      return;
+    }
     // Tiles of a floor that was here before are not left among its own.
     rmSync(to, { recursive: true, force: true });
     const hands = TileHands.of(most);
