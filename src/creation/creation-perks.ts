@@ -34,10 +34,12 @@ export class CreationPerks {
   }
   // The perk asked: a row each, a page of them at a time (CreationPages: three and More…), what it gives beside its
   // name, and its whole account as it is considered.
+  // The emblems are read once for the page, not once a row: every trait of the catalog is gone over for them.
   static step(perks: Catalog['perks']): CreationStep {
+    const emblems = this.emblems;
     return { id: 'perk', ask: 'Choose your perk', present: 'rows', emblems: true,
       cards: perks.map(x => ({ id: x.id, name: x.name, line: x.line, say: this.said(x),
-        emblem: this.emblems[x.id] ?? (x.lot ? this.kit[x.lot] : x.id), ...x.gives ? { aside: x.gives } : {},
+        emblem: emblems[x.id] ?? (x.lot ? this.kit[x.lot] : x.id), ...x.gives ? { aside: x.gives } : {},
         ...x.buys ? { whole: true as const } : {} })) };
   }
   // The one a life begun at once is given, by its name, so the same life is given the same.

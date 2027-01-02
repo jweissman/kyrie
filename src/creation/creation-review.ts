@@ -34,10 +34,12 @@ export class CreationReview {
   // grammar of commitment in turn (the owner, 28 November, evening: "we should use character creation flow as a way to
   // _document_ all the different ways we ask you to commit (ie short press/single tap, long press, 'ultralong' press"):
   // first the steps a press takes, then those a hold takes, and last the long hold that makes the life.
+  // Coming to a row (the pointer over it, the arrow keys on it) or pressing it tells of it beside the question; holding
+  // it takes it and goes on. Said nowhere, the first cold play's reader pressed Catfolk to read of it, and it was
+  // chosen (OR-255, P2, P4); a tap had then still taken a sign blind on a phone (OR-1975).
   static readonly hows = { tap: 'Press one to choose it.',
     hold: 'From here a choice is held: press one to read of it; hold it, or press it again, to take it. Back undoes the choice.',
     made: 'Hold it a long while to make your character.' };
-  static readonly how = CreationReview.hows.hold;
   // Setting out, the making's last: the long hold (Presses.made).
   static readonly made: Held = Presses.made('Make this life');
   // What the row says once it is taken, held lit until the life's first page comes (OR-10027: the careful reader's

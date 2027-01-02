@@ -6,6 +6,7 @@ import type { Starting } from './engine-starts';
 import type { Catalog, Member, Setting } from '../../src/creation/protocol';
 import type { Memorial } from '../../src/memorial';
 import type { PageHints } from '../../src/creation/opening-pages';
+import { CreationReading } from '../../src/creation/creation-reading';
 import { CreationReview, type Reviewed } from '../../src/creation/creation-review';
 import type { Held } from '../../src/presentation/press';
 import { CreationPortrait, type Portrait } from '../../src/creation/creation-portrait';
@@ -70,7 +71,11 @@ export class EngineCreation {
   // The page of the step asked turned to (More…, a creation choice of its own: page), let go when the step changes.
   private turned = { at: '', n: 0 };
   state(): CreationState {
-    const flow = this.made(), turned = this.turned, origin = flow.circumstance();
+    const flow = this.made();
+    return CreationReading.reading(flow, () => this.read(flow));
+  }
+  private read(flow: CreationFlow): CreationState {
+    const turned = this.turned, origin = flow.circumstance();
     // Each step its page and its ways out, so that a client gone on to a step before the engine's answer draws that
     // step's own (ReaderOpening.pressed), never the step it left.
     const learn = flow.learn(), asked = [...flow.steps(), ...flow.spells()];
