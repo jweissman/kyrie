@@ -33,6 +33,8 @@ export class SolidPlaces {
   static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner', 'wending-cross'];
   // Whether the sun is on one, which is known before it is made, for the card to begin on its programs.
   static byDay(name: string): boolean { return name !== 'quay-bay' && name !== 'palace-court'; }
+  // And whether anything in it has leaves (Airy).
+  static leafy(name: string): boolean { return name === 'grove-corner' || name === 'wending-cross'; }
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }

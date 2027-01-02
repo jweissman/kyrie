@@ -14,7 +14,7 @@ class Making {
   people = 0;
   readonly hall = new HallMaking({ has: this.had.bind(this), made: this.made.bind(this) } as unknown as GlCard,
     { ahead: async (): Promise<void> => { this.people++; return Promise.resolve(); } } as unknown as FigureSheet);
-  readonly wants = HallMaking.wants({} as Arena, [{ piers: [], fires: [] }]);
+  constructor(readonly wants = HallMaking.wants({} as Arena, [{ piers: [], fires: [] }])) {}
   private static named({ source, corners = '' }: Shaders): string { return corners + source; }
   private had(one: Shaders): boolean { return this.has.has(Making.named(one)); }
   // A card has it at the second time of asking.
@@ -47,4 +47,9 @@ test('the hall comes in with its floor, its light and whoever plays, and the res
   }
   expect(came).toEqual(['flames', 'water', 'net', 'mirror', 'thrown']);
   expect(making.people).toBe(1);
+});
+test('a place of solids waits for what draws whoever is there, and no spell is made for it', async () => {
+  const making = new Making(HallMaking.wants({ storeyed: { up: 0, solids: { of: 'green', at: [0, 0] } } } as unknown as Arena, []));
+  await making.ahead(true);
+  expect([making.has.size, making.hall.ready(making.wants).flames]).toEqual([7, true]);
 });

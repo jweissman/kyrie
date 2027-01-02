@@ -1,6 +1,6 @@
 import type { ArenaPainter, Picture } from './arena-painter';
-import type { ArenaPlay } from './arena-play';
 import { ArenaTiles } from './arena-tiles';
+import type { Arena } from './arena-types';
 
 // The pictures of what is loose in an arena, every kind and the pieces it breaks to, each held on a canvas of its own
 // from the start: a picture first drawn when a thing breaks is only then made ready by the page, which stands still for
@@ -8,14 +8,22 @@ import { ArenaTiles } from './arena-tiles';
 export class ArenaStrips {
   private readonly held = new Map<string, Picture>();
   private over = false;
-  constructor({ arena: { kinds = {}, loose = [], crystals = [], errands = [], roosts = [] } }:
-    Pick<ArenaPlay, 'arena'>,
-    private readonly painter: ArenaPainter,
+  private asked = false;
+  // Those of a place of solids are asked for once it stands, when it is known which things are drawn in the round there
+  // and by no picture.
+  constructor(private readonly arena: Arena, private readonly painter: ArenaPainter,
     private readonly wake: () => void) {
+    if (!arena.storeyed?.solids) { this.asks(); }
+  }
+  asks(): void {
+    if (this.asked) { return; }
+    this.asked = true;
+    const { arena, arena: { kinds = {}, loose = [], crystals = [], errands = [], roosts = [] }, painter } = this;
     const takes = errands.filter(e => e.does === 'takes');
     const letters = [...takes.some(e => !e.within) ? ['letter'] : [], ...takes.some(e => e.within) ? ['flame'] : []];
     const birds = roosts.length ? ['dove'] : [];
-    const used = [...new Set([...letters, ...birds, ...loose.map(l => l.kind), ...crystals.map(c => `gem-${c.cut}`)])]
+    const flat = loose.map(l => l.kind).filter(kind => !painter.rounds?.(arena, kind));
+    const used = [...new Set([...letters, ...birds, ...flat, ...crystals.map(c => `gem-${c.cut}`)])]
       .flatMap(k => kinds[k] ? [kinds[k]] : []);
     // The whole things first, and their pieces after.
     const rest = used.flatMap(k => [...k.broken ?? [], ...k.lit ? [k.lit] : [], ...k.spilled ? [k.spilled] : []]);
