@@ -12,11 +12,12 @@ export class Stature {
 
   private static readonly arms = Bones.still.arms;
   static readonly weapon = Bones.grip(this.arms[1]);
+  static readonly wrist = Space.plus(this.weapon, Bones.wrist);
   static readonly shield = Space.between(this.arms[0].elbow, this.arms[0].hand, 0.55);
 
   static fixed(bone: number, ink: number): V | undefined {
     if (bone === Bone.head || bone === Bone.round) { return this.centre; }
-    if (bone === Bone.right) { return this.weapon; }
+    if (bone === Bone.right) { return this.wrist; }
     if (bone === Bone.fore && (ink === Ink.wood || ink === Ink.steel || ink === Ink.shield)) { return this.shield; }
     return;
   }

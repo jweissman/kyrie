@@ -1495,10 +1495,12 @@ Feature: Dungeons and sites
       The workshop (bun scripts/models/build.ts) draws every model in six poses. Both human builds share their clothes,
       grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
       Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
-      tried at either end of each measurement (DR-755, DR-756, test/beasts.test.ts)
+      tried at either end of each measurement. The irises meet the whites and the beards follow
+      the moving jaw from the lower lip to the throat (DR-755, DR-756, DR-761, test/beasts.test.ts)
       The dressed human keeps 1,200 triangles or fewer with a cloak, weapon, shield and charm.
       The thumb joins the palm. The fingers turn around the haft and clear the guard through a stroke
-      (DR-757, DR-759, DR-760, test/small/figure-mesh.test.ts, test/beasts.test.ts, test/small/figure-carried.test.ts)
+      The wrist stays at the end of the forearm and the blade keeps its length between poses
+      (DR-757, DR-759, DR-760, DR-762, test/small/figure-mesh.test.ts, test/beasts.test.ts, test/small/figure-carried.test.ts)
       The two human builds and the nine sitters stand close to eight heads tall, measured without
       hair, hats or boots on the common rest pose (DR-758, test/beasts.test.ts)
     Status: open (1 Jan)

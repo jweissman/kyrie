@@ -1,9 +1,9 @@
 import type { Loosing } from '../arena-painter';
 import { Bones } from './bones';
-import type { Pose } from './joints';
+import { Joints, type Pose } from './joints';
 import type { Move } from './moves';
 import { Stances, type Stance } from './stances';
-import type { V } from './space';
+import { Space, type V } from './space';
 
 export type Deed = 'strike' | 'fall' | 'cast';
 
@@ -14,8 +14,8 @@ export class Deeds {
   // A blow by its moments: when; how far round from before them the hand is, to the right; how high and how far out it
   // is; and how much of the arm is given to it.
   private static readonly blow: readonly (readonly [when: number, round: number, high: number, out: number,
-    given: number])[] = [[0, 0.9, 62, 24, 0], [0.22, 1.75, 92, 26, 1], [0.5, 0, 84, 33, 1], [0.68, -1.15, 70, 28, 1],
-    [1, 0.5, 62, 24, 0]];
+    given: number])[] = [[0, 0.9, 62, 24, 0], [0.28, 1.34, 86, 28, 1], [0.5, 0, 75, 36, 1], [0.68, -0.5, 68, 36, 1],
+    [0.84, 0.68, 69, 34, 0.56], [1, 0.5, 62, 24, 0]];
   // A spell cast by the left hand: when; where the hand is, to the right, before them and up; how far the chest is
   // turned after it and how far it leans; and how much of the arm is given to it. It is drawn back beside the head,
   // thrown, held out a moment, and let sink.
@@ -51,7 +51,9 @@ export class Deeds {
     return [...now.slice(0, 5), i === 1 ? Math.max(was, now[5]!) : now[5]!];
   }
   // How far out the arm is, from 0 to 1, so long since.
-  static given(how: Pick<Loosing, 'since' | 'was'>): number { return how.since >= this.flung ? 0 : this.fling(how)[5]!; }
+  static given(how: Pick<Loosing, 'since' | 'was'>): number {
+    return how.since >= this.flung ? 0 : this.fling(how)[5]!;
+  }
   // Toward what is behind them it goes only as far round as an arm and a chest do.
   private static round(aim: number): number { return Math.max(-2.4,
     Math.min(1.9, Math.atan2(Math.sin(aim), Math.cos(aim)))); }
@@ -107,13 +109,16 @@ export class Deeds {
     const t = (part - a[0]) / (b[0] - a[0]), ease = t * t * (3 - 2 * t);
     const [round, high, out, given] = [1, 2, 3, 4].map(k => a[k]! + (b[k]! - a[k]!) * ease) as
       [number, number, number, number];
-    const to: V = [10 + Math.sin(round) * out, Math.cos(round) * out, high], own: V = pose.right ?? [0, 0.6, -0.6];
-    const way: V = [Math.sin(round), Math.cos(round), 0.25], still = move === 'stand';
+    if (!given) { return pose; }
+    const arc: V = [10 + Math.sin(round) * out, Math.cos(round) * out, high], still = move === 'stand';
+    // Both the approach and recovery start from the arm's target in this actual stance.
+    const by = given + (right.to ? right.by ?? 1 : 0) * (1 - given);
+    const to = right.to && by ? Space.between(right.to, arc, given / by) : arc;
     return { ...pose, down: (pose.down ?? 0) + (still ? 3 * given : 0), lean: (pose.lean ?? 0) + 0.16 * given,
       twist: (pose.twist ?? 0) * (still ? 1 : 1 - given) + 0.34 * (round - 0.3) * given,
-      arms: [left, { ...right, to, by: Math.max(given, right.by ?? 0) }],
+      arms: [left, { ...right, to, by }],
       feet: still ? this.set(pose.feet, given) : pose.feet,
-      right: own.map((n, k) => n + (way[k]! - n) * given) as unknown as V };
+      stroke: { rest: new Joints(0, pose).arms[1], given } };
   }
   // The left foot before them and the right behind, for whoever strikes where they stand.
   private static set([one, other]: Pose['feet'], given: number): Pose['feet'] {

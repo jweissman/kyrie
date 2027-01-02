@@ -14,18 +14,14 @@ type Row = readonly V[];
 export class PeopleMesh {
   private readonly hand: V;
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
-    const { short, long } = PeopleMesh;
     this.hand = Bones.grip(to.j.arms[1]);
     by.part('kerchief', () => { this.kerchief(); });
     by.part('waves', () => { this.waves(); }, true);
     by.part('forelock', () => { this.forelock(); }, true);
     by.part('earrings', () => { this.earrings(); });
-    by.part('trimmed', () => { this.beard(PeopleMesh.trimmed); }, true);
     by.part('knot', () => { this.knot(); });
     by.part('cap', () => { this.cap(); });
     by.part('locks', () => { this.locks(); }, true);
-    by.part('beard', () => { this.beard(short); }, true);
-    by.part('great beard', () => { this.beard([...short.slice(0, 2), ...long]); }, true);
     by.part('horns', () => { for (const side of [-1, 1]) { this.horn(side); } });
     by.part('points', () => { for (const side of [-1, 1]) { this.point(side); } });
     by.part('axe', () => { this.axe(); });
@@ -131,19 +127,6 @@ export class PeopleMesh {
     for (const [from, ink] of PeopleMesh.mends) { this.by.apart(); this.sewn(all.slice(from, from + 2), ink); }
   }
   private static readonly mends = [[2, Ink.trim], [10, Ink.hood], [22, Ink.cloak], [28, Ink.trim]] as const;
-  // The right half of each row of a beard, from the middle out.
-  private static readonly trimmed: readonly Row[] = [
-    [[0, 11.3, -6.9], [3.8, 10.2, -6.2], [7.72, 7.03, -4.2], [8.6, 0.45, -1.5]],
-    [[0, 12, -9.7], [4.4, 10.2, -9.5], [8.05, 5.4, -8], [8, 0.3, -6.9]],
-    [[0, 10.6, -12.1], [3.3, 9, -11.6], [5.8, 5.1, -9.8], [5.6, 1.1, -8.3]],
-    [[0, 3.6, -10.9], [1.9, 3.3, -10.7], [3.1, 2.1, -9.5], [4, 0.6, -8.1]]];
-  private static readonly short: readonly Row[] = [
-    [[0, 11.1, -6.6], [3.4, 9.7, -6], [6.5, 6.4, -3], [7.9, 0.6, -0.6]],
-    [[0, 11.9, -9.8], [3.8, 10, -9.6], [6.8, 5.6, -7.6], [7.4, 0.8, -6]],
-    [[0, 9.6, -15.6], [2.6, 8.6, -14], [4.4, 5, -12], [4.8, 2, -10]]];
-  private static readonly long: readonly Row[] = [
-    [[0, 13, -16], [4.6, 11, -15.4], [6.8, 6.6, -13], [5.6, 3.4, -11]],
-    [[0, 11.6, -27], [2, 11, -25], [3.6, 9.4, -21], [4, 7, -16]]];
   // How high each row of long hair is, how far out it lies, and how far it hangs on the chest and not on the head.
   private static readonly falls = [[5.6, 1.06, 0], [-3, 1.1, 0], [-11, 1.02, 0.4], [-20, 1.14, 1]] as const;
   private at(off: V, bones: readonly [number, number?, number?], dark = 1): number {
@@ -152,10 +135,6 @@ export class PeopleMesh {
   }
   private sheets(rows: readonly (readonly number[])[]): void {
     for (let i = 1; i < rows.length; i++) { this.by.sheet(rows[i - 1]!, rows[i]!); }
-  }
-  private beard(rows: readonly Row[]): void {
-    this.sheets(rows.map((row, i) => [...row.slice(1).reverse().map(([x, y, z]): V => [-x, y, z]), ...row]
-      .map(off => this.at(off, [Bone.head], 1 - 0.06 * i))));
   }
   // From under the crown, behind the ears and over the nape, and down between the shoulders.
   private locks(): void {
@@ -216,7 +195,7 @@ export class PeopleMesh {
     }
   }
   private spear(): void {
-    this.shaft(-58, 62);
+    this.shaft(-Bones.shaft, 62);
     const { by, hand } = this, foot = this.ring(60, [1.6, 1], Ink.steel), wide = this.ring(68, [3.4, 1], Ink.steel);
     this.to.limbs([foot, wide]);
     by.shut(wide, by.corner({ at: Space.plus(hand, Space.up, 82), on: Space.plus(hand, Space.up, 72),

@@ -99,8 +99,8 @@ export class Mesh {
     for (let i = own ? 1 : 0; i < (own ? n - 1 : n); i++) { this.face(point ?? ring[0]!, ring[i]!,
       ring[(i + 1) % n]!); }
   }
-  // A finger and a thumb share their roots with the palm. A single centre cannot distinguish
-  // inside from outside there. Carry the winding of the first triangle across their shared edges.
+  // On a folded surface like the fingers or the underside of a beard a single centre cannot
+  // distinguish inside from outside. Carry the first triangle's winding across shared edges.
   skin(name: string, make: () => void): void {
     const start = this.faces.length;
     this.part(name, make);

@@ -47,7 +47,7 @@ export class Likenesses {
         cloth: [82, 75, 67], leather: [121, 82, 47], trim: [147, 115, 68] },
     },
     'sitting-merlin': {
-      build: 'man', hair: ['locks', 'trimmed', 'moustache', 'cap'], dress: { robe: true },
+      build: 'man', hair: ['locks', 'full beard', 'moustache', 'cap'], dress: { robe: true },
       face: { temples: -0.46, forehead: 0.84, breadth: 0.39, lips: -0.26,
         brow: 0.16, slope: -0.28, eyes: -0.62, spacing: -0.22, nose: 0.95, bridge: 0.56,
         cheeks: -0.94, mouth: -0.25, jaw: -0.35, chin: 0.05, ears: 0.08 },
@@ -71,7 +71,7 @@ export class Likenesses {
         cloth: [40, 41, 57], trim: [207, 172, 125] },
     },
     'sitting-smith': {
-      build: 'man', hair: ['trimmed', 'moustache', 'forelock'], dress: { body: 'leather' },
+      build: 'man', hair: ['full beard', 'moustache', 'forelock'], dress: { body: 'leather' },
       face: { temples: 0.86, forehead: -0.35, breadth: 0.81, lips: -0.06,
         brow: -0.28, slope: 0.12, eyes: -0.48, spacing: 0.44, nose: -0.36, bridge: -0.48,
         cheeks: 0.82, mouth: 0.66, jaw: 0.78, chin: 0.22 },

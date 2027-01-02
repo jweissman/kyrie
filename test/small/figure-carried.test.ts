@@ -3,12 +3,14 @@ import { ArenaFigure } from '../../web/arenas/arena-figure';
 import { ArenaGait } from '../../web/arenas/arena-gait';
 import { ArenaWalk } from '../../web/arenas/arena-walk';
 import { Bone, Bones } from '../../web/arenas/figure/bones';
+import { Deeds } from '../../web/arenas/figure/deeds';
 import { FigureMesh } from '../../web/arenas/figure/figure-mesh';
 import { Joints } from '../../web/arenas/figure/joints';
 import { Moves, type Move } from '../../web/arenas/figure/moves';
 import { Poses } from '../../web/arenas/figure/poses';
 import { Space, type V } from '../../web/arenas/figure/space';
 import type { Stance } from '../../web/arenas/figure/stances';
+import { Stature } from '../../web/arenas/figure/stature';
 import { Nested } from '../support/figure-nested';
 
 // How a staff is carried, and how the feet go with the floor (OR-14304). Lengths are in hundredths of a square.
@@ -19,7 +21,7 @@ const parts = (move: Move): number[] => Array.from({ length: Moves.moments[move]
 // The foot of the staff, the hand on it, and its head.
 const staff = (move: Move, part: number): [V, V, V] => {
   const rows = Bones.of(Poses.of(mage, move, part));
-  return [-58, 0, 64].map(up => Bones.moved(rows, Bone.right, [hand[0], hand[1], hand[2] + up])) as [V, V, V];
+  return [-Bones.shaft, 0, 64].map(up => Bones.moved(rows, Bone.right, Space.plus(hand, Space.up, up))) as [V, V, V];
 };
 
 test('the wrist stays behind the knuckles through both a sword stroke and a thrust', () => {
@@ -32,9 +34,30 @@ test('the wrist stays behind the knuckles through both a sword stroke and a thru
         .map((x, k) => x + t * (poses.rows[b * Bones.wide + k]! - x));
       const wrist = Bones.moved(rows, Bone.hand + 1, rest.hand), centre = Bones.moved(rows, Bone.right, hand);
       const forward = Space.unit(Bones.moved(rows, Bone.right, [1, 0, 0], true));
+      const elbow = Bones.moved(rows, Bone.fore + 1, rest.elbow), arm = Space.unit(Space.from(elbow, wrist));
+      const joint = Bones.moved(rows, Bone.right, Stature.wrist);
+      expect(Math.hypot(...Space.from(joint, wrist)), stance).toBeLessThan(0.001);
+      expect(Space.dot(arm, forward), stance).toBeGreaterThan(0.85);
+      expect(Space.dot(arm, Space.unit(Space.from(wrist, centre))), stance).toBeGreaterThan(0.83);
       expect(Space.dot(Space.from(wrist, centre), forward), stance).toBeGreaterThan(4);
       if (last) { expect(Space.dot(forward, last), stance).toBeGreaterThan(0.7); }
       last = forward;
+    }
+  }
+});
+
+test('the guard starts and finishes at the carried wrist and hilt, even in mid-step', () => {
+  const stance = 'square free blade shield';
+  for (const move of ['stand', 'walk', 'run'] as const) {
+    for (const step of [0, 0.25, 0.5, 0.75]) {
+      const carried = Poses.bones(stance, move, step);
+      for (const t of [0, 1]) {
+        const strike = Deeds.going(stance, move, ['strike', t, step]);
+        for (const bone of [Bone.fore + 1, Bone.hand + 1, Bone.right]) {
+          const k = bone * 12;
+          expect(strike.slice(k, k + 12)).toEqual(carried.slice(k, k + 12));
+        }
+      }
     }
   }
 });
@@ -43,7 +66,7 @@ describe('a staff, as its bearer goes', () => {
   // It is square to the fore-arm, or nearly so, or nobody could have hold of it.
   test('at a run it is aslant in the fist, its head before them and up, and clear of the floor', () => {
     for (const part of parts('run')) {
-      const [foot, held, head] = staff('run', part), up = (head[2] - foot[2]) / 122;
+      const [foot, held, head] = staff('run', part), up = (head[2] - foot[2]) / (Bones.shaft + 64);
       const { elbow, hand: fist } = new Joints(0, Poses.of(mage, 'run', part)).arms[1];
       const grip = Space.dot(Space.unit(Space.from(elbow, fist)), Space.unit(Space.from(foot, head)));
       expect(Math.abs(grip), `${part}`).toBeLessThan(0.45);

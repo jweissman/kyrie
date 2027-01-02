@@ -20,8 +20,8 @@ The look texture grows by one RGBA texel per look. There are no additional bones
 
 | Selection | Before | After |
 | --- | ---: | ---: |
-| Bare human including head and hair | 520 | 496 |
-| Head and hair | 152 | 146 |
+| Bare human including head and hair | 520 | 498 |
+| Head and hair | 152 | 148 |
 | Both hands | 42 | 48 |
 | Elephant | 478 | 497 |
 | All 57 entries of beasts.json, one of each | 24,496 | 24,587 |
@@ -46,10 +46,10 @@ roll away from the ground. The wrist, knees and boots use the existing bones.
 
 | Outfit | Triangles including gear |
 | --- | ---: |
-| Tunic | 991 |
-| Robe | 949 |
-| Leather, sword and shield | 1075 |
-| Warrior in mail with cloak, helm, sword and shield | 1182 |
+| Tunic | 1003 |
+| Robe | 961 |
+| Leather, sword and shield | 1077 |
+| Warrior in mail with cloak, helm, sword and shield | 1184 |
 
 The budget is 1,200 per dressed human. A plain tunic or robe has room for the portrait head.
 An open hand uses 84 triangles and the closed hand behind a shield uses 36. Each thumb shares its
@@ -57,6 +57,10 @@ root with the palm. The weapon hand uses 144 triangles. Look down the shaft in t
 then turn to the side and scrub through a strike. The fingers cross the shaft, the thumb lies across
 the fingers and the wrist follows the knuckles. The hollow grasp shares the weapon bone and needs
 no extra joint. The measurement pose puts the weapon down and opens the hand.
+
+Check the guard from the side in Strike. The hand begins and ends in its carrying pose. The forearm
+sets the plane of the cut, and the wrist is the pivot for the adult width adjustment. Between two
+poses both renderers restore perpendicular axes around that joint so that the blade keeps its length.
 
 Under armour the sleeves keep their simpler cut. A charm leaves less room for trimming, and under
 a cloak the mail can keep its simpler cut too. The heaviest hoods and cowls with a shield keep
@@ -78,8 +82,8 @@ Side show the build in clay. The dressed pair uses that build's ruler so that a 
 The gold line is the chin. The numbers below use the actual head length for the selected sitter.
 
 Measure the scalp and soles on the common rest pose. Take the lowest point of the projecting jaw,
-excluding the throat. The two default builds go from 5.11 to 7.73 heads. The nine sitters span
-7.62 to 7.77. The shoulder and hip markers are joint centres. The wrist is the root of the hand.
+excluding the throat. The two default builds go from 5.12 to 7.75 heads. The nine sitters span
+7.60 to 7.80. The shoulder and hip markers are joint centres. The wrist is the root of the hand.
 The elbows and knees have a slight bend in this pose.
 
 The adult flag occupies the fourth byte of the size texel. The head shrinks about the chin and
@@ -105,21 +109,25 @@ or assignment of these paintings to random townspeople.
 
 | Sitting | Dressed triangles | Main features |
 | --- | ---: | --- |
-| Circe | 1043 | Raised brow, tapered chin, swept hair and gold drops |
-| Archer | 991 | Wide-set eyes, short nose and forward chin |
-| Diotima | 1027 | High cheeks, broad chin and grey waves |
-| Hector | 1141 | Strong bridge, dark forelock, cropped beard and spear |
-| Merlin | 1081 | Long nose, hollow cheeks, pale beard and plum cap |
-| Bradamante | 1077 | Prominent bridge, forward chin and banded headcloth |
-| Priest | 997 | Exposed scalp, narrow lids and a short grey beard |
-| Smith | 1059 | Broad temples, wide nose, full cheeks and brown beard |
-| Sappho | 1001 | Open eyes, short nose, full upper lip and forelock |
+| Circe | 1055 | Raised brow, tapered chin, swept hair and gold drops |
+| Archer | 1003 | Wide-set eyes, short nose and forward chin |
+| Diotima | 1039 | High cheeks, broad chin and grey waves |
+| Hector | 1175 | Strong bridge, dark forelock, cropped beard and spear |
+| Merlin | 1115 | Long nose, hollow cheeks, pale beard and plum cap |
+| Bradamante | 1089 | Prominent bridge, forward chin and banded headcloth |
+| Priest | 1031 | Exposed scalp, narrow lids and a short grey beard |
+| Smith | 1093 | Broad temples, wide nose, full cheeks and brown beard |
+| Sappho | 1013 | Open eyes, short nose, full upper lip and forelock |
 
 Each slider runs from −1 to 1. Nose length moves the tip forward and down. Bridge relief raises the bridge
 independently of nose width. Brow tilt also moves the outer corner of the eye. The fifteen measurements and body build
 take four RGBA pixels, one more than the first figure workshop. Each look now takes 112 bytes. The named
-portrait replaces the basic 108 triangles of the head with 186, including the neck. Hair and accessories are
+portrait replaces the basic 110 triangles of the head with 198, including the neck. Hair and accessories are
 separate. The detailed eye rim, nose, ears and lips share the rest pose and shader of the common head.
 Each vertex still takes at most two displacements. Normals stay at their rest values.
-At extreme combinations a lid or beard can intersect the face. The paintings give one
+
+The irises share their borders with the whites and lids. The beard rim follows the same landmarks,
+bones and displacements as the face. Turn Hector and the Priest past profile and tilt up under the jaw,
+then compare the fuller cut on Merlin and the Smith. Change jaw width, lip fullness and chin projection.
+At extreme combinations the interior of a beard or a lid can still intersect the face. The paintings give one
 view each, so the depth of the face, its far side and the back of the hair are interpretations.

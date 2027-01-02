@@ -61,7 +61,7 @@ void main() {
     centre = vec3(${Stature.centre.join(', ')});
     whole = centre + (whole - pivot) * ${Stature.head};
   } else if (adult && held) {
-    centre = shield ? vec3(${Stature.shield.join(', ')}) : vec3(${Stature.weapon.join(', ')});
+    centre = shield ? vec3(${Stature.shield.join(', ')}) : vec3(${Stature.wrist.join(', ')});
   } else if (adult && int(hung.x) >= ${Bone.skirt} && int(hung.x) < ${Bone.cloak}) {
     float ease = min(1., ${Stature.depth} + .5 * max(0., to[0].x - 1.));
     whole.x *= ease;
@@ -72,6 +72,16 @@ void main() {
     centre.x = mix(axis, centre.x, ${Stature.depth});
   }
   vec3 p = vec4(whole, 1) * to, on = vec4(centre, 1) * to;
+  vec3 normal = vec4(way, 0) * to;
+  // Mixing two turns shortens the blade. Keep the interpolated wrist and rebuild
+  // the rigid frame of the entire grasp there, including the normals.
+  if (adult && int(hung.x) == ${Bone.right}) {
+    vec3 knuckles = normalize(vec4(1, 0, 0, 0) * to);
+    vec3 across = normalize(cross(vec4(0, 0, 1, 0) * to, knuckles));
+    mat3 grip = mat3(knuckles, across, cross(knuckles, across));
+    p = on + grip * (whole - centre);
+    normal = grip * way;
+  }
   if (adult) {
     // Turn the head as a solid, including everything worn on it.
     p.y = skull || held ? p.y - on.y * (1. - ${Stature.across}) : p.y * ${Stature.across};
@@ -82,7 +92,7 @@ void main() {
   // Bent over their feet, which stay where they are.
   p.xy += leans.xy * max(0., p.z);
   on.xy += leans.xy * max(0., on.z);
-  turned = turn * (vec4(way, 0) * to);
+  turned = turn * normal;
   colour = texelFetch(looks, ivec2(int(hung.w), int(pose.w)), 0).rgb * light * (1. - black);
   // Whether it is a beast; and how large it is, along the floor and from that to its crown.
   vec3 own = form.rgb * vec3(1, 255. / 64., 255. / 64.);

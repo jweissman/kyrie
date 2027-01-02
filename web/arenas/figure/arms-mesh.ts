@@ -24,8 +24,8 @@ export class ArmsMesh {
   }
   // As tall as they are, held by its middle, with a knot of wood at its head.
   private staff(): void {
-    const { by, to } = this, rings = ([[-58, 1.1], [52, 1.5], [58, 3.2], [64, 2]] as const).map(r => this.ring(r,
-      Ink.wood, 5));
+    const { by, to } = this;
+    const rings = ([[-Bones.shaft, 1.1], [52, 1.5], [58, 3.2], [64, 2]] as const).map(r => this.ring(r, Ink.wood, 5));
     to.limbs(rings);
     by.shut(rings[3]!);
   }

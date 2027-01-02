@@ -33,7 +33,7 @@ export class FigureMesh {
   // The same displacement on skin, cloth and armour. It dies away before the wrists, neck and knees,
   // leaving the head, the grip of a weapon and the planted feet on the common rig.
   private static fit({ at: [x, y, z], bones: [bone], on, traits }: Corner): V | undefined {
-    if (traits || z <= 39 || z >= 91 || bone === Bone.hand || bone === Bone.hand + 1) { return; }
+    if (traits || bone === Bone.head || z <= 39 || z >= 91 || bone === Bone.hand || bone === Bone.hand + 1) { return; }
     if (Math.abs(on[1]) > 13) {
       const t = Math.min(1, Math.max(0, (on[2] - 55) / 25));
       if (!t) { return; }
