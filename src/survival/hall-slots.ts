@@ -51,7 +51,9 @@ export class HallSlots {
       if (wanted.get(id) !== this.made.get(id)) { this.standing.delete(id); one.ends?.(); }
     }
     for (const [id, how] of wanted) {
-      const one = this.standing.has(id) ? undefined : HallLessons.is(id) ? this.spell(id, where[id])
+      // The first spell goes off by itself as one goes (HallShots).
+      const here = this.standing.has(id) || (id === HallLessons.own && where[id] === 'primary');
+      const one = here ? undefined : HallLessons.has(id) ? this.spell(id, where[id])
         : where[id] ? this.tool(id, where[id]) : this.alone(id);
       this.made.set(id, how);
       if (!one) { continue; }

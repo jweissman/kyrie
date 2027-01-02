@@ -23,8 +23,8 @@ class Films {
     }).map(([name]) => name);
   }
   static get spells(): Asked[] {
-    return HallLessons.ids.flatMap(id => HallPlaces.all(id).map((slot): Asked =>
-      [`${id}, ${slot}`, { spells: [id] }, { at: slot }]));
+    return [...HallLessons.ids.flatMap(id => HallPlaces.all(id).map((slot): Asked =>
+      [`${id}, ${slot}`, { spells: [id] }, { at: slot }])), ['the first, aura', { spells: [HallLessons.own] }, { at: 'aura' }]];
   }
   static get arts(): Asked[] {
     return HallArts.ids.flatMap((id): Asked[] => [[id, { spells: [id] }], [`${id} again`, { spells: [id], again: [id] }]]);
