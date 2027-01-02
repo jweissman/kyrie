@@ -15,6 +15,10 @@ export interface Finish { stuff: SolidStuff; round?: number; rough?: number; sha
 // A squared piece: its middle, half its size along its own three ways, and those; and how much narrower it is at its
 // top than at its foot.
 export interface Piece extends Finish { at: V; half: V; ways?: readonly [V, V, V]; taper?: number }
+// A stair by its squares: how high its foot is and how far it goes up from there; the side its top is on, 0 east, 1
+// south, 2 west, 3 north; of how many steps; and of what it is.
+export interface Steps { at: readonly [left: number, top: number, wide: number, tall: number]; from: number;
+  rise: number; up: 0 | 1 | 2 | 3; many: number; look: Finish }
 // What is turned on a wheel: how far out it goes and how high, place by place, from its foot; how many sides it has;
 // and how far its top leans, for each square that it is high.
 export type Line = readonly U[];
@@ -40,6 +44,6 @@ export interface Airy { leaves: Float32Array; sheets: Float32Array }
 // whatever lies on its water, twelve places, each with how much of the time has gone by there; sounds: the stones that
 // give a note, each by its middle and how far it goes, the lowest note first.
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
-  bodies: readonly Body[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
+  bodies: readonly Body[]; stairs: readonly Steps[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
   day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
   pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[] }

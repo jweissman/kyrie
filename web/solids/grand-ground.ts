@@ -1,6 +1,7 @@
 import { grand } from './grand-measures';
 import { Masonry } from './masonry';
 import type { U } from './solid-types';
+import { SolidStair } from './solid-stair';
 import type { Solids } from './solids';
 
 // What the King's Court is gone about on: its flags, with a lighter way along the middle; the gardens' floors on three
@@ -101,16 +102,8 @@ export class GrandGround {
   }
   // Steps that go down to the south between two low walls, each ending in a pier.
   private flight([a, b]: U, [from, to]: U, many: number): void {
-    const { of } = this, { up } = grand, deep = (to - from) / many, rise = up / many;
-    for (let i = 0; i < many; i++) {
-      const high = up - rise * i, y = from + deep * i;
-      of.piece({ at: [(a + b) / 2, y + deep / 2 + 0.03, high - 0.3], half: [(b - a) / 2 - 0.02, deep / 2 + 0.05, 0.3],
-        stuff: 'paving', shade: 1.5, round: 0.03, rough: 0.006, fine: 2.5, whole: true });
-    }
-    for (const x of [a + 0.18, b - 0.18]) {
-      of.beam([x, from, up + 0.2], [x, to, 0.2], [0.36, 0.5], { stuff: 'wall', shade: 1.45, round: 0.04 });
-      of.piece({ at: [x, to + 0.1, 0.5], half: [0.3, 0.3, 0.5], stuff: 'wall', shade: 1.45, round: 0.04 });
-      of.piece({ at: [x, to + 0.1, 1.04], half: [0.36, 0.36, 0.06], stuff: 'wall', shade: 1.55, round: 0.03 });
-    }
+    new SolidStair(this.of, { at: [a, from, b - a, to - from], from: 0, rise: grand.up, up: 3, many,
+      look: { stuff: 'paving', shade: 1.45, fine: 2.5 } }).steps()
+      .walls({ look: { stuff: 'wall', shade: 1.45, round: 0.04 } });
   }
 }

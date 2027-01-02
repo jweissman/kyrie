@@ -1,5 +1,6 @@
 import { court } from './court-measures';
 import { Masonry } from './masonry';
+import { SolidStair } from './solid-stair';
 import type { Solids } from './solids';
 
 // The stair from a court of the palace to its terrace, of solid stone to the ground: each step a slab, on courses that
@@ -9,15 +10,9 @@ export class CourtStair {
   constructor(private readonly of: Solids) {}
   put(): void { this.steps(); this.courses(); this.landing(); this.rail(); }
   private steps(): void {
-    const { of, of: { chance: r } } = this, { stair: { foot, top, near, far, many }, up } = court;
-    const run = (foot - top) / many, rise = up / (many + 1), middle = (near + far) / 2, half = (far - near) / 2;
-    for (let i = 0; i < many; i++) {
-      const x = foot - run * (i + 0.5), z = rise * (i + 1);
-      of.piece({ at: [x + 0.02, middle, z - 0.07], half: [run / 2 + 0.03, half - 0.1, 0.07], round: 0.025, rough: 0.01,
-        fine: 1, stuff: 'paving', fades: 0.45, whole: true, shade: r.of(1.15, 1.3) });
-      of.piece({ at: [x, middle - 0.02, z / 2 - 0.07], half: [run / 2, half - 0.08, z / 2 - 0.07], round: 0,
-        stuff: 'wall', shade: 0.7, whole: true });
-    }
+    const { stair: { foot, top, near, far, many }, up } = court;
+    new SolidStair(this.of, { at: [top, near + 0.2, foot - top, far - near - 0.3], from: 0, rise: up, up: 2, many,
+      look: { stuff: 'paving', shade: 1.15, rough: 0.01, fine: 1, fades: 0.45 } }).steps();
   }
   private courses(): void {
     const { stair: { foot, top, far, landing, many }, up } = court, tall = 0.42, masonry = new Masonry(this.of);

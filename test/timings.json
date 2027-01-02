@@ -3230,6 +3230,7 @@
     "test/trouble-again.test.ts": 900,
     "test/church-light.test.ts": 4200,
     "test/arena-tiles.test.ts": 5950,
+    "test/arena-treads.test.ts": 300,
     "test/arenas.test.ts": 18000,
     "test/floors-pointed.test.ts": 2600,
     "test/arena-canvas-browser.test.ts": 340,
