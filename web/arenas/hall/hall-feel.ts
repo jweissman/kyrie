@@ -1,6 +1,5 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
-import { HallWave } from '../../../src/survival/hall-wave';
 import type { Effect } from '../../effects/effect-types';
 import { BlowFelt } from '../blow-felt';
 import type { Ring } from '../arena-painter';
@@ -17,14 +16,16 @@ interface Moment { since: number; way: Point; hard: number }
 export class HallFeel {
   private readonly all = new Map<Felt, Moment>();
   // How long each lasts, in milliseconds.
-  private static readonly lasts = { signed: HallWave.is.lasts * 1000, level: 700, found: 420, gold: 190,
+  private static readonly lasts = { signed: 620, level: 700, found: 420, gold: 190,
     hurt: 240 } as const;
   // How far the view is pushed by the ring, and by a blow, the least and the most, in points of the page.
   private static readonly pushed = { signed: 13, hurt: [4, 12] } as const;
   // For how long the foes are held still as the ring is let go: three frames, and never whoever plays.
   private static readonly holds = 50;
-  // How wide the rings that go out are at the last, in squares, and how thick at first.
-  private static readonly rings = { signed: { far: HallWave.is.far, thick: 7 }, level: { far: 5, thick: 5 },
+  // How wide the rings that go out are, at first and at the last, in squares, and how thick at first. Of the signature
+  // it is the sphere itself that goes out (HallNovas).
+  private static readonly from = 0.66;
+  private static readonly rings = { level: { far: 5, thick: 5 },
     found: { far: 1.9, thick: 3 } } as const;
   // How heavy the blows are that are struck there, by whomever.
   readonly blows = new BlowFelt();
@@ -72,7 +73,7 @@ export class HallFeel {
     return [out[0] + x, out[1] + y];
   }
   // The light of it about them: how far it reaches, and how bright it is at the most.
-  private static readonly lights = { signed: { substance: 'arcane', reach: 10, bright: 3 },
+  private static readonly lights = { signed: { substance: 'arcane', reach: 7, bright: 1.2 },
     level: { substance: 'radiance', reach: 9, bright: 1.6 }, found: { substance: 'gold', reach: 4, bright: 2 },
     gold: { substance: 'gold', reach: 2.2, bright: 1 } } as const;
   marks(at: Point): Effect[] {
@@ -83,11 +84,11 @@ export class HallFeel {
   }
   // The rings that go out over the floor from a place, each thinner the further it is.
   rings(at: Point, still: boolean): Ring[] {
-    return (['signed', 'level', 'found'] as const).flatMap(what => {
+    return (['level', 'found'] as const).flatMap(what => {
       const one = this.all.get(what), { far, thick } = HallFeel.rings[what];
       if (!one || still) { return []; }
-      const s = one.since / HallFeel.lasts[what], { from } = HallWave.is;
-      return [{ at, wide: what === 'signed' ? HallWave.wide(s) : from + (far - from) * (1 - (1 - s) ** 3), thick: thick * (1 - s) ** 1.5 + 0.05 }];
+      const s = one.since / HallFeel.lasts[what], { from } = HallFeel;
+      return [{ at, wide: from + (far - from) * (1 - (1 - s) ** 3), thick: thick * (1 - s) ** 1.5 + 0.05 }];
     });
   }
 }

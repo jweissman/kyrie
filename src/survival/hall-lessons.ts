@@ -74,6 +74,12 @@ export class HallLessons {
           lightning_bolt: 'A second stroke, to the side.', ice_storm: 'Two lesser storms.',
           cone_of_cold: 'It goes out behind you too.' } },
     };
+  // How the sphere of the signature goes, by the charm in its slot (HallSkins).
+  static readonly signature: Readonly<Partial<Record<CharmName, { name: string; says: string }>>> = {
+    echo: { name: 'A Second Sphere', says: 'Another goes out after the first.' },
+    return: { name: 'The Drawing In', says: 'It draws them to you, and then goes out.' },
+    linger: { name: 'The Standing Sphere', says: 'It stays a while, and lets nobody in.' },
+  };
   // The masteries that the hall has a way for, each of which takes away a limit.
   static readonly masteries: Readonly<Partial<Record<MasteryName, { name: string; says: string }>>> = {
     second: { name: 'Two in One Slot', says: 'Your area slot holds a second spell.' },
@@ -85,14 +91,16 @@ export class HallLessons {
   // What is offered, in words, each in the order it is taken by.
   static told({ spells, charm, slots = [], masteries, again }: Offered): Choice[] {
     if (masteries) { return masteries.map(m => ({ ...this.masteries[m]!, short: this.masteries[m]!.name })); }
-    const of = charm && this.charms[charm];
-    return of ? slots.map(({ slot, spell }) => {
-      const at = this.slots[slot], name = spell ? this.all[spell].name : 'Yourself';
-      return { slot: at, name, says: (spell ? of.on[spell] : of.alone[slot])!,
-        short: `${of.name} ${spell ? `on ${name}` : `as ${at.toLowerCase()}`}` };
-    }) : spells.map(id => {
+    return charm ? slots.map(one => this.charmed(charm, one)) : spells.map(id => {
       const { name, says } = HallArts.is(id) ? HallArts.told(id, again) : this.all[id];
       return { name, says, short: name };
     });
+  }
+  private static charmed(charm: CharmName, { slot, spell, charm: own }: NonNullable<Offered['slots']>[number]): Choice {
+    const at = this.slots[slot], sign = own && this.signature[own];
+    if (sign) { return { ...sign, slot: at, short: sign.name }; }
+    const of = this.charms[charm]!, name = spell ? this.all[spell].name : 'Yourself';
+    return { slot: at, name, says: (spell ? of.on[spell] : of.alone[slot])!,
+      short: `${of.name} ${spell ? `on ${name}` : `as ${at.toLowerCase()}`}` };
   }
 }

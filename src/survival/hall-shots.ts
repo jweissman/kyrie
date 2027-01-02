@@ -1,17 +1,18 @@
 import { Charms } from '../rules/charms';
 import { HallClock } from './hall-clock';
-import { HallNova } from './hall-nova';
+import { HallNova, type Novas } from './hall-nova';
 import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
-import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './hall-types';
+import type { Body, Bolt, Ground, Happening, Place, Signature, Skins, Slot } from './hall-types';
 
 // What the shots ask of the fight: whoever plays, and whether they can do anything; from where a spell goes off, and
 // from where only one bolt of it does (lesser); the foes there are now; to be told; and to have the rules settle a
-// bolt that has come to somebody.
+// bolt that has come to somebody; and of the sphere of the signature, what it is clothed in, and what that does.
 interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; lesser(): readonly Place[];
   foes(): readonly Body[];
   say(what: Happening): void;
-  lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void }
+  lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void; skins(): Skins;
+  nova: Pick<Novas, 'lights' | 'chills' | 'throws' | 'draws'> }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
 // reach; the signature, let go by the hand toward a place; and every bolt of theirs in the air.
@@ -30,7 +31,7 @@ export class HallShots {
     private readonly signature?: Signature) {
     this.ready = slots.map(() => 0);
     this.nova = new HallNova({ names: this.names.bind(this), near: this.near.bind(this), say: fight.say,
-      strikes: fight.lands, comes: this.comes.bind(this), breaks: fight.breaks });
+      strikes: fight.lands, breaks: fight.breaks, ...fight.nova });
   }
   // Each slot that is ready goes off, if there is anybody to go off at. It waits for somebody, and is not wasted.
   casts(tick: number): void {
@@ -63,7 +64,7 @@ export class HallShots {
     const { signature, fight: { player: { at } } } = this;
     if (!signature || !this.fight.able()) { return false; }
     this.fight.say({ kind: 'signs', at });
-    this.nova.signed(signature, at);
+    this.nova.signed(signature, at, this.fight.skins());
     return true;
   }
   private names(): number { return ++this.many; }
@@ -72,14 +73,6 @@ export class HallShots {
     return this.fight.foes().filter(f => HallRules.up(f.fighter) && HallSpace.far(at, f.at) <= reach
       && this.seen(f.at) && this.ground.clear(at, f.at))
       .sort((a, b) => HallSpace.far(at, a.at) - HallSpace.far(at, b.at));
-  }
-  // One of its missiles has come down on somebody, and does there as its charm has it.
-  private comes(bolt: Bolt, foe: Body): void {
-    const charm = this.fight.player.fighter.shots?.[bolt.ability], springs = charm?.springs;
-    const one: Bolt = { ...bolt, to: foe.fighter.id, back: charm?.back, through: charm?.through,
-      on: springs ? [{ does: 'springs', many: springs }] : [] };
-    this.lands(one, foe);
-    this.goesOn(one, foe, HallSpace.way(this.fight.player.at, foe.at));
   }
   // What is grafted on a spell, and the charm in the socket of its slot, which springs on to so many others.
   private looses({ ability, pace, through, back, times, wide, cast }: Slot,

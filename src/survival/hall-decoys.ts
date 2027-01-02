@@ -25,7 +25,6 @@ export class HallDecoys implements Stands {
   // Where each was that has come to the end of its time and was not struck, since this was last asked.
   private home: Place[] = [];
   homes(): readonly Place[] { return this.home.splice(0); }
-  again(tick: number): void { this.ready = tick; }
   // One more, out of whoever plays and away from whoever is nearest (HallSlots.feeds), while there are not too many.
   // from: where it stood, if it did already.
   steps(tick: number, from?: Place): void {

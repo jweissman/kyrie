@@ -67,9 +67,9 @@ export class HallTaken {
     const was = Math.max(0, Math.min(flown, MagicMissile.flown((came + since) / 1000 - trails, law)));
     return MagicMissile.trails({ key: `bolt/${id}`, through: this.through({ arc, flown }, was), way, flown }, left);
   }
-  static shown({ bolts, blows, volley }: Pick<HallPlay, 'bolts' | 'blows' | 'volley'>, still: boolean): Shown {
-    const over = [...this.pieces(bolts, still), ...volley.pieces(still)], lights: Effect[] = [...volley.lights,
-      ...bolts.all.map(({ id, at, flown }) => MagicMissile.light(`bolt/${id}`, at, flown))];
+  static shown({ bolts, blows }: Pick<HallPlay, 'bolts' | 'blows'>, still: boolean): Shown {
+    const over = this.pieces(bolts, still), lights: Effect[] = bolts.all.map(({ id, at, flown }) =>
+      MagicMissile.light(`bolt/${id}`, at, flown));
     for (const dealt of blows.all) {
       if (dealt.who === 'you') { continue; }
       const one = this.struck(dealt, still), light = Force.light(one);

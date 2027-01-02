@@ -3317,6 +3317,7 @@
     "test/arena-treads.test.ts": 300,
     "test/stairs-closed.test.ts": 5200,
     "test/hall-worth.test.ts": 42860,
-    "test/hall-sphere.test.ts": 1650
+    "test/hall-sphere.test.ts": 1650,
+    "test/hall-nova.test.ts": 950
   }
 }
