@@ -7,7 +7,7 @@ import { noise } from '../effect-shader';
 // stood: whoever stands in it, by how far along, how far across and how wide they are, all in squares; turned.w and
 // self.z: how long the whole of it is, and where it now begins. self: two numbers of its own; and how large it is, one
 // being the least.
-export const widths = { root: 0.1, grows: 0.24 } as const;
+export const widths = { root: 0.03, grows: 0.27 } as const;
 export const fireJet = `${noise}
 float solid(vec3 p) {
   float z = floor(p.z), f = p.z - z; f = f * f * (3.0 - 2.0 * f); vec2 a = vec2(37.0, 17.0);

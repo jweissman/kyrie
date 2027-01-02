@@ -1,5 +1,6 @@
 import { expect, test } from 'bun:test';
 import { HallBurnt } from '../../web/arenas/hall/hall-burnt';
+import { HallJets } from '../../web/arenas/hall/hall-jets';
 import { HallRats } from '../../web/arenas/hall/hall-rats';
 import { EffectPlan } from '../../web/effects/effect-plan';
 import { BurningHands, type Aimed } from '../../web/effects/spells/burning-hands';
@@ -82,4 +83,16 @@ test('a stream that goes through a burst is all before it, or all behind it, and
   };
   expect([rows([0, 0], [0, -1]), rows([0, -6], [0, 1])]).toEqual([1, 1]);
   expect(rows([9, 0], [0, -1])).toBeGreaterThan(1);
+});
+test('flames come out of the hands of whoever plays, which go only so far round, however far they have turned', () => {
+  const round = (facing: number, aim: number): number => {
+    const jets = new HallJets();
+    jets.told({ kind: 'fans', at: [0, 0], way: [Math.cos(aim), Math.sin(aim)], far: 3, lasts: 1 });
+    jets.on(16, [0, 0], facing);
+    const [{ at: [a, b] }, { at: [c, d] }] = jets.all[0]!.aimed[0]!.hands, by = Math.atan2(b + d, a + c) - facing;
+    return Math.atan2(Math.sin(by), Math.cos(by));
+  };
+  expect(round(0, 1)).toBeCloseTo(1);
+  expect(round(0, 2.9)).toBeCloseTo(1.5);
+  expect(round(3, 3.5 - 4 * Math.PI)).toBeCloseTo(0.5);
 });

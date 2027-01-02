@@ -42,7 +42,8 @@ export class HallJets {
   }
   // Which way the hands are held, by the compass.
   get aim(): number { return this.all.findLast(o => !o.turned && !o.from)?.aim ?? 0; }
-  on(ms: number, you: Point): void {
+  // facing: which way whoever plays faces, whose arms go only so far round from it, wherever the fire is sent.
+  on(ms: number, you: Point, facing = this.aim): void {
     for (const one of this.all) {
       const at = one.from ?? you;
       one.since += ms / 1000;
@@ -51,7 +52,8 @@ export class HallJets {
       // The rules say it thirty times a second, and it goes to that evenly.
       one.aim += HallJets.turn(one.to - one.aim) * (1 - Math.exp(-ms / 45));
       const { aim } = one, way: Point = [Math.cos(aim), Math.sin(aim)];
-      const hands = [HallJets.hand(at, aim, -1), HallJets.hand(at, aim, 1)] as const;
+      const held = one.from || one.turned ? aim : facing + Deeds.across(aim - facing);
+      const hands = [HallJets.hand(at, held, -1), HallJets.hand(at, held, 1)] as const;
       aimed.push({ t: since, hands, way, ...this.stopped(at, way, far) });
       while (aimed[1] && aimed[1].t < since - kept) { aimed.shift(); }
       if (since > 0.4 && since < lasts + 0.2 && since - (burnt.at(-1)?.t ?? 0) > marks) {
