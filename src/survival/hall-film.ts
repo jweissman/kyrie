@@ -122,7 +122,7 @@ export class HallFilm {
   constructor(private readonly start: Place, level: number, private readonly of: Subject, has: Subject = of) {
     const { spell, slot, grafts, arms: [arm] = [] } = of, calling = arm ? 'warrior' : 'mage';
     const you = HallCast.you(start, calling), self = new HallSelf(you, calling);
-    const first = HallCast.spells(), missile = spell === 'magic_missile' || (!spell && slot === 'signature');
+    const first = HallCast.spells(), missile = (spell === 'magic_missile' && slot !== 'aura') || (!spell && slot === 'signature');
     this.twice = !!has.twice;
     for (let n = 1; n < level; n++) { self.rises(); }
     for (const one of [has.spell, has.beside]) { if (one && one !== 'magic_missile') { self.learns(one); } }
