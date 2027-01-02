@@ -18,6 +18,7 @@ import { HallBoar } from './hall-boar';
 import { HallCaptain } from './hall-captain';
 import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
+import { HallDazed } from './hall-dazed';
 import { HallFalls } from './hall-falls';
 import { HallFires } from './hall-fires';
 import { HallBeasts } from './hall-beasts';
@@ -67,6 +68,7 @@ export class HallScene {
   private readonly fires = new HallFires();
   private readonly stones = new HallStones();
   private readonly boar = new HallBoar();
+  private readonly dazed = new HallDazed();
   private made?: Made;
   private readonly mades = new Map<number, Made>();
   private static readonly sizes = 6;
@@ -289,7 +291,7 @@ export class HallScene {
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const some = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
-      ...play.spears.things(rats.all), ...this.boar.things(rats.all, still),
+      ...play.spears.things(rats.all), ...this.boar.things(rats.all, still), ...this.dazed.things(rats.all, still),
       ...play.spears.stood(rats.all, hand), ...lit ? [] : play.spears.held(rats.all, hand),
       ...play.found.things(), ...play.pieces.things(this.seen(size), !jar),
       ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),

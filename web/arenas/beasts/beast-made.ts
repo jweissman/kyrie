@@ -22,6 +22,8 @@ export interface Goes { readonly strides: readonly [walk: number,
   run: number]; still(part: number): Float32Array; walk(part: number): Float32Array;
   run(part: number): Float32Array; strike(part: number): Float32Array; hurt(): Float32Array;
   falls(part: number): Float32Array;
+  // Of one on four legs: it has run its head against something.
+  readonly dazed?: (part: number) => Float32Array;
   // How it is put together, of one that can be thrown.
   readonly joints?: Jointed;
   // Of one with a sling alone: it goes round over its head.
