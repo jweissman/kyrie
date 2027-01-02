@@ -5742,7 +5742,7 @@ integrate those items in any deeper way". The lead's calls, which can be taken b
 - **The sword is on the title now,** and opens a page of its own: choose an arena, look over it, point at a room or a thing to
   see its outline and a card. It zooms smoothly from the whole floor to a few squares, and a commoner with nothing to do walks
   about in it, so that moving and pointing are settled first. The mage and the dummy (DR-683) come after. Its script is loaded
-  when it is pressed.
+  when it is pressed, or, over the web at a desk, once the title has stood a little (from 1 January, DR-744).
 - **The hall's passages open into a castle, a wing at a time** (the owner, the same evening). It is one floor, walked through with no
   page between and seen whole from far off. The library is first, since its shelves are what is asked about. A new wing moves
   nothing that is there already, and a door can be shut where a fight wants the hall alone.
@@ -7061,6 +7061,21 @@ The owner, 1 January: "a menagerie off the palace garden where we can show off a
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-menagerie-off-the-garden.md); [the design](design/2027-01-01-the-kings-menagerie.md). Adds to: DR-736, DR-742. Row: OR-14398.
 
+### DR-748 · Study each figure in the round and count every face · 2027-01-01 · active
+
+The owner, 1 January, asked for a female human, a review of the animals and a place to compare poses and details.
+The builder's calls, open to revision under DR-359.
+
+- The two human builds use the same bones, movements and garments. The cut of a garment follows the body.
+  Both stay under 500 triangles with head and hair, including the shoulders a cloak can hide.
+- Look at the actual mesh, its silhouette through a movement and the face and hands close up.
+  The workshop uses its own orthographic camera so joints can be inspected from any angle.
+  The arena remains the place to judge the game light, perspective and frame cost.
+- Give triangles to the outline first. An elephant has a curling trunk, for example, and pays for it
+  with a simpler cross section through the body. Its trunk moves with its head.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-figure-studies.md). Adds to DR-697 and DR-714. Row OR-14320.
+
 ### DR-749 · Few things finished: each spell has a beginning, a crossing and an end that is seen, and is judged by what it does in play · 2027-01-01 · active
 The owner, 1 January, after playing: "in general it still feels underbaked somehow"; the flaming sphere "doesn't seem to catch enemies on fire ... or even deal damage, it just kind of disappears". The lead's calls,
 which can be taken back:
@@ -7203,3 +7218,139 @@ area to lasso a big group and hurl them etc)". The lead's calls, which can be ta
 Trade-off: things compete with spells for five places, so a place has to be worth giving to a rope at every level, or none will keep it past the third.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Adds to: DR-727, DR-758. Rows: OR-14432, OR-14435.
+
+### DR-760 · Count the whole dressed human within ~~a thousand triangles~~ 1,200 triangles (DR-762) · 2027-01-01 · active
+
+- Spend the room in a plain outfit on the head, the turn of the hand around a haft, the bend of
+  the knee and the sole of the boot. A heavy outfit can keep the simpler hands or shoes.
+  Count the clothes and gear with the wearer. The common bare body stays under five hundred.
+- Inspect the chest and feet as closely as the face and hands, in motion too.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-body.md). Adds to DR-748 and DR-770. Row OR-14320.
+
+### DR-761 · Draw the standing adult close to eight heads tall · 2027-01-01 · active
+
+- Measure from the sole to the crown of the skull, leaving hair, boots and headgear out.
+  Keep the small differences in the chins of the sitters. Study the figure from the front and side,
+  plain and dressed, on a grid of eighths.
+- Narrow the adult across the shoulders and through the chest. Keep the stride, the grip and
+  the shape of a shield. Other peoples keep their own proportions.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-proportions.md). Adds to DR-760. Row OR-14320.
+
+### DR-762 · Give the dressed human up to 1,200 triangles · 2027-01-01 · active
+
+- Follow the turn of the shoulder, the gathering at the waist, the weight of the cloth on the hip
+  and the instep of the boot. A thumb opposes four fingers that close around a haft.
+- Count the whole outfit. Keep simpler parts under heavy gear and keep the existing limits for
+  the bare rig and the other peoples.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-cut.md). Revises DR-760. Row OR-14320.
+
+### DR-763 · Join the thumb to the palm and close the fingers around the haft · 2027-01-01 · active
+
+The human thumb grows from the palm. A hand holding a weapon turns with its socket through the stroke.
+The fingers cross the haft, leaving a clear passage for it between palm and fingertips. The guard and pommel
+sit outside the hand. Preserve the grip when the load calls for simpler clothing.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-grip.md). Adds to DR-762. Row OR-14320.
+
+### DR-764 · Fit facial hair to the moving face · 2027-01-01 · active
+
+Every cut of beard meets the lip, cheek, jaw and throat on the same edges, including their movements
+with the measurements. The eyes have a shared rim with their lids. Judge the face in profile, from
+under the chin and at the arena's angle as well as beside the painting.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-faces.md). Adds to DR-769 and DR-770. Row OR-14320.
+
+### DR-765 · Carry the weapon from the wrist through a stroke · 2027-01-01 · active
+
+The guard winds up from the carrying stance and returns to it. The elbow and forearm guide the
+knuckles, with the shaft turning in the same hand. The wrist stays at its joint even between
+sampled poses, and the weapon keeps its length.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-wrist.md). Adds to DR-763. Row OR-14320.
+
+### DR-766 · Let the far eye meet the field at three quarters · 2027-01-01 · active
+
+At either 45° turn the outline recedes under the brow to the far eye, then comes forward
+at the cheek. The brow shares the ridge on both cuts of the head.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-orbits.md). Adds to DR-764. Row OR-14320.
+
+### DR-767 · Round the shoulder and fit the clothes to the moving body · 2027-01-01 · active
+
+The collarbone leads into the round of the deltoid. Follow the upper arm, forearm, thigh and calf
+through a stride. A shirt under armour meets its edge and the neckline and facings follow the
+chest. The dressed figure keeps the same budget.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-shoulders.md). Adds to DR-762 and DR-765. Row OR-14320.
+
+### DR-768 · Judge the figures in motion and in profile · 2027-01-01 · active
+
+Turn each figure to see the line of the face, the shoulder and the back. Watch the cloth through
+a step, especially the heel coming up under a robe. Judge the animals by their outlines as well
+as their colours. Keep the budgets.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-figure-review.md). Adds to DR-748 and DR-767. Row OR-14320.
+
+### DR-769 · Study the head beside the sitting and keep its painting id · 2027-01-01 · active
+
+- Keep a likeness by the id of the sitting. A human drawn from it carries the same face, build, colours
+  and personal details into the round. A name or a trade alone is no evidence for a particular sitting.
+- Judge the profile, the front and the turns between at one scale. Make the measurements visible and
+  try them on the shared mesh. A single painting leaves the other views to the sculptor's judgement.
+- Spend the extra faces of a likeness only on the figure wearing it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-head-studies.md). Adds to DR-748. Row OR-14320.
+
+### DR-770 · Give a sitting more planes where the face turns · 2027-01-01 · active
+
+- Spend the extra triangles on the rim of the eye, the nose in profile, the meeting of the lips and
+  the fold of the ear. The portrait replaces the common head. Keep the common body under five hundred.
+- Give temple width, forehead, nose width and lip fullness their own measurements. They cost one more
+  pixel per look. The stride of a vertex and the two displacements it can take stay the same.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-769. Row OR-14320.
+
+### DR-771 · Whoever is met in a place and whoever speaks from the painting are one person, by one painting's id · 2027-01-01 · active
+The owner, 1 January, of the figures modelled from their sittings: "so they could be easily linked to conversation/portrait and hopefully feel continuous". The lead's calls, which can be taken back:
+
+- **A person has one painting, and the world says which.** The page that shows them, the row of the company and the figure on the floor all read that one id, and none has a list of its own.
+- **Those who matter in the village are given sitters that are modelled,** before anybody else is: whoever can be won, and whoever has most to say. Others keep the common dress, and nobody is given a likeness by chance.
+- **To speak with somebody is a passage and not a cut:** the figure turns to whoever plays, the view comes near on the side that the painting is seen from, and the painting comes up in its place. It goes back the same way.
+- **Dress is the same in both,** in colour and in kind.
+
+Trade-off: nine are modelled and the village has ten people, so the casting follows the nine at first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-sitters-who-speak.md). Adds to: DR-756, DR-769. Row: OR-14436.
+
+### DR-772 · A fight can be had in any place that can be walked, and a place is an arena by what its ground does · 2027-01-01 · active
+The owner, 1 January: "make sure we're building one engine, that combat is possible anywhere"; "We should design another few arenas because this one is a little tired to me already"; "increase the variety and interest of enemies"; "make sure basically all
+wizard combat spells do something here". The lead's calls, which can be taken back:
+
+- **The same fight, in the same place, by the same walk.** No arena is made for fighting only: a place of the world is fought in as it stands, with its doors, water and heights, and is the same place afterwards.
+- **Three first, which differ by what their ground does to a fight.** The quay: an edge, and whoever is thrown over it is gone. The gardens' terraces: heights and stairs, which are held or lost. The village green: doors to shut, a trough, a wagon to go round, and
+  people to keep alive. The forest's bridge is the fourth, when its road is done.
+- **Foes come in by the question they ask,** and each place has its own: the captain with the spear first, who is made already; then one that charges in a line, one that flies over what is laid on the floor, one that raises the fallen, one that hides and seizes, and one that
+  many others keep alive. Six well made, before more.
+- **Every spell of the wizard's that is for a fight does something,** by its family and its place (DR-758), in the rough and true to its words; whatever does nothing in ten runs is not offered. The great ones are made by hand, a few at a time.
+- **A menu for commands, and a designer of scenes in it, are wanted later:** walls, floors and furniture laid by hand, in the same record that every place is made from (DR-756). Whoever plays can reach it, as anything else (DR-234).
+
+Trade-off: places made for walking were not made for a hundred foes, so each is measured before it is opened to a fight.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-fights-anywhere-and-a-scene-designer.md). Adds to: DR-745, DR-749, DR-756, DR-758. Rows: OR-14437, OR-14438, OR-14439, OR-14440.
+
+### DR-773 · A signature is a spell of the mage's in that place: it begins as small spheres of Magic Missile, and a great sphere is earned · 2027-01-01 · active
+The owner, 1 January: "that nova _looks_ way too powerful now for a starting spell ... I would have preferred tiny energy spheres or something -- but even in that case it should actually be some mage spell in the signature slot"; "on many upgrade
+screens we've lost the preview". The lead's calls, which can be taken back:
+
+- **The signature has no spell of its own.** It is a place, and what stands there is a spell by its own name (DR-758). "Nova" and "the Sphere" are no longer names of anything.
+- **It begins as Magic Missile, let go all at once:** a few small glowing spheres go out from whoever plays, one to each who is near. A level makes them more, and charms do to them as they do to any missile.
+- **The great sphere is what a ball does in that place:** Fireball there goes out from whoever plays as one sphere of fire; cold and lightning have theirs. So it comes when such a spell is had and put there, at its own level of the books and not before.
+- **What is seen is as strong as it is.** A spell of the first level is small at the first level. If the first minutes are then too hard, what comes at whoever plays is changed, or how many spheres there are, and never the size of the picture.
+- **Every choice shows its change, and it moves.** The same fight as it is and as it would be, played on a loop; one that cannot be shown is a fault, and a spec counts them.
+
+Trade-off: the signature is weaker for some levels than it was this evening, and the slope has to be found again with its bounds untouched.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-signature-begins-small.md). Supersedes in part: DR-750. Adds to: DR-741, DR-758. Rows: OR-14441, OR-14442.

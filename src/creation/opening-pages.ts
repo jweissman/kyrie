@@ -161,8 +161,8 @@ export class OpeningPages {
     said: 'The encyclopedia: which book', act: { kind: 'read', href: 'encyclopedia/index.html' } };
   static readonly tools: PageRow = { id: 'options', label: 'Options', glyph: 'the_tools',
     said: 'Options: the settings, a save file, the crystal ball', act: { kind: 'options' } };
-  // The great hall and all that is joined to it (DR-686, DR-730, OR-14349), a page of its own: nothing
-  // of it is loaded until this is pressed.
+  // The great hall and all that is joined to it (DR-686, DR-730, OR-14349), a page of its own,
+  // which is begun unseen while the title stands (ArenasAhead).
   static readonly arenas: PageRow = { id: 'arenas', label: 'The great hall', glyph: 'the_sword',
     said: 'The great hall, and what is under it', act: { kind: 'read', href: 'arenas/index.html' } };
   static readonly rail: readonly PageRow[] = [SerialPage.mark, OpeningPages.arenas, OpeningPages.tools,

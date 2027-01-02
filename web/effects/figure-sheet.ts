@@ -130,7 +130,7 @@ export class FigureSheet {
   }
   // Past a shadow's end there is a little more of it (HallThings.shadow), and it is as wide as they are.
   private near({ put: [x, y], unit, tall, wide, body }: Stood): boolean {
-    const { width, height } = this.card.canvas, most = Math.max(LitFigure.reaches(tall), tall * 1.35);
+    const { wide: width, tall: height } = this.card, most = Math.max(LitFigure.reaches(tall), tall * 1.35);
     const far = (1.1 * most + Math.max(wide * 1.2, tall) + (body?.thrown?.up ?? 0)) * unit;
     return x > -far && y > -far && x < width + far && y < height + far;
   }

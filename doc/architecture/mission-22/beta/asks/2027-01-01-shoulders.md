@@ -1,0 +1,1 @@
+Maybe we could pay more attention to the structure of the shoulder and other major muscle centers like that? They currently look sharply jutting out still. We could also try to improve the quality of the outfits a bit

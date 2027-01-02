@@ -19,8 +19,8 @@ export class Bones {
   static readonly rest: Pose = { lean: 0, breath: 0, arms: [{ swing: 0, out: 0.3, bend: 0.12 },
   { swing: 0, out: 0.3, bend: 0.12 }],
     feet: [{ ahead: 1, up: 0 }, { ahead: 1, up: 0 }] };
-    static part = 0.7;
-  static readonly still =  new Joints(0, Bones.rest);
+  static part = 0.7;
+  static readonly still = new Joints(0, Bones.rest);
   private static readonly first = Bones.frames(Bones.still);
   private static limb(this: void, from: V, to: V, front: V): Frame {
     const u = Space.unit(Space.from(from, to)), f = Space.square(front, u);
@@ -33,13 +33,37 @@ export class Bones {
       ...arms.map(a => limb(a.shoulder, a.elbow, a.front)), ...arms.map(a => limb(a.elbow, a.hand, a.front)),
       ...arms.map(a => limb(a.hand, a.end, a.front)), ...legs.map(l => limb(l.top, l.knee, l.front)),
       ...legs.map(l => limb(l.knee, l.ankle, l.front)), ...legs.map(l => limb(l.ankle, Space.plus(l.ankle, l.toe),
-      Space.up)), ...arms.map((_, n) => Bones.held(arms[1 - n]!, n ? pose.left : pose.right))];
+      Space.up)), ...arms.map((_, n) => Bones.held(arms[1 - n]!, n ? pose.left : pose.right,
+        n === 0, pose.stroke))];
   }
+  // Length of staff or spear below the grip.
+  static readonly shaft = 59.8;
+  // Wrist joint in the grip's local frame, relative to the centre of the shaft.
+  static readonly wrist: V = [-4.86, 0, 0.7];
+  static grip({ hand, end }: Arm): V { return Space.between(hand, end, 0.55); }
   // What a hand has hold of: where the fingers shut on it, and the way it stands, told to the right, before them and
   // up.
-  private static held({ hand, end }: Arm, [right, before, up]: V = [0, 0, 1]): Frame {
-    const u = Space.unit([before, right, up]), f = Space.square([1, 0, 0], u);
-    return { o: Space.between(hand, end, 0.55), u, f, r: Space.cross(u, f) };
+  private static held(arm: Arm, aim: V | undefined, weapon: boolean, stroke?: Pose['stroke']): Frame {
+    const { hand, way } = arm;
+    const [right, before, up] = aim ?? [0, 0, 1], axis = Space.unit([before, right, up]);
+    if (!weapon || !aim) {
+      const f = Space.square([1, 0, 0], axis);
+      return { o: Bones.grip(arm), u: axis, f, r: Space.cross(axis, f) };
+    }
+    const u = stroke ? Bones.cut(arm, axis, stroke) : axis;
+    const f = Space.square(Math.abs(Space.dot(way, u)) > 0.9999 ? arm.front : way, u);
+    const [x, , z] = Bones.wrist;
+    return { o: Space.plus(Space.plus(hand, f, -x), u, -z), u, f, r: Space.cross(u, f) };
+  }
+  // The elbow gives the plane of the swing. Roll the thumb about the forearm and
+  // bend the wrist in that plane. Start and finish at the bearing of the carried blade.
+  private static cut({ way, front }: Arm, axis: V, { rest, given }: NonNullable<Pose['stroke']>): V {
+    const roll = Math.atan2(Space.dot(axis, Space.cross(rest.way, rest.front)),
+      Space.dot(axis, rest.front));
+    const thumb = Space.turn(front, way, roll * (1 - given) - Math.PI / 2 * given);
+    const tilt = Math.asin(Math.max(-1, Math.min(1, Space.dot(axis, rest.way))));
+    const angle = tilt * (1 - given) + 0.32 * given;
+    return Space.turn(thumb, Space.cross(thumb, way), angle);
   }
   // late: how they held themselves at the two moments before, by which their clothes still hang.
   static of(pose: Pose, late: readonly [Pose, Pose] = [pose, pose]): Float32Array {

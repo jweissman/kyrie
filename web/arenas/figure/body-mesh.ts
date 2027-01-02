@@ -12,17 +12,21 @@ export class BodyMesh {
   static readonly sides = [0, 1] as const;
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
     const { sides } = BodyMesh, cut = { off: 0, ink: Ink.skin };
-    by.part('trunk', () => {
+    by.skin('trunk', () => {
       const { foot, sockets } = to.trunk(cut, 'trunk', 0, Ink.cloth);
       by.shut(foot);
-      for (const side of sides) { to.arm(side, { socket: sockets[side]!, ...Tailor.sleeve(side, cut), of: 'trunk' }); }
+      for (const side of sides) {
+        const { above, below } = Tailor.sleeve(side, cut);
+        // No sleeve to stand away from the upper arm. One slope from shoulder to elbow suffices.
+        to.arm(side, { socket: sockets[side]!, above: [above[0]!, above[2]!], below, of: 'trunk' });
+      }
     });
     by.part('hands', () => { for (const side of sides) { this.hand(side); } });
     by.part('legs', () => { for (const side of sides) { to.leg(side, 0, [Ink.cloth, Ink.skin]); } });
     by.part('feet', () => { for (const side of sides) { this.foot(side); } });
     new HeadMesh(by, to);
   }
-  // The hand from the wrist: the knuckles, the fingers shut by a point, and a thumb before them.
+  // The hand from the wrist: the knuckles, a sloping edge across the fingertips, and a thumb before them.
   private hand(side: 0 | 1): void {
     const { by, to } = this, { elbow, hand, end, front } = to.j.arms[side],
       [fore, palm] = [Bone.fore + side, Bone.hand + side];
@@ -30,14 +34,20 @@ export class BodyMesh {
       [Tailor.inner(side), 0]) as [number[]];
     const way = Space.unit(Space.from(hand, end)), f = Space.square(front, way), r = Space.cross(way, f);
     const on = Space.plus(hand, way, 4), { skin: ink } = Ink, bones = [palm] as const;
-    const [thumb, tip] = [[6, 0.8], [0.6, 4.4]].map(([before, ahead]) =>
-      by.corner({ at: Space.off(on, { r, f, u: way }, [0, before!, ahead!]), on, bones, ink })) as [number, number];
-    const knuckles = by.hoop({ on, r, f, w: 2.4, d: 3.8, push: 0.4, bones, ink }, 6);
-    by.tube(wrist, knuckles);
-    by.shut(knuckles, tip);
-    by.face(wrist[1]!, knuckles[1]!, thumb);
-    by.face(wrist[2]!, knuckles[2]!, thumb);
+    const tips = [[5, -0.65], [4.8, 1.4], [2.2, 4.6], [-1.6, 3.8]] as const;
+    const [thumb, pad, long, short] = tips.map(([before, ahead]) =>
+      by.corner({ at: Space.off(on, { r, f, u: way }, [side ? 0.65 : -0.65, before, ahead]), on, bones, ink })) as
+        [number, number, number, number];
+    const knuckles = by.hoop({ on, r, f, w: 2.3, d: 3.6, push: 0.4, bones, ink }, 6);
+    by.tube(wrist, knuckles, [0, 2, 3, 4, 5]);
     by.face(wrist[1]!, wrist[2]!, thumb);
+    by.face(knuckles[1]!, knuckles[2]!, pad);
+    for (const i of [1, 2]) {
+      by.face(wrist[i]!, knuckles[i]!, thumb);
+      by.face(thumb, knuckles[i]!, pad);
+    }
+    for (const [i, k] of knuckles.entries()) { by.face(k, knuckles[(i + 1) % 6]!, i < 3 ? long : short); }
+    for (const i of [0, 3]) { by.face(knuckles[i]!, long, short); }
   }
   // The foot: heel, ball and toes about its sole, each below the corner of the ankle's ring it lies nearest to.
   private foot(side: 0 | 1): void {

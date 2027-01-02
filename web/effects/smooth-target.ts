@@ -21,7 +21,7 @@ export class SmoothTarget {
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, to);
     gl.blitFramebuffer(0, 0, wide, tall, 0, 0, wide, tall, gl.COLOR_BUFFER_BIT, gl.NEAREST);
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-    gl.viewport(0, 0, card.canvas.width, card.canvas.height);
+    gl.viewport(0, 0, card.wide, card.tall);
     gl.enable(gl.BLEND);
     card.back();
   }

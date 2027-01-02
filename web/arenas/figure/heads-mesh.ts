@@ -54,17 +54,24 @@ export class HeadsMesh {
   // Let down: it lies in a roll about the neck, with its end behind, between the shoulder blades.
   private cowl(): void {
     const { by, to, to: { j } } = this, { hood: ink } = Ink, { at, r, f } = Bare.spine(j, 6.9), { u } = j.high;
-    to.over({ off: 1.9, ink }, true);
+    const { blades } = to.over({ off: 1.9, ink }, true);
     const own = { r, f, ink, bones: [Bone.chest, Bone.neck, 0.35] as const };
-    to.limbs([by.hoop({ ...own, on: Space.plus(at, u, -2), w: 9.8, d: 10.6, push: -1.4 }, 10),
-      by.hoop({ ...own, on: Space.plus(at, u, 1.8), w: 10, d: 11.2, push: -2.2 }, 10),
-      by.hoop({ ...own, on: Space.plus(at, u, 2.4), w: 7, d: 7.6, push: -1, dark: 0.7 }, 10)]);
-    const [left, middle, right, end] = ([[-8, -9, 0.5], [0, -14.8, 0], [8, -9, 0.5],
-      [0, -15.5, -13]] as const).map(off =>
-      by.corner({ at: Space.off(at, j.high, off), on: at, bones: [Bone.chest], ink })) as [number, number, number,
-      number];
-    by.face(left, middle, end);
-    by.face(middle, right, end);
+    const low = by.hoop({ ...own, on: Space.plus(at, u, -2), w: 9.8, d: 10.6, push: -1.4, dark: 0.76 }, 9);
+    const roll = by.hoop({ ...own, on: Space.plus(at, u, 1.8), w: 10, d: 11.2, push: -2.2 }, 9);
+    for (const [index, lift] of [-0.8, -2.46, -1.1].entries()) {
+      const i = index + 1;
+      for (const n of [low[i]!, roll[i]!]) {
+        const p = by.told(n);
+        p.at = Space.plus(p.at, u, lift);
+      }
+    }
+    to.limbs([low, roll, by.hoop({ ...own, on: Space.plus(at, u, 2.4), w: 7, d: 7.6, push: -1, dark: 0.7 }, 9)]);
+    // The hanging fold returns to the yoke over the spine.
+    const tip = blades[6]!, mid = by.corner({ at: Space.off(at, j.high, [0, -16.4, -4.6]),
+      on: at, bones: [Bone.chest], ink, dark: 0.86 });
+    for (let i = 5; i < 9; i++) { by.face(roll[i]!, roll[(i + 1) % 9]!, mid); }
+    by.face(roll[5]!, mid, tip);
+    by.face(mid, roll[0]!, tip);
   }
   // Round and close, over the brow and the nape, with a bar down the nose.
   private helm(): void {

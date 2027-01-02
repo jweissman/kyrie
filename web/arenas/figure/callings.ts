@@ -35,6 +35,50 @@ export class Callings {
   };
   // Somebody of a calling, in what they have on: a thing to a place, by its name in the catalogue.
   static dressed(calling: string, on: Readonly<Record<string, string | undefined>>, inks: Partial<Inks> = {}): Dressed {
+    const { look, stance } = this.clad(calling, on, inks);
+    return { stance, look: this.human(look) };
+  }
+  static readonly weapons: readonly string[] = ['staff', 'sword', 'spear', 'axe', 'hammer', 'club'];
+  // Once the whole outfit is known, choose the hands for its grips. Mail with a shield and a cloak leaves
+  // little room for trimmings. The common bare rig and other peoples keep their own parts.
+  static human(look: Look): Look {
+    const { parts } = look, worn = new Set(parts);
+    const weapon = this.weapons.some(p => worn.has(p));
+    if (!worn.has('hands') || (worn.has('trunk') && !weapon)) { return { ...look, adult: true }; }
+    const mail = worn.has('mail'), coat = mail || worn.has('jerkin'), covered = worn.has('cloak.mail');
+    const heavy = (mail || covered) && worn.has('shield');
+    const fine = !worn.has('trunk') && !coat && !worn.has('shield')
+      && !worn.has('cloak') && !worn.has('cowl') && !worn.has('hood');
+    const boots = worn.has('shoes') && !(heavy && (worn.has('cowl') || worn.has('hood')));
+    const tucked = boots && worn.has('hose') && worn.has('shafts');
+    const on = parts.filter(p => p !== 'hands' && !(boots && p === 'shoes') && !(fine && p === 'head')
+      && !(tucked && p === 'hose') && !(coat && p === 'tunic.mid'));
+    if (tucked) { on.push(worn.has('robe') ? 'stockings' : 'breeches'); }
+    if (fine && !worn.has('portrait')) { on.push('portrait'); }
+    on.push(worn.has('shield') ? 'left grip' : 'left fingers', weapon ? 'right grip' : 'right fingers');
+    if (boots) { on.push('boots'); }
+    if (!heavy && !worn.has('trunk') && !worn.has('stones')) {
+      on.push(coat || worn.has('girdle') ? 'buckle' : 'clasp');
+      if (worn.has('tunic') && !coat) { on.push('cuffs'); }
+      if (fine && worn.has('tunic')) { on.push('laces'); }
+    }
+    // The portrait has another vertex on the lower lip. Match its seam even on a villager.
+    const portrait = on.includes('portrait');
+    const cut = on.map(p => {
+      if (portrait && p === 'beard') { return 'trimmed'; }
+      // Some villagers add a jerkin to a complete outfit. Keep the hanging cloth
+      // and close the coat at the shoulder in place of the shirt beneath it.
+      if (coat && p === 'tunic') { return 'lining'; }
+      if (coat && p === 'robe') { return 'gown'; }
+      if (coat && p === 'belt') { return 'girdle'; }
+      if (coat && (p === 'tunic.under' || p === 'robe.under')) {
+        return mail ? 'fitted mail.under' : 'fitted jerkin.under';
+      }
+      return /^(tunic|robe|mail|jerkin)(\.|$)/.test(p) ? 'fitted ' + p : p;
+    });
+    return { ...look, parts: cut, adult: true };
+  }
+  static clad(calling: string, on: Readonly<Record<string, string | undefined>>, inks: Partial<Inks> = {}): Dressed {
     const of = this.drawn[calling], all = Object.values(on).flatMap(thing => (thing === 'cloth' ? of?.clothing
       : thing && Wardrobe.of(thing)) || []);
     // A coat that is worn over a tunic has the calling's own under it.

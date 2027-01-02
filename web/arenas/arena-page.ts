@@ -1,4 +1,5 @@
 import type { Point } from 'kyr-cartographer';
+import { ArenaCard } from './arena-card';
 import { ArenaHands } from './arena-hands';
 import type { ArenaPainter } from './arena-painter';
 import { ArenaPicked } from './arena-picked';
@@ -17,8 +18,10 @@ import { ArenaWords } from './arena-words';
 // What the page is given: the way back; whoever does what its acts name (DR-693); the rules' figures; what is laid
 // over its picture; whoever would draw it before the plain painter does; the arena that is shown first, by its kind;
 // what else may be gone to from here, a page of its own each, told which arena it was left from; and whoever begins the
-// run that is played in one of them (first 'run': it is begun at once).
-export interface Given { leave(): void; runs?: Runs; acted(act: Act): void; rules?: Rules; first?: string;
+// run that is played in one of them (first 'run': it is begun at once). ahead: nobody sees it yet, and all is made
+// ready and nothing drawn until they do (begins).
+export interface Given { leave(): void; ahead?: boolean; runs?: Runs; acted(act: Act): void; rules?: Rules;
+  first?: string;
   places?: readonly { name: string; goes(from?: string): void }[];
   painters?: readonly (() => ArenaPainter)[] }
 
@@ -28,30 +31,31 @@ export class ArenaPage {
   private readonly view: ArenaView;
   private readonly hands: ArenaHands;
   private readonly route: ArenaRoute;
-  private readonly card = document.createElement('section');
+  private readonly card: ArenaCard;
   private readonly choice = document.createElement('nav');
   private readonly frame = document.createElement('div');
   private shown?: Arena | undefined;
   private play?: ArenaPlay | undefined;
   readonly person: ArenaPerson;
-  // Each arena that has been come into, as it was left.
+  // Each arena that has been come into, as it was left, or is near to being; and those that have been.
   private readonly plays: Record<string, ArenaPlay> = {};
+  private readonly seen = new Set<string>();
+  private playOf(arena: Arena): ArenaPlay { return this.plays[arena.kind] ??= new ArenaPlay(arena, this.person); }
   // Whether they are on their way from one arena to another.
   private passing = false;
   // Whether what is looked at is what whoever walks there stands by, the keys having walked them last.
   private byKeys = false;
   constructor(private readonly page: HTMLElement, readonly arenas: readonly Arena[], private readonly given: Given) {
     this.person = new ArenaPerson(given.rules);
-    const { frame } = this, away = this.button('Back', this.away.bind(this));
+    this.card = new ArenaCard(this.person, () => { this.frame.focus(); });
+    const { frame } = this, away = ArenaCard.button('Back', this.away.bind(this));
     Object.assign(frame, { className: 'arena-frame', tabIndex: -1 });
-    this.card.className = 'arena-card';
-    this.card.setAttribute('aria-live', 'polite');
     this.choice.className = 'arena-choice';
     this.choice.setAttribute('aria-label', 'The arenas');
     away.classList.add('arena-away');
-    this.choice.append(...arenas.map(a => this.button(a.name, () => { this.named(a); frame.focus(); })),
-      ...(given.places ?? []).map(p => this.button(p.name, () => { p.goes(this.shown?.kind); })));
-    page.append(frame, this.choice, this.card, away);
+    this.choice.append(...arenas.map(a => ArenaCard.button(a.name, () => { this.named(a); frame.focus(); })),
+      ...(given.places ?? []).map(p => ArenaCard.button(p.name, () => { p.goes(this.shown?.kind); })));
+    page.append(frame, this.choice, this.card.box, away);
     const find = this.find.bind(this);
     this.route = new ArenaRoute(find, this.person.had.bind(this.person));
     this.view = new ArenaView(frame, this.moved.bind(this), [...given.painters ?? [], ArenaPage.plain], find);
@@ -62,20 +66,16 @@ export class ArenaPage {
       use: this.use.bind(this), frames: this.view.measured.bind(this.view),
       effects: this.view.turned.bind(this.view) });
     window.addEventListener('keydown', this.keyed.bind(this));
+    this.view.waits = !!given.ahead;
     // A site built without its pictures has none to show, and says so.
     const first = arenas.find(a => a.kind === given.first) ?? arenas[0];
     if (given.first === 'run' && this.find(given.runs?.within ?? '')) { void this.runs(); }
-    else if (first) { void this.show(first); } else { this.say('No arena has been drawn here.', []); }
+    else if (first) { void this.show(first); } else { this.card.say('No arena has been drawn here.', []); }
   }
+  // Seen from now on, and not before: it is come into as if it had only now been opened.
+  begins(): void { this.view.begins(); this.words(); }
   private find(kind: string): Arena | undefined { return this.arenas.find(a => a.kind === kind); }
   private static plain(this: void): ArenaPainter { return new ArenaPlain(); }
-  private button(label: string, press: () => void): HTMLButtonElement {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.textContent = label;
-    b.addEventListener('click', press);
-    return b;
-  }
   // L has the list of places seen, which is for whoever builds them and not for whoever plays (OR-14349).
   // What Escape is to a run is its own, where it has a use for it.
   private keyed(e: KeyboardEvent): void {
@@ -93,7 +93,7 @@ export class ArenaPage {
   private away(): void { if (this.below) { this.up(); } else { this.given.leave(); } }
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
-    const play = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
+    const play = this.playOf(arena);
     // It has its name from the first, before there is anything of it to see.
     if (way === undefined) { this.turns(play); this.words(); }
     await this.view.show(play, way === undefined ? undefined : this.passes.bind(this, play, way));
@@ -102,6 +102,10 @@ export class ArenaPage {
       if (next) { ArenaTiles.warm(next); }
     }
     this.words();
+    // The run's rules have a thread of their own, and the page stands while it is begun: so that is done under the
+    // first picture, and not as somebody walks to the stair.
+    const { runs } = this.given, under = way === undefined && this.find(runs?.within ?? '');
+    if (under) { runs!.warms(under, this.person.of); }
   }
   // It is this one that is walked in from now on.
   private turns(play: ArenaPlay, way?: string): void {
@@ -119,10 +123,20 @@ export class ArenaPage {
   private marked(): void {
     const play = this.play!;
     this.at = play.arena;
+    this.seen.add(play.arena.kind);
     for (const [i, a] of this.arenas.entries()) {
       const named = this.choice.children[i] as HTMLElement;
-      named.hidden = !!a.later && !this.plays[a.kind];
+      named.hidden = !!a.later && !this.seen.has(a.kind);
       named.setAttribute('aria-pressed', String(a === play.arena));
+    }
+  }
+  // Where a way leads that they come near to is made ready while they come, so that it is there as soon as they go.
+  private nears(): void {
+    const { play, view, given: { runs } } = this, to = this.passing ? undefined : play?.near;
+    const arena = to && this.find(to.arena);
+    if (!arena) { return; }
+    if (arena.kind !== runs?.within) { view.readies(this.playOf(arena)); } else {
+      runs.warms(arena, this.person.of, view.lending);
     }
   }
   // On a stair of a town they are on the one storey and then on the other, and nothing on the page is changed by that
@@ -138,7 +152,7 @@ export class ArenaPage {
     const up = play.stairs.other(stair), kind = play.arena.storeyed!.all.find(s => s.up === up)?.arena;
     const arena = kind === undefined ? undefined : this.find(kind);
     if (!arena) { return; }
-    const next = this.plays[arena.kind] ??= new ArenaPlay(arena, this.person);
+    const next = this.playOf(arena);
     if (!view.nears(next) || !play.past) { return; }
     next.steps(play);
     this.takes(next);
@@ -176,7 +190,7 @@ export class ArenaPage {
   }
   pictured(asked: (picture: Blob) => void): void { this.view.pictured(asked); }
   private changed(): void {
-    this.said = '';
+    this.card.again();
     this.beside();
     this.view.wake();
   }
@@ -201,7 +215,7 @@ export class ArenaPage {
     page.toggleAttribute('data-below', true);
     this.below = await runs!.begins(await view.lends(), { arena, way, near, of: person.of,
       leaves: this.up.bind(this) });
-    this.frame.toggleAttribute('data-away', false);
+    this.lights();
     this.passing = false;
   }
   // Up the stair, which ends the run: what it came to is said there. Its hurts are left below.
@@ -220,15 +234,20 @@ export class ArenaPage {
     this.passing = false;
     await this.comes(this.find(within)!.spawns!.find(w => w.id === by)!.to!);
   }
-  // Gone to a way of another arena: the picture goes dark once that one is ready, and comes up again there.
-  private static readonly dark = 150;
+  // Gone to a way of another arena: the picture is dimmed at once, so that it is seen that they go (data-leaves); is
+  // dark once that one is ready; and comes up again there. How long until it is dark, as arenas.css has it.
+  private static readonly dark = 80;
   private async dims(): Promise<void> {
-    this.frame.toggleAttribute('data-away', true);
+    const { frame } = this;
+    if (frame.hasAttribute('data-away')) { return; }
+    frame.toggleAttribute('data-away', true);
     await new Promise(done => { setTimeout(done, ArenaPage.dark); });
   }
+  private lights(): void { for (const dark of ['data-away', 'data-leaves']) { this.frame.toggleAttribute(dark, false); } }
   async comes({ arena, way }: WayTo): Promise<void> {
     const there = this.arenas.find(a => a.kind === arena);
     if (!there || this.passing) { return; }
+    this.frame.toggleAttribute('data-leaves', true);
     if (arena === this.given.runs?.within) { await this.down(there, way); return; }
     this.passing = true;
     if (there === this.shown) {
@@ -236,7 +255,7 @@ export class ArenaPage {
       this.play!.enters(way);
       this.view.stands();
     } else { await this.show(there, way); }
-    this.frame.toggleAttribute('data-away', false);
+    this.lights();
     this.passing = false;
     this.hands.headed();
     if (this.onward()) { this.go(); }
@@ -256,7 +275,7 @@ export class ArenaPage {
     const { shown } = this;
     if (!shown) { return; }
     this.view.point();
-    this.say(shown.name, [this.news || shown.asks]);
+    this.card.say(shown.name, [this.news || shown.asks]);
     this.news = '';
     this.fold(false);
     clearTimeout(this.until);
@@ -269,16 +288,15 @@ export class ArenaPage {
     this.until = 0;
     const { person } = this;
     if (person.tried) { this.asks(); return; }
-    this.say(person.name, [this.life], { quiet: true });
+    this.card.say(person.name, [this.card.life], { quiet: true });
   }
-  // On a phone the card is its title alone while the picture is gone about, and open for what is pressed (arenas.css).
   private fold(fold = true): void {
     if (fold && this.until) { this.rest(); }
-    this.card.toggleAttribute('data-folded', fold);
+    this.card.folds(fold);
   }
-  private get life(): string { const { left, figures: { hp } } = this.person; return ArenaWords.left(left, hp); }
   private moved(): void {
     this.climbs();
+    this.nears();
     const { play } = this;
     if (play?.wakes) { this.given.acted({ does: 'wakes', to: play.wakes }); play.wakes = undefined; }
     if (play?.leads) { const { id, to } = play.leads; play.leads = undefined; this.given.acted({
@@ -371,7 +389,7 @@ export class ArenaPage {
     this.until = 0;
     if (this.reading?.thing === at.name) {
       const { held: { title, says, books = [] } } = this.reading;
-      this.say(title, [...says, ...books.map(b => ArenaWords.spine(b))]);
+      this.card.say(title, [...says, ...books.map(b => ArenaWords.spine(b))]);
       return;
     }
     this.reading = undefined;
@@ -379,38 +397,13 @@ export class ArenaPage {
     const use = shown && ArenaUses.of(at, shown, this), { play } = this, thing = play?.thing(at.name);
     if (use?.act?.does === 'keeps') { this.asks(); return; }
     const hurt = thing && thing.left < thing.hp ? [ArenaWords.left(thing.left, thing.hp)] : [];
-    this.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
+    this.card.say(use?.title ?? title, [...use?.lines ?? lines, ...hurt],
       { verb: play?.beside(at.name) ? use?.verb : undefined, goes: this.does.bind(this, at) });
   }
   // Whether what is tried is to be kept, for as long as that is not answered and nothing else is looked at.
   private asks(): void {
     const { person: { of, rules } } = this;
-    this.say(`Be a ${of}?`, [rules[of]?.says ?? ''], { ways: [[`Be a ${of}`, this.keeps.bind(this)],
+    this.card.say(`Be a ${of}?`, [rules[of]?.says ?? ''], { ways: [[`Be a ${of}`, this.keeps.bind(this)],
       ['Give it back', this.gives.bind(this)]] });
-  }
-  private said = '';
-  // verb: what E does there, or a press of the word itself (goes), for whoever has no keys. ways: what may be
-  // answered, each by its number too. Whoever is hurt has that said under anything else.
-  private say(title: string, lines: readonly string[],
-    { verb, goes, quiet = false, ways = [] }: { verb?: string; goes?: () => void; quiet?: boolean;
-      ways?: readonly (readonly [string, () => void])[] } = {}): void {
-    const { person } = this, hurt = !quiet && person.left < person.figures.hp;
-    const said = [title, ...lines, verb, ...ways.map(w => w[0]), hurt && this.life].join('\n');
-    if (said === this.said) { return; }
-    this.said = said;
-    this.card.toggleAttribute('data-quiet', quiet);
-    const head = document.createElement('h1');
-    head.textContent = title;
-    this.card.replaceChildren(head, ...lines.map(l => ArenaPage.line(l)), ...verb ? [this.used(verb, goes)] : [],
-      ...ways.map(([label, goes]) => this.button(label, goes)),
-      ...hurt ? [ArenaPage.line(`${person.name}, ${this.life}`, 'arena-life')] : []);
-  }
-  private used(verb: string, goes?: () => void): HTMLElement {
-    const press = this.button(verb, () => { this.frame.focus(); goes?.(); });
-    press.className = 'arena-use';
-    return press;
-  }
-  private static line(text: string, kind = ''): HTMLElement {
-    return Object.assign(document.createElement('p'), { textContent: text, className: kind });
   }
 }

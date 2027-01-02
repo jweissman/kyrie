@@ -1,0 +1,1 @@
+That was at least an intersting exercise, would you like to continue with a few more sitters? We can expand the data layout for more measurements if it would help sculpt (or otherwise improve the plausibility of the forms; if we need more triangles for the head that's okay too!)

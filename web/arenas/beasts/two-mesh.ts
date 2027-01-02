@@ -89,6 +89,11 @@ export class TwoMesh {
       hide.spike(this.on(chin + 0.04, low + 0.02, side * 0.17), this.on(chin + 0.08, low + 0.24, side * 0.2),
         { w: head * 0.05, on: [B.jaw] });
     }
+    if (this.to.m.primate) {
+      hide.tube([this.cut([0.35, 0.16], [0.33, 0.21]), this.cut([0.64, 0.17], [0.24, 0.14])],
+        { sides: 6, ink: Coat.under, ends: [false, true] });
+      return;
+    }
     if (snout >= 0.3 || bare) { return; }
     hide.spike(this.on(0.36, 0.3), this.on(0.58 + snout * 1.6, 0.16), { w: head * 0.09, on, ink: Coat.hide, sides: 4 });
   }
@@ -105,6 +110,13 @@ export class TwoMesh {
   }
   private ears(): void {
     const { ear, ears, head } = this.to.m, long = ear / head, up = ears === 'up';
+    if (this.to.m.primate) {
+      for (const s of [-1, 1]) {
+        this.hide.eye(this.on(0.08, 0.35, s * 0.39), [0.8, s, 0.1], head * 0.17,
+          { on: B.head, high: 1.15, ink: Coat.under, lift: 0.32 });
+      }
+      return;
+    }
     const tip: V = up ? [-0.14 - long * 0.3, 0.42 + long * 0.9, 0.38 + long * 0.35]
       : [-0.14 - long * 0.55, 0.22, 0.38 + long * 0.8];
     const edge: readonly V[] = [[0.12, 0.34, 0.36], [0.02, up ? 0.5 : 0.48, 0.38], tip, [-0.08, 0.26, 0.38]];

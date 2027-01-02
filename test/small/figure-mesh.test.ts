@@ -3,7 +3,6 @@ import { ArenaGear } from '../../scripts/arenas/arena-gear';
 import { Bones, Bone } from '../../web/arenas/figure/bones';
 import { Callings } from '../../web/arenas/figure/callings';
 import { FigureMesh } from '../../web/arenas/figure/figure-mesh';
-import { Looks } from '../../web/arenas/figure/inks';
 import { Joints } from '../../web/arenas/figure/joints';
 import { Mesh } from '../../web/arenas/figure/mesh';
 import { Moves } from '../../web/arenas/figure/moves';
@@ -23,15 +22,34 @@ const moments = [Stances.plain, ...stances].flatMap(stance => Moves.all.flatMap(
 describe('the figure as a mesh', () => {
   test('a bare body with its head and hair has fewer than five hundred faces, about a third of them the head and hair',
     () => {
-    const all = FigureMesh.many(made, Looks.bare), head = FigureMesh.many(made, ['head', 'hair']);
+    const { look } = Callings.dressed('commoner', {});
+    expect(look.parts).toContain('trunk.under');
+    const all = FigureMesh.many(made, look.parts), head = FigureMesh.many(made, ['head', 'hair']);
     expect(all).toBeLessThan(500);
     expect(head / all).toBeWithin(0.25, 0.4);
   });
-  test('whoever is dressed as their calling is, in a cloak too, has fewer than fifteen hundred', () => {
+  test('a calling in its full outfit with a cloak stays within 1,200 triangles', () => {
     for (const [calling, { wears }] of Object.entries(Callings.drawn)) {
       const { look: { parts } } = Callings.dressed(calling, { ...wears, cloak: 'cloak' });
       for (const part of parts) { expect(Object.keys(made.parts), calling).toContain(part); }
-      expect(FigureMesh.many(made, parts), calling).toBeLessThan(1500);
+      expect(FigureMesh.many(made, parts), calling).toBeLessThanOrEqual(1200);
+    }
+  });
+  test('a human can wear a helm, charm, cloak and shield within the budget, keeping the chosen gear', () => {
+    for (const body of ['ring', 'leather', 'cloth']) {
+      for (const head of ['iron_helm', 'hood', 'cowl', 'crown_of_insight']) {
+        for (const calling of Object.keys(Callings.drawn)) {
+          for (const shield of ['round_shield', undefined]) {
+            const { look } = Callings.dressed(calling, { body, head, cloak: 'cloak', weapon: 'longsword',
+              shield, feet: 'boots', charm: 'aeon_stone' });
+            const label = [calling, body, head, shield].join(' ');
+            expect(FigureMesh.many(made, look.parts), label).toBeLessThanOrEqual(1200);
+            for (const part of ['stones', 'sword', 'right grip']) { expect(look.parts).toContain(part); }
+            expect(look.parts.includes('shield')).toBe(!!shield);
+            expect(look.parts.some(part => part.startsWith('cloak'))).toBe(true);
+          }
+        }
+      }
     }
   });
   test('whatever is drawn is a thing of the catalogue, and worn where the catalogue has it', async () => {
@@ -53,6 +71,28 @@ describe('the figure as a mesh', () => {
     for (const [from, many] of Object.values(made.parts)) { expect(from).toBe(at); expect(many).toBeGreaterThan(0);
       at += many; }
     expect(at).toBe(made.many);
+  });
+  test('the shoulder and chest seams close with matching weights, even where the colour changes', () => {
+    for (const part of ['trunk', 'fitted tunic', 'fitted robe', 'fitted jerkin', 'fitted mail']) {
+      const edges = new Map<string, number>();
+      for (const name of [part, part + '.mid', part + '.under']) {
+        for (const face of mesh.faced(name)) {
+          const row = face.map(n => {
+            const { at, bones, traits } = mesh.told(n);
+            // The waist, wrist and neck are openings for adjoining garments or skin.
+            return at[2] > 65 && at[2] < 91 ? JSON.stringify([at, bones, traits]) : undefined;
+          });
+          for (const [i, a] of row.entries()) {
+            const b = row[(i + 1) % 3];
+            if (!a || !b) { continue; }
+            const key = a < b ? a + b : b + a;
+            edges.set(key, (edges.get(key) ?? 0) + (a < b ? 1 : -1));
+          }
+        }
+      }
+      expect(edges.size, part).toBeGreaterThan(50);
+      expect([...edges.values()].every(balance => !balance), part).toBe(true);
+    }
   });
   test('every corner hangs on a bone there is, and is turned some way', () => {
     for (let n = 0; n < made.corners.length; n += Mesh.wide) {
@@ -108,8 +148,9 @@ describe('the joints as they go', () => {
     for (let i = 0; i < 8; i++) {
       const rows = Bones.of(Poses.of('learned skirt staff empty', 'stand', i / 8)),
         held = new Joints(0, Bones.rest).arms[1];
-      const foot = Bones.moved(rows, Bone.right, [held.hand[0], held.hand[1], held.hand[2] - 58]);
-      expect(foot[2]).toBeWithin(-3, 6);
+      const [x, y, z] = Bones.grip(held);
+      const foot = Bones.moved(rows, Bone.right, [x, y, z - Bones.shaft]);
+      expect(foot[2]).toBeCloseTo(0, 3);
     }
   });
   test('a blow goes round before whoever strikes, from their right to their left, and ends where it began', () => {

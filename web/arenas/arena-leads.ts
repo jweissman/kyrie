@@ -25,6 +25,15 @@ export class ArenaLeads {
     this.came = on.id;
     return on;
   }
+  // The nearest that is open to them, so many squares off at the most.
+  near(at: Point, far: number): Way | undefined {
+    let best: Way | undefined, least = far;
+    for (const w of this.ways) {
+      const off = Math.hypot(at[0] - w.at[0], at[1] - w.at[1]);
+      if (off < least && (!w.key || this.had(w.key))) { [best, least] = [w, off]; }
+    }
+    return best;
+  }
   // How far along it somebody is, from 0 where it is come on to, to 1 at its end; and under 0 off it.
   private static along({ through, facing }: Way, [x, y]: Point): number {
     const [l, t, w, h] = through!;

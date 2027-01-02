@@ -84,6 +84,9 @@ export class ArenaPlay {
     Object.assign(this, { spare, stood, swing, holds, borne });
     this.ways.from();
   }
+  // Where the way leads that they come near to: a second and a half off, and two at the most.
+  private static readonly nearing = 10;
+  get near(): WayTo | undefined { return this.ways.near(this.walk.at, ArenaPlay.nearing)?.to; }
   // The stair on which they have gone so far that they are on the other storey.
   get past(): Flight | undefined { return this.stairs.past(this.walk.at); }
   get figures(): Figures { return this.person.figures; }

@@ -13,6 +13,7 @@ export interface FootPose { ahead: number; up: number; toe?: number; wide?: numb
 // left is told first.
 export interface Pose { down?: number; lean?: number; twist?: number; sway?: number; nod?: number; look?: number;
   breath?: number; lies?: number; wind?: number;
+  stroke?: { rest: Arm; given: number };
   right?: V; left?: V; arms: readonly [ArmPose, ArmPose];
   feet: readonly [FootPose, FootPose] }
 export interface Arm { root: V; shoulder: V; elbow: V; hand: V; end: V; front: V; way: V }

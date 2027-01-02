@@ -1491,7 +1491,23 @@ Feature: Dungeons and sites
       (peoples.json); which of them a creature is made as is read from its name, type, size and blows (rule.ts, kin.json), and it is
       drawn well only if it has what it is known by (test/beasts.test.ts). Of the books' 445, 172 well and 97 passably; of the game's
       own 142, 62 and 42. A page from the arenas' own list (/arenas/beasts) has all of them on one sheet, whole or in outline,
-      and turns any one about, with the creatures made as it is (test/beasts-browser.test.ts)
+      and turns any one about, with the creatures made as it is (test/beasts-browser.test.ts).
+      The workshop (bun scripts/models/build.ts) draws every model in six poses. Both human builds share their clothes,
+      grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
+      Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
+      tried at either end of each measurement. The irises meet the whites and the beards follow
+      the moving jaw from the lower lip to the throat (DR-769, DR-770, DR-764, test/beasts.test.ts)
+      At three quarters the far eye meets the field on either side (DR-766, test/beasts.test.ts)
+      The shoulder rounds into the arm. The facings and undersleeves meet along shared seams
+      (DR-767, test/beasts.test.ts, test/small/figure-mesh.test.ts)
+      A short skirt turns with the knees. The back of a robe lifts over the returning boot
+      (DR-768, test/beasts.test.ts). The cloak clears the coat through a stride (test/figure-cloak.test.ts)
+      The dressed human keeps 1,200 triangles or fewer with a cloak, weapon, shield and charm.
+      The thumb joins the palm. The fingers turn around the haft and clear the guard through a stroke
+      The wrist stays at the end of the forearm and the blade keeps its length between poses
+      (DR-760, DR-762, DR-763, DR-765, test/small/figure-mesh.test.ts, test/beasts.test.ts, test/small/figure-carried.test.ts)
+      The two human builds and the nine sitters stand close to eight heads tall, measured without
+      hair, hats or boots on the common rest pose (DR-761, test/beasts.test.ts)
     Status: open (1 Jan)
     When: M22-beta, Game
 
@@ -2547,6 +2563,25 @@ Feature: Dungeons and sites
       village's east road to the King's Road without leaving the page; the ground rises and falls by at least six squares and nobody floats
       over it or sinks; no frame over 25 ms after the first seconds at 1622x1138; the five are told apart in stills with no words; the
       light is later at each of them than at the last
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14436 @P1 @requirement
+  Scenario: Whoever is met on the green is the one in the painting, and to speak with them is a passage from one to the other
+    Wanted: "models for specific sittings/portraits so they could be easily linked to conversation/portrait and hopefully feel continuous"
+      | the owner, 1 January (asks/2027-01-01-sitters-who-speak.md; DR-771)
+    How: one painting's id for a person, read by the floor, the page that speaks and the row of the company. Acceptance: in stills of the
+      village beside their paintings with no names, each of those who are modelled is matched to their own; begun and left, a talk has no
+      frame that is neither the figure nor the painting, and none over 25 ms; whoever is won is the same in the row of the company
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14440 @P3 @requirement
+  Scenario: A house is designed by hand, its walls, floors and furniture laid from a palette
+    Wanted: "before too long it would be nice to have a `~` menu for special commands ... `/build` could open a doodad palette and let you start drawing walls/floors/furniture" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: a menu of commands, and in it a designer that writes the record a place is made from; what is laid is walked in at once. "More just something
+      for the register" for now. Acceptance: somebody who has not seen it draws a house of three rooms in ten minutes, and walks in it
     Status: open (1 Jan)
     When: M22-beta, World
 

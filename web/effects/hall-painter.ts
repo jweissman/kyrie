@@ -69,16 +69,15 @@ export class HallPainter implements ArenaPainter {
     this.making = new HallMaking(this.card, this.sheet);
   }
   // The canvas is sized too: a card stands an eighth of a second over that, if it was another size before.
-  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>,
+  async ahead({ arena, canvas, ...who }: Parameters<ArenaPainter['ahead'] & object>[0], wait: () => Promise<unknown>,
     idle: () => boolean): Promise<void> {
     await wait();
     if (!this.canvas.isConnected) { ArenaCanvas.sized(this.canvas, canvas); }
     await wait();
     const { wants } = this.of(arena);
     this.storeys.ahead(arena);
-    await this.solids.ahead(arena, wait);
     if (wants.rest.length > 1) { void this.netted(); }
-    await this.making.ahead(wants, wait, idle);
+    await Promise.all([this.solids.ahead({ arena, canvas }, wait), this.making.ahead(wants, wait, idle, who)]);
   }
   private async netted(): Promise<void> {
     if (this.asked || location.protocol === 'file:') { return; }
@@ -88,6 +87,7 @@ export class HallPainter implements ArenaPainter {
       if (file.ok) { this.net = this.card.tile(await createImageBitmap(await file.blob())); }
     } catch (e) { console.error('There is no net of light', e); }
   }
+  rounds(arena: Arena, kind: string): boolean { return this.solids.has(arena, kind); }
   timed(on: boolean): void { this.card.clock.turned(on); }
   // How many effects were done without in the last frame.
   private spared = 0;
@@ -138,7 +138,7 @@ export class HallPainter implements ArenaPainter {
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
-    this.standing.draw(solid ? { ...frame, holes: [], things: frame.things.filter(t => !('kind' in t && t.kind && this.solids.has(frame.arena, t.kind))) } : frame, hall, { floor, things, press, pools, effects, has,
+    this.standing.draw(solid ? { ...frame, holes: [] } : frame, hall, { floor, things, press, pools, effects, has,
       mist: low?.picture, flames: has.flames ? EffectPlan.cells(frame.storeys
         ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');
@@ -190,7 +190,9 @@ export class HallPainter implements ArenaPainter {
   private seen(frame: Frame): View {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
-    ArenaCanvas.sized(canvas, [wide, tall]);
+    const part = frame.part && canvas.width >= wide && canvas.height >= tall;
+    card.part = part ? [wide, tall] : undefined;
+    if (!part) { ArenaCanvas.sized(canvas, [wide, tall]); }
     const { storeys: of } = frame, storeys = of ? [...of.under, of.own, ...of.over].map(s => s.tiles) : [];
     for (const all of [frame.tiles, frame.over, frame.things, frame.aloft ?? [], ...storeys]) {
       for (const t of all) { if ('key' in t) { this.takes(t.key, t.picture); } }
@@ -200,6 +202,11 @@ export class HallPainter implements ArenaPainter {
   }
   takes(key: string, of: Picture): void {
     if (!this.pictures.has(key)) { this.pictures.set(key, this.card.picture(of)); }
+  }
+  async comes(key: string, of: Picture, wait: () => Promise<unknown>): Promise<void> {
+    if (this.pictures.has(key)) { return; }
+    const made = await this.card.spread(of, wait);
+    if (this.pictures.has(key)) { this.card.gl.deleteTexture(made); } else { this.pictures.set(key, made); }
   }
   private unlit(was: Target | undefined, view: View): Target { return this.coarse(was, view, [0, 0, 0, 1]); }
   private coarse(was: Target | undefined, { wide, tall }: View,

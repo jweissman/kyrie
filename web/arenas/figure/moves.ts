@@ -17,8 +17,8 @@ export class Moves {
   private static readonly walks: Tread = { goes: 115, down: 22, lands: 0.28, on: 0.48, heel: 0.26, lifts: 0.95 };
   private static readonly walked: readonly Step[] = [[0.6, -21, 9, -0.85], [0.74, 2, 8, -0.3], [0.88, 22, 4.5, 0.15]];
   private static readonly runs: Tread = { goes: 370, down: 13, lands: 0.1, on: 0.125, heel: 0.05, lifts: 0.95 };
-  private static readonly ran: readonly Step[] = [[0.22, -37, 20, -1.2], [0.33, -30, 32, -1.25], [0.45, -7, 28, -0.8],
-    [0.56, 14, 19, -0.3], [0.67, 26, 12, 0.05], [0.78, 29, 8, 0.1], [0.9, 23, 4, 0.12]];
+  private static readonly ran: readonly Step[] = [[0.22, -36, 19, -1.15], [0.33, -29, 23.5, -1.2], [0.45, -7, 21, -0.8],
+    [0.56, 13, 13, -0.3], [0.67, 24, 9, 0.05], [0.78, 29, 8, 0.1], [0.9, 23, 4, 0.12]];
   // skirt: whether they have a long one about their legs.
   static of(move: Move, part: number, skirt = false): Pose {
     return move === 'stand' ? this.stands(part) : this.going(part, move === 'run', skirt);
@@ -53,6 +53,7 @@ export class Moves {
     const tread = runs ? this.runs : this.walks, steps = runs ? this.ran : this.walked;
     if (!skirt) { return Treads.foot(tread, steps, part); }
     return Treads.foot({ ...tread, down: tread.down - 2, on: runs ? 0.115 : 0.45 },
-      steps.map(([when, ahead, up, toe]): Step => [when, ahead * 0.9, up * 0.78, toe * 0.9]), part);
+      steps.map(([when, ahead, up, toe]): Step => [when,
+        ahead * (runs ? 0.77 : 0.9), up * (runs ? 0.56 : 0.78), toe * 0.9]), part);
   }
 }

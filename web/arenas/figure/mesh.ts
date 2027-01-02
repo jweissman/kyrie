@@ -29,6 +29,7 @@ export class Mesh {
   // The part that each face is of, and the rings that closed limbs and trunks go between, by their parts.
   private readonly owns: string[] = [];
   readonly limbs: { of: string; a: readonly number[]; b: readonly number[] }[] = [];
+  private readonly joined = new Set<readonly number[]>();
   private now = '';
   private of = 0;
   private readonly open: Record<string, boolean> = {};
@@ -98,6 +99,43 @@ export class Mesh {
     for (let i = own ? 1 : 0; i < (own ? n - 1 : n); i++) { this.face(point ?? ring[0]!, ring[i]!,
       ring[(i + 1) % n]!); }
   }
+  // On a folded surface like the fingers or the underside of a beard a single centre cannot
+  // distinguish inside from outside. Carry the first triangle's winding across shared edges.
+  skin(name: string, make: () => void, open = false): void {
+    const start = this.faces.length;
+    this.part(name, make, open);
+    const faces = this.faces.slice(start), edges = new Map<number, number[]>(), base = this.corners.length;
+    for (const [n, face] of faces.entries()) {
+      for (const [i, a] of face.entries()) {
+        const b = face[(i + 1) % 3]!, key = Math.min(a, b) * base + Math.max(a, b);
+        const pair = edges.get(key) ?? [];
+        pair.push(n);
+        edges.set(key, pair);
+      }
+    }
+    const seed = faces[0]!, stack = [0];
+    if (this.outside(seed) > 0) { seed.reverse(); }
+    this.joined.add(seed);
+    while (stack.length) {
+      const face = faces[stack.pop()!]!;
+      for (const [i, a] of face.entries()) {
+        const b = face[(i + 1) % 3]!, key = Math.min(a, b) * base + Math.max(a, b);
+        for (const other of edges.get(key)!) {
+          const next = faces[other]!;
+          if (this.joined.has(next)) { continue; }
+          if (next[(next.indexOf(a) + 1) % 3] === b) { next.reverse(); }
+          this.joined.add(next);
+          stack.push(other);
+        }
+      }
+    }
+  }
+  private outside(face: number[], normal?: V): number {
+    const [a, b, c] = [this.corners[face[0]!]!, this.corners[face[1]!]!, this.corners[face[2]!]!];
+    const way = normal ?? Space.cross(Space.from(a.at, b.at), Space.from(a.at, c.at));
+    const middle = Space.plus(Space.plus(Space.from(a.on, a.at), Space.from(b.on, b.at)), Space.from(c.on, c.at));
+    return Space.dot(way, middle) < 0 ? -1 : 1;
+  }
   private static key({ at,
     of }: Corner & { of: number }): string { return `${of} ${at.map(n => n.toFixed(2)).join()}`; }
   // Cloth takes its dye a little unevenly, and the same from one time to the next.
@@ -111,8 +149,7 @@ export class Mesh {
       const [a, b, c] = [this.corners[face[0]]!, this.corners[face[1]]!, this.corners[face[2]]!];
       const way = Space.unit(Space.cross(Space.from(a.at, b.at), Space.from(a.at, c.at)));
       // Turned outward, whichever way about its corners were told.
-      const middle = Space.plus(Space.plus(Space.from(a.on, a.at), Space.from(b.on, b.at)), Space.from(c.on, c.at));
-      const out = Space.dot(way, middle) < 0 ? -1 : 1;
+      const out = this.joined.has(face) ? -1 : this.outside(face, way);
       // And its corners told so from now on that the card knows its outer side from its inner.
       if (out > 0) { face.reverse(); }
       for (const [i, n] of face.entries()) {

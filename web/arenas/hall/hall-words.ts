@@ -25,7 +25,8 @@ export class HallWords {
   private readonly edge = HallWords.made('div', 'hall-edge');
   private readonly how = HallWords.made('p', 'hall-how');
   private readonly told = HallWords.made('section', 'hall-told');
-  // What is laid over the hall now, and since when: a press that was meant for the hall is not taken for an answer.
+  // What is laid over the hall now, and since when: a press of the mouse that was meant for the hall is not taken for
+  // an answer.
   private laid: 'none' | 'cards' | 'end' | 'away' = 'none';
   private since = 0;
   private static readonly waits = { none: 0, away: 0, cards: 250, end: 700 } as const;
@@ -44,7 +45,8 @@ export class HallWords {
   // By keys as by the mouse: a number for one of what is offered, and Enter for another run.
   key(code: string): void {
     const which = Number(code.replace(/^(Digit|Numpad)/, '')) - 1;
-    if (this.laid === 'cards' && which >= 0) { this.takes(which); }
+    // No number is a key of the hall's, so none of them was meant for it (DR-744).
+    if (this.laid === 'cards' && which >= 0) { this.asks.takes(which); }
     if (this.laid === 'end' && /Enter$/.test(code)) { this.begins(); }
   }
   private get early(): boolean { return performance.now() - this.since < HallWords.waits[this.laid]; }

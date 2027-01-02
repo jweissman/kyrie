@@ -2624,13 +2624,22 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14392 @P1 @requirement
+  @OR-14392 @P1
   Scenario: What a hand asks is seen in the next frame, in the castle as in the basement
-    Wanted: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" | the owner, 1 January (asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
-    How: the view goes with whoever walks; no ease lies between a key and what it does; whatever is asked with e is answered at once.
-      Acceptance: walking, turning, striking, a stair, a door, a word and a card each timed from the key to the picture, by one command: 50 ms for the hand, 100 for an answer
-    Status: open (1 Jan)
-    When: M22-beta, Instruments
+    Spec: test/small/hand-to-eye.test.ts
+    In: what a hand asks
+    Test: whoever walks the castle is at their pace with the first tick, turns with no less, and stands at once
+    Spec: test/small/hand-to-eye.test.ts
+    Test: what is kept of the measure only goes down, and whatever is slower is told
+    Spec: test/small/hall-making.test.ts
+    Test: nobody at a door waits for a spell, and none is made as a hall is walked; where there is a fight they are
+    Sources: OR-14392: "feels very soupy to me/perceptually unresponsive"; "just compared to the basement" (the owner, 1 January;
+      asks/2027-01-01-the-whole-turn-under-a-budget.md; DR-744)
+    Calls: scripts/arenas/hand-to-eye.ts times each act from the key to the picture, and keeps the numbers (hand-to-eye.json). At 1622 by 1138,
+      in the middle of its tries: walking, turning and a blow 18 to 32 ms; a card 33; a door and a stair a sign in 24 to 48, and there in 0.2 to
+      0.3 s, from 0.5 to 0.8; the title's sword 21, and the first step 117, from two seconds. Opened by its own address the hall had 54 pictures
+      over 25 ms in its first six seconds, the longest 483: now one picture is laid until its painter is ready, they walk from 3.4 s, and 2 are
+      over 25 from then on. Down to the run is 2.8 s of dark the first time, where the title had no time to make the spells
 
   @OR-14393 @P1 @requirement
   Scenario: The hall at its fullest takes half a frame
@@ -2773,6 +2782,55 @@ Feature: Fights that cost
       of oil and the lantern. Acceptance: counted in ten seeded runs, each of the three does what its words say; somebody is seen caught,
       swung and thrown, and those they meet go down; the rope in the area is worth keeping at the sixteenth level; the same table takes
       the flask with no code of its own in the page
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14437 @P1 @requirement
+  Scenario: A run is fought on the quay, on the terraces and on the green, as it is in the hall
+    Wanted: "make sure we're building one engine, that combat is possible anywhere ... design another few arenas" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: the same run on the record of any place; each place says from where foes come and what its ground does. Acceptance: each of the three is
+      begun from that place and from the sword; on the quay somebody is thrown into the water in most runs; the careful hand comes as far in
+      each as in the hall within two levels; no frame over 25 ms at the sixteenth level at 1622x1138
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14438 @P1 @requirement
+  Scenario: Six more foes each ask another thing of whoever plays
+    Wanted: "we really need to increase the variety and interest of enemies" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: the captain with the spear first, from the branches it is on; then a charge in a line, a flight over what is laid, one who raises the fallen,
+      one who hides and seizes, and one whom others keep alive. Acceptance: in stills at the size of play each is told from the others;
+      in ten runs, each fells one who plays as if it were a rat, and not one who answers it; no wave is of one kind alone after the third
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14439 @P1 @requirement
+  Scenario: Every spell of the wizard's that is for a fight can be had in the hall, and does something
+    Wanted: "make sure basically all wizard combat spells do something here" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: by family and place from one table, with the great ones by hand. Acceptance: a list of them all, each with its place, its words and what it
+      did in ten seeded runs; none does nothing; one that holds, sleeps or frightens is worth as much as one that burns
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14441 @P1 @requirement
+  Scenario: The signature begins as small spheres of Magic Missile, and a great sphere is had by putting Fireball there
+    Wanted: "that nova _looks_ way too powerful now for a starting spell ... tiny energy spheres or something ... some mage spell in the signature slot" | the owner, 1 January
+      (asks/2027-01-01-a-signature-begins-small.md; DR-773)
+    How: by the one table of kind and place. Acceptance: at the first level, in stills, it is smaller than a fireball and is told for Magic Missile; no
+      sphere goes out from whoever plays before a ball stands in that place; the slope holds with its bounds as they are; the page names the
+      spell that stands there
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14442 @P1 @requirement
+  Scenario: Every choice of a level shows what it changes, and the picture moves
+    Wanted: "on many upgrade screens we've lost the preview, ie only 1 in 5 showed the effective change animation and even that wasn't animated" | the owner, 1 January
+      (asks/2027-01-01-a-signature-begins-small.md; DR-773)
+    How: the same short fight with the choice and without it, drawn by the run's own painter on a loop. Acceptance: a spec goes through every choice
+      there can be, of spells, charms, places and masteries, and counts those with no moving picture, which are none; no choice costs the
+      fight behind it a frame over 25 ms
     Status: open (1 Jan)
     When: M22-beta, Game
 

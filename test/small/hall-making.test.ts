@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import type { Arena } from '../../web/arenas/arena-types';
 import type { FigureSheet } from '../../web/effects/figure-sheet';
 import type { GlCard, Shaders } from '../../web/effects/gl-card';
-import { HallMaking } from '../../web/effects/hall-making';
+import { HallMaking, type MadeFor } from '../../web/effects/hall-making';
 
 // What a hall needs of the card is made in idle time; and where somebody waits, no more than it cannot be drawn
 // without, the rest coming in as it is drawn, one thing at a time (OR-14214).
@@ -12,10 +12,12 @@ class Making {
   steps = 0;
   private asked?: string;
   people = 0;
-  readonly hall = new HallMaking({ has: this.had.bind(this), made: this.made.bind(this) } as unknown as GlCard,
+  readonly hall = new HallMaking({ has: this.had.bind(this), made: this.made.bind(this),
+    asked: () => undefined } as unknown as GlCard,
     { ahead: async (): Promise<void> => { this.people++; return Promise.resolve(); } } as unknown as FigureSheet);
-  readonly wants = HallMaking.wants({} as Arena, [{ piers: [], fires: [] }]);
+  constructor(readonly wants = HallMaking.wants({} as Arena, [{ piers: [], fires: [] }])) {}
   private static named({ source, corners = '' }: Shaders): string { return corners + source; }
+  static in(making: Making, one: Shaders): boolean { return making.had(one); }
   private had(one: Shaders): boolean { return this.has.has(Making.named(one)); }
   // A card has it at the second time of asking.
   private made(one: Shaders): boolean {
@@ -25,8 +27,8 @@ class Making {
     this.asked = name;
     return this.has.has(name);
   }
-  async ahead(idle: boolean): Promise<void> {
-    await this.hall.ahead(this.wants, async () => Promise.resolve(), () => idle);
+  async ahead(idle: boolean, who: MadeFor = {}): Promise<void> {
+    await this.hall.ahead(this.wants, async () => Promise.resolve(), () => idle, who);
   }
 }
 test('all of it is there before it is asked for, where there was time', async () => {
@@ -47,4 +49,21 @@ test('the hall comes in with its floor, its light and whoever plays, and the res
   }
   expect(came).toEqual(['flames', 'water', 'net', 'mirror', 'thrown']);
   expect(making.people).toBe(1);
+});
+test('nobody at a door waits for a spell, and none is made as a hall is walked; where there is a fight they are', async () => {
+  const making = new Making(), spells = (): number => making.wants.spells.filter(s => Making.in(making, s)).length;
+  const walks = (): void => { for (let i = 0; i < 400; i++) { making.hall.ready(making.wants); } };
+  await making.ahead(true, { waited: true });
+  walks();
+  expect([making.hall.ready(making.wants).thrown, spells()]).toEqual([true, 0]);
+  await making.ahead(false, { fought: true });
+  walks();
+  expect(spells()).toBe(making.wants.spells.length);
+});
+test('a place of solids waits for what draws whoever is there, and no spell is made for it', async () => {
+  const making = new Making(HallMaking.wants({ storeyed: { up: 0, solids: { of: 'green', at: [0, 0] } } } as unknown as Arena, []));
+  await making.ahead(true);
+  expect([making.has.size, making.hall.ready(making.wants).flames]).toEqual([7, true]);
+  await making.ahead(true, { fought: true });
+  expect(making.wants.spells.every(s => Making.in(making, s))).toBe(true);
 });

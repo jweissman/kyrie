@@ -7,6 +7,7 @@ import { ArenaFrames } from './arena-frames';
 import { ArenaLean } from './arena-lean';
 import { ArenaLens } from './arena-lens';
 import { ArenaLevel } from './arena-level';
+import { ArenaNext } from './arena-next';
 import { ArenaOpened } from './arena-opened';
 import { ArenaOutline } from './arena-outline';
 import { ArenaOver } from './arena-over';
@@ -14,6 +15,7 @@ import type { ArenaPainter, Frame } from './arena-painter';
 import { ArenaPainters } from './arena-painters';
 import type { ArenaPlay } from './arena-play';
 import type { Bound } from './arena-route';
+import type { Lending } from './arena-run';
 import { ArenaRests } from './arena-rests';
 import { ArenaSpared } from './arena-spared';
 import { ArenaStanding } from './arena-standing';
@@ -56,6 +58,25 @@ export class ArenaView {
   private readonly aside = new ArenaAside({ made: this.made.bind(this), next: this.next.bind(this),
     still: this.resting.bind(this),
     told: this.toldAside.bind(this) });
+  // The arena that is likeliest to be next, made a little in each frame, or as fast as may be once it is asked for.
+  private readonly beyond = new ArenaNext(async (play, by) => {
+    let shown: Shown | undefined;
+    await this.turns.take(async () => { shown = await this.made(play, by, this.spares.bind(this)); });
+    return shown;
+  });
+  private async spares(): Promise<void> { await (this.turns.waiting > 1 ? ArenaView.soon() : this.next()); }
+  // They come near to a way that leads to another, which is got ready: not on a phone, which has less to hold it in.
+  readies(play: ArenaPlay): void {
+    const { small, painters: { now }, effects, shown, lent } = this;
+    if (small || lent || !shown || !!now.ahead !== (effects || ArenaView.town(play.arena))) { return; }
+    this.beyond.nears(play, now);
+  }
+  // What a run is lent, for it to make its floor ready by.
+  private readonly under = new ArenaLens(this.still);
+  get lending(): Lending | undefined {
+    const { small, painters: { now: painter }, under: lens, page: { dots } } = this;
+    return small || !painter.ahead ? undefined : { painter, lens, dots };
+  }
   // moved: told on every frame in which the view, or anything there, moves. painters: whoever draws it, and who does if
   // they cannot. find: any arena by its kind.
   constructor(readonly box: HTMLElement, private readonly moved: () => void,
@@ -70,14 +91,18 @@ export class ArenaView {
   async lends(): Promise<HallStage> {
     await this.turns.take(async () => {
       cancelAnimationFrame(this.frame);
-      if (this.shown) { ArenaAside.let(this.shown); }
+      if (this.shown) { this.left(this.shown); }
       this.aside.drop();
       [this.frame, this.last, this.shown, this.at, this.nearing] = [0, 0, undefined, undefined, undefined];
       this.outline.drawn(undefined, this.page.dots, this.page.points);
       return Promise.resolve();
     });
-    const { box, page, painters, frames, spared } = this;
-    return this.lent = new HallStage({ box, page, painters, frames, spared });
+    const { box, page, painters, frames, spared, under: lens } = this;
+    return this.lent = new HallStage({ box, page, painters, frames, spared, lens });
+  }
+  // What was shown, kept by for as long as nothing likelier is made, or let go.
+  private left(shown: Shown): void {
+    if (this.small || shown.by !== this.painters.now) { ArenaAside.let(shown); } else { this.beyond.put(shown); }
   }
   // Taken back. Lights that were put out there are out here too.
   takes(): void {
@@ -89,6 +114,7 @@ export class ArenaView {
     if (this.lent) { this.lent.sized(); return; }
     this.sharpened();
     this.lens.fit(this.page.size);
+    this.laid = false;
     // With nothing to show there is no frame to size it in.
     if (!this.shown) { ArenaCanvas.sized(this.painters.now.canvas, this.page.dots); }
     this.wake();
@@ -105,9 +131,10 @@ export class ArenaView {
     const { arena } = play;
     const near = this.lens.scale, first = !by && !this.shown && !ArenaView.town(arena) && !this.painters.now.ahead;
     await this.turns.take(async () => {
-      const next = first ? await this.made(play, this.painters.now) : await this.drawnBy(play);
+      const next = first ? await this.made(play, this.painters.now)
+        : await this.beyond.take(play, this.painters.now) ?? await this.drawnBy(play);
       await by?.();
-      this.put(next);
+      this.put(next, !!by);
     });
     [this.at, this.units] = [undefined, arena.picture.units];
     this.page.fit();
@@ -121,19 +148,25 @@ export class ArenaView {
     setTimeout(() => void this.turns.take(async () => this.readied(play)), ArenaView.coming);
   }
   private nearer(play: ArenaPlay): void {
-    this.far = undefined;
+    [this.far, this.laid] = [undefined, false];
     this.lens.glide(this.towards(play), this.near, ArenaView.coming, true);
     this.wake();
   }
   // The first arena of the page is seen whole and plain as soon as its floor is there; its lights come up over that,
-  // and then whoever stands in it is drawn near (OR-14349), or as soon as they walk. Nobody waits for lights longer
-  // than so many milliseconds.
-  private static readonly dark = 7000;
+  // and then whoever stands in it is drawn near (OR-14349). Nobody waits for lights longer than so many milliseconds.
+  private static readonly dark = 12000;
   private far?: ArenaPlay | undefined;
+  // That first picture is laid once, and stands until the best painter has all that it needs: while a card makes its
+  // programs it does nothing else, and whoever walked there meanwhile went by fits and starts for six seconds
+  // (OR-14392: over fifty frames of them late, the longest half a second). Whoever holds a key down walks from the
+  // first frame there is.
+  private laid = false;
   private here(play: ArenaPlay): boolean { return this.shown?.standing.play === play; }
   private async lit(play: ArenaPlay): Promise<void> {
     this.far = play;
     const turned = this.turns.take(async () => {
+      // Seen first: the page stands still while a card is had.
+      for (let i = 0; i < 2; i++) { await this.next(); }
       if (!this.here(play) || this.painters.now.ahead || !this.painters.other()) { return; }
       await this.turn(true);
     });
@@ -191,7 +224,7 @@ export class ArenaView {
     const { painters, page, aside } = this;
     this.spare = true;
     try {
-      await painters.ready({ arena: play.arena, canvas: page.dots }, this.resting.bind(this),
+      await painters.ready({ arena: play.arena, canvas: page.dots, waited: !this.waits }, this.resting.bind(this),
         () => this.unhurried);
       const best = this.small || painters.now.ahead ? undefined : painters.other();
       if (best && this.unhurried && this.shown?.standing.play === play) { await aside.make(play, best); }
@@ -255,17 +288,20 @@ export class ArenaView {
       below: new ArenaBelow(play.arena, play.person.been(play.arena.below?.arena ?? ''), how),
       standing: new ArenaStanding(play, this.level, painter, how.wake), opened: new ArenaOpened(play, how) };
     await Promise.all([next.floors.ready(), next.over.ready(), next.below.ready(), next.opened.ready(),
-      painter.ahead?.({ arena: play.arena, canvas: this.page.dots }, ArenaView.soon, () => false)]);
+      painter.ahead?.({ arena: play.arena, canvas: this.page.dots, waited: !this.waits },
+        ArenaView.soon, () => this.far === play)]);
     return next;
   }
   private static async soon(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
-  private put(next: Shown): void {
+  // by: it is come to by a way, which may be gone back by.
+  private put(next: Shown, by = false): void {
     const { shown, aside, small } = this;
     // What the best painter shows is kept while the plain one has the same arena again.
     if (shown?.by.ahead && !small && shown.by !== next.by && shown.standing.play === next.standing.play) {
       aside.put(shown);
-    } else if (shown) { ArenaAside.let(shown); }
-    this.shown = next;
+    } else if (shown && by) { this.left(shown); } else if (shown) { ArenaAside.let(shown); }
+    // Whoever comes in is taken to walk: nobody has rested there yet (resting).
+    [this.shown, this.laid, this.stirred] = [next, false, performance.now()];
     this.wake();
   }
   // What the time is held at for one who asks for less motion.
@@ -311,8 +347,11 @@ export class ArenaView {
     this.asked = undefined;
     if (asked) { this.painters.now.canvas.toBlob(made => { if (made) { asked(made); } }, 'image/jpeg', 0.9); }
   }
+  // Nobody sees it yet: it is made ready, and not a frame of it is drawn.
+  waits = false;
+  begins(): void { this.waits = false; this.wake(); }
   // The next frame asked for, if none is.
-  wake(): void { this.frame ||= requestAnimationFrame(this.drawn.bind(this)); }
+  wake(): void { if (!this.waits && !this.laid) { this.frame ||= requestAnimationFrame(this.drawn.bind(this)); } }
   private drawn(now: number): void {
     const { shown, lens } = this, ms = Math.min(50, this.last ? now - this.last : 16);
     [this.frame, this.room] = [0, true];
@@ -321,6 +360,7 @@ export class ArenaView {
     const gap = this.last && now - this.last, { now: painter } = this.painters;
     this.spared.drawn(gap, painter.spares ?? 0);
     this.frames.drawn(now, gap, this.drawing.bind(this), painter);
+    if (this.far === shown.standing.play && !painter.ahead) { this.lays(now, shown); return; }
     const { play } = shown.standing, lives = play.moving;
     if (lives) { play.on(ms); }
     this.lifted();
@@ -339,6 +379,10 @@ export class ArenaView {
     this.last = more || moved || lives || lens.moving || lens.follow ? now : 0;
     this.rests.done(performance.now() - now, !!this.last);
     if (this.last) { this.wake(); }
+  }
+  private lays(now: number, shown: Shown): void {
+    this.painters.paint(this.told(now, 0, shown).frame);
+    [this.laid, this.last] = [true, 0];
   }
   private drawing(): string {
     const { dots: [wide, tall] } = this.page;
