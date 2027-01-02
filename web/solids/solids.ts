@@ -1,5 +1,5 @@
 import { SolidChance } from './solid-chance';
-import { type Body, type Finish, type Hung, type Line, type Piece, stuffs, type Tube, type Turned, type U,
+import { type Body, type Finish, type Hung, type Line, type Piece, type Steps, stuffs, type Tube, type Turned, type U,
   type V } from './solid-types';
 import { BallBody } from './ball-body';
 import { SquaredBody } from './solid-body';
@@ -19,6 +19,8 @@ export class Solids {
   static readonly wide = 13;
   readonly chance = new SolidChance(77);
   readonly bodies: Body[] = [];
+  // The stairs that were laid among them (SolidStair).
+  readonly stairs: Steps[] = [];
   private readonly corners: number[] = [];
   private readonly nets: { net: Net; cast: boolean }[] = [];
   get floats(): Float32Array { return new Float32Array(this.corners); }

@@ -34,7 +34,8 @@ export class HallThings {
     for (const p of all) {
       if (p.glows || p.one.burnt) { continue; }
       // Whoever lies on the floor is not so high off it.
-      const { at, stair, row = stair && at[1], short = 1, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
+      const { at, stair, short = 1, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
+      const row = p.one.row ?? (stair && stair.edge === undefined ? at[1] : undefined);
       for (const s of light.shadows({ at, seconds, tall: high }, fires)) {
         // On a stair it falls on the steps about them, and none of those hides it.
         this.shadow(p, { ...s, long: s.long * short }, row === undefined ? deep : by(row + 3));
