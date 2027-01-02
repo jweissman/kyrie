@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { Locator } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
@@ -40,4 +41,43 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the films of a level on the page', 
     expect(new Set(is).size).toBe(cards);
     await page.close();
   }, 90000);
+  test('a tool is seen at work where it stands, and over each place that it is held over, and nowhere else', async () => {
+    const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+    await page.goto(`http://localhost:${server.port}/arenas/hall/index.html?key=one`);
+    await page.waitForFunction(() => (window as unknown as { kyrieHall?: { begun: boolean } }).kyrieHall?.begun);
+    await page.evaluate(() => {
+      const { play } = (window as unknown as { kyrieHall: { play: { opens(key: string, from: object): void;
+        walk: { at: number[] } } } }).kyrieHall;
+      play.opens('one', { tick: 600, at: [...play.walk.at], level: 2, got: 0, spells: [], found: ['oil_flask'],
+        places: { oil_flask: 'area' }, foes: [], gold: [], things: [], whole: true });
+    });
+    await page.waitForFunction(() => !!(window as unknown as { kyrieHall: { play: { rules: { you?: object } } } })
+      .kyrieHall.play.rules.you);
+    await page.keyboard.press('i');
+    const film = (n: number): Locator =>
+      page.locator(`[data-key="place-${n}"] .hall-reel canvas`);
+    const all = page.locator('.hall-things .hall-reel');
+    const at = (n: number): Locator => page.locator(`[data-key="place-${n}"]`);
+    await at(1).hover();
+    await film(1).waitFor();
+    await page.waitForTimeout(1500);
+    const picture = async (n: number): Promise<string> => film(n).evaluate((c: HTMLCanvasElement) => c.toDataURL());
+    const was = await picture(1);
+    await page.waitForTimeout(700);
+    expect(await picture(1)).not.toBe(was);
+    // What is no tool has none.
+    await at(0).hover();
+    expect(await all.count()).toBe(0);
+    await at(1).click();
+    await at(0).hover();
+    await film(0).waitFor();
+    await at(3).hover();
+    await film(3).waitFor();
+    expect(await all.count()).toBe(1);
+    await page.keyboard.press('Escape');
+    await page.keyboard.press('i');
+    await page.waitForFunction(() =>
+      !(window as unknown as { kyrieHall: { reels: { on: boolean } } }).kyrieHall.reels.on);
+    await page.close();
+  }, 60000);
 });

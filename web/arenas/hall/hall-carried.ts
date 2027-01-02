@@ -1,6 +1,8 @@
-import { BuildPage } from '../pack/build-page';
+import { BuildPage, type BuildSeen } from '../pack/build-page';
+import { HallReels } from './hall-reels';
 import type { HallRules } from './hall-rules';
 import type { HallSound } from './hall-sound';
+import type { Film, ToolAsked } from './hall-told';
 
 // What whoever plays wears and carries, opened over the hall while it stands still (OR-14294): the pack's own page, and
 // what it asks is asked of the run's own rules. stops: that the hall is to stand, or to go on from where it stood.
@@ -13,7 +15,7 @@ export class HallCarried {
   known = false;
   // leaves: out of the hall, and the run with it, which is only ever pressed for here.
   constructor(private readonly rules: HallRules, private readonly on: { stops(still: boolean): void; leaves(): void;
-    sound: HallSound }) {
+    sound: HallSound; reels: HallReels }) {
     const ways = document.createElement('nav'), root = document.createElement('div');
     this.box.className = 'hall-things';
     this.box.hidden = true;
@@ -24,7 +26,7 @@ export class HallCarried {
       this.sounds(on.sound));
     this.box.append(root, ways);
     document.body.append(this.box);
-    this.page = new BuildPage(root, rules.packs.bind(rules), this.box);
+    this.page = new BuildPage(root, rules.packs.bind(rules), this.box, { sees: this.sees.bind(this) });
     rules.packed = this.told.bind(this);
   }
   // The one line there is of the sound: whether it is on, and its key.
@@ -43,6 +45,32 @@ export class HallCarried {
     way.addEventListener('click', goes);
     return way;
   }
+  // The tool that one is on, at work in a place (HallReels): a part of the line, as its words are, and gone with them.
+  private readonly reel = Object.assign(document.createElement('div'), { className: 'hall-reel' });
+  private readonly films = new Map<string, Film>();
+  private seen?: BuildSeen | undefined;
+  private static of({ tool, at }: ToolAsked): string { return `${tool} ${at}`; }
+  private sees(seen?: BuildSeen): void {
+    const was = this.seen, now = this.open ? seen : undefined;
+    this.seen = now;
+    if (!now) { this.reel.remove(); this.on.reels.drops(HallReels.tool); return; }
+    if (this.reel.parentElement !== now.line) { now.line.append(this.reel); }
+    if (was && HallCarried.of(was) === HallCarried.of(now)) { return; }
+    const { tool, at } = now, film = this.films.get(HallCarried.of(now));
+    this.reel.replaceChildren();
+    this.on.reels.drops(HallReels.tool);
+    if (film) { this.draws(film); } else { this.rules.films({ tool, at }); }
+  }
+  private draws(film: Film): void {
+    const { reels } = this.on, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.reel.replaceChildren(reels.shows(film, HallReels.tool, still));
+    reels.first(HallReels.tool);
+  }
+  // One of them has come.
+  shows({ film, ...of }: { film: Film } & ToolAsked): void {
+    this.films.set(HallCarried.of(of), film);
+    if (this.seen && HallCarried.of(this.seen) === HallCarried.of(of)) { this.draws(film); }
+  }
   private told({ pack, not }: Parameters<NonNullable<HallRules['packed']>>[0]): void {
     if (!this.open) { return; }
     this.box.hidden = false;
@@ -53,6 +81,7 @@ export class HallCarried {
     if (this.open) { this.shut(); return true; }
     if (!this.rules.you || this.rules.none) { return false; }
     this.open = true;
+    this.films.clear();
     this.known ||= !!this.rules.you.things;
     this.on.stops(true);
     this.rules.packs('shown');
@@ -65,6 +94,7 @@ export class HallCarried {
   private shut(): void {
     this.open = false;
     this.page.lets();
+    this.sees();
     this.box.hidden = true;
     this.on.stops(false);
   }

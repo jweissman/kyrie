@@ -4,6 +4,7 @@ import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallFilm } from '../src/survival/hall-film';
+import { HallKept } from '../src/survival/hall-kept';
 import { HallPlaces } from '../src/survival/hall-places';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSelf } from '../src/survival/hall-self';
@@ -93,6 +94,33 @@ describe('a flask of oil by the place that it stands in (DR-759)', () => {
     const run = new HallRun('oil', open, { start: [0, 0], doors: [[9, 9]] } as never);
     run.things.lays([0, 0], oil);
     expect(of(run.on([0, 0]), 'finds')).toEqual([expect.objectContaining({ of: oil, use: 'set' })]);
+  });
+  test('a run that is taken up has as much of it left as there was', () => {
+    const run = (): HallRun => new HallRun('oil', open, { start: [0, 0], doors: [[9, 9]] } as never), first = run();
+    first.resumes({ tick: 600, at: [0, 0], level: 2, got: 0, spells: [], found: [oil], places: { [oil]: 'primary' },
+      foes: [1, 2, 3].map(n => ['ogre', false, n, 2 + n, 0, 900] as const), gold: [], things: [], whole: true });
+    for (let n = 0; n < 600; n++) { first.on([0, 0], { takes: 0 }); }
+    const left = first.fight.slots.left[oil]!, kept = HallKept.of(first), again = run();
+    expect([left > 0, left < HallVessel.most]).toEqual([true, true]);
+    again.resumes(JSON.parse(JSON.stringify(kept)) as typeof kept);
+    expect(again.fight.slots.left).toEqual({ [oil]: left });
+    // And one that was kept before this was told has all of it.
+    const old = run();
+    old.resumes({ ...kept, left: undefined } as unknown as typeof kept);
+    expect(old.fight.slots.left).toEqual({ [oil]: HallVessel.most });
+  });
+  test('in its films the oil lies there for a while, and they slip in it, before any fire comes', () => {
+    for (const slot of HallPlaces.all(oil)) {
+      const film = HallFilm.tool(oil, slot, { start: [0, 0], level: 8 });
+      const all = Array.from({ length: film.lasts }, () => film.on());
+      const first = (is: (r: Receipt) => boolean): number => all.findIndex(some => some.some(is));
+      const broke = first(r => r.kind === 'casts' && r.ability === oil);
+      const burns = first(r => r.kind === 'ceases' && !!r.burnt);
+      expect([broke >= 0, burns - broke > HallClock.ticks / 2]).toEqual([true, true]);
+      expect(first(r => r.kind === 'flies')).toBeLessThan(burns);
+      // And it burns for a while before the film is over.
+      expect(film.lasts - burns).toBeGreaterThan(HallClock.ticks);
+    }
   });
   test('each tool has a film in each of its places, which is not the same without it', () => {
     for (const tool of ['rope', oil]) {

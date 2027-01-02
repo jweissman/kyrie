@@ -3334,6 +3334,7 @@
     "test/hall-offered.test.ts": 4200,
     "test/hall-films-browser.test.ts": 340,
     "test/hall-terraces.test.ts": 1100,
-    "test/hall-vessel.test.ts": 700
+    "test/hall-vessel.test.ts": 1300,
+    "test/hall-ropes.test.ts": 100
   }
 }
