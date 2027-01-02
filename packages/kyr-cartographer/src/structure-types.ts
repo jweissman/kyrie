@@ -161,6 +161,7 @@ export type StructureCut = 'spire' | 'block' | 'blades' | 'lozenge' | 'fan' | 't
 // What a long table is in use for (TableLaid); or a shelf, where it holds crocks and no books.
 export type StructureLaid = 'chart' | 'letter' | 'volumes' | 'game' | 'loaves' | 'roots' | 'cups' | 'crocks'
   | 'proofs' | 'stitching' | 'remedies';
-// room: none, where it stands outside on the land. cut: of a gem. laid: of a table or a shelf.
-export interface StructureFixture { id?: string; kind: StructureThing; room?: string; at: Box; facing: Side;
+// room: none, where it stands outside on the land. cut: of a gem. laid: of a table or a shelf. high:
+// how high it stands, in squares, in a place that is made of solids, where each is as high as it is.
+export interface StructureFixture { id?: string; high?: number; kind: StructureThing; room?: string; at: Box; facing: Side;
   cut?: StructureCut; prop?: Prop; laid?: StructureLaid }

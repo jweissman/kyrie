@@ -74,7 +74,7 @@ export class Cottage {
       of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, (a + b) / 2, y, door / 2), half: Cottage.at(level, (b - a) / 2, 0.06, door / 2) });
       return;
     }
-    of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, a + 0.06, y - out * 0.95, door / 2), half: Cottage.at(level, 0.05, 0.72, door / 2 - 0.03) });
+    of.piece({ ...wood, shade: 0.9, at: Cottage.at(level, a - (b - a) / 2 - 0.05, y - out * 0.31, door / 2), half: Cottage.at(level, (b - a) / 2, 0.05, door / 2 - 0.03) });
   }
   private windows({ level, y, out }: { level: boolean; y: number; out: number }, [from, to]: U, gaps: readonly U[], floor: number): void {
     const { of } = this, many = Math.max(1, Math.round((to - from) / 3.6)), z = floor * Cottage.storey + 1.5;
@@ -153,13 +153,10 @@ export class Cottage {
         stuff: this.build.walls, shade: this.build.shade ?? 1, round: 0.02 });
     }
   }
-  // A hearth under it on the ground, and its stack through the roof.
+  // Over the hearth, and out through the roof.
   private stack([x, y]: U): void {
     const { of, top, rise } = this, look = { stuff: 'wall', shade: 0.9, round: 0.04, rough: 0.03, fine: 1 } as const, high = top + rise + 1;
     of.piece({ ...look, at: [x, y, (1.5 + high) / 2], half: [0.6, 0.55, (high - 1.5) / 2] });
     of.piece({ ...look, at: [x, y, high + 0.08], half: [0.7, 0.65, 0.1], shade: 1.1 });
-    for (const s of [-1, 1]) { of.piece({ ...look, at: [x + s * 1.1, y, 0.72], half: [0.3, 0.5, 0.75] }); }
-    of.piece({ ...look, at: [x, y, 1.6], half: [1.5, 0.6, 0.18], shade: 1.1 });
-    of.piece({ at: [x, y, 0.25], half: [0.5, 0.25, 0.22], stuff: 'flame', round: 0.1, cast: false });
   }
 }

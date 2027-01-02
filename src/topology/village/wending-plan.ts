@@ -68,19 +68,18 @@ export class WendingPlan {
     [45, 24.5, 1], [43.4, 30.4, 1], [69.2, 14, 1.5], [83, 20, 0.9], [66, 48.6, 1.2],
     ...Array.from({ length: 12 }, (_, i) => [74 + i % 4 * 6 + Math.floor(i / 4) % 2 * 1.5, 68 + Math.floor(i / 4) * 4,
       0.85] as const)];
-  // What stands on the ground and is gone round, each on so many squares; and where one stands to look at it.
-  static readonly things: Readonly<Record<string, { on?: Rect; from: Point; facing: 0 | 1 | 2 | 3; up?: 1 }>> = {
-    cross_stump: { on: [48, 41, 2, 2], from: [50.6, 42], facing: 2 }, pump: { on: [51, 44, 1, 1], from: [51.5, 43.4], facing: 1 },
-    trough: { on: [53, 44, 3, 1], from: [54.5, 43.4], facing: 1 }, slab: { from: [56.6, 46.4], facing: 3 },
-    wagon: { on: [62, 38, 3, 6], from: [61.3, 44.6], facing: 3 },
-    chain: { from: [67.6, 42.6], facing: 2 }, bridge: { from: [41, 42], facing: 2 }, milestone: { on: [3, 48, 1, 1], from: [3.5, 47.4], facing: 1 },
-    sheaf: { from: [72.3, 40], facing: 0 }, settle: { on: [74, 36, 1, 3], from: [75.6, 37.5], facing: 2 },
-    coffin: { on: [46, 50, 1, 1], from: [45.4, 51.4], facing: 0 }, plate: { on: [62, 24, 1, 1], from: [61.5, 23.4], facing: 1 },
-    bell_hatch: { on: [58, 24, 1, 1], from: [59.4, 23.4], facing: 2 }, mill_wheel: { from: [43.6, 14.5], facing: 2 },
+  // The walls of the bridge, as they come down to the road.
+  static readonly parapets: readonly Rect[] = [[31, 39, 10, 1], [31, 44, 10, 1]];
+  // Where one stands to look at a thing (WendingLaid).
+  static readonly things: Readonly<Record<string, { from: Point; facing: 0 | 1 | 2 | 3; up?: 1 }>> = {
+    cross_stump: { from: [50.6, 42], facing: 2 }, pump: { from: [51.5, 43.4], facing: 1 },
+    trough: { from: [54.5, 43.4], facing: 1 }, slab: { from: [56.6, 46.4], facing: 3 },
+    wagon: { from: [61.3, 44.6], facing: 3 },
+    chain: { from: [67.6, 42.6], facing: 2 }, bridge: { from: [41, 42], facing: 2 }, milestone: { from: [7.5, 46.7], facing: 1 },
+    sheaf: { from: [72.3, 40], facing: 0 }, settle: { from: [75.6, 37.5], facing: 2 },
+    coffin: { from: [45.4, 51.4], facing: 0 }, plate: { from: [61.5, 23.4], facing: 1 },
+    bell_hatch: { from: [59.4, 23.4], facing: 2 }, mill_wheel: { from: [43.6, 14.5], facing: 2 },
     thorn: { from: [83.5, 21.5], facing: 3, up: 1 } };
-  static readonly furniture: readonly Rect[] = [[75, 34, 3, 1], [79, 34, 1, 5], [75, 41, 2, 2], [78, 41, 2, 1], [84, 34, 2, 1],
-    [58, 15, 3, 1], [62, 15, 2, 1], [58, 18, 3, 1], [62, 18, 2, 1], [58, 21, 3, 1], [62, 21, 2, 1], [60, 13, 2, 1],
-    [39, 53, 5, 1], [39, 50, 1, 3], [45, 56, 2, 2], [45, 12, 3, 3], [90, 47, 1, 5], [95, 47, 2, 2], [96, 34, 1, 2]];
   static readonly people: Readonly<Record<string, readonly [x: number, y: number, facing: 0 | 1 | 2 | 3, up?: 1]>> = {
     the_cross: [51.5, 41.4, 0], at_the_bar: [80.7, 36.5, 2], by_the_chapel_door: [63.4, 23.3, 2], behind_the_counter: [41.5, 51.9, 1],
     on_the_tailboard: [63.4, 45, 1], mending_the_cloak: [61, 42.4, 2], by_the_bear: [58.2, 47.4, 0], the_bears_ring: [60.2, 47.2, 2],

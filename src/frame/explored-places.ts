@@ -3,13 +3,45 @@
 // here, so that an arena drawn again breaks nothing. A place that is not here is the storybook's page.
 // looks: what the explorer clothes them as, a name of its peoples' and which of those (web/arenas/beasts/peoples.json).
 export interface Stood { stand: string; looks: readonly [string, number] }
+// Somebody of an arena that is walked with no life: there is nothing yet to be had of them but their name.
+export interface Folk extends Stood { id: string; name: string; note: string }
+type Placed = Stood & Pick<Folk, 'name' | 'note'>;
 // ashore: the stand of it where a life first comes on to it, where that is not where the arena itself begins.
 export interface Drawn { arena: string; ashore?: string; stands: Readonly<Record<string, Stood>> }
 
 export class ExploredPlaces {
+  // Wending Cross is one arena, and the life has it in six places.
+  private static readonly green: Drawn['stands'] = {
+    gosse: this.stood('on_the_tailboard', ['player', 0], 'Absalom Gosse', 'the actor-manager of Gosse\'s Company'),
+    hepzibah: this.stood('mending_the_cloak', ['dame', 0], 'Hepzibah Dimmock', 'the players\' prompter'),
+    pudding: this.stood('by_the_bear', ['player', 1], 'Jem Pudding', 'the players\' clown'),
+    the_bear: this.stood('the_bears_ring', ['bear', 0], 'Patience', 'the players\' bear'),
+    marl: this.stood('before_cottage_1', ['elder', 0], 'Marl Coddle', 'an old hurdle-maker, at his door'),
+    menna: this.stood('before_cottage_2', ['goodwife', 1], 'Menna Pask', 'a young mother, at her door'),
+    perrin: this.stood('at_the_trough', ['child', 0], 'Perrin', 'a boy of seven') };
+  private static stood(stand: string, looks: Stood['looks'], name: string, note: string): Placed {
+    return { stand, looks, name, note };
+  }
   private static readonly all: Readonly<Record<string, Readonly<Record<string, Drawn>>>> = {
     pentrice: { salt_quay: { arena: 'harbour-bay', ashore: 'before_the_slab',
-      stands: { herring_wife: { stand: 'at_the_slab', looks: ['herring-wife', 4] } } } } };
+      stands: { herring_wife: { stand: 'at_the_slab', looks: ['herring-wife', 4] } } } },
+    wending: {
+      cross_green: { arena: 'wending-cross', stands: this.green },
+      sheaf_taproom: { arena: 'wending-cross', stands: {
+        thackeray: this.stood('at_the_bar', ['goodwife', 0], 'Mistress Thackeray', 'who keeps the Wheatsheaf') } },
+      chapel_room: { arena: 'wending-cross', stands: {
+        ivy: this.stood('by_the_chapel_door', ['dame', 2], 'Mother Ivy', 'who keeps the chapel') } },
+      cobbet_room: { arena: 'wending-cross', stands: {
+        cobbet: this.stood('behind_the_counter', ['villager', 2], 'Cobbet', 'who keeps the shop') } },
+      mill_room: { arena: 'wending-cross', stands: {
+        bettrys: this.stood('in_the_mill', ['wright', 0], 'Bettrys Isgar', 'a wright') } },
+      road_out: { arena: 'wending-cross', stands: {} } } };
+  // Whoever is named as of an arena, wherever in it the life has them.
+  static folk(arena: string): Folk[] {
+    const places = Object.values(this.all).flatMap(p => Object.values(p)).filter(p => p.arena === arena);
+    return places.flatMap(p => Object.entries(p.stands)).flatMap(([id, one]) => 'name' in one
+      ? [{ id, ...one as Placed }] : []);
+  }
   static of(place: string): Drawn | undefined {
     const [module, name] = this.apart(place);
     return name === undefined ? undefined : this.all[module]?.[name];

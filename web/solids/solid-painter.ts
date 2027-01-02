@@ -5,6 +5,7 @@ import type { GlCard, Target } from '../effects/gl-card';
 import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
 import { SolidLit } from './solid-lit';
+import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
@@ -14,7 +15,7 @@ import type { Four, SolidPlace, V } from './solid-types';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
-interface Kept { scene: SolidScene; lit: SolidLit; by: Programs }
+interface Kept { scene: SolidScene; lit: SolidLit; by: Programs; loose: SolidLoose; shaded?: string; was?: string }
 interface Glass { laid: Target; drawn: WebGLFramebuffer; held: readonly WebGLRenderbuffer[] }
 type Programs = Readonly<Record<'near' | 'solid' | 'water' | 'laid' | 'lamp' | 'heaven', SolidProgram>>;
 type Told = Readonly<Record<string, readonly number[]>>;
@@ -47,9 +48,11 @@ export class SolidPainter {
   }
   constructor(private readonly card: GlCard) {}
   // Its programs, its faces and its light, before they are wanted.
-  async ahead({ storeyed }: Arena, wait: () => Promise<unknown>): Promise<void> {
-    const told = storeyed?.solids, name = told?.of;
-    if (!told || !name || this.asked.has(name)) { return; }
+  async ahead(arena: Arena, wait: () => Promise<unknown>): Promise<void> {
+    const { storeyed } = arena, told = storeyed?.solids, name = told?.of;
+    if (!told || !name) { return; }
+    this.kept.get(name)?.loose.ahead(arena);
+    if (this.asked.has(name)) { return; }
     this.asked.add(name);
     try {
       const file = await fetch(`made/${name}.light`);
@@ -63,8 +66,9 @@ export class SolidPainter {
       if (place.airy) { this.airy ??= new AiryPainter(this.card); }
       while (Object.values(made).some(p => !p.ready) || this.airy?.ready === false) { await wait(); }
       if (place.airy) { this.airy!.ahead(place.airy); }
-      this.kept.set(name, { scene: new SolidScene(this.card, place, light, { lamp: made.lamp, net }),
-        by: made, lit: new SolidLit(place, told.at, light) });
+      const scene = new SolidScene(this.card, place, light, { lamp: made.lamp, net }), loose = new SolidLoose(scene, told.at);
+      loose.ahead(arena);
+      this.kept.set(name, { scene, loose, by: made, lit: new SolidLit(place, told.at, light) });
     } catch (e) { console.error('The place is not drawn in solids', e); }
   }
   // The net of light, as the site's build made it; without that there is none on any bed.
@@ -85,13 +89,25 @@ export class SolidPainter {
     if (lit) { lit.up = up; }
     return lit;
   }
-  paint({ arena: { storeyed, box: [, top, , high] }, storeys, seconds }: Frame): void {
+  // Whether what is loose, of such a kind, is drawn here and by no picture.
+  has({ storeyed }: Arena, kind: string): boolean { return this.kept.get(storeyed?.solids?.of ?? '')?.loose.has(kind) ?? false; }
+  // Where all that is loose lies now; and its shadows, once nothing of it moves.
+  private lies(kept: Kept, { arena, loose = [] }: Frame): void {
+    kept.loose.ahead(arena);
+    kept.loose.lies(arena.kind, loose);
+    const { told } = kept.loose;
+    if (told === kept.was && told !== kept.shaded) { kept.shaded = told; kept.scene.shades(kept.by.lamp, kept.loose); }
+    kept.was = told;
+  }
+  paint(frame: Frame): void {
+    const { arena: { storeyed, box: [, top, , high] }, storeys, seconds } = frame;
     const { of, at: [left, over] } = storeyed!.solids!, kept = this.kept.get(of)!, { scene } = kept, { place } = scene;
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
     const [far, open] = ArenaWell.through(well, up), { lamp, bright, lo, hi } = place;
+    this.lies(kept, frame);
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
-    const told: Told = { eye: [x + left * scale, y + over * scale, scale, focal],
+    const told: Told = { moved: SolidScene.still, eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
@@ -138,15 +154,20 @@ export class SolidPainter {
     gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
   }
-  private nearest({ scene, by }: Kept, told: Told): void {
+  private nearest({ scene, by, loose }: Kept, told: Told): void {
     const { card: { gl } } = this;
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
     by.near.use(told);
     scene.draw();
+    loose.each(moved => { by.near.use({ moved }); });
     if (scene.place.airy) { this.airy!.nearest(scene.place.airy, told); }
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
   }
-  private solids({ scene, by }: Kept, told: Told): void { by.solid.use(told, scene.pictures); scene.draw(); }
+  private solids({ scene, by, loose }: Kept, told: Told): void {
+    by.solid.use(told, scene.pictures);
+    scene.draw();
+    loose.each(moved => { by.solid.use({ moved }); });
+  }
   // On the canvas, with the depth of each point, and the card left as the rest of the hall has it.
   private laid({ by, scene: { place: { lamp: [x, y, z], day } } }: Kept, { eye, page, flip, well }: Told,
     shown: WebGLTexture): void {

@@ -93,7 +93,7 @@ export interface PlanLeaving {
 // room: none, where it stands outside.
 // why: what it was set there for, where the floor was laid here and not told as a record.
 export interface PlanFixture { kind: StructureThing; room?: string; at: Box; facing: Side; of?: string; prop?: Prop;
-  why?: Why; cut?: StructureCut; laid?: StructureLaid }
+  why?: Why; cut?: StructureCut; laid?: StructureLaid; high?: number }
 // A window of a room, in the middle of so much of its wall, on a side of it.
 // stained: of many colours.
 export interface PlanHanging { room: string; at: Point; side: Side; wide: number; high: number; cloth: Hanging }

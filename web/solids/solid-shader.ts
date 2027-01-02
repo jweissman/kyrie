@@ -36,10 +36,13 @@ layout(location=3) in vec4 info;
 invariant gl_Position;
 out vec3 at, n, q; flat out int kind; flat out float own, shade, keeps; out float edge;
 ${seeing}
+uniform vec4 moved;
 void main() {
-  at = place; n = way; q = on; kind = int(info.x + .5);
+  // Of what is loose: where its middle is, and how far it is turned (SolidLoose).
+  float c = cos(moved.w), s = sin(moved.w); mat3 turned = mat3(c, s, 0., -s, c, 0., 0., 0., 1.);
+  at = turned * place + moved.xyz; n = turned * way; q = on; kind = int(info.x + .5);
   own = fract(info.y); keeps = step(1., info.y); edge = info.z; shade = info.w;
-  gl_Position = put(place);
+  gl_Position = put(at);
 }`;
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
 // whoever plays, all from the solids' own first.
@@ -322,8 +325,8 @@ void main() {
 export const solid = inked.join(lampLit), sunned = inked.join(sunLit);
 // What the lamp sees, and how far off it is; and what the sun does.
 export const lampCorners = `#version 300 es
-precision highp float; layout(location=0) in vec3 place; uniform mat4 to; out vec3 at;
-void main() { at = place; gl_Position = to * vec4(place, 1); }`;
+precision highp float; layout(location=0) in vec3 place; uniform mat4 to; uniform vec4 moved; out vec3 at;
+void main() { float c = cos(moved.w), s = sin(moved.w); at = mat3(c, s, 0., -s, c, 0., 0., 0., 1.) * place + moved.xyz; gl_Position = to * vec4(at, 1); }`;
 export const lampSees = `#version 300 es
 precision highp float; in vec3 at; uniform vec4 lamp; out vec4 colour;
 void main() { gl_FragDepth = length(at - lamp.xyz) / 30.; colour = vec4(1); }`;

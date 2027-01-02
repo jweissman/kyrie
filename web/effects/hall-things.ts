@@ -136,11 +136,11 @@ export class HallThings {
   private figure({ one: { at, row = at[1], tall, unit, pale, seen, burnt, stair }, from, to, feet, square }: Placed,
     { fires, seconds, deep, light = this.light }: Hall,
     { sunk, near, hidden }: { sunk: number; near: number; hidden?: number }): void {
-    const { dim, warm } = light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
+    const { dim, warm, bright } = light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const { told } = this, [wide, high] = [to[2] - to[0], to[3] - to[1]];
     told.fill(0);
-    told[2] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : dim + (1 - dim) * (stair?.dark ?? 0);
+    told[2] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : bright ? -3 - bright : dim + (1 - dim) * (stair?.dark ?? 0);
     told[3] = hidden ? -1 : line; told[4] = hidden ?? 0.3; told[5] = near; told[16] = at[0] * 0.3; told[17] = deep(row);
     // Past the edge of the floor there is nothing of whoever goes down under it.
     if (stair?.edge !== undefined) { told[3] = from[1] + (stair.edge - to[1]) / high * (from[3] - from[1]); told[4] = 0; }

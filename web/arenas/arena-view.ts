@@ -368,7 +368,7 @@ export class ArenaView {
     const about = storeys?.laid({ lens, size, points }, { at, up: (arena.storeyed?.up ?? 0) + stairs.lift(at),
       ...stair && { stair } }, ms, laid);
     const more = [floor, open, above, about].some(s => s?.more);
-    return { more, frame: { ...about && { storeys: about.storeys }, ...quiet && { quiet }, view: level, points, size,
+    return { more, frame: { ...about && { storeys: about.storeys }, ...arena.storeyed?.solids && { loose: standing.lying() }, ...quiet && { quiet }, view: level, points, size,
       still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: floor ? [...floor.tiles, ...laid] : [], over: above.tiles,

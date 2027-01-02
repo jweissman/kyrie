@@ -138,7 +138,7 @@ export class HallPainter implements ArenaPainter {
     if (net && has.thrown) { thrown.draw(hall, net); }
     clock.at('flames');
     this.water.net = has.net ? net : undefined;
-    this.standing.draw(solid ? { ...frame, holes: [] } : frame, hall, { floor, things, press, pools, effects, has,
+    this.standing.draw(solid ? { ...frame, holes: [], things: frame.things.filter(t => !('kind' in t && t.kind && this.solids.has(frame.arena, t.kind))) } : frame, hall, { floor, things, press, pools, effects, has,
       mist: low?.picture, flames: has.flames ? EffectPlan.cells(frame.storeys
         ? StoreyPainter.seen(fires, frame.storeys.own, frame.storeys) : fires, view, seconds, HallLedger.gone('smoke', spared)) : [] });
     clock.at('crown');

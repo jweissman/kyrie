@@ -2,12 +2,14 @@ import { Candles } from './candles';
 import { Outline } from './outline';
 import { Overhead } from './overhead';
 import type { Box, FloorPlan, PlanFixture, PlanLeaving, PlanRoom, PlanWay, Point } from './plan-types';
+import { PlanSolids } from './plan-solids';
 import { PlanWalls } from './plan-walls';
 import type { Pointed } from './pointing';
 import { Brush } from './relief/brush';
 import { Grown } from './relief/grown';
 import { Raised } from './relief/raised';
 import { Stones } from './relief/stones';
+import { Surface } from './relief/surface';
 import { Things } from './relief/things';
 import { DoorsAndStairs } from './relief/ways';
 import { Scan } from './scan';
@@ -49,6 +51,12 @@ export class PointedAt {
   private static short(n: number): number { return Math.round(n * 100) / 100; }
   private thing(f: PlanFixture): Pointed {
     const { kind, room, at, of, why } = f, [x, y, w, h] = at, own = room === undefined ? {} : { room };
+    // What is told of as it stands is outlined by that, and by no picture.
+    if (f.high !== undefined) {
+      const line = PointedAt.stood(f), high = PointedAt.short(f.high * Surface.rise);
+      return { name: this.called(f), what: 'thing', kind, ...own, ...of !== undefined && { of }, at: PointedAt.bounds(line),
+        outline: PointedAt.shaped([line], high), ...high && { high }, why: why ?? { by: 'record' } };
+    }
     const paths: Point[][] = [], candles = kind === 'candles';
     const bounds: Box = candles ? [x + w / 2 - 0.5, y + h / 2 - 0.75, 1, 1] : [x - 2, y - 3, w + 4, h + 5];
     const { outline, high } = this.painted(bounds,
@@ -59,6 +67,12 @@ export class PointedAt {
       at: candles ? Candles.foot(x + w / 2, y + h / 2) : at,
       outline: outline.length > 2 ? outline : PlanWalls.box([x, y], [x + w, y + h]), ...high && { high },
       why: why ?? { by: this.plan.shapes ? 'record' : 'use' } };
+  }
+  // The line of its foot, which is round or square.
+  private static stood(f: PlanFixture): Point[] {
+    const [x, y, w, h] = PlanSolids.foot(f), r = w / 2;
+    return PlanSolids.is(f.kind) ? Array.from({ length: 12 }, (_, i): Point => [x + r + r * Math.cos(i * Math.PI / 6),
+      y + h / 2 + r * Math.sin(i * Math.PI / 6)]) : PlanWalls.box([x, y], [x + w, y + h]);
   }
   private piers(): Pointed[] {
     const { plan: { rooms, shapes } } = this, high = shapes?.piers ?? shapes?.wall ?? 1.05;

@@ -85,7 +85,7 @@ export class FigurePlayed implements Crowd {
   }
   // The beasts of the hall, each made in the same mesh as everybody else, and told of by its own name (Body.of).
   private static readonly foes = ['ogre', 'kobold', 'slinger', 'trapper', 'archer', 'goblin', 'skeleton', 'wolf',
-    'dead', 'gnoll', 'adept'] as const;
+    'dead', 'gnoll', 'adept', 'bear'] as const;
   private beasts(mesh: Mesh): Record<string, Omit<Worn, 'n'>> {
     return Object.fromEntries(FigurePlayed.foes.filter(name => this.wanted?.includes(name) ?? true).map(name => {
       const beast = Beasts.all[name], played = new BeastPlayed(this.poses, name, BeastMade.into(mesh, name, beast));

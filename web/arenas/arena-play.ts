@@ -206,7 +206,9 @@ export class ArenaPlay {
       if (!t) { return was.has(p.name) ? [] : [p]; }
       const pose = this.still.get(t);
       if (pose && !t.awake && !t.moved) { return [pose]; }
-      const outline = ArenaThings.outline(t, p, ArenaThings.look(t, this.arena.kinds ?? {}), this.thingAt(t));
+      // In a place of solids it is as high as it stands, and no picture of it is seen.
+      const look = this.arena.storeyed?.solids ? undefined : ArenaThings.look(t, this.arena.kinds ?? {});
+      const outline = ArenaThings.outline(t, p, look, this.thingAt(t));
       if (!t.moved) { this.still.set(t, outline); }
       return [outline];
     });
