@@ -4,12 +4,14 @@ import type { Arena } from '../arenas/arena-types';
 import { ArenaWell } from '../arenas/arena-well';
 import type { Effect } from '../effects/effect-types';
 import type { GlCard, Target } from '../effects/gl-card';
+import type { MadeFor } from '../effects/hall-making';
 import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
 import { SolidBlocks } from './solid-blocks';
 import { SolidDays } from './solid-days';
 import { SolidFile } from './solid-file';
 import { SolidGlows } from './solid-glows';
+import { Kinds } from './solid-kinds';
 import { SolidLit } from './solid-lit';
 import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
@@ -18,7 +20,7 @@ import { SolidScene } from './solid-scene';
 import { dayed, heavenInks, lampCorners, lampSees, SolidMist, solid, solidCorners, solidNear, sunned,
   sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
-import type { Block, Four, SolidPlace, V } from './solid-types';
+import type { Block, Four, SolidPlace, SolidStuff, V } from './solid-types';
 import { SolidWarm } from './solid-warm';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
@@ -63,15 +65,18 @@ export class SolidPainter {
   cast = 0;
   constructor(private readonly card: GlCard) {}
   // Its programs, its faces and its light, before they are wanted.
-  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
+  async ahead({ arena, canvas, fought }: Pick<Frame, 'arena' | 'canvas'> & Pick<MadeFor, 'fought'>,
+    wait: () => Promise<unknown>): Promise<void> {
     const { storeyed } = arena, told = storeyed?.solids, name = told?.of;
     if (!told || !name) { return; }
     this.kept.get(name)?.loose.ahead(arena);
     if (this.asked.has(name)) { return; }
     this.asked.add(name);
     try {
-      const coming = fetch(`made/${name}.light`), by = SolidPlaces.light(name);
-      const made = this.programs[by] ??= this.made(by), file = await coming;
+      const coming = fetch(`made/${name}.light`), by = SolidPlaces.light(name), made = this.taken(name, fought);
+      if (SolidPlaces.leafy(name)) { this.airy ??= new AiryPainter(this.card); }
+      if (SolidPlaces.filed.includes(name)) { void this.place(name); }
+      const file = await coming;
       if (!file.ok) { return; }
       const light = new Uint8Array(await file.arrayBuffer()), net = by === 'lamp' ? undefined : await this.netted();
       const place = await this.warmed(name, made, { canvas, wait });
@@ -89,7 +94,7 @@ export class SolidPainter {
   private static readonly soon = 900;
   private async warmed(name: string, made: Programs, { canvas, wait }: Pick<Frame, 'canvas'>
     & { wait: () => Promise<unknown> }): Promise<SolidPlace> {
-    const airy = SolidPlaces.leafy(name) ? this.airy ??= new AiryPainter(this.card) : undefined;
+    const airy = SolidPlaces.leafy(name) ? this.airy : undefined;
     const all = [...Object.values(made), ...airy ? [airy] : []], { card } = this, warm = new SolidWarm(card);
     const end = performance.now() + SolidPainter.soon;
     let ready = false;
@@ -110,19 +115,30 @@ export class SolidPainter {
   private place(name: string): Promise<SolidPlace> { return this.places[name] ??= this.stood(name); }
   private readonly places: Record<string, Promise<SolidPlace>> = {};
   private async stood(name: string): Promise<SolidPlace> {
-    const file = SolidPlaces.filed.includes(name) ? await fetch(`made/${name}.solids`) : undefined;
-    return file?.ok ? SolidFile.read(await file.arrayBuffer()) : SolidPlaces.of(name)!;
+    if (SolidPlaces.filed.includes(name)) {
+      try {
+        const file = await fetch(`made/${name}.solids`);
+        if (file.ok) { return await SolidFile.unpacked(file); }
+      } catch (e) { console.error('The place is made on the page', e); }
+    }
+    return SolidPlaces.of(name)!;
   }
   // The net of light, as the site's build made it; without that there is none on any bed.
   private async netted(): Promise<WebGLTexture | undefined> {
     const file = await fetch('made/net.webp');
     return file.ok ? this.card.tile(await createImageBitmap(await file.blob())) : undefined;
   }
-  private made(light: Light): Programs {
-    const { card: { gl } } = this;
+  // Whoever comes to a place by another has one set of them for all. A fight that opens in one waits for it, and the
+  // greatest of them has no more in it there than that place is made of.
+  private taken(name: string, fought?: boolean): Programs {
+    const by = SolidPlaces.light(name), few = fought && !this.programs[by] ? SolidPlaces.few[name] : undefined;
+    return few ? this.made(by, few) : this.programs[by] ??= this.made(by);
+  }
+  private made(light: Light, few?: readonly SolidStuff[]): Programs {
+    const { card: { gl } } = this, inks = { lamp: solid, sun: sunned, days: dayed }[light];
     return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear),
       solid: new SolidProgram(gl, solidCorners,
-        { lamp: solid, sun: sunned, days: dayed }[light]),
+        few ? Kinds.only(inks, few) : inks),
       water: new SolidProgram(gl, waterCorners, water[light === 'lamp' ? 'lamp' : 'sun']), laid: new SolidProgram(gl, whole, laid),
       lamp: new SolidProgram(gl, lampCorners, light === 'lamp' ? lampSees : sunSees) };
   }
