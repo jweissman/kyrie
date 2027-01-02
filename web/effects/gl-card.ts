@@ -236,6 +236,10 @@ export class GlCard {
   has({ source, corners = this.corners }: Shaders): boolean {
     return !!this.programs.get(corners)?.get(source)?.known;
   }
+  // Programs asked for all together, while nobody is held up by it: some cards are at several of them at once.
+  asked(all: readonly Shaders[]): void {
+    for (const { source, corners = this.corners } of all) { this.begun(source, corners); }
+  }
   // A program before any picture wants it, a step at a time: asked for; and then, once the card has it, used, since a
   // card does the last of its making at its first use. Nothing more is asked of a card that is still at the last, or
   // they would all be one long stop. Whether there is no more to do.

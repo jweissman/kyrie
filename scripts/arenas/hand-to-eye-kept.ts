@@ -7,7 +7,9 @@ export type HandKept = Readonly<Record<string, { sign: number; whole?: number }>
 // The numbers of the hand to the eye as they are kept (hand-to-eye.json), which only go down (DR-744).
 export class HandToEyeKept {
   // How far over one may be and be the same still: no try falls twice alike among the frames of a screen.
-  private static readonly slack = { part: 1.25, ms: 20 } as const;
+  private static readonly slack = { part: 1.25, ms: 20, many: 2 } as const;
+  // The one act that is told as a number of pictures, and not in milliseconds.
+  static readonly many = 'how many over 25 ms';
   static named({ place, act }: Line): string { return `${place}: ${act}`; }
   private static middle(reads: readonly Read[], of: 'sign' | 'whole'): number {
     return Math.round(HandToEyeReads.middle(reads.map(r => r[of] ?? Infinity)));
@@ -20,10 +22,10 @@ export class HandToEyeKept {
   }
   // Which of them are slower than they were kept at, and by what.
   static over(kept: HandKept, now: HandKept): string[] {
-    const { part, ms } = this.slack;
+    const { part, ms, many } = this.slack;
     return Object.entries(now).flatMap(([act, one]) => (['sign', 'whole'] as const).flatMap(of => {
-      const was = kept[act]?.[of], is = one[of] ?? Infinity;
-      return was === undefined || is <= was * part + ms ? [] : [`${act}: ${of} ${is}, kept at ${was}`];
+      const was = kept[act]?.[of], is = one[of] ?? Infinity, over = act.endsWith(this.many) ? many : ms;
+      return was === undefined || is <= was * part + over ? [] : [`${act}: ${of} ${is}, kept at ${was}`];
     }));
   }
   // Kept from now on: whatever is quicker, or is not there yet; and nothing that is slower.

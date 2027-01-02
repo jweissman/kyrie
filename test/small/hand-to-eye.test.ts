@@ -127,6 +127,17 @@ test('the measure reads a start, a stop and what the view is left behind by from
   expect([view.sign, Math.round(view.behind!)]).toEqual([108, 6]);
   expect(reads.reads({ does: 'goes', to: 'run' })).toMatchObject({ sign: undefined, whole: undefined });
 });
+test('an opening is read from its first picture to the first step, and for how evenly it goes from then on', () => {
+  // A picture laid at 400 that stands until 1,400; then they walk, a frame each 16 ms but for one of 90 and one of 30.
+  const gaps = [1000, 16, 16, 90, 16, 30, ...Array.from({ length: 400 }, () => 16)];
+  let shown = 400;
+  const seen = [0, ...gaps].map((ms, i): Seen => ({ shown: shown += ms, when: shown, took: 1, place: 'hall', paints: i + 1,
+    words: '', light: 1, points: 10, view: [0, 0], at: [i && 5 + i / 10, 0], swing: 0, bolts: 0, rings: 0, outlined: '' }));
+  const { shown: first, longest, late } = new HandToEyeReads(seen, 0).opening();
+  expect([first.sign, first.whole, longest.sign, late.sign]).toEqual([400, 1400, 90, 2]);
+  const kept = { [`opening: ${HandToEyeKept.many}`]: { sign: 4 } };
+  expect(HandToEyeKept.over(kept, { [`opening: ${HandToEyeKept.many}`]: { sign: 8 } })).toHaveLength(1);
+});
 test('what is kept of the measure only goes down, and whatever is slower is told', () => {
   const kept = { 'castle: a door': { sign: 40, whole: 200 }, 'castle: a stair': { sign: 30 } };
   const now = { 'castle: a door': { sign: 30, whole: 400 }, 'castle: a stair': { sign: 50 }, 'title: the sword': { sign: 20 } };

@@ -16,12 +16,13 @@ interface Said { seen: Seen[]; keys: Pressed[] }
 // under it, done by real keys in a browser with a card, and timed until it is shown. 50 ms for what a hand does, 100
 // for an answer.
 //   bun scripts/arenas/hand-to-eye.ts makes <folder>                     the site built, by itself
-//   scripts/machine/alone.sh bun scripts/arenas/hand-to-eye.ts castle    or basement, life, or title
+//   scripts/machine/alone.sh bun scripts/arenas/hand-to-eye.ts castle    or basement, life, title, or opening
 // --site=<that folder>, or it is built each time; --pictures=<a built site that has the arenas drawn>, out/site if none
 // is told; --tries=<so many of each>; --size=1622x1138; --json=<file>. Whatever is slower than it was kept at
 // (hand-to-eye.json) is told, and the command fails by it; --update keeps whatever is quicker, and nothing slower.
 class HandToEye {
-  private static readonly lines = { hand: 50, answer: 100 } as const;
+  // late: how many pictures may stand over 25 ms of all those in the first six seconds.
+  private static readonly lines = { hand: 50, answer: 100, opening: 5000, late: 5 } as const;
   private static readonly all: Line[] = [];
   private static site = '';
   private static pictures = '';
@@ -32,13 +33,17 @@ class HandToEye {
   static async start(): Promise<void> {
     const what = process.argv[2] ?? '';
     if (what === 'makes') { await SiteBuild.site(resolve(process.argv[3]!)); return; }
-    const does = { castle: this.castle, basement: this.basement, life: this.life, title: this.title }[what];
-    if (!does) { throw new Error('makes, castle, basement, life or title'); }
+    const { castle, basement, life, title, opening } = this, does = { castle, basement, life, title, opening }[what];
+    if (!does) { throw new Error('makes, castle, basement, life, title or opening'); }
     const own = this.told('site'), site = own ?? await mkdtemp(join(tmpdir(), 'kyrie-hand-'));
     [this.site, this.pictures] = [resolve(site), resolve(this.told('pictures') ?? 'out/site')];
     try {
       if (!own) { await SiteBuild.site(site); }
-      await this.browses(does.bind(this)).finally(this.tells.bind(this));
+      // Each opening is in a browser of its own, for a card keeps the programs that it has once made.
+      for (let i = what === 'opening' ? this.tries : 1; i > 0; i--) {
+        await this.browses(does.bind(this)).catch((e: unknown) => { this.tells(); throw e; });
+      }
+      this.tells();
     } finally { if (!own) { await rm(site, { recursive: true, force: true }); } }
     const json = this.told('json');
     if (json) { await Bun.write(json, JSON.stringify(this.all, null, 1)); }
@@ -157,8 +162,11 @@ class HandToEye {
     await this.until(page, { place: to });
     if (was === to) { throw new Error(`${way} leads nowhere`); }
     await page.waitForTimeout(1200);
-    this.reads(await this.says(page), ['down', 'e'], { [`${act}, ${had ? 'again' : 'the first time'}`]: { does: 'goes', to } },
-      { place: 'castle', line: this.lines.answer });
+    const said = await this.says(page), name = `${act}, ${had ? 'again' : 'the first time'}`;
+    this.reads(said, ['down', 'e'], { [name]: { does: 'goes', to } }, { place: 'castle', line: this.lines.answer });
+    const there = said.seen.slice(said.seen.findIndex(s => s.place === to && s.light > 0.9));
+    this.keeps({ place: 'castle', act: `${name}: the longest picture after`, line: this.lines.hand },
+      HandToEyeReads.evenly(there, 2000).longest);
   }
   private static async still(on: Page | Frame): Promise<Still> {
     return on.evaluate(() => (window as unknown as Asked).kyrieHandToEye.still);
@@ -271,6 +279,19 @@ class HandToEye {
     const signs = [over, under].flatMap(r => r.sign ?? []), sign = signs.length ? Math.min(...signs) : undefined;
     this.keeps({ place: 'life', act, line: this.lines.answer }, { ...over, sign });
   }
+  // The castle's page opened as nobody has opened it before, by whoever holds a key down from the first: until it is
+  // seen and walked in, and how evenly it goes from then on.
+  private static async opening(page: Page, at: string): Promise<void> {
+    await page.goto(`${at}/arenas/index.html`);
+    await page.keyboard.down('d');
+    await page.waitForTimeout(14000);
+    await page.keyboard.up('d');
+    const { seen } = await this.says(page), began = await page.evaluate(() => performance.timeOrigin);
+    const { shown, longest, late } = new HandToEyeReads(seen, began).opening(), { lines } = this;
+    this.keeps({ place: 'opening', act: 'the hall seen, and walked in', line: lines.opening }, shown);
+    this.keeps({ place: 'opening', act: 'the longest picture after', line: lines.hand }, longest);
+    this.keeps({ place: 'opening', act: HandToEyeKept.many, line: lines.late }, late);
+  }
   // The title's sword, pressed as soon as the title is there, and once it has stood a while; and then a step.
   private static async title(page: Page, at: string): Promise<void> {
     for (let i = 0; i < Math.min(3, this.tries); i++) {
@@ -311,7 +332,7 @@ class HandToEye {
     return [HandToEyeKept.named(one), { line, 'first sign': this.ms(mid), worst: this.ms(worst), whole: this.ms(whole),
       'worst whole': this.ms(Math.max(...wholes)), 'longest still': this.ms(Math.max(...reads.map(r => r.gap))),
       'points behind': behind.length ? this.ms(HandToEyeReads.middle(behind)) : '', tries: reads.length,
-      over: worst > line ? 'OVER' : whole > this.whole ? 'whole over' : '' }];
+      over: worst > line ? 'OVER' : whole > this.whole && whole < Infinity ? 'whole over' : '' }];
   }
   // And all of it by so long after the key, where that can be.
   private static readonly whole = 250;

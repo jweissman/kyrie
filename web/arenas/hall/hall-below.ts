@@ -23,13 +23,15 @@ export class HallBelow implements Runs {
     }
     if (by?.painter.ahead) { this.floors(arena, by); }
   }
-  // The floor and all that the card needs for it, for whoever would draw it now.
+  // The floor and all that the card needs for it, for whoever would draw it now. Its spells are not made here: a card
+  // stands a third of a second over some of them, and they are walking.
   private floors(arena: Arena, { painter, lens, dots }: Lending): void {
     if (this.floor?.by === painter.name) { return; }
     this.floor?.floor.drop?.();
     const floor = HallTiles.of(arena, lens, painter, false);
     this.floor = { by: painter.name, floor };
-    void Promise.all([floor.ready?.(), painter.ahead?.({ arena, canvas: dots }, HallBelow.soon, () => true)])
+    void Promise.all([floor.ready?.(),
+      painter.ahead?.({ arena, canvas: dots, waited: true }, HallBelow.soon, () => true)])
       .catch((e: unknown) => { console.error('The floor of the run was not made ahead', e); });
   }
   private static async soon(this: void): Promise<void> { await new Promise(done => { requestAnimationFrame(done); }); }
@@ -44,7 +46,12 @@ export class HallBelow implements Runs {
     const page = new HallPage(stage, { rules, room, leaves, near, leads, floor });
     // For whoever measures the run or plays it by script, as on its own page.
     Object.assign(window, { kyrieHall: page });
-    await Promise.race([page.ready, new Promise(done => { setTimeout(done, HallBelow.most); })]);
+    // Whatever spell was not made behind the title is made now, in the dark of the stair, which is longer once by it.
+    const { painters: { now: painter }, page: { dots } } = stage;
+    const spells = painter.ahead?.({ arena, canvas: dots, fought: true }, HallBelow.soon, () => true)
+      .catch((e: unknown) => { console.error('The spells were not made ahead', e); });
+    await Promise.race([Promise.all([page.ready, spells]),
+      new Promise(done => { setTimeout(done, HallBelow.most); })]);
     return page;
   }
 }

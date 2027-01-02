@@ -69,7 +69,7 @@ export class HallPainter implements ArenaPainter {
     this.making = new HallMaking(this.card, this.sheet);
   }
   // The canvas is sized too: a card stands an eighth of a second over that, if it was another size before.
-  async ahead({ arena, canvas }: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>,
+  async ahead({ arena, canvas, ...who }: Parameters<ArenaPainter['ahead'] & object>[0], wait: () => Promise<unknown>,
     idle: () => boolean): Promise<void> {
     await wait();
     if (!this.canvas.isConnected) { ArenaCanvas.sized(this.canvas, canvas); }
@@ -78,7 +78,7 @@ export class HallPainter implements ArenaPainter {
     this.storeys.ahead(arena);
     await this.solids.ahead(arena, wait);
     if (wants.rest.length > 1) { void this.netted(); }
-    await this.making.ahead(wants, wait, idle);
+    await this.making.ahead(wants, wait, idle, who);
   }
   private async netted(): Promise<void> {
     if (this.asked || location.protocol === 'file:') { return; }

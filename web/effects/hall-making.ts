@@ -13,10 +13,14 @@ import { WardPainter } from './ward-painter';
 export interface Ready { flames: boolean; water: boolean; net: boolean; thrown: boolean; mirror: boolean }
 // All of that which an arena wants: by what it is for, and in the order it is made in. ready: once there is all of it.
 export interface Wants {
-  of: Readonly<Record<keyof Ready, readonly Shaders[]>>; rest: readonly Shaders[]; ready?: Ready;
+  of: Readonly<Record<keyof Ready, readonly Shaders[]>>; rest: readonly Shaders[]; ready?: Ready | undefined;
   // What nothing of it can be drawn without, besides what every hall wants.
   first: readonly Shaders[];
+  // The spells, which are wanted where there is a fight, and there alone.
+  spells: readonly Shaders[]; fought?: boolean;
 }
+// Who it is made for: a fight; or somebody who waits at a picture that stands until it is there.
+export interface MadeFor { fought?: boolean; waited?: boolean }
 type Wait = () => Promise<unknown>;
 
 // All that the card must make before it can draw a hall, in the order it is missed in (OR-14214). The floor, its light
@@ -36,15 +40,19 @@ export class HallMaking {
     const wet = beyond.length > 0, of = { flames: [{ source: effect }], water: PoolPainter.surfaces(beyond),
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
-    // The spells last of all: a burst's own program takes longer than a frame may, and is wanted all at once.
     return { of, first: town ? [{ source: storeyed }, WardPainter.shaders] : [],
-      rest: [...Object.values(of).flat(), { source: outline }, ...PiecePainter.wants] };
+      rest: [...Object.values(of).flat(), { source: outline }], spells: PiecePainter.wants };
   }
-  // idle: whether there is still time that nobody waits for.
-  async ahead({ first, rest }: Wants, wait: Wait, idle: () => boolean): Promise<void> {
+  // idle: whether there is still time that nobody waits for. The spells are last of all: a burst's own program takes
+  // longer than a frame may, and is wanted all at once; where somebody waits for all else, they are left.
+  async ahead(wants: Wants, wait: Wait, idle: () => boolean, { fought, waited }: MadeFor = {}): Promise<void> {
+    const { first, rest, spells } = wants;
+    if (fought && !wants.fought) { [wants.fought, wants.ready] = [true, undefined]; }
+    const more = waited ? rest : [...rest, ...spells];
+    if (idle()) { this.card.asked([...HallMaking.first, ...first, ...more]); }
     await Promise.all([this.all([...HallMaking.first, ...first], wait, () => true),
       this.begun ? undefined : this.crowd(wait)]);
-    await this.all(rest, wait, idle);
+    await this.all(more, wait, idle);
   }
   private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {
     for (const one of all) { while (go() && !this.card.made(one)) { await wait(); } }
@@ -57,7 +65,8 @@ export class HallMaking {
   // What there is of it, and one more thing made as the hall is drawn.
   ready(wants: Wants): Ready {
     if (wants.ready) { return wants.ready; }
-    const { card } = this, { of, rest } = wants, left = rest.find(s => !card.has(s));
+    const { card } = this, { of, rest, fought, spells } = wants;
+    const left = (fought ? [...rest, ...spells] : rest).find(s => !card.has(s));
     if (left && ++this.frames % HallMaking.breath === 0) { card.made(left); }
     const [flames, water, net, mirrors, throws] = [of.flames, of.water, of.net, of.mirror, of.thrown]
       .map(all => all.every(s => card.has(s))) as [boolean, boolean, boolean, boolean, boolean];
