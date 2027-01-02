@@ -554,6 +554,7 @@
     "test/small/fight-fresh-scrolls.test.ts": 114,
     "test/small/fight-fresh.test.ts": 207,
     "test/small/fight-head-one-line.test.ts": 118,
+    "test/small/fight-in-a-place.test.ts": 34,
     "test/small/fight-last-blow-told.test.ts": 2,
     "test/small/fight-line.test.ts": 2,
     "test/small/fight-odds.test.ts": 286,
@@ -735,6 +736,7 @@
     "test/small/hall-page-light.test.ts": 40,
     "test/small/hall-poses.test.ts": 12,
     "test/small/hand-alone.test.ts": 37,
+    "test/small/hand-to-eye.test.ts": 26,
     "test/small/handed-on.test.ts": 413,
     "test/small/hands-dear.test.ts": 1046,
     "test/small/hands-from-afar.test.ts": 1208,
@@ -899,6 +901,7 @@
     "test/small/last-blow-told.test.ts": 257,
     "test/small/last-night.test.ts": 12,
     "test/small/last-of-band.test.ts": 161,
+    "test/small/late-crowd.test.ts": 13,
     "test/small/layers.test.ts": 83,
     "test/small/lazy-neighbours.test.ts": 939,
     "test/small/leads-past-keeper.test.ts": 273,
@@ -1037,6 +1040,7 @@
     "test/small/one-calendar.test.ts": 100,
     "test/small/one-coordinator.test.ts": 53,
     "test/small/one-demand.test.ts": 355,
+    "test/small/one-fire.test.ts": 20,
     "test/small/one-flat-level.test.ts": 49,
     "test/small/one-fled-one-fell.test.ts": 24,
     "test/small/one-lens-on.test.ts": 169,
@@ -1143,6 +1147,7 @@
     "test/small/place-marks.test.ts": 1,
     "test/small/place-one-page-after.test.ts": 652,
     "test/small/place-pane.test.ts": 83,
+    "test/small/place-path.test.ts": 1,
     "test/small/place-print.test.ts": 18,
     "test/small/place-rows-gathered.test.ts": 1650,
     "test/small/place-shapes.test.ts": 1930,
@@ -1674,10 +1679,6 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-floor.test.ts": 20,
-    "test/small/zx-light.test.ts": 98,
-    "test/small/hand-to-eye.test.ts": 26,
-    "test/small/place-path.test.ts": 1,
-    "test/small/one-fire.test.ts": 20,
-    "test/small/fight-in-a-place.test.ts": 34
+    "test/small/zx-light.test.ts": 98
   }
 }

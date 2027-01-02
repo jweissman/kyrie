@@ -1,3 +1,4 @@
+import { EffectPlan } from '../effect-plan';
 import type { Effect, Point } from '../effect-types';
 import { FireParts as F, type Held } from './fire-parts';
 import type { Four, Piece } from './piece';
@@ -14,8 +15,8 @@ interface Small { wide: number; shines: number; turned: Four; self: Four }
 // One thing that flies off: how fast, and which way along the floor; how fast up, and from how high; when it first
 // comes down; and for how long it is seen.
 interface Flung { go: Point; rise: number; up: number; first: number; life: number; tint: Small }
-// All that one blow throws off, and what of the blow that is a function of.
-interface Thrown extends Pick<Struck, 'with' | 'up' | 'way'> { strong: number; all: readonly Flung[] }
+// How strong a blow is, all that it throws off, and the name and the place of its light.
+interface Thrown { strong: number; all: readonly Flung[]; light: Pick<Effect, 'key' | 'at'> }
 
 // What every blow has, whatever it was struck with (DR-717): how far it throws whoever took it, and for how long it
 // holds them first; what it flings off them; and the light that leaps out of it and is slow to go. Each goes by how
@@ -73,27 +74,26 @@ export class Force {
     }
     return out;
   }
-  // The blows of late by their names, and all that each throws off: worked out as it is first seen, and not in every
-  // frame, since each has a dozen of them (OR-14393).
-  private static readonly all = new Map<string, Thrown>();
+  // All that a blow throws off, and its light but for how bright that is: worked out as it is first seen, and not in
+  // every frame, since each has a dozen bits and a late fight has eight hundred blows at once (OR-14393). Whoever asks
+  // again of a blow asks with the same record of it, in which its age alone is another.
+  private static readonly all = new WeakMap<Struck, Thrown>();
   private static thrown(one: Struck): Thrown {
-    const { all } = Force, { key, way, up, with: what } = one, had = all.get(key), strong = this.strong(one);
-    // One of another run may have the name of one of this.
-    if (had?.strong === strong && had.with === what && had.up === up && had.way[0] === way[0]
-      && had.way[1] === way[1]) { return had; }
-    if (all.size > 500) { all.clear(); }
-    const many = Math.round(2 + 11 * strong ** 1.3), made: Thrown = { strong, with: what, up, way,
-      all: Array.from({ length: many }, (_, i) => this.flung(one, strong, i)) };
-    all.set(key, made);
+    const had = this.all.get(one);
+    if (had) { return had; }
+    const { key, at: [a, b], way: [x, y] } = one, strong = this.strong(one), many = Math.round(2 + 11 * strong ** 1.3);
+    const made: Thrown = { strong, all: Array.from({ length: many }, (_, i) => this.flung(one, strong, i)),
+      light: { key: `${key}/light`, at: [a - x * 0.3, b - y * 0.3] } };
+    this.all.set(one, made);
     return made;
   }
   private static readonly weight = 13;
   // One of them. on: it goes past them; dull: it is their own dust, which does not shine.
   private static flung({ key, kills, up, way: [x, y], with: what }: Struck, strong: number, i: number): Flung {
-    const own = `${key}/bit/${i}`, [a, b] = F.own(own), on = kills && i % 5 > 2, dull = i % 4 === 3, { weight } = this;
+    const own = `${key}/bit/${i}`, [a, b] = EffectPlan.drawn(own), on = kills && i % 5 > 2, dull = i % 4 === 3, { weight } = this;
     const turn = Math.atan2(-y, -x) + (on ? Math.PI : 0) + (a / 32 - 1) * (on ? 0.5 : 1.05);
-    const fast = (1.6 + 3.4 * F.part(`${own}/fast`)) * (0.7 + 0.8 * strong) * (on ? 1.3 : 1);
-    const rise = (1 + 2.6 * F.part(`${own}/up`)) * (0.7 + 0.6 * strong), tint = this.tint(dull ? '' : what);
+    const fast = (1.6 + 3.4 * EffectPlan.drawn(`${own}/fast`)[0] / 64) * (0.7 + 0.8 * strong) * (on ? 1.3 : 1);
+    const rise = (1 + 2.6 * EffectPlan.drawn(`${own}/up`)[0] / 64) * (0.7 + 0.6 * strong), tint = this.tint(dull ? '' : what);
     return { go: [Math.cos(turn) * fast, Math.sin(turn) * fast], rise, up,
       life: 0.3 + 0.8 * (b / 64) ** 2 + 0.3 * strong,
       first: (rise + Math.sqrt(rise * rise + 2 * weight * up)) / weight,
@@ -121,10 +121,10 @@ export class Force {
   }
   // The light that leaps out of it, on the side that it came from: up in two frames, and a good while in going.
   static light(one: Struck): Effect | undefined {
-    const { light } = this.tint(one.with), { key, at, way: [x, y], since } = one, strong = this.strong(one);
+    const { light } = this.tint(one.with), { since } = one, { strong, light: { key, at } } = this.thrown(one);
     const now = Math.min(1, 0.3 + since * 24) * Math.exp(-Math.max(0, since - 0.05) * 5.5);
     if (!light || now < 0.02) { return undefined; }
-    return { key: `${key}/light`, at: [at[0] - x * 0.3, at[1] - y * 0.3], substance: light, shape: 'none', size: 1,
+    return { key, at, substance: light, shape: 'none', size: 1,
       reach: 1.3 + 2 * strong, bright: (0.5 + 1.1 * strong) * now, strong: Math.min(1, 1.4 * strong) * now };
   }
   // Small lights that are many at once share so much between them, so that the floor is not flooded: each keeps its

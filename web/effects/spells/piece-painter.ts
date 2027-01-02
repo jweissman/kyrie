@@ -130,7 +130,7 @@ export class PiecePainter {
     const l = box[0], d = box[1], r = box[2], u = box[3];
     const c = way ? way[0] : 1, s = way ? way[1] : 0, x = left + at[0] * scale, y = top + (at[1] - up) * scale;
     // Where its middle is, and how far it goes about that at the most, whichever way it is turned.
-    const mx = (l + r) / 2, my = (d + u) / 2, half = Math.hypot(r - l, u - d) / 2 * scale;
+    const mx = (l + r) / 2, my = (d + u) / 2, half = Math.sqrt((r - l) ** 2 + (u - d) ** 2) / 2 * scale;
     const px = x + (mx * c - my * s) * scale, py = y - (mx * s + my * c) * scale;
     if (px + half < 0 || py + half < 0 || px - half > wide || py - half > tall) { return; }
     this.fills(one, far);
@@ -146,13 +146,10 @@ export class PiecePainter {
   // Those that are alike at every corner of a piece.
   private fills({ form, turned, self, stood }: Piece, far: number): void {
     const { numbers } = this, { none } = PiecePainter;
-    PiecePainter.put(numbers, 0, form, 4);
-    PiecePainter.put(numbers, 4, turned ?? none, 4);
-    PiecePainter.put(numbers, 8, self ?? none, 4);
-    PiecePainter.put(numbers, 12, stood ?? PiecePainter.stood, 3);
-    numbers[15] = far;
-  }
-  private static put(into: number[], from: number, these: readonly number[], many: number): void {
-    for (let i = 0; i < many; i++) { into[from + i] = these[i]!; }
+    const two = turned ?? none, three = self ?? none, four = stood ?? PiecePainter.stood;
+    numbers[0] = form[0]; numbers[1] = form[1]; numbers[2] = form[2]; numbers[3] = form[3];
+    numbers[4] = two[0]; numbers[5] = two[1]; numbers[6] = two[2]; numbers[7] = two[3];
+    numbers[8] = three[0]; numbers[9] = three[1]; numbers[10] = three[2]; numbers[11] = three[3];
+    numbers[12] = four[0]; numbers[13] = four[1]; numbers[14] = four[2]; numbers[15] = far;
   }
 }

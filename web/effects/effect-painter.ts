@@ -89,14 +89,19 @@ export class EffectPainter {
   private timed({ what, lights }: Batch): void {
     if (!lights && !what.lies) { this.card.clock.at(EffectPlan.soft(what) ? 'smoke' : 'flames'); }
   }
+  // The sixteen numbers of one, written again for each, as a fight has hundreds of lights.
+  private readonly numbers = Array<number>(16).fill(0);
   private told(cell: Cell, layer: Layer, deep: number): void {
     const { of, on, shape, lights, within: [l, d, r, u] } = cell, { broad, own, up, what } = layer;
     if (what.flames && !lights) { this.burns(cell, layer, deep); return; }
     const form = lights ? [of.bright ?? what.light!.bright, what.light!.wavers, 0, 0]
       : [shape.long, shape.from, shape.to, shape.hollow ?? 0];
-    this.quads.add(on as Box, [l / broad, u / broad, r / broad, d / broad], [...form,
-      Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0), shape.flat, of.strong ?? 1,
-      ...own, up, this.rows.get(of.key) ?? 0, of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, deep]);
+    const { numbers: to } = this;
+    for (let i = 0; i < 4; i++) { to[i] = form[i]!; }
+    to[4] = Math.cos(of.toward ?? 0); to[5] = Math.sin(of.toward ?? 0); to[6] = shape.flat; to[7] = of.strong ?? 1;
+    to[8] = own[0]; to[9] = own[1]; to[10] = up; to[11] = this.rows.get(of.key) ?? 0;
+    to[12] = of.at[0]; to[13] = of.at[1] - (of.high ?? 0); to[14] = of.size * broad; to[15] = deep;
+    this.quads.add(on as Box, [l / broad, u / broad, r / broad, d / broad], to);
   }
   // The one fire, which is told in squares (Flame): each of its flames where it is seen, and no more of the canvas.
   private burns({ of, on, within: [left, , right, top] }: Cell, { own, up, what }: Layer, deep: number): void {
