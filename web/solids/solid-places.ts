@@ -113,6 +113,6 @@ export class SolidPlaces {
     const { floats, faces, bodies, stairs } = of;
     return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.55, 0.62, 0.56]), bright: 1.75,
       water: quay.water, day: true, misty: true, each: 0.5,
-      edge: quay.edge, foot: quay.wall, lo: [-7, 0, -3], hi: [17, 12, 7] };
+      edge: quay.edge, foot: quay.wall, lo: [-15, 0, -3], hi: [25, 12, 7] };
   }
 }

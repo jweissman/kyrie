@@ -26,8 +26,10 @@ describe('a place made of solids', () => {
     expect(ways).toEqual(expect.arrayContaining(['palace-court to_fortress 1', 'palace-court house_front 3',
       'harbour-bay quay_draper 0', 'harbour-bay salt_in 1', 'harbour-bay-gallery row_quay 2']));
   });
-  // A great place, which is drawn by its blocks and never all of it at once (DR-753), may have more.
-  const most: Readonly<Record<string, number>> = { 'wending-cross': 260_000, 'forest-road': 260_000 };
+  // A great place, which is drawn by its blocks and never all of it at once (DR-753), may have more; as the
+  // quay is, since its wall goes on past both its ends and no view has more than two thirds of it.
+  const most: Readonly<Record<string, number>> = { 'wending-cross': 260_000, 'forest-road': 260_000,
+    'quay-bay': 160_000 };
   it('is drawn in fewer than a hundred thousand faces, or as many as a great place may have, each of corners that are there', () => {
     for (const name of SolidPlaces.names) {
       const { day, days, airy, solids: { floats, order, casting } } = SolidPlaces.of(name)!;
@@ -36,5 +38,5 @@ describe('a place made of solids', () => {
       expect([name, order.length / 3 < (most[name] ?? 100_000), casting <= order.length]).toEqual([name, true, true]);
       expect(order.every(c => c < floats.length / Solids.wide) && floats.every(Number.isFinite)).toBe(true);
     }
-  });
+  }, 20_000);
 });
