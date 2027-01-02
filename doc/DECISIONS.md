@@ -7340,3 +7340,17 @@ wizard combat spells do something here". The lead's calls, which can be taken ba
 Trade-off: places made for walking were not made for a hundred foes, so each is measured before it is opened to a fight.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-fights-anywhere-and-a-scene-designer.md). Adds to: DR-745, DR-749, DR-756, DR-758. Rows: OR-14437, OR-14438, OR-14439, OR-14440.
+
+### DR-773 · A signature is a spell of the mage's in that place: it begins as small spheres of Magic Missile, and a great sphere is earned · 2027-01-01 · active
+The owner, 1 January: "that nova _looks_ way too powerful now for a starting spell ... I would have preferred tiny energy spheres or something -- but even in that case it should actually be some mage spell in the signature slot"; "on many upgrade
+screens we've lost the preview". The lead's calls, which can be taken back:
+
+- **The signature has no spell of its own.** It is a place, and what stands there is a spell by its own name (DR-758). "Nova" and "the Sphere" are no longer names of anything.
+- **It begins as Magic Missile, let go all at once:** a few small glowing spheres go out from whoever plays, one to each who is near. A level makes them more, and charms do to them as they do to any missile.
+- **The great sphere is what a ball does in that place:** Fireball there goes out from whoever plays as one sphere of fire; cold and lightning have theirs. So it comes when such a spell is had and put there, at its own level of the books and not before.
+- **What is seen is as strong as it is.** A spell of the first level is small at the first level. If the first minutes are then too hard, what comes at whoever plays is changed, or how many spheres there are, and never the size of the picture.
+- **Every choice shows its change, and it moves.** The same fight as it is and as it would be, played on a loop; one that cannot be shown is a fault, and a spec counts them.
+
+Trade-off: the signature is weaker for some levels than it was this evening, and the slope has to be found again with its bounds untouched.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-signature-begins-small.md). Supersedes in part: DR-750. Adds to: DR-741, DR-758. Rows: OR-14441, OR-14442.
