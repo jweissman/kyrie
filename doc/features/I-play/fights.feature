@@ -2770,7 +2770,7 @@ Feature: Fights that cost
       its words are true of what it did; no place is the best of them for every other build
     Status: open (2 Jan): as one goes, none is a trap now, but none is as good there as the missile. Of six runs begun at the fifth level
       with that one spell and no other, and stopped five minutes on, the mean of when they ended was 291 seconds for the missile,
-      254 for Ray of Frost (130 before), 252 for Scorching Ray (104), 196 for Fireball, 182 for Burning Hands and 163 for
+      254 for Ray of Frost (130 before), 252 for Scorching Ray (104), 209 for Burning Hands, 195 for Fireball and 153 for
       Lightning Bolt. In ten whole runs of seven minutes, put there at the fifth level with two or three others learned before it, the
       missile, Frost, Scorching Ray (three before) and Lightning lasted ten, Burning Hands nine and Fireball eight. Cone of Cold
       and Gust of Wind are not mended there yet
