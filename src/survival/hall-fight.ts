@@ -271,7 +271,8 @@ export class HallFight {
   private passed({ id, ability, back, toward: [x, y] = [1, 0] }: Bolt, foe: Body): void {
     const from: Place = [foe.at[0] - x, foe.at[1] - y];
     this.falls(ability, foe, { when: `sphere:${id}`, force: HallFight.sphere, from, back });
-    if (back && HallRules.up(foe.fighter) && !this.thrown.has(foe)) { this.thrown.throws(foe, [x, y], { squares: back }); }
+    if (!back || !HallRules.up(foe.fighter) || this.thrown.has(foe)) { return; }
+    this.thrown.throws(foe, [x, y], { squares: back });
   }
   private static readonly sphere = 1;
   // A stroke of whoever fights with arms has come to somebody.

@@ -41,7 +41,9 @@ export class HallSlots {
     where: Readonly<Record<string, SlotName>> = {}): void {
     const { slots = {}, grafts = {} } = this.held = charmed;
     const wanted = new Map<string, string>();
-    for (const id of spells) { if (id && (HallLessons.is(id) || where[id])) { wanted.set(id, [where[id] ?? '', ...grafts[id] ?? []].join()); } }
+    for (const id of spells) {
+      if (id && (HallLessons.is(id) || where[id])) { wanted.set(id, [where[id] ?? '', ...grafts[id] ?? []].join()); }
+    }
     for (const slot of ['area', 'aura', 'reaction'] as const) {
       if (slots[slot]) { wanted.set(`${slot}:${slots[slot]}`, ''); }
     }
@@ -134,8 +136,8 @@ export class HallSlots {
   get signs(): Signed {
     const { slots, grafts, signs } = this.held, spell = signs && HallLessons.has(signs) ? signs : HallLessons.first[0]!;
     const on = grafts?.[spell] ?? [];
-    return { spell, sphere: HallPlaces.goes(spell, 'signature') === 'sphere', skins: HallSkins.of(spell, slots?.signature, on),
-      large: 1 + on.filter(c => c === 'widen').length / 2 };
+    return { spell, sphere: HallPlaces.goes(spell, 'signature') === 'sphere',
+      skins: HallSkins.of(spell, slots?.signature, on), large: 1 + on.filter(c => c === 'widen').length / 2 };
   }
   // Somebody strikes at whoever plays, whether it tells on them or not.
   blown(by: Body, tick: number): void { for (const one of this.standing.values()) { one.blown?.(by, tick); } }

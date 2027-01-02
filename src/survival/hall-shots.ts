@@ -16,7 +16,7 @@ interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; le
   foes(): readonly Body[];
   say(what: Happening): void;
   lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void; signs(): Signed;
-  nova: Pick<Novas, 'strikes' | 'lights' | 'chills' | 'throws' | 'draws'> }
+  nova: Pick<Novas, 'strikes' | 'chills' | 'throws' | 'draws'> }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
 // reach; the signature, let go by the hand toward a place; and every bolt of theirs in the air.

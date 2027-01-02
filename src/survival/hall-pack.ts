@@ -125,7 +125,8 @@ export class HallPack {
   }
   private signed(id?: string): void { this.changes(state => { HallPack.signs(state, id); }); }
   private static signs(state: Creature['state'], id?: string): void {
-    const { signs: _, ...charms } = state.charms ?? {};
+    const charms: Charmed = { ...state.charms };
+    delete charms.signs;
     state.charms = id ? { ...charms, signs: id } : charms;
   }
   // A charm that stood alone where something has come goes to where that was, if it does anything there.

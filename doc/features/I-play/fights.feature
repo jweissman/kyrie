@@ -2713,11 +2713,11 @@ Feature: Fights that cost
     And all are the one fire, and cost no more than they did
 
   @OR-14414 @P1
-  Scenario: The nova is one sphere that grows out of the caster, and what is stacked on it is seen in its skin
+  Scenario: The great sphere is one that grows out of the caster, and what is stacked on it is seen in its skin
     Spec: test/hall-nova.test.ts
     Test: one sphere goes out through everybody, harms and throws each as it comes to them, and no missile follows
     Spec: test/hall-nova.test.ts
-    Test: two things stacked on it are both in the one sphere, and both do their work on whom it passes
+    Test: what is on a ball does its work there too: a second follows, it stands, or it goes further
     Spec: test/hall-nova.test.ts
     Test: fire in its skin lights them, cold slows and then freezes them, and lightning leaps on from its edge
     Spec: test/hall-nova.test.ts

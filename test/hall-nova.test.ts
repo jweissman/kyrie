@@ -16,7 +16,8 @@ const straw = (at: Place, n: number): Body => {
   const foe = HallCast.comes('goblin', n, at), { fighter } = foe;
   return { ...foe, pace: 1e-3, fighter: { ...fighter, hp: 500, maxHp: 500 } };
 };
-interface Dress { spell?: string; charm?: CharmName; grafts?: CharmName[]; level?: number; ground?: Ground; seconds?: number }
+interface Dress { spell?: string; charm?: CharmName; grafts?: CharmName[]; level?: number; ground?: Ground;
+  seconds?: number }
 // Let go in the first tick by one who stands in the middle, and does nothing else.
 const gone = (places: readonly Place[], { spell = 'fireball', charm, grafts = [], level = 1, ground = open, seconds = 2 }: Dress = {}): {
   said: Receipt[]; foes: readonly Body[]; ids: readonly string[] } => {

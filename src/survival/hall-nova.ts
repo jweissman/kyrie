@@ -20,8 +20,8 @@ interface Sphere { id: number; at: Place; far: number; of: Signature; skins: Ski
 interface Bites { on: Body; at: number }
 interface Wall { at: Place; wide: number; until: number; met: Map<Body, number> }
 
-// The sphere of a ball, or of cold or lightning, in the signature's place (DR-773, OR-14414): one sphere that grows out of whoever lets it go, through everybody, and harms and throws
-// each of them as its skin passes them; no pillar or wall hides them. What is stacked on it is done by that same skin:
+// The sphere of a ball, or of cold or lightning, in the signature's place (DR-773, OR-14414): one that grows
+// out of whoever lets it go, through everybody, and harms and throws each of them as its skin passes them; no pillar or wall hides them. What is stacked on it is done by that same skin:
 // fire lights (the rules' own), cold slows and then freezes, lightning leaps on from its edge to those it did not come to.
 export class HallNova {
   // How far cold goes into one as it passes, and once more so many seconds after.

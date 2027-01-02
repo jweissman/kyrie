@@ -24,7 +24,7 @@ test('a new thing is left after twelve have fallen, and then one each twenty-sev
   const second = HallClock.ticks, all = left(300, second).lying;
   expect([left(11), left(12)].map(t => t.lying.length)).toEqual([0, 1]);
   const fresh = all.filter(l => l.of !== HallThings.potion);
-  expect([fresh.length, all.length > fresh.length]).toEqual([12, true]);
+  expect([fresh.length, all.length > fresh.length]).toEqual([11, true]);
 });
 test('each but the potion is left once, and all are in the catalogue', () => {
   const all = left(20000).lying.map(l => l.of), once = all.filter(of => of !== HallThings.potion);

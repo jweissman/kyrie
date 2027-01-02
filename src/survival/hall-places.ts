@@ -48,7 +48,7 @@ export class HallPlaces {
       signature: { says: 'One great sphere of fire, out from you.' } },
     ice_storm: { signature: { says: this.sphere.says } },
     cone_of_cold: { signature: this.sphere },
-    lightning_bolt: { signature: { ...this.sphere, says: 'A sphere of lightning, which leaps on from its edge.' } },
+    lightning_bolt: { signature: { ...this.sphere, says: 'A sphere of lightning, leaping from its edge.' } },
   };
   // The tools, by what each is in the catalogue. All else that is not a spell is worn, or only carried.
   private static readonly tools: Readonly<Record<string, Tool>> = { rope: 'line' };
