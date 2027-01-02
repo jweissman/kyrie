@@ -49,7 +49,8 @@ export class HallScene {
   // The floor it is all on, as whoever draws it now has it.
   floor?: HallFloor;
   // It is late in the hall, so that whatever gives light is seen (Frame.dusk).
-  private static readonly dusk = 0.85;
+  // In a film, which is small and seen for a moment, there is more light to see by.
+  private static readonly dusk = { hall: 0.85, film: 0.3 } as const;
   // How far about whoever plays the crown is open and the roots are pale, in squares.
   private static readonly open = 7;
   private last = 0;
@@ -259,7 +260,7 @@ export class HallScene {
     // A place that is walked has its own light; any other is in the dusk.
     const loose = [...place?.loose ?? [], ...jar ? play.pieces.lying(jar) : []];
     return { view: lens, points, seconds, still, spared, size, who, canvas,
-      ...place ? { ...place, loose } : (lights && { dusk: HallScene.dusk }),
+      ...place ? { ...place, loose } : (lights && { dusk: HallScene.dusk[page.small ? 'film' : 'hall'] }),
       arena: play.room.arena, opens: { at, reach: HallScene.open, line: Callings.line(play.calling) },
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, lit), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),
