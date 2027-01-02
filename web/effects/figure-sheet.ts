@@ -1,5 +1,6 @@
 import type { Stood, Thing } from '../arenas/arena-painter';
 import { ArenaShelves, type Laid } from '../arenas/arena-shelves';
+import type { Eyed } from '../arenas/own-eyes';
 import type { Box, View } from './effect-types';
 import type { GlCard, Target } from './gl-card';
 import { KeptPoses, type Drawing, type Slot } from './kept-poses';
@@ -16,12 +17,17 @@ type Stand = Pick<Stood, 'id' | 'at' | 'row' | 'short' | 'stair' | 'tall' | 'uni
 export interface Cast { one: Stood; feet: readonly [number, number] }
 // Whoever can draw bodies in the round on a sheet so large, its first row the uppermost (web/arenas/figure). It takes
 // the card up with its own programs and corners, and leaves it with none.
+// from: the first square of the place that the eyes are told by; up: how high they all stand.
+export interface Standing { from: readonly [number, number]; up: number; canvas: readonly [number, number];
+  seconds: number; eyed: Eyed }
 export interface Crowd {
   // All that it must make first, while the page goes on: wait is until the page has had its turn; onto has something
   // drawn on a sheet such as they will have, which nobody sees.
   ahead(wait: () => Promise<unknown>, onto: (drawn: () => void) => void): Promise<void>;
   draws(one: Pick<Stood, 'body'>): boolean;
   draw(all: readonly Cast[], sheet: readonly [number, number], seconds: number): void;
+  // The same on the floor itself, by the depth that is there, as it is seen from somebody's own eyes.
+  stand(all: readonly Stood[], how: Standing): void;
 }
 
 // Whoever stands there, all on one small sheet that is made anew for every frame: those who have a body in the round
@@ -38,6 +44,7 @@ export class FigureSheet {
   constructor(private readonly card: GlCard, private readonly crowd?: Crowd) {
     [this.smooth, this.kept] = [new SmoothTarget(card), new KeptPoses(card)];
   }
+  stand(all: readonly Stood[], how: Standing): void { this.crowd?.stand(all, how); this.card.back(); }
   get picture(): WebGLTexture { return this.made!.picture; }
   get size(): Pick<Target, 'wide' | 'tall'> { return this.made!; }
   // Whoever draws them makes ready, and so does the sheet.

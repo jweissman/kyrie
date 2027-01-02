@@ -296,6 +296,7 @@ vec3 rippled() {
   return normalize(vec3(lean, 1.));
 }
 float far() {
+  if (looks.w > .5) { return dot(at - head.xyz, toward()) / 40. - 1.; }
   float level = at.z - flip.z, y = at.y - .35 * step(.7, N.z);
   return N.z > .7 && abs(level) < .16 ? .9 : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.);
 }
