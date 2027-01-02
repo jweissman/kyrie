@@ -641,6 +641,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The stair down is dark for under a second** (OR-14392), where it had been three and more: only what a run begins with is made there; the card is at the other spells by itself, and each is finished while a level is chosen.
 - **One walks out of Wending Cross into the forest**, and back (OR-14429): the village's east road is the road's beginning.
 - **No fire ends at a straight edge** (OR-14413), and the globe, grease and lightning are seen by day (OR-14437).
+- **A level is chosen on the page of one's build** (OR-14432, DR-758): three different charms or spells, each telling what it does to what one has; its line lights, and the same key or a press there takes it.
+- **One fights on the Salt Quay by day** (OR-14437), and whoever is thrown over the edge is gone.
 
 ## Next to land
 
