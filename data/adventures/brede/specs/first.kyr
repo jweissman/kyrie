@@ -1,0 +1,7 @@
+// The Eyes of Emrys, played by the labels a player sees: one walk to each way the Face can look.
+Module brede_first "The Eyes of Emrys, the way in" {
+  Spec arrives "the road comes into the hewers' yard" seed brede from arrive {
+    Expect at(party, yard).
+    Expect choice "Ask Wenna what the Llys has drawn".
+  }
+}

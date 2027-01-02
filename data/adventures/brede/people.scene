@@ -1,0 +1,190 @@
+---
+id: brede
+title: The Eyes of Emrys
+---
+PERSON wenna: Wenna Lathom, at yard
+Role "the third Master Hewer of Brede Scaur". Ancestry human. Calling warrior. Level 5. Peaceable. Manner proud.
+Pronouns she.
+*A woman in a leather apron stands at the foot of the Stair with her hands behind her back and her head tipped up. She does not seem to have heard you come.*
+WENNA. If you want work, ask Bryn. If you want to know when, it is at dawn on the third day, and not before.
+AGAIN:
+*Wenna Lathom looks at the Face, and then at a drawing in her hand, and then at the Face.*
+---
+PERSON bryn: Bryn Hollowell, at yard
+Role "the rope-boss of Brede Scaur". Ancestry human. Calling commoner. Level 2. Peaceable. Manner cheerful.
+Pronouns he.
+*A broad old man is splicing a hawser on an upturned bucket. He has a hewer's forearms and a laugh that starts before he knows why.*
+BRYN. Another hand for the Last Cut! Sit, sit. Have you a head for it?
+AGAIN:
+*Bryn Hollowell pulls a strand tight with his teeth.*
+---
+PERSON senna: Senna Kerslake, at graves
+Role "the burying-ground's keeper, and a hewer's apprentice". Ancestry human. Calling thief. Level 1. Peaceable. Manner grim.
+Pronouns she.
+*A girl of fifteen is clipping the grass between the stones with shears. She does not look up.*
+SENNA. You are in the wrong place for the Face. It is that way, and up.
+AGAIN:
+*Senna Kerslake clips a tuft off the edge of the third stone.*
+---
+PERSON nesta: Nesta Rudge, at ear
+Role "keeper of the taproom in the Ear". Ancestry human. Peaceable. Manner jovial.
+Pronouns she.
+*A very old woman sits on a barrel with a jug across her knees, as if she had been put there a long time ago to keep it safe.*
+NESTA. Ale is a penny. Talk is free, but it costs more. Sit where you can hear yourself.
+AGAIN:
+*Nesta Rudge fills a cup and does not ask whose it is.*
+---
+PERSON gethin: Gethin Ansley, at ear
+Role "a Bard of the Harp Tower". Ancestry human. Calling bard. Level 4. Peaceable. Manner acerbic.
+Pronouns he.
+*A lean man in a good grey coat sits with a tablet on his knee. He is writing, and crossing out, and writing.*
+GETHIN. I have a line for the drawings, and I do not like it. Have you a line for a face?
+AGAIN:
+*Gethin Ansley turns the tablet face down and then, thinking better of it, face up.*
+---
+PERSON fetterly: Sergeant Fetterly, at ear
+Role "a sergeant of the Teulu". Ancestry human. Calling warrior. Level 3. Peaceable. Manner stoic.
+Pronouns he.
+*A big man in a Teulu coat sits with his back against the wall and his boots braced on the opposite stool, as if the room might tilt.*
+FETTERLY. I am told it is a three-hour stair. I am told it is a fine stair. I am told a great many things.
+AGAIN:
+*Sergeant Fetterly looks at the door and then, deliberately, at the barrel.*
+---
+// Wenna
+SCENE w-drawings with wenna
+> [id w_drawings] [once] Ask Wenna what the Llys has drawn
+WENNA. Eyes open, and level, and looking up the road to Dun Rì. The Rì's seat is empty and they want a Rì who watches who comes. It is a good drawing. I have checked every line.
+*She holds it out. It is a very good drawing.*
+WENNA. Dawn on the third day. The Bard will be there to hear it done.
+(learn drawings_known) (learn dawn_known)
+> [id w_up] [once] Ask Wenna why she does not go up the Face
+WENNA. A Master directs. The scaffold is Bryn's business.
+*She says it without turning her head.*
+> [id w_fall] [once] [if you know fall_known] [unless wennaFear] Ask Wenna about Goronwy Tregear
+*Wenna does not answer for a while. The grindstone is still.*
+WENNA. He was up there at dawn, on the left brow, and I was in the yard telling him to hurry. He hurried.
+*She lays the drawing on the bucket.*
+WENNA. I cannot stand on a ledge and look out from that eye and say where it looks. I have told them I can do it from the drawings. I can.
+(wennaFear)
+> [id w_come] [once] [if wennaFear] [unless wennaUp] Ask Wenna to come up to the left eye and look out of it
+*Wenna takes her apron off and folds it. She does it slowly, as if it were a flag.*
+WENNA. Not the Stair. The nose. He went by the nose. Tell me nothing on the way.
+*You go up by the ladders together. She does not speak and does not look down. At the left eye she stands on the sill with one hand on the stone and looks out for a long time.*
+(3 hours) (wennaUp) (Retract at(wenna, yard).) (wenna to left_eye) (party to left_eye)
+---
+SCENE w-view with wenna
+> [id w_pick_down] [once] [if wennaUp] [unless wennaFree] Tell Wenna it should look down at the valley, and listen
+WENNA. Down. At the stones.
+*She puts her palm flat on the sill.*
+WENNA. I have cut level lines my whole life, and I shall cut this. Whichever of us does the second one will do it as well as the first.
+(wennaFree) (wennaDown)
+> [id w_pick_shut] [once] [if wennaUp] [unless wennaFree] Tell Wenna it should be shut
+WENNA. Shut.
+*She says it as if trying the weight.*
+WENNA. I have never cut a shut eye. I will have to get the lids right.
+(wennaFree) (wennaShut)
+> [id w_pick_road] [once] [if wennaUp] [unless wennaFree] Tell Wenna the drawings were right
+WENNA. You think so? Then I will cut them with my own eyes open.
+*She smiles, the first you have seen.*
+(wennaFree) (wennaRoad)
+---
+// Bryn
+SCENE b-work with bryn
+> [id b_work] [once] Ask Bryn for work on the Scaur
+BRYN. A head for heights, a strong back, and a taste for dust! Take a coil of rope. You will want it on the nose.
+*He tosses you one from the pile, and laughs, as though it were a joke you had both made.*
+(hired) (+1 rope)
+> [id b_fall] [once] Ask Bryn how the second Master died
+BRYN. The spring. He came off the left brow, with the chisel in his hand. It was a clean fall, if there is such a thing.
+*He stops laughing, and does not start again at once.*
+BRYN. Wenna has not set foot on the Stair since. She is the Master. It is not my place to say anything.
+(learn fall_known)
+> [id b_mole] [once] [if you know mole_known] Ask Bryn about the mole on the left cheek
+*Bryn puts the hawser down.*
+BRYN. It is not a mole. It is a thing that was on a boy I knew. I cut it at night, on a day when I had no business up there.
+*He looks at the chisel hanging on the wall.*
+BRYN. If it were mine to say, I would shut the eyes and let the boy sleep.
+> [id b_chisel] [once] [if hired] [if you know view_known] Ask Bryn for the loan of a chisel
+BRYN. You have stood in the eye. Good. A man should have seen what he is about to do to it.
+*He takes the good chisel down from its nail, the one he has never let the apprentices touch, and weighs it in his hand before he gives it to you.*
+BRYN. Cut it straight, whatever you cut.
+(+1 chisel)
+---
+// Senna
+SCENE s-graves with senna
+> [id s_count] [once] Ask Senna about the eleven stones
+SENNA. Eleven. The first was in the second year. A rope went.
+*She does not look up.*
+SENNA. Each one has a chisel cut in the top. That is the only ornament allowed.
+> [id s_scar] [once] [if you know scar_known] Ask Senna about the scar on the Face's lip
+*The shears stop.*
+SENNA. That is my mother. She went off the lip ledge when I was four. They say the rope was rotten.
+SENNA. Master Goronwy said he would put her in the stone, and he did, and he did not ask me. It is the only part of it I can stand to look at.
+*She clips again, harder.*
+SENNA. I want it looking down. Then she is seen.
+(learn goat_known)
+> [id s_goat] [once] [if you know goat_known] Ask Senna to show you the goat path to the cheek ledge
+*Senna takes you round behind the last stone, through a crack you would not have seen, and shows you a line of ledges that goats use and a hewer's child uses more.*
+SENNA. It is an hour. Do not tell Bryn. He thinks I use the Stair.
+---
+// Nesta
+SCENE n-ear with nesta
+> [id n_chin] [once] Ask Nesta who the Face's chin is
+*Nesta smiles at the barrel.*
+NESTA. Rhodri. Goronwy cut it. I was a widow of four days, and he said a man ought to have something to be buried under.
+*She refills your cup.*
+NESTA. It is a good chin. It is slightly too long.
+> [id n_emrys] [once] Ask Nesta about the Rì Emrys
+NESTA. I took him up the ladders. I was seventeen and he was an old man, and I thought he would not make the nose. He made the nose. He stood on the brow and looked a long time, and then he said to Master Vellacott, 'Make it look like someone who is listening.'
+*She drinks.*
+NESTA. Then he had me show him the latrine.
+NESTA. Ifor Vellacott put a tin in the left eye the night before he died, and said it was for whoever cut them. Bryn thought it was his ale.
+(learn listening_known) (learn tin_hint)
+> [id n_read] [once] [if letterFound] [unless nestaHeard] Ask Nesta to hear Master Vellacott's letter
+*You read it aloud. The Ear rings with each word, and each word is said twice. At the end Nesta is silent for some time.*
+NESTA. He said it so. 'A listener does not stare.' I had forgotten that part.
+(nestaHeard) (learn letter_read)
+---
+// Gethin
+SCENE g-song with gethin
+> [id g_line] [once] Ask Gethin about his line
+GETHIN. 'He watches who comes.' It scans. It is even rather fine.
+*He makes a face.*
+GETHIN. The Llys wants that, and I write what the Llys wants. It is the second half I am stuck on.
+(learn drawings_known)
+> [id g_sayings] [once] Ask Gethin what the Rì Emrys said of the Face
+GETHIN. Nothing that was kept. I have looked. There is a paper, or there was, and nobody knows where it went.
+> [id g_hear] [once] [if you know listening_known] [unless gethinWon] Tell Gethin what Nesta Rudge remembers
+*Gethin stops writing.*
+GETHIN. 'Like someone who is listening.' That is very good.
+*He puts down the stylus.*
+GETHIN. It is also the word of an ale-wife, and the Llys will not read a song that is built on her. Find me paper, or a name I can put beside it.
+> [id g_letter] [once] [when holding(actor, vellacott_letter)] [unless gethinWon] Show Gethin Master Vellacott's letter
+*He reads it standing. Then he reads it again, sitting, and then sets it on his knee and puts his hand flat on it.*
+GETHIN. I will carry this to the Harp Tower myself. Emrys asked for a listener. He was not asked what he wanted. Neither has anyone since.
+(gethinWon) (learn letter_read)
+> [id g_sergeant] [once] [if fetterlyBacks] [if you know listening_known] [unless gethinWon] Tell Gethin that the Teulu's man will put his name beside it
+*The Sergeant, at the wall, does not look up, but he nods.*
+GETHIN. A sergeant of the Teulu and a Bard of the Tower, and the Rì's own words. Yes. That will read.
+(gethinWon)
+---
+// Fetterly
+SCENE f-stair with fetterly
+> [id f_fear] [once] Ask Sergeant Fetterly why he has not gone down
+FETTERLY. I came up to see the eyes done. I got as far as this room. The Stair goes down a cliff, and I went down it in my head for four nights.
+*He says it flatly, as if reading out a report.*
+FETTERLY. If you tell the Bard, I will deny it, and I will be believed, for I am a sergeant.
+(learn fetterly_fear)
+> [id f_down] [once] [if you know fetterly_fear] [unless fetterlyDown] Offer to take Sergeant Fetterly down the Stair
+*It takes three hours. He does not speak. You go down in front of him, a step at a time, and at each turn say what is ahead, and at the bottom he sits on a stone chip for a while with his hands on his knees.*
+FETTERLY. I was born four miles from here. I did not tell them that either.
+(3 hours) (fetterlyDown) (Retract at(fetterly, ear).) (fetterly to graves) (party to graves) (learn sergeant_kin)
+---
+SCENE f-kin with fetterly
+> [id f_mother] [once] [if fetterlyDown] Ask Fetterly whose stone he is standing by
+FETTERLY. My mother's. The third. She is not a hewer. They let her in for the room.
+*He looks up at the Face, across the valley, at its shut white forehead.*
+FETTERLY. I have been told a great deal, on the road up, about what it is to look at Dun Rì. I should like to be told, just once, about what it is to look at this.
+> [id f_back] [once] [if fetterlyDown] [if you know listening_known] [unless fetterlyBacks] Ask Fetterly to put the Teulu's name beside a listening Face
+FETTERLY. If she is listening, I want her looking down. I will put my name to it. The Llys can say a sergeant was sentimental.
+(fetterlyBacks)

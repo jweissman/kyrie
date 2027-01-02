@@ -1,0 +1,53 @@
+Module brede "The Eyes of Emrys" {
+  Kind chisel "a hewer's chisel" is tool worth 2 weighing 1 described "A broad chisel with an ash haft worn pale by forty years of palms. Its edge has been ground so often that it is half its first length.".
+  Kind vellacott_letter "Master Vellacott's letter" is document worth 0 weighing 0 described "A letter in a steady square hand on one sheet, folded in four, creased white at the folds. A pressed flower, dead for thirty years, has left its shape in the paper.".
+
+  Relation hired(group). Relation letterFound(group).
+  Relation wennaFear(group). Relation wennaUp(group). Relation wennaFree(group).
+  Relation wennaRoad(group). Relation wennaDown(group). Relation wennaShut(group).
+  Relation gethinWon(group). Relation fetterlyDown(group). Relation fetterlyBacks(group).
+  Relation nestaHeard(group). Relation bothCut(group). Relation dawnCut(group).
+
+  Discovery drawings_known "The Llys's drawings have the eyes open and level, looking north up the road to Dun Rì. Wenna Lathom will cut them so at dawn on the third day.".
+  Discovery dawn_known "The eyes are to be cut at dawn on the third day, by the Master, with the Bard watching.".
+  Discovery fall_known "Goronwy Tregear, the second Master, came off the left brow in the spring with a chisel in his hand. Wenna Lathom has not been up the Face since.".
+  Discovery mole_known "The mole on the Face's left cheek is Wil Hollowell's. He was nine.".
+  Discovery scar_known "The scar through the Face's lip is Tegan Kerslake's, who fell from that ledge. Her daughter Senna keeps the burying-ground.".
+  Discovery chin_known "The cleft chin is Rhodri Rudge's, cut by the second Master for his widow, who keeps the taproom in the Ear.".
+  Discovery listening_known "Nesta Rudge took the Rì Emrys up the ladders thirty-one years ago. He asked the first Master to make the Face look like someone who is listening.".
+  Discovery tin_hint "Master Vellacott put a tin in the left eye, for whoever cuts it.".
+  Discovery letter_read "Master Vellacott's letter says the Rì asked for a listener, and that a listener does not stare up a road.".
+  Discovery view_known "From the left eye the whole valley lies open: the road north, the roofs of Brede, and the burying-ground under the Scaur. A hundred and forty feet of stone will look at one of them for a thousand years.".
+  Discovery sergeant_kin "Sergeant Fetterly was born in Brede. His mother lies in the burying-ground, under the third stone.".
+  Discovery fetterly_fear "Sergeant Fetterly has not come down from the Ear in four days. He cannot face the Stair.".
+  Discovery goat_known "Senna Kerslake knows a goat path from the burying-ground to the cheek ledge.".
+
+  Objective see_cut when not bothCut(party) toward wenna by yard "The eyes are cut at dawn on the third day, and nobody has yet said where they look.".
+
+  // The cheek, the lip and the eyes tell what they hold.
+  Observe cheek_mole at cheek as sign when true "Under the scaffold rail a mole the size of a cartwheel stands on the Face's left cheek. Someone has cut it with love: the stone around it is smoother than anything near." teaches mole_known.
+  Observe lip_scar at lip as sign when true "A scar runs across the Face's lip, thin as a rope-burn, and does not belong to any king. Below it the stone has been left rough, so that it stays." teaches scar_known.
+  Observe lip_chin at lip as sign when true "From the lip ledge the chin falls away below, cleft in the middle, and the second Master's hand is on every inch of it." teaches chin_known.
+  Observe eye_view_l at left_eye as sign when true "You stand in a bowl of stone nine feet across, with the world laid out below. The road runs north over the Fell to Dun Rì. Brede's roofs are under your feet, and beyond them, in a fold of the Scaur, eleven stones in the grass." teaches view_known.
+
+  Action feel_socket(actor: group, site: place) "Feel round the inside of the socket" {
+    Requires able(actor) and company(actor) and at(actor, left_eye) and at(actor, site) and knows(actor, tin_hint) and not letterFound(actor).
+    Time 1 hour.
+    On success { Assert letterFound(actor). Give vellacott_letter to actor. }
+    Result "Above the lower lid, in a crack a hand wide, your fingers find a flat tin wrapped in greased leather. There is a folded letter in it, and a pressed flower that has been dead for thirty years.".
+  }
+
+  Rule dawn_cut when day(clock) >= 3 and hour(clock) >= 6 and not dawnCut(party)
+    says "Dawn comes up grey over the Fell, and the hewers go up the Face with their chisels." {
+    Assert dawnCut(party).
+  }
+  Rule eyes_done when not state(socket_l, blank) and not state(socket_r, blank) and not bothCut(party) {
+    Assert bothCut(party).
+  }
+  Rule dawn_left when dawnCut(party) and state(socket_l, blank) and wennaFree(party) and wennaDown(party) { Assert state(socket_l, lowered). }
+  Rule dawn_left_shut when dawnCut(party) and state(socket_l, blank) and wennaFree(party) and wennaShut(party) { Assert state(socket_l, shut). }
+  Rule dawn_left_road when dawnCut(party) and state(socket_l, blank) and (wennaRoad(party) or not wennaFree(party)) { Assert state(socket_l, level). }
+  Rule dawn_right when dawnCut(party) and state(socket_r, blank) and wennaFree(party) and wennaDown(party) { Assert state(socket_r, lowered). }
+  Rule dawn_right_shut when dawnCut(party) and state(socket_r, blank) and wennaFree(party) and wennaShut(party) { Assert state(socket_r, shut). }
+  Rule dawn_right_road when dawnCut(party) and state(socket_r, blank) and (wennaRoad(party) or not wennaFree(party)) { Assert state(socket_r, level). }
+}

@@ -1,0 +1,48 @@
+Module brede "The Eyes of Emrys" {
+  Ending e_road "Up the Road" when bothCut(party) and state(socket_l, level) and state(socket_r, level)
+    "Emrys looks north up the road to Dun Rì, open-eyed and level. From noon the shadow of his brow lies on Brede's barley. The Bard has his line, and it is a good one. Nobody in the village looks up at the Face when they can help it. Children are told it is watching for the Rì's enemies, and ask what it does when they come."
+    also when wennaFree(party) "Wenna Lathom cut it with her own eyes open, and says it was the drawings and her own choice. It is the only part of the business she will talk about."
+    also when not wennaFree(party) "Wenna Lathom cut it with her eyes shut, from the end of the scaffold, and has not cut stone since."
+    also when knows(party, mole_known) "Bryn Hollowell goes up in the evening and sits on the cheek ledge with his hand on the mole. He does not laugh for a week."
+    also when knows(party, scar_known) "Senna Kerslake clips the grass with her back to the Scaur."
+    also when gethinWon(party) "Gethin Ansley sings it with a second verse that the Llys did not ask for, about a king who wanted a listener and was given a sentry."
+    also when letterFound(party) "The tin goes back into the socket with the letter in it, for whoever is sent to cut them again."
+    .
+  Ending e_down "Listening" when bothCut(party) and state(socket_l, lowered) and state(socket_r, lowered)
+    "Emrys looks down the valley, at the roofs of Brede and the eleven stones in the grass, with his head a little on one side. By midsummer the children of Brede go and tell him their news. The Bard writes that the Rì Emrys asked for a listener and was given one. The Llys sends no answer."
+    also when wennaFree(party) "Wenna Lathom cuts the second eye beside you, and neither of you speaks until it is done. She takes the chisel home and puts it on the mantel."
+    also when knows(party, mole_known) "Bryn Hollowell laughs in the yard, out loud, at nothing, and cannot say what at."
+    also when knows(party, scar_known) "Senna Kerslake takes her shears to her mother's stone and sits down against it. The Face looks at her. She stays until dark."
+    also when knows(party, chin_known) "Nesta Rudge takes a stool to the doorstep of the Ear and tells Rhodri's chin what she thinks of the ale."
+    also when gethinWon(party) "Gethin Ansley's report to the Harp Tower runs to nine pages. The last line says that an empty seat is not a reason to stare at a road."
+    also when fetterlyBacks(party) "Sergeant Fetterly signs under the Bard's name, in a hand that shakes, and goes to sit by the third stone."
+    also when not gethinWon(party) "In spring the Llys sends two masons with a new drawing. The hewers are all busy and nobody will sell them rope. The masons leave by the road the Face is not looking at."
+    .
+  Ending e_shut "Asleep" when bothCut(party) and state(socket_l, shut) and state(socket_r, shut)
+    "Emrys is cut with his eyes closed, as a man is who is listening hard. The hewers' dead are let sleep in him. The Bard has nothing to write about the road, and writes about a king who has gone to bed."
+    also when wennaFree(party) "Wenna Lathom works the lids for three days, and does them well."
+    also when knows(party, mole_known) "Bryn Hollowell goes up with a lantern, puts his palm on the mole, says the boy is asleep, and comes down."
+    also when knows(party, scar_known) "Senna Kerslake says nothing for a week. Then she cuts the chisel-mark on her mother's stone a little deeper."
+    also when gethinWon(party) "The Bard says the Llys will not like it, and that the Llys will not be asked."
+    also when not gethinWon(party) "In spring the Llys sends two masons with a new drawing. The hewers are all busy, nobody will sell them rope, and they go home without having been fed."
+    .
+  Ending e_squint "The Squint" when bothCut(party) and ((state(socket_l, level) and state(socket_r, lowered)) or (state(socket_l, lowered) and state(socket_r, level)))
+    "One of Emrys's eyes looks up the road and the other looks down at the graves, and the valley cannot agree which is the true one. From every doorstep in Brede he seems to be looking at you. The Bard gets a song out of it, the longest of his life."
+    also when wennaFree(party) "Wenna Lathom calls it the only honest face she ever made."
+    also when not wennaFree(party) "Wenna Lathom will not say which eye was hers."
+    also when knows(party, scar_known) "Senna Kerslake says it is looking at her, and is satisfied."
+    also when not gethinWon(party) "The Llys's letter about it is four lines long, and is put on the fire in the yard."
+    .
+  Ending e_wink "One Eye Shut" when bothCut(party) and ((state(socket_l, shut) and not state(socket_r, shut)) or (state(socket_r, shut) and not state(socket_l, shut)))
+    "Emrys keeps one eye on the road and lets the other sleep. In the village it is taken for a wink. The Bard sits in the Ear for three days trying to find a line in it, and the Llys's letter, when it comes, does not mention eyes."
+    also when fetterlyDown(party) "Sergeant Fetterly goes home by the Stair, slowly, and says it is a fine stair."
+    also when not gethinWon(party) "The Bard's report to the Harp Tower says the Face was finished as drawn, except for one eye."
+    .
+
+  Milestone m_view "stood in the left eye and seen what the Face would look at" worth 40 when knows(party, view_known).
+  Milestone m_faces "found the three dead in the stone" worth 50 when knows(party, mole_known) and knows(party, scar_known) and knows(party, chin_known).
+  Milestone m_letter "found the first Master's letter" worth 80 when letterFound(party).
+  Milestone m_wenna "brought Wenna Lathom up the Face" worth 70 when wennaFree(party).
+  Milestone m_bard "moved the Bard of the Harp Tower" worth 70 when gethinWon(party).
+  Milestone m_sergeant "carried the Sergeant down the Stair" worth 40 when fetterlyDown(party).
+}

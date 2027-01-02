@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Eyes of Emrys",
+  "pitch": {
+    "heading": "The Eyes of Emrys",
+    "text": "A face a hundred and forty feet high has been cut into Brede Scaur, and the eyes are the last work. The Llys has drawn where they look, the hewers have their dead in the stone, and the Master cuts at dawn on the third day."
+  },
+  "modules": [
+    {
+      "id": "brede",
+      "bundle": "../adventures/brede/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

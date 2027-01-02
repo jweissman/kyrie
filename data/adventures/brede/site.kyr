@@ -1,0 +1,24 @@
+Module brede "The Eyes of Emrys" {
+  Description "A face a hundred and forty feet high has been cut into Brede Scaur for thirty-one years, and the eyes are the last work. The Llys has drawn them. The hewers have their dead in the stone. The Master will cut at dawn on the third day.".
+  Place country "the Brede country" is region within imbar.
+  Place brede "Brede" is settlement within country.
+  Place scaur "Brede Scaur" is wilderness within country.
+  Place road "the road into Brede" is room within brede outdoors.
+  Place yard "the hewers' yard" is room within brede outdoors.
+  Place graves "the hewers' burying-ground" is room within brede outdoors.
+  Place cheek "the cheek ledge" is room within scaur outdoors.
+  Place lip "the lip ledge" is room within scaur outdoors.
+  Place ear "the taproom in the Ear" is room within scaur indoors.
+  Place brow "the brow scaffold" is room within scaur outdoors.
+  Place left_eye "the left eye" is room within scaur outdoors.
+  Place right_eye "the right eye" is room within scaur outdoors.
+  Passage road_yard "the street" is road between road and yard taking 10 minutes.
+  Passage yard_graves "the path to the burying-ground" is path between yard and graves taking 10 minutes.
+  Passage hewers_stair "the Hewers' Stair" is steps between yard and cheek taking 40 minutes.
+  Passage goat_path "the goat path" is path between graves and cheek taking 1 hour hidden until goat_known.
+  Passage lip_way "the ledge along the lip" is path between cheek and lip taking 10 minutes.
+  Passage ear_door "the door in the ear" is doorway between cheek and ear taking 5 minutes.
+  Passage nose_ladder "the ladders up the nose" is ladder between cheek and brow taking 1 hour needing rope or climbing.
+  Passage brow_left "the planks to the left eye" is path between brow and left_eye taking 10 minutes.
+  Passage brow_right "the planks to the right eye" is path between brow and right_eye taking 10 minutes.
+}

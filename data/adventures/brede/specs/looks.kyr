@@ -1,0 +1,44 @@
+// The Eyes of Emrys, where he looks: one walk to each ending, and the ways to move the Bard.
+Module brede_looks "The Eyes of Emrys, where he looks" {
+  Spec road "Up the Road: nothing is done, and the Master cuts the drawings at dawn" seed brede from road {
+    Play "=day 3 6:30".
+    Expect reached(e_road) and not wennaFree(party).
+    Expect state(socket_l, level) and state(socket_r, level).
+  }
+
+  Spec down "Listening: Wenna is brought up to the left eye and chooses for herself" seed brede from down {
+    Expect wennaFree(party) and knows(party, view_known).
+    Play "=day 3 6:30".
+    Expect reached(e_down).
+    Expect told "with his head a little on one side".
+  }
+
+  Spec letter "The first Master's letter is found in the socket and moves the Bard" seed brede from letter {
+    Expect letterFound(party) and gethinWon(party).
+    Expect knows(party, letter_read).
+  }
+
+  Spec shut "Asleep: both eyes cut shut by the company's own hand" seed brede from shut {
+    Expect reached(e_shut).
+    Expect state(socket_l, shut) and state(socket_r, shut).
+    Expect told "let sleep in him".
+  }
+
+  Spec squint "The Squint: the company cuts one eye level and Wenna lowers the other at dawn" seed brede from squint {
+    Expect state(socket_r, level) and state(socket_l, blank).
+    Play "=day 3 6:30".
+    Expect reached(e_squint).
+    Expect told "cannot agree which is the true one".
+  }
+
+  Spec sergeant "The Sergeant is carried down and puts the Teulu's name beside the Bard's" seed brede from sergeant {
+    Expect fetterlyDown(party) and fetterlyBacks(party).
+    Expect gethinWon(party).
+  }
+
+  Spec wink "One Eye Shut: the left cut shut and the right cut level, and the Llys answers" seed brede from wink {
+    Expect reached(e_wink).
+    Expect state(socket_l, shut) and state(socket_r, level).
+    Expect told "taken for a wink".
+  }
+}

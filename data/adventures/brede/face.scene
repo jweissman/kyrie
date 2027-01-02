@@ -1,0 +1,65 @@
+---
+id: brede
+title: The Eyes of Emrys
+description: A face a hundred and forty feet high has been cut into Brede Scaur, and the eyes are the last work. The Llys has drawn where they look. The hewers have their dead in the stone. The Master cuts at dawn on the third day.
+---
+SITUATION road-scene at road
+ *The road comes up a valley of barley. At its head the Scaur stands over the village, and the Scaur has a face: a brow, two hollow bowls where eyes will be, a mouth, and a long chin. A crane stands on a ledge near the ear.*
+---
+SITUATION yard-scene at yard
+ *The hewers' yard is stone chips to the ankle. Rope hangs in hanks from the sheds, and a grindstone stands under its treadle. The Stair starts behind the last shed and goes straight up the Face's neck.*
+---
+SITUATION graves-scene at graves
+ *Eleven stones stand in a fold of the Scaur, and the grass between them has been cut with shears. Each stone has a chisel cut into the top, and a name.*
+---
+SITUATION cheek-scene at cheek
+ *The Stair comes out on a ledge along the Face's left cheek. The scaffold rail is new. Above you the nose goes up in ladders, and the door of the Ear is a black oval a few yards on.*
+---
+SITUATION lip-scene at lip
+ *A ledge of planks runs along the top of the Face's lip. The mouth below is shut, and deep enough to stand in.*
+---
+SITUATION ear-scene at ear
+ *The taproom is cut into the ear: a long room, round at one end, with a trestle, four stools and a barrel. The whole hollow rings with each word, so that everything said in it is said twice.*
+---
+SITUATION brow-scene at brow
+ *The scaffold runs across the brow under a ledge of stone. The wind is stronger here. Planks run away from you to left and right, to the two eyes.*
+---
+SITUATION left-eye-scene at left_eye
+[id left_blank] [if socket_l is blank] *A bowl of pale stone nine feet across, with a lip for a sill. The light is so good here that the hewers work in it at dawn.*
+---
+SITUATION right-eye-scene at right_eye
+[id right_blank] [if socket_r is blank] *The right socket is the twin of the left. A trestle holds a mallet, a level and a plumb-line on a ball of lead.*
+---
+THING socket_l: the left eye, at left_eye
+BLANK. The left eye is a blank bowl of stone, waiting.
+LEVEL. The left eye is cut open and level, and looks north up the road.
+LOWERED. The left eye is cut open and lowered, and looks down on Brede and the eleven stones.
+SHUT. The left eye is cut shut, with a heavy lid.
+---
+THING socket_r: the right eye, at right_eye
+BLANK. The right eye is a blank bowl of stone, waiting.
+LEVEL. The right eye is cut open and level, and looks north up the road.
+LOWERED. The right eye is cut open and lowered, and looks down on Brede and the eleven stones.
+SHUT. The right eye is cut shut, with a heavy lid.
+---
+SITUATION cut-left-eye
+> [id cut_l_road] [if socket_l is blank] [when at(socket_l, site) and holding(actor, chisel)] Cut the left eye open and level, as the Llys has drawn it
+*You set the chisel to the drawing's line and strike. Stone comes away in sheets. In three hours there is a pupil the size of a cartwheel, looking up the road to Dun Rì, and it has a hard, far look.*
+(3 hours) (socket_l is level)
+> [id cut_l_down] [if socket_l is blank] [when at(socket_l, site) and holding(actor, chisel)] Cut the left eye open and lowered, to look at the valley
+*You lay the plumb-line from the brow to the burying-ground and cut to it. The pupil takes shape slowly, looking down on the roofs and the stones, the lid a little lower than the drawings would have it.*
+(3 hours) (socket_l is lowered)
+> [id cut_l_shut] [if socket_l is blank] [when at(socket_l, site) and holding(actor, chisel)] Cut the left eye shut
+*There is no pupil to cut. You cut a lid, heavy and curved, and a lash-line under it, and the bowl fills with a shut eye. It is quiet work. When you finish the wind has dropped.*
+(3 hours) (socket_l is shut)
+---
+SITUATION cut-right-eye
+> [id cut_r_road] [if socket_r is blank] [when at(socket_r, site) and holding(actor, chisel)] Cut the right eye open and level, as the Llys has drawn it
+*You set the chisel to the drawing's line and strike. Stone comes away in sheets. In three hours there is a pupil the size of a cartwheel, looking up the road to Dun Rì, and it has a hard, far look.*
+(3 hours) (socket_r is level)
+> [id cut_r_down] [if socket_r is blank] [when at(socket_r, site) and holding(actor, chisel)] Cut the right eye open and lowered, to look at the valley
+*You lay the plumb-line from the brow to the burying-ground and cut to it. The pupil takes shape slowly, looking down on the roofs and the stones, the lid a little lower than the drawings would have it.*
+(3 hours) (socket_r is lowered)
+> [id cut_r_shut] [if socket_r is blank] [when at(socket_r, site) and holding(actor, chisel)] Cut the right eye shut
+*There is no pupil to cut. You cut a lid, heavy and curved, and a lash-line under it, and the bowl fills with a shut eye. It is quiet work. When you finish the wind has dropped.*
+(3 hours) (socket_r is shut)
