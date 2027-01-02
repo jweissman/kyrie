@@ -3,6 +3,7 @@ import { Dapple } from './dapple';
 import { gardenPool } from './garden-pool';
 import { wells } from '../effects/well-shader';
 import { Kinds } from './solid-kinds';
+import { laid, thatch, turf } from './straw-and-turf';
 
 // Solids as the card draws them, by the eye that all storeys are seen with (ArenaEye), each place by how near it is.
 // eye: where their first square is on the canvas, its points to a square, and how far off the eye is, in points. page:
@@ -218,23 +219,8 @@ void clothed() {
   float gold = max(clamp(sun, 0., 1.), smoothstep(.07 - line, .07, rim) * smoothstep(.115 + line, .115, rim));
   ink = mix(vec3(.2, .016, .018), vec3(.4, .255, .07), gold) * (.78 + .4 * noise(at * 7.)); gloss = .2;
 }
-// Grass under trees: thick and thin, and lighter where the wind lays it over.
-void grassed() {
-  float tuft = noise(at * vec3(6.5, 4.2, 1.)), blade = noise(at * vec3(21., 9., 1.)) * seen(px, .05), k = gust(at.xy);
-  float bare = smoothstep(.55, .72, noise(at * .33 + 5.) * .7 + .3 * mid);
-  ink = mix(vec3(.022, .05, .014), vec3(.07, .105, .026), tuft * .7 + blade * .5 + .25 * (broad - .5));
-  ink = mix(ink, vec3(.075, .055, .032) * (.6 + .8 * tuft), bare * .6);
-  float trod = smoothstep(.3, .62, edge + .5 * (tuft - .5) + .25 * (mid - .5)); ink = mix(ink, vec3(.088, .066, .04) * (.65 + .6 * tuft), trod * .85); bare = max(bare, trod);
-  // Blade by blade, and a daisy here and there where nobody walks.
-  float thin = (noise(at * vec3(58., 19., 9.)) - .5) * seen(px, .04) + (noise(at * vec3(31., 10., 9.) + 7.) - .5) * seen(px, .07);
-  ink *= 1. + thin * mix(1.5, .8, trod);
-  vec2 g = at.xy * 3.1, cell = floor(g); float odd = fract(sin(dot(cell, vec2(12.99, 78.23))) * 43758.5), other = fract(odd * 91.7);
-  float daisy = length(g - cell - .25 - .5 * vec2(other, fract(other * 53.))) * step(.9, odd + .3 * (mid - .5)) + step(odd + .3 * (mid - .5), .9);
-  ink = mix(ink, mix(vec3(.5, .5, .46), vec3(.5, .33, .03), smoothstep(.055, .03, daisy)), smoothstep(.13, .09, daisy) * (1. - trod) * seen(px, .08) * step(.5, N.z));
-  float bank = smoothstep(-.03, -.13, at.z); bank = max(bank, smoothstep(-.1, -.4, edge)); ink = mix(ink, vec3(.05, .042, .03) * (.5 + tuft), bank); wet = bank * .25;
-  ink *= 1. + (1. - bare) * max(0., k - .2) * (.35 + .5 * sin(blown(at.xy) * 5. + tuft * 5.)) * .8; gloss = .05;
-}
-// Living rock: in beds, dark where it is wet, and with moss on whatever looks up.
+// Grass under trees, thick and thin, and lighter where the wind lays it over; and thatch.
+${turf}${thatch}// Living rock: in beds, dark where it is wet, and with moss on whatever looks up.
 void rocky() {
   float bed = noise(at * vec3(.35, .35, 2.6)), run = noise(vec3(at.x * 3.2, at.y * .6, at.z * .3));
   ink = mix(vec3(.17, .16, .145), vec3(.07, .078, .088), bed * .8 + .35 * (broad - .3)) * (.55 + .8 * mid);
@@ -254,7 +240,7 @@ void coloured(vec3 p) {
   if (${Kinds.is('paving', 'wet')}) { paved(); } else if (${Kinds.is('wall')}) { walled(); } else if (${Kinds.is('wood')}) { wooden(p); }
   else if (${Kinds.is('clay')}) { fired(); } else if (${Kinds.is('iron')}) { ink = vec3(.035) * (.7 + .6 * mid); gloss = .5; }
   else if (${Kinds.is('pool')}) { ink = vec3(.012, .03, .032); wet = 1.; }
-  else if (${Kinds.is('grass')}) { grassed(); }
+  ${laid}
   else if (${Kinds.is('rock')}) { rocky(); }
   else if (${Kinds.is('bark')}) { barked(); }
   else if (${Kinds.is('cloth')}) { clothed(); }

@@ -6,7 +6,7 @@ export interface Block { from: number; many: number; lo: V; hi: V }
 // What solids are of, by the number that the card knows each by: its place among them.
 export const stuffs = ['wet', 'paving', 'wall', 'wood', 'clay', 'iron', 'flame', 'dirt', 'pool', 'leaf',
   'cloth', 'net', 'salt', 'gold', 'scale', 'sack', 'fall', 'pane', 'slate',
-  'grass', 'rock', 'bark'] as const;
+  'grass', 'rock', 'bark', 'thatch'] as const;
 export type SolidStuff = (typeof stuffs)[number];
 // What is to be known of a solid besides its faces: whether a place is in it.
 export interface Body { lo: V; hi: V; has(x: number, y: number, z: number): boolean }

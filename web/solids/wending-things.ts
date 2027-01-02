@@ -12,12 +12,12 @@ const wood = { stuff: 'wood', round: 0.02 } as const, stone = { stuff: 'wall', r
 // What stands at Wending Cross: its houses and what is in them; the things on the green; and the low walls.
 export class WendingThings {
   private static readonly builds: Readonly<Record<keyof typeof WendingPlan.houses, Build>> = {
-    sheaf: { walls: 'salt', shade: 0.72, framed: true, roof: 'sack', steep: 0.78, stack: [76.5, 34.5], shutters: 1 },
-    stable: { walls: 'wood', shade: 0.95, roof: 'sack' }, chapel: { walls: 'salt', shade: 0.85, roof: 'slate', steep: 1.1 },
-    shop: { walls: 'wall', shade: 1.2, roof: 'sack', stack: [45.5, 57.5], shutters: 0.8 },
-    mill: { walls: 'wall', shade: 1.05, roof: 'slate' }, cottage_1: { walls: 'salt', shade: 0.62, roof: 'sack', stack: [65.6, 65] },
-    cottage_2: { walls: 'wall', shade: 1.15, roof: 'sack', stack: [59.4, 74] }, cottage_3: { walls: 'salt', shade: 0.68, roof: 'sack', stack: [50.6, 75] },
-    cottage_4: { walls: 'wall', shade: 1.2, roof: 'sack', stack: [34.4, 75.5] }, cottage_5: { walls: 'salt', shade: 0.6, roof: 'sack', stack: [15.5, 74.6] } };
+    sheaf: { walls: 'salt', shade: 0.72, framed: true, roof: 'thatch', steep: 0.78, stack: [76.5, 34.5], shutters: 1 },
+    stable: { walls: 'wood', shade: 0.95, roof: 'thatch' }, chapel: { walls: 'salt', shade: 0.85, roof: 'slate', steep: 1.1 },
+    shop: { walls: 'wall', shade: 1.2, roof: 'thatch', stack: [45.5, 57.5], shutters: 0.8 },
+    mill: { walls: 'wall', shade: 1.05, roof: 'slate' }, cottage_1: { walls: 'salt', shade: 0.62, roof: 'thatch', stack: [65.6, 65] },
+    cottage_2: { walls: 'wall', shade: 1.15, roof: 'thatch', stack: [59.4, 74] }, cottage_3: { walls: 'salt', shade: 0.68, roof: 'thatch', stack: [50.6, 75] },
+    cottage_4: { walls: 'wall', shade: 1.2, roof: 'thatch', stack: [34.4, 75.5] }, cottage_5: { walls: 'salt', shade: 0.6, roof: 'thatch', stack: [15.5, 74.6] } };
   static rooms(): Room[] {
     return Object.entries<House>(WendingPlan.houses).filter(([, { shut }]) => !shut).map(([name, { at, floors }]) => {
       const { stack } = this.builds[name as keyof typeof WendingPlan.houses];
