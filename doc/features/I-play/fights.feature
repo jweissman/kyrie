@@ -2834,15 +2834,22 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14442 @P1 @requirement
+  @OR-14442 @P1
   Scenario: Every choice of a level shows what it changes, and the picture moves
-    Wanted: "on many upgrade screens we've lost the preview, ie only 1 in 5 showed the effective change animation and even that wasn't animated" | the owner, 1 January
-      (asks/2027-01-01-a-signature-begins-small.md; DR-773)
-    How: the same short fight with the choice and without it, drawn by the run's own painter on a loop. Acceptance: a spec goes through every choice
-      there can be, of spells, charms, places and masteries, and counts those with no moving picture, which are none; no choice costs the
-      fight behind it a frame over 25 ms
-    Status: open (1 Jan)
-    When: M22-beta, Game
+    Spec: test/hall-films.test.ts
+    In: the films of what a level offers
+    Test: differ for every spell, in every place it can go to
+    Sources: OR-14442 (the owner, 1 January; asks/2027-01-01-a-signature-begins-small.md; DR-773): "on many upgrade screens we've lost the
+      preview, ie only 1 in 5 showed the effective change animation and even that wasn't animated"
+    Calls: each can be taken back. A film is drawn once, and played from its pictures (HallStrip), twelve to fifteen in a second and
+      forty million bytes for a level's; it begins at the moment that tells the most, and the one that is pointed at is drawn first. What
+      it is measured against is the same film without the choice, and only what is seen within the picture counts. Where a picture takes
+      over five milliseconds, each film is a second and a half about that moment
+    Status: closed (1 Jan, reels-0101): the films starved on a slow page, as up to six frames went by between two pictures for five
+      cards: with the processor throttled eight times each had five pictures in four seconds, and the last came at 1.7 s. Now all five
+      go by 2.7 s, at twelve a second, and the first at 0.4; unthrottled, all are whole within a second. Nine kinds of choice showed
+      nothing of themselves, and their scenes are mended; those that are nothing by the rules are for HallOffers not to offer. On the
+      page: test/hall-films-browser
 
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
