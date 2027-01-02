@@ -2735,6 +2735,36 @@ Feature: Fights that cost
       and its rim is thin and broken; whoever slips goes along the floor and leaves a smear, with drops before them
     When: M22-beta, Game
 
+  @OR-14432 @P1 @requirement
+  Scenario: One figure shows the whole build, and every choice of a level is made on it
+    Wanted: "clear development of your build is the whole thing here" | the owner, 1 January
+      (asks/2027-01-01-the-build-is-the-whole-thing.md; DR-758)
+    How: five places, each with its spot, its shape and its words for when; one thing in each, and its charms drawn upon it; the same at a level
+      and on the page of the build. Acceptance: in stills with the names covered, the five are told apart; after any choice the page shows
+      where it went; a charm follows its spell to another place; four rows at the most; read at 1622x1138 and at 390
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14433 @P1 @requirement
+  Scenario: A spell is another thing in each place it can go, and says so before it is put there
+    Wanted: "Spells should tell you the effect of putting them in different slots" | the owner, 1 January
+      (asks/2027-01-01-the-build-is-the-whole-thing.md; DR-758)
+    How: one table by the kind of spell and the place, with cells by hand over it; fireball first, in the area, the aura and the reaction; then
+      burning hands, the ray of frost and the missile. Acceptance: each of the three fireballs fells and sets alight in ten seeded runs, and
+      its words are true of what it did; no place is the best of them for every other build
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14434 @P1 @requirement
+  Scenario: The missile begins as a plain glowing ball, and each step of its growth is small and is seen in it
+    Wanted: "Maybe the projectile needs to start simpler and itself can express upgrades" | the owner, 1 January
+      (asks/2027-01-01-the-build-is-the-whole-thing.md; DR-758)
+    How: its body is drawn from its parts alone: through, speed, weight, parting, burst, seeking, staying. Fork, chain, linger and widen are offered
+      beside one another, and no longer fork alone. Acceptance: of two stills with one step between them, the step is named from the picture;
+      the first minute is no harder than it was (DR-729); each step is counted in ten runs to do something
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

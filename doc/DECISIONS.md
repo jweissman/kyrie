@@ -7171,3 +7171,19 @@ The lead's calls, which can be taken back:
 - **A few things are met and no more:** one to speak with, one to find off the road, one that is only seen. There is no fight on it that one cannot walk round.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-road-through-the-forest.md). Adds to: DR-752, DR-753, DR-756. Row: OR-14429.
+
+### DR-758 · A build is one figure, always drawn the same: five places that say when, one thing in each, and its charms upon that thing · 2027-01-01 · active
+The owner, 1 January: "It's completely unclear where charms go once they're attached (to the spell? the slot?) -- and how do you tell the slots apart?"; "clear development of your build is the whole thing here"; "Spells should tell you the
+effect of putting them in different slots". The lead's calls, which can be taken back:
+
+- **A charm is set in a thing, and stays upon it.** It goes wherever that thing goes. Put in an empty place, a charm makes a thing with a name of its own, as Mirror Images in the aura, which takes charms as a spell does. So there is one rule.
+- **A place says when, in plain words:** as you go; every few seconds; always about you; when you are struck; when you let it go. Each has its own spot and its own shape, on every page and at every choice, and none is told by its colour.
+- **The same figure is the page of the build and the choice at a level.** What is offered is seen in the place it would take, with what is there now, and the whole build round it.
+- **A spell is offered with the places it can go,** three at the most, and says in a few words what it would be in each. Fireball bursts in the thickest of them; or, about you, sets alight whoever strikes you; or, when you are hurt, bursts from you.
+  This is worked out from the spell's kind and the place, with the few that matter most made by hand over it. A spell moved to another place keeps its charms.
+- **Steps are small, and each is seen.** A level changes one part of one thing: how many, how large, how fast, whether it goes through, parts, bursts, seeks or stays. The part that changes is the part that is drawn.
+- **The missile begins as a plain glowing ball that bursts on whoever it meets.** Its shape is read from what it does: going through makes it a lens; faster, longer; heavier, larger; parting, a cleft; a burst, a brighter heart.
+
+Trade-off: a choice of a thing and then of a place is two presses where it was one, so it is made in the breath between waves (DR-745). Fewer things are made to differ in this way at first: fireball, the missile, and four charms.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-build-is-the-whole-thing.md). Supersedes in part: DR-727. Adds to: DR-726, DR-745, DR-749. Rows: OR-14432, OR-14433, OR-14434.
