@@ -20,6 +20,8 @@ export interface Substance {
   // The light it casts on the floor: its colour; how far, in squares, from a size of one, and by the root of the size
   // from others, as a small fire lights more than its share; how strongly, and how much of that comes and goes.
   light?: { colour: Rgb; reach: number; bright: number; wavers: number };
+  // Where it is the one fire (Flame): half of how wide its foot is, how high it goes, and how many sparks it has.
+  flame?: { wide: number; high: number; sparks: number };
   // Its size to that of what it is seen with; and the least size it is drawn at, in the canvas's points, under which
   // nothing of it would be seen but the cost.
   broad?: number; least?: number;

@@ -112,7 +112,9 @@ void main() {
   if (form.y > 0.0) {
     lean = 0.065 * vec2(noise(vec2(up * 0.5, own.x)), noise(vec2(own.y, up * 0.44)));
     float lobe = noise(at * 1.9 + own + vec2(up * 0.27, -up * 0.19)) + 0.4 * noise(at * 4.2 - own + up * 0.38);
-    waver += form.y * (0.32 * lobe + 0.45 * noise(vec2(up * 0.4, own.x)));
+    // On the stones near it the tongues themselves are seen to move: small patches, and quick.
+    float near = smoothstep(0.45, 0.05, far) * noise(at * 8.0 + own + vec2(up * 0.8, -up * 1.3));
+    waver += form.y * (0.32 * lobe + 0.45 * noise(vec2(up * 0.4, own.x)) + 0.1 * noise(vec2(up * 2.6, own.y)) + 0.45 * near);
   }
   float from = length(at - lean * smoothstep(0.0, 0.3, far));
   float fall = pow(max(0.0, 1.0 - from * from), 2.0) / (1.0 + 4.0 * from * from) * smoothstep(1.0, 0.8, far);

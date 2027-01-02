@@ -3,6 +3,8 @@ import { effect, light } from './effect-shader';
 import { FireLight } from './fire-light';
 import { GlCard } from './gl-card';
 import { Quads } from './quads';
+import { flame } from './spells/flame-body';
+import { FlameShape } from './spells/flame-shape';
 import type { Box, Point, Substance } from './effect-types';
 
 // A substance to be drawn wherever it is, all at once.
@@ -89,15 +91,25 @@ export class EffectPainter {
   }
   private told(cell: Cell, layer: Layer, deep: number): void {
     const { of, on, shape, lights, within: [l, d, r, u] } = cell, { broad, own, up, what } = layer;
+    if (what.flame && !lights) { this.burns(cell, layer, deep); return; }
     const form = lights ? [of.bright ?? what.light!.bright, what.light!.wavers, 0, 0]
       : [shape.long, shape.from, shape.to, shape.hollow ?? 0];
     this.quads.add(on as Box, [l / broad, u / broad, r / broad, d / broad], [...form,
       Math.cos(of.toward ?? 0), Math.sin(of.toward ?? 0), shape.flat, of.strong ?? 1,
       ...own, up, this.rows.get(of.key) ?? 0, of.at[0], of.at[1] - (of.high ?? 0), of.size * broad, deep]);
   }
+  // The one fire, which is told in squares (Flame).
+  private burns({ of, on, within: [l, d, r, u] }: Cell, { own, up, what }: Layer, deep: number): void {
+    const { size, strong = 1 } = of, { wide, high, sparks } = what.flame!,
+      burning = { wide: wide * size, high: high * size };
+    this.quads.add(on as Box, [l * size, u * size, r * size, d * size], [burning.wide, burning.high, strong, up,
+      0, 0, 0, sparks, ...own, FlameShape.tongues(burning), 1, 0, 1, 0, deep]);
+  }
   private batch({ what, lights }: Batch): void {
     const { rises, widens, sways, starts = 0, grain, strong, hides, shy = 0 } = what, { card } = this;
-    if (lights) { card.use(light, { light: GlCard.part(what.light!.colour) }, { rounds: this.round! }); } else {
+    if (lights) {
+      card.use(light, { light: GlCard.part(what.light!.colour) }, { rounds: this.round! });
+    } else if (what.flame) { card.use(flame, {}); } else {
       card.use(effect, {
         colours: what.colours.flatMap(c => GlCard.part(c)),
         body: [rises, widens, sways, starts],
