@@ -647,6 +647,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A hall opens as soon as it can be drawn** (OR-14437): on a slow card it had been dark for a quarter of a minute and then stood for nine seconds more; and most of the halts as a run begins are gone on a quick one.
 - **A rope is worth its place late in a run** (OR-14435): it takes more of them as one grows, goes round up to ten, and lets go of the fallen. In the hand it is the weaker choice early.
 - **What the fallen leave on a quay lies where it can be come to** (OR-14437), and a thing is put in its place in one way, by two presses, on both pages (DR-759).
+- **No page stands still for a spell** (OR-14437): each is quicker to make, and they are made in the dark before a fight, for under a second; the first level's page had stood for a third of a second three times over.
+- **Flames come out of the hands** (OR-14413), narrow and white; and whoever burns does so from their feet, or along their length where they lie.
 
 ## Next to land
 
