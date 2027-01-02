@@ -42,7 +42,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webk
   const quay = async () => {
     built = await mkdtemp(join(tmpdir(), 'kyrie-walked-'));
     await SiteBuild.site(built, {});
-    const shown = ArenasKept.shown.filter(a => a.kind.startsWith('harbour-bay'));
+    const shown = [...ArenasKept.shown.filter(a => a.kind.startsWith('harbour-bay')),
+      ...['wending-cross', 'wending-cross-above'].map(kind => ({ kind, key: 'one' }))];
     await ArenasKept.put(built, shown);
     await LightNet.put(built);
     await SolidLights.put(built, shown);
@@ -54,7 +55,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webk
     ({ page } = await MonoBrowser.page(browser, { width: 640, height: 400 },
       { query: '?walked&campaign=data/campaigns/gosses-company.campaign.json&standing=aristocrat', site }));
     await shows('floor');
-  }, 240000);
+  }, 400000);
   afterAll(async () => {
     await browser?.close();
     if (built) { await rm(built, { recursive: true, force: true }); }
@@ -87,4 +88,25 @@ describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webk
     await shows('floor');
     expect(await lights()).toBe(true);
   }, 240000);
+  // Of the village, whose life begins on its green: the mill is a part of that arena and another place of the life.
+  test('is at the mill once the mill is walked into, and the view has gone along though they set off before it', async () => {
+    const { page: village } = await MonoBrowser.page(browser, { width: 640, height: 400 },
+      { query: '?walked&campaign=data/campaigns/gosses-company.campaign.json&standing=commoner',
+        site: process.env.KYRIE_SITE ?? built });
+    interface Walks { kyrieArenasPage?: { go(): void; play?: { to(at: readonly number[]): boolean };
+      shown?: { things?: readonly { id: string }[] }; view: { lens: { at: readonly number[] } } } }
+    await village.waitForFunction(() => document.documentElement.getAttribute('data-walked') === 'floor', null,
+      { timeout: 120000 });
+    const green = village.frames().find(f => f.url().includes('arenas/'))!;
+    await green.waitForFunction(() => (window as Walks).kyrieArenasPage?.play, null, { timeout: 60000 });
+    await green.evaluate(() => {
+      const { kyrieArenasPage: on } = window as Walks;
+      on!.play!.to([43.9, 14.5]); on!.go();
+    });
+    await green.waitForFunction(() => {
+      const { shown, view } = (window as Walks).kyrieArenasPage!, [x, y] = view.lens.at;
+      return shown?.things?.some(t => t.id === 'mill_wheel') && Math.hypot(x! - 43.9, y! - 14.5) < 4;
+    }, null, { timeout: 120000 });
+    await village.close();
+  }, 300000);
 });

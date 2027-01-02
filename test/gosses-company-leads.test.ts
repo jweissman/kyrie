@@ -11,6 +11,7 @@ import { TalkQuestion } from '../src/frame/talk-question';
 import { AdventureHeads } from '../src/world/adventure-heads';
 import { Countries } from '../src/world/countries';
 import { Explored, type Came, type Met } from '../src/frame/explored';
+import { SeenAbroad } from '../src/frame/seen-abroad';
 import { Campaign } from '../src/campaign/campaign';
 import { VisitedPlaces } from '../src/presentation/visited-places';
 
@@ -248,6 +249,13 @@ describe('Wending Cross', () => {
     await j.play('let the water on', chapel, 'why the hatch is nailed', 'to open the hatch');
     expect(await j.play('Ring the bell')).toContain('Nobody is lost');
     expect(aims(j)).toContain('Go west with Bettrys Isgar');
+    // The wheel goes still, as it is seen from the green and as it is read in the mill, and after a load (OR-14448).
+    await j.play(mill);
+    expect(j.seen()).toContain('The great wheel turns');
+    for (const c of [j.campaign, Campaign.restore(JSON.parse(JSON.stringify(j.campaign.save())))]) {
+      expect(SeenAbroad.of(c, 'wending__cross_green')).toEqual({ abroad: { mill_wheel: 'going' } });
+      expect(SeenAbroad.of(c, 'pentrice__salt_quay')).toEqual({});
+    }
   }, 60_000);
   it('has Lem won by walking in beside him, and Gosse and the bear are the ones to see it', async () => {
     const j = await begun();
@@ -287,15 +295,53 @@ describe('Wending Cross', () => {
 
 // As the explorer has the green: what answers there, by the page's own rows, and the place that each way goes to.
 describe('the green, explored', () => {
+  const host = new EngineHost(() => undefined);
+  let frame: Frame;
+  const press = async (row: Choice | undefined) => {
+    frame = await host.handle(Explored.press(frame, row!)!) as Frame;
+  };
+  const go = async (...to: string[]) => {
+    for (const t of to) { await press(Explored.here(frame).ways.find(w => w.to === `wending__${t}`)?.row); }
+  };
+  const say = async (words: string) => {
+    await press(frame.question!.talk!.rows.find(r => r.label.includes(words)));
+  };
+  const bettrys = async () => {
+    await press(Explored.here(frame).people.find(p => p.name === 'Bettrys Isgar')!.talk);
+  };
+  const told = () => Walked.told(frame)!, wheel = () => told().things.find(t => t.id === 'mill_wheel')!;
   it('has its things and its houses', async () => {
-    const host = new EngineHost(() => undefined);
-    const { things, ways } = Explored.here(await host.handle({ kind: 'begin', campaign: country, seed: 'village',
-      apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame);
+    frame = await host.handle({ kind: 'begin', campaign: country, seed: 'village',
+      apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame;
+    const { things, ways } = Explored.here(frame);
     expect(things.map(t => [t.id, t.rows.length])).toEqual([['pump', 1], ['slab', 1], ['bridge', 1], ['wagon', 0],
       ['cross_stump', 0]]);
     expect(ways.map(w => `${w.way} ${w.to}`).sort()).toEqual(['chapel_door wending__chapel_room',
       'mill_path wending__mill_room', 'sheaf_door wending__sheaf_taproom', 'shop_door wending__cobbet_room',
       'west_lane wending__road_out']);
+  }, 60_000);
+  // The mill's wheel is one wheel (OR-14448): what the floor is told of it is what the page has.
+  it('has the wheel looked at by whoever comes alone, and let go, by the page\'s own row, with Bettrys along', async () => {
+    expect(told()).toMatchObject({ place: 'cross_green', abroad: { mill_wheel: 'still' } });
+    await go('mill_room');
+    expect(told()).toMatchObject({ place: 'mill_room', arena: 'wending-cross' });
+    expect(wheel()).toMatchObject({ rows: [], says: [expect.stringContaining('hangs still')] });
+    await bettrys();
+    await say('who the coffin');
+    await press(frame.question!.talk!.dismiss);
+    await go('cross_green', 'road_out');
+    await press(frame.question!.place!.rows.find(r => r.label.includes('at the milestone')));
+    await go('cross_green', 'mill_room');
+    await bettrys();
+    await say('to join');
+    await press(frame.question!.talk!.dismiss);
+    const { rows: [row] } = wheel();
+    expect(row!.label).toBe('Ask Bettrys to let the water on to the wheel');
+    await press(Walked.rows(frame).find(r => r.id === row!.row));
+    expect(told().came.join(' ')).toContain('Now I can leave it');
+    expect(wheel()).toMatchObject({ rows: [], says: [expect.stringContaining('The great wheel turns')] });
+    await go('cross_green');
+    expect(frame.abroad).toEqual({ mill_wheel: 'going' });
   }, 60_000);
 });
 

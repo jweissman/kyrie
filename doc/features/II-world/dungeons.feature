@@ -2608,7 +2608,7 @@ Feature: Dungeons and sites
       into it in the life. Acceptance: with Bettrys along, whoever walks stands at the wheel and is offered what the page offers, and no more;
       it is pressed once and turns; it turns when seen from the bridge, after the village is left and come back to, after a load, and
       in the storybook's words
-    Status: open (2 Jan). In, and played on the page: all but that it is seen from the bridge, which trees stand before (test/mill-wheel.test.ts)
+    Status: open (2 Jan). In, and played on the page: all but that it is seen from the bridge, which trees stand before (test/gosses-company-leads.test.ts)
     When: M22-beta, Game and World
 
   @OR-14216 @P2 @requirement

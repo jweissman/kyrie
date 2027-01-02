@@ -155,6 +155,7 @@
     "test/small/arena-play.test.ts": 51,
     "test/small/arena-rests.test.ts": 20,
     "test/small/arena-shown.test.ts": 18,
+    "test/small/arena-something.test.ts": 2,
     "test/small/arena-spared.test.ts": 6,
     "test/small/arena-stairs.test.ts": 43,
     "test/small/arena-storeys-drawn.test.ts": 16,

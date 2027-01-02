@@ -537,7 +537,7 @@ export class EngineHost {
         : this.fought && this.told ? { combat: FightFrame.ended(this.fought, this.told.event.combat,
           { campaign, party: this.screen.party }) } : {},
       opening: this.opening.filter(Boolean), atmosphere: Atmospheres.of(this.screen, Scenery.indoor(this.screen)),
-      ...SeenAbroad.now(campaign), ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
+      ...SeenAbroad.of(campaign), ...this.screen.running ? {} : { ending: Obituary.ending(campaign) },
       chronicle: PlayerView.chronicle(campaign)
         .map(e => ({ at: FictionalTime.at(e.at), text: e.text, detail: e.detail })),
       ...going, ...Serials.shown(campaign, this.told?.event), transcript: session.transcript });

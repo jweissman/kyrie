@@ -8,9 +8,9 @@ import { TalkLines, type TalkLine } from './talk-lines';
 // Somebody here, as the explorer shows them: where they stand, by the arena's name for it (none, where it gives them
 // none), and the row by which they are spoken with, where they can be.
 export interface Met extends Pick<SceneSubject, 'id' | 'name' | 'note' | 'portrait'>, Partial<Stood> { talk?: Choice }
-// A thing here, by its name within its module, with what the page says of it, how it stands, where that is one of the
-// states it has, and every act that it answers to, each the page's own row.
-export interface Found { id: string; name: string; rows: Choice[]; says: readonly string[]; state?: string }
+// A thing here, by its name within its module, with what the page says of it, and every act that it answers to, each
+// the page's own row.
+export interface Found { id: string; name: string; rows: Choice[]; says: readonly string[] }
 // A way out of here, by its name within its module, as the arena's own ways are named, and its row; and the place
 // that it goes to.
 export interface WayFrom { way: string; to?: string; row: Choice }
@@ -31,7 +31,7 @@ export class Explored {
     const { id, name } = screen.place, drawn = ExploredPlaces.of(id), scene = question?.resting?.scene;
     const people = (scene?.subjects ?? []).filter(s => s.kind === 'person').map(s => this.met(id, s));
     const things = [...scene?.subjects ?? [], ...scene?.still ?? []].filter(s => s.kind === 'thing')
-      .map(s => this.found(s, screen.observed));
+      .map(s => this.found(s));
     const ways = (question?.ways ?? []).flatMap(w => w.goes).flatMap(row => {
       const way = row.binds?.['way'];
       return way ? [{ way: ExploredPlaces.local(way), ...row.to && { to: row.to }, row }] : [];
@@ -55,11 +55,9 @@ export class Explored {
     const { id, name, portrait } = asked.talk.subject;
     return { id, name, ...portrait && { portrait }, lines: asked.lines, rows: asked.rows, leave: asked.dismiss };
   }
-  // How it stands is the name of the state that is told of it here.
-  private static found({ id, name, says = [], choices }: SceneSubject, observed: Frame['screen']['observed']): Found {
+  private static found({ id, name, says = [], choices }: SceneSubject): Found {
     const rows = Attending.all(choices).filter(c => c.command && !c.disabled && !c.children?.length);
-    const state = observed.find(o => o.about === id && o.id.startsWith(`${id}__`))?.id.slice(id.length + 2);
-    return { id: ExploredPlaces.local(id), name, rows, says, ...state !== undefined && { state } };
+    return { id: ExploredPlaces.local(id), name, rows, says };
   }
   private static met(place: string, { id, name, note, portrait, choices }: SceneSubject): Met {
     const talk = choices.find(c => TalkLines.turns(c));

@@ -339,7 +339,7 @@ export interface Screen {
   path: PlaceRef[]; place: PlaceRef; prose: string[];
   // Every observation perceived here, as told, for the narrator to choose among; sure, one the company's watch is
   // sure of (OR-4913).
-  observed: { id: string; text: string; sure?: true; about?: string }[];
+  observed: { id: string; text: string; sure?: true }[];
   // The company stands in the dark without a light.
   dark?: boolean;
   exits: ExitRow[]; people: TargetRow[]; things: TargetRow[];
