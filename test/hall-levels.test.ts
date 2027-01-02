@@ -1,11 +1,13 @@
 import { expect, test } from 'bun:test';
 import { HallAnswers } from '../src/survival/hall-answers';
-import { HallBands } from '../src/survival/hall-bands';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
+import type { HallComes } from '../src/survival/hall-comes';
+import { HallDraws } from '../src/survival/hall-draws';
 import { HallLevels } from '../src/survival/hall-levels';
 import { HallNames } from '../src/survival/hall-names';
 import { HallRun } from '../src/survival/hall-run';
+import { HallWaves, type Face } from '../src/survival/hall-waves';
 import type { FoeKind, Happening, Place, Receipt } from '../src/survival/hall-types';
 import { ArenaGround } from '../web/arenas/arena-ground';
 import { HallRoom } from '../web/arenas/hall/hall-room';
@@ -36,10 +38,13 @@ test('nobody comes so before the books\' last level; more do with each after it,
     answer(fire, 29, { here: 11 }).length]).toEqual([0, true, true, 1]);
 });
 test('those who come are the more, and the more seasoned by the books, the further a run has gone', () => {
-  const none = (): number => 0, many = (kind: FoeKind, seconds: number): number =>
-    HallBands.come(seconds * HallClock.ticks, none).filter(b => b.kind === kind).length;
-  expect([many('goblin', 75), many('goblin', 285) > 12, many('zombie', 195), many('zombie', 315)])
-    .toEqual([6, true, 22, 22]);
+  const many = (face: Face, kind: FoeKind, seconds: number): number => {
+    const waves = new HallWaves(new HallDraws('one')), from = seconds * HallClock.ticks;
+    waves.now = { ...waves.now, faces: [face], from };
+    return waves.surges(from, () => 0).find(s => s.kind === kind)?.many ?? 0;
+  };
+  expect([many('file', 'goblin', 290) > 2 * many('file', 'goblin', 75), many('dead', 'zombie', 400) >
+    many('dead', 'zombie', 75), many('file', 'goblin', 900) === many('file', 'goblin', 600)]).toEqual([true, true, true]);
   const hp = (kind: FoeKind, level: number): number =>
     HallCast.comes(kind, 1, [0, 0], HallLevels.foes(level)).fighter.maxHp;
   expect([HallLevels.foes(12), hp('goblin', 24) > hp('goblin', 16), hp('goblin', 16) > hp('goblin', 1),
@@ -50,9 +55,8 @@ test('at the last level a crowd of every kind comes at once, and it is won when 
   const run = new HallRun('one', ground, HallRoom);
   run.level = HallLevels.last - 1;
   run.got = run.needs;
-  run.on(HallRoom.start);
-  run.offers = undefined;
-  run.on(HallRoom.start);
+  // What the last of them brings is chosen at once, as there is no breath any more.
+  for (let i = 0; i < 4; i++) { run.on(HallRoom.start, run.offers ? { takes: 0 } : {}); }
   const many = run.fight.foes.length, kinds = new Set(run.fight.foes.map(f => f.kind));
   expect([run.level, many > 40, kinds.size >= 5, run.over]).toEqual([HallLevels.last, true, true, false]);
   for (let i = 0; i < 20; i++) { run.on(HallRoom.start); }
@@ -65,12 +69,15 @@ test('at the last level a crowd of every kind comes at once, and it is won when 
 const risen = (level: number): HallRun => {
   const ground = Object.assign(new ArenaGround(HallRoom.arena()), { size: HallRoom.size });
   const run = new HallRun('one', ground, HallRoom), { fighter } = run.fight.player;
+  // In the breath between two waves, when what a level brings is chosen.
+  (run as unknown as { come: HallComes }).come.waves.now.breath = { from: 0, until: Infinity };
   while (run.level < level) {
     Object.assign(run, { got: run.needs, next: 0 });
     run.on(HallRoom.start, run.offers ? { takes: 0 } : {});
     // Nobody is there to fight meanwhile: it is the levels that are asked about.
     [fighter.hp, run.fight.foes] = [fighter.maxHp, []];
   }
+  run.on(HallRoom.start);
   return run;
 };
 test('each level past the books\' last offers masteries that one has not, each a limit that is gone', () => {

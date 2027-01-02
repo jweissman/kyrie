@@ -1,6 +1,7 @@
 import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
+import type { Face } from './hall-waves';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -21,14 +22,15 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // both, where that is less than most have (HallSpace.blow). slow: how much of its pace is left it, from 0, where
 // something has a hold on it; quick: how many times that it goes, as it darts. kind: of a foe; great: a dire rat.
 // flung: how far it is thrown in the next tick. to: where one that has a mind of its own would go, or stays: all others
-// come after whoever plays. heads: where one goes that would cut them off (HallHunts). cold, slips: how much of its
-// pace the cold that is in it leaves it (HallCold), and grease that it stands in (HallGrounds).
+// come after whoever plays. heads: where one goes that would cut them off (HallHunts). flees: it runs away, and does
+// nothing else (HallRout). cold, slips: how much of its pace the cold that is in it leaves it (HallCold), and grease
+// that it stands in (HallGrounds).
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
   | 'adept';
 export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
-  to?: Place | 'stays'; heads?: Place; cold?: number | undefined; slips?: number | undefined }
+  to?: Place | 'stays'; heads?: Place; flees?: true; cold?: number | undefined; slips?: number | undefined }
 // A spell that goes off by itself (DR-683): how many rounds from one casting to the next; how far it reaches, in
 // squares; how far it flies in a second; and at how many foes it goes off at once, if at more than one.
 // through: to how many more each goes on, past the first it meets. back: how many squares whoever it meets is thrown.
@@ -100,18 +102,20 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
 // that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
 // has come against another, or a wall; drops: it has come to rest; rises: it is up again.
-// descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). jars, shatters:
-// where the jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and
-// lands so many seconds after (up), and has gone through its arc, from the right of whoever strikes or from their left
-// (side); beat: which of three in a row it is; lasts: how long until the next can come. seizes, heaves: somebody is
-// taken hold of, for so long, and is thrown by hand. hard: how much of a charge was behind a stroke, to 1
-// (HallStance); braces, charges: whoever plays is planted, or has run far enough for a charge, or is so no more;
-// circles, circled: a blade is drawn back to go all round, so many times, and has gone; parries: one has turned a
-// blow, or a shot; leaps, treads: one leaps, and has come down among them. casts: a spell has gone off by the way of
-// its family, and is seen for so long: from a place, or upon one; the way it goes, or the places that its line goes
-// by; at whom, if at one; and how far about. ceases: one that lay there is gone, and where the fire came from, if it
-// burnt. chills: how deep the cold in somebody is now, three being frozen; and splits: one that was frozen has been
-// broken.
+// descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). gone: one that
+// fled is out of the hall. wave, breath: others come in, or the rest of them run, and for how many seconds it is
+// quiet; tells: who the next will be, heard at a place; calls: whoever plays has knocked at a door, and they come at
+// once. offers: a level that was won is chosen now. jars, shatters: where the jars stand (HallJars), and one is
+// broken, by what came so. winds, strokes: a weapon is drawn back, and lands so many seconds after (up), and has gone
+// through its arc, from the right of whoever strikes or from their left (side); beat: which of three in a row it is;
+// lasts: how long until the next can come. seizes, heaves: somebody is taken hold of, for so long, and is thrown by
+// hand. hard: how much of a charge was behind a stroke, to 1 (HallStance); braces, charges: whoever plays is planted,
+// or has run far enough for a charge, or is so no more; circles, circled: a blade is drawn back to go all round, so
+// many times, and has gone; parries: one has turned a blow, or a shot; leaps, treads: one leaps, and has come down
+// among them. casts: a spell has gone off by the way of its family, and is seen for so long: from a place, or upon
+// one; the way it goes, or the places that its line goes by; at whom, if at one; and how far about. ceases: one that
+// lay there is gone, and where the fire came from, if it burnt. chills: how deep the cold in somebody is now, three
+// being frozen; and splits: one that was frozen has been broken.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -170,6 +174,12 @@ export type Happening =
   | { kind: 'drops'; who: string; at: Place }
   | { kind: 'rises'; who: string }
   | { kind: 'descends'; who: string; from: Place; at: Place; lasts: number }
+  | { kind: 'gone'; who: string }
+  | { kind: 'wave'; n: number; faces: readonly Face[] }
+  | { kind: 'breath'; lasts: number }
+  | { kind: 'tells'; faces: readonly Face[]; at: Place }
+  | { kind: 'calls'; at: Place }
+  | { kind: 'offers'; level: number; offers: Offered }
   | { kind: 'jars'; all: readonly { jar: number; at: Place }[] }
   | { kind: 'shatters'; jar: number; at: Place; way: Place }
   | { kind: 'wards'; who: string; left: number }

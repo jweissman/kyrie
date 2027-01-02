@@ -186,7 +186,8 @@ export class HallScene {
   private lights({ still }: Page): { marks: Effect[] } {
     const { play: { walk: { at }, rats, ready } } = this;
     return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2)] : [],
-        ...HallDangers.marks(rats.all, still), ...this.play.wields.marks(still), ...this.play.feel.marks(at)] };
+        ...HallDangers.marks(rats.all, still), ...this.play.wields.marks(still), ...this.play.feel.marks(at),
+        ...this.play.breath.marks(still)] };
   }
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and
   // only while there is any.

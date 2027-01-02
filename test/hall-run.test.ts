@@ -28,25 +28,21 @@ const played = (plays: Plays, key: string, until: (run: HallRun) => boolean): { 
 const levelled = (): HallRun => played('keeps', 'two', r => !!r.offers).run;
 
 describe('a run in the hall', () => {
-  test('begins with five, each out of sight, and more come in each half minute than in the last', () => {
-    const run = begun(), { start } = HallRoom, came: number[] = [];
+  test('begins with five, each out of sight, and more would come in each half minute than in the last', () => {
+    const run = begun(), { start } = HallRoom;
     run.on(start, { sees: [14, 10] });
     expect(run.fight.foes).toHaveLength(5);
     for (const { at: [x, y] } of run.fight.foes) {
       expect(Math.abs(x - start[0]) > 14 || Math.abs(y - start[1]) > 10).toBe(true);
       expect(HallSpace.far(ground.stood([x, y], HallCast.rat.round), [x, y])).toBeLessThan(0.15);
     }
-    // Each is let go as soon as it is counted: a hundred that bite for a minute and a half are no part of it.
-    const rats = new Set(run.fight.foes.map(f => f.fighter.id));
-    for (let i = 1; i < 2700; i += run.offers ? 0 : 1) {
-      const were = rats.size;
-      run.on(start, run.offers && { takes: 0 });
-      for (const { kind, fighter: { id } } of run.fight.foes) { if ((kind ?? 'rat') === 'rat') { rats.add(id); } }
-      run.fight.foes = [];
-      came[Math.floor(i / 900)] = (came[Math.floor(i / 900)] ?? 0) + rats.size - were;
-    }
+    const tide = new HallTide(new HallDraws('one'), ground, HallRoom), came = [0, 0, 0];
+    for (let i = 1; i < 2700; i++) { tide.owes(i); came[Math.floor(i / 900)]! += tide.many(i, 0); }
     const [first, second, third] = came as [number, number, number];
     expect([first > 90, second > first, third > second]).toEqual([true, true, true]);
+    // What did not come in while it was quiet comes after it, and a few at a time.
+    for (let i = 2700; i < 3000; i++) { tide.owes(i); }
+    expect([tide.many(3000, 109), tide.many(3000, 0), tide.many(3000, 30, 0.25)]).toEqual([1, 4, 0]);
   });
   test('the first rats are nearly as quick as whoever plays, and those who come later are quicker', () => {
     const part = HallCast.rat.pace / HallCast.mage.pace, later = HallTide.quickens(180 * HallClock.ticks);
@@ -63,7 +59,7 @@ describe('a run in the hall', () => {
       let many = 0;
       for (let i = 0; i < 200; i++) {
         if (tide.dire(second * HallClock.ticks)) { many++; }
-        tide.place([20, 20], [14, 10], 0.25);
+        tide.place([20, 20], [14, 10], { round: 0.25 });
       }
       return many / 200;
     };

@@ -10,10 +10,13 @@ import type { Body, Ground, Hall, Place } from './hall-types';
 // out of sight of whoever plays, or by the doors of a hall that has its own.
 export class HallTide {
   // How many there are at first; how many more come in the first ten seconds, and in each ten after, than in those
-  // before; and the most there are at once.
+  // before; the most there are at once; and how many come in at the most in one tick.
   private static readonly first = 5;
   private static readonly more = { at: 22, by: 15, faster: 0.9 } as const;
   static readonly most = 110;
+  private static readonly each = 4;
+  // By how much every wave but the first is thicker, for the breath before it that none came in.
+  private static readonly thicker = 2.4;
   // How much quicker all of them go than the first did, for each ten seconds gone by; how much more for each ten past
   // the kind first minute, until they are as quick as whoever plays, or a little more (soon); how much from then on;
   // and the most of it (DR-729). And of how many rats one is quicker than the rest from then on, and by how much.
@@ -32,22 +35,30 @@ export class HallTide {
   private static readonly near = 3;
   private static readonly behind = 60;
   // For how long none has been met, in ticks, which is in view and so many squares off at the most; for how long that
-  // may be; and where whoever plays was, by which it is known which way they go.
+  // may be, and how long after one the next is sent, while there is still nobody; and where whoever plays was, by which
+  // it is known which way they go.
   private static readonly met = 10;
   private static readonly quiet = 2.5 * HallClock.ticks;
+  private static readonly again = 0.5 * HallClock.ticks;
   private alone = 0;
+  private sent = false;
   private was?: Place;
   private owed = 0;
   private born = 0;
   constructor(private readonly draws: HallDraws, private readonly ground: Ground, private readonly hall: Hall) {}
   // The next that comes in is of that number.
   follows(born: number): void { this.born = born; }
-  // How many come in by a tick, where there are so many already.
-  many(tick: number, here: number): number {
-    if (!tick) { return HallTide.first; }
+  // More of them would come by each tick, whether any do or not: so that after a breath there are as many more.
+  owes(tick: number, thicker = false): void {
     const { at, by, faster } = HallTide.more, tens = 10 * HallClock.ticks, past = Math.floor(tick / tens);
-    this.owed = Math.min(HallTide.most - here, this.owed + (at + by * past + faster * past ** 2) / tens);
-    const many = Math.max(0, Math.floor(this.owed));
+    const many = (at + by * past + faster * past ** 2) / tens * (thicker ? HallTide.thicker : 1);
+    if (tick) { this.owed = Math.min(HallTide.most, this.owed + many); }
+  }
+  // How many come in by a tick, where there are so many already, if only such a part of them may be there; a few at a
+  // time.
+  many(tick: number, here: number, part = 1): number {
+    if (!tick) { return HallTide.first; }
+    const many = Math.max(0, Math.min(HallTide.each, Math.floor(this.owed), Math.round(HallTide.most * part) - here));
     this.owed -= many;
     return many;
   }
@@ -75,11 +86,13 @@ export class HallTide {
     }
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
-  // about: from any side, doors or none.
-  place(from: Place, sees: Place, round: number, about = false): { n: number; at: Place } {
+  // about: from any side, doors or none; side: from that one, as a length of one, where there is any way in.
+  place(from: Place, sees: Place, { round, about = false, side }: { round: number; about?: boolean; side?: Place }):
+  { n: number; at: Place } {
     const n = this.born++, { hall: { doors, indoors } } = this;
     if (indoors && !about && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
-    return { n, at: this.beyond(from, sees, { n, round }) ?? doors[n % doors.length]! };
+    const at = side && this.beyond(from, sees, { n, round, ahead: side });
+    return { n, at: at ?? this.beyond(from, sees, { n, round }) ?? doors[n % doors.length]! };
   }
   private door(from: Place, sees: Place, n: number): Place {
     const { near, past } = HallTide, { hall: { doors }, draws } = this;
@@ -97,17 +110,26 @@ export class HallTide {
     }
   }
   // Whoever goes about and has met none for a while meets one: whichever is furthest off comes from just out of sight,
-  // on the side they go to. Whoever stands, or only keeps their distance, has somebody near them as it is.
-  meets(tick: number, foes: readonly Pick<Body, 'at' | 'round' | 'slow' | 'kind'>[], from: Place, sees: Place): void {
+  // on the side they go to. Whoever stands, or only keeps their distance, has somebody near them as it is. Where there
+  // is no such place, or whoever was sent there did not come, as in a wing that the others are held out of, it is told
+  // who the next is, to come down from the gallery instead: so nobody is left alone in a wave for more than some
+  // seconds.
+  meets<T extends Pick<Body, 'at' | 'round' | 'slow' | 'kind'>>(tick: number, foes: readonly T[], from: Place,
+    sees: Place): T | undefined {
     const { was = from } = this, ahead: Place = [from[0] - was[0], from[1] - was[1]];
     this.was = from;
-    this.alone = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees)) ? 0
-      : this.alone + 1;
+    const met = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees));
+    this.alone = met ? 0 : this.alone + 1;
+    this.sent &&= !met;
     const free = foes.filter(foe => foe.slow !== 0 && foe.kind !== 'ogre');
-    if (!this.hall.indoors || !free.length || this.alone < HallTide.quiet) { return; }
+    if (!this.hall.indoors || !free.length || this.alone < HallTide.quiet) { return undefined; }
     const last = free.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
-    const at = this.beyond(from, sees, { n: tick, round: last.round, ahead });
-    if (at) { [last.at, this.alone] = [at, 0]; }
+    const at = this.sent ? undefined : this.beyond(from, sees, { n: tick, round: last.round, ahead });
+    this.alone -= HallTide.again;
+    this.sent = true;
+    if (!at) { return last; }
+    last.at = at;
+    return undefined;
   }
   private static hidden([x, y]: Place, from: Place, [wide, tall]: Place, past = 0): boolean {
     return Math.abs(x - from[0]) > wide + past || Math.abs(y - from[1]) > tall + past;

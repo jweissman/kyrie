@@ -51,6 +51,8 @@ export class HallCrowd {
     if (this.ground.clear(foe.at, to)) { foe.at = to; }
     foe.flung = Math.hypot(x, y) < 0.05 ? undefined : [x * lasts, y * lasts];
   }
+  // Where one goes next who runs from whoever plays.
+  away(at: Place): Place | undefined { return this.ways?.near.away(at); }
   // A tick of all who can go, each toward whom it takes for whoever plays, and all by the one field of ways to them.
   comes(all: readonly Body[], you: Target, whom: (foe: Body) => Target): void {
     const { at, round } = you;
