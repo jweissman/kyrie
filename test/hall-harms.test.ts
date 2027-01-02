@@ -1,5 +1,7 @@
 import { expect, test } from 'bun:test';
+import { HallCast } from '../src/survival/hall-cast';
 import { HallNames } from '../src/survival/hall-names';
+import { HallRules as Book } from '../src/survival/hall-rules';
 import { HallRun } from '../src/survival/hall-run';
 import type { Harms, Place, Receipt } from '../src/survival/hall-types';
 import { HallBlowsSeen } from '../web/arenas/hall/hall-blows-seen';
@@ -35,6 +37,16 @@ test('each blow that does harm is told once: on whom, with what, how much of wha
   expect(blows.filter(b => b.kills).map(b => b.who)).toEqual(all.flatMap(r => r.kind === 'falls' ? [r.who] : []));
   expect(new Set(blows.map(b => b.with))).toContain('magic_missile');
   expect(blows.some(b => b.who === HallNames.you && b.with === 'melee')).toBe(true);
+});
+test('whoever plays is not felled by one blow with nothing lost before it, and is by the next', () => {
+  const { fighter: you } = HallCast.you([0, 0]), { fighter: ogre } = HallCast.comes('ogre', 2, [1, 0]);
+  const rules = new Book('one', [you, ogre]);
+  const struck = (): string[] => {
+    for (let n = 0, { hp } = you; n < 99 && you.hp === hp; n++) { rules.does(ogre, 'melee', you.id, `${hp}:${n}`); }
+    return rules.taken().filter(e => e.type === 'death' || (e.type === 'damage' && e.amount > 0)).map(e => e.type);
+  };
+  expect([struck(), you.hp]).toEqual([['damage'], 1]);
+  expect([struck(), you.hp]).toEqual([['damage', 'death'], 0]);
 });
 test('a blow has the way that it went, a length of one, and a wound has none', () => {
   const blows = ['a', 'b', 'c', 'd', 'e'].flatMap(key => harms(told(key, 1500)));

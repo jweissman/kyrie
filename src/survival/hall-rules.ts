@@ -53,9 +53,18 @@ export class HallRules {
     const dice = this.dice.keyed(`${actor.id}:${ability}:${when}`);
     const context = this.context(`${actor.id}:${ability}:${when}`, actor);
     const whom = this.fighters.find(f => f.id === target), wound = whom?.statuses.find(s => s.id === HallNames.wound);
-    const was = wound && { ...wound }, from = this.events.length;
+    const was = wound && { ...wound }, from = this.events.length, whole = !!whom && whom.hp >= whom.maxHp;
     AbilityUse.perform(act, target, dice, act.spell ? { ...context, free: true } : context);
+    if (whole && whom.id === HallNames.you && whom.hp <= 0) { this.spares(whom, from); }
     if (whom) { this.heals(whom, from, was); }
+  }
+  // Whoever plays is never felled by one blow with nothing lost before it, and is left with a single point: of 37 runs
+  // that a plain hand lost, 4 had ended by one ogre's club, with no time to do anything about it (DR-749).
+  private spares(whom: Fighter, from: number): void {
+    whom.hp = 1;
+    const those = this.events.splice(from).filter(e => e.type !== 'death' || e.actor !== whom.id);
+    const last = those.findLast(e => e.type === 'damage' && e.target === whom.id);
+    this.events.push(...those.map(e => e === last && e.type === 'damage' ? { ...e, amount: e.amount - 1, hp: 1 } : e));
   }
   // By the books whoever saves against a Flaming Sphere has stepped aside of it; here it is as tall as they are and
   // comes on, and so they have half of it (DR-749).

@@ -7367,3 +7367,15 @@ A reviewer's advice, passed on by the owner, 1 January ("Some interesting feedba
 Trade-off: it waits behind the build and the fights of tonight, and the forest road's end at the city is made before it.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-how-a-place-was-built.md). Adds to: DR-734, DR-746, DR-753, DR-756. Row: OR-14443.
+
+### DR-775 · One blow never fells whoever plays from full health · 2027-01-02 · active
+The owner, 1 January: "I'm going down _really_ easily compared to before". The lead's call, which can be taken back:
+
+- **In the hall's fights, a blow that would fell whoever plays, when nothing was lost before it, leaves one point.** The next blow fells as it always did. The harm is told as what was lost.
+- **It is for whoever plays alone.** A foe struck hard enough still falls at once.
+
+Of 40 runs by a plain hand 37 ended in a death, and 4 of those were one club of an ogre at the fourth or fifth level, from fifteen points of fifteen: nobody can answer that. By a careful hand there were none, and the count of its deaths has not changed.
+
+Trade-off: it is not the books' rule, and is the hall's alone.
+
+Adds to: DR-772. Row: OR-14444.

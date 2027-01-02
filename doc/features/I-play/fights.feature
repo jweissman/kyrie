@@ -2851,6 +2851,13 @@ Feature: Fights that cost
       nothing of themselves, and their scenes are mended; those that are nothing by the rules are for HallOffers not to offer. On the
       page: test/hall-films-browser
 
+  @OR-14444 @P1
+  Scenario: One blow never fells whoever plays from full health
+    Spec: test/hall-harms.test.ts
+    Test: whoever plays is not felled by one blow with nothing lost before it, and is by the next
+    Sources: OR-14444 (the lead, 2 January, from a run played; DR-775)
+    Status: closed (2 Jan): of 40 runs by a plain hand, 4 had ended by one ogre's blow at fifteen points of fifteen, and now none does
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
