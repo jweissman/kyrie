@@ -9,7 +9,7 @@ const roles = {
     'streetshrine wellhouse',
     'rosebower audiencechair throne greatthrone sunthrone fountain oldtree willow quadrant bellframe telescope orrery',
     'equator great-orrery eclipse-engine tidal-clock celestial-reckoner meridian harmonic-array turbine machine',
-    'smithforge millstone alembic printingpress charcoal-kiln greatbed reliquary altar highaltar font idol bell sun-font',
+    'smithforge millstone waterwheel alembic printingpress charcoal-kiln greatbed reliquary altar highaltar font idol bell sun-font',
     'emptybarge ladenbarge breadoven well tomb obelisk statue figure twin-wardens winged-victory seated-colossus',
     'gate-of-giants hearth greatfire tor hoodoo serac flowstone iceform piano billiard crystal ancient-oak bank-willow',
   ],
@@ -52,7 +52,7 @@ const materials = {
     'sawbench dryingrack crossed-oak round-foot high-board walnut-inlay axe-block wheelbench spinningwheel bellows',
     'printingpress kneeler pilgrim-wheel emptybarge ladenbarge mooringpost handcart wood-sledge kneadingboard',
     'waterbutt handrail bier coffin shelf crate barrel rack chest logs fallen quintain shields piano billiard',
-    'manger nestboxes fishsign anchorsign innsign toolrail',
+    'manger nestboxes fishsign anchorsign innsign toolrail waterwheel',
   ],
   textile: [
     'bookstall potstall flowerstall cheesestall breadstall fishstall fruitstall silkstall spicestall audiencechair',
