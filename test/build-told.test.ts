@@ -25,7 +25,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
   });
   test('says of a thing what it does in each place, and what is on it goes with it', () => {
     const build = mage(), { at, dots } = build.told.things.fireball!;
-    expect([dots, Object.keys(at)]).toEqual([1, ['place-1', 'place-2', 'place-3', 'place-9']]);
+    expect([dots, Object.keys(at)]).toEqual([1, ['place-0', 'place-1', 'place-2', 'place-3', 'place-9']]);
     expect(at['place-2']).toEqual({ says: 'Sets fire to whoever strikes you.',
       charms: ['Fork: it strikes somebody else near you, too.'] });
     expect(at['place-3']!.says).not.toBe(at['place-1']!.says);
@@ -49,7 +49,8 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     expect(fireball!.at['place-9']!.then).toBe('Magic Missile is not let go by hand.');
     build.does({ puts: 'fireball', at: 'place-9' });
     expect(stands(build.told)).toEqual(['magic_missile', 'burning_hands', undefined, undefined, 'fireball']);
-    expect(build.told.things.magic_missile!.at['place-9']!.then).toBe('Fireball goes back among your things.');
+    // It would only change places with it, and so there is nothing to say.
+    expect(build.told.things.magic_missile!.at['place-9']!.then).toBeUndefined();
     build.does({ puts: 'fireball', at: 'place-1' });
     expect(stands(build.told)).toEqual(['magic_missile', 'fireball', undefined, undefined, 'burning_hands']);
   });

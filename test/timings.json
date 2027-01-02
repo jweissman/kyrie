@@ -3343,6 +3343,7 @@
     "test/hall-captain.test.ts": 800,
     "test/hall-growth-films.test.ts": 5300,
     "test/hall-growth.test.ts": 5600,
-    "test/hall-weaver.test.ts": 3400
+    "test/hall-weaver.test.ts": 3400,
+    "test/hall-first.test.ts": 900
   }
 }

@@ -33,6 +33,7 @@ import type { Late, Says, Seen, Took } from './hall-late-page';
 // --in=<a kind of arena>: the same run in another place, all of it moved there.
 //   --names   and which of the page's functions take the most of it
 // --pictures=<a built site that has the arenas drawn>, out/site if none is told; --spells=<by their ids, with commas>;
+// --first=<one of them>, which goes off as one goes, in place of the missile;
 // --build=<fire|shield|many>, a mage of the fifteenth level who went that one way (HallBuilds); --as=warrior, for one
 // who fights with arms, by a run of their own (hall-late-warrior.json); --whole, so that no blow brings them down;
 // --lights=off; --seconds=<so long>; --size=1622x1138; --port=<number>; --worst=<a png of the frame in which they are
@@ -115,7 +116,9 @@ class HallLate {
     const build = this.told('build'), from = build ? HallBuilds.of(build, kept) : kept;
     const holds = process.argv[2] === 'holds', whole = holds || process.argv.includes('--whole');
     const spells = this.told('spells')?.split(',') ?? (holds ? HallBudget.spells : undefined);
-    const late: Late = { kept: { ...this.moved(from), ...spells && { spells }, ...whole && { whole } }, hand };
+    const first = this.told('first') as Kept['primary'];
+    const late: Late = { kept: { ...this.moved(from), ...spells && { spells }, ...first && { primary: first },
+      ...whole && { whole } }, hand };
     const page = await Bun.build({ entrypoints: [join(import.meta.dir, 'hall-late-page.ts')], target: 'browser',
       format: 'iife' });
     const script = `self.kyrieLate=${JSON.stringify(late)};${await page.outputs[0]!.text()}`;

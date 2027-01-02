@@ -7,8 +7,9 @@ import type { Around, Stands } from './hall-standing';
 import type { Body, Place, SpellId } from './hall-types';
 
 // How a ray goes: how many seconds from one to the next; how far; how long it is seen; how much it chills; and at which
-// levels there is one more of it at once.
-interface Way { every: number; reach: number; lasts: number; chills?: number; more: readonly number[] }
+// levels there is one more of it at once, and in the first place, where it is as many as a missile would be (often).
+interface Way { every: number; reach: number; lasts: number; chills?: number; more: readonly number[];
+  often?: readonly number[] }
 interface Struck { force: number; tick: number; on: readonly Step[]; had: Set<Body> }
 
 // A ray in a slot: straight, at once, at one. Scorching Ray is for whoever has the most left of them, and is seldom;
@@ -17,7 +18,7 @@ interface Struck { force: number; tick: number; on: readonly Step[]; had: Set<Bo
 export class HallRays extends HallRested implements Stands {
   private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
     scorching_ray: { every: 3.4, reach: 9, lasts: 0.5, more: [7, 11] },
-    ray_of_frost: { every: 0.75, reach: 7, lasts: 0.85, chills: 1, more: [] },
+    ray_of_frost: { every: 0.75, reach: 7, lasts: 0.85, chills: 1, more: [], often: [3, 6, 9, 12] },
   };
   private static readonly springs = 4.5;
   private readonly aim: HallAim;
@@ -42,8 +43,8 @@ export class HallRays extends HallRested implements Stands {
     return chills ? aim.nearest(all.filter(f => around.cold(f) < 3)) : aim.strongest(all);
   }
   private goes(tick: number, force: number): void {
-    const { around, way: { more }, cast } = this, all = this.whom(), level = around.level();
-    const many = (1 + more.filter(l => level >= l).length) * cast.many;
+    const { around, way: { more: own, often = own }, cast } = this, all = this.whom(), level = around.level();
+    const more = this.often ? often : own, many = (1 + more.filter(l => level >= l).length) * cast.many;
     for (const from of all.length ? around.casters() : []) {
       // Where there are more of them than foes, they go at the first again.
       for (let n = 0; n < many; n++) {

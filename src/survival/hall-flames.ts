@@ -1,4 +1,5 @@
 import { Charms, type Cast } from '../rules/charms';
+import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
 import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
@@ -35,13 +36,16 @@ export class HallFlames extends HallRested implements Stands {
   // turns: how far round they are swept in a second, however quickly whoever holds them turns about.
   private static readonly turns = 4;
   private held?: Held;
-  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) { super(); }
+  private readonly aim: HallAim;
+  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) {
+    super();
+    this.aim = new HallAim(around);
+  }
   // For how long it is held in all: an echo is a burning more, of half the force.
   private get lasts(): number {
-    if (this.feeds) { return HallFlames.fed.most; }
+    if (this.often) { return HallFlames.fed.most; }
     return HallFlames.lasts * (1 + this.cast.again) + this.cast.stays / 2;
   }
-  private get feeds(): boolean { return this.pace < 1; }
   // Each way that they go out, where they are held one way.
   private ways([x, y]: Place): { way: Place; turned: number }[] {
     return Charms.turns(this.cast, false).map(turned => {
@@ -62,10 +66,11 @@ export class HallFlames extends HallRested implements Stands {
       }
     }
   }
-  // The way that whoever plays goes; or to whoever struck them.
+  // The way that whoever plays goes; or to whoever struck them; and a fire that is fed, to whoever is nearest.
   private toward(): Place {
-    const { around, by } = this;
-    return by ? HallSpace.way(around.player.at, by.at) : around.way();
+    const { around, around: { player: { at } } } = this;
+    const by = this.by ?? (this.often ? this.aim.nearest(this.aim.seen(this.far + 1))[0] : undefined);
+    return by && HallSpace.far(at, by.at) ? HallSpace.way(around.player.at, by.at) : around.way();
   }
   // The way that they are held now, which comes round to the way one goes.
   private round(held: Held): void {
@@ -75,7 +80,7 @@ export class HallFlames extends HallRested implements Stands {
     if (Math.abs(turn) > 1e-3) { around.say({ kind: 'sweeps', way: [Math.cos(held.aim), Math.sin(held.aim)] }); }
   }
   private sweeps(tick: number, held: Held): void {
-    const { gathers, lasts, tells, fed } = HallFlames, { feeds } = this;
+    const { gathers, lasts, tells, fed } = HallFlames, { often: feeds } = this;
     this.round(held);
     const gone = (tick - held.since) / HallClock.ticks - gathers, each = feeds ? fed.again : lasts;
     const times = Math.floor(Math.max(0, gone) / each);
@@ -98,7 +103,7 @@ export class HallFlames extends HallRested implements Stands {
     this.around.say({ kind: 'ebbs' });
   }
   private sears({ met, since, times }: Held, from: Place, way: Place, gone: number): boolean {
-    const { around, feeds, cast: { force } } = this;
+    const { around, often: feeds, cast: { force } } = this;
     let some = false;
     for (const foe of around.foes()) {
       const { id } = foe.fighter;
