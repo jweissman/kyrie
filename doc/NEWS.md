@@ -649,6 +649,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **What the fallen leave on a quay lies where it can be come to** (OR-14437), and a thing is put in its place in one way, by two presses, on both pages (DR-759).
 - **No page stands still for a spell** (OR-14437): each is quicker to make, and they are made in the dark before a fight, for under a second; the first level's page had stood for a third of a second three times over.
 - **Flames come out of the hands** (OR-14413), narrow and white; and whoever burns does so from their feet, or along their length where they lie.
+- **Every spell does something of its own in each place it can go to** (OR-14433): at a blow it goes off whole at whoever struck; always about one, it answers them or is left along one's way. Two that can each go where the other was change places.
+- **A level always offers three things** (OR-14432), charms and spells beside one another: a third of them had offered fewer.
 
 ## Next to land
 
