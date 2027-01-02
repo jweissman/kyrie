@@ -2660,6 +2660,41 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14410 @P1 @requirement
+  Scenario: Whoever a fire of the hall touches and does not fell is left burning, by every fire spell there is
+    Given runs of the hall with each fire spell in a slot, by seed, and no foe lit by hand
+    When those who outlive its harm are counted
+    Then at least a third of them burn
+    And some of those they touch catch it of them
+
+  @OR-14411 @P1 @requirement
+  Scenario: A flaming sphere stays, goes for the thickest of them, lights whom it rolls over, and bursts at its end
+    Given a mage with a Flaming Sphere, and a crowd
+    When it is let go
+    Then it rolls among them for some seconds, and a line of fire lies where it has been
+    And it ends in a burst that is seen and harms, and whoever saves takes half
+
+  @OR-14412 @P1 @requirement
+  Scenario: What each spell of the hall does in play is told in one table, with a floor for each
+    Given every spell in turn in a slot, over the same seeded runs
+    When the table is asked for
+    Then it tells of a hundred castings how many met anybody, and of those how many were harmed, fell, or were left in some state
+    And no spell stands under its floor
+
+  @OR-14413 @P1 @requirement
+  Scenario: One fire is drawn well, and is every fire: brazier, torch, hearth, body, floor and sphere
+    Given the fires of the hall and the castle, at play's size and close to
+    When they are seen one beside another
+    Then each has a hot heart, tongues that part from it, smoke and a light that moves on what is near
+    And all are the one fire, and cost no more than they did
+
+  @OR-14414 @P1 @requirement
+  Scenario: The nova is one sphere that grows out of the caster, and what is stacked on it is seen in its skin
+    Given a mage whose ring is full, and two things stacked on it
+    When it is let go
+    Then one sphere goes out through everybody, harms and throws them as it passes, and no missile follows
+    And each thing that is stacked is seen in the sphere, and does its work on whom it passes
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

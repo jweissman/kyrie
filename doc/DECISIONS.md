@@ -7060,3 +7060,28 @@ The owner, 1 January: "a menagerie off the palace garden where we can show off a
 - **It is where our beasts and terrains are judged,** at play's size. It comes after the grove and the quay; the wood and the shore are first.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-a-menagerie-off-the-garden.md); [the design](design/2027-01-01-the-kings-menagerie.md). Adds to: DR-736, DR-742. Row: OR-14398.
+
+### DR-749 · Few things finished: each spell has a beginning, a crossing and an end that is seen, and is judged by what it does in play · 2027-01-01 · active
+The owner, 1 January, after playing: "in general it still feels underbaked somehow"; the flaming sphere "doesn't seem to catch enemies on fire ... or even deal damage, it just kind of disappears". The lead's calls,
+which can be taken back:
+
+- **Nothing new is begun in the hall** until what is there is finished: no ranger, no aura, turret, thorn or great spell. The captain and the waves go on, since who comes on is half of it.
+- **Every spell has four beats:** it gathers, it goes, it meets somebody and that shows on them, and it leaves something behind. One that stops with no end is a defect.
+- **What a spell does is counted in runs,** not only proved by a spec that calls its rule: of its castings, how many met anybody, how many of those were harmed, fell, or were left burning, held, cold or
+  thrown. A table of every spell is printed by one tool, and a floor is held for each.
+- **Fire catches.** Whoever a fire of the hall touches and does not fell burns, if their save does not keep it off; the mark in the catalogue that says otherwise is for a fight by turns.
+- **The Flaming Sphere is a thing that stays:** a ball as high as one's waist, which goes for the thickest of them for some seconds, rolls over the small and shoves the large, lights whom it touches, leaves a line of
+  fire on the stones, and bursts at the end. Whoever saves takes half.
+- **One fire is drawn well, and is then every fire:** in a brazier, a torch and a hearth, on a body, on the floor, in the sphere.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-still-underbaked.md). Adds to: DR-728, DR-737, DR-739. Rows: OR-14410, OR-14411, OR-14412, OR-14413.
+
+### DR-750 · The nova is one thing: a sphere of force that grows out of whoever lets it go, and what is stacked is stacked on the sphere · 2027-01-01 · active
+The owner, 1 January: "Nova really needs to be _one thing_ (radical expanding sphere of energy "spheres" or similar) with different effects you can stack on it". Takes back the second half of DR-743's nova:
+
+- **One sphere,** seen as a sphere with a near side and a far, grows from the caster through everybody and the walls of the room stop it. It harms and throws as its skin passes. No missiles follow it.
+- **A level makes it larger and heavier; a charm or a school changes its skin:** fire lights whom it passes, cold slows and then freezes, lightning leaps on from its edge, a second sphere follows the first, it draws
+  them in before it goes out, or it stands for a moment as a wall. Each is seen in the sphere itself, and two are seen together.
+- **A card says it in one sentence** of that kind: a sphere goes out, and then what its skin does.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-still-underbaked.md). Supersedes in part: DR-743. Adds to: DR-741. Row: OR-14414.
