@@ -13,17 +13,22 @@ export type Kind = Family | Tool | 'worn';
 export type Goes = 'itself' | 'often' | 'thorns' | 'outburst' | 'heaves' | 'lassoes' | 'binds' | 'all' | 'sphere';
 // A kind in one of the places: how it goes off there, and the words for that; and what each charm upon it does there,
 // where that is another thing than elsewhere.
-export interface Cell { goes: Goes; says: string; on: Readonly<Partial<Record<CharmName, string>>> }
+// large: of a sphere, what part of the greatest it is.
+export interface Cell { goes: Goes; says: string; on: Readonly<Partial<Record<CharmName, string>>>; large?: number }
 
 // What a thing does in each place (DR-758, DR-759, OR-14433): the rule and its words in one cell, so that neither is
 // changed without the other. First by its kind and the place, and over that what was made by hand for one thing. A kind
 // that has no cell for a place does not go there.
 export class HallPlaces {
+  // What is always about one goes off at whoever strikes, whatever it is.
+  private static readonly thorns: Cell = { goes: 'thorns', says: 'Whoever strikes you is struck by it.', on: {
+    fork: 'It strikes somebody else near you, too.', chain: 'It goes on to those behind them.',
+    linger: 'Then it stays about you a while.', widen: 'And it strikes whoever stands beside them.' } };
+  private static readonly ring: Cell = { goes: 'sphere', says: 'A ring of flame goes out from you.', large: 0.6, on: {
+    fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } };
   private static readonly kinds: Readonly<Partial<Record<Kind, Partial<Record<SlotName, Cell>>>>> = {
     ball: {
-      aura: { goes: 'thorns', says: 'Whoever strikes you is struck by it.', on: { fork: 'It strikes somebody else near you, too.',
-        chain: 'It goes on to those behind them.', linger: 'Then it stays about you a while.',
-        widen: 'And it strikes whoever stands beside them.' } },
+      aura: this.thorns,
       reaction: { goes: 'outburst', says: 'Bursts from you, and throws them back.', on: {
         fork: 'And bursts where the blow came from.', chain: 'Then bursts on the next of them.',
         widen: 'Half as far again.' } },
@@ -45,7 +50,12 @@ export class HallPlaces {
   private static readonly sphere: Cell = { goes: 'sphere', says: 'One great sphere of cold, out from you.',
     on: { fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } };
   private static readonly hand: Readonly<Record<string, Partial<Record<SlotName, Partial<Cell>>>>> = {
-    magic_missile: { signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
+    burning_hands: { aura: { ...this.thorns, says: 'Flames lick at whoever strikes you.' }, signature: this.ring },
+    ray_of_frost: { aura: { ...this.thorns, says: 'Chills whoever strikes you.' },
+      signature: { ...this.ring, says: 'A ring of frost goes out from you.' } },
+    scorching_ray: { aura: { ...this.thorns, says: 'Burns whoever strikes you.' },
+      signature: { ...this.ring, large: 0.75 } },
+    magic_missile: { aura: { ...this.thorns, says: 'A missile for whoever strikes you.' }, signature: { goes: 'all', says: 'All at once, one to each near you.', on: {} } },
     fireball: { aura: { says: 'Sets fire to whoever strikes you.' },
       signature: { says: 'One great sphere of fire, out from you.' } },
     ice_storm: { signature: { says: this.sphere.says } },
@@ -60,11 +70,12 @@ export class HallPlaces {
   static of(id: string, slot: SlotName): Cell | undefined {
     const cell: Cell | undefined = HallLessons.has(id) && slot === HallLessons.slot(id)
       ? { goes: 'itself', says: HallLessons.all[id].says, on: {} } : this.kinds[this.kind(id)]?.[slot];
-    const all: Partial<Cell> = { ...cell, ...this.hand[id]?.[slot] }, { goes, says, on = {} } = all;
-    return goes && says ? { goes, says, on } : undefined;
+    const all: Partial<Cell> = { ...cell, ...this.hand[id]?.[slot] }, { goes, says, on = {}, large } = all;
+    return goes && says ? { goes, says, on, ...large && { large } } : undefined;
   }
   // The places that it can go to, in the order that they are always told in.
   static all(id: string): SlotName[] { return slotNames.filter(slot => this.of(id, slot)); }
+  static large(id: string): number { return this.of(id, 'signature')?.large ?? 1; }
   static goes(id: string, slot: SlotName): Goes { return this.of(id, slot)?.goes ?? 'itself'; }
   // What a charm upon it does there; nothing, or no words, where it does nothing.
   static charm(id: string, slot: SlotName, charm: CharmName): string | undefined {

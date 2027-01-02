@@ -139,7 +139,7 @@ export class HallSlots {
     const sphere = HallPlaces.goes(spell, 'signature') === 'sphere';
     // What is on a missile each of the many has for itself, and what is on a sphere is for the whole of it.
     return { spell, sphere, skins: HallSkins.of(spell, slots?.signature, sphere ? on : []),
-      large: 1 + on.filter(c => c === 'widen').length / 2 };
+      large: HallPlaces.large(spell) * (1 + on.filter(c => c === 'widen').length / 2) };
   }
   // Somebody strikes at whoever plays, whether it tells on them or not.
   blown(by: Body, tick: number): void { for (const one of this.standing.values()) { one.blown?.(by, tick); } }
