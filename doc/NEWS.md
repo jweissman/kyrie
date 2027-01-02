@@ -663,6 +663,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Each spell is seen at work on the page of one's things** (OR-14442): in the place that it stands in, with its charms, and in any other that it is held over, before it is put there. Whoever is bound by the rope has it about the arms and the feet.
 - **A web is spun where the most of them are, and never past a wall** (OR-14446).
 - **The crowns of trees open about whoever fights under them** (OR-14437), on the green and in the grove, so that foes, webs and gold there are seen; trunks, boughs and shadows stay.
+- **A captain with a spear comes into a fight from the eighth level** (OR-14394), one at a time. Whoever stands still is leapt at, whoever keeps off is thrown at, whoever is near is thrust at, and a blow on the shield does nothing; each is told half a second before.
 
 ## Next to land
 
