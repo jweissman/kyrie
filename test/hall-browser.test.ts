@@ -190,6 +190,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     for (const back of [escapes, async () => frame.locator('.arena-away').click()]) {
       await frame.getByRole('button', { name: 'Arena the-undercroft' }).click();
       await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
+      // The run is theirs once it is light; until then Escape is nothing to it.
+      await frame.locator('.arena-frame:not([data-away])').waitFor();
       await back();
       await chosen.filter({ hasText: 'Arena over' }).waitFor();
     }

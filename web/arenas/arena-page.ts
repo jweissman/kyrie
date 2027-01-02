@@ -83,6 +83,8 @@ export class ArenaPage {
     if (this.page.matches('[data-held], [data-life]')) { return; }
     if (e.key === 'Escape' && !e.repeat) {
       e.preventDefault();
+      // On the stair down, in the dark, it is nothing: the run is not there yet, and nobody meant the title.
+      if (!this.below && this.page.matches('[data-below]')) { return; }
       if (!this.below?.escapes()) { this.away(); }
     } else if (e.code === 'KeyL' && !e.repeat) { this.choice.toggleAttribute('data-listed');
     } else if (this.person.tried && !this.below && !e.repeat) {
