@@ -2627,6 +2627,27 @@ Feature: Dungeons and sites
       2 January (asks/2027-01-02-single-file.md; DR-779)
     How: roads first. Acceptance: the recipe makes the forest road again, and then another road that nobody drew, which is walked from end to end.
 
+  @OR-14457 @P0 @requirement
+  Scenario: Every floor of the castle is made in solids, by one maker that any floor's plan is laid by
+    Wanted: "make sure the hall is actually using the same scenery engine" | the owner, 2 January
+      (asks/2027-01-02-one-experience.md; DR-783)
+    How: the plan's walls, pillars, floors and marks first, then its things, each kind modelled once. Acceptance: none of the nine floors is a
+      flat picture, no jar is drawn by the hall itself, and the hall late in a run is no slower than it was.
+
+  @OR-14458 @P0 @requirement
+  Scenario: A fight begins where whoever plays stands, and leaves them there
+    Wanted: "one engine that can go from castle to city to wilderness to town, with combat in any location" | the owner, 2 January
+      (asks/2027-01-02-one-experience.md; DR-783)
+    How: the hall's fight on the floor that is walked, with the same page and hands. Acceptance: a life walks from the castle to the village,
+      fights in each country of the way, and goes on walking from where each fight ended. Blocked in part by OR-14353.
+
+  @OR-14459 @P1 @requirement
+  Scenario: Some places of the world are gauntlets that do not end, the hall the first of them
+    Wanted: "several infinite arena gauntlet locations starting with the hall" | the owner, 2 January
+      (asks/2027-01-02-one-experience.md; DR-783)
+    How: the hall, then the harbour and the village's green, each with its own foes. Acceptance: three are walked into from the world, and walked
+      out of.
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
