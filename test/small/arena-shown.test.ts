@@ -37,7 +37,7 @@ describe('what stands loose in an arena', () => {
     // Each of them, and its shadow before it.
     expect(drawn.map(p => (p as { of: string }).of)).toEqual([...keys, ...keys].map(k => `made/${k}`));
     const given = new Set<string>(), sent: number[] = [];
-    const card = Both.any({ canvas: { width: 300, height: 200 },
+    const card = Both.any({ canvas: { width: 300, height: 200 }, wide: 300, tall: 200,
       boxes: (all: Float32Array) => { sent.push(all.length / GlCard.box.wide); } });
     const shown = (key: string): WebGLTexture => { given.add(key); return {}; };
     const hall = new HallThings(card as GlCard, undefined as never, undefined as never, shown);
@@ -79,7 +79,7 @@ describe('what stands loose in an arena', () => {
     expect([after.indexOf(true) > 50, after.lastIndexOf(false) < after.indexOf(true)]).toEqual([true, true]);
   });
   test('is somebody by the card where it has their body, and else by their own hand', () => {
-    const by: string[] = [], card = Both.any({ canvas: { width: 300, height: 200 },
+    const by: string[] = [], card = Both.any({ canvas: { width: 300, height: 200 }, wide: 300, tall: 200,
       gl: Both.any({ getParameter: () => 4 }),
       target: () => ({ wide: 1024, tall: 512, picture: {}, frame: {} }) }) as GlCard;
     const sheet = new FigureSheet(card, { ahead: async () => Promise.resolve(), draws: one => !!one.body,

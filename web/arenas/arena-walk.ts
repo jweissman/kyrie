@@ -4,14 +4,16 @@ import type { ArenaGround } from './arena-ground';
 
 // All that a tick changes of them.
 interface Step {
-  at: [number, number]; going: [number, number]; gone: number; facing: number; side: number; way: Point[];
+  at: [number, number]; going: [number, number]; limbs: number; gone: number; facing: number; side: number;
+  way: Point[];
 }
 
 // Whoever walks about an arena: where they are and which way they are going, in ticks of one length, so that the same
-// presses walk the same walk however fast it is drawn. It is drawn carried on from the last tick.
+// presses walk the same walk however fast it is drawn. It is drawn carried on from the last tick. They are at their
+// pace at once, and stand at once, as in the run under it (HandWalk): an ease is for what a page does by itself, and
+// never for what a hand does (DR-744). Only their body's turn and the swing of their limbs take a moment.
 export class ArenaWalk {
-  // Ticks to a second; squares walked in one; and how much of the way to its new pace a body gets in a tick,
-  // which is most of it in a tenth of a second.
+  // Ticks to a second; squares walked in one; and how much of the way to their new pace the limbs get in a tick.
   static readonly ticks = 30;
   static readonly full = 6.75;
   private static readonly gather = 0.7;
@@ -23,8 +25,10 @@ export class ArenaWalk {
   // they go, in milliseconds. One who stands is left where the eye has them, and slides nowhere.
   private off: [number, number] = [0, 0];
   private static readonly furthest = 0.25;
-  private static readonly soft = 50;
+  private static readonly soft = 100;
   private going: [number, number] = [0, 0];
+  // How much of their full pace their limbs are at.
+  private limbs = 0;
   private heading: Point = [0, 0];
   private way: Point[] = [];
   // The side by which they last went round something, 1 to the right of their way and -1 to the left.
@@ -34,29 +38,27 @@ export class ArenaWalk {
     this.at = ground.stood(start);
   }
   // By the keys: so much across and down, less than one of both where they are to walk. It ends any walk to a place.
-  head(to: Point): void { this.heading = to; if (to[0] || to[1]) { this.way = []; } }
+  head(to: Point): void { this.heading = to; if (this.way.length && (to[0] || to[1])) { this.way = []; } }
   // To a place, as near as can be stood; where that is, if there is a way.
   to(place: Point): Point | undefined { this.way = this.ground.way(this.at, place); return this.way.at(-1); }
   get goal(): Point | undefined { return this.way.at(-1); }
   get moving(): boolean {
-    return this.asked || Math.hypot(...this.going) > 0.01;
+    return this.asked || this.limbs > 0;
   }
   private get asked(): boolean { return this.way.length > 0 || this.heading[0] !== 0 || this.heading[1] !== 0; }
   tick(): void {
-    const { at, going, gone, facing, side, way } = this.next();
-    [this.at, this.going, this.gone, this.facing, this.side, this.way] = [at, going, gone, facing, side, way];
+    Object.assign(this, this.next());
   }
   // Where the next tick would bring them, by what is asked of them now.
   private next(): Step {
     const { way, to: [x, y] } = this.wanted(), { gather } = ArenaWalk;
-    const { at: was, gone, facing, side: by, going: [dx, dy] } = this;
-    const going: [number, number] = [dx + (x - dx) * gather, dy + (y - dy) * gather], pace = Math.hypot(...going);
-    const each = this.stride(going);
-    if (!x && !y && pace < 0.05) { return { at: was, going: [0, 0], gone, facing, side: by, way }; }
+    const { at: was, gone, facing, side: by, limbs: had } = this, going: [number, number] = [x, y];
+    const limbs = had + (Math.hypot(x, y) - had) * gather, each = this.stride(going);
+    if (!x && !y) { return { at: was, going, limbs: limbs < 0.05 ? 0 : limbs, gone, facing, side: by, way }; }
     const { at, side } = this.moved([going[0] * each, going[1] * each]);
     const went = Math.hypot(at[0] - was[0], at[1] - was[1]), turn = Math.atan2(y, x) - facing;
-    return { at, going, side, way, gone: gone + went / ArenaGait.of(pace).whole,
-      facing: x || y ? facing + Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.75 : facing };
+    return { at, going, limbs, side, way, gone: gone + went / ArenaGait.of(limbs).whole,
+      facing: facing + Math.atan2(Math.sin(turn), Math.cos(turn)) * 0.75 };
   }
   // How far a tick at full pace takes them that way: less where they are on a stair, or would be by the end of it.
   private stride([x, y]: Point): number {
@@ -91,17 +93,21 @@ export class ArenaWalk {
   // much of a tick as has gone by, so that no hand waits for the next one, which then confirms it (OR-14205). What a
   // new way makes of the part of a tick already shown is given back softly (off), and nobody is seen to leap.
   ahead(part: number): { at: [number, number]; gone: number; pace: number; facing: number } {
-    const { at: [x, y], gone, facing, pace, off } = this, to = this.next(), toPace = Math.hypot(...to.going);
+    const { at: [x, y], gone, facing, limbs, off } = this, to = this.next();
     return { at: [x + (to.at[0] - x) * part + off[0], y + (to.at[1] - y) * part + off[1]],
       gone: gone + (to.gone - gone) * part, facing: facing + (to.facing - facing) * part,
-      pace: Math.min(1, pace + (toPace - pace) * part) };
+      pace: Math.min(1, limbs + (to.limbs - limbs) * part) };
   }
-  // A way asked of somebody who is shown so much of a tick on.
+  // Another way asked of somebody who is shown so much of a tick on: they are then where they are shown, and go on from
+  // there. What was shown of the old way is not taken back, and nobody slips aside as they turn.
   turned(part: number, asked: () => void): void {
-    const { at: was } = this.ahead(part);
+    const { at: was, gone, facing } = this.ahead(part), { heading: [x0, y0], way } = this;
     asked();
+    const { heading: [x1, y1] } = this;
+    if (x0 === x1 && y0 === y1 && way === this.way) { return; }
+    Object.assign(this, { at: this.ground.stood(was), gone, facing, off: [0, 0] });
     const { at } = this.ahead(part);
-    const x = this.off[0] + was[0] - at[0], y = this.off[1] + was[1] - at[1];
+    const x = was[0] - at[0], y = was[1] - at[1];
     const less = Math.min(1, ArenaWalk.furthest / (Math.hypot(x, y) || 1));
     this.off = [x * less, y * less];
   }
@@ -112,8 +118,8 @@ export class ArenaWalk {
   }
   // All of a walk taken over by another ground, which has the same places, as where somebody is half way up a stair.
   goes(from: ArenaWalk): void {
-    const { at, facing, gone, off, going, heading, way, side } = from;
-    Object.assign(this, { at, facing, gone, off, going, heading, way, side });
+    const { at, facing, gone, off, going, limbs, heading, way, side } = from;
+    Object.assign(this, { at, facing, gone, off, going, limbs, heading, way, side });
   }
   // How much of their full pace they are at.
   get pace(): number { return Math.hypot(...this.going); }
@@ -123,6 +129,6 @@ export class ArenaWalk {
     return [this.going[0] * each, this.going[1] * each];
   }
   // Stopped where they are; and set down at another place.
-  stop(): void { [this.going, this.way] = [[0, 0], []]; }
+  stop(): void { [this.going, this.limbs, this.way] = [[0, 0], 0, []]; }
   set(at: Point): void { this.stop(); this.at = this.ground.stood(at); this.off = [0, 0]; }
 }

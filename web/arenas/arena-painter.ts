@@ -99,7 +99,10 @@ export interface Frame { view: Pick<ArenaLens, 'scale' | 'view' | 'put'>; points
   // line: the colour of their own outline, where others stand before them (OR-14400).
   opens?: { at: Point; reach: number; line?: readonly [number, number, number] };
   // Only what is still: no fire's light, no flames, no mist.
-  quiet?: true }
+  quiet?: true;
+  // A small picture beside the great one (HallReels): it may be drawn on the canvas's own lower left, as large as that
+  // is, for a card stands the page still as its canvas changes its size.
+  part?: true }
 // What a part of the picture costs in the middle frame of the last hundred or so, in milliseconds: of the page's own
 // thread, and of the card where that can be told; what was kept of it, the thread's, and the card's at two sizes; and
 // whether it is done without now.
@@ -123,6 +126,8 @@ export interface ArenaPainter {
   // A picture that will be wanted, handed over before it is, one to a frame: sent as it is first drawn, a whole row of
   // them would come into view at once.
   takes?(key: string, picture: Picture): void;
+  // And one that may be great, a part of it at a time, so long between them as is waited.
+  comes?(key: string, picture: Picture, wait: () => Promise<unknown>): Promise<void>;
   // How many of its effects it can do without.
   readonly spares?: number;
   // Whether it is to take note of what each part costs; and what each has, of late.

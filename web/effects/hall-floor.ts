@@ -71,7 +71,7 @@ export class HallFloor {
     }
   }
   private open({ at, reach }: NonNullable<Seen['opens']>, { x, y, scale }: View, how: number): number[] {
-    return [x + at[0] * scale, this.card.canvas.height - (y + (at[1] - 0.5) * scale), reach * scale, how];
+    return [x + at[0] * scale, this.card.tall - (y + (at[1] - 0.5) * scale), reach * scale, how];
   }
   private static readonly all = [0, 0, 1, 1] as const;
   private readonly shown: (key: string) => WebGLTexture;

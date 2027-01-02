@@ -190,7 +190,9 @@ export class HallPainter implements ArenaPainter {
   private seen(frame: Frame): View {
     const { canvas, card } = this, { view, points, canvas: [wide, tall] } = frame;
     card.held();
-    ArenaCanvas.sized(canvas, [wide, tall]);
+    const part = frame.part && canvas.width >= wide && canvas.height >= tall;
+    card.part = part ? [wide, tall] : undefined;
+    if (!part) { ArenaCanvas.sized(canvas, [wide, tall]); }
     const { storeys: of } = frame, storeys = of ? [...of.under, of.own, ...of.over].map(s => s.tiles) : [];
     for (const all of [frame.tiles, frame.over, frame.things, frame.aloft ?? [], ...storeys]) {
       for (const t of all) { if ('key' in t) { this.takes(t.key, t.picture); } }
@@ -200,6 +202,11 @@ export class HallPainter implements ArenaPainter {
   }
   takes(key: string, of: Picture): void {
     if (!this.pictures.has(key)) { this.pictures.set(key, this.card.picture(of)); }
+  }
+  async comes(key: string, of: Picture, wait: () => Promise<unknown>): Promise<void> {
+    if (this.pictures.has(key)) { return; }
+    const made = await this.card.spread(of, wait);
+    if (this.pictures.has(key)) { this.card.gl.deleteTexture(made); } else { this.pictures.set(key, made); }
   }
   private unlit(was: Target | undefined, view: View): Target { return this.coarse(was, view, [0, 0, 0, 1]); }
   private coarse(was: Target | undefined, { wide, tall }: View,

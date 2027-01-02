@@ -8,9 +8,10 @@ import { ArenaPage, type Given } from './arena-page';
 import { FigurePlayed } from './figure/figure-played';
 import { HallBelow } from './hall/hall-below';
 
-// The arenas' own script, loaded with their page when the title's sword is pressed. The arenas themselves are drawn as
-// the site is built (scripts/arenas/kept.ts) and come beside it, in made/arenas.js. Left for the title it was opened
-// over (EncyclopediaOverlay), which stands as it was; opened by itself, for the title's own address.
+// The arenas' own script, loaded with their page when the title's sword is pressed, or a little before (ArenasAhead).
+// The arenas themselves are drawn as the site is built (scripts/arenas/kept.ts) and come beside it, in made/arenas.js.
+// Left for the title it was opened over (EncyclopediaOverlay), which stands as it was; opened by itself, for the
+// title's own address.
 class ArenasMain {
   static leave(this: void): void {
     if (parent === window) { location.href = '../mono.html'; } else { parent.postMessage({ kyrie: 'arenas-away' }, '*'); }
@@ -53,9 +54,23 @@ class ArenasMain {
       ArenasMain.life = new ArenaLife(kyrieArenas, first => ArenasMain.opens(page, kyrieArenas, { ...given, first }));
       return;
     }
-    ArenasMain.opens(page, kyrieArenas, { ...given, first: location.hash.slice(1), runs: new HallBelow(),
+    const { ahead } = ArenasMain;
+    const made = ArenasMain.opens(page, kyrieArenas, { ...given, ahead, first: location.hash.slice(1),
+      runs: new HallBelow(),
       places: [{ name: 'Beasts and peoples', goes: ArenasMain.beasts }, { name: 'Dun Rierdan', goes: ArenasMain.ashore }] });
-    window.focus();
+    if (ahead) { ArenasMain.waits(made); } else { window.focus(); }
+  }
+  // Laid out unseen behind the title (ArenasAhead), it makes ready all that it needs and takes no key, and begins as it
+  // is shown.
+  private static get ahead(): boolean {
+    try { return !!frameElement?.closest('[data-ahead]'); } catch { return false; }
+  }
+  private static waits(made: ArenaPage): void {
+    window.addEventListener('message', ({ source, data }: MessageEvent<{ kyrie?: string }>) => {
+      if (source !== parent || data.kyrie !== 'arenas-shown') { return; }
+      made.begins();
+      window.focus();
+    });
   }
 }
 ArenasMain.start();

@@ -26,7 +26,9 @@ export class ArenaRats {
   private readonly walls: readonly Point[];
   constructor(private readonly ground: ArenaGround, private readonly draws: ArenaDraws,
     readonly figures: Figures, { many, from }: { many: number; from: Point }) {
-    this.walls = ground.walls(from);
+    // Where there are none there are no holes, and no wall is gone along to look for them, which was the most of the
+    // great hall's being come into (OR-14392).
+    this.walls = many ? ground.walls(from) : [];
     // A hole is in the face of a wall, where there is one to be seen.
     const faced = this.walls.filter(w => ground.faced(w));
     this.holes = this.walls.length ? this.apart(from, faced.length > 3 ? faced : this.walls) : [];

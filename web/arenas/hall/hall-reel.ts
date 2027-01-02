@@ -45,10 +45,11 @@ export class HallReel {
     if (filmed.you && went) { filmed.you = { ...filmed.you, pace: went }; }
     play.on(ms, { asked: [], ...heading && { heading } });
   }
-  // Another canvas's picture, as large as this is.
-  copies(from: HTMLCanvasElement): void {
-    ArenaCanvas.sized(this.canvas, [from.width, from.height]);
-    this.canvas.getContext('2d', { alpha: false })!.drawImage(from, 0, 0);
+  // What was drawn on the lower left of another canvas, which may be larger.
+  copies(from: HTMLCanvasElement, [wide, tall]: readonly [number, number]): void {
+    ArenaCanvas.sized(this.canvas, [wide, tall]);
+    const on = this.canvas.getContext('2d', { alpha: false })!;
+    on.drawImage(from, 0, from.height - tall, wide, tall, 0, 0, wide, tall);
   }
   get at(): Point { return this.play.walk.at; }
 }

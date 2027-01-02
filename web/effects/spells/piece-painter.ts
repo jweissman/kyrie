@@ -46,7 +46,7 @@ export class PiecePainter {
   goes(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {
     const { gl } = this.card, { of } = all[0]!;
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    ({ width: this.width, height: this.height } = this.card.canvas);
+    ({ wide: this.width, tall: this.height } = this.card);
     for (const one of all) {
       const far = deep(one.row ?? one.at[1]);
       if (one.line) { this.ribbon(one, view, far); } else { this.told(one, view, far); }
@@ -63,16 +63,16 @@ export class PiecePainter {
   // What a program is told besides the pieces themselves.
   private values(of: Piece['of'], view: View, thins?: Pieces['thins']): Record<string, Four> {
     if (PiecePainter.finely.has(of)) {
-      return { fine: [0.75 * view.wide / view.scale / this.card.canvas.width, 0, 0, 0] };
+      return { fine: [0.75 * view.wide / view.scale / this.card.wide, 0, 0, 0] };
     }
     return of === 'fireBody' ? { thins: this.thin(view, thins) } : {};
   }
   // Where on the canvas that is, and how far about it, in its points, up the canvas being more.
   private thin({ x, y, scale, wide, tall }: View, thins?: Pieces['thins']): Four {
-    const { canvas } = this.card;
+    const { wide: across, tall: down } = this.card;
     if (!thins) { return PiecePainter.away; }
-    const { at, up } = thins, by = canvas.width / wide, high = canvas.height / tall;
-    return [(x + at[0] * scale) * by, canvas.height - (y + (at[1] - up) * scale) * high, 1.5 * scale * by, 0];
+    const { at, up } = thins, by = across / wide, high = down / tall;
+    return [(x + at[0] * scale) * by, down - (y + (at[1] - up) * scale) * high, 1.5 * scale * by, 0];
   }
   // A ribbon along its line: a strip whose corners are shared, so that it bends and never breaks.
   private ribbon(piece: Piece, { x: left, y: top, scale, wide, tall }: View, far: number): void {

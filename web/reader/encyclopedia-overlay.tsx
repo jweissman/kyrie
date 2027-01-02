@@ -3,6 +3,7 @@ import type { ReaderApp } from './reader-app';
 import { AimNamed } from '../../src/presentation/aim-named';
 import { AimSaid } from '../../src/presentation/aim-said';
 import { KnownEntry } from '../../src/creation/known-entry';
+import { ArenasAhead } from './arenas-ahead';
 import { AsideStands } from './aside-stands';
 import { BookPage } from './book-page';
 import { Walked } from './walked';
@@ -41,7 +42,7 @@ export class EncyclopediaOverlay {
       && ['encyclopedia-away', 'arenas-away'].includes(String((data as { kyrie?: unknown }).kyrie));
   }
   static View({ app }: { app: ReaderApp }) {
-    const entry = app.state.entry, close = () => app.setState({ entry: undefined });
+    const entry = app.state.entry, ahead = ArenasAhead.use(app), close = () => app.setState({ entry: undefined });
     const frame = useRef<HTMLIFrameElement>(null);
     // Put away, the keys are where they were before it was opened: on the mark that opened it.
     useEffect(() => {
@@ -59,7 +60,14 @@ export class EncyclopediaOverlay {
       window.addEventListener('message', said);
       return () => { window.removeEventListener('keydown', key, true); window.removeEventListener('message', said); };
     });
-    if (!entry) { return null; }
+    // Begun unseen, it is told as it is shown; one that is not there yet finds that it is seen as it begins.
+    useEffect(() => {
+      if (entry === ArenasAhead.page) { frame.current?.contentWindow?.postMessage(ArenasAhead.shown, '*'); }
+    }, [entry]);
+    if (!entry) {
+      return ahead ? <div key={ArenasAhead.page} className="enc-ahead" data-ahead="" aria-hidden="true">
+        <iframe ref={frame} className="enc-page" src={ArenasAhead.page} tabIndex={-1} title="" /></div> : null;
+    }
     if (AimNamed.id(entry) !== undefined) {
       const known = app.state.frame && KnownEntry.page(app.state.frame.screen, entry, app.state.options);
       return known ? <div className="enc-overlay" data-books="" role="dialog" aria-modal="true" aria-label={known.ask}>
@@ -67,7 +75,7 @@ export class EncyclopediaOverlay {
     }
     const books = !entry.startsWith(EncyclopediaOverlay.arenas), name = books ? 'The encyclopedia' : 'The great hall';
     return (
-      <div className="enc-overlay enc-frame" {...books ? { 'data-books': '' } : {}} role="dialog" aria-modal="true" aria-label={name}>
+      <div key={entry} className="enc-overlay enc-frame" {...books ? { 'data-books': '' } : {}} role="dialog" aria-modal="true" aria-label={name}>
         <iframe ref={frame} className="enc-page" src={entry} title={name} />
       </div>
     );
