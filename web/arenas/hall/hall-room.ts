@@ -1,13 +1,17 @@
 import { Runs, type Point, type Pointed } from 'kyr-cartographer';
 import type { Ground, Hall } from '../../../src/survival/hall-types';
 import { ArenaGround } from '../arena-ground';
+import { ArenaThings } from '../arena-things';
 import type { Arena, Box } from '../arena-types';
 
 // A hall as the rules are told of it: its ground, where whoever plays begins, and its doors. And the same with all that
 // is seen of it. flies: where a bolt is stopped, in runs, if not where a body is: it goes over water.
 type Measured = Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] };
 export type Floor = Hall & Measured & { flies?: readonly number[] };
-export type Room = Floor & { arena: Arena };
+// find: any other storey of the same place.
+export type Room = Floor & { arena: Arena; find?(kind: string): Arena | undefined };
+// What of a place may stand in the way besides its walls.
+type Stands = Partial<Pick<Arena, 'loose' | 'people' | 'stands' | 'spawns'>> & { storeyed?: object | undefined };
 
 // The plainest hall there is (OR-13983): a floor, a wall about it, and a few more to go behind. It is told as any other
 // arena is, so that whoever draws one can draw it; the play asks nothing else of it.
@@ -28,11 +32,26 @@ export class HallRoom {
   }
   // Any arena, as a hall to play in: whoever comes, comes by its gates and its stairs, and its water is gone round.
   static of(arena: Arena): Room { return { ...this.told(arena), arena }; }
-  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water'> & Measured): Floor {
+  static told(arena: Pick<Arena, 'start' | 'spawns' | 'water'> & Measured & Stands): Floor {
     const step = Runs.laid(arena.step, arena.wide * arena.tall * arena.fine ** 2);
     for (const { at } of arena.water ?? []) { this.stops(step, arena, at); }
-    return { ...this.measured(arena), step: Runs.of(step), ...arena.water && { flies: arena.step },
+    const about = arena.storeyed ? this.about(arena) : [];
+    for (const at of about) { this.stops(step, arena, at); }
+    return { ...this.measured(arena), step: Runs.of(step), ...(arena.water || about.length) && { flies: arena.step },
       start: arena.start.at, doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
+  }
+  // In a place that is walked, whoever stands there is gone round, and so is whatever is loose: none of it is moved by
+  // a fight yet. Its stairs are shut, for a fight is had on one floor.
+  private static about({ loose = [], people = [], stands = [], spawns = [] }: Stands): Point[][] {
+    const { round } = ArenaGround, things = loose.map(l => ArenaThings.of(l));
+    const met = stands.filter(s => people.some(p => p.stand === s.id)).map(s => this.ring(s.at, round));
+    const steps = spawns.flatMap(({ steps: to }) => to ? [to.at] : []);
+    return [...met, ...things.flatMap(t => ArenaThings.feet(t).map(at => this.ring(at, t.round))),
+      ...steps.map(([x, y, w, h]): Point[] => [[x, y], [x + w, y], [x + w, y + h], [x, y + h]])];
+  }
+  private static ring([x, y]: Point, out: number): Point[] {
+    return Array.from({ length: 8 }, (_, i): Point => [x + out * Math.cos(i * Math.PI / 4),
+      y + out * Math.sin(i * Math.PI / 4)]);
   }
   // What the rules are told of one, and no more.
   static floor({ start, doors, indoors, flies, ...room }: Room): Floor {

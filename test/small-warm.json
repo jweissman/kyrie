@@ -1677,6 +1677,7 @@
     "test/small/zx-light.test.ts": 98,
     "test/small/hand-to-eye.test.ts": 26,
     "test/small/place-path.test.ts": 1,
-    "test/small/one-fire.test.ts": 20
+    "test/small/one-fire.test.ts": 20,
+    "test/small/fight-in-a-place.test.ts": 34
   }
 }

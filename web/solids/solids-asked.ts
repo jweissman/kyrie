@@ -1,5 +1,6 @@
 import type { Frame } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
+import type { Effect } from '../effects/effect-types';
 import type { GlCard } from '../effects/gl-card';
 import type { SolidLit } from './solid-lit';
 import type { SolidPainter } from './solid-painter';
@@ -16,7 +17,8 @@ export class SolidsAsked {
     await this.painter?.ahead(what, wait);
   }
   light(arena: Arena, up: number): SolidLit | undefined { return this.painter?.light(arena, up); }
-  paint(frame: Frame): void { this.painter?.paint(frame); }
+  // glows: whatever gives light there that is not the place's own.
+  paint(frame: Frame, glows: readonly Effect[] = []): void { this.painter?.paint(frame, glows); }
   has(arena: Arena, kind: string): boolean { return this.painter?.has(arena, kind) ?? false; }
   before(): void { this.painter?.before(); }
   // Where it does not come, the place is drawn by its floors.

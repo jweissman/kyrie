@@ -1,19 +1,25 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaLens } from '../arena-lens';
 import { ArenaOver } from '../arena-over';
-import type { ArenaPainter, Thing, Tile } from '../arena-painter';
+import type { ArenaPainter, Frame, Stood, Thing, Tile } from '../arena-painter';
 import { ArenaStrips } from '../arena-strips';
 import { ArenaTiles } from '../arena-tiles';
 import type { Arena } from '../arena-types';
+import { HallPlaced } from './hall-placed';
 import { HallSquares } from './hall-squares';
 
 // What of a frame a floor is asked for: how large the page is, how many points of the canvas there are to one of the
 // page's, where whoever plays is and who comes near them, and how many milliseconds have gone by.
 export interface Seen { size: readonly [number, number]; points: number; by: readonly Point[]; ms: number }
-// What a hall is seen to be: its floor, what hangs over it, and what stands on it and never moves.
-export interface Laid { tiles: readonly Tile[]; over: readonly Tile[]; things: readonly Thing[] }
+// What a hall is seen to be: its floor, what hangs over it, and what stands on it and never moves. place: what a frame
+// has of a place that is walked, which has its own light; jar: by what kind of its things a jar is drawn in the round.
+export interface Laid { tiles: readonly Tile[]; over: readonly Tile[]; things: readonly (Stood | Thing)[];
+  place?: Pick<Frame, 'storeys' | 'loose'>; jar?: string | undefined }
 export interface HallFloor { laid(seen: Seen): Laid; ready?(): Promise<void>; drop?(): void;
   hides?(at: Point): boolean }
+
+// find: any other storey of the same place.
+export interface Floored { arena?: Arena | undefined; find?: ((kind: string) => Arena | undefined) | undefined }
 
 // The floor of an arena as it was painted (ArenaTiles), with the crown of its tree over it and its crystals upon it.
 // What is loose in it is left out: the rules of the hall know of none of that, and it would be walked through.
@@ -31,9 +37,13 @@ export class HallTiles implements HallFloor {
     this.over = new ArenaOver(arena, how);
     this.strips = new ArenaStrips({ ...arena, loose: [] }, painter, how.wake);
   }
-  static of(arena: Arena | undefined, lens: ArenaLens, painter: ArenaPainter, small: boolean): HallFloor {
+  // Only a hall that no place was drawn for has a floor of squares.
+  static of({ arena, find = HallTiles.none }: Floored, lens: ArenaLens, painter: ArenaPainter,
+    small: boolean): HallFloor {
+    if (arena?.storeyed) { return new HallPlaced(arena, lens, painter, { ceiling: HallTiles.ceiling(small), find }); }
     return arena ? new HallTiles(arena, lens, painter, small) : new HallSquares(lens);
   }
+  private static none(this: void): undefined { /* It has no other storey. */ }
   private static async soon(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
   // Every frame is drawn here, and none need be asked for.
   private static wakes(this: void): void { /* The next frame is coming. */ }

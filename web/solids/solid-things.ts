@@ -94,7 +94,10 @@ export class SolidThings {
   private urn({ a, high }: Room): void {
     this.round([0, 0, 0], [[a * 0.5, 0], [a * 0.85, high * 0.22], [a, high * 0.5], [a * 0.8, high * 0.76],
       [a * 0.46, high * 0.88], [a * 0.6, high], [a * 0.44, high - 0.02],
-      [a * 0.4, high * 0.8], [0, high * 0.8]], ['clay', this.of.chance.of(0.85, 1.15)]);
+      [a * 0.4, high * 0.86]], ['clay', this.of.chance.of(0.55, 0.7)]);
+    // Its mouth is dark, and a band goes about its shoulder, by which it is told from above as a jar.
+    this.round([0, 0, high * 0.9], [[a * 0.42, 0], [0, 0.002]], ['iron']);
+    this.round([0, 0, high * 0.62], [[a * 0.9, 0], [a * 0.97, 0.015], [a * 0.93, 0.05], [a * 0.86, 0.06]], ['clay', 0.32]);
   }
   private crate({ a, b, high }: Room): void {
     this.box([0, 0, high / 2], [a - 0.03, b - 0.03, high / 2 - 0.03], { ...wood, shade: 0.85 });

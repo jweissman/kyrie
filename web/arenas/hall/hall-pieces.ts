@@ -1,7 +1,7 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
 import type { Box } from '../arena-types';
-import type { Thing } from '../arena-painter';
+import type { Lying, Thing } from '../arena-painter';
 import { HallPiecesDrawn } from './hall-pieces-drawn';
 
 // One that flies: where, and how high; how fast each way and up, in squares to a second; of which stuff and which of
@@ -68,10 +68,12 @@ export class HallPieces {
     }
     this.all = this.all.filter(one => one.since < lasts.to);
   }
-  // Those in view: from its left and upper edge to its right and lower.
-  things([l, t, r, b]: Box): Thing[] {
+  // The jars that stand yet, as what is loose lies, for a place that has such in the round.
+  lying(kind: string): Lying[] { return [...this.jars.values()].map(at => ({ kind, at, up: 0, turn: 0 })); }
+  // Those in view: from its left and upper edge to its right and lower. jars: whether they are drawn by pictures too.
+  things([l, t, r, b]: Box, jars = true): Thing[] {
     const { from, to } = HallPieces.lasts, out: Thing[] = [];
-    for (const at of this.jars.values()) {
+    for (const at of jars ? this.jars.values() : []) {
       if (at[0] > l - 1 && at[0] < r + 1 && at[1] > t - 1 && at[1] < b + 2) { out.push(HallPiecesDrawn.jar(at)); }
     }
     for (const { x, y, up, of, shape, size, since } of this.all) {

@@ -237,13 +237,14 @@ export class HallScene {
     this.last = seconds;
     const { play, play: { rats } } = this, by = [at, ...HallUnder.near(rats, at)];
     const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
+    const { jar, place } = floor;
     const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points);
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const spells = lit ? this.burns(page) : undefined;
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const things = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
-      ...play.found.things(), ...play.pieces.things([...lens.square([0, 0]), ...lens.square(size)]),
+      ...play.found.things(), ...play.pieces.things([...lens.square([0, 0]), ...lens.square(size)], !jar),
       ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),
       ...lit ? [] : [...this.shields(page), ...this.globes(page)], ...this.alike(points),
       ...this.glows.shares(at, play.selves),
@@ -251,7 +252,10 @@ export class HallScene {
       .sort((a, b) => a.at[1] - b.at[1]);
     if (ready >= 1 && !lit) { things.unshift(this.glows.held(walk.at)); }
     for (const lost of this.hurts()) { things.push(lost); }
-    return { view: lens, points, seconds, still, spared, size, who, canvas, ...lights && { dusk: HallScene.dusk },
+    // A place that is walked has its own light; any other is in the dusk.
+    const loose = [...place?.loose ?? [], ...jar ? play.pieces.lying(jar) : []];
+    return { view: lens, points, seconds, still, spared, size, who, canvas,
+      ...place ? { ...place, loose } : (lights && { dusk: HallScene.dusk }),
       arena: play.room.arena, opens: { at, reach: HallScene.open, line: Callings.line(play.calling) },
       tiles: [...floor.tiles, ...this.fires.tiles(play.spells, lit), ...this.stones.tiles(rats)],
       over: [...floor.over, ...HallUnder.lines(rats, this.floor, made, [lens.square([0, 0]), lens.square(size)]),

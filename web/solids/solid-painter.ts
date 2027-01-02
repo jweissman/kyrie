@@ -1,10 +1,12 @@
 import type { Frame } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import { ArenaWell } from '../arenas/arena-well';
+import type { Effect } from '../effects/effect-types';
 import type { GlCard, Target } from '../effects/gl-card';
 import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
 import { SolidBlocks } from './solid-blocks';
+import { SolidGlows } from './solid-glows';
 import { SolidLit } from './solid-lit';
 import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
@@ -127,7 +129,7 @@ export class SolidPainter {
     if (told === kept.was && told !== kept.shaded) { kept.shaded = told; kept.scene.shades(kept.by.lamp, kept.loose); }
     kept.was = told;
   }
-  paint(frame: Frame): void {
+  paint(frame: Frame, glows: readonly Effect[] = []): void {
     const { arena: { storeyed, box: [, top, , high] }, storeys, seconds } = frame;
     const { of, at: [left, over] } = storeyed!.solids!, kept = this.kept.get(of)!, { scene } = kept, { place } = scene;
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
@@ -135,7 +137,8 @@ export class SolidPainter {
     this.lies(kept, frame);
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
-    const told: Told = { moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
+    const glow = SolidGlows.of(glows, { from: [left, over], about: [who[0], who[1]], up, day: place.day });
+    const told: Told = { glow, moved: SolidScene.still, chosen: SolidPainter.chosen(frame),
       eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],

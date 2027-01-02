@@ -15,7 +15,8 @@ class HallMain {
     const calling = HallRules.as(HallMain.asked('as'));
     const rules = new HallRules(HallRules.worker(), key, HallRoom.floor(room), calling);
     document.getElementById('hall-away')!.addEventListener('click', HallMain.leave);
-    const stage = HallStage.own(document.getElementById('hall')!, [HallMain.full]);
+    const met = (room.arena.people ?? []).map(p => p.looks[0]);
+    const stage = HallStage.own(document.getElementById('hall')!, [HallMain.full.bind(undefined, met)]);
     const page = new HallPage(stage, { rules, room, leaves: HallMain.leave });
     // Before the things of whoever plays hear of it themselves, and let go of what is in the hand.
     window.addEventListener('keydown', e => {
@@ -28,13 +29,16 @@ class HallMain {
   // The hall of the tree, or any other arena that is asked for by its kind; and the plain one, of squares, where that
   // is asked for (in=plain) or there is no picture of any.
   private static room(): Room {
-    const { kyrieArenas = [] } = window as { kyrieArenas?: Arena[] }, of = HallMain.asked('in') ?? 'hall-of-the-tree';
-    const arena = kyrieArenas.find(a => a.kind === of);
-    return arena ? HallRoom.of(arena) : HallRoom.room();
+    const { find } = HallMain, arena = find(HallMain.asked('in') ?? 'hall-of-the-tree');
+    return arena ? { ...HallRoom.of(arena), find } : HallRoom.room();
   }
-  // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it.
-  private static full(this: void): ArenaPainter {
-    return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'warrior', 'rat', ...HallBeasts.names]));
+  private static find(this: void, kind: string): Arena | undefined {
+    return (window as { kyrieArenas?: Arena[] }).kyrieArenas?.find(a => a.kind === kind);
+  }
+  // Whoever draws it with every effect, asked for by X (web/effects). The play knows nothing of it. met: the peoples of
+  // whoever stands there besides.
+  private static full(this: void, met: readonly string[]): ArenaPainter {
+    return new HallPainter(gl => new FigurePlayed(gl, ['mage', 'warrior', 'rat', ...HallBeasts.names, ...met]));
   }
   private static asked(what: string): string | null { return new URLSearchParams(location.search).get(what); }
   // To the arenas, and the one of them that it was come from.

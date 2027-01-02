@@ -19,6 +19,7 @@ import type { Lending } from './arena-run';
 import { ArenaRests } from './arena-rests';
 import { ArenaSpared } from './arena-spared';
 import { ArenaStanding } from './arena-standing';
+import { ArenaPlaced } from './arena-placed';
 import { ArenaStoreys } from './arena-storeys';
 import { ArenaTurns } from './arena-turns';
 import type { Arena } from './arena-types';
@@ -408,18 +409,16 @@ export class ArenaView {
     more: boolean } {
     const { lens, level, page: { points, size, dots }, at: outlined } = this, { play } = standing;
     const quiet = !this.effects && ArenaView.town(play.arena), still = this.still || quiet;
-    const { bearing: { facing, swing = 0 }, stairs } = play, who = standing.who(points, size);
+    const { bearing: { facing, swing = 0 } } = play, who = standing.who(points, size);
     const floor = storeys ? undefined : floors.of(play.arena).laid(level, size, points);
     const open = opened.laid(level, size, points), laid = [...open.tiles, ...below.laid()];
     const [{ at, row = at[1] }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
-    const on = level.on(play.treads.seen(at)), wide = lens.scale / level.scale * 0.55, stair = stairs.on(at);
+    const on = level.on(play.treads.seen(at)), wide = lens.scale / level.scale * 0.55;
     const birds = standing.birds(size, this.still), { high } = ArenaStanding;
     const above = over.laid({ lens: level, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
-    const about = storeys?.laid({ lens, size, points }, { at, up: (arena.storeyed?.up ?? 0) + stairs.lift(at),
-      ...stair && { stair } }, ms, laid);
+    const about = ArenaPlaced.laid({ storeys, standing }, { lens, size, points, at }, ms, laid);
     const more = [floor, open, above, about].some(s => s?.more);
-    return { more, frame: { ...about && { storeys: about.storeys }, ...arena.storeyed?.solids
-      && { loose: standing.lying() }, ...quiet && { quiet }, view: level, points, size,
+    return { more, frame: { ...about.place, ...quiet && { quiet }, view: level, points, size,
       still, arena, who, holes,
       seconds: still ? ArenaView.still : now / 1000, canvas: dots, outlined,
       spared: this.spared.gone, tiles: floor ? [...floor.tiles, ...laid] : [], over: above.tiles,

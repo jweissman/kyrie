@@ -2,6 +2,7 @@ import { Breeze } from './breeze';
 import { Dapple } from './dapple';
 import { gardenPool } from './garden-pool';
 import { wells } from '../effects/well-shader';
+import { SolidGlows } from './solid-glows';
 import { Kinds } from './solid-kinds';
 import { laid, thatch, turf } from './straw-and-turf';
 
@@ -266,7 +267,7 @@ ${grain}${inPlace}`,
   `
 uniform vec4 rows;
 float px, h, broad, mid, worn, wet = 0., gloss = .12, damp; vec3 N, ink;
-${roughness}${stone}${others}${gardenPool}
+${roughness}${stone}${others}${gardenPool}${SolidGlows.words}
 vec3 turned(vec3 p) {
   vec3 on = ${Kinds.is('clay')} ? at : q, dx = dFdx(on), dy = dFdy(on), X = dFdx(at), Y = dFdy(at);
   float amp = ${Kinds.is('wood')} ? .012 : ${Kinds.is('rock')} ? .09 : ${Kinds.is('bark')} ? .11 : ${Kinds.is('clay')} ? .014 : ${Kinds.is('wall')} ? .034 : .024;
@@ -300,6 +301,7 @@ void main() {
   air = max(air * (1. - .62 * crown.w), .2 * crown.w);
   float flung = ${Kinds.is('rock', 'bark')} ? thrown(at, N) : 0.;
   vec3 c = ink * (lampInk * flung * lamp.w * 1.5 + skyInk * air * .9 + lampInk * (fall * max(0., dot(bent, L) * .92 + .08) + k * k * lamp.w * 1.5));
+  c += ink * glowing(at, bent);
   float sharp = mix(gloss * 60. + 6., 130., wet);
   float spec = pow(max(0., dot(mix(bent, N, min(1., wet * 1.1)), normalize(L + V))), sharp) * (sharp + 8.) / 25.;
   c += lampInk * spec * mix(gloss * .1, .28, wet) * fall + skyInk * air * wet * .07 * (1. - .5 * N.z);

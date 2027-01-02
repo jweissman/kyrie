@@ -5,6 +5,7 @@ import type { HallRules } from '../../web/arenas/hall/hall-rules';
 import type { ArenaPainter, Frame } from '../../web/arenas/arena-painter';
 import type { ArenaPainters } from '../../web/arenas/arena-painters';
 import type { HallScene } from '../../web/arenas/hall/hall-scene';
+import { HallLateSpan } from './hall-late-span';
 
 // What the tool tells the page before it begins: the run that is taken up, and whether a hand plays it.
 export interface Late { kept: Kept; hand?: boolean }
@@ -67,7 +68,7 @@ class HallLatePage {
   }
   private spends(does: Does, as: keyof HallLatePage['spent'], ...told: unknown[]): unknown {
     const began = performance.now();
-    try { return does(...told); } finally {
+    try { return as === 'paint' && this.hall?.painters.now.ahead ? this.span.paints(() => does(...told)) : does(...told); } finally {
       this.spent[as] += performance.now() - began;
       if (as === 'paint' && this.own) { this.counts(this.own, this.points(does, told[0] as Frame)); }
     }
@@ -159,6 +160,16 @@ class HallLatePage {
     return { took: this.took.splice(0), answers: this.answers.splice(0), ticks: this.ticks.splice(0),
       lives: this.lives, tick: hall?.rules.you?.tick ?? 0, lit: !!hall?.painters.now.ahead };
   }
+  // How long the card is at each whole frame (HallLateSpan); on: whether that is asked from now on.
+  private spanned?: { by: ArenaPainter; span: HallLateSpan };
+  private get span(): HallLateSpan {
+    const { now } = this.hall!.painters;
+    if (this.spanned?.by !== now) {
+      this.spanned = { by: now, span: new HallLateSpan(now.canvas.getContext('webgl2')!) };
+    }
+    return this.spanned.span;
+  }
+  whole(on: boolean): number[] { return this.hall?.painters.now.ahead ? this.span.says(on) : []; }
   costs(on?: boolean): ReturnType<NonNullable<ArenaPainter['costs']>> {
     const now = this.hall?.painters.now;
     if (on !== undefined) { now?.timed?.(on); }

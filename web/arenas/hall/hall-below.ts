@@ -28,7 +28,7 @@ export class HallBelow implements Runs {
   private floors(arena: Arena, { painter, lens, dots }: Lending): void {
     if (this.floor?.by === painter.name) { return; }
     this.floor?.floor.drop?.();
-    const floor = HallTiles.of(arena, lens, painter, false);
+    const floor = HallTiles.of({ arena }, lens, painter, false);
     this.floor = { by: painter.name, floor };
     void Promise.all([floor.ready?.(),
       painter.ahead?.({ arena, canvas: dots, waited: true }, HallBelow.soon, () => true)])

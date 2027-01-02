@@ -10,7 +10,7 @@ import { HallRun } from '../../src/survival/hall-run';
 import type { Place } from '../../src/survival/hall-types';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import type { ArenaGround } from '../../web/arenas/arena-ground';
-import { HallRoom } from '../../web/arenas/hall/hall-room';
+import { HallRoom, type Floor } from '../../web/arenas/hall/hall-room';
 import { ArenaBook } from '../arenas/arena-book';
 import { ArmsHand } from './arms-hand';
 import { HallBuilds } from './hall-builds';
@@ -29,6 +29,7 @@ import type { Late, Says, Seen, Took } from './hall-late-page';
 //   bun scripts/survival/hall-late.ts holds              the same at both levels, and which part is over its budget
 //   bun scripts/survival/hall-late.ts keeps              the run written again (hall-late.json), once the rules change
 // --level=<16|30>; --update with holds: what it takes less of than it did is held to that from now on (HallBudget).
+// --in=<a kind of arena>: the same run in another place, all of it moved there.
 //   --names   and which of the page's functions take the most of it
 // --pictures=<a built site that has the arenas drawn>, out/site if none is told; --spells=<by their ids, with commas>;
 // --build=<fire|shield|many>, a mage of the fifteenth level who went that one way (HallBuilds); --as=warrior, for one
@@ -60,7 +61,8 @@ class HallLate {
   }
   private static async does(site: string, what: string): Promise<void> {
     const serve = await this.serves(site, what !== 'plays');
-    const at = `http://localhost:${serve.port}/arenas/hall/index.html?key=late&as=${this.as}`;
+    const where = this.told('in');
+    const at = `http://localhost:${serve.port}/arenas/hall/index.html?key=late&as=${this.as}${where ? `&in=${where}` : ''}`;
     if (what === 'plays') { console.log(at); await new Promise(done => { process.once('SIGINT', done); }); }
     else {
       const does = { shows: this.shows, seen: this.sees }[what] ?? this.measures;
@@ -108,12 +110,26 @@ class HallLate {
     const build = this.told('build'), from = build ? HallBuilds.of(build, kept) : kept;
     const holds = process.argv[2] === 'holds', whole = holds || process.argv.includes('--whole');
     const spells = this.told('spells')?.split(',') ?? (holds ? HallBudget.spells : undefined);
-    const late: Late = { kept: { ...from, ...spells && { spells }, ...whole && { whole } }, hand };
+    const late: Late = { kept: { ...this.moved(from), ...spells && { spells }, ...whole && { whole } }, hand };
     const page = await Bun.build({ entrypoints: [join(import.meta.dir, 'hall-late-page.ts')], target: 'browser',
       format: 'iife' });
     const script = `self.kyrieLate=${JSON.stringify(late)};${await page.outputs[0]!.text()}`;
     return Bun.serve({ port: Number(this.told('port') ?? 0),
       fetch: this.answers.bind(this, { site, pictures, script }) });
+  }
+  // A run that was kept in one place, as it would be in another: about its start, each where they can stand.
+  private static moved(kept: Kept): Kept {
+    const where = this.told('in');
+    if (!where) { return kept; }
+    const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid(where, 'one')));
+    const to = this.stood.bind(this, room, HallRoom.ground(room), kept.at);
+    return { ...kept, at: to(kept.at), gold: kept.gold.map(to),
+      foes: kept.foes.map(([kind, great, n, px, py, hp]) => [kind, great, n, ...to([px, py]), hp]),
+      things: kept.things.map(([of, px, py]) => [of, ...to([px, py])]) };
+  }
+  private static stood({ start: [a, b], wide, tall }: Floor, ground: ArenaGround, [x, y]: Place,
+    [px, py]: Place): [number, number] {
+    return ground.stood([Math.max(2, Math.min(wide - 2, px - x + a)), Math.max(2, Math.min(tall - 2, py - y + b))]);
   }
   // What was built, with the page's own part of this after it; and the pictures as they are.
   private static async answers({ site, pictures, script }: Record<'site' | 'pictures' | 'script', string>,
@@ -193,6 +209,10 @@ class HallLate {
     await this.says(page);
     await (this.names ? HallLateNames.told(page, this.long) : page.waitForTimeout(this.long));
     const { took, answers, ticks, lives, lit } = await this.says(page);
+    await page.evaluate(() => { (window as unknown as LateWindow).kyrieLatePage.whole(true); });
+    await page.waitForTimeout(4000);
+    const whole = await page.evaluate(() => (window as unknown as LateWindow).kyrieLatePage.whole(false));
+    console.table({ 'the card, as one span': this.spread(whole) });
     await page.evaluate(() => { (window as unknown as LateWindow).kyrieLatePage.costs(true); });
     await page.waitForTimeout(5000);
     const costs = await page.evaluate(() => (window as unknown as LateWindow).kyrieLatePage.costs());
@@ -239,5 +259,5 @@ class HallLate {
   }
 }
 interface LateWindow { kyrieHall: { lens: { scale: number } }; kyrieLatePage: { says(): Says; seen(): Seen;
-  costs(on?: boolean): { is: string; thread?: number; card?: number }[] } }
+  whole(on: boolean): number[]; costs(on?: boolean): { is: string; thread?: number; card?: number }[] } }
 if (import.meta.main) { await HallLate.start(); }

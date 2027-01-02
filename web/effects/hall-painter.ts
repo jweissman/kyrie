@@ -121,7 +121,7 @@ export class HallPainter implements ArenaPainter {
     card.onto(undefined, this.standing.ground);
     if (frame.storeys && !solid) { this.storeys.under(frame, hall); }
     clock.at('floor');
-    if (solid) { this.solids.paint(frame); gl.depthMask(false); } else if (frame.storeys) {
+    if (solid) { this.built(frame); } else if (frame.storeys) {
       this.storeys.floor(frame, hall);
       clock.at('sky');
       floor.stand(hall);
@@ -151,6 +151,11 @@ export class HallPainter implements ArenaPainter {
     if (frame.aloft?.length) { things.things(frame.aloft, hall); }
     clock.done();
     return !wants.ready || !frame.still && (fires.length > 0 || !!low || !!solid || pools.pools.all.length > 0);
+  }
+  // A place of solids, lit by whatever burns or shines in it.
+  private built(frame: Frame): void {
+    this.solids.paint(frame, HallPainter.burning(HallPainter.none, frame));
+    this.card.gl.depthMask(false);
   }
   // Whoever is there, as they are seen from the eyes of one of them, who sees nothing of their own but on the way in.
   private eyed({ storeys, arena, arena: { storeyed }, who, canvas, seconds, outlined }: Frame, eyed: Eyed): void {

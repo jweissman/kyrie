@@ -80,8 +80,8 @@ export class HallPage implements OnStage {
   }
   private static async waits(this: void): Promise<void> { await new Promise(done => { setTimeout(done, 4); }); }
   private floor(by: ArenaPainter): HallFloor {
-    const { floors, play: { room: { arena, indoors } }, lens, small } = this;
-    const had = floors.get(by.name) ?? HallTiles.of(indoors && arena, lens, by, small);
+    const { floors, play: { room: { arena, indoors, find } }, lens, small } = this;
+    const had = floors.get(by.name) ?? HallTiles.of({ arena: indoors && arena, find }, lens, by, small);
     floors.set(by.name, had);
     return had;
   }

@@ -62,6 +62,8 @@ export class HallMaking {
     if (idle()) { this.card.asked([...first, ...more]); }
     await Promise.all([this.all(first, wait, () => true),
       this.begun ? undefined : this.crowd(wait)]);
+    // A fight begins where somebody has only walked: the card is at its spells while nothing waits for them.
+    if (calm && fought) { this.card.asked(spells); }
     await this.all(more, wait, idle);
   }
   private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {
