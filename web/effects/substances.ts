@@ -3,7 +3,8 @@ import type { Substance } from './effect-types';
 // The substances, a few plain values each: a new one is a new line here and no new code (DR-688).
 export const substances: Readonly<Record<string, Substance>> = {
   fire: { colours: [[92, 14, 6], [200, 56, 12], [244, 132, 40], [255, 212, 132]], strong: 1, hides: 0.88,
-    flame: { wide: 1.25, high: 3.1, sparks: 3 },
+    flames: [{ wide: 0.72, high: 3.1, up: 0.35, foot: -0.2, sparks: 3 },
+      { wide: 0.95, high: 2.1, up: 0.05, foot: -0.5, sparks: 0 }],
     rises: 3.1, widens: 0.35, sways: 0.4, grain: { size: 0.6, long: 2.6, ragged: 1.05, speed: 1 },
     light: { colour: [255, 160, 34], reach: 12, bright: 1.25, wavers: 0.7 },
     behind: ['smoke', 'coals'] },

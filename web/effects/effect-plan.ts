@@ -124,9 +124,11 @@ export class EffectPlan {
   private static about(of: Effect, layers: readonly Layer[]): Box {
     const shape = EffectPlan.shape(of), { toward = 0 } = of, out: [number, number, number, number] = [0, 0, 0, 0];
     for (const { what, broad } of layers) {
-      const [l, d, r, u] = what.flame ? FlameShape.within(what.flame) : EffectPlan.within(what, shape, toward);
-      out[0] = Math.min(out[0], l * broad); out[1] = Math.min(out[1], d * broad);
-      out[2] = Math.max(out[2], r * broad); out[3] = Math.max(out[3], u * broad);
+      const all = what.flames?.map(f => FlameShape.within(f)) ?? [EffectPlan.within(what, shape, toward)];
+      for (const [l, d, r, u] of all) {
+        out[0] = Math.min(out[0], l * broad); out[1] = Math.min(out[1], d * broad);
+        out[2] = Math.max(out[2], r * broad); out[3] = Math.max(out[3], u * broad);
+      }
     }
     return out;
   }

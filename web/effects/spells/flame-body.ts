@@ -38,7 +38,10 @@ void main() {
   float low = H * e * (0.36 + 0.22 * noise(vec2(w.x * 0.9 + own.x + t * 0.3, t * 1.3 + own.y))) * mix(0.6, 1.0, strong);
   float F = y > 0.0 ? 0.85 * max(-1.0, min(1.0 - y / max(low, 0.001), 1.0 - out_)) : -0.85;
   float long_ = smoothstep(4.0, 1.0, W / H);
+  // No tongue goes so far aside, nor so high, nor under its foot: most of the box is only the glow.
+  bool reached = abs(p.x) < W + 0.6 * c && y > 0.0 && y < 1.45 * H;
   for (int i = 0; i < 6; i++) {
+    if (!reached) { break; }
     float k = i < 3 ? 0.0 : 1.0, id = floor(p.x / c + n * 0.5 + k * 0.5) + float(i) - 1.0 - 3.0 * k;
     if (id < 0.0 || id > n - 1.0 + k) { continue; }
     vec2 r = pick(vec2(id + whole.x, k * 9.0 + whole.y));
@@ -60,7 +63,8 @@ void main() {
   float much = smoothstep(0.0, 0.16, F) * smoothstep(0.0, 0.09 * H, y);
   float r = length(vec2(q.x / (W + 0.38 * H), (q.y - 0.34 * H) / (0.85 * H)));
   float glow = exp(-r * r * 3.2) * 0.34 * strong * max(0.0, 1.0 - 0.75 * r);
-  vec3 all = shines(h) * (0.85 + 0.45 * h) * much + vec3(1.0, 0.36, 0.07) * glow * (1.0 - much);
+  // Its edge is light and not ink: it adds to what is behind it more than it hides it.
+  vec3 all = shines(max(h, 0.15)) * (0.85 + 0.45 * h) * much + vec3(1.0, 0.36, 0.07) * glow * (1.0 - much);
   for (int i = 0; i < 4; i++) { if (float(i) < turned.w) { all += spark(q, float(i), W, H); } }
-  gl_FragColor = vec4(all, much * 0.92) * self.w;
+  gl_FragColor = vec4(all, much * much * 0.92) * self.w;
 }`;

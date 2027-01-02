@@ -21,6 +21,11 @@ test('what it is seen in is as far as its top is carried, whichever way over the
   expect(blown[2]).toBe(r);
   expect(blown[3]).toBeCloseTo(u + 0.3);
 });
+test('a flame that stands in a bowl is seen as far down as its foot goes', () => {
+  const flat = Flame.at('a', held, fire).box, sunk = Flame.at('a', held, { ...fire, foot: -0.3 }).box;
+  expect(sunk[1]).toBeCloseTo(flat[1] - 0.3);
+  expect(sunk[3]).toBe(flat[3]);
+});
 test('a brazier, the soot of a burst and whoever burns are all drawn by it', () => {
   const rats = new HallRats();
   rats.told(new Float32Array([1, 5, 5, 0, 0]));
@@ -28,7 +33,7 @@ test('a brazier, the soot of a burst and whoever burns are all drawn by it', () 
   const burns = HallBurnt.pieces(rats.all, false, [0, 0, 20, 20]);
   const soot = FireLeft.hearth('b', 1, { to: [5, 5], far: 2, t: 1 });
   expect([...burns, ...soot].map(p => p.of)).toEqual(['flame', 'flame']);
-  expect(substances.fire!.flame).toBeDefined();
+  expect(substances.fire!.flames).toBeDefined();
 });
 test('a brazier costs its flames and what lies and goes up with them: three pictures, and no more', () => {
   const cells = EffectPlan.cells([{ key: 'f', at: [5, 5], substance: 'fire', shape: 'ball', size: 0.5 }],
