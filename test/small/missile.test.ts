@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { Aura } from '../../web/effects/spells/aura';
 import { Force, type Struck } from '../../web/effects/spells/force';
 import { HallParts } from '../../src/survival/hall-parts';
 import { Bolts, type Flying } from '../../web/effects/spells/bolt';
@@ -43,6 +44,13 @@ describe('a missile of magic', () => {
     expect(lights[0]!.at[0]).toBeLessThan(3);
     for (let i = 1; i < bright.length;
       i++) { expect((bright[i]! - bright[i - 1]!) * (i <= top ? 1 : -1)).toBeGreaterThanOrEqual(0); }
+  });
+  test('hardly shows a fire that waits about one, which goes from them to whoever struck, and is gone (OR-14433)', () => {
+    const from = { at: [3, 4], up: 0.7 } as const, to = { at: [5, 4], up: 0.5 } as const;
+    const line = (since: number) => Aura.answers({ key: 'one', from, to, since }).among[0]?.line?.map(p => p.at[0]);
+    expect([line(0.1)![0], line(0.1)!.at(-1), line(Aura.lasts)]).toEqual([3, 5, undefined]);
+    const waits = Aura.waits({ at: [3, 4], t: 2, went: 9 }, false);
+    expect([waits.among.length, waits.lights[0]!.bright! < 0.25]).toEqual([3, true]);
   });
   test('shares four lights between as many as there are', () => {
     const many = Array.from({ length: 30 }, (_, i) => Force.light({ ...blow, key: `${i}`, since: 0.05 })!);

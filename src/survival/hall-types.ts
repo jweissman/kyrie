@@ -46,10 +46,10 @@ export interface Skins { all: readonly Skin[]; goes?: 'follows' | 'draws' | 'sta
 // How whoever plays stands at a tick: their hit points, of how many; their level, with how many sparks they have toward
 // the next and how many it needs; how fast they go; how full their signature is, from 0 to 1; whether they
 // bleed; which way from them each pane of force stands that is up; the balls of fire that roll; all who look like them;
-// and how many things they have found and not put on.
+// how many things they have found and not put on; and the spell that is about them, for whoever strikes them.
 export interface Standing { tick: number; hp: number; of: number; level: number; got: number; needs: number;
   pace: number; ready: number; bleeds: boolean; panes: readonly number[]; balls: readonly Rolling[];
-  likenesses: readonly Likeness[]; things?: number }
+  likenesses: readonly Likeness[]; things?: number; about?: string }
 export interface Rolling { id: number; at: Place; round?: number }
 // One who looks like whoever plays: an image, which goes as they do; a likeness that runs and draws foes off; or a
 // double that casts.
