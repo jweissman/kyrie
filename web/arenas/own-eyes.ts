@@ -20,7 +20,7 @@ export class OwnEyes {
   private static was?: { up: number; at: Point; gone: number };
   // Kept on the window: what draws solids is a script by itself (solids.js), and has a class of its own of this name.
   private static get kept(): Kept {
-    const all = window as unknown as { ownEyes?: Kept };
+    const all = globalThis as unknown as { ownEyes?: Kept };
     return all.ownEyes ??= { on: false, yaw: this.over.yaw, pitch: -0.04, part: 0, asked: false, when: 0 };
   }
   // Seen so, or on the way in or out; and whether it is asked for.

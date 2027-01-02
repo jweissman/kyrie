@@ -53,5 +53,5 @@ export class WendingLaid {
     // By the doors of the cottages.
     this.lie('bench', [60.4, 60.9, 2, 1]), this.lie('barrel', [57, 73.6]), this.lie('urn', [45, 71]), this.lie('crate', [34, 72]), this.lie('barrel', [13, 68.9])];
   static readonly above: readonly Lies[] = [...this.all('bed', 1, [74.2, 34.4, 1.6, 2.4], [79.2, 34.4, 1.6, 2.4], [84.2, 34.4, 1.6, 2.4]),
-    ...this.all('chest', 1, [76, 34.2, 1, 1], [85.9, 38, 1, 1]), this.lie('stool', [80.9, 38.4]), ...this.all('sacks', 1, [43.2, 10.2, 1, 1], [44.3, 10.1, 1, 1], [49.8, 10.3, 1, 1])];
+    ...this.all('chest', 1, [76, 34.2, 1, 1], [85.9, 38, 1, 1]), this.lie('stool', [80.9, 38.4]), ...this.all('sacks', 1, [43.2, 10.2, 1, 1], [43.2, 11.3, 1, 1], [49.8, 16.6, 1, 1])];
 }

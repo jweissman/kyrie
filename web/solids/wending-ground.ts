@@ -80,7 +80,7 @@ export class WendingGround {
         at: WendingGround.along.bind(WendingGround, [i, water]) });
     }
     this.of.hung({ many: [14, 10], stuff: 'pool', out: [0, 0, 1], whole: true, worn: WendingGround.still,
-      at: WendingGround.pond.bind(undefined, [x - w - 1, y - h - 1, 2 * (w + 1), 2 * (h + 1)], water + 0.01) });
+      at: WendingGround.pond.bind(undefined, [x - w - 1, y - h - 1, 2 * (w + 1), 2 * (h + 1)], water + 0.03) });
   }
   // How the brook goes, and the pond.
   private static deep(this: void): number { return 0.5; }
@@ -155,7 +155,7 @@ export class WendingGround {
   private climbs(): void {
     for (const { at, up } of WendingPlan.climbs) {
       new SolidStair(this.of, { at, from: 0, rise: WendingPlan.up, up, many: 12, look: { stuff: 'paving', shade: 0.95,
-        round: 0.05, rough: 0.03 } }).steps();
+        round: 0.03, rough: 0.02 } }).steps();
     }
   }
 }
