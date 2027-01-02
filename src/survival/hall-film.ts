@@ -73,7 +73,7 @@ export class HallFilm {
     field: { goes: 1.2, foes: this.behind, across: 17, lasts: 3.4 },
     ball: { goes: 0, foes: this.crowds, slow: 0.3, across: 21 },
     reaction: { goes: 0, foes: this.sides, lasts: 2.6 }, ward: { goes: 0, foes: this.near, lasts: 2.5 },
-    area: { goes: 0, foes: this.sides, across: 12, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
+    area: { goes: 0, foes: this.sides, across: 16, lasts: 2.8 }, cone: { goes: 0, foes: this.sides, lasts: 2.6 },
     invulnerability: { goes: 0, foes: [[7, -1.6], [7.6, 1.4], [-7, 0.4]], kind: 'adept', across: 17, lasts: 3.6 },
     protection_from_arrows: { goes: 0, foes: [[7.5, -1.4], [8, 1.2], [-7.5, 0.5], [-7, -1.6]], kind: 'archer',
       across: 17, lasts: 3.4 },
@@ -165,9 +165,10 @@ export class HallFilm {
   }
   // How many more there are of each kind of thing in the one than in the other, either way.
   private static apart(a: readonly Seen[], b: readonly Seen[]): number {
-    const many = (all: readonly Seen[], kind: string): number => all.filter(one => one.kind === kind).length;
-    return [...new Set([...a, ...b].map(one => one.kind))]
-      .reduce((all, kind) => all + Math.abs(many(a, kind) - many(b, kind)), 0);
+    const many = new Map<string, number>();
+    for (const { kind } of a) { many.set(kind, (many.get(kind) ?? 0) + 1); }
+    for (const { kind } of b) { many.set(kind, (many.get(kind) ?? 0) - 1); }
+    return [...many.values()].reduce((all, one) => all + Math.abs(one), 0);
   }
   // A subject without the last thing that was chosen of it.
   private static less({ slot, spell, beside, arms, grafts, twice, signs }: Subject): Subject {
@@ -183,11 +184,15 @@ export class HallFilm {
   // All that can be seen in it at a tick, of which so much came: what happens somewhere, and not past the edge of the
   // picture; a blow that is turned; and the panes and the likenesses that stand there.
   seen(receipts: readonly Receipt[]): Seen[] {
-    const { at: [x, y], across, standing: { panes = [], likenesses = [] } } = this;
-    return [...receipts.filter(r => r.kind === 'rules' ? r.event.type === 'turned'
-      : 'at' in r && Array.isArray(r.at) && Math.abs(r.at[0]! - x) < across / 2
-        && Math.abs(r.at[1]! - y) < across * HallFilm.tall / 2),
-    ...panes.map(() => ({ kind: 'pane' })), ...likenesses.map(() => ({ kind: 'likeness' }))];
+    const { standing: { panes = [], likenesses = [] } } = this;
+    return [...receipts.filter(r => r.kind === 'rules' ? r.event.type === 'turned' : 'at' in r && this.within(r.at)),
+      ...panes.map(() => ({ kind: 'pane' })),
+      ...likenesses.filter(l => this.within(l.at)).map(() => ({ kind: 'likeness' }))];
+  }
+  private within(at: unknown): boolean {
+    const { at: [x, y], across } = this;
+    return Array.isArray(at) && Math.abs(at[0] as number - x) < across / 2
+      && Math.abs(at[1] as number - y) < across * HallFilm.tall / 2;
   }
   // How many ticks there are of it.
   get lasts(): number { return HallFilm.ticks(this.scene); }
