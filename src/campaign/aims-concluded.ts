@@ -1,6 +1,7 @@
 import { LineIndex, type Change, type Module, type Objective, type Predicate, type World, type WorldDelta, Bearing,
   ComputedRelations, Delta, KyrObjectives, QueryIndex } from 'kyr-lang';
 import type { CombatEvent } from '../model';
+import { ModuleMemo } from '../module-memo';
 import { ActBrought } from './act-brought';
 import type { ActConsequence } from '../record/act-consequence';
 import type { Witness } from '../record/told-witness';
@@ -64,9 +65,15 @@ export class AimsConcluded {
   // The aim now held for the same end, a further step of one errand (Dova Osei spoken to, and then Okafor told of her):
   // the first is led on to it, and nothing is lost.
   private static next(o: Objective, after: World): string | undefined {
-    const end = JSON.stringify(this.opened(o.until!, after.module));
+    const end = this.end(o.until!, after.module);
     return after.module.objectives?.find(x => x.id !== o.id && x.until
-      && JSON.stringify(this.opened(x.until, after.module)) === end && after.test(x.when))?.id;
+      && this.end(x.until, after.module) === end && after.test(x.when))?.id;
+  }
+  // An aim's end as its module writes it out, once for the module.
+  private static end(until: Predicate, module: Module): string {
+    const ends = ModuleMemo.of(module, 'aims’ ends', () => new Map<Predicate, string>());
+    const kept = ends.get(until) ?? JSON.stringify(this.opened(until, module)); ends.set(until, kept);
+    return kept;
   }
   // The aim that arose as something was taken up which this one goes on without, and which comes before it: the
   // founder's silver to be sold, before the company goes on through his broken wall. What is carried can be put down,

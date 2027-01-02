@@ -49,7 +49,7 @@ export class Engaged {
     const threats = new Set(subjects), named = subjects.map(t => `"${t}"`), fight = !!this.threat(screen);
     // An act on the place is a fight's answer (a way's hazard, a light); a hand of cards has none but its own.
     const at: At = { threats, here: new Set(fight ? screen.things.map(t => t.id) : []),
-      about: new Set(operators.filter(o => this.naming(JSON.stringify([o.requires, o.success, o.failure]), named))
+      about: new Set(operators.filter(o => this.naming(this.worded(o), named))
         .map(o => o.id)) };
     return { ...screen,
       camp: screen.camp.flatMap(a => a.command !== 'wait' ? this.acts([a], at)
@@ -130,6 +130,13 @@ export class Engaged {
       || (/\(([^)]*)\)/.exec(command)?.[1]?.split(',') ?? []).some(x => at.threats.has(x));
   }
   private static going(a: Act): boolean { return /^(go|enter|leave|exit)\(/.test(a.command ?? ''); }
+  // An act's own terms, as text: written once an act, which is its module's for good.
+  private static worded(o: Operator): string {
+    const kept = this.terms.get(o); if (kept !== undefined) { return kept; }
+    const text = JSON.stringify([o.requires, o.success, o.failure]); this.terms.set(o, text);
+    return text;
+  }
+  private static readonly terms = new WeakMap<Operator, string>();
   private static naming(words: string, named: string[]): boolean { return named.some(n => words.includes(n)); }
   // What the company takes up against it: a light (what fears flame), a weapon or armour readied (the king-barrow's
   // bane, equipped as the king warns).
