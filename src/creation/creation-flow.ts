@@ -10,6 +10,7 @@ import type { PageHints } from './opening-pages';
 import { CreationLots } from './creation-lots';
 import { CreationSpells, type SpellStepId } from './creation-spells';
 import { CreationEntries } from './creation-entries';
+import { CreationReading } from './creation-reading';
 import { CreationReview, type Reviewed } from './creation-review';
 import { Presses, type Press } from '../presentation/press';
 import { CreationOffers } from './creation-offers';
@@ -193,6 +194,7 @@ export class CreationFlow {
     return value === undefined ? {} : this.owned.has(step) ? { chosen: value } : { drawn: value };
   }
   steps(): CreationStep[] {
+    const read = CreationReading.of(this); if (read) { return read; }
     // Not the steps the setting leaves unasked (the life before and its trade: the owner, 28 November, evening,
     // OR-2227: "must be answered diegetically or not at all"), their answers drawn as a life set out at once draws
     // them. The rest in order of how each is taken, the presses before the holds, so that the making teaches its
@@ -284,10 +286,6 @@ export class CreationFlow {
     const turning = step.id === 'sign' && from >= 0 ? ids.length - ((ids.indexOf(card.id) - from + ids.length) % ids.length) : 0;
     return (here ? 1e6 : 0) + suits + turning;
   }
-  // Coming to a row (the pointer over it, the arrow keys on it) or pressing it tells of it beside the question; holding
-  // it takes it and goes on. Said nowhere, the first cold play's reader pressed Catfolk to read of it, and it was
-  // chosen (OR-255, P2, P4); a tap had then still taken a sign blind on a phone (OR-1975).
-  static readonly how = CreationReview.how;
   private unranked(): CreationStep[] {
     const c = this.catalog, m = this.member, people = c.ancestries.find(a => a.id === m.raceId);
     const open = c.backgrounds.filter(b => !b.calling || b.calling === m.classId);
