@@ -64,10 +64,11 @@ export class HallRats {
   private static readonly kinds: readonly FoeKind[] = ['rat', 'slinger', 'trapper', 'archer', 'ogre', 'goblin', 'wolf', 'zombie',
     'gnoll', 'adept'];
   clear(): void { this.all.clear(); }
-  // What is told of one to the page: its number, across and down, whether a web holds it and whether it is a dire rat,
-  // and its kind.
+  // What is told of one to the page: its number, across and down, whether a web holds it, whether it is a dire rat
+  // and whether it is dead, and its kind.
   static telling(foe: Body): number[] {
-    return [HallNames.number(foe.fighter.id), foe.at[0], foe.at[1], (HallWeb.has(foe) ? 1 : 0) + (foe.great ? 2 : 0),
+    return [HallNames.number(foe.fighter.id), foe.at[0], foe.at[1], (HallWeb.has(foe) ? 1 : 0) + (foe.great ? 2 : 0)
+      + (foe.fighter.hp > 0 ? 0 : 4),
       HallRats.kinds.indexOf(foe.kind ?? 'rat')];
   }
   told(rats: Float32Array): void {
@@ -76,7 +77,10 @@ export class HallRats {
       const held = !!(rats[i + 3]! & 1), large = rats[i + 3]! & 2 ? HallRats.dire : 1;
       if (rat?.waits || rat?.lifted) { continue; }
       if (rat) { Object.assign(rat, { was: HallRats.seen(rat), at, since: 0, held }); continue; }
-      this.all.set(rats[i]!, HallRats.fresh(at, { held, large, kind: HallRats.kinds[rats[i + 4] ?? 0]! }));
+      const fresh = HallRats.fresh(at, { held, large, kind: HallRats.kinds[rats[i + 4] ?? 0]! });
+      // One may be dead before it was ever told of, and nobody tells of its fall again.
+      if (rats[i + 3]! & 4) { fresh.dead = 0; }
+      this.all.set(rats[i]!, fresh);
     }
   }
   // One that is at nothing.

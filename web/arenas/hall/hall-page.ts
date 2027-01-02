@@ -143,7 +143,12 @@ export class HallPage implements OnStage {
     this.zoomed(1);
     lens.given(size, this.nearer);
     // Over whoever walks from the first, and not from the first frame: a press may come before the hall is lit.
-    lens.at = [...this.play.walk.at];
+    lens.at = this.over();
+  }
+  // Over whoever walks, but for what is past the edges of a place that is made of solids.
+  private over(): [number, number] {
+    const { lens, play: { walk: { at }, room: { arena: { storeyed, wide, tall } } } } = this, solids = storeyed?.solids;
+    return solids ? lens.over(at, solids.seen ?? [0, 0, wide, tall]) : [at[0], at[1]];
   }
   private zoomed(times: number): void {
     const [wide, tall] = this.page.size, { room: { wide: across, tall: down } } = this.play,
@@ -211,13 +216,16 @@ export class HallPage implements OnStage {
     const { lens, nearer, play: { walk: { at } } } = this, part = this.still ? 1 : 1 - Math.exp(-ms / HallPage.slow);
     lens.scale = Math.abs(lens.scale / nearer - 1) < 0.002 ? nearer : lens.scale + (nearer - lens.scale) * part;
     lens.resting = lens.scale === nearer;
-    const unit = lens.scale * lens.points;
+    const unit = lens.scale * lens.points, over = this.over();
     const [shakes, pushes] = [HallFalls.shakes(this.play.rats.all, at, this.still), this.play.feel.pushes(this.still)];
     const [aside, down] = [shakes[0] + pushes[0], shakes[1] + pushes[1]];
-    lens.at = [Math.round(at[0] * unit + aside) / unit, Math.round(at[1] * unit + down) / unit];
+    lens.at = [Math.round(over[0] * unit + aside) / unit, Math.round(over[1] * unit + down) / unit];
     // What is seen, told only once the view is at rest, and not on every frame of its coming nearer.
     const [wide, tall] = this.page.size;
-    if (lens.resting) { this.play.shows([Math.floor(wide / 2 / nearer), Math.floor(tall / 2 / nearer)]); }
+    if (!lens.resting) { return; }
+    // As far as on the side that they are furthest from.
+    this.play.shows([Math.floor(wide / 2 / nearer + Math.abs(over[0] - at[0])),
+      Math.floor(tall / 2 / nearer + Math.abs(over[1] - at[1]))]);
   }
   private begins(): void { this.play.opens(HallRules.key()); }
   private says(): void {

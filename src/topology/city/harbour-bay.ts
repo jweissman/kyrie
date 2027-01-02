@@ -42,6 +42,8 @@ export class HarbourBay {
   }
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
-    return { ...laid, ...kind === 'harbour-bay' && { brinks: this.brinks }, storeyed: { ...storeyed!, solids: { of: 'quay-bay', at: this.at } } };
+    // The wall and the water go on past where anybody walks, on either hand.
+    return { ...laid, ...kind === 'harbour-bay' && { brinks: this.brinks }, storeyed: { ...storeyed!,
+      solids: { of: 'quay-bay', at: this.at, seen: [-4.5, -1.5, 31, 21.5] } } };
   }
 }
