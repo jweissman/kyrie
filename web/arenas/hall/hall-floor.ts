@@ -29,7 +29,7 @@ export class HallTiles implements HallFloor {
       room: this.roomed.bind(this) };
     this.tiles = new ArenaTiles(arena, how);
     this.over = new ArenaOver(arena, how);
-    this.strips = new ArenaStrips({ arena: { ...arena, loose: [] } }, painter, how.wake);
+    this.strips = new ArenaStrips({ ...arena, loose: [] }, painter, how.wake);
   }
   static of(arena: Arena | undefined, lens: ArenaLens, painter: ArenaPainter, small: boolean): HallFloor {
     return arena ? new HallTiles(arena, lens, painter, small) : new HallSquares(lens);

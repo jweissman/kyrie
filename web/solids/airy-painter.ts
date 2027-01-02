@@ -63,6 +63,15 @@ export class AiryPainter {
   }
   // All that is made once, before any of it is wanted.
   ahead(airy: Airy): void { this.of(airy); void this.leaves; }
+  // Its leaves drawn on nothing, for the card to have done so once (SolidWarm): both their programs, as they are used.
+  first(pictures: Pictures, near: boolean): void {
+    const { gl } = this.card, told = { eye: [0, 0, 1, 1], page: [1, 1, 1, 1] };
+    this.none ??= this.put(new Float32Array(Leafage.wide), [4, 4, 1]);
+    if (near) { this.near.use(told, { leaves: this.leaves }); }
+    else { this.leaf.use(told, { ...pictures, leaves: this.leaves }); }
+    gl.bindVertexArray(this.none); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, 1);
+  }
+  private none?: WebGLVertexArrayObject;
   nearest(airy: Airy, told: Told): void { this.near.use(told, { leaves: this.leaves }); this.cards(airy); }
   coloured(airy: Airy, told: Told, pictures: Pictures): void {
     const { gl } = this.card;

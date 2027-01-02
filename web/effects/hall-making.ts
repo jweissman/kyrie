@@ -14,10 +14,12 @@ export interface Ready { flames: boolean; water: boolean; net: boolean; thrown: 
 // All of that which an arena wants: by what it is for, and in the order it is made in. ready: once there is all of it.
 export interface Wants {
   of: Readonly<Record<keyof Ready, readonly Shaders[]>>; rest: readonly Shaders[]; ready?: Ready | undefined;
-  // What nothing of it can be drawn without, besides what every hall wants.
+  // What nothing of it can be drawn without.
   first: readonly Shaders[];
   // The spells, which are wanted where there is a fight, and there alone.
   spells: readonly Shaders[]; fought?: boolean;
+  // Nobody fights in it unless it is told otherwise, so that not even idle time goes to them.
+  calm?: boolean;
 }
 // Who it is made for: a fight; or somebody who waits at a picture that stands until it is there.
 export interface MadeFor { fought?: boolean; waited?: boolean }
@@ -31,6 +33,10 @@ type Wait = () => Promise<unknown>;
 export class HallMaking {
   private static readonly first: readonly Shaders[] = [{ source: shine, corners: standing },
     ...[pictures, shine, picture, opened, figure, shade, mark, light].map(source => ({ source }))];
+  // What a place of solids is drawn by besides its own: whoever is there, and their marks. Anything else is made when
+  // something first needs it, as the line about somebody, or a spell.
+  private static readonly few: readonly Shaders[] = [{ source: shine, corners: standing },
+    ...[light, figure, shade, shine, mark].map(source => ({ source }))];
   // How many frames go by from one to the next, so that the hand is not held for all of them together.
   private static readonly breath = 4;
   private frames = 0;
@@ -40,17 +46,19 @@ export class HallMaking {
     const wet = beyond.length > 0, of = { flames: [{ source: effect }], water: PoolPainter.surfaces(beyond),
       net: wet ? [PoolPainter.bed] : [], mirror: wet ? [{ source: mirror }] : [],
       thrown: wet || overhead?.length ? [{ source: thrown, corners: standing }] : [] };
-    return { of, first: town ? [{ source: storeyed }, WardPainter.shaders] : [],
-      rest: [...Object.values(of).flat(), { source: outline }], spells: PiecePainter.wants };
+    const all = Object.values(of).flat(), spells = PiecePainter.wants;
+    if (town?.solids) { return { of, first: this.few, rest: all, spells, calm: true }; }
+    return { of, first: [...this.first, ...town ? [{ source: storeyed }, WardPainter.shaders] : []],
+      rest: [...all, { source: outline }], spells };
   }
   // idle: whether there is still time that nobody waits for. The spells are last of all: a burst's own program takes
   // longer than a frame may, and is wanted all at once; where somebody waits for all else, they are left.
   async ahead(wants: Wants, wait: Wait, idle: () => boolean, { fought, waited }: MadeFor = {}): Promise<void> {
-    const { first, rest, spells } = wants;
+    const { first, rest, spells, calm } = wants;
     if (fought && !wants.fought) { [wants.fought, wants.ready] = [true, undefined]; }
-    const more = waited ? rest : [...rest, ...spells];
-    if (idle()) { this.card.asked([...HallMaking.first, ...first, ...more]); }
-    await Promise.all([this.all([...HallMaking.first, ...first], wait, () => true),
+    const more = waited || calm && !fought ? rest : [...rest, ...spells];
+    if (idle()) { this.card.asked([...first, ...more]); }
+    await Promise.all([this.all(first, wait, () => true),
       this.begun ? undefined : this.crowd(wait)]);
     await this.all(more, wait, idle);
   }

@@ -7,7 +7,7 @@ export class LeafSheet {
   static readonly names = ['mass', 'ragged', 'spray', 'tuft', 'flowers', 'petal', 'fern', 'leaf'] as const;
   private readonly chance = new SolidChance(5);
   private readonly sheet = new OffscreenCanvas(LeafSheet.each * 4, LeafSheet.each * 2);
-  private readonly pen = this.sheet.getContext('2d')!;
+  private readonly pen = this.sheet.getContext('2d', { willReadFrequently: true })!;
   painted(): OffscreenCanvas {
     const { pen } = this, { each } = LeafSheet;
     const all = [this.mass.bind(this, 1, 520), this.mass.bind(this, 0.72, 330), this.spray.bind(this),
