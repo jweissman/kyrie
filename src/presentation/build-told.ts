@@ -87,7 +87,7 @@ export class BuildTelling {
     return [cell, of ? { says: HallPlaces.of(of, slot)!.says,
       charms: [...this.on(of, slot), spell ? BuildTelling.charm(charm!, says) : says],
       offered: { n, card: name ? `${name}: ${BuildTelling.lower(says)}${both}` : says, name: HallLessons.all[of as SpellId].name,
-        dots: this.charms(of).length + (spell ? 1 : 0) } }
+        dots: this.charms(of).length + (signs ? this.ways : 0) + 1 } }
       : { says, charms: [], offered: { n, card: `An empty place: ${BuildTelling.lower(says)}`, name: named ?? '', dots: 0 } }];
   }
   private static lower(says: string): string { return says.charAt(0).toLowerCase() + says.slice(1); }
@@ -152,10 +152,12 @@ export class BuildTelling {
   // is not taken from there.
   private get first(): BuildThing {
     const { pack } = this, id = HallPack.first;
-    return { id: BuildTelling.own, name: pack.name(id), dots: this.charms(id).length, says: [], stays: true,
+    return { id: BuildTelling.own, name: pack.name(id), dots: this.charms(id).length + this.ways, says: [], stays: true,
       at: { [`place-${HallPack.signature}`]: { says: HallPlaces.of(id, 'signature')!.says,
         charms: this.on(id, 'signature') } } };
   }
+  // A way that the signature goes off by is a charm of its place, and is seen on whatever stands there.
+  private get ways(): number { return this.pack.creature.state.charms?.slots?.signature ? 1 : 0; }
   private charms(id: string): readonly CharmName[] {
     return (this.pack.creature.state.charms?.grafts?.[this.pack.kind(id)] ?? []) as readonly CharmName[];
   }
@@ -171,7 +173,8 @@ export class BuildTelling {
   private thing(id: string): BuildThing {
     const { pack } = this, item = pack.thing(id), kind = HallPlaces.kind(pack.kind(id));
     const name = Words.upper(pack.name(id)), at = pack.at(id);
-    const dots = this.charms(id).length + (pack.sockets[at]?.charm ? 1 : 0);
+    const dots = this.charms(id).length + (pack.sockets[at]?.charm ? 1 : 0)
+      + (at === HallPack.signature ? this.ways : 0);
     if (this.socket(id)) { return { id, name, dots, says: [this.worn.says(item!.definition)], at: this.sets(id) }; }
     if (kind !== 'worn') {
       // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.

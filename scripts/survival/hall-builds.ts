@@ -23,7 +23,7 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 
 // Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
-//     --build=<first|second|sphere|choice|rope>   and others that are only to be tried
+//     --build=<first|second|sphere|found|ways|choice|rope>   and others that are only to be tried
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
@@ -45,6 +45,10 @@ export class HallBuilds {
     second: { level: 1, tick: 20 * HallClock.ticks, got: 1e6, found: [], spells: [], charms: {}, things: [] },
     sphere: { level: 8, tick: 120 * HallClock.ticks, found: [], spells: ['burning_hands', 'fireball'],
       charms: { signs: 'fireball' }, holds: true },
+    found: { level: 8, tick: 120 * HallClock.ticks, found: ['rope', 'looking_glass',
+      'ring_of_protection', 'bracers_of_defense'], spells: ['burning_hands', 'fireball', 'ray_of_frost'], places: { rope: 'reaction', fireball: 'aura' },
+      charms: { slots: { signature: 'echo' }, grafts: { magic_missile: ['fork'], fireball: ['widen'] } }, holds: true },
+    ways: { level: 4, tick: 60 * HallClock.ticks, got: 1e6, found: [], spells: ['burning_hands'], charms: {} },
     choice: { level: 6, tick: 90 * HallClock.ticks, got: 1e6, found: [], spells: ['burning_hands', 'fireball'],
       places: { fireball: 'aura' }, charms: { grafts: { magic_missile: ['fork'] } } },
     rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['burning_hands', 'fireball'],
