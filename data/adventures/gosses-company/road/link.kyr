@@ -1,8 +1,9 @@
 Module westmarch "The road across the march" {
   // The road across the march from Wending Cross to Pentrice, for the campaign played alone (in a generated world the
-  // frontier lays this road itself).
+  // frontier lays this road itself). Three hours, where the lane out of the village was an hour and the march two: a
+  // company that sets out on the first morning comes to the Painted Moon after noon, when the Book has come to Gosse.
   Place here "Where the road leaves" is room.
   Place there "Where the road comes in" is room.
-  Passage march "the road across the march" is road between here and there taking 2 hours.
+  Passage march "the road across the march" is road between here and there taking 3 hours.
   Goal false.
 }
