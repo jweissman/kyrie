@@ -2407,9 +2407,12 @@ Feature: Fights that cost
     Test: all quicken together as the run goes on, and after the first minute a few rats more than the rest
     Spec: test/hall-slope-runs.test.ts
     Test: who only runs in a ring is down by the fourth minute, and who looks and turns comes to the sixteenth level
+    Spec: test/hall-slope-few.test.ts
+    Test: who only runs in a ring outlives the first minute, and two in three of them a quarter more
     Status: closed (1 Jan, hall-thirty-0101): src/survival/hall-going, hall-hunts, hall-bands, hall-tide, hall-levels. Over twenty-one seeds the hand that only
       circles has its middle run end at the 206th second, at the twelfth level; before, at the 367th, at the twentieth. Of four who came to the sixteenth
-      level and then stood still, three were down in 6 to 13 seconds and one in 32. How the frames hold with so many kinds at once is OR-14344's
+      level and then stood still, three were down in 6 to 13 seconds and one in 32. Since fire catches (OR-14410) the middle one of the twenty-one
+      ends at the 209th second, at the twelfth level; the same day without it, at the 178th, at the eleventh. How the frames hold with so many kinds at once is OR-14344's
 
   @OR-14347 @P1
   Scenario: A blow throws whoever it strikes, and they strike what they are thrown at
@@ -2660,12 +2663,17 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
-  @OR-14410 @P1 @requirement
+  @OR-14410 @P1
   Scenario: Whoever a fire of the hall touches and does not fell is left burning, by every fire spell there is
-    Given runs of the hall with each fire spell in a slot, by seed, and no foe lit by hand
-    When those who outlive its harm are counted
-    Then at least a third of them burn
-    And some of those they touch catch it of them
+    Spec: test/hall-fires.test.ts
+    Test: whoever outlives a fire of the hall burns, a third of them at the least, and some pass it on
+    Sources: OR-14410 (the owner, 1 January): "it doesn't seem to catch enemies on fire" (DR-749)
+    Spec: test/hall-fires.test.ts
+    Test: what burns nobody by the rules sets nobody alight
+    Status: closed (1 Jan, fires-0101): src/survival/hall-fight asks it of every fire that comes to somebody, by a save of theirs; the mark in the
+      catalogue that says otherwise is for a fight by turns. Of the touches that somebody lived through, over six seeds, so many newly burnt:
+      87 of 179 by the Sphere, 50 of 112 by Burning Hands, 22 of 39 by Fireball, 25 of 62 by Scorching Ray; before, none by any
+    When: M22-beta, Game
 
   @OR-14411 @P1 @requirement
   Scenario: A flaming sphere stays, goes for the thickest of them, lights whom it rolls over, and bursts at its end
