@@ -40,6 +40,7 @@ export class HallTide {
   private owed = 0;
   private born = 0;
   constructor(private readonly draws: HallDraws, private readonly ground: Ground, private readonly hall: Hall) {}
+  get throws(): number | undefined { return this.hall.throws; }
   // The next that comes in is of that number.
   follows(born: number): void { this.born = born; }
   // How many come in by a tick, where there are so many already.
@@ -75,10 +76,13 @@ export class HallTide {
     }
   }
   // Where the next comes in: beyond what is seen, where it can stand; or by a door, where all the hall is seen.
-  // about: from any side, doors or none.
-  place(from: Place, sees: Place, round: number, about = false): { n: number; at: Place } {
+  // about: from any side, doors or none; far: by the door that is furthest off.
+  place(from: Place, sees: Place, round: number, by: 'near' | 'far' | 'about' = 'near'): { n: number; at: Place } {
     const n = this.born++, { hall: { doors, indoors } } = this;
-    if (indoors && !about && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
+    if (by === 'far') {
+      return { n, at: doors.reduce((a, b) => HallSpace.far(a, from) < HallSpace.far(b, from) ? b : a) };
+    }
+    if (indoors && by !== 'about' && n >= HallTide.first) { return { n, at: this.door(from, sees, n) }; }
     return { n, at: this.beyond(from, sees, { n, round }) ?? doors[n % doors.length]! };
   }
   private door(from: Place, sees: Place, n: number): Place {

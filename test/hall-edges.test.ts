@@ -1,8 +1,11 @@
 import { describe, expect, test } from 'bun:test';
 import { ArenaBook } from '../scripts/arenas/arena-book';
+import { HallBands } from '../src/survival/hall-bands';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallCrowd } from '../src/survival/hall-crowd';
-import type { Body, Place } from '../src/survival/hall-types';
+import { HallDraws } from '../src/survival/hall-draws';
+import { HallTide } from '../src/survival/hall-tide';
+import type { Body, FoeKind, Place } from '../src/survival/hall-types';
 import { ArenaSheets } from '../src/topology/arenas/arena-sheets';
 import { ArenaLens } from '../web/arenas/arena-lens';
 import { HallRats } from '../web/arenas/hall/hall-rats';
@@ -51,6 +54,15 @@ test('a press of foes puts none of them over the edge', () => {
   const crowd = new HallCrowd(ground);
   for (let i = 0; i < 240; i++) { crowd.comes(foes, you, () => you); }
   expect(foes.filter(f => ground.stopped(f.at))).toEqual([]);
+});
+test('on the quay twice as many come of those who harm from afar, and by the way furthest off', () => {
+  const told = HallRoom.sheet('harbour-bay', sheet), none = (): number => 0;
+  const quay = HallRoom.floor(told as Parameters<typeof HallRoom.floor>[0]);
+  const many = (kind: FoeKind, at: number, throws?: number): number =>
+    HallBands.come(at * 30, none, throws).filter(b => b.kind === kind).length;
+  expect([many('slinger', 30), many('slinger', 30, quay.throws), many('goblin', 75, quay.throws)]).toEqual([1, 2, 6]);
+  const tide = new HallTide(new HallDraws('one'), HallRoom.ground(quay), quay), [east, west] = quay.doors;
+  expect([3, 21].map(x => tide.place([x, 11], [14, 10], 0.25, 'far').at)).toEqual([east!, west!]);
 });
 test('one who is dead before they were ever told of is seen dead, and is gone in a while', () => {
   const rats = new HallRats(), foe = HallCast.foe(7, [3, 3]);
