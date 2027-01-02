@@ -30,6 +30,15 @@ const begun = (foes: readonly Body[], at: Place, signs = true): HallFight => {
 const gardens: Place = [7.6, 17];
 
 describe('a fight on the terraces', () => {
+  test('a web is hung in every place where there are fights, whether its floor is of one height or of several', () => {
+    for (const kind of ['hall-of-the-tree', 'harbour-bay', 'wending-cross', 'kings-court', 'kings-court-gardens', 'grove-corner']) {
+      const room = floor(kind), here = HallRoom.ground(room), [x, y] = room.start;
+      for (const [i, by] of [0, 1, 2, 3].entries()) {
+        const at: Place = [x + 3 * Math.cos(by * Math.PI / 2), y + 3 * Math.sin(by * Math.PI / 2)];
+        expect(WebHung.hung(`web/${kind}/${i}`, new WebGrounds(here, at, 4)).ropes.length).toBeGreaterThan(6);
+      }
+    }
+  });
   test('a web lies on the floor as high as it is there, and no rope of it goes over an edge or what stands', () => {
     for (const [i, at] of [gardens, [8.6, 11], [18, 11.5]].entries()) {
       const { ropes } = WebHung.hung(`web/${i}`, new WebGrounds(ground, at as Place, 4));
