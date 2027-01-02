@@ -64,6 +64,9 @@ export class ReaderOpening {
       // country, the rest of a protagonist as it stands until changed (see CreationDefaults).
       const first = setting.origins?.[0], party = structuredClone(setting.party), catalog = app.state.catalog;
       if (first?.background && party[0]) { party[0].backgroundId = first.background; }
+      // A life of an authored world is of the standing its door names, which says where it begins (BegunWhere).
+      const born = !setting.generated && catalog?.standings?.find(s => s.id === app.props.query.get('standing'));
+      if (born && party[0]) { party[0].standing = born.id; }
       if (setting.generated && party[0] && catalog) {
         CreationDefaults.settle(party[0], catalog, { trade: !first?.background });
       }

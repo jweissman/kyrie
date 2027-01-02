@@ -11,10 +11,12 @@ export class Channel {
     return `${/\/next\//.test(path) ? '.next' : ''}${Channel.world(search)}`;
   }
   static named(name: string, path?: string, search?: string): string { return `${name}${this.suffix(path, search)}`; }
-  // The campaign the address opens, by its file's name ("tethys" of data/campaigns/tethys.campaign.json), as a suffix.
+  // The campaign the address opens, by its file's name ("tethys" of data/campaigns/tethys.campaign.json), as a suffix;
+  // and the standing it opens it for, where it names one: a life begun in the city is not the one begun in the village.
   static world(search: string): string {
-    const asked = new URLSearchParams(search).get('campaign');
-    const name = asked?.split('/').pop()?.replace(/\.campaign\.json$/, '').replace(/[^a-z0-9-]/gi, '');
-    return name ? `.${name.toLowerCase()}` : '';
+    const query = new URLSearchParams(search);
+    const name = query.get('campaign')?.split('/').pop()?.replace(/\.campaign\.json$/, '');
+    return [name, name && query.get('standing')].map(s => s?.replace(/[^a-z0-9-]/gi, '').toLowerCase())
+      .map(s => s ? `.${s}` : '').join('');
   }
 }

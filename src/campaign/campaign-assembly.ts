@@ -17,6 +17,7 @@ import { JoinOrder } from './join-order';
 import { StoryCasts } from './story-casts';
 import { CampaignTick } from './campaign-tick';
 import { BegunRules } from './begun-rules';
+import { BegunWhere } from './begun-where';
 import type { VocabularyContext, World } from 'kyr-lang';
 import type { InstalledInstance } from './installed-instance';
 
@@ -88,6 +89,7 @@ export class CampaignAssembly {
       if (!campaign!.owed) {
         Costs.time('joined', () => ModuleInstallations.check(campaign!.module, campaign!.world));
       }
+      BegunWhere.by(campaign!, manifest.begins, party?.[0]?.standing);
       Costs.time('settle', () => { this.begin(campaign!); campaign!.refreshProjection(); });
     });
     CanonInstall.named(campaign!, manifest);
