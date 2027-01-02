@@ -1,6 +1,7 @@
 import { ItemCatalog } from '../item-catalog';
 import { HallClock } from './hall-clock';
 import type { HallDraws } from './hall-draws';
+import { HallLeft } from './hall-left';
 import { HallSpace } from './hall-space';
 import type { Ground, Happening, Place } from './hall-types';
 
@@ -56,7 +57,7 @@ export class HallThings {
   }
   private leaves(at: Place, of: string): void {
     const turn = (this.many + 1) * 2.39996, { aside } = HallThings;
-    this.lays(this.ground.stood([at[0] + Math.cos(turn) * aside, at[1] + Math.sin(turn) * aside], 0.3), of);
+    this.lays(new HallLeft(this.ground, at, 0.3).at({ turn, aside }), of);
   }
   lays(at: Place, of: string): void {
     const id = ++this.many;
