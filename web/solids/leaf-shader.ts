@@ -66,5 +66,5 @@ void main() {
   vec3 c = ink * (skyInk * air * (.55 + .45 * N.z) + lampInk * fall * (.3 + .7 * max(0., to)))
     + through * lampInk * fall * (.55 + .45 * max(0., -to)) * (tuft ? .25 : .9);
   float y = at.y; c = mix(c, c * (1. + .5 * s.g), .5); if (told.z < .1) { c = vec3(.02, .05, .042) * (.5 + air); }
-  colour = vec4(mix(none, c, faded(at)), .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.));
+  colour = vec4(mix(none, c, faded(at)), looks.w > .5 ? dot(at - head.xyz, toward()) / 40. - 1. : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.));
 }`;

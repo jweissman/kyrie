@@ -1,40 +1,68 @@
 import type { Point } from 'kyr-cartographer';
 
-// A place seen from the eyes of whoever is played there, and not from over it (DR-754, OR-14337): which way they look,
-// turned by the mouse or the arrows; and how a way to walk, as the keys tell it, goes by that. An experiment: V goes
-// into it and out again, where the place is solid.
+type Three = readonly [number, number, number];
+interface Kept { on: boolean; yaw: number; pitch: number; part: number; asked: boolean; when: number; told?: Eyed }
+// As the card is told of whoever looks. head: where the eyes are, and how many points of the canvas a square is that is
+// one square off; looks: which way, by the floor's compass and up from level, the same as a lens, and whether all this
+// is so.
+export interface Eyed { head: readonly number[]; looks: readonly number[] }
+
+// A place seen from the eyes of whoever is played there, and not from over it (DR-754, DR-756, OR-14337): the wheel
+// goes down into them from as near as the view from above comes, and out again, as V does. It is turned by the mouse;
+// and a way to walk, as the keys tell it, goes by where one looks.
 export class OwnEyes {
-  // Kept on the window: what draws solids is a script by itself (solids.js), and has a class of its own of this name.
-  // yaw: by the compass of the floor, where east is 0 and south a quarter more; pitch: up from level.
-  private static get kept(): { on: boolean; yaw: number; pitch: number } {
-    const all = window as unknown as { ownEyes?: { on: boolean; yaw: number; pitch: number } };
-    return all.ownEyes ??= { on: false, yaw: -Math.PI / 2, pitch: -0.04 };
-  }
-  static get on(): boolean { return this.kept.on; }
   // How high their eyes are, in squares; and how much is seen, as an angle from the top of the view to its foot.
   private static readonly high = 1.5;
   private static readonly sees = 1.05;
-  // Where they stood in the last frame, and how high, so that a step up is no jolt; and how long they have walked.
+  // Where the view comes down from, by the slant that a floor is seen at from above (ArenaEye); and how long that is.
+  private static readonly over = { far: 13, way: [0, 0.7546, 0.6562], pitch: -0.716, yaw: -Math.PI / 2,
+    lasts: 650 } as const;
   private static was?: { up: number; at: Point; gone: number };
+  // Kept on the window: what draws solids is a script by itself (solids.js), and has a class of its own of this name.
+  private static get kept(): Kept {
+    const all = window as unknown as { ownEyes?: Kept };
+    return all.ownEyes ??= { on: false, yaw: this.over.yaw, pitch: -0.04, part: 0, asked: false, when: 0 };
+  }
+  // Seen so, or on the way in or out; and whether it is asked for.
+  static get on(): boolean { return this.kept.on; }
+  static get asked(): boolean { return this.kept.asked; }
+  // What the card was last told, for whatever else is drawn in the same view.
+  static get told(): Eyed | undefined { return this.on ? this.kept.told : undefined; }
   static turn(aside: number, up: number): void {
     const { kept } = this;
     kept.yaw += aside;
     kept.pitch = Math.max(-1.2, Math.min(1.2, kept.pitch + up));
   }
-  static toggle(): void { this.kept.on = !this.on; }
+  static ask(asked: boolean): void {
+    const { kept } = this;
+    if (asked === kept.asked) { return; }
+    const anew = asked && !kept.on && { part: 0, pitch: -0.04 };
+    Object.assign(kept, { asked, when: performance.now(), on: true, ...anew });
+    if (asked) { this.was = undefined; }
+  }
   static way([aside, down]: Point): Point {
-    const [c, s] = [Math.cos(this.kept.yaw), Math.sin(this.kept.yaw)];
+    if (!this.asked) { return [aside, down]; }
+    const { yaw } = this.kept, [c, s] = [Math.cos(yaw), Math.sin(yaw)];
     return [-s * aside - c * down, c * aside - s * down];
   }
-  // For the card. head: where the eyes are, and how many points of the canvas a square is that is one square off;
-  // looks: which way, the same as a lens, and whether all this is so.
-  static told([x, y, up]: readonly [number, number, number], tall: number): Record<'head' | 'looks', readonly number[]> {
+  // How far it has come down, from 0 to 1, gently at both ends. When it is out again, all is seen from above.
+  private static come(): number {
+    const { kept } = this, now = performance.now(), by = Math.min(60, now - kept.when) / this.over.lasts;
+    kept.when = now;
+    kept.part = Math.max(0, Math.min(1, kept.part + (kept.asked ? by : -by)));
+    if (!kept.asked && !kept.part) { kept.on = false; }
+    return kept.part * kept.part * (3 - 2 * kept.part);
+  }
+  static tells([x, y, up]: Three, tall: number): Eyed {
+    const { kept, over, over: { far, way } } = this;
     if (!this.on) { return { head: [0, 0, 0, 1], looks: [0, 0, 1, 0] }; }
-    const { was } = this, near = was && Math.hypot(x - was.at[0], y - was.at[1]) < 2;
-    const went = near ? Math.hypot(x - was.at[0], y - was.at[1]) : 0, gone = (was?.gone ?? 0) + went;
-    const on = near ? was.up + (up - was.up) * 0.22 : up, lens = 1 / Math.tan(this.sees / 2);
+    const { was } = this, went = was ? Math.hypot(x - was.at[0], y - was.at[1]) : 9, near = !!was && went < 2;
+    const gone = (was?.gone ?? 0) + (near ? went : 0), on = near ? was.up + (up - was.up) * 0.22 : up;
     this.was = { up: on, at: [x, y], gone };
-    return { head: [x, y, on + this.high + 0.022 * Math.sin(gone * 4.2), lens * tall / 2],
-      looks: [this.kept.yaw, this.kept.pitch, lens, 1] };
+    const lens = 1 / Math.tan(this.sees / 2), part = this.come(), off = far * (1 - part);
+    const turn = Math.atan2(Math.sin(kept.yaw - over.yaw), Math.cos(kept.yaw - over.yaw));
+    const eye = on + this.high * part + 0.022 * Math.sin(gone * 4.2) * part;
+    return kept.told = { head: [x + way[0] * off, y + way[1] * off, eye + way[2] * off, lens * tall / 2],
+      looks: [over.yaw + turn * part, over.pitch + (kept.pitch - over.pitch) * part, lens, 1] };
   }
 }
