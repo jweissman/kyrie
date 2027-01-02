@@ -42,7 +42,8 @@ export class PackDrawn {
     }));
   }
   private static pack({ pack, things }: PackTold): HTMLElement {
-    const empty = Array.from({ length: Math.max(0, 20 - pack.length) },
+    // However much is carried, there is an empty place to take a thing off to: the rest of a row of five, or a row.
+    const empty = Array.from({ length: Math.max(20 - pack.length, 5 - pack.length % 5) },
       () => this.made('span', { class: 'pack-none' }));
     return this.made('section', { class: 'pack-kept', 'aria-label': 'In the pack' }, [...pack.map(id => {
       const of = things[id]!;
