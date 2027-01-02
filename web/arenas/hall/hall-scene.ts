@@ -14,6 +14,7 @@ import { ArenaPerson } from '../arena-person';
 import { Callings } from '../figure/callings';
 import { HallBehind } from './hall-behind';
 import { HallBurnt } from './hall-burnt';
+import { HallBoar } from './hall-boar';
 import { HallCaptain } from './hall-captain';
 import { HallChilled } from './hall-chilled';
 import { HallDangers } from './hall-dangers';
@@ -65,6 +66,7 @@ export class HallScene {
   private readonly hold = HallPictures.holds();
   private readonly fires = new HallFires();
   private readonly stones = new HallStones();
+  private readonly boar = new HallBoar();
   private made?: Made;
   private readonly mades = new Map<number, Made>();
   private static readonly sizes = 6;
@@ -210,7 +212,7 @@ export class HallScene {
           unit, pale: HallPale.struck(rat, still, lit), seen: HallPale.of(rat, this.play.walk.at),
           burnt: lit ? HallFalls.ash(rat, HallFalls.burnt(rat)) : 0 }, still);
         if (one.body) { Object.assign(one.body, HallFalls.thrown(n, rat, still)); }
-        return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : 1.3)] : [],
+        return [one, ...held ? [this.holds(at, rat.kind === 'ogre' ? 2.6 : rat.kind === 'boar' ? 2 : 1.3)] : [],
           ...lit && rat.dead === undefined
             ? HallBeasts.gathered(rat, at).map(g => this.glows.gold(g.at, 0.6, g.up)) : []];
       });
@@ -224,7 +226,8 @@ export class HallScene {
   private lights({ still }: Page): { marks: Effect[] } {
     const { play: { walk: { at }, rats, ready } } = this;
     return { marks: [HallMarks.staff(at), ...ready >= 1 ? [HallMarks.held(at, ready >= 2)] : [],
-        ...HallDangers.marks(rats.all, still), ...this.play.wields.marks(still), ...this.play.feel.marks(at)] };
+        ...HallDangers.marks(rats.all, still), ...HallBoar.marks(rats.all, still),
+        ...this.play.wields.marks(still), ...this.play.feel.marks(at)] };
   }
   // The missiles and the blows, the fire that is thrown, and what it has come upon; for a painter of effects alone, and
   // only while there is any.
@@ -286,7 +289,7 @@ export class HallScene {
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];
     const some = [...this.rats(page, made), ...this.sparks(page), ...who,
       ...lit ? [] : this.glows.things(play.bolts, still), ...this.foes(page), ...stones,
-      ...play.spears.things(rats.all),
+      ...play.spears.things(rats.all), ...this.boar.things(rats.all, still),
       ...play.spears.stood(rats.all, hand), ...lit ? [] : play.spears.held(rats.all, hand),
       ...play.found.things(), ...play.pieces.things(this.seen(size), !jar),
       ...lit ? [] : play.found.places.map(p => this.glows.gold(p, 4, 0)),

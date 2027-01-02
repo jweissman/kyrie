@@ -13,7 +13,7 @@ export class HallFalls {
   // How far each kind is thrown, in squares: struck, and killed.
   private static readonly back = { rat: [0.32, 0.6], slinger: [0.24, 0.5], trapper: [0.24, 0.5], archer: [0.26, 0.5],
     ogre: [0.06, 0.2], goblin: [0.26, 0.5], wolf: [0.24, 0.5], zombie: [0.2, 0.4], gnoll: [0.14, 0.35],
-    adept: [0.26, 0.5], captain: [0.12, 0.45] } as const;
+    adept: [0.26, 0.5], captain: [0.12, 0.45], boar: [0.06, 0.25] } as const;
   // How long it takes to turn about as it dies, for how long it is pale, and how long a club shakes the floor; all in
   // milliseconds.
   private static readonly lasts = { dies: 300, pale: 170, shake: 380 } as const;
@@ -114,7 +114,8 @@ export class HallFalls {
   // for less motion.
   static shakes(rats: ReadonlyMap<number, Rat>, [x, y]: Point, still: boolean): Point {
     const { shake } = HallFalls.lasts, out: [number, number] = [0, 0];
-    for (const { smote } of still ? [] : rats.values()) {
+    for (const { smote: club, boar } of still ? [] : rats.values()) {
+      const smote = club ?? boar?.met;
       if (!smote || smote.since >= shake) { continue; }
       const near = Math.max(0, 1 - Math.hypot(smote.at[0] - x, smote.at[1] - y) / 15), s = smote.since / shake;
       const far = 7 * near * (1 - s) ** 2;

@@ -1,5 +1,6 @@
 import { Advancement } from '../rules/advancement';
 import { HallClock } from './hall-clock';
+import type { FoeKind } from './hall-types';
 
 // How far a run goes (DR-737): the books' table ends at their twentieth level, and the body stays as it is from there;
 // the hall goes on to its own last, which is where a run is won or lost.
@@ -22,6 +23,10 @@ export class HallLevels {
   static foes(level: number): number { return 1 + Math.max(0, Math.floor((level - 12) / 3)); }
   // A captain has two more than whoever plays.
   static captain(level: number): number { return this.body(level) + 2; }
+  // Of one that comes alone, and grows with whoever plays.
+  static alone(kind: FoeKind, level: number): number {
+    return kind === 'captain' ? this.captain(level) : kind === 'boar' ? this.body(level) : 1;
+  }
   // How many sparks make the next, by a table of our own: each more than the last, and past the books' by less, as no
   // more foes come there than did; and no number does past the last.
   static needs(level: number): number {

@@ -31,6 +31,7 @@ export class HallFoes {
     zombie: { tall: 1.5, wide: 0.8, up: 0.8, down: 0.8, lies: 1.6 },
     gnoll: { tall: 1.7, wide: 0.9, up: 0.9, down: 0.9, lies: 1.8 },
     captain: { tall: 1.78, wide: 1.5, up: 1.5, down: 1.5, lies: 1.8 },
+    boar: { tall: 1.5, wide: 1.8, up: 1.8, down: 1.8, lies: 1.9 },
     wolf: { tall: 0.9, wide: 1.1, up: 1.1, down: 1.1, lies: 1.1 } } as const;
   private static readonly kobold: Look = { cloth: '#7a5c35', shade: '#584125', dim: '#3f2e1a', belt: '#2c2013',
     hose: '#93402c', far: '#63291c', shoe: '#7a3324', skin: '#b5523a', hair: '#98432e' };
@@ -65,7 +66,8 @@ export class HallFoes {
   }
   private static by(kind: Rat['kind']): typeof HallFoes.person {
     const { ogre, kobolds, wolf, person } = HallFoes;
-    return kind === 'ogre' ? ogre : kind === 'slinger' || kind === 'trapper' ? kobolds : kind === 'wolf' ? wolf : person;
+    return kind === 'ogre' ? ogre : kind === 'slinger' || kind === 'trapper' ? kobolds : kind === 'wolf' || kind === 'boar' ? wolf
+      : person;
   }
   private static person(this: void, rat: Rat, on: CanvasRenderingContext2D, put: Spot, unit: number): void {
     const size = unit * HallFoes.size[rat.kind as 'goblin'], swing = HallBeasts.swing(rat);
@@ -83,9 +85,10 @@ export class HallFoes {
         { facing, draws });
     });
   }
-  private static wolf(this: void, { facing, gone, dead }: Rat, on: CanvasRenderingContext2D, put: Spot,
+  private static wolf(this: void, { facing, gone, dead, kind }: Rat, on: CanvasRenderingContext2D, put: Spot,
     unit: number): void {
-    ArenaRatFigure.draw(on, put, unit * 2.1, { facing, gone: gone / 2.1, dead: dead !== undefined });
+    const size = kind === 'boar' ? 3.9 : 2.1;
+    ArenaRatFigure.draw(on, put, unit * size, { facing, gone: gone / size, dead: dead !== undefined });
   }
   private static bearing(rat: Rat, look: Look): { facing: number; gone: number; pace: number; lies: number;
     look: Look } {

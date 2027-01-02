@@ -1,4 +1,4 @@
-import type { Thrust } from './hall-thrown';
+import type { Sunk, Thrust } from './hall-thrown';
 import type { Body, Ground, Happening, Place, SpellId, VesselId } from './hall-types';
 
 // When a spell comes to somebody: a word of its own for this casting, with how much of its force, from where, and
@@ -48,10 +48,13 @@ export interface Armed extends Around {
 // dies on its way, if anything stops it; hangs: where a stone or an arrow of somebody's does. sees: how far whoever
 // plays sees, across and down. soon: where they will be in so many seconds if they go on as they do, for whoever looks
 // ahead; which nobody does in the kind first minute (HallGoing). An image goes as they do. scatters: the lesser who are
-// so near to one are thrown off from it.
+// so near to one are thrown off from it. rams: of one that runs into things: a foe is thrown that way, so many squares;
+// one is struck by what it has come against, with so much of its way left; and one has gone over an edge.
+export interface Rams { throws(on: Body, way: Place, squares: number): void;
+  knocks(on: Body, by: string, how: { way: Place; rest: number }): void; sinks(body: Body, how: Sunk): void }
 export interface Nerves { ground: Ground; player: Body; say(what: Happening): void;
   whom(foe: Body): Target; those(): readonly Target[]; strikes(by: Body, on: Target): boolean;
   casts(by: Body, ability: string): boolean;
   stops(spell: Passing): Place | undefined; hangs(by: Body, from: Place, to: Place): Place | undefined; sees(): Place;
-  soon(seconds: number, whom: Target): Place; scatters(by: Body, far: number): void }
+  soon(seconds: number, whom: Target): Place; scatters(by: Body, far: number): void; readonly rams: Rams }
 export interface Mind { on(all: readonly Body[], tick: number): void }

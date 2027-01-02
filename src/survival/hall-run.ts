@@ -3,6 +3,7 @@ import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
 import { Charms, slotNames, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
+import { HallCharger } from './hall-charger';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
 import { HallDuels } from './hall-duels';
@@ -57,6 +58,7 @@ export class HallRun {
   private readonly jars: HallJars;
   private readonly answers = new HallAnswers();
   private readonly duels = new HallDuels();
+  private readonly charges = new HallDuels(HallCharger.comes);
   private sees: Place = [14, 10];
   private receipts: Receipt[] = [];
   // Whether each tick finds whoever plays unhurt (Kept).
@@ -170,9 +172,16 @@ export class HallRun {
       this.enters(HallCast.foe(born, door, dire));
     }
     const here = this.here.bind(this), { tick } = fight;
-    if (this.duels.comes(tick, this.level, here('captain'))) {
+    // Never the two of them at once.
+    const alone = here('captain') + here('boar');
+    if (this.charges.comes(tick, this.level, alone) && !this.duels.comes(tick, this.level, alone)) {
+      for (let i = this.level < HallCharger.comes.two ? 1 : 2; i > 0; i--) {
+        const { n, at: from } = tide.place(at, this.sees, HallCast.boar.round, 'about');
+        this.enters(HallCast.comes('boar', n, from, HallLevels.alone('boar', this.level)));
+      }
+    } else if (this.duels.comes(tick, this.level, alone)) {
       const { n, at: from } = tide.place(at, this.sees, HallCast.captain.round);
-      this.enters(HallCast.comes('captain', n, from, HallLevels.captain(this.level)));
+      this.enters(HallCast.comes('captain', n, from, HallLevels.alone('captain', this.level)));
     }
     const bands = [...this.answers.come(tick, this.level, here), ...HallBands.come(tick, here, tide.throws)];
     const room = Math.min(Math.ceil(bands.length * part), HallBands.all - fight.foes.length);
@@ -206,7 +215,7 @@ export class HallRun {
     [this.got, this.offers, this.receipts, fight.tick] = [got, undefined, [], tick];
     for (const [kind, great, n, x, y, hp] of foes) {
       const foe = great ? HallCast.foe(n, [x, y], true)
-        : HallCast.comes(kind, n, [x, y], kind === 'captain' ? HallLevels.captain(level) : 1);
+        : HallCast.comes(kind, n, [x, y], HallLevels.alone(kind, level));
       foe.fighter.hp = hp;
       this.enters(foe);
     }
@@ -233,7 +242,7 @@ export class HallRun {
   }
   private static worth({ kind, great }: Body): number { return this.left[kind ?? (great ? 'great' : 'rat')]; }
   private static readonly left = { rat: 1, great: 2, slinger: 2, trapper: 2, archer: 2, ogre: 8, goblin: 2, wolf: 2,
-    zombie: 1, gnoll: 4, adept: 3, captain: 25 } as const;
+    zombie: 1, gnoll: 4, adept: 3, captain: 25, boar: 12 } as const;
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
   // How near whoever stands about them at the end is, in squares.
   private static readonly about = 1.5;

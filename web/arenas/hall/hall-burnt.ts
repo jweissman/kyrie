@@ -18,9 +18,9 @@ interface Lit { n: number; at: Point; strong: number; s: number }
 export class HallBurnt {
   // How tall each kind is for a flame, and how wide about its middle, in squares.
   private static readonly tall = { rat: 0.42, slinger: 0.9, trapper: 0.9, archer: 0.9, ogre: 2.3, goblin: 0.9,
-    wolf: 0.75, zombie: 1.2, gnoll: 1.3, adept: 0.95, captain: 1.35 } as const;
+    wolf: 0.75, zombie: 1.2, gnoll: 1.3, adept: 0.95, captain: 1.35, boar: 1.15 } as const;
   private static readonly wide = { rat: 0.24, slinger: 0.3, trapper: 0.3, archer: 0.3, ogre: 0.72, goblin: 0.3,
-    wolf: 0.5, zombie: 0.36, gnoll: 0.42, adept: 0.3, captain: 0.34 } as const;
+    wolf: 0.5, zombie: 0.36, gnoll: 0.42, adept: 0.3, captain: 0.34, boar: 0.75 } as const;
   // How black they are at the most; when that begins to wear off and has, in seconds; and what stays of it on whoever
   // was alight.
   private static readonly soot = { most: 0.74, from: 5, to: 9, stays: 0.55 } as const;
@@ -100,7 +100,7 @@ export class HallBurnt {
         lean: [-Math.cos(facing) * runs, -Math.sin(facing) * runs], sparks: 1, worn: true })];
     }
     const along = flies ? Math.atan2(flies.way[1], flies.way[0]) : HallFalls.facing(rat, still);
-    const mid = flies || kind === 'wolf' ? 0 : -0.45;
+    const mid = flies || kind === 'wolf' || kind === 'boar' ? 0 : -0.45;
     return [-1, 0, 1].map(i => {
       const off = (mid + i * 0.3) * tall, on: Point = [at[0] + Math.cos(along) * off, at[1] + Math.sin(along) * off];
       // Each has a round foot, and all are before the body, which is drawn by where its feet are.

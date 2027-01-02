@@ -2816,7 +2816,9 @@ Feature: Fights that cost
     How: the captain with the spear first, from the branches it is on; then a charge in a line, a flight over what is laid, one who raises the fallen,
       one who hides and seizes, and one whom others keep alive. Acceptance: in stills at the size of play each is told from the others;
       in ten runs, each fells one who plays as if it were a rat, and not one who answers it; no wave is of one kind alone after the third
-    Status: open (2 Jan); the captain with the spear is in (OR-14394), and the other five are not begun
+    Status: open (2 Jan); the captain with the spear is in (OR-14394), and so is the charge in a line, a great boar
+      (test/hall-charge, test/hall-boar): in ten fights each, who stands or only goes round ends under three tenths of
+      their health, and who goes out of its line ends whole. The other four are not begun
     When: M22-beta, Game
 
   @OR-14439 @P1 @requirement

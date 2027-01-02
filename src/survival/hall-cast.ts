@@ -41,6 +41,8 @@ export class HallCast {
   // A captain is somewhat quicker than whoever plays by the time that it comes, as all of them are quicker then
   // (HallTide.quickens).
   static readonly captain = { round: 0.36, pace: 4.1 } as const;
+  // A great boar is as wide as a man is tall, and comes on at a trot; it runs at a pace of its own (HallCharger).
+  static readonly boar = { round: 0.7, pace: 4.2 } as const;
   static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // The callings that a run can be begun in, by their names in the rules.
   static readonly callings = ['mage', 'warrior'] as const;
@@ -67,12 +69,13 @@ export class HallCast {
     const key = `${kind}/${level}`, made = this.ones[key] ?? this.fighter(kind, { raceId: this.books[kind],
       ...kind === 'captain' && { classId: 'warrior' }, level });
     const fighter = structuredClone(this.ones[key] ??= kind === 'captain' ? HallCast.spears(made)
+      : kind === 'boar' ? HallCast.grown(made, level)
       : this.shoots(made, HallShooters.shoots(kind)?.what));
     return { at, ...this[kind], kind, fighter: { ...fighter, id: `${kind}-${n}` } };
   }
   private static readonly books = { slinger: 'kobold_guard', trapper: 'kobold_guard', archer: 'goblin',
     ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf', zombie: 'zombie', gnoll: 'gnoll_guard',
-    adept: 'goblin', captain: 'gnoll' } as const;
+    adept: 'goblin', captain: 'gnoll', boar: 'boar/dire_boar' } as const;
   private static readonly ones: Record<string, Fighter | undefined> = {};
   private static shoots(one: Fighter, what?: Missile): Fighter {
     if (!what || what === 'spell') { return one; }
@@ -80,6 +83,14 @@ export class HallCast {
     const { weapon } = ItemCatalog.canon.get(id);
     Object.assign(one.equipment!, { weapon: { id, name, ...weapon, attackBonus: 3 } });
     return one;
+  }
+  // The books let a dire boar grow from seven hit dice to sixteen: here by one for each level of whoever plays past the
+  // one that it comes at, each worth what its own are.
+  private static readonly dice = { own: 7, most: 16, from: 10 } as const;
+  private static grown(one: Fighter, level: number): Fighter {
+    const { own, most, from } = this.dice, dice = Math.min(most, own + Math.max(0, level - from));
+    const hp = Math.round(one.maxHp * dice / own);
+    return Object.assign(one, { hp, maxHp: hp });
   }
   // A captain has a spear for the sword of its calling.
   private static spears(one: Fighter): Fighter {

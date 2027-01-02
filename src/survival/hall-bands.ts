@@ -27,6 +27,7 @@ export class HallBands {
       gnoll: { from: 255, every: 10, band: 3, most: 9 },
       // It comes alone, when it is its time, and in no band (DR-745).
       captain: { from: Infinity, every: 1, band: 0, most: 0 },
+      boar: { from: Infinity, every: 1, band: 0, most: 0 },
     };
   // From when more and more of them come in each band, and may be there at once, in place of rats (HallTide.many); how
   // many seconds it takes to be as many again; and how many times as many they come to be (rises). There were more of

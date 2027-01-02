@@ -46,7 +46,7 @@ export class HallSound {
   }
   told(r: Happening, rats: HallRats, you: Point): void {
     const at = 'at' in r ? r.at : 'who' in r && r.who ? rats.stands(r.who) : undefined;
-    if (at) { this.spears(r, at, you); }
+    if (at) { this.spears(r, at, you); this.boar(r, at, you); }
     if (!at || (r.kind !== 'draws' && r.kind !== 'whirls' && r.kind !== 'throws' && r.kind !== 'breaks'
       && r.kind !== 'strokes' && r.kind !== 'heaves' && r.kind !== 'circled' && r.kind !== 'parries'
       && r.kind !== 'leaps' && r.kind !== 'treads' && r.kind !== 'sinks')) { return; }
@@ -98,6 +98,26 @@ export class HallSound {
       default:
         HallSound.note(on, to, { from: 74, to: 30, loud: 0.7, long: 0.34 });
         this.hiss(on, to, { from: 800, to: 130, narrow: 0.8, loud: 0.44, long: 0.28 });
+    }
+  }
+  // A boar: its breath as its head goes down, its hooves, and the wall that it meets.
+  private boar(r: Happening, at: Point, you: Point): void {
+    if (r.kind !== 'lowers' && r.kind !== 'rushes' && r.kind !== 'crashes') { return; }
+    const on = this.context(), to = on && HallSound.from(on, at, you);
+    if (!on || !to) { return; }
+    if (r.kind === 'lowers') {
+      const snorts = { from: 520, to: 180, narrow: 1.6, loud: 0.3, long: 0.22 };
+      for (const after of [0, 0.3]) { this.hiss(on, to, { ...snorts, after }); }
+    }
+    if (r.kind === 'rushes') {
+      const hoof = { from: 260, to: 80, narrow: 1.1, loud: 0.5, long: 0.06 };
+      for (let after = 0; after < r.lasts; after += 0.15) {
+        for (const two of [0, 0.045]) { this.hiss(on, to, { ...hoof, after: after + two }); }
+      }
+    }
+    if (r.kind === 'crashes') {
+      HallSound.note(on, to, { from: 90, to: 32, loud: 0.8, long: 0.36 });
+      this.hiss(on, to, { from: 1100, to: 160, narrow: 0.7, loud: 0.5, long: 0.3 });
     }
   }
   // The wind of a blade, the lower of the greatest of three; and a dull beat under it where it has met anybody.
