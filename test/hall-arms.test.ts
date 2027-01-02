@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import { BuildTelling } from '../src/presentation/build-told';
 import { PackTelling } from '../src/presentation/pack-told';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallFight } from '../src/survival/hall-fight';
@@ -77,8 +78,9 @@ describe('a warrior in the hall', () => {
     expect(new HallSelf(HallCast.you([0, 0], 'warrior'), 'warrior').lessons).toEqual(['planted', 'headlong', 'seize']);
   });
   test('is told a stroke where a mage is told a signature, and has no places for spells', () => {
-    const told = new PackTelling(new HallSelf(HallCast.you([0, 0], 'warrior'), 'warrior').pack).told;
+    const { pack } = new HallSelf(HallCast.you([0, 0], 'warrior'), 'warrior'), { told } = new PackTelling(pack);
+    expect(new BuildTelling(pack).told.places).toEqual([]);
     const stroke = told.numbers.find(n => n.id === 'harm')!;
-    expect([stroke.label, stroke.value, stroke.note, told.spells]).toEqual(['Stroke', '1d8+2', 'Longsword, slashing', []]);
+    expect([stroke.label, stroke.value, stroke.note]).toEqual(['Stroke', '1d8+2', 'Longsword, slashing']);
   });
 });

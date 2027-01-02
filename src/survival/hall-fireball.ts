@@ -32,15 +32,15 @@ export class HallFireball implements Stands {
   private static readonly flare = { least: 5, most: 6, far: 1.9 } as const;
   // Who was burning as the last one burst.
   private lit = new Set<string>();
-  private ready = 0;
+  protected ready = 0;
   private many = 0;
   // From which tick it lies in the hand, gathered; and those that fly.
   private held?: number;
   private flies: Thrown[] = [];
-  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) {}
+  constructor(readonly ability: string, protected readonly around: Around, readonly cast: Cast) {}
   on(tick: number): void {
     const { around } = this, { gathers, least } = HallFireball;
-    for (const ball of this.flies.filter(b => tick >= b.at)) { this.bursts(ball, tick); }
+    this.lands(tick);
     if (this.flies.length || tick < this.ready) { return; }
     if (this.held === undefined) {
       if (around.foes().filter(this.seen.bind(this)).length < least) { return; }
@@ -49,12 +49,23 @@ export class HallFireball implements Stands {
     }
     if (tick >= this.held) { this.throws(tick); }
   }
+  // Those that have come to where they burst.
+  protected lands(tick: number): void {
+    for (const ball of this.flies.filter(b => tick >= b.at)) { this.bursts(ball, tick); }
+  }
+  // One that bursts at a place, and is thrown by nobody.
+  protected sets(to: Place, far: number, at: number): void {
+    const { force, on, again } = this.cast, id = ++this.many;
+    for (let n = 0; n <= again; n++) {
+      this.flies.push({ id, to, far, at: at + n * HallClock.ticks, force: force / 2 ** n, on: n ? [] : on });
+    }
+  }
   private seen({ at }: Body): boolean {
     const { around: { player: { at: [x, y] }, ground, sees } } = this, [wide, tall] = sees();
     return Math.abs(at[0] - x) <= wide && Math.abs(at[1] - y) <= tall && HallSpace.far([x, y], at) <= HallFireball.reach
       && ground.clear([x, y], at);
   }
-  private get far(): number {
+  protected get far(): number {
     return HallFireball.far * this.cast.large * (this.cast.many > 1 ? HallFireball.lesser : 1);
   }
   // At whomever most others will be near by the time that it comes, and each of several at others. While there is no

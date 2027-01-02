@@ -23,6 +23,7 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 
 // Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
+//     --build=<first|sphere|rope>   and others that are only to be tried
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
@@ -37,12 +38,33 @@ export class HallBuilds {
       charms: { slots: { area: 'fork', aura: 'fork', signature: 'fork' }, grafts: { magic_missile: ['fork'] } } },
   };
   private static readonly level = 15;
+  // And some that are no way of their own, to be tried: whoever has just begun, with what the signature is then; one
+  // with a great sphere in its place (DR-773); and one with a rope (DR-759).
+  private static readonly tried: Readonly<Record<string, Partial<Kept>>> = {
+    first: { level: 1, tick: 20 * HallClock.ticks, found: [], spells: [], charms: {}, things: [], holds: true },
+    sphere: { level: 8, tick: 120 * HallClock.ticks, found: [], spells: ['burning_hands', 'fireball'],
+      charms: { signs: 'fireball' }, holds: true },
+    rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['burning_hands', 'fireball'],
+      places: { rope: 'primary', fireball: 'aura' }, charms: {}, holds: true },
+  };
   // The run that is kept, taken up by one of them.
   static of(name: string, kept: Kept): Kept {
+    const tried = this.tried[name];
+    if (tried) {
+      const foes = tried.level === 1 ? this.rats(kept.at) : kept.foes.slice(0, 12);
+      return { ...kept, got: 0, foes, gold: [], ...tried };
+    }
     const build = (this.all as Readonly<Record<string, Build>>)[name];
     if (!build) { throw new Error(`No build ${name}: ${Object.keys(this.all).join(', ')}`); }
     return { ...kept, level: this.level, got: 0, spells: build.spells, charms: build.charms,
       primary: build.primary };
+  }
+  // Two rings of them about a place.
+  private static rats([x, y]: Place): Kept['foes'] {
+    return Array.from({ length: 24 }, (_, n) => {
+      const turn = n * Math.PI / 6, far = n < 12 ? 5 : 8;
+      return ['rat', false, n + 1, x + Math.cos(turn) * far, y + Math.sin(turn) * far, 2] as const;
+    });
   }
   private static plays(key: string, kept: Kept, { build, by }: Pick<Went, 'build' | 'by'>, seconds: number): Went {
     const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));

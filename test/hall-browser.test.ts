@@ -138,8 +138,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     const at = await line.textContent(), stood = await page.evaluate(() => document.title);
     await page.waitForTimeout(1300);
     expect(await line.textContent()).toBe(at);
-    await page.locator('[data-cell="weapon"]').dblclick();
-    await page.locator('.pack-tile', { hasText: 'Staff' }).waitFor();
+    await page.locator('.build-line', { hasText: 'Staff, worn' }).click();
+    await page.locator('.build-line', { hasText: /^Staff(?!, worn)/ }).waitFor();
     await page.keyboard.press('Escape');
     await things.waitFor({ state: 'hidden' });
     expect([await page.evaluate(() => document.title), await how.innerText()]).toEqual([stood,
@@ -182,15 +182,13 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     // The list of them is behind a key.
     await frame.locator('.arena-frame').press('l');
     await frame.getByRole('button', { name: 'Arena last' }).click();
-    // By Escape their things are opened, and the way out is pressed for there.
-    const escapes = async (): Promise<void> => {
-      await page.keyboard.press('Escape');
-      await frame.getByRole('button', { name: 'Leave the run' }).click();
-    };
-    for (const back of [escapes, async () => frame.locator('.arena-away').click()]) {
+    // By Escape their things are opened, and the way out is pressed for there; until it is light it is nothing.
+    for (const back of ['Leave the run', '']) {
       await frame.getByRole('button', { name: 'Arena the-undercroft' }).click();
       await frame.locator('.hall-line').filter({ hasText: /^5 of 5 hit points/ }).waitFor();
-      await back();
+      await frame.locator('.arena-frame:not([data-away])').waitFor();
+      if (back) { await page.keyboard.press('Escape'); }
+      await (back ? frame.getByRole('button', { name: back }) : frame.locator('.arena-away')).click();
       await chosen.filter({ hasText: 'Arena over' }).waitFor();
     }
     await frame.getByRole('button', { name: 'Back' }).click();

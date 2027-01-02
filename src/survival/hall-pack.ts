@@ -11,11 +11,14 @@ import { Amounts } from '../rules/amounts';
 import { Burden } from '../rules/burden';
 import { Fighting } from '../rules/fighting';
 import { Pace } from '../rules/pace';
+import { slotNames, type Charmed, type SlotName } from '../rules/charms';
 import type { Socket } from '../rules/shots';
 import { Sockets } from '../sockets';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallNames } from './hall-names';
+import { HallPlaces } from './hall-places';
+import type { SpellId } from './hall-types';
 
 // What is read of whoever plays, each a number of the rules': their hit points at the most, their armour class, which
 // is better the lower it is, their pace, in hundredths of an ordinary one (Pace), and the harm that one bolt of their
@@ -36,7 +39,8 @@ export class HallPack {
   // A mage of the third level, from which the books have one cast Web, with a dozen things out of the catalogue in the
   // pack, and taught what can stand in a slot: the signature in the first, where it stays, and these.
   static readonly level = 3;
-  static readonly spells: readonly string[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield', 'fireball'];
+  static readonly spells: readonly string[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield', 'fireball',
+    'ray_of_frost'];
   static readonly things: readonly string[] = ['boots_of_speed', 'greater_boots_of_speed', 'ring_of_protection',
     'ring_of_minor_protection', 'ring_of_fire_resistance', 'bracers_of_defense', 'cloak_of_protection',
     'cloak_of_swiftness', 'singing_stone', 'round_shield', 'longsword', 'rams_horn', 'long_needle', 'looking_glass'];
@@ -74,16 +78,96 @@ export class HallPack {
     const all = [...abilities, ...learnedAbilities];
     return [HallCast.spells().signature.ability, ...HallLessons.ids].filter(id => all.includes(id));
   }
-  // A spell to a place, and a charm to the socket of one; out again, with no place said. Why not, in words, where not.
-  stands(spell: string, at?: number): string | undefined {
-    const now = this.sockets.findIndex(s => s.spell === spell);
-    if (now === 0 || at === 0) { return 'The signature stays where it is'; }
+  // From which place on they are a second in a slot, which is the area's (Masteries); and which slot each is.
+  static readonly second = 4;
+  // And the number of the signature's place, which has no socket: what stands there is with the charms (Charmed.signs).
+  static readonly signature = 9;
+  static slot(n: number): SlotName {
+    return n === this.signature ? 'signature' : n < this.second ? slotNames[n]! : 'area';
+  }
+  // What a thing of theirs is to the table of the places (HallPlaces): a spell by its name, and all else by what it is
+  // in the catalogue.
+  kind(id: string): string { return this.thing(id)?.definition ?? id; }
+  // Where one of them stands, if it stands anywhere.
+  at(id: string): number {
+    const at = this.sockets.findIndex(s => s.spell === id || s.thing === id);
+    return at < 0 && this.creature.state.charms?.signs === id ? HallPack.signature : at;
+  }
+  // The spell that they have from the first, which the signature lets go until there is another.
+  static get first(): string { return HallCast.spells().signature.ability; }
+  // What stands in a place.
+  stood(n: number): string | undefined {
+    const { spell, thing } = this.sockets[n] ?? {};
+    return n === HallPack.signature ? this.creature.state.charms?.signs : spell ?? thing;
+  }
+  // A spell or a tool goes to a place, with all that is on it. What stood there comes to where this one was, if it has
+  // a way to go off there, and else goes back among their things; and so does a charm that stood there alone. The first
+  // spell of all is in the signature's place whenever no other is, and leaves no place for that.
+  puts(id: string, to: number): string | undefined {
+    const { signature } = HallPack, from = this.at(id), other = this.stood(to);
+    if (!HallPlaces.of(this.kind(id), HallPack.slot(to))) { return `${this.name(id)} does not go there`; }
+    if (from === to || (to !== signature && !this.sockets[to])) { return undefined; }
+    if (to === signature && id === HallPack.first) { this.signed(); return undefined; }
+    const back = this.swaps(id, to) ? other : undefined, places = this.moved(id, to, back);
+    return this.tries(() => { this.changes(state => {
+      state.sockets = places;
+      if (to === signature || from === signature) { HallPack.signs(state, to === signature ? id : back); }
+      HallPack.alone(state, HallPack.slot(to), from < 0 ? undefined : HallPack.slot(from));
+    }); });
+  }
+  // The sockets once it is there. back: what comes to where it was.
+  private moved(id: string, to: number, back?: string): Socket[] {
+    const places = this.sockets.map(s => ({ ...s })), from = this.at(id), was = places[to];
+    const one = places[from] ?? (this.known.includes(id) ? { spell: id } : { thing: id });
+    if (places[from]) { places[from] = back ? was ?? { spell: back } : {}; }
+    if (places[to]) { places[to] = one; }
+    return places;
+  }
+  private signed(id?: string): void { this.changes(state => { HallPack.signs(state, id); }); }
+  private static signs(state: Creature['state'], id?: string): void {
+    const charms: Charmed = { ...state.charms };
+    delete charms.signs;
+    state.charms = id ? { ...charms, signs: id } : charms;
+  }
+  // A charm that stood alone where something has come goes to where that was, if it does anything there.
+  private static alone(state: Creature['state'], to: SlotName, from?: SlotName): void {
+    const { slots = {}, ...charms }: Charmed = state.charms ?? {}, lone = slots[to], others = { ...slots };
+    if (!lone || to === 'signature') { return; }
+    delete others[to];
+    if (from && from !== 'signature' && HallLessons.charms[lone]?.alone[from]) { others[from] ??= lone; }
+    state.charms = { ...charms, slots: others };
+  }
+  // Whether what stands in a place would come to where this one is.
+  swaps(id: string, to: number): boolean {
+    const from = this.at(id), other = this.stood(to);
+    return from >= 0 && !!other && !!HallPlaces.of(this.kind(other), HallPack.slot(from));
+  }
+  name(id: string): string {
+    const thing = this.thing(id);
+    return thing ? this.catalog.get(thing.definition).name : HallLessons.all[id as SpellId].name;
+  }
+  // A spell to a place whatever the table says of it, as one is learned, and whatever charm is there stays there; out
+  // again, with no place said.
+  stands(spell: string, to?: number): string | undefined {
+    const at = this.at(spell);
     return this.tries(() => {
-      if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
-        Sockets.leaves(this.store, HallNames.you, now);
+      if (to !== undefined) { Sockets.stands(this.store, HallNames.you, spell, to); } else if (at >= 0) {
+        Sockets.leaves(this.store, HallNames.you, at);
       }
     });
   }
+  // Out of its place, and among their things.
+  leaves(id: string): void {
+    const at = this.at(id);
+    if (at === HallPack.signature) { this.signed(); } else if (at >= 0) {
+      this.changes(state => { state.sockets = this.sockets.map((s, n) => n === at ? {} : s); });
+    }
+  }
+  private changes(how: (state: Creature['state']) => void): void {
+    const lease = this.store.acquire([HallNames.you]);
+    try { how(lease.creatures[0]!.state); lease.commit(lease.creatures); } finally { lease.release(); }
+  }
+  // A charm that was found, to the socket of a place; out again, with no place said. Why not, in words, where not.
   sets(charm: string, at?: number): string | undefined {
     return this.tries(() => { if (at === undefined) { Sockets.draws(this.store, HallNames.you, charm); } else {
       Sockets.sets(this.store, HallNames.you, charm, at); } });

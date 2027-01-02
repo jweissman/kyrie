@@ -3,15 +3,14 @@ import { Content } from '../content';
 import type { ItemInstance } from '../creature';
 import { PresentationResources } from '../ports/presentation-resources';
 import { Amounts, type Die } from '../rules/amounts';
+import type { Shot } from '../rules/shots';
 import { Spellcasting } from '../rules/spellcasting';
 import { HallCast } from '../survival/hall-cast';
 import { HallPack, type Made, type Reading, type Readings } from '../survival/hall-pack';
 import { HallSignature } from '../survival/hall-signature';
-import { HallSkins } from '../survival/hall-skins';
 import { DrawnEmblems } from './drawn-emblems';
 import { EmblemCategories } from './emblem-categories';
 import { MechanicsText } from './mechanics-text';
-import { PackSpells, type Sphered } from './pack-spells';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
 import { WearTold } from './wear-told';
@@ -24,61 +23,28 @@ export type PackWould = Partial<Record<Reading, string>>;
 // fits; and why it may not be worn, if it may not. would: what its being put on would change, by what comes off for it
 // ('' where nothing has to, or where that is left to the rules); of a thing that is worn, its being taken off.
 export interface PackThing { id: string; name: string; picture?: string; mark?: string; says: string; does: string;
-  slot?: string; not?: string; off: readonly string[]; would: Readonly<Record<string, PackWould>>;
-  at?: Readonly<Record<string, PackPlace>>; first?: string }
-// Of a spell, or a charm for one: what the spell in a place would do with it there, or why it cannot go there. Each
-// tells it of every place (PackThing.at), and the place it goes to when none is pointed at (first).
-export interface PackPlace { does?: string; not?: string }
+  slot?: string; not?: string; off: readonly string[]; would: Readonly<Record<string, PackWould>> }
 // A place of the body: the catalogue's slot, the cell it is drawn in, and the thing there.
 export interface PackCell { slot: string; cell: string; label: string; thing?: string }
-// A spell's slot, the first the signature's, and the cells of it and of its socket: the spell that stands there and
-// what it does now, and the charm set in it.
-export interface PackSpell { cell: string; socket: string; name?: string; does: string; thing?: string; charm?: string;
-  signature?: true }
-export interface PackTold { numbers: readonly PackNumber[]; cells: readonly PackCell[]; pack: readonly string[];
-  things: Readonly<Record<string, PackThing>>; spells: readonly PackSpell[]; load: string }
-// What a hand asks of the pack. off: what is to come off for it, where one of two was pointed at; at: the cell, for a
-// spell or a charm.
-export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: string };
+export interface PackTold { numbers: readonly PackNumber[]; cells: readonly PackCell[];
+  things: Readonly<Record<string, PackThing>> }
 
 // The pack in the words and the pictures of the game, for whatever page draws it (OR-14294). All that a drag could
 // change is told with it, so that a page asks for nothing while the hand moves.
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
-  // What the sphere of the signature is at the level that they are, and with the spells and the charm that they have.
-  private get sphere(): Sphered {
-    const { creature: { base: { level }, state: { charms } }, sockets } = this.pack;
-    const skins = HallSkins.of(sockets.flatMap(s => s.spell ?? []), charms?.slots?.signature);
-    return { times: HallSignature.grown(level, HallCast.missiles(level)).times, stacked: HallSkins.says(skins) };
+  // How many of the spell's own blows the sphere of the signature is worth.
+  private get sphere(): { times: number } {
+    const { base: { level } } = this.pack.creature;
+    return HallSignature.grown(level, HallCast.missiles(level));
   }
   constructor(readonly pack: HallPack) {}
-  // What it asked done, by the game's own acts: why not, where it could not be.
-  does(asked: PackAsked): string | undefined {
-    const { pack } = this, id = 'doffs' in asked ? asked.doffs : asked.wears, spell = PackSpells.of(pack, id);
-    if (spell || this.charm(id)) {
-      const cell = 'doffs' in asked ? undefined : asked.at ?? this.told.things[id]?.first;
-      if (!cell && 'wears' in asked) { return this.told.things[id]?.not; }
-      const at = cell === undefined ? undefined : Number(cell.slice(-1));
-      return spell ? pack.stands(spell, at) : pack.sets(id, at);
-    }
-    if ('doffs' in asked) { pack.doffs(id); return undefined; }
-    return pack.wears(id, asked.off);
-  }
-  private charm(id: string): boolean {
-    const item = this.pack.thing(id);
-    return !!item && !!this.pack.catalog.get(item.definition).socket;
-  }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack, this.sphere), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: this.called(id), ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
-    cells: this.cells(), spells: spells.told,
-    pack: [...pack.things.filter(i => !i.equipped && !set.includes(i.id)).map(i => i.id), ...spells.kept],
-    things: Object.fromEntries([...pack.things.map(i => [i.id, this.thing(i, now, spells)] as const),
-      ...spells.things]),
-    load: WornSlots.load(pack.catalog, pack.creature).said };
+    cells: this.cells(), things: Object.fromEntries(pack.things.map(i => [i.id, this.thing(i, now)] as const)) };
   }
   private called(id: Reading): string {
     return { hits: 'Hit points', armour: 'Armour class', pace: 'Pace',
@@ -151,17 +117,16 @@ export class PackTelling {
     return out;
   }
   private static readonly place: Readonly<Record<string, string>> = { weapon: 'In hand', ring: 'Ring' };
-  private thing(i: ItemInstance, now: Readings, spells: PackSpells): PackThing {
+  private thing(i: ItemInstance, now: Readings): PackThing {
     const { catalog } = this.pack, of = catalog.get(i.definition), kind = catalog.definition(i.definition);
     const plate = PresentationResources.itemPlates().kind(i.definition, catalog)?.src;
     const mark = plate ? undefined : DrawnEmblems.of(of.socket ? 'items:charm' : EmblemCategories.thing(of.name))?.src;
     const off = i.equipped ? [] : this.pack.instead(i.id).map(o => o.id);
     const tries = of.slot ? (off.length ? off : ['']).map(o => [o, this.tried(i, o, now)] as const) : [];
     const not = of.slot ? tries.find(t => typeof t[1] === 'string')?.[1] as string | undefined : PackTelling.unworn;
-    const set = of.socket ? spells.charm(i.id) : not ? { not } : {};
     return { id: i.id, name: Words.upper(of.name), says: kind?.description ?? '', off,
       does: [this.says(i.definition), WearTold.says(of, i)].filter(Boolean).join('. '),
-      ...plate && { picture: plate }, ...mark && { mark }, ...of.slot && { slot: of.slot }, ...set,
+      ...plate && { picture: plate }, ...mark && { mark }, ...of.slot && { slot: of.slot }, ...not && { not },
       would: not ? {} : Object.fromEntries(tries) as PackThing['would'] };
   }
   private static readonly unworn = 'It is not a thing to be worn.';
@@ -180,6 +145,13 @@ export class PackTelling {
     const all = MechanicsText.full(use);
     return here ? all.replace(/^Heal one ally for/, 'heals') : all;
   }
+  // What a charm does to a spell.
+  static socketed({ back, through, springs }: Shot): string {
+    return `${[...back ? ['throws back whoever it harms'] : [],
+      ...through ? [`goes on through to ${through === 1 ? 'the next' : `the next ${through}`} behind`] : [],
+      ...springs ? [`springs on to ${springs === 1 ? 'another' : `${springs} others`}, for half the harm`] : []]
+      .join(', and ')}.`;
+  }
   // What a thing does, in the words its card has for it; and its pace, which no card of the main game says, for nothing
   // there goes by it yet (OR-14305). here: only what it does in the hall, where no fight begins.
   says(kind: string, here = false): string {
@@ -190,8 +162,7 @@ export class PackTelling {
       ...spares ? ['takes one blow whole, and flies apart'] : [],
       ...here ? [] : MechanicsText.hooks(hooks), ...use ? [PackTelling.used(use, here)] : []];
     if (socket) {
-      const says = PackSpells.says(socket).join(' ');
-      return `In a spell's socket: ${says.charAt(0).toLowerCase()}${says.slice(1)}`;
+      return `On a spell, it ${PackTelling.socketed(socket)}`;
     }
     return Words.upper(all.join('; '));
   }

@@ -12,7 +12,7 @@ export class HallOffers {
   // At which levels a charm is offered, the second among them, as whoever is new to it comes that far; at all others a
   // spell, while there is one to be had.
   private static readonly charms: readonly number[] = [2, 4, 5, 7, 8, 10];
-  // At which of those it is the signature's own, where that has none yet: a choice of how its sphere goes.
+  // At which of those it is the signature's own, where that has none yet: a choice of how it goes off.
   private static readonly signs = 5;
   private static readonly most = 3;
   constructor(private readonly draws: HallDraws) {}

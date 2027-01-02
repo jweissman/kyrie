@@ -1,18 +1,22 @@
 import { Charms } from '../rules/charms';
+import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
+import { HallLying } from './hall-lying';
 import { HallNova, type Novas } from './hall-nova';
+import { HallParts } from './hall-parts';
 import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
-import type { Body, Bolt, Ground, Happening, Place, Signature, Skins, Slot } from './hall-types';
+import { HallVolley } from './hall-volley';
+import type { Body, Bolt, Ground, Happening, Place, Signature, Signed, Slot } from './hall-types';
 
 // What the shots ask of the fight: whoever plays, and whether they can do anything; from where a spell goes off, and
 // from where only one bolt of it does (lesser); the foes there are now; to be told; and to have the rules settle a
-// bolt that has come to somebody; and of the sphere of the signature, what it is clothed in, and what that does.
+// bolt that has come to somebody; and of the signature, what stands in its place, and what its sphere does.
 interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; lesser(): readonly Place[];
   foes(): readonly Body[];
   say(what: Happening): void;
-  lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void; skins(): Skins;
-  nova: Pick<Novas, 'lights' | 'chills' | 'throws' | 'draws'> }
+  lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void; signs(): Signed;
+  nova: Pick<Novas, 'strikes' | 'chills' | 'throws' | 'draws'> }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
 // reach; the signature, let go by the hand toward a place; and every bolt of theirs in the air.
@@ -24,15 +28,20 @@ export class HallShots {
   private readonly ready: number[];
   private many = 0;
   private readonly nova: HallNova;
+  private readonly volley: HallVolley;
+  private readonly lying: HallLying;
   // How much further than its reach a thing will fly after somebody who goes away from it; and how wide a bolt is.
   private static readonly after = 1.25;
   private static readonly round = 0.15;
   constructor(private readonly fight: Fight, private readonly ground: Ground, private readonly slots: readonly Slot[],
     private readonly signature?: Signature) {
     this.ready = slots.map(() => 0);
+    this.lying = new HallLying(fight);
     this.nova = new HallNova({ names: this.names.bind(this), near: this.near.bind(this),
       about: this.about.bind(this), say: fight.say,
-      strikes: fight.lands, breaks: fight.breaks, ...fight.nova });
+      breaks: fight.breaks, ...fight.nova });
+    this.volley = new HallVolley({ at: this.at.bind(this), near: this.near.bind(this), looses: this.each.bind(this),
+      draws: this.nova.drawn.bind(this.nova) });
   }
   // Each slot that is ready goes off, if there is anybody to go off at. It waits for somebody, and is not wasted.
   casts(tick: number): void {
@@ -60,12 +69,21 @@ export class HallShots {
     }
     return out;
   }
-  // The signature, from where whoever plays stands (HallNova).
+  private at(): Place { return this.fight.player.at; }
+  // One of many that go at once, which goes as any other of its kind.
+  private each(slot: Signature, at: Place, to: Body): void {
+    this.looses({ ...slot, times: 1, cast: this.slots.find(s => s.ability === slot.ability)?.cast ?? slot.cast },
+      { at, to: to.fighter.id, left: slot.far * HallShots.after });
+  }
+  // The signature, from where whoever plays stands, by the spell that is in its place.
   signed(): boolean {
     const { signature, fight: { player: { at } } } = this;
     if (!signature || !this.fight.able()) { return false; }
     this.fight.say({ kind: 'signs', at });
-    this.nova.signed(signature, at, this.fight.skins());
+    const { spell, sphere, skins, large } = this.fight.signs();
+    if (sphere) { this.nova.signed({ ...signature, ability: spell, far: signature.far * large }, at, skins); } else {
+      this.volley.signed(signature, skins);
+    }
     return true;
   }
   private names(): number { return ++this.many; }
@@ -84,7 +102,9 @@ export class HallShots {
     const { player: { fighter: { shots } } } = this.fight, charm = shots?.[ability], springs = charm?.springs;
     this.sends({ ability, pace: pace / HallClock.ticks, ...where, times, wide,
       back: HallShots.sum(back, charm?.back), through: HallShots.sum(through, charm?.through),
-      on: [...cast?.on ?? [], ...springs ? [{ does: 'springs' as const, many: springs }] : []], force: cast?.force });
+      on: [...cast?.on ?? [], ...springs ? [{ does: 'springs' as const, many: springs }] : []], force: cast?.force,
+      ...cast && cast.large > 1 && { burst: HallLying.bursts * (cast.large - 1) },
+      ...cast?.stays && { staying: cast.stays / 2 } });
   }
   private static sum(a = 0, b = 0): number | undefined { return a + b || undefined; }
   private sends(bolt: Omit<Bolt, 'id'>, from?: Body): void {
@@ -92,7 +112,8 @@ export class HallShots {
     const id = ++this.many, { ability, at, to, toward } = bolt, { at: own, fighter } = this.fight.player;
     this.bolts.push({ ...bolt, id });
     this.fight.say({ kind: 'looses', bolt: id, ability, by: from || at === own ? fighter.id : 'double', at,
-      ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id } });
+      ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id },
+      parts: HallParts.of(bolt, HallCast.flies / HallClock.ticks) });
   }
   // The most that are in the air at once.
   private static readonly most = 120;
@@ -145,6 +166,8 @@ export class HallShots {
   }
   flies(): void {
     this.nova.on();
+    this.volley.on();
+    this.lying.on();
     for (const bolt of this.bolts) { if (bolt.toward) { this.straight(bolt, bolt.toward); } else { this.follows(bolt);
       } }
     this.bolts = this.bolts.filter(b => b.left > 0);
@@ -193,5 +216,6 @@ export class HallShots {
     bolt.left = 0;
     this.fight.say({ kind: 'lands', bolt: bolt.id, on: foe.fighter.id, at: bolt.at });
     this.fight.lands(bolt, foe);
+    this.lying.lands(bolt, foe);
   }
 }

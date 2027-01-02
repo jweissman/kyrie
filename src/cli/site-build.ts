@@ -8,7 +8,7 @@ import { Handbooks } from '../handbook/handbooks';
 import { HandbookPublisher } from '../handbook/publish';
 import { BuildStamp } from '../session/build-stamp';
 import { HeadsMade } from './heads-made';
-import { PackTelling } from '../presentation/pack-told';
+import { BuildTelling } from '../presentation/build-told';
 import { HallPack } from '../survival/hall-pack';
 import { CreaturesTold } from './creatures-told';
 import { ScriptText } from './script-text';
@@ -231,7 +231,7 @@ export class SiteBuild {
     const from = join(this.root, 'web/arenas/pack'), to = join(out, 'arenas/pack');
     BattleRoll.whole();
     const page = await Bun.build({ entrypoints: [join(from, 'pack-main.ts')], target: 'browser', format: 'iife',
-      outdir: to, naming: 'pack.js', minify: true, define: { KYRIE_PACK: JSON.stringify(new PackTelling(HallPack.mage()).told) } });
+      outdir: to, naming: 'pack.js', minify: true, define: { KYRIE_PACK: JSON.stringify(new BuildTelling(HallPack.mage()).told) } });
     const rules = await Bun.build({ entrypoints: [join(from, 'pack-worker.ts')], target: 'browser', format: 'iife',
       outdir: to, naming: 'pack-rules.js', minify: true, plugins: SiteBuild.engines, define: SiteBuild.ruled() });
     if (!page.success || !rules.success) { throw new AggregateError([...page.logs, ...rules.logs], 'Pack build failed'); }

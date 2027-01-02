@@ -1,4 +1,4 @@
-import type { PackAsked, PackTold } from '../../../src/presentation/pack-told';
+import type { BuildAsked, BuildTold } from '../../../src/presentation/build-told';
 import type { Kept } from '../../../src/survival/hall-kept';
 import type { Calling, Hand, Place, Receipt, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
@@ -10,11 +10,12 @@ import type { Floor } from './hall-room';
 // whoever plays, or only to be shown them.
 export interface Trod extends Hand { at: Place }
 export type Told = { key: string; calling?: Calling; floor?: Floor; from?: Kept } | { trod: readonly Trod[] }
-  | { pack: PackAsked | 'shown' };
+  | { pack: BuildAsked | 'shown' };
 // One tick of a film of something that can be chosen (HallFilm), told as the run's own are; and where whoever plays is
-// in it. across: how many squares of it are seen.
+// in it. across: how many squares of it are seen. tells: at which of its ticks the most is seen of what was chosen.
+// share: how much of all that is shown with it is this one, by how long they are.
 export interface Filmed { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>; at: Place }
-export interface Film { across: number; all: readonly Filmed[] }
+export interface Film { across: number; tells: number; share: number; all: readonly Filmed[] }
 // The worker: that the run is ready, and how whoever plays stands; and what has happened, how they stand after it, and
 // where each rat is, as HallRats tells it. The film of what a level
 // offers, and which of those it is of. And their things, as they are after what was asked; not: why it was
@@ -24,4 +25,4 @@ export type Said = { ready: Standing }
   | { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>;
     found?: readonly string[] }
   | { film: Film; n: number }
-  | { pack: PackTold; you: Standing; not?: string };
+  | { pack: BuildTold; you: Standing; not?: string };

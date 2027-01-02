@@ -17,8 +17,9 @@ import { Targeting } from './targeting';
 // - springs: it leaps from whoever it harmed to so many others, wherever they stand, each leap with half the harm (the
 //   SRD's chain: Chain).
 export interface Shot { back?: number; through?: number; springs?: number }
-// A place for a spell, the spell that stands there, and the charm in its socket, by its id in the inventory.
-export interface Socket { spell?: string; charm?: string }
+// A place for a spell, the spell that stands there, and the charm in its socket, by its id in the inventory; or a thing
+// that stands there and no spell, by its id too (DR-759).
+export interface Socket { spell?: string; charm?: string; thing?: string }
 type Strike = (effect: Effect, target: Fighter) => boolean;
 interface Lands { actor: Fighter; shot: Shot; context: EffectContext; strike: Strike }
 

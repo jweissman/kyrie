@@ -8,6 +8,7 @@ import { HallRoom } from '../web/arenas/hall/hall-room';
 import { HallRules } from '../web/arenas/hall/hall-rules';
 import type { Said, Told, Trod } from '../web/arenas/hall/hall-told';
 import { HallUnder } from '../web/arenas/hall/hall-under';
+import { HallParts } from '../src/survival/hall-parts';
 import { HandWalk } from '../web/arenas/hall/hand-walk';
 import { ArenaGround } from '../web/arenas/arena-ground';
 
@@ -77,7 +78,8 @@ describe('the hand in the plain hall', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')), at = [30, 14] as const;
     worker.says({ ready: Far.fresh });
     worker.tells([], [3, ...at]);
-    worker.tells([{ kind: 'looses', bolt: 1, ability: 'magic_missile', by: 'you', to: 'rat-3', at: start, tick: 1 },
+    worker.tells([{ kind: 'looses', bolt: 1, ability: 'magic_missile', by: 'you', to: 'rat-3', at: start, tick: 1,
+      parts: HallParts.none },
       { kind: 'lands', bolt: 1, on: 'rat-3', at, tick: 9 }, { kind: 'falls', who: 'rat-3', at, tick: 9 },
       { kind: 'leaves', spark: 1, at, tick: 9 }]);
     play.on(frame, { asked: [] });
@@ -185,7 +187,8 @@ describe('a run in the hall as a painter is told of it', () => {
   test('keeps where a bolt broke and how the rat it met was struck, for whoever draws effects', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')), [x, y] = start;
     worker.says({ ready: Far.fresh });
-    const loosed = { kind: 'looses', bolt: 1, ability: 'magic missile', by: 'you', to: 'rat-7', at: start, tick: 1 };
+    const loosed = { kind: 'looses', bolt: 1, ability: 'magic missile', by: 'you', to: 'rat-7', at: start, tick: 1,
+      parts: HallParts.none };
     worker.tells([loosed as Receipt], [7, x + 3, y]);
     play.on(frame, { asked: [] });
     worker.tells([{ kind: 'lands', bolt: 1, on: 'rat-7', at: [x + 3, y], tick: 9 }], [7, x + 3, y]);

@@ -1,18 +1,19 @@
 import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
-import { Charms, type Charmed } from '../rules/charms';
+import { Charms, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
+import type { Filming } from './hall-film';
 import { HallGoing } from './hall-going';
 import type { Kept } from './hall-kept';
 import { HallJars } from './hall-jars';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallOffers } from './hall-offers';
-import type { HallPack } from './hall-pack';
+import { HallPack } from './hall-pack';
 import { HallRules } from './hall-rules';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
@@ -40,6 +41,7 @@ export class HallRun {
   private next = 0;
   readonly things: HallThings;
   private readonly missile: Slot;
+  private readonly reach: number;
   private readonly storm: Signature;
   private readonly self: HallSelf;
   // The signature, when it last went off, and for how many ticks after that nothing that falls fills it: it would else
@@ -68,7 +70,8 @@ export class HallRun {
     this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.things = new HallThings(ground, this.draws, this.say.bind(this));
-    [this.missile, this.storm] = [slot, signature];
+    [this.missile, this.storm, this.reach] = [slot, signature, slot.reach];
+    this.signature.costs = this.costs;
   }
   // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still.
   // What is put on or taken off there tells in the fight once it has been read again (dressed).
@@ -79,12 +82,27 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    const all = this.stands;
+    this.fight.slots.holds(all.map(s => s.of), this.self.charms, Object.fromEntries(all.map(s => [s.of, s.slot])));
+    // The missile goes off by itself only as it stands in the first place.
+    this.missile.reach = all.some(s => s.of === this.missile.ability) ? this.reach : 0;
     this.fight.arms?.holds(this.self.arms);
+    this.signature.costs = this.costs;
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
-  // What is grafted on each of their spells.
-  get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
+  // What it costs to let go, for a great sphere, or for the leap of whoever fights with arms, beside the small ones.
+  private get costs(): number {
+    return this.calling !== 'mage' || this.fight.slots.signs.sphere ? HallSignature.sphere : 1;
+  }
+  // Each spell and tool of theirs that stands in a place, and which.
+  get stands(): readonly { slot: SlotName; of: string }[] {
+    return [...this.self.standing.map(({ slot, spell }) => ({ slot, of: spell })), ...this.self.tools];
+  }
+  // As they are for a film of what is offered (HallFilm).
+  get filming(): Omit<Filming, 'start'> {
+    const { level, self, self: { charms: { grafts, signs } } } = this;
+    return { level, ...grafts && { grafts }, signs, to: self.goes.bind(self) };
+  }
   // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
   private lie(): readonly Place[] { return this.last ? [] : this.sparks.lying.map(s => s.at); }
   get needs(): number { return HallLevels.needs(this.level); }
@@ -93,11 +111,11 @@ export class HallRun {
   won = false;
   get over(): boolean { return this.fight.over || this.won; }
   get standing(): Standing {
-    const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses }, player } } = this;
+    const { level, got, needs, fight: { tick, slots: { balls, panes, likenesses, about }, player } } = this;
     const { fighter, pace, slow = 1 } = player;
     return { tick, hp: Math.max(0, fighter.hp), of: fighter.maxHp, level, got, needs, pace: pace * slow,
       ready: this.signature.part(level), bleeds: HallRules.bleeds(fighter),
-      balls, panes, likenesses,
+      balls, panes, likenesses, ...about && { about },
       ...this.self.found && { things: this.self.found } };
   }
   // The next tick, as a fight has it. While spells are offered nothing goes on but the choice of one.
@@ -123,6 +141,7 @@ export class HallRun {
       this.leaves(foe, r.at);
       if (fight.tick > this.signed + HallRun.after) { this.signature.fills(HallRun.worth(foe), this.level); }
     }
+    for (const r of [...this.receipts]) { if (r.kind === 'spent') { this.self.loses(r.of); this.dressed(); } }
     this.sparks.gathers(fight.foes.filter(f => f.kind === 'ogre'));
     this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length);
     this.won = this.last && !fight.over && !this.due.length && !fight.foes.length;
@@ -154,14 +173,19 @@ export class HallRun {
   }
   // Taken up where another stood, before its first tick; and what there is to be told of it.
   resumes(kept: Kept): readonly Receipt[] {
-    const { tick, at, level, got, spells, charms, found, foes, gold, things, whole, primary } = kept;
+    const { tick, at, level, got, spells, charms, found, foes, gold, things, whole, primary, places = {} } = kept;
     const { fight, fight: { player } } = this;
     player.at = at;
     while (this.level < level) { this.got = this.needs; this.rises(); }
-    for (const spell of spells) { this.self.learns(spell as SpellId | ArmId); }
+    for (const spell of spells) {
+      this.self.learns(spell as SpellId | ArmId, spell === primary ? 'primary' : places[spell]);
+    }
+    // Another in the missile's place that is not among their spells is nothing there.
+    if (primary && !spells.includes(primary)) { this.self.pack.leaves(HallPack.first); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
+    for (const [of, slot] of Object.entries(places)) { if (found.includes(of)) { this.self.puts(of, slot); } }
     if (charms) { this.self.keeps(charms); }
-    if (primary) { [this.missile.reach, fight.slots.primary] = [0, primary]; }
+    if (charms?.signs) { this.self.signs(charms.signs); }
     this.dressed();
     [this.got, this.offers, this.receipts, fight.tick] = [got, undefined, [], tick];
     for (const [kind, great, n, x, y, hp] of foes) {
@@ -173,6 +197,7 @@ export class HallRun {
     for (const place of gold) { this.sparks.lays(place); }
     for (const [of, x, y] of things) { this.things.lays([x, y], of); }
     this.whole = !!whole;
+    if (kept.holds) { this.signature.fills(Infinity, this.level); }
     return this.receipts;
   }
   private enters(foe: Body): void { this.fight.enters({ ...foe }); }

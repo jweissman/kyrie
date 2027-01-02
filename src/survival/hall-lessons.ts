@@ -14,7 +14,7 @@ export class HallLessons {
   static readonly all: Readonly<Record<SpellId, { name: string; says: string; family: Family;
     slot?: SlotName }>> = {
     magic_missile: { name: 'Magic Missile', says: 'Goes after the nearest.',
-      family: 'missile' },
+      family: 'missile', slot: 'primary' },
     burning_hands: { name: 'Burning Hands', says: 'Flames at whoever comes close.',
       family: 'cone' },
     force_shield: { name: 'Shield', says: 'Stands up at a blow, and takes it.',
@@ -51,17 +51,26 @@ export class HallLessons {
   };
   // By how each goes, as the list of the books' spells has it (data/catalog/spell-families.json).
   static family(id: SpellId): Family { return this.all[id].family; }
+  // Which place each is made for.
+  static slot(id: SpellId): SlotName {
+    const { slot, family } = this.all[id];
+    return slot ?? (family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area');
+  }
   // What is offered even to one whose slots are all full, and then takes the place of the last of them.
   static readonly late: readonly SpellId[] = ['fireball', 'lightning_bolt', 'ice_storm', 'cone_of_cold'];
   // A mage has the lesser ones, which no level of the books teaches, from their school; here it is one of the choices.
   static readonly first: readonly SpellId[] = ['ray_of_frost'];
   // The missile is known from the beginning.
   static readonly ids = (Object.keys(this.all) as SpellId[]).filter(id => id !== 'magic_missile');
+  // Any of them, and the missile.
+  static has(id: string): id is SpellId { return id in this.all; }
   static is(id: string): id is SpellId { return (this.ids as readonly string[]).includes(id); }
   // The charms there are to be had, and what each does in a slot by itself and to each of the spells, as shortly.
-  static readonly charms: Readonly<Partial<Record<CharmName, { name: string; alone: Partial<Record<SlotName, string>>;
+  static readonly charms: Readonly<Partial<Record<CharmName, { name: string;
+    named: Partial<Record<SlotName, string>>; alone: Partial<Record<SlotName, string>>;
     on: Partial<Record<SpellId, string>> }>>> = {
       fork: { name: 'Fork',
+        named: { area: 'Two Likenesses', aura: 'Mirror Images', reaction: 'The Shared Blow' },
         alone: { area: 'Two likenesses run out, and draw them off.', aura: 'Mirror images stand about you, and deceive them.',
           reaction: 'Who stands nearest shares each blow with you.', signature: 'For a while two of you cast.' },
         on: { magic_missile: 'Each missile parts in two where it strikes.',
@@ -74,11 +83,11 @@ export class HallLessons {
           lightning_bolt: 'A second stroke, to the side.', ice_storm: 'Two lesser storms.',
           cone_of_cold: 'It goes out behind you too.' } },
     };
-  // How the sphere of the signature goes, by the charm in its slot (HallSkins).
+  // How the signature goes off, by the charm in its place, whatever spell stands there (HallSkins).
   static readonly signature: Readonly<Partial<Record<CharmName, { name: string; says: string }>>> = {
-    echo: { name: 'A Second Sphere', says: 'Another goes out after the first.' },
-    return: { name: 'The Drawing In', says: 'It draws them to you, and then goes out.' },
-    linger: { name: 'The Standing Sphere', says: 'It stays a while, and lets nobody in.' },
+    echo: { name: 'And Again', says: 'It goes off once more, after the first.' },
+    return: { name: 'The Drawing In', says: 'It draws them to you, and then goes off.' },
+    linger: { name: 'The Lingering', says: 'It goes on about you for a while.' },
   };
   // The masteries that the hall has a way for, each of which takes away a limit.
   static readonly masteries: Readonly<Partial<Record<MasteryName, { name: string; says: string }>>> = {

@@ -1,4 +1,4 @@
-import { PackPage } from '../pack/pack-page';
+import { BuildPage } from '../pack/build-page';
 import type { HallRules } from './hall-rules';
 import type { HallSound } from './hall-sound';
 
@@ -6,7 +6,7 @@ import type { HallSound } from './hall-sound';
 // what it asks is asked of the run's own rules. stops: that the hall is to stand, or to go on from where it stood.
 export class HallCarried {
   private readonly box = document.createElement('section');
-  private readonly page: PackPage;
+  private readonly page: BuildPage;
   // Whether the hall stands still for it, from the press that opens it; it is seen as soon as the rules have told it.
   open = false;
   // Whether it was ever opened with something found in it, so that the key need not be said any more.
@@ -24,7 +24,7 @@ export class HallCarried {
       this.sounds(on.sound));
     this.box.append(root, ways);
     document.body.append(this.box);
-    this.page = new PackPage(root, rules.packs.bind(rules), this.box);
+    this.page = new BuildPage(root, rules.packs.bind(rules), this.box);
     rules.packed = this.told.bind(this);
   }
   // The one line there is of the sound: whether it is on, and its key.

@@ -22,7 +22,7 @@ import { HallSlots } from './hall-slots';
 import { HallSpace } from './hall-space';
 import type { Falls, Passing, Target } from './hall-standing';
 import { HallThrown } from './hall-thrown';
-import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Skins, Slot, SpellId } from './hall-types';
+import type { Body, Bolt, Ground, Hand, Happening, Place, Receipt, Signature, Signed, Slot, SpellId } from './hall-types';
 
 // A fight in a hall with nothing drawn (OR-14202; DR-683): somebody who goes where they are taken, spells that go off
 // by themselves at whoever is nearest (HallShots), and foes who come on (HallCrowd) and strike. It goes by ticks of one
@@ -70,7 +70,7 @@ export class HallFight {
     this.rules = new HallRules(key, [player, ...foes].map(b => b.fighter));
     this.shots = new HallShots({ player, able: this.able.bind(this), casters: this.casters.bind(this),
       lesser: this.lesser.bind(this), foes: this.all.bind(this), say: this.say.bind(this), lands: this.lands.bind(this),
-      breaks: this.breaks.bind(this), skins: this.skins.bind(this), nova: { lights: this.lights.bind(this),
+      breaks: this.breaks.bind(this), signs: this.signed.bind(this), nova: { strikes: this.passed.bind(this),
         chills: this.chills.bind(this), throws: this.throws.bind(this), draws: this.slips.bind(this) } }, ground, slots,
     signature);
     const nerves = { ground, player, say: this.say.bind(this), whom: this.whom.bind(this),
@@ -92,12 +92,12 @@ export class HallFight {
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
       gives: this.gives.bind(this), alight: this.alight.bind(this), throws: this.throws.bind(this),
       slips: this.slips.bind(this), lights: this.lights.bind(this),
-      cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this) };
+      cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this),
+      flies: this.thrown.has.bind(this.thrown), heaves: this.thrown.throws.bind(this.thrown) };
     this.slots = new HallSlots(around);
     this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
     if (armed) {
-      this.arms = new HallArms({ ...around, strikes: this.hews.bind(this), flies: this.thrown.has.bind(this.thrown),
-        heaves: this.thrown.throws.bind(this.thrown) });
+      this.arms = new HallArms({ ...around, strikes: this.hews.bind(this) });
     }
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
@@ -105,7 +105,7 @@ export class HallFight {
   private static none(this: void): readonly Place[] { return []; }
   private at(): number { return this.level; }
   private seen(): Place { return this.shots.sees; }
-  private skins(): Skins { return this.slots.skins; }
+  private signed(): Signed { return this.slots.signs; }
   private able(): boolean { return HallRules.able(this.player.fighter); }
   private all(): readonly Body[] { return this.foes; }
   private casters(): readonly Place[] { return [this.player.at, ...this.slots.doubles.map(d => d.at)]; }
@@ -164,7 +164,7 @@ export class HallFight {
   }
   // Those who can do anything now, and are not thrown or down, or held.
   private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)
-    && !this.cold.frozen(f) && this.arms?.held !== f); }
+    && !this.cold.frozen(f) && this.arms?.held !== f && !this.slots.binds(f)); }
   // The dead who are on their way yet.
   get corpses(): readonly Body[] { return this.thrown.dead; }
   // One who was thrown has come against another.
@@ -267,6 +267,14 @@ export class HallFight {
     }
     this.warms(ability, foe, String(id));
   }
+  // The sphere of a spell has come to somebody, with the force of that spell, and throws them the way it goes.
+  private passed({ id, ability, back, toward: [x, y] = [1, 0] }: Bolt, foe: Body): void {
+    const from: Place = [foe.at[0] - x, foe.at[1] - y];
+    this.falls(ability, foe, { when: `sphere:${id}`, force: HallFight.sphere, from, back });
+    if (!back || !HallRules.up(foe.fighter) || this.thrown.has(foe)) { return; }
+    this.thrown.throws(foe, [x, y], { squares: back });
+  }
+  private static readonly sphere = 1;
   // A stroke of whoever fights with arms has come to somebody.
   private hews(on: Body, { when, way, back, act = 'melee', force = 1 }: { when: string; way: Place; back: number;
     act?: string; force?: number }): void {
@@ -328,6 +336,7 @@ export class HallFight {
     if (!HallRules.up(on.fighter)) { return false; }
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
+    if (on === this.player) { this.slots.blown(by, this.tick); }
     if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return false; }
     const you = on === this.player;
     if (you && (this.slots.turns(by) || this.arms?.turns(by))) { return false; }

@@ -3,6 +3,7 @@ import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
 import type { HallStance } from './hall-stance';
 import type { Armed, Stands } from './hall-standing';
+import { HallThrowing } from './hall-throwing';
 import type { Body, Place } from './hall-types';
 
 // Whoever is near enough, and is not too heavy, is taken hold of, lifted, and thrown at the rest (DR-737, OR-14369):
@@ -17,8 +18,6 @@ export class HallSeizing implements Stands {
   private static readonly is = { every: 0.75, less: 0.015, held: 0.42, laden: 0.45, near: 1.1, round: 0.5, dead: 1.6,
     far: 7, more: 6,
     most: 10 } as const;
-  // How wide a line is that a body goes along; and how many stand in it before it is worth while.
-  private static readonly line = { wide: 0.65, least: 1 } as const;
   // How much nearer a dead one must be than a living one.
   private static readonly living = 0.6;
   // Learned again, a second is thrown after the first.
@@ -72,18 +71,8 @@ export class HallSeizing implements Stands {
   }
   // The way in which the most of them stand, and of two that are alike the nearer to where whoever throws faces.
   private toward(one: Body): Place | undefined {
-    const { foes, player: { at }, way, ground } = this.around, { wide, least } = HallSeizing.line, far = this.far();
-    const all = foes().filter(f => f !== one && HallSpace.far(at, f.at) < far && ground.clear(at, f.at)),
-      [x, y] = way();
-    let best: Place | undefined, most = 0;
-    for (const { at: on } of all) {
-      const to = HallSpace.way(at, on), end: Place = [at[0] + to[0] * far, at[1] + to[1] * far];
-      const many = all.filter(f => HallSpace.past(at, end, f.at) < wide + f.round
-        && HallSpace.far(at, f.at) > 1).length;
-      const worth = many + 0.4 * (to[0] * x + to[1] * y);
-      if (many >= least && worth > most) { [best, most] = [to, worth]; }
-    }
-    return best;
+    const { foes, player: { at }, way, ground } = this.around;
+    return HallThrowing.toward(at, this.far(), foes().filter(f => f !== one), { ground, way: way() });
   }
   private hurls(one: Body, tick: number): void {
     const { around, around: { player, player: { at }, way } } = this, { is } = HallSeizing,

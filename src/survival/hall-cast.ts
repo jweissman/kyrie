@@ -15,7 +15,7 @@ import type { Body, Calling, FoeKind, Missile, Place, Signature, Slot } from './
 // rats.
 export class HallCast {
   // How far a bolt flies in a second, in squares.
-  private static readonly flies = 18;
+  static readonly flies = 18;
   // How many seconds from one missile to the next, and from how near: the hall's own rule, as
   // by the books one flies further than is seen, and nobody would come near at all.
   private static readonly missile = { every: 0.3, reach: 7 } as const;

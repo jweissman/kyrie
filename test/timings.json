@@ -3318,10 +3318,14 @@
     "test/hall-slope-few.test.ts": 8000,
     "test/small/places-roofed.test.ts": 1400,
     "test/small/zx-floor.test.ts": 1224,
-    "test/hall-worth.test.ts": 42860,
+    "test/hall-worth.test.ts": 26000,
     "test/hall-sphere.test.ts": 1650,
     "test/hall-nova.test.ts": 950,
     "test/forest-road.test.ts": 5700,
-    "test/forest-stand.test.ts": 8500
+    "test/forest-stand.test.ts": 8500,
+    "test/build-told.test.ts": 700,
+    "test/hall-places.test.ts": 500,
+    "test/hall-line.test.ts": 300,
+    "test/hall-films.test.ts": 4200
   }
 }

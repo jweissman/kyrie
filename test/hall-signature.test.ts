@@ -20,6 +20,14 @@ test('it fills by what falls and what is gathered, is held when it is full, and 
   sign.spends(2);
   expect(sign.part(2)).toBe(0);
 });
+test('a great sphere needs as much as three of the small ones, and one that was held for those is not enough', () => {
+  const sign = new HallSignature();
+  sign.fills(HallSignature.needs(5), 5);
+  sign.costs = HallSignature.sphere;
+  expect(sign.part(5)).toBeLessThan(0.34);
+  sign.fills(1000, 5);
+  expect(sign.part(5)).toBe(1);
+});
 test('whoever has mastered it holds two, and has one left when the first is let go', () => {
   const sign = new HallSignature(), needs = HallSignature.needs(21);
   sign.holds = 2;

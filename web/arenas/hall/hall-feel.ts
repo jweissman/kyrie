@@ -77,8 +77,9 @@ export class HallFeel {
     const [x, y] = still ? [0, 0] : this.blows.shaken();
     return [out[0] + x, out[1] + y];
   }
-  // The light of it about them: how far it reaches, and how bright it is at the most.
-  private static readonly lights = { signed: { substance: 'arcane', reach: 7, bright: 1.2 },
+  // The light of it about them: how far it reaches, and how bright it is at the most. The signature's is as small
+  // as the least that is let go there, and a great sphere has its own (HallNovas).
+  private static readonly lights = { signed: { substance: 'arcane', reach: 3.2, bright: 0.9 },
     level: { substance: 'radiance', reach: 9, bright: 1.6 }, found: { substance: 'gold', reach: 4, bright: 2 },
     gold: { substance: 'gold', reach: 2.2, bright: 1 } } as const;
   marks(at: Point): Effect[] {

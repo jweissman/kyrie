@@ -2713,11 +2713,11 @@ Feature: Fights that cost
     And all are the one fire, and cost no more than they did
 
   @OR-14414 @P1
-  Scenario: The nova is one sphere that grows out of the caster, and what is stacked on it is seen in its skin
+  Scenario: The great sphere is one that grows out of the caster, and what is stacked on it is seen in its skin
     Spec: test/hall-nova.test.ts
     Test: one sphere goes out through everybody, harms and throws each as it comes to them, and no missile follows
     Spec: test/hall-nova.test.ts
-    Test: two things stacked on it are both in the one sphere, and both do their work on whom it passes
+    Test: what is on a ball does its work there too: a second follows, it stands, or it goes further
     Spec: test/hall-nova.test.ts
     Test: fire in its skin lights them, cold slows and then freezes them, and lightning leaps on from its edge
     Spec: test/hall-nova.test.ts
@@ -2725,7 +2725,7 @@ Feature: Fights that cost
     Spec: test/hall-nova.test.ts
     Test: it goes through pillar and wall to all who are in it, and a level makes it larger and heavier
     Spec: test/hall-nova.test.ts
-    Test: its card says it in a sentence, and then what is stacked on it
+    Test: a level offers how it goes off, in words that hold whatever stands there
     Sources: OR-14414 (the owner, 1 January; DR-750): "Nova really needs to be _one thing_ (radical expanding sphere of energy "spheres" or
       similar) with different effects you can stack on it"
     Calls: each can be taken back. Its skin is of the schools of the spells that stand in the slots, two at the most: whoever has Fireball and
@@ -2814,6 +2814,8 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14441 @P1
+
   @OR-14441 @P1 @requirement
   Scenario: The signature begins as small spheres of Magic Missile, and a great sphere is had by putting Fireball there
     Wanted: "that nova _looks_ way too powerful now for a starting spell ... tiny energy spheres or something ... some mage spell in the signature slot" | the owner, 1 January
@@ -2821,6 +2823,14 @@ Feature: Fights that cost
     How: by the one table of kind and place. Acceptance: at the first level, in stills, it is smaller than a fireball and is told for Magic Missile; no
       sphere goes out from whoever plays before a ball stands in that place; the slope holds with its bounds as they are; the page names the
       spell that stands there
+    Spec: test/hall-nova.test.ts
+    Test: with the missile there, a few small ones go at once, one to each who is near, and a level makes them more
+    Spec: test/hall-signature.test.ts
+    Test: a great sphere needs as much as three of the small ones, and one that was held for those is not enough
+    Spec: test/build-told.test.ts
+    Test: the missile is let go by the hand until another spell is, which goes from where it was
+    Status: closed (1 Jan, build-0101): src/survival/hall-volley, hall-places; 24 careful runs, none under the sixteenth level
+
     Status: open (1 Jan)
     When: M22-beta, Game
 

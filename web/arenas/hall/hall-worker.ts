@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 import { Kyrie } from '../../../src/Kyrie';
+import { ItemCatalog } from '../../../src/item-catalog';
 import { CombatPresenter } from '../../../src/presentation/combat-presenter';
-import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told';
+import { BuildTelling, type BuildAsked } from '../../../src/presentation/build-told';
 import { HallFilm } from '../../../src/survival/hall-film';
 import { HallRun } from '../../../src/survival/hall-run';
 import { HallNames } from '../../../src/survival/hall-names';
@@ -16,7 +17,7 @@ import type { Film, Said, Told } from './hall-told';
 class HallWorker {
   private static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   private static run?: HallRun;
-  private static telling?: PackTelling;
+  private static telling?: BuildTelling;
   // The hall, and its ground, kept for the next run there.
   private static floor: Floor = HallRoom.room();
   private static ground = HallRoom.ground(HallWorker.floor);
@@ -36,23 +37,26 @@ class HallWorker {
   }
   // What each thing that is offered would do, acted while the run stands still for the choice: one after another, and
   // no more of them once one has been taken, so that the run never waits for what nobody will see.
-  private static films(run: HallRun, { offers, level, grafts }: Pick<HallRun, 'offers' | 'level' | 'grafts'> = run,
-    n = 0): void {
-    const film = offers && run === this.run && run.offers === offers
-      ? HallFilm.of(offers, { level, grafts, start: this.floor.start }, n) : undefined;
+  private static films(run: HallRun, { offers, filming }: Pick<HallRun, 'offers' | 'filming'> = run, n = 0): void {
+    if (!offers || run !== this.run || run.offers !== offers) { return; }
+    const how = { ...filming, start: this.floor.start }, film = HallFilm.of(offers, how, n);
     if (!film) { return; }
-    this.say({ film: this.filmed(film), n });
-    setTimeout(() => { this.films(run, { offers, level, grafts }, n + 1); });
+    const long = HallFilm.long(offers, i => HallFilm.of(offers, how, i));
+    this.say({ film: this.filmed(film, HallFilm.of(offers, { ...how, without: true }, n)!, long), n });
+    setTimeout(() => { this.films(run, { offers, filming }, n + 1); });
   }
-  private static filmed(film: HallFilm): Film {
-    return { across: film.across, all: Array.from({ length: film.lasts }, () => {
+  private static filmed(film: HallFilm, without: HallFilm, long: number): Film {
+    const all = Array.from({ length: film.lasts }, () => {
       const receipts = film.on();
       return { receipts, you: film.standing, rats: this.rats(film), at: film.at };
-    }) };
+    });
+    const tells = HallFilm.tells(all.map(({ receipts }) => receipts), all.map(() => without.on())) ?? all.length / 3;
+    return { across: film.across, tells, share: film.lasts / long, all };
   }
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
     if (r.kind === 'finds') { return this.found(r); }
+    if (r.kind === 'spent') { return `${ItemCatalog.canon.get(r.of).name}: it is burnt through, and gone.`; }
     const event = r.kind === 'rules' ? r.event : undefined;
     if ((event?.type !== 'wear' && event?.type !== 'spared') || event.target !== HallNames.you) { return undefined; }
     return event.type === 'spared' || !event.left
@@ -63,7 +67,7 @@ class HallWorker {
     return `${name}. ${this.telling!.says(of, true).replace(/\.$/, '')}.${use === 'kept' ? ' It is kept in the pack.' : ''}`;
   }
   // The things of whoever plays, by the game's own acts; and the fight has whatever that has changed.
-  private static packed(run: HallRun, asked: PackAsked | 'shown'): void {
+  private static packed(run: HallRun, asked: BuildAsked | 'shown'): void {
     const { telling } = this, not = asked === 'shown' ? undefined : telling!.does(asked);
     run.dressed();
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
@@ -82,7 +86,7 @@ class HallWorker {
       HallFilm.of({ spells: ['burning_hands'] }, { level: 2, start }, 0)!.on();
     }
     this.run = this.opened(key, calling);
-    this.telling = new PackTelling(this.run.pack);
+    this.telling = new BuildTelling(this.run.pack);
     const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });
     if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run.fight) }); }

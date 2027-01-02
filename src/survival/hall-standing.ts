@@ -15,7 +15,8 @@ export interface Target { at: Place; round: number; image?: string; goes?: Place
 // sees: how far whoever plays sees, across and down. level: of whoever plays. gives: to have a foe's own blow fall on
 // one of them, whoever struck it among them. alight: whether one burns. throws: one is thrown that way, so many
 // squares, whether it is harmed or not; slips: one goes down, and slides so far. cold: how deep the cold is in one,
-// three being frozen; chills: it is so much deeper; cracks: one that is frozen is broken.
+// three being frozen; chills: it is so much deeper; cracks: one that is frozen is broken. heaves:
+// one is thrown by hand, or by a rope; flies: whether one is thrown already, or lies for it.
 export interface Around { ground: Ground; player: Body; way(): Place; back(): Place; foes(): readonly Body[];
   say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void;
   ignites(on: Body, when: string, of?: SpellId): void;
@@ -23,21 +24,21 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
   self(ability: string, when: string): void; sees(): Place; level(): number;
   gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean;
   throws(on: Body, way: Place, squares: number): void; slips(on: Body, way: Place, squares: number): void;
-  lights(on: Body, when: string): void;
+  lights(on: Body, when: string): void; heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean;
   cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.
-// ends: it stands there no more.
+// binds: whether it has somebody bound, who does nothing. ends: it stands there no more. blown: somebody strikes at
+// whoever plays.
 export interface Stands { readonly ability: string; pace?: number; on(tick: number): void;
-  burns?(at: Place, far: number): void; ends?(): void }
+  burns?(at: Place, far: number): void; ends?(): void; binds?(one: Body): boolean;
+  blown?(by: Body, tick: number): void }
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.
 export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // What arms ask of it besides (HallArms): a blow with what is in the hand, which the rules settle, as another act of
-// theirs than a plain one (act), or with so much of its force; to have somebody
-// thrown; and whether one is thrown already, or lies for it.
+// theirs than a plain one (act), or with so much of its force.
 export interface Armed extends Around {
-  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string; force?: number }): void;
-  heaves(on: Body, way: Place, how: Thrust): void; flies(one: Body): boolean }
+  strikes(on: Body, how: { when: string; way: Place; back: number; act?: string; force?: number }): void }
 // What a foe with a mind of its own asks of the fight; and such a mind, which says by the body where each would go
 // (Body.to), and does the rest by itself. whom: whom a foe goes for; those: all whom it could, whoever plays
 // the first of them. strikes: a blow that has met somebody, for the rules to settle,
