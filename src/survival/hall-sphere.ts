@@ -49,7 +49,7 @@ export class HallSphere extends HallCasting {
     const at = ground.stood(to, round), held = HallSpace.far(at, to) > by / 2;
     [ball.at, ball.left] = [at, held ? 0 : ball.left - by];
     if (ball.back && HallSpace.far(at, player.at) < 1) { ball.left = 0; return; }
-    around.fire(at, round);
+    around.fire(at, round, this.ability);
     for (const foe of around.foes()) {
       const { fighter: { id } } = foe;
       if (ball.met.has(id) || HallSpace.far(foe.at, at) > round + foe.round) { continue; }

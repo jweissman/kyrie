@@ -36,7 +36,7 @@ export class HallPack {
   // A mage of the third level, from which the books have one cast Web, with a dozen things out of the catalogue in the
   // pack, and taught what can stand in a slot: the signature in the first, where it stays, and these.
   static readonly level = 3;
-  static readonly spells: readonly string[] = ['burning_hands', 'flaming_sphere', 'web', 'force_shield', 'fireball'];
+  static readonly spells: readonly string[] = HallLessons.ids;
   static readonly things: readonly string[] = ['boots_of_speed', 'greater_boots_of_speed', 'ring_of_protection',
     'ring_of_minor_protection', 'ring_of_fire_resistance', 'bracers_of_defense', 'cloak_of_protection',
     'cloak_of_swiftness', 'singing_stone', 'round_shield', 'longsword', 'rams_horn', 'long_needle', 'looking_glass'];
@@ -77,7 +77,7 @@ export class HallPack {
   // A spell to a place, and a charm to the socket of one; out again, with no place said. Why not, in words, where not.
   stands(spell: string, at?: number): string | undefined {
     const now = this.sockets.findIndex(s => s.spell === spell);
-    if (now === 0 || at === 0) { return 'The signature stays where it is'; }
+    if (now === 0 || at === 0) { return 'Magic Missile stays where it is'; }
     return this.tries(() => {
       if (at !== undefined) { Sockets.stands(this.store, HallNames.you, spell, at); } else if (now > 0) {
         Sockets.leaves(this.store, HallNames.you, now);

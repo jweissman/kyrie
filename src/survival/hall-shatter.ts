@@ -7,8 +7,8 @@ import type { Around, Stands } from './hall-standing';
 import type { Body, Place, SpellId } from './hall-types';
 
 // Shatter in a slot: a ringing note at one place. The books have it break what is crystal and glass; and whoever is
-// frozen is so, and breaks with all the harm of it, and the cold goes on to those beside them. To all others it is a
-// shove.
+// frozen is so, and breaks with all the harm of it, and goes off as all rime does that is broken (Coats). To all others
+// it is a shove.
 export class HallShatter extends HallRested implements Stands {
   private static readonly far = 2.6;
   private static readonly reach = 9;
@@ -49,12 +49,11 @@ export class HallShatter extends HallRested implements Stands {
       const all = around.foes().filter(f => HallSpace.far(f.at, at) - f.round <= far);
       const frozen = all.filter(this.frozen.bind(undefined, around));
       for (const foe of frozen) { around.cracks(foe, { when: `${tick}:${id}`, force, from: at }); }
-      for (const foe of all.filter(f => !frozen.includes(f))) { this.shoves(foe, at, frozen.length > 0); }
+      for (const foe of all.filter(f => !frozen.includes(f))) { this.shoves(foe, at); }
     }
   }
-  private shoves(foe: Body, at: Place, chills: boolean): void {
+  private shoves(foe: Body, at: Place): void {
     const [x, y] = HallSpace.way(at, foe.at), by = this.cast.path === 'returns' ? -1 : 1;
-    this.around.throws(foe, [x * by, y * by], HallShatter.back);
-    if (chills) { this.around.chills(foe, 1); }
+    this.around.throws(foe, [x * by, y * by], HallShatter.back, { by: this.ability });
   }
 }

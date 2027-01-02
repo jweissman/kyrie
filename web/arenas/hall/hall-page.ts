@@ -189,6 +189,6 @@ export class HallPage implements OnStage {
     const { done: { fell }, hurts: { edge } } = play;
     this.words.says({ none, you, offers, taken, had, finds: finds?.says, over, fell, edge,
       asks: { arms: play.calling === 'warrior', walk: learned.walked < 1, fan: !learned.fan && (you?.ready ?? 0) >= 1,
-        things: !this.things.known && !!you?.things } });
+        things: this.things.asks(you) } });
   }
 }

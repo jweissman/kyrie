@@ -1,4 +1,5 @@
 import { Charms } from '../rules/charms';
+import type { Coat } from '../rules/coats';
 import { HallClock } from './hall-clock';
 import { HallNova } from './hall-nova';
 import { HallRules } from './hall-rules';
@@ -7,11 +8,11 @@ import type { Body, Bolt, Ground, Happening, Place, Signature, Slot } from './ha
 
 // What the shots ask of the fight: whoever plays, and whether they can do anything; from where a spell goes off, and
 // from where only one bolt of it does (lesser); the foes there are now; to be told; and to have the rules settle a
-// bolt that has come to somebody.
+// bolt that has come to somebody. carried: what one that goes on from somebody has of them.
 interface Fight { player: Body; able(): boolean; casters(): readonly Place[]; lesser(): readonly Place[];
   foes(): readonly Body[];
   say(what: Happening): void;
-  lands(bolt: Bolt, foe: Body): void; breaks(at: Place, far: number): void }
+  lands(bolt: Bolt, foe: Body): void; carried(from: Body): readonly Coat[]; breaks(at: Place, far: number): void }
 
 // The spells of whoever plays (DR-683): those that go off by themselves, at the nearest foe that is seen and is in
 // reach; the signature, let go by the hand toward a place; and every bolt of theirs in the air.
@@ -104,7 +105,8 @@ export class HallShots {
   // on, straight, through as many more as it can.
   private goesOn({ id: _, met = [], ...bolt }: Bolt, foe: Body, way: Place): void {
     const { beyond, leaps, wide } = HallShots.on, met_ = [...met, foe.fighter.id];
-    const next = Charms.next(bolt.on ?? [], bolt.force ?? 1), on = { ...bolt, at: foe.at, met: met_, on: [] };
+    const next = Charms.next(bolt.on ?? [], bolt.force ?? 1), on = { ...bolt, at: foe.at, met: met_, on: [],
+      carries: this.fight.carried(foe) };
     const others = next ? this.others(foe, met_, next.many) : [];
     for (let n = 0; next && n < next.many; n++) {
       const other = others[n], goes = { ...on, through: undefined, on: next.on, force: next.force, left: leaps * 1.5 };

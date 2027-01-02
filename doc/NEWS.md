@@ -595,6 +595,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A warrior goes down into the hall** (OR-14369), by their own crystal: strokes with a reach, an arc and a weight, and a leap into the thickest.
   Of three ways one is taken, and each is worth little to whoever does not do it: planted, while the feet stand; headlong, by the ground that is
   run; and seizing, which takes up whoever is near and throws them at the rest. A sweep and a parry come again by the same. Nobody has won by any yet.
+- **What one has in the hall is read where one's things are** (OR-14389): five rows, each with its spell, how many go off at once and every charm
+  on it, by the rules' own numbers and the words of the card; I opens them at any time.
+- **One thing makes what another uses** (OR-14368): oil, web and rime lie on a foe, blows work them in, and fire, a ringing note or a fall sets them
+  off, on to whoever stands by. A level's card says which of one's own things an offer works with, its film shows the two, and it says where it goes.
 - **A hard blow in the hall throws whoever it strikes** (OR-14347): they fly the way it went, limbs trailing, strike the first in their way, are
   stopped and hurt by walls, slide, and lie as they fell; those who live get up. Fire throws all it reaches out past its edge. Jars stand by the
   walls, and break. **A heavy blow is felt** (OR-14360): time stops for less than a tenth of a second, the view shakes by its weight and side, and

@@ -6,7 +6,7 @@ import type { Body, Ground, Happening, Place } from './hall-types';
 // What fire that has caught asks of the fight: its ground; who is there; to be told; to have the rules see whether one
 // catches, by a save of theirs; and that fire has come to a place, so far about it, as to a web.
 interface Near { ground: Ground; foes(): readonly Body[]; say(what: Happening): void;
-  kindles(on: Body, when: string): void; fire(at: Place, far: number): void }
+  kindles(on: Body, when: string): void; fire(at: Place, far: number, by: string): void }
 // One fire, from whoever caught it first to all it is passed on to: none catches it again who has had it.
 interface Fire { had: Set<string>; force: number }
 interface Alight extends Fire { foe: Body; until: number }
@@ -84,7 +84,7 @@ export class HallBurning {
   }
   private touches(one: Alight, foes: readonly Body[], tick: number): void {
     const { foe, foe: { at, round } } = one;
-    this.near.fire(at, round);
+    this.near.fire(at, round, 'burning');
     for (const other of foes) {
       if (one.force < HallBurning.least) { return; }
       if (other === foe || HallSpace.far(other.at, at) - other.round - round > HallBurning.near) { continue; }
