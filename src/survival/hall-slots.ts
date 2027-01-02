@@ -93,6 +93,14 @@ export class HallSlots {
     stocks.set(id, stock);
     return new HallVessel(id as VesselId, around, goes, stock);
   }
+  // How much there is yet in each vessel that was ever in a place, and is not used up; and so much in each again,
+  // before it stands anywhere.
+  get left(): Record<string, number> {
+    return Object.fromEntries([...this.stocks].flatMap(([id, { left }]) => left ? [[id, left]] : []));
+  }
+  fills(left: Readonly<Record<string, number>> = {}): void {
+    for (const [id, much] of Object.entries(left)) { this.stocks.set(id, { left: much }); }
+  }
   // A charm alone in a slot, where there is a way for it in the hall yet.
   private alone(id: string): Stands | undefined {
     const { around } = this;
