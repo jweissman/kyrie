@@ -8,9 +8,23 @@ import { Kinds } from './solid-kinds';
 // eye: where their first square is on the canvas, its points to a square, and how far off the eye is, in points. page:
 // the middle of the view, and the canvas's size. flip: how high the water lies, whether all is seen turned over in it,
 // and how high whoever plays stands, by which the eye is.
-export const seeing = `uniform vec4 eye, page, flip;
+// head, looks: of whoever sees the place from their own eyes (OwnEyes).
+export const owned = `
+#ifndef OWNED
+#define OWNED
+uniform vec4 head, looks;
+vec3 toward() { return vec3(cos(looks.x) * cos(looks.y), sin(looks.x) * cos(looks.y), sin(looks.y)); }
+vec3 rightward() { return vec3(-sin(looks.x), cos(looks.x), 0.); }
+vec3 upward() { return vec3(-cos(looks.x) * sin(looks.y), -sin(looks.x) * sin(looks.y), cos(looks.y)); }
+#endif
+`;
+export const seeing = `${owned}uniform vec4 eye, page, flip;
 vec4 put(vec3 p) {
   if (flip.y > .5) { p.z = 2. * flip.x - p.z; }
+  if (looks.w > .5) {
+    vec3 d = p - head.xyz; float z = dot(d, toward());
+    return vec4(dot(d, rightward()) * looks.z * page.w / page.z, dot(d, upward()) * looks.z, (160.08 * z - 16.) / 159.92, z);
+  }
   float z = p.z - flip.z, k = eye.w / (eye.w - z * eye.z);
   vec2 to = (page.xy + (eye.xy + vec2(p.x, p.y - 1.15 * z) * eye.z - page.xy) * k) / page.zw * 2. - 1.;
   return vec4(to.x, -to.y, -(1.15 * p.y + p.z - 5.) / 40., 1.);
@@ -29,8 +43,8 @@ void main() {
 }`;
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
 // whoever plays, all from the solids' own first.
-export const opened = `uniform vec4 well, rows; ${wells}
-float stays() { return max(keeps * step(.02, flip.z),
+export const opened = `${owned}uniform vec4 well, rows; ${wells}
+float stays() { return looks.w > .5 ? 1. : max(keeps * step(.02, flip.z),
   left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy)); }
 // How much there is of a net at a place on it: its cords, which are as thin as they are seen.
 float corded(vec2 q) {
@@ -63,7 +77,7 @@ float seen(float px, float size) { return 1. - smoothstep(size * .25, size * .7,
 // how bright; by day, which way the sun is. fallen: how much of it comes to a place, and from where (L).
 const spread = `float turn = 6.283 * fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715))));`;
 const lampLit = `uniform highp samplerCubeShadow dark; uniform vec4 falls; float thrown(vec3 p, vec3 n) { return 0.; } float netted(vec2 p, vec2 go, float soft) { return 0.; } const vec4 crown = vec4(0.); float blown(vec2 p) { return 0.; } float gust(vec2 p) { return 0.; } float dappled(vec3 p) { return 1.; }
-const vec3 lampInk = vec3(1., .5, .19), skyInk = vec3(.25, .33, .5), none = vec3(.0016, .0022, .004);
+const vec3 lampInk = vec3(1., .5, .19), skyInk = vec3(.25, .33, .5), unlit = vec3(.0016, .0022, .004);
 float shaded(vec3 p, vec3 n) {
   vec3 d = p + n * .035 - lamp.xyz; float far = length(d);
   vec3 w = d / far, a = normalize(cross(w, vec3(.31, .2, .93))), b = cross(w, a);
@@ -82,7 +96,7 @@ float fallen(vec3 p, vec3 n, out vec3 L) {
 // two readings of it, which go two ways and both with the stream. pools: the middle of each, how high it lies, and
 // half its width: what stands by one, or over it, has a little of that.
 export const sunLit = `uniform highp sampler2DShadow dark; uniform mat4 sun; ${Breeze.words}${Dapple.words}
-const vec3 lampInk = vec3(1., .74, .46), skyInk = vec3(.52, .66, .95), none = vec3(.0016, .0022, .004);
+const vec3 lampInk = vec3(1., .74, .46), skyInk = vec3(.52, .66, .95), unlit = vec3(.0016, .0022, .004);
 uniform vec4 falls, pools[3]; uniform sampler2D tile;
 float netted(vec2 p, vec2 go, float soft) {
   float t = when.x; float a = texture(tile, p * .27 + t * (vec2(.0092, .0051) - go * .27), soft).r, b = texture(tile, p.yx * .185 + .37 + t * (vec2(-.0047, .0073) - go.yx * .17), soft).r;
@@ -108,8 +122,23 @@ float fallen(vec3 p, vec3 n, out vec3 L) {
   L = lamp.xyz; if (dot(n, L) < -.1) { return 0.; }
   float through = dappled(p); return through > .02 ? lamp.w * through * shaded(p, n) : 0.;
 }`;
-export const inPlace = `uniform highp sampler3D open, back; uniform vec4 lo, span, lamp, when;
-const vec3 V = vec3(0., .7546, .6562);
+// The sky, by which way one looks, as light: about a low sun (lamp) by day, and dark with no sun.
+const heavens = `vec3 heaven(vec3 way) {
+  float high = max(0., way.z), to = max(0., dot(way, normalize(lamp.xyz))), day = lamp.w < 6. ? 1. : 0.;
+  vec3 c = mix(vec3(.62, .55, .46), vec3(.13, .24, .46), pow(high, .42));
+  c += vec3(1., .62, .3) * (.35 * pow(to, 6.) + 2.5 * pow(to, 700.));
+  return mix(vec3(.004, .006, .012) * (1. + 2. * (1. - high)), c * .55, day);
+}`;
+export const heavenInks = `#version 300 es
+precision highp float; in vec2 on; out vec4 colour; ${owned}uniform vec4 lamp, page; ${heavens}
+void main() {
+  vec2 q = (on * 2. - 1.) * vec2(page.z / page.w, 1.) / looks.z;
+  colour = vec4(heaven(normalize(toward() + rightward() * q.x + upward() * q.y)), .9);
+}`;
+export const inPlace = `${owned}uniform highp sampler3D open, back; uniform vec4 lo, span, lamp, when;
+#define V (looks.w > .5 ? normalize(head.xyz - at) : vec3(0., .7546, .6562))
+#define none (looks.w > .5 ? heaven(normalize(at - head.xyz)) : unlit)
+${heavens}
 float faded(vec3 p) { return smoothstep(1.1, 4.2, p.x - lo.x) * smoothstep(-.8, -4., p.x - lo.x - span.x); }`;
 export const lights = inPlace + lampLit;
 
@@ -267,7 +296,7 @@ float far() {
 }
 void main() {
   if (flip.y > .5 && (at.z < flip.x || ${Kinds.is('net')})) { discard; }
-  px = 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay')} ? at : q) + own * 61.; h = rough(p); vec3 bent = turned(p);
+  px = looks.w > .5 ? length(at - head.xyz) / head.w : 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay')} ? at : q) + own * 61.; h = rough(p); vec3 bent = turned(p);
   if (${Kinds.is('pool')}) { N = rippled(); bent = N; }
   broad = noise(p * .9); mid = noise(p * 3.1 + 9.); worn = clamp(edge * (.5 + mid), 0., 1.);
   damp = noise(at * .55 + 4.) * .6 + noise(at * 1.7) * .4;
