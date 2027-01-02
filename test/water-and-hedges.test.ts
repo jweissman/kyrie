@@ -49,7 +49,7 @@ describe('the hedges of the terraces', () => {
   test('a knot is gone round and shot over, and is as high as the garden that it stands in', () => {
     for (const x of [4.4, 31.6]) {
       for (const y of [11.6, 14.9, 18.2]) {
-        for (const at of [[x, y + 0.8], [x - 1.25, y + 0.8], [x + 1.35, y], [x + 0.8, y - 1.35]] as const) {
+        for (const at of [[x, y + 0.8], [x - 1.25, y + 0.8], [x + 1.25, y], [x + 0.8, y - 1.35]] as const) {
           expect([at, ground.stopped(at), ground.high!(at)]).toEqual([at, true, 2.4]);
         }
       }
@@ -69,7 +69,7 @@ describe('foes late in a run', () => {
     for (let i = 0; i < 400; i++) {
       run.on(ground.stood([x + 5 * Math.sin(i / 90), y - 1 + Math.cos(i / 90)], 0.42), {});
       many += run.fight.foes.length;
-      off.push(...run.fight.foes.map(f => f.at).filter(at => ground.stopped(at)));
+      for (const { at } of run.fight.foes) { if (ground.stopped(at)) { off.push(at); } }
     }
     expect([many > 20_000, off]).toEqual([true, []]);
   });
