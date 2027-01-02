@@ -10,7 +10,7 @@ export class HallThorns implements Stands {
   // What part of its force each answer has; how near whoever strikes must stand, and how near to them the others that
   // it reaches as it is widened; how far it goes on, from one to the next; and how wide it lies about one as it
   // lingers, and how many times in a second it tells there.
-  static readonly is = { force: 0.2, near: 3.2, beside: 1.5, on: 3.5, about: 1.4, often: 2 } as const;
+  static readonly is = { force: 0.12, near: 3.2, beside: 1.5, on: 3.5, about: 1.4, often: 2 } as const;
   // What some do there besides their harm: how deep the cold of it is; and how far it throws whoever strikes.
   private static readonly more: Readonly<Record<string, { chills?: number; back?: number }>> = {
     ray_of_frost: { chills: 1 }, cone_of_cold: { chills: 2 }, gust_of_wind: { back: 5 } };
