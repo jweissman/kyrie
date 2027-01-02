@@ -372,7 +372,7 @@ export class ArenaView {
     const floor = storeys ? undefined : floors.of(play.arena).laid(level, size, points);
     const open = opened.laid(level, size, points), laid = [...open.tiles, ...below.laid()];
     const [{ at, row = at[1] }] = who as [typeof who[number]], { walk: { goal }, arena, rats: { holes } } = play;
-    const on = level.on(at), wide = lens.scale / level.scale * 0.55, stair = stairs.on(at);
+    const on = level.on(play.treads.seen(at)), wide = lens.scale / level.scale * 0.55, stair = stairs.on(at);
     const birds = standing.birds(size, this.still), { high } = ArenaStanding;
     const above = over.laid({ lens: level, size, points }, this.peeked ? [at, this.peeked] : [at], ms);
     const about = storeys?.laid({ lens, size, points }, { at, up: (arena.storeyed?.up ?? 0) + stairs.lift(at),
@@ -387,7 +387,7 @@ export class ArenaView {
         ...birds.filter(b => b.up <= high)]
         .sort((a, b) => a.at[1] - b.at[1]), aloft: birds.filter(b => b.up > high),
       marks: play.flames.marks({ ...play.bearing, at: on }),
-      rings: [{ at: on, row, wide, through: 0.6 }, ...goal ? [{ at: goal, wide: 0.3 }] : []],
+      rings: [...play.treads.clear(at, wide) ? [{ at: on, row, wide, through: 0.6 }] : [], ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at: on, facing, part: swing } } } };
   }
 }

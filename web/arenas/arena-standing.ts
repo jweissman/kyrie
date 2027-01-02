@@ -34,9 +34,10 @@ export class ArenaStanding {
   // Whoever plays is as high as they stand, and all the rest on the floor. points: the canvas's to one of the page's.
   who(points: number, size: Both): Stood[] {
     const { play, lens, lens: { lens: eye } } = this, { bearing } = play, unit = lens.scale * points, { at } = bearing;
-    const [x, y] = eye.view(at), row = play.stairs.on(at)
+    const [x, y] = eye.view(play.treads.seen(at)), row = play.stairs.on(at)
       && { row: at[1] + ArenaStanding.step, short: 1 - ArenaStanding.steep * play.stairs.off(at) };
-    const out: Stood[] = [{ id: 'walker', at, ...row, put: [eye.put(x) * points, eye.put(y) * points],
+    const stair = play.treads.of(at, r => eye.put(eye.view([at[0], r])[1]) * points);
+    const out: Stood[] = [{ id: 'walker', at, ...row, ...stair && { stair }, put: [eye.put(x) * points, eye.put(y) * points],
       unit: eye.scale * points, tall: ArenaFigure.tall, wide: ArenaFigure.wide,
       draw: ArenaFigure.as.bind(ArenaFigure, bearing), body: { of: play.person.of, facing: bearing.facing,
         gone: bearing.gone, pace: bearing.pace, swing: bearing.swing, lies: bearing.lies, light: bearing.light,
@@ -101,7 +102,7 @@ export class ArenaStanding {
     if (!picture) { return []; }
     const { size: [wide, tall], foot, unit, file } = flame;
     return [{ key: file, picture, cut: [0, 0, wide, tall], shade: [0, tall, wide, tall], foot, unit,
-      ...ArenaFlames.held({ ...bearing, at: this.lens.on(bearing.at) }), wide: 0.1 }];
+      ...ArenaFlames.held({ ...bearing, at: this.lens.on(this.play.treads.seen(bearing.at)) }), wide: 0.1 }];
   }
   // The crystals in view, each on its stand with its shadow; and over it its light alone, where it is awake and whoever
   // walks there has not taken it.
