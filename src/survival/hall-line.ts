@@ -16,12 +16,12 @@ interface Bound { body: Body; until: number; to?: Place }
 export class HallLine implements Stands {
   // How near one must be that it catches, and how wide at the most; seconds from one to the next, and for how long it
   // has hold of each; what part of the way to whoever plays it draws them in a tick; and how far they are thrown, to
-  // strike how many, with one more for so many levels.
-  private static readonly noose = { near: 6, round: 0.6, every: 1.3, holds: 0.35, draws: 0.1, far: 8, many: 3,
-    more: 4 } as const;
+  // strike how many, with one more for so many levels. another: for how many levels it catches one more at a time.
+  private static readonly noose = { near: 7, round: 0.6, every: 0.55, holds: 0.2, draws: 0.16, far: 8, many: 5,
+    more: 3, another: 4 } as const;
   // The same of the thickest: how far about one of them it goes, and round how many at the least and the most.
-  private static readonly lasso = { near: 7.5, wide: 1.9, least: 2, most: 7, every: 6, holds: 0.7, draws: 0.14,
-    far: 7, many: 2 } as const;
+  private static readonly lasso = { near: 7.5, wide: 2.6, least: 2, most: 10, every: 5, holds: 0.7, draws: 0.14,
+    far: 7, many: 3 } as const;
   // And for how long it binds whoever strikes, and one who is heavy; how many at once; how far off.
   private static readonly answers = { holds: 3.5, heavy: 1.2, every: 0.8, many: 2, near: 3 } as const;
   private bound: Bound[] = [];
@@ -70,10 +70,11 @@ export class HallLine implements Stands {
       && ground.clear(at, f.at)).sort((a, b) => HallSpace.far(at, a.at) - HallSpace.far(at, b.at));
   }
   private catches(tick: number): void {
-    const { near, every, holds } = HallLine.noose, [one] = this.near(near);
-    if (!one) { return; }
+    const { near, every, holds, another } = HallLine.noose, { level, player: { at } } = this.around;
+    const some = this.near(near).slice(0, 1 + Math.floor(level() / another));
+    if (!some.length) { return; }
     this.ready = tick + Math.round(every * HallClock.ticks);
-    this.takes(one, tick, holds, this.around.player.at);
+    for (const one of some) { this.takes(one, tick, holds, at); }
   }
   private gathers(tick: number): void {
     const { near, wide, least, most, every, holds } = HallLine.lasso, all = this.near(near);

@@ -29,10 +29,17 @@ const of = <K extends Happening['kind']>(all: readonly Receipt[], kind: K): Of<K
 describe('a rope by the place that it stands in (DR-759)', () => {
   test('as one goes, it catches the nearest and throws them into the others, whom the throw harms', () => {
     const near = rat([2, 0]), others = [rat([5, 0.1]), rat([6, -0.1])], all = played(begun('primary', [...others, near]), 1);
-    expect(of(all, 'binds').map(r => r.who)).toEqual([near.fighter.id]);
+    expect(of(all, 'binds')[0]!.who).toBe(near.fighter.id);
     expect(of(all, 'flies')[0]!.who).toBe(near.fighter.id);
     expect(of(all, 'knocks').map(r => r.who)).toContain(near.fighter.id);
     expect(of(all, 'harms').filter(h => h.with === 'thrown').map(h => h.who)).toContain(others[0]!.fighter.id);
+  });
+  test('as one goes, it catches one more at a time for every four levels', () => {
+    for (const [level, many] of [[1, 1], [4, 2], [8, 3]] as const) {
+      const fight = begun('primary', [0, 1, 2, 3, 4].map(n => rat([2, n - 2])));
+      fight.level = level;
+      expect(of(played(fight, 0.1), 'binds').length).toBe(many);
+    }
   });
   test('every few seconds it goes round the thickest of them, draws them in, and hurls them together', () => {
     const thick = [rat([5, 0]), rat([5, 1.4]), rat([6.2, 0.6])], alone = rat([-3, 0]);
