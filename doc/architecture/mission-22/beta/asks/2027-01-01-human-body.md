@@ -1,0 +1,1 @@
+Let's go through the full human model as closely as we can and see if there aren't some ways to improve it. We can use up to 1k triangles on the humans I think! Also please make sure you're rebasing onto `main` regularly ty

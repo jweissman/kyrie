@@ -6,6 +6,7 @@ import type { V } from './space';
 import { BodyMesh } from './body-mesh';
 import { CloaksMesh } from './cloaks-mesh';
 import { ClothesMesh } from './clothes-mesh';
+import { HumanMesh } from './human-mesh';
 import { HeadsMesh } from './heads-mesh';
 import { Mesh, type Made } from './mesh';
 import { RatMesh } from './rat-mesh';
@@ -18,6 +19,7 @@ export class FigureMesh {
     new BodyMesh(mesh, to);
     new ClothesMesh(mesh, to);
     new CloaksMesh(mesh, to);
+    new HumanMesh(mesh, to);
     for (const corner of mesh.corners) {
       const move = this.fit(corner);
       if (move) { corner.traits = [[Looks.build, move]]; }

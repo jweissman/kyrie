@@ -28,11 +28,24 @@ describe('the figure as a mesh', () => {
     expect(all).toBeLessThan(500);
     expect(head / all).toBeWithin(0.25, 0.4);
   });
-  test('whoever is dressed as their calling is, in a cloak too, has fewer than fifteen hundred', () => {
+  test('a calling in its full outfit with a cloak stays within a thousand triangles', () => {
     for (const [calling, { wears }] of Object.entries(Callings.drawn)) {
       const { look: { parts } } = Callings.dressed(calling, { ...wears, cloak: 'cloak' });
       for (const part of parts) { expect(Object.keys(made.parts), calling).toContain(part); }
-      expect(FigureMesh.many(made, parts), calling).toBeLessThan(1500);
+      expect(FigureMesh.many(made, parts), calling).toBeLessThanOrEqual(1000);
+    }
+  });
+  test('a human can wear a helm, charm, cloak and shield within the budget, keeping the chosen gear', () => {
+    for (const body of ['ring', 'leather', 'cloth']) {
+      for (const head of ['iron_helm', 'hood', 'cowl', 'crown_of_insight']) {
+        for (const calling of Object.keys(Callings.drawn)) {
+          const { look } = Callings.dressed(calling, { body, head, cloak: 'cloak', weapon: 'longsword',
+            shield: 'round_shield', feet: 'boots', charm: 'aeon_stone' });
+          expect(FigureMesh.many(made, look.parts), [calling, body, head].join(' ')).toBeLessThanOrEqual(1000);
+          for (const part of ['stones', 'shield', 'sword']) { expect(look.parts).toContain(part); }
+          expect(look.parts.some(part => part.startsWith('cloak'))).toBe(true);
+        }
+      }
     }
   });
   test('whatever is drawn is a thing of the catalogue, and worn where the catalogue has it', async () => {

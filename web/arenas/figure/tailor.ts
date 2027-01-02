@@ -22,8 +22,8 @@ export class Tailor {
   readonly j = Bones.still;
   constructor(readonly by: Mesh) {}
   private static readonly rings = [[0.35, 10.6, 8.6, -1, [Bone.hips]], [1.1, 13.4, 9.4, -1, [Bone.hips]],
-    [2.1, 11.4, 7.8, 0.3, [Bone.hips, Bone.chest, 0.4]], [3.95, 13.9, 10.3, 1.2, [Bone.chest]],
-    [5.5, 13.4, 7.4, -0.4, [Bone.chest]], [6.85, 5.6, 5.6, -0.4, [Bone.chest, Bone.neck, 0.35]]] as const;
+    [2.1, 11.4, 7.8, 0.3, [Bone.hips, Bone.chest, 0.4]], [3.95, 14.46, 10.3, 1.2, [Bone.chest]],
+    [5.5, 12.7, 7.4, -0.4, [Bone.chest]], [6.85, 5.6, 5.6, -0.4, [Bone.chest, Bone.neck, 0.35]]] as const;
   // The sides of the rings that a yoke lies over: about the neck, but for the throat; between the shoulder blades; and
   // the top and the back of either shoulder.
   static readonly yoke = { neck: [0, 3, 4, 5, 6, 7], back: [5, 6], arms: [[0, 4, 5], [2, 3, 4]] } as const;
@@ -105,17 +105,18 @@ export class Tailor {
   static sleeve(side: 0 | 1, { off, ink }: Cut): Pick<Sleeve, 'above' | 'below'> {
     const [upper, fore, palm, joint] = [Bone.upper + side, Bone.fore + side, Bone.hand + side, Bone.joint + side];
     return { above: [[0.16, 6 + off, 6.6 + off, 0, [joint], ink],
-      [0.5, 5.3 + off, 5.8 + off, 0, [joint, upper, 0.4], ink],
-      [1, 4.3 + off, 4.4 + off, 0, [upper, fore, 0.5], ink]],
-      below: [[0.3, 5 + off, 4.8 + off, 0, [fore], ink], [1, 2.8 + off, 2.5 + off, 0, [fore, palm, 0.5], ink]] };
+      [0.5, 5.45 + off, 5.85 + off, 0, [joint, upper, 0.4], ink],
+      [1, 3.96 + off, 4.22 + off, 0, [upper, fore, 0.5], ink]],
+      below: [[0.25, 4.55 + off, 4.67 + off, -0.18, [fore], ink],
+        [1, 2.8 + off, 2.5 + off, 0, [fore, palm, 0.5], ink]] };
   }
   // A leg to the ankle, so far off the skin: its thigh in one colour, and from over the knee in another;
   // and if in one, the thigh is thinner, since a skirt is over it.
   leg(side: 0 | 1, off: number, [over, under]: readonly [number, number]): void {
     const { top, knee, ankle, front } = this.j.legs[side], inner = [Tailor.inner(side), 0.5] as const;
     const [thigh, shin, foot] = [Bone.thigh + side, Bone.shin + side, Bone.foot + side],
-      own = off + (over === under ? -1.6 : 0.7);
-    this.limbs(this.limb([top, knee], front, [[0, 7.8 + own, 8.6 + own, 0, [Bone.hips, thigh, 0.7], over],
+      own = off + (over === under ? -1.6 : 0.4), seat = over === under ? own : -1.35;
+    this.limbs(this.limb([top, knee], front, [[0, 7.8 + seat, 8.6 + seat, 0, [Bone.hips, thigh, 0.7], over],
       [0.85, 5.3 + own, 5.6 + own, 0.2, [thigh, shin, 0.1], over]], inner));
     this.limbs([...this.limb([top, knee], front, [[0.85, 5.3 + off, 5.6 + off, 0.3, [thigh, shin, 0.1], under],
       [1, 4.9 + off, 5.2 + off, 0.4, [thigh, shin, 0.5], under]], inner),
@@ -154,8 +155,8 @@ export class Tailor {
     const own = Cloths.between(one, two, part), high = Space.between([0, 0, Cloths.skirt[k]!.high],
       [0, 0, Cloths.skirt[up]!.high], part)[2];
     const low = (44 - high) / 19, on: V = [own.ahead, own.right, high];
-    return this.folds(0.07 + 0.04 * Math.max(0, low), (right, before) => {
-      const out: V = [before * own.deep, right * own.wide, 0];
+    return this.folds(0.044 + 0.04 * Math.max(0, low), (right, before) => {
+      const out: V = [before * own.deep, right * own.wide * (k === 2 ? 1 : 0.94), 0];
       // Its foot lies as the floor does, and its upper part is as round as a body.
       return { at: Space.plus(on, out), on: Space.plus(on, out, 0.35 * Math.max(0, low)), ink,
         bones: [Bone.skirt + k, Bone.skirt + up, part] };

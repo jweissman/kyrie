@@ -56,7 +56,12 @@ export class Cloths {
     // A shin thrown forward pushes a short skirt before it; one that is lifted behind comes out under it.
     const before = [...spots, ...this.along(drawn, all.map(l => this.bent(l, high))),
       ...knee ? all.flatMap(l => this.leg(l, high, false)) : []];
-    const [front, back] = [this.most(before, 0, 1), this.most(spots, 0, -1)];
+    // A flexed knee lifts a fold in front of the thigh. Keep that allowance through the next lower
+    // ring too, so the straight panels between the two clear the kneecap.
+    const lift = over ? 0 : Math.max(0, legs[0].knee[2] - 30, legs[1].knee[2] - 30);
+    const fold = Math.min(8, lift * 0.64) * Math.min(1, high / 38);
+    const spread = fold * (high < 32 ? 0.56 : 0.24);
+    const [front, back] = [this.most(before, 0, 1) + fold, this.most(spots, 0, -1)];
     const [right, left] = [this.most(spots, 1, 1), this.most(spots, 1, -1)];
             // A foot off the floor carries the cloth over it up, or a knee does.
     const [one, two] = late.map(leg => knee ? leg.knee : leg.ankle)
@@ -67,7 +72,7 @@ export class Cloths {
     // No narrower than the hips above it leave it.
     const part = Math.min(1, high / 53);
     return { ahead: (front - back) / 2, right: (right - left) / 2, deep: Math.max(8.5 * part + 4, (front + back) / 2),
-      wide: Math.max(12 * part + 4, (right + left) / 2), rises, drawn,
+      wide: Math.max(12 * part + 4, (right + left) / 2 + spread), rises, drawn,
       up: (one.up + two.up) * 0.4 + Math.max(0, hips[2] - 53) * 0.3 };
   }
   // Places told along a cloth that is so much drawn.

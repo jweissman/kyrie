@@ -18,10 +18,11 @@ import { Poses } from '../../web/arenas/figure/poses';
 import { RatMesh, RatBone } from '../../web/arenas/figure/rat-mesh';
 import { RatPoses } from '../../web/arenas/figure/rat-poses';
 import { Space, type V } from '../../web/arenas/figure/space';
+import { Stature } from '../../web/arenas/figure/stature';
 import { Tailor } from '../../web/arenas/figure/tailor';
 
 export type Pose = 'stand' | 'walk' | 'run' | 'strike' | 'hurt' | 'fall';
-export type Focus = 'whole' | 'head' | 'left' | 'right';
+export type Focus = 'whole' | 'head' | 'left' | 'right' | 'chest' | 'feet';
 export interface Point { at: V; normal: V; ink: V; bone: number }
 export interface Study { points: Point[]; faces: number[][]; head: number }
 
@@ -67,7 +68,7 @@ export class Sitter {
       this.mesh = Sitter.person;
       this.head = rat ? RatBone.head : Bone.head;
       this.strides = rat ? [RatPoses.bound, RatPoses.bound] : [1, 1];
-      this.limit = rat ? 249 : 950;
+      this.limit = rat ? 249 : id === 'woman' || id === 'human' || Likenesses.find(id) ? 1000 : 950;
       if (rat) {
         look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
           skin: [150, 116, 104], eye: [13, 10, 9] } };
@@ -93,7 +94,7 @@ export class Sitter {
     }
     this.indices = [...new Set(this.faces.flat())];
   }
-  private point(n: number, bones: number[][]): Point {
+  private point(n: number, bones: number[][], adult: boolean): Point {
     const p = this.mesh.corners.subarray(n * Mesh.wide), { row } = this;
     const bone = p[9]!, a = bones[bone]!, b = bones[p[10]!]!, k = p[11]!;
     const m = k ? a.map((x, i) => x + (b[i]! - x) * k) : a;
@@ -102,7 +103,11 @@ export class Sitter {
       const t = row[Looks.colours * 4 + p[i + 3]!]! / 127.5 - 1;
       raw = Space.plus(raw, [p[i]!, p[i + 1]!, p[i + 2]!], t);
     }
-    const [x, y, z] = Rig.put(m, raw), wide = row[Looks.beast * 4 + 1]! / 64, tall = row[Looks.beast * 4 + 2]! / 64;
+    const fixed = adult ? Stature.fixed(bone, p[12]!) : undefined;
+    if (adult && (!fixed || bone === Bone.head)) { raw = Stature.rest(raw, bone, p[3]!, m[0]!); }
+    const [x, side, z] = Rig.put(m, raw), wide = row[Looks.beast * 4 + 1]! / 64, tall = row[Looks.beast * 4 + 2]! / 64;
+    const axis = fixed ? Rig.put(m, fixed)[1] : side;
+    const y = adult ? side - axis * (1 - Stature.across) : side;
     const normal = Space.unit(Space.from([m[3]!, m[7]!, m[11]!], Rig.put(m, [p[6]!, p[7]!, p[8]!])));
     const i = p[12]! * 4, ink: V = [row[i]! * p[13]!, row[i + 1]! * p[13]!, row[i + 2]! * p[13]!];
     return { at: [x * wide, y * wide, z * tall], bone, normal, ink };
@@ -125,11 +130,26 @@ export class Sitter {
     const a = Sitter.poses.row(i), b = Sitter.poses.row(j);
     return this.posed(a, b, t);
   }
-  private posed(a: Float32Array, b = a, t = 0): Study {
+  // Strip off boots, hair, weapons and hats for the anatomical landmarks. Keep the same face and build.
+  neutral(plain = false, original = false): Study {
+    const rest = Bones.of(Bones.rest);
+    if (!plain) { return this.posed(rest, rest, 0, { adult: !original }); }
+    const faces: number[][] = [];
+    for (const part of ['trunk', 'trunk.under', 'hands', 'legs', 'feet', 'portrait', 'scalp']) {
+      const [first, count] = this.mesh.parts[part]!;
+      for (let i = first * 3; i < (first + count) * 3; i += 3) {
+        faces.push([...this.mesh.faces.subarray(i, i + 3)]);
+      }
+    }
+    return this.posed(rest, rest, 0, { adult: !original, faces });
+  }
+  private posed(a: Float32Array, b = a, t = 0, options?: { adult: boolean; faces?: number[][] }): Study {
+    const { adult = !!this.look.adult, faces = this.faces } = options ?? {};
     const bones = Array.from({ length: a.length / 12 }, (_, k) =>
       Array.from({ length: 12 }, (__, n) => a[k * 12 + n]! * (1 - t) + b[k * 12 + n]! * t));
     const points: Point[] = [];
-    for (const n of this.indices) { points[n] = this.point(n, bones); }
-    return { points, faces: this.faces, head: this.head };
+    const indices = faces === this.faces ? this.indices : new Set(faces.flat());
+    for (const n of indices) { points[n] = this.point(n, bones, adult); }
+    return { points, faces, head: this.head };
   }
 }

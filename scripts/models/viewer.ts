@@ -1,5 +1,6 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
+import { Anatomy } from './anatomy';
 import { Heads } from './heads';
 import { Plate } from './plate';
 import { Sitter, type Focus, type Pose } from './sitter';
@@ -62,6 +63,8 @@ class Workshop {
         this.refresh();
       });
     }
+    document.getElementById('measure')!.addEventListener('click', () =>
+      document.getElementById('anatomy')!.scrollIntoView());
     this.controls();
     const id = location.hash.slice(1);
     const heads = id.startsWith('head/') || (!id && document.body.hasAttribute('data-heads'));
@@ -130,6 +133,7 @@ class Workshop {
   }
   private load(): void {
     const sitter = this.sitter = this.heads.model(this.model.value, this.wear.value);
+    Anatomy.show(sitter, Workshop.label(sitter.id));
     this.wear.hidden = !sitter.human || !!sitter.look.sitting;
     for (const option of this.focus.options) { option.disabled = option.index >= 2 && !sitter.human; }
     document.getElementById('name')!.textContent = Workshop.label(sitter.id);
