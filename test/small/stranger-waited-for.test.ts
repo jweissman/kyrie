@@ -42,7 +42,14 @@ describe('an aim that waits on somebody not met yet', () => {
     const t = await promised();
     await t.play('To the green');
     expect(t.glance.continuance?.said).toBe('Your aim waits for somebody you have not met yet.');
-    expect([t.gold, t.glance.acts.map(a => a.label)]).toEqual([[], ['Take up this aim', 'To the foundry']]);
+    // The promise is the aim still, and nothing is led to for it. Both ways never taken are offered, either of which
+    // may come to whoever it waits for. The taproom's has the mark of the other aim, to wash, whose step it is: it had
+    // stood here as "Take up this aim", which does not say that it is another, nor which. It waits
+    // under More (OR-14399).
+    expect([t.gold, t.glance.acts.map(a => [a.label, a.note])]).toEqual([[],
+      [['To the taproom', 'another aim'], ['To the foundry', undefined]]]);
+    expect(t.glance.offer?.rest.map(a => a.label)).toContain('Take up this aim');
+    expect(t.screen.aims?.find(a => a.followed)?.id).toBe('t__names_promise_aim');
   });
   it('is led to them once they are met', async () => {
     const t = await promised();
