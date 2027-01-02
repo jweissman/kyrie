@@ -49,6 +49,7 @@ export class HallLevel {
     if (slot) { title.append(HallLevel.made('i', '', slot)); }
     card.append(HallLevel.made('div', 'hall-reel'), title, HallLevel.made('span', '', says));
     card.addEventListener('click', this.takes.bind(this, n));
+    for (const near of ['pointerenter', 'focus']) { card.addEventListener(near, this.reels.first.bind(this.reels, n)); }
     return card;
   }
 }

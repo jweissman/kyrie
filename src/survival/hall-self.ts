@@ -80,11 +80,7 @@ export class HallSelf {
   // to: the place that was chosen for it, whatever stands there.
   learns(spell: SpellId | ArmId, to?: SlotName): void {
     if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
-    const { spells, tools, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
-    const free = [own, 'area', 'aura', 'reaction'] as const;
-    const at = to ?? free.find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
-    const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing);
-    const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
+    const n = to ? slotNames.indexOf(to) : this.place(spell);
     this.changes(creature => {
       if (!HallLessons.first.includes(spell)) { Advancement.learn(creature, spell); return; }
       creature.state.learnedAbilities.push(spell); creature.state.advances!.spells--;
@@ -96,6 +92,16 @@ export class HallSelf {
     if (not) { throw new Error(not); }
     this.reads();
   }
+  // Which socket it would go to.
+  private place(spell: SpellId): number {
+    const { spells, tools, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
+    const at = ([own, 'area', 'aura', 'reaction'] as const)
+      .find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
+    const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing);
+    return at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
+  }
+  // Into which place a spell would go that they learned now.
+  goes(spell: SpellId): SlotName { return HallSelf.at(this.place(spell)); }
   private static at(n: number): SlotName { return HallPack.slot(n); }
   private static readonly second = HallPack.second;
   // Each spell that stands in a slot, and which; the signature is the missile's, all at once, and none stands there.

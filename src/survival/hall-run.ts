@@ -1,11 +1,12 @@
 import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
-import { Charms, type Charmed, type SlotName } from '../rules/charms';
+import { Charms, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
+import type { Filming } from './hall-film';
 import { HallGoing } from './hall-going';
 import type { Kept } from './hall-kept';
 import { HallJars } from './hall-jars';
@@ -97,8 +98,11 @@ export class HallRun {
   get stands(): readonly { slot: SlotName; of: string }[] {
     return [...this.self.standing.map(({ slot, spell }) => ({ slot, of: spell })), ...this.self.tools];
   }
-  // What is grafted on each of their spells.
-  get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
+  // As they are for a film of what is offered (HallFilm).
+  get filming(): Omit<Filming, 'start'> {
+    const { level, self, self: { charms: { grafts, signs } } } = this;
+    return { level, ...grafts && { grafts }, signs, to: self.goes.bind(self) };
+  }
   // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
   private lie(): readonly Place[] { return this.last ? [] : this.sparks.lying.map(s => s.at); }
   get needs(): number { return HallLevels.needs(this.level); }
