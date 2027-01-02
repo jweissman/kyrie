@@ -3,6 +3,7 @@ import type { Arena } from '../../web/arenas/arena-types';
 import type { FigureSheet } from '../../web/effects/figure-sheet';
 import type { GlCard, Shaders } from '../../web/effects/gl-card';
 import { HallMaking, type MadeFor } from '../../web/effects/hall-making';
+import { flame } from '../../web/effects/spells/flame-body';
 
 // What a hall needs of the card is made in idle time; and where somebody waits, no more than it cannot be drawn
 // without, the rest coming in as it is drawn, one thing at a time (OR-14214).
@@ -51,19 +52,23 @@ test('the hall comes in with its floor, its light and whoever plays, and the res
   expect(making.people).toBe(1);
 });
 test('nobody at a door waits for a spell, and none is made as a hall is walked; where there is a fight they are', async () => {
-  const making = new Making(), spells = (): number => making.wants.spells.filter(s => Making.in(making, s)).length;
+  // A brazier that is walked by burns with the spells' own flame (OR-14413): it is the hall's here.
+  const burns = flame, making = new Making(), spells = (): number =>
+    making.wants.spells.filter(s => s.source !== burns && Making.in(making, s)).length;
   const walks = (): void => { for (let i = 0; i < 400; i++) { making.hall.ready(making.wants); } };
   await making.ahead(true, { waited: true });
   walks();
   expect([making.hall.ready(making.wants).thrown, spells()]).toEqual([true, 0]);
   await making.ahead(false, { fought: true });
   walks();
-  expect(spells()).toBe(making.wants.spells.length);
+  expect(spells()).toBe(making.wants.spells.filter(s => s.source !== burns).length);
 });
 test('a place of solids waits for what draws whoever is there, and no spell is made for it', async () => {
   const making = new Making(HallMaking.wants({ storeyed: { up: 0, solids: { of: 'green', at: [0, 0] } } } as unknown as Arena, []));
   await making.ahead(true);
-  expect([making.has.size, making.hall.ready(making.wants).flames]).toEqual([7, true]);
+  expect([making.has.size, making.hall.ready(making.wants).flames]).toEqual([8, true]);
+  // The eighth is the flame of its hearths and braziers (OR-14413), and nothing else of the spells.
+  expect(making.wants.spells.filter(s => Making.in(making, s)).map(s => s.source === flame)).toEqual([true]);
   await making.ahead(true, { fought: true });
   expect(making.wants.spells.every(s => Making.in(making, s))).toBe(true);
 });
