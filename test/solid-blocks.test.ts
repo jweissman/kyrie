@@ -61,12 +61,14 @@ test('blocks that are neighbours in the order are asked of the card at once', ()
 });
 
 test('moving the great tree moves its wood and leaves together without changing its shape', () => {
-  const tree = (by: readonly [number, number]) => {
+  const tree = (by: readonly [number, number], after?: () => void) => {
     const of = new Solids(), leaves = new Leafage();
-    new GroveTree(of, leaves, by).put();
+    const tree = new GroveTree(of, leaves, by);
+    after?.();
+    tree.put();
     return { floats: of.floats, cards: leaves.cards };
   };
-  const one = tree([0, 0]), moved = tree([16, 11]);
+  const by: [number, number] = [16, 11], one = tree([0, 0]), moved = tree(by, () => { by.fill(50); });
   const parts = [[one.floats, moved.floats, Solids.wide], [one.cards, moved.cards, Leafage.wide]] as const;
   for (const [a, b, each] of parts) {
     expect(b.length).toBe(a.length);

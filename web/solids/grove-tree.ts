@@ -14,7 +14,9 @@ export class GroveTree {
       [-0.4, 17.6, 9.2], [-2, 17.4, 9]]];
   private readonly boughs: readonly (readonly V[])[];
   private readonly tree: U;
-  constructor(private readonly of: Solids, private readonly leaves: Leafage, private readonly by: U = [0, 0]) {
+  private readonly by: U;
+  constructor(private readonly of: Solids, private readonly leaves: Leafage, by: U = [0, 0]) {
+    this.by = [by[0], by[1]];
     this.boughs = GroveTree.boughs.map(along => along.map(([x, y, z]) => [x + by[0], y + by[1], z] as const));
     this.tree = [grove.tree[0] + by[0], grove.tree[1] + by[1]];
   }

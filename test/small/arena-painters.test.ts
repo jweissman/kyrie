@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, type Mock, spyOn, test } from 'bun:test';
+import { afterEach, beforeEach, describe, expect, mock, type Mock, spyOn, test } from 'bun:test';
 import type { ArenaPainter, Frame } from '../../web/arenas/arena-painter';
 import { ArenaPainters } from '../../web/arenas/arena-painters';
 import { GlCard } from '../../web/effects/gl-card';
@@ -14,6 +14,61 @@ class ShaderExtensions {
     return name === 'KHR_parallel_shader_compile' ? { COMPLETION_STATUS_KHR: 0x91B1 } : null;
   }
 }
+
+const recording = () => {
+  const state = { complete: true, linked: true, lost: false, extensions: 0, links: 0, failUse: 0, depth: 0 };
+  const names = new Map<WebGLUniformLocation, string>();
+  const uniforms: { name: string; values: number[] }[] = [], samplers: [string, number][] = [];
+  const bindings: WebGLTexture[] = [], used: WebGLProgram[] = [];
+  const buffers = new Set<WebGLBuffer>(), arrays = new Set<WebGLVertexArrayObject>();
+  const textures = new Set<WebGLTexture>();
+  const enabled = new Set<number>(), masks: boolean[][] = [];
+  const write = (at: WebGLUniformLocation | null, values: readonly number[] | Float32Array) => {
+    uniforms.push({ name: names.get(at!)!, values: Array.from(values) });
+  };
+  const noop = () => undefined;
+  const extensions = new ShaderExtensions(state);
+  const gl: Partial<WebGL2RenderingContext> = {
+    LINK_STATUS: 0x8B82, TEXTURE0: 0x84C0, TEXTURE_2D: 0x0DE1,
+    VERTEX_SHADER: 0x8B31, FRAGMENT_SHADER: 0x8B30, TEXTURE_3D: 0x806F,
+    TEXTURE_2D_ARRAY: 0x8C1A, TEXTURE_CUBE_MAP: 0x8513,
+    BLEND: 0x0BE2, DEPTH_TEST: 0x0B71, SAMPLE_ALPHA_TO_COVERAGE: 0x809E,
+    ARRAY_BUFFER: 0x8892, STATIC_DRAW: 0x88E4, FLOAT: 0x1406, TRIANGLES: 0x0004, LEQUAL: 0x0203, EQUAL: 0x0202,
+    createProgram: () => ({}), createShader: () => ({}),
+    shaderSource: noop, compileShader: noop, attachShader: noop, linkProgram: noop,
+    useProgram: (one: WebGLProgram) => {
+      used.push(one);
+      if (used.length === state.failUse) { throw new Error('warm draw failed'); }
+    },
+    isContextLost: () => state.lost,
+    getUniformLocation: (_one: WebGLProgram, name: string) => { const at = {}; names.set(at, name); return at; },
+    uniform4fv: write, uniformMatrix4fv: (at: WebGLUniformLocation | null, _transpose: boolean,
+      values: readonly number[] | Float32Array) => { write(at, values); },
+    uniform1i: (at: WebGLUniformLocation | null, unit: number) => { samplers.push([names.get(at!)!, unit]); },
+    activeTexture: noop, bindTexture: (_kind: number, one: WebGLTexture) => { bindings.push(one); },
+    getExtension: extensions.get.bind(extensions),
+    getProgramParameter: (_one: WebGLProgram, kind: number) => {
+      state.links++;
+      if (kind === 0x91B1) { return state.complete; }
+      if (kind === 0x8B82) { return state.linked; }
+      throw new Error(`Unexpected shader-status query: ${kind}`);
+    },
+    getAttachedShaders: () => [], getProgramInfoLog: () => 'link failed',
+    createBuffer: () => { const buffer = {}; buffers.add(buffer); return buffer; },
+    createVertexArray: () => { const array = {}; arrays.add(array); return array; },
+    deleteBuffer: (buffer: WebGLBuffer) => { buffers.delete(buffer); },
+    deleteVertexArray: (array: WebGLVertexArrayObject) => { arrays.delete(array); },
+    createTexture: () => { const texture = {}; textures.add(texture); return texture; },
+    deleteTexture: (texture: WebGLTexture) => { textures.delete(texture); },
+    bindVertexArray: noop, bindBuffer: noop, bufferData: noop,
+    enableVertexAttribArray: noop, vertexAttribPointer: noop,
+    disable: kind => { enabled.delete(kind); }, enable: kind => { enabled.add(kind); },
+    depthMask: noop, depthFunc: mode => { state.depth = mode; },
+    colorMask: (...mask) => { masks.push(mask); }, drawArrays: noop,
+  };
+  return { gl: gl as WebGL2RenderingContext, state, uniforms, samplers, bindings, used, buffers, arrays,
+    textures, enabled, masks };
+};
 
 // An arena is drawn by the graphics card where there is one, and on a plain canvas where there is none, or where the
 // card is lost as it draws (OR-14180): the page never stands empty.
@@ -32,43 +87,6 @@ describe('whoever draws an arena', () => {
     expect([names, said]).toEqual([['plain', 'card', 'plain'],
       ['plain is taken away', 'plain is dropped', 'card is taken away', 'card is dropped']]);
   });
-
-  const recording = () => {
-    const state = { complete: true, linked: true, extensions: 0, links: 0 };
-    const names = new Map<WebGLUniformLocation, string>();
-    const uniforms: { name: string; values: number[] }[] = [], samplers: [string, number][] = [];
-    const bindings: WebGLTexture[] = [], used: WebGLProgram[] = [];
-    const buffers = new Set<WebGLBuffer>(), arrays = new Set<WebGLVertexArrayObject>();
-    const write = (at: WebGLUniformLocation | null, values: readonly number[] | Float32Array) => {
-      uniforms.push({ name: names.get(at!)!, values: Array.from(values) });
-    };
-    const noop = () => undefined;
-    const extensions = new ShaderExtensions(state);
-    const gl: Partial<WebGL2RenderingContext> = {
-      LINK_STATUS: 0x8B82, TEXTURE0: 0x84C0, TEXTURE_2D: 0x0DE1,
-      createProgram: () => ({}), createShader: () => ({}),
-      shaderSource: noop, compileShader: noop, attachShader: noop, linkProgram: noop,
-      useProgram: (one: WebGLProgram) => { used.push(one); },
-      getUniformLocation: (_one: WebGLProgram, name: string) => { const at = {}; names.set(at, name); return at; },
-      uniform4fv: write, uniformMatrix4fv: (at: WebGLUniformLocation | null, _transpose: boolean,
-        values: readonly number[] | Float32Array) => { write(at, values); },
-      uniform1i: (at: WebGLUniformLocation | null, unit: number) => { samplers.push([names.get(at!)!, unit]); },
-      activeTexture: noop, bindTexture: (_kind: number, one: WebGLTexture) => { bindings.push(one); },
-      getExtension: extensions.get.bind(extensions),
-      getProgramParameter: (_one: WebGLProgram, kind: number) => {
-        state.links++; return kind === 0x91B1 ? state.complete : state.linked;
-      },
-      getAttachedShaders: () => [], getProgramInfoLog: () => 'link failed',
-      createBuffer: () => { const buffer = {}; buffers.add(buffer); return buffer; },
-      createVertexArray: () => { const array = {}; arrays.add(array); return array; },
-      deleteBuffer: (buffer: WebGLBuffer) => { buffers.delete(buffer); },
-      deleteVertexArray: (array: WebGLVertexArrayObject) => { arrays.delete(array); },
-      createTexture: () => ({}), deleteTexture: noop, bindVertexArray: noop, bindBuffer: noop, bufferData: noop,
-      enableVertexAttribArray: noop, vertexAttribPointer: noop, disable: noop, enable: noop,
-      depthMask: noop, depthFunc: noop, colorMask: noop, drawArrays: noop,
-    };
-    return { gl: gl as WebGL2RenderingContext, state, uniforms, samplers, bindings, used, buffers, arrays };
-  };
 
   describe('solid programs and their warm-up', () => {
     test('keeps uniform values across fresh arrays and program switches, but uploads mutations and signed zero', () => {
@@ -113,12 +131,33 @@ describe('whoever draws an arena', () => {
       for (let i = 0; i < 1000; i++) { expect(program.ready).toBe(true); }
       expect(state).toEqual(before);
     });
+    test('reports context loss even after a program was successfully made', () => {
+      const { gl, state } = recording(), program = new SolidProgram(gl, '', '');
+      expect(program.ready).toBe(true);
+      state.lost = true;
+      expect(() => program.ready).toThrow('context');
+    });
     test('releases the temporary vertex array and buffer after every warm draw', () => {
-      const { gl, buffers, arrays } = recording(), warm = new SolidWarm({ gl } as GlCard);
+      const { gl, buffers, arrays } = recording(), warm = new SolidWarm({ gl, back: () => undefined });
       const programs = { near: new SolidProgram(gl, '', ''), solid: new SolidProgram(gl, '', '') };
       for (let i = 0; i < 10; i++) {
         warm.use(programs, 'sun');
         expect([buffers.size, arrays.size]).toEqual([0, 0]);
+      }
+    });
+    test('releases all warm-up temporaries and restores drawing after a failed warm draw', () => {
+      for (const failUse of [1, 2]) {
+        const { gl, state, buffers, arrays, textures, enabled, masks } = recording(), back = mock(() => undefined);
+        const warm = new SolidWarm({ gl, back });
+        const programs = { near: new SolidProgram(gl, '', ''), solid: new SolidProgram(gl, '', '') };
+        state.failUse = failUse;
+        expect(() => warm.use(programs, 'sun')).toThrow('warm draw failed');
+        expect([buffers.size, arrays.size, textures.size]).toEqual([0, 0, 0]);
+        expect(enabled.has(gl.BLEND)).toBe(true);
+        expect(enabled.has(gl.SAMPLE_ALPHA_TO_COVERAGE)).toBe(false);
+        expect(masks.at(-1)).toEqual([true, true, true, true]);
+        expect(state.depth).toBe(gl.LEQUAL);
+        expect(back).toHaveBeenCalledTimes(1);
       }
     });
   });

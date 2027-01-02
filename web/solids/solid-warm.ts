@@ -12,7 +12,7 @@ export class SolidWarm {
   private static readonly flat = ['spots', 'tile', 'leaves', 'glass', 'shown'] as const;
   private static readonly deep = ['open', 'back', 'grain'] as const;
   private last?: WebGLSync | null;
-  constructor(private readonly card: GlCard) {}
+  constructor(private readonly card: Pick<GlCard, 'gl' | 'back'>) {}
   // A picture of each kind that they ask for, with nothing in it. by: the sun's shadow is a flat one, and that of five
   // days as many.
   private pictures(by: Light): Pictures {
@@ -30,17 +30,22 @@ export class SolidWarm {
   use({ near, solid }: Readonly<Record<'near' | 'solid', SolidProgram>>, by: Light, airy?: AiryPainter): void {
     const { card: { gl } } = this, all = this.pictures(by), nowhere = { eye: [0, 0, 1, 1], page: [1, 1, 1, 1] };
     const { room, buffer } = this.room();
-    gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
-    gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
-    near.use(nowhere); gl.bindVertexArray(room); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    airy?.first(all, true);
-    gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true); gl.depthFunc(gl.EQUAL);
-    solid.use(nowhere, all); gl.bindVertexArray(room); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    gl.depthFunc(gl.LEQUAL);
-    airy?.first(all, false);
-    gl.enable(gl.BLEND); gl.bindVertexArray(null);
-    gl.deleteVertexArray(room); gl.deleteBuffer(buffer);
-    for (const picture of new Set(Object.values(all).map(([, one]) => one))) { gl.deleteTexture(picture); }
+    try {
+      gl.disable(gl.BLEND); gl.enable(gl.DEPTH_TEST); gl.depthMask(true); gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
+      near.use(nowhere); gl.bindVertexArray(room); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      airy?.first(all, true);
+      gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true); gl.depthFunc(gl.EQUAL);
+      solid.use(nowhere, all); gl.bindVertexArray(room); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.depthFunc(gl.LEQUAL);
+      airy?.first(all, false);
+    } finally {
+      gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true); gl.depthFunc(gl.LEQUAL);
+      gl.enable(gl.BLEND); gl.bindVertexArray(null);
+      gl.deleteVertexArray(room); gl.deleteBuffer(buffer);
+      for (const picture of new Set(Object.values(all).map(([, one]) => one))) { gl.deleteTexture(picture); }
+      this.card.back();
+    }
   }
   // Three corners, all in one place.
   private room(): { room: WebGLVertexArrayObject; buffer: WebGLBuffer } {

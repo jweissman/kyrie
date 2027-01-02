@@ -34,11 +34,6 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 
 ## On main since r5 closed
 
-- **Effects keep their fixed uniforms,** including a light's colour; mist still parts about moving walkers.
-  The CPU-only batching instrument sees five distinct smoke uniform arrays in a thousand frames instead of five
-  thousand, with the same boxes submitted. A second instrument measures repeated great trees and a many-storeyed
-  structure, counting leaf cards apart from solid faces. These are not GPU or whole-frame measurements; OR-14214
-  remains open.
 - **The SRD's rules, a great deal further in** (DR-552 to DR-609; [piece by
   piece](architecture/mission-22/beta/news-srd.md)): all ten callings go to the twentieth level, with their
   own saving throws. A druid's or a mage's changed shape has the form's attacks, and what they carried goes with them. A
