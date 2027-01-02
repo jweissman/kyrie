@@ -24,6 +24,8 @@ import { GardensRough } from './gardens-rough';
 import { GardensWaters } from './gardens-waters';
 import type { SolidPlace, U } from './solid-types';
 import { GardenPlan } from '../../src/topology/city/garden-plan';
+import { WardHouses } from './ward-houses';
+import { WardRough } from './ward-rough';
 import { Ways } from './solid-ways';
 import { Solids } from './solids';
 
@@ -31,7 +33,7 @@ import { Solids } from './solids';
 export class SolidPlaces {
   private static readonly made = new Map<string, SolidPlace>();
   static readonly names: readonly string[] = ['quay-bay', 'palace-court', 'kings-court', 'grove-corner',
-    'kings-gardens'];
+    'kings-gardens', 'great-ward'];
   static of(name: string): SolidPlace | undefined {
     const had = this.made.get(name) ?? this.laid(name);
     if (had) { this.made.set(name, had); }
@@ -40,7 +42,7 @@ export class SolidPlaces {
   private static laid(name: string): SolidPlace | undefined {
     return name === 'quay-bay' ? this.bay() : name === 'palace-court' ? this.court()
       : name === 'kings-court' ? this.grand() : name === 'grove-corner' ? this.corner()
-        : name === 'kings-gardens' ? this.gardens() : undefined;
+        : name === 'kings-gardens' ? this.gardens() : name === 'great-ward' ? this.ward() : undefined;
   }
   // Its water is the basin's alone, which is a solid.
   private static court(): SolidPlace {
@@ -76,12 +78,23 @@ export class SolidPlaces {
     of.take(this.cornered!, by);
     new GardensRough(of).put(); new GardensWaters(of).put();
     const { floats, faces, bodies, stairs } = of, { moved } = SolidPlaces;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp, bright, water: -9, edge: Infinity, foot: -50, lo: [-10, -8, -1.2],
-      hi: [142, 130, 18.8], day: true, each: 1, crown: [9 + by[0], 25, 20, 1], falls: [grove.fall + by[0], 0.9, 15.4, 3.4],
+    return { solids: { floats, ...faces, bodies, stairs }, lamp, bright, water: -9, edge: Infinity, foot: -50,
+      lo: [-10, -8, -1.2],
+      hi: [142, 130, 18.8], day: true, each: 1, crown: [9 + by[0], 25, 20, 1], falls: [grove.fall + by[0], 0.9, 15.4,
+        3.4],
       pools: moved(GroveWater.pools, 4, by), course: moved(GroveWater.way, 4, by),
       sounds: GroveWater.stones.map(([x, y, z]) => [x + by[0], y + by[1], z]),
       airy: { leaves: new Float32Array(moved(airy!.leaves, Leafage.wide, by)),
         sheets: new Float32Array(moved(airy!.sheets, AirSheets.wide, by)) } };
+  }
+  // In the forenoon, so that the fronts that one sees are in the sun.
+  private static ward(): SolidPlace {
+    const of = new Solids();
+    new WardRough(of).put(); new WardHouses(of).put();
+    const { floats, faces, bodies, stairs } = of;
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([0.55, 0.5, 0.72]), bright: 3.4, water: -9,
+      edge: Infinity,
+      foot: -50, lo: [-10, -20, -3], hi: [224, 196, 48], day: true, each: 1.5 };
   }
   // Places, each of so many numbers of which the first two are where it is, so far to the east and the south.
   private static moved(this: void, all: ArrayLike<number>, wide: number, [x, y]: U): number[] {

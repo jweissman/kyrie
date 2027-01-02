@@ -162,9 +162,11 @@ export class Solids {
       const nth = i % Solids.wide;
       this.corners.push(nth === 0 ? n + x : nth === 1 ? n + y : n);
     }
-    for (const { net, cast } of from.nets) { this.nets.push({ cast, net: { ...net, ids: net.ids.map(n => n + first) } }); }
+    for (const { net, cast } of from.nets) { this.nets.push({ cast, net: { ...net,
+      ids: net.ids.map(n => n + first) } }); }
     for (const body of from.bodies) { this.bodies.push(new MovedBody(body, [x, y])); }
-    for (const { at: [l, t, w, h], ...stair } of from.stairs) { this.stairs.push({ ...stair, at: [l + x, t + y, w, h] }); }
+    for (const { at: [l, t, w, h], ...stair } of from.stairs) { this.stairs.push({ ...stair, at: [l + x, t + y, w,
+      h] }); }
   }
   // What is long and round. It is known by balls along it, for the light about it.
   tube(tube: Tube): void {

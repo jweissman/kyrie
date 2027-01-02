@@ -63,7 +63,8 @@ export class SolidPainter {
   }
   private made(day: boolean): Programs {
     const { card: { gl } } = this;
-    return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear), solid: new SolidProgram(gl, solidCorners,
+    return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear),
+      solid: new SolidProgram(gl, solidCorners,
       day ? sunned : solid),
       water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
       lamp: new SolidProgram(gl, lampCorners, day ? sunSees : lampSees) };
@@ -81,11 +82,12 @@ export class SolidPainter {
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
     const told: Told = { eye: [x + left * scale, y + over * scale, scale, focal],
-      page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
+      page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 1.15 * (well.row - over) + up],
       rows: [top - over, high, well.row - over, place.edge],
       well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
-      ...OwnEyes.told(who, tall), when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun, crown: place.crown ?? [0, 0, 1, 0],
+      ...OwnEyes.told(who, tall), when: [seconds % 6400, 0, 0, 0], ...place.day && { sun: scene.sun,
+        crown: place.crown ?? [0, 0, 1, 0],
         falls: place.falls ?? [0, 0, 0, 0], who: [...who, 0], struck: this.notes.struck(place, who, seconds),
         pools: place.pools ?? SolidPainter.none, ...place.course && { course: place.course } } };
     this.last = { kept, told: { ...told, when: [seconds % 6400, 1, 0, 0] } };
@@ -93,7 +95,7 @@ export class SolidPainter {
     const wet = Number.isFinite(place.edge);
     if (wet) {
       this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
-      this.onto(this.glass, () => { this.solids(kept, { ...told, flip: [place.water, 1, up, 0] }); });
+      this.onto(this.glass, () => { this.solids(kept, { ...told, flip: [place.water, 1, up, told.flip![3]!] }); });
     }
     this.full = this.sized(this.full, [wide, tall]);
     this.onto(this.full, () => {
@@ -145,7 +147,8 @@ export class SolidPainter {
       my + (b + (y - 1.15 * up) * scale - my) * k] as const;
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, wide, tall);
     gl.depthFunc(gl.ALWAYS);
-    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day || OwnEyes.on ? 0 : 0.55], crisp: [day ? 0.55 : 0, 0, 0,
+    by.laid.use({ well: well!, halo: [at[0], tall - at[1], scale * 3.2, day || OwnEyes.on ? 0 : 0.55],
+      crisp: [day ? 0.55 : 0, 0, 0,
       0] },
       { shown: [gl.TEXTURE_2D, shown] });
     gl.bindVertexArray(null);

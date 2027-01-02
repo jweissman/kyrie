@@ -63,16 +63,20 @@ export class GardenPlan {
   }
   private static ground(at: Point): boolean {
     const { stones, lake, trees, stairs, alley, kings, labyrinth, aviary } = this, [x, y] = at;
+    // The clipped hedge beside the way up to the terrace stops one as a wall does.
+    if (this.in([54, 34, 1, 7], at)) { return false; }
     if ([alley, stairs.long_stair, stairs.rose_stair, [55, 34, 7, 6], [59, 40, 3, 3], [3, 62, 61, 3]]
       .some(r => this.in(r as Rect, at)) || stones.some(r => this.in(r, at) && x > 61)) { return true; }
     if (this.far(at, kings.at) < kings.wide) {
       return !Array.from({ length: kings.many }, (_, i) => this.king(i)).some(k => this.far(k, at) < 1.1);
     }
     const [l, t] = labyrinth.at;
-    if (this.in([l, t, labyrinth.wide, labyrinth.tall], at)) { return !this.hedged([x - l, y - t]) && this.hearted(at); }
+    if (this.in([l, t, labyrinth.wide, labyrinth.tall], at)) { return !this.hedged([x - l, y - t]) && this.hearted(at);
+    }
     // Past the stream there is the lawn, the lake, the wood and the aviary, which is shut but for two doors.
     const far = this.far(at, aviary.at), door = x < 95 ? y > 85 && y < 89 : y > 74 && y < 78;
-    return y > 29 && (x < 120 || this.in(this.gate, at)) && this.past(at) && this.off(at) > this.half + 0.5 && far > aviary.trunk + 0.7
+    return y > 29 && y < 120 && (x < 120 || this.in(this.gate, at)) && this.past(at) && this.off(at) > this.half + 0.5
+      && far > aviary.trunk + 0.7
       && (far < aviary.wide - 0.3 || far > aviary.wide + 0.9 || door) && !trees.some(tree => this.far(tree, at) < 1.3)
       && Math.hypot((x - lake.at[0]) / lake.wide, (y - lake.at[1]) / lake.deep) > 1.05;
   }
@@ -95,7 +99,8 @@ export class GardenPlan {
   }
   static hedges(): Rect[] {
     const { at: [l, t], wide, tall } = this.labyrinth, on: Rect[] = [];
-    for (let v = 0; v < tall; v++) { for (let u = 0; u < wide; u++) { if (this.hedged([u, v])) { on.push([l + u, t + v, 1, 1]); } } }
+    for (let v = 0; v < tall; v++) { for (let u = 0; u < wide;
+    u++) { if (this.hedged([u, v])) { on.push([l + u, t + v, 1, 1]); } } }
     return new Squares(this.size, on).rects();
   }
 }

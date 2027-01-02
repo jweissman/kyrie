@@ -6,7 +6,8 @@ import type { SolidProgram } from './solid-program';
 import type { SolidPlace, U, V } from './solid-types';
 import { Ways } from './solid-ways';
 
-type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain' | 'spots' | 'tile', readonly [number, WebGLTexture]>>;
+type Pictures = Readonly<Record<'open' | 'back' | 'dark' | 'grain' | 'spots' | 'tile', readonly [number,
+  WebGLTexture]>>;
 
 // All of one place of solids that the card keeps, since nothing of it moves: its faces; its water; its light about
 // corners; and how far off the first thing is that the lamp sees, every way about it.
@@ -27,7 +28,8 @@ export class SolidScene {
     this.pictures = { open: [gl.TEXTURE_3D, this.box(light.subarray(0, whole), size, [gl.RGBA8, gl.RGBA])],
       back: [gl.TEXTURE_3D, this.box(light.subarray(whole), size, [gl.RG8, gl.RG])],
       grain: [gl.TEXTURE_3D, this.box(SolidGrain.made(), cube, [gl.R8, gl.RED], true)],
-      spots: [gl.TEXTURE_2D, this.spots()], tile: [gl.TEXTURE_2D, net ?? this.card.tile(document.createElement('canvas'))],
+      spots: [gl.TEXTURE_2D, this.spots()], tile: [gl.TEXTURE_2D,
+        net ?? this.card.tile(document.createElement('canvas'))],
       dark: place.day ? [gl.TEXTURE_2D, this.sunned(lamp)] : [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     this.back();
@@ -84,7 +86,9 @@ export class SolidScene {
   get sun(): readonly number[] { return this.along ??= SolidScene.from(this.place); }
   private along?: readonly number[];
   private sunned(by: SolidProgram): WebGLTexture {
-    const { gl } = this.card, made = gl.createTexture(), wide = 2048, frame = gl.createFramebuffer();
+    const { gl } = this.card, made = gl.createTexture(), frame = gl.createFramebuffer();
+    // A great place asks for a greater picture of it.
+    const wide = Math.min((this.place.each ?? 0) >= 1 ? 8192 : 2048, gl.getParameter(gl.MAX_TEXTURE_SIZE) as number);
     gl.bindTexture(gl.TEXTURE_2D, made);
     gl.texStorage2D(gl.TEXTURE_2D, 1, gl.DEPTH_COMPONENT24, wide, wide);
     this.asked(gl.TEXTURE_2D);

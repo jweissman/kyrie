@@ -6,6 +6,7 @@ import { CanalAndCastle } from '../city/canal-and-castle';
 import { GroveCorner } from '../city/grove-corner';
 import { HarbourBay } from '../city/harbour-bay';
 import { GateTown } from '../city/gate-town';
+import { GreatWard } from '../city/great-ward';
 import { KingsGardens } from '../city/kings-gardens';
 import { KingsCourt } from '../city/kings-court';
 import { PalaceCourt } from '../city/palace-court';
@@ -22,7 +23,8 @@ import { UnderTheHall } from './under-the-hall';
 // Every place there is to fight in, by its kind: each is laid out from a key, and another key gives another of it.
 // props: the patterns of the great things that stand in them, which whoever asks for one hands in.
 export class Arenas {
-  private static readonly by: Readonly<Record<string, { of(key: string, props: PropPatterns): Arena }>> = { 'great-hall': GreatHall,
+  private static readonly by: Readonly<Record<string,
+    { of(key: string, props: PropPatterns): Arena }>> = { 'great-hall': GreatHall,
     'drowned-wheel': DrownedWheel, 'standing-stones': StandingStones, 'hall-of-the-tree': HallOfTheTree };
   // Those that are arenas from one end to the other; the floors under the hall are besides (UnderTheHall).
   static readonly kinds: readonly string[] = Object.keys(this.by);
@@ -30,7 +32,7 @@ export class Arenas {
   static readonly others: readonly string[] = [TheUndercroft.kind, UnderTheHall.kind, OverTheGate.kind, KingsRoad.kind,
     ...GatehouseFloors.kinds, ...BridgeWard.kinds, ...CanalAndCastle.kinds,
     ...GateTown.kinds, ...HarbourBay.kinds,
-    ...PalaceCourt.kinds, ...KingsCourt.kinds, ...GroveCorner.kinds, ...KingsGardens.kinds];
+    ...PalaceCourt.kinds, ...KingsCourt.kinds, ...GroveCorner.kinds, ...KingsGardens.kinds, ...GreatWard.kinds];
   private wards: CanalAndCastle | undefined;
   // city: what one is made of, for the wards that are made by rule.
   constructor(private readonly props: PropPatterns, private readonly city: PlaceBook) {}
@@ -49,6 +51,7 @@ export class Arenas {
     if (PalaceCourt.kinds.includes(kind)) { return PalaceCourt.laid(key, kind); }
     if (KingsCourt.kinds.includes(kind)) { return KingsCourt.laid(key, kind); }
     if (GroveCorner.kinds.includes(kind)) { return GroveCorner.laid(key, kind); }
+    if (GreatWard.kinds.includes(kind)) { return GreatWard.laid(key, kind); }
     if (KingsGardens.kinds.includes(kind)) { return KingsGardens.laid(key, kind); }
     if (GateTown.kinds.includes(kind)) { return GateTown.laid(key, kind); }
     if (CanalAndCastle.kinds.includes(kind)) {

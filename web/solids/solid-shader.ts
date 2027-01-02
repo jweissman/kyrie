@@ -7,7 +7,7 @@ import { Kinds } from './solid-kinds';
 // Solids as the card draws them, by the eye that all storeys are seen with (ArenaEye), each place by how near it is.
 // eye: where their first square is on the canvas, its points to a square, and how far off the eye is, in points. page:
 // the middle of the view, and the canvas's size. flip: how high the water lies, whether all is seen turned over in it,
-// and how high whoever plays stands, by which the eye is.
+// how high whoever plays stands, by which the eye is, and how far off they are, about which all is kept in depth.
 // head, looks: of whoever sees the place from their own eyes (OwnEyes).
 export const owned = `
 #ifndef OWNED
@@ -27,7 +27,7 @@ vec4 put(vec3 p) {
   }
   float z = p.z - flip.z, k = eye.w / (eye.w - z * eye.z);
   vec2 to = (page.xy + (eye.xy + vec2(p.x, p.y - 1.15 * z) * eye.z - page.xy) * k) / page.zw * 2. - 1.;
-  return vec4(to.x, -to.y, -(1.15 * p.y + p.z - 5.) / 40., 1.);
+  return vec4(to.x, -to.y, -(1.15 * p.y + p.z - flip.w) / 90., 1.);
 }`;
 export const solidCorners = `#version 300 es
 precision highp float;
