@@ -4,7 +4,10 @@ import { PlanMouths } from '../plan-mouths';
 import type { Brush, Colour } from './brush';
 import { Doors } from './doors';
 import type { Sheet } from './sheet';
+import { StairCut } from './stair-cut';
+import { StairUp } from './stair-up';
 import type { Stone } from './stones';
+import { StairShape } from '../stair-shape';
 
 // The ways on that a floor is left by, its stairs and its holes; and its doors, each hung where it stands (Doors).
 export class DoorsAndStairs {
@@ -42,7 +45,7 @@ export class DoorsAndStairs {
   private static left(l: PlanLeaving, sheet: Sheet, { on, lies }: { on: Brush; lies: Brush }): void {
     const { plan, stone: { floor } } = sheet, middle: Point = [l.at[0] + 0.5, l.at[1] + 0.5];
     if (l.inside) {
-      if (l.mouth) { this.well(l, lies, floor); } else { this.hole(l, lies, floor); }
+      if (l.mouth) { this.well(l, { on, lies }, floor); } else { this.hole(l, lies, floor); }
       if (l.shut) { Doors.lid(l.at, on); }
       return;
     }
@@ -104,13 +107,10 @@ export class DoorsAndStairs {
     const near = Math.max(0, (far - 0.45) / 0.55) ** 1.5, [r, g, b] = this.toned(floor, light);
     return [r + 92 * near, g + 56 * near, b + 24 * near];
   }
-  // A stair in a floor: a rim of dressed stone about three sides of it, and none where one goes on to it.
-  private static well(l: PlanLeaving, on: Brush, floor: Colour): void {
-    const [x, y, w, h] = l.at, out = 0.16, back = Ground.back(l.side);
-    const open = Ground.sides.map(d => d === back ? 0 : out);
-    on.box([x - open[2]!, y - open[3]!, w + open[2]! + open[0]!, h + open[3]! + open[1]!],
-      { colour: this.toned(floor, 1.35) }, 0.05);
-    this.flight(l, on, floor);
+  // A stair in a floor: down through it, or up off it.
+  private static well({ at, side, goes, lit }: PlanLeaving, { on, lies }: { on: Brush; lies: Brush }, floor: Colour): void {
+    const shape = new StairShape(at, side);
+    if (goes === 'up') { new StairUp(on, lies, shape, floor).paint(); } else { new StairCut(lies, shape, { floor, lit }).paint(); }
   }
   // Three steps to a square, going up into the light or down out of it; or a floor that runs on into the dark.
   private static stair({ at, side, goes, lit }: PlanLeaving, on: Brush, floor: Colour): void {
