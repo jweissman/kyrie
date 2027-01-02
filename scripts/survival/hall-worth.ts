@@ -29,20 +29,22 @@ type Floor = Readonly<{ met: number } & Partial<Record<End, number>>>;
 // early: at a minute, as the slots begin to fill; late: in the crowd of the sixteenth level (hall-late.json). A spell
 // does one thing early and another late, as what it fells outright is not there to burn.
 export class HallWorth {
-  // Each is some two thirds of what it does (1 January 2027), and is raised as the spell is made better.
+  // Each is some two thirds of what it does (1 January 2027), and is raised as the spell is made better. One of five
+  // Burning Hands meets nobody since the ogres come by two and no more, where there was always one of them before it.
   static readonly floors: Readonly<Record<SpellId, Floor>> = {
-    magic_missile: { met: 90, harmed: 90, fell: 25 }, burning_hands: { met: 90, harmed: 80, fell: 45 },
-    force_shield: { met: 7 }, flaming_sphere: { met: 60, harmed: 35, fell: 15 }, web: { met: 90, held: 35 },
+    magic_missile: { met: 90, harmed: 90, fell: 25 }, burning_hands: { met: 80, harmed: 80, fell: 55,
+      burning: 15 },
+    force_shield: { met: 7 }, flaming_sphere: { met: 65, harmed: 90, fell: 50, thrown: 65, burning: 25 },
+    web: { met: 90, held: 35 },
     fireball: { met: 60, harmed: 80, fell: 65, thrown: 65 }, invulnerability: { met: 50 },
     protection_from_arrows: { met: 65 }, ray_of_frost: { met: 90, harmed: 12, cold: 60 },
-    scorching_ray: { met: 90, harmed: 30, fell: 15 }, acid_arrow: { met: 90, harmed: 30, fell: 25 },
+    scorching_ray: { met: 90, harmed: 30, fell: 25, burning: 20 }, acid_arrow: { met: 90, harmed: 30, fell: 25 },
     grease: { met: 60, held: 40, thrown: 40 }, gust_of_wind: { met: 60, thrown: 80 },
     shatter: { met: 60, thrown: 80 }, lightning_bolt: { met: 60, harmed: 80, fell: 65 },
     ice_storm: { met: 60, harmed: 65, cold: 20 }, cone_of_cold: { met: 60, harmed: 80, fell: 65 },
   };
   // What is asked of it besides, and is not so yet. One that has come to it goes among the floors.
-  static readonly wants: Readonly<Partial<Record<SpellId, Omit<Floor, 'met'>>>> = { burning_hands: { burning: 15 },
-    flaming_sphere: { burning: 25, harmed: 90 }, scorching_ray: { burning: 15, harmed: 75 },
+  static readonly wants: Readonly<Partial<Record<SpellId, Omit<Floor, 'met'>>>> = { scorching_ray: { harmed: 75 },
     cone_of_cold: { cold: 15 } };
   // Each thing in which a spell is under what is asked of it.
   static under({ cast, met, whom, ends }: Worth, { met: least = 0, ...of }: Partial<Floor>): string[] {
