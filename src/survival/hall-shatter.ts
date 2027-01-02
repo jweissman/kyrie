@@ -37,7 +37,7 @@ export class HallShatter extends HallRested implements Stands {
     const all = aim.seen(HallShatter.reach).filter(f => had.every(h => HallSpace.far(h, f.at) > far * 1.2));
     const other = aim.thickest(all, far);
     return aim.thickest(all.filter(this.frozen.bind(undefined, around)), far)?.at
-      ?? (other && other.many >= HallShatter.least ? other.at : undefined);
+      ?? (other && other.many >= this.least(HallShatter.least) ? other.at : undefined);
   }
   private goes(tick: number, force: number): void {
     const { around, ability, far, cast: { many } } = this, had: Place[] = [];

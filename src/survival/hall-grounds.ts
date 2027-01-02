@@ -52,10 +52,10 @@ export class HallGrounds extends HallRested implements Stands {
   // Upon the thickest of them, where it is not upon whoever casts it; or, where they are to slide, before them on their
   // way.
   private where(): Place | undefined {
-    const { around: { player: { at, round } }, aim, way: { least, reach, slides }, far } = this;
+    const { around: { player: { at, round } }, aim, way: { reach, slides }, far } = this;
     const foes = aim.seen(reach).filter(f => f.slips === undefined);
     const to = aim.thickest(foes, far, slides ? 2 : far + round + 0.5);
-    if (!to || to.many < least) { return undefined; }
+    if (!to || to.many < this.least(this.way.least)) { return undefined; }
     const off = HallSpace.far(at, to.at);
     return slides ? HallSpace.toward(at, to.at, Math.max(far + 0.8, off - far * 0.7)) : to.at;
   }

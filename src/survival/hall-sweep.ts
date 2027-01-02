@@ -13,7 +13,7 @@ export class HallSweep implements Stands {
   // many must stand there; and how far back they go.
   private static readonly is = { every: 4.2, up: 0.3, again: 0.36, far: 1.75, more: 0.03, least: 3,
     back: 2.1 } as const;
-  private ready = 0;
+  ready = 0;
   private due: number[] = [];
   twice = false;
   constructor(private readonly around: Armed, private readonly stance: HallStance) {}

@@ -17,6 +17,7 @@ import type { Around, Passing, Stands, Target } from './hall-standing';
 import { HallStroke } from './hall-stroke';
 import type { Body, Likeness, Place, Rolling, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
+import { HallWhen } from './hall-when';
 import { HallWeb } from './hall-web';
 
 // What stands in the slots of whoever plays besides the missile (OR-14260, DR-727), as their Creature has them: spells
@@ -27,32 +28,44 @@ export class HallSlots {
   private readonly double = new HallDouble();
   // The one that stands in the place of the missile, if any does.
   primary?: SpellId;
-  private static readonly often = 0.4;
+  private readonly when = new HallWhen();
   private held: Charmed = {};
   // What each that stands there was made with, so that it is made again when that has changed.
   private readonly made = new Map<string, string>();
   constructor(private readonly around: Around) {}
   // The spells that stand there now: each that is new begins, and each that is gone is over.
-  holds(spells: readonly (string | undefined)[], charmed: Charmed = {}): void {
+  // where: in which slot each is, if not in the one that it is made for.
+  holds(spells: readonly (string | undefined)[], charmed: Charmed = {},
+    where: Readonly<Partial<Record<SpellId, SlotName>>> = {}): void {
     const { slots = {}, grafts = {} } = this.held = charmed;
     const wanted = new Map<string, string>();
-    for (const id of spells) { if (id && HallLessons.is(id)) { wanted.set(id, (grafts[id] ?? []).join()); } }
+    this.where = where;
+    for (const id of spells) {
+      if (id && HallLessons.is(id)) { wanted.set(id, [this.at(id), ...grafts[id] ?? []].join()); }
+    }
     for (const slot of ['area', 'aura', 'reaction'] as const) {
       if (slots[slot]) { wanted.set(`${slot}:${slots[slot]}`, ''); }
     }
     for (const [id, one] of this.standing) {
-      if (wanted.get(id) !== this.made.get(id)) { this.standing.delete(id); one.ends?.(); }
+      if (wanted.get(id) !== this.made.get(id)) {
+        this.standing.delete(id);
+        this.when.gone(one);
+        one.ends?.();
+      }
     }
     for (const [id, how] of wanted) {
-      const one = this.standing.has(id) ? undefined : HallLessons.is(id) ? this.spell(id) : this.alone(id);
+      const one = this.standing.has(id) ? undefined : HallLessons.is(id) ? this.spell(id, this.at(id)) : this.alone(id);
       this.made.set(id, how);
       if (!one) { continue; }
-      if (id === this.primary) { one.pace = HallSlots.often; }
+      if (HallLessons.is(id)) { this.when.stands(this.at(id), id, one); }
       this.standing.set(id, one);
     }
   }
-  private spell(id: SpellId): Stands {
-    const { around } = this, family = HallLessons.family(id), cast = Charms.cast(family, this.held.grafts?.[id]);
+  private where: Readonly<Partial<Record<SpellId, SlotName>>> = {};
+  private at(id: SpellId): SlotName { return id === this.primary ? 'primary' : this.where[id] ?? HallLessons.slot(id); }
+  private spell(id: SpellId, slot: SlotName): Stands {
+    const { around } = this, family = HallLessons.family(id);
+    const cast = HallWhen.cast(slot, id, Charms.cast(family, this.held.grafts?.[id]));
     if (HallRays.is(id)) { return new HallRays(id, around, cast); }
     if (HallBlast.is(id)) { return new HallBlast(id, around, cast); }
     if (HallGrounds.is(id)) { return new HallGrounds(id, around, cast); }
@@ -84,7 +97,7 @@ export class HallSlots {
   }
   on(tick: number): void {
     this.double.on(tick);
-    for (const one of this.standing.values()) { one.on(tick); }
+    for (const one of this.standing.values()) { this.when.on(one, tick); }
     this.feeds(tick);
   }
   // Images about one, and likenesses that run out from one, are good for each other (DR-733): an image that is struck
@@ -118,8 +131,10 @@ export class HallSlots {
   // What an echo alone makes of it is that everything one has goes off again with it.
   signed(at: Place, tick: number): void {
     if (this.has('signature', 'fork')) { this.double.signed(at, tick); }
-    if (this.has('signature', 'echo')) { for (const one of this.standing.values()) { one.again?.(tick); } }
+    if (this.has('signature', 'echo')) { for (const one of this.standing.values()) { this.when.again(one, tick); } }
   }
+  // A blow is struck at whoever plays, whether it tells on them or not.
+  blown(tick: number): void { this.when.blown(tick); }
   // Whether a ward takes a blow that somebody strikes.
   turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.

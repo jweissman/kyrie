@@ -1,6 +1,7 @@
 import { Charms, type Cast, type Step } from '../rules/charms';
 import { HallClock } from './hall-clock';
 import { HallNames } from './hall-names';
+import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
@@ -13,7 +14,7 @@ type Sent = Pick<Thrown, 'to' | 'far' | 'force' | 'on'>;
 // A ball in a slot, as Fireball is: fire is gathered in the hand while there is a crowd in sight, thrown into the
 // thickest of it, and bursts there on all who are near. It goes off nowhere that it would reach whoever plays, and so
 // wants them at a distance, and together.
-export class HallFireball implements Stands {
+export class HallFireball extends HallRested implements Stands {
   // The books' twenty feet about its middle, in squares; from how far off it is thrown; for how many it waits; how many
   // seconds from one to the next, and to gather it; how many squares it flies in one; and how far past
   // its edge it throws whoever is in it, and how much less of the whole way some of them go.
@@ -32,24 +33,22 @@ export class HallFireball implements Stands {
   private static readonly flare = { least: 5, most: 6, far: 1.9 } as const;
   // Who was burning as the last one burst.
   private lit = new Set<string>();
-  private ready = 0;
   private many = 0;
   // From which tick it lies in the hand, gathered; and those that fly.
   private held?: number;
   private flies: Thrown[] = [];
-  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) {}
+  constructor(readonly ability: string, private readonly around: Around, readonly cast: Cast) { super(); }
   on(tick: number): void {
-    const { around } = this, { gathers, least } = HallFireball;
+    const { around } = this, { gathers } = HallFireball;
     for (const ball of this.flies.filter(b => tick >= b.at)) { this.bursts(ball, tick); }
     if (this.flies.length || tick < this.ready) { return; }
     if (this.held === undefined) {
-      if (around.foes().filter(this.seen.bind(this)).length < least) { return; }
+      if (around.foes().filter(this.seen.bind(this)).length < this.least(HallFireball.least)) { return; }
       this.held = tick + Math.round((gathers + this.cast.when) * HallClock.ticks);
       around.say({ kind: 'gathers', ability: this.ability, lasts: gathers });
     }
     if (tick >= this.held) { this.throws(tick); }
   }
-  again(tick: number): void { this.ready = tick; }
   private seen({ at }: Body): boolean {
     const { around: { player: { at: [x, y] }, ground, sees } } = this, [wide, tall] = sees();
     return Math.abs(at[0] - x) <= wide && Math.abs(at[1] - y) <= tall && HallSpace.far([x, y], at) <= HallFireball.reach
@@ -63,9 +62,9 @@ export class HallFireball implements Stands {
   private throws(tick: number): void {
     const { around: { casters }, far, cast: { many, on, force } } = this, { every, gathers } = HallFireball;
     const all = this.around.foes().filter(this.seen.bind(this)).map(f => this.soon(f));
-    const first = this.thickest(all, HallFireball.least, []);
+    const first = this.thickest(all, HallFireball.least, []) ?? (this.few ? this.short() : undefined);
     if (!first) { return; }
-    [this.held, this.ready] = [undefined, tick + Math.round((every - gathers) * HallClock.ticks)];
+    [this.held, this.ready] = [undefined, tick + Math.round((every * this.pace - gathers) * HallClock.ticks)];
     for (const from of casters()) {
       const to: Place[] = [first];
       for (let n = 1; n < many; n++) { to.push(this.thickest(all, 1, to) ?? this.beside(first, n)); }
@@ -78,6 +77,19 @@ export class HallFireball implements Stands {
     for (const to of all) {
       if (HallSpace.far(at, to) < off || had.some(h => HallSpace.far(h, to) < far * 1.2)) { continue; }
       const many = all.filter(o => HallSpace.far(o, to) <= far).length;
+      if (many > most) { [best, most] = [to, many]; }
+    }
+    return best;
+  }
+  // As near as it can burst and not reach whoever throws it, toward where that is on the most of them, for one who
+  // waits for no crowd.
+  private short(): Place | undefined {
+    const { around: { foes, player: { at, round }, ground }, far } = this, off = far + round + 0.1;
+    const all = foes().filter(this.seen.bind(this)).map(f => f.at);
+    let best: Place | undefined, most = 0;
+    for (const foe of all) {
+      const [x, y] = HallSpace.way(at, foe), to = ground.stood([at[0] + x * off, at[1] + y * off], 0.3);
+      const many = ground.clear(at, to) ? all.filter(o => HallSpace.far(o, to) <= far).length : 0;
       if (many > most) { [best, most] = [to, many]; }
     }
     return best;

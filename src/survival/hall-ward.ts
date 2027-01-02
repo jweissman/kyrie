@@ -29,7 +29,7 @@ export class HallWard implements Stands {
   pace = 1;
   private until = 0;
   private from = 0;
-  private ready = 0;
+  ready = 0;
   // What each pane has taken since it stood up; and who struck the hardest.
   private took: number[] = [];
   private worst?: Body;

@@ -1,4 +1,5 @@
 import type { PackCharm, PackNumber, PackSpell, PackThing, PackTold, PackWould } from '../../../src/presentation/pack-told';
+import { LaneDrawn } from './lane-drawn';
 import { PackMarks } from './pack-marks';
 
 type Parts = readonly (Node | string | undefined)[];
@@ -52,7 +53,8 @@ export class PackDrawn {
         this.made('span', { class: 'n' }, [of.name])]);
     }), ...empty]);
   }
-  // A row for each slot (OR-14389): the spell, how many of it go off at once, and every charm on it. It is two places
+  // A row for each slot (OR-14389): the spell, how many of it go off at once, its lane of the sheet made small, and
+  // every charm on it. It is two places
   // for the hand: the spell's, and the socket for a charm that was found, which is unseen where no spell stands.
   private static spells({ spells, things }: PackTold): HTMLElement {
     return this.made('section', { class: 'pack-spells', 'aria-label': 'What you cast' }, spells.map(of => {
@@ -62,6 +64,7 @@ export class PackDrawn {
         this.made('span', { class: 'pack-slot' }, [label]),
         cell ? this.made('button', { type: 'button', class: 'pack-stands', 'data-cell': cell, 'data-thing': thing, 'data-nav': '',
           'aria-label': `${label}: ${name ?? 'empty'}` }, this.stands(of)) : this.made('div', { class: 'pack-stands' }, this.stands(of)),
+        LaneDrawn.small(of.words),
         this.made('ul', { class: 'pack-charms' }, [...charms.map(c => this.charm(c)),
           ...room ? [this.made('li', { class: 'pack-room' }, [PackMarks.of('room'), this.room(room)])] : []]),
         socket ? this.made('button', { type: 'button', class: 'pack-socket', ...name ? { 'data-nav': '' } : { hidden: '' },
@@ -70,9 +73,9 @@ export class PackDrawn {
     }));
   }
   private static room(many: number): string { return many > 1 ? `Room for ${many} charms` : 'Room for a charm'; }
-  private static stands({ of, name, says, many, charms }: PackSpell): Parts {
-    if (!name) { return charms.length ? [PackMarks.of('you'), this.made('b', {}, ['Yourself'])] : [PackMarks.of('none'), this.made('b', {}, ['Empty'])]; }
-    return [PackMarks.of(of!), this.made('b', {}, [name]), this.made('strong', {}, [many]), this.made('span', {}, [says])];
+  private static stands({ name, says, many, charms }: PackSpell): Parts {
+    if (!name) { return [this.made('b', {}, [charms.length ? 'Yourself' : 'Empty']), this.made('span', {}, [says])]; }
+    return [this.made('b', {}, [name]), this.made('strong', {}, [many]), this.made('span', {}, [says])];
   }
   private static charm({ of, name, says }: PackCharm): HTMLElement {
     return this.made('li', {}, [PackMarks.of(of), this.made('b', {}, [name]), this.made('span', {}, [says])]);

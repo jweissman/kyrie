@@ -10,7 +10,7 @@ export abstract class HallCasting implements Stands {
   protected abstract readonly every: number;
   private static readonly echoes = 0.6;
   pace = 1;
-  private ready = 0;
+  ready = 0;
   private waits: { at: number; force: number }[] = [];
   constructor(readonly ability: string, protected readonly around: Around, readonly cast: Cast) {}
   // Whether there is anybody to go off at; it waits for somebody, and is not wasted.

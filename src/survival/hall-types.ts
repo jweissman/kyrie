@@ -2,6 +2,7 @@ import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
 import type { Coat, Substance } from '../rules/coats';
 import type { MasteryName } from '../rules/masteries';
+import type { Word } from './hall-sentence';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -68,11 +69,11 @@ export interface Goes { slot: SlotName; instead?: SpellId }
 // What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
 // charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does; or, past
 // the books' last level, one of these masteries. goes: where each of the spells would go; works: with what of one's own
-// each of them works.
+// each of them works; words: what would stand in the slot then, with what is new in it lit (HallSentence).
 export interface Offered { spells: readonly (SpellId | ArmId)[]; again?: readonly ArmId[]; charm?: CharmName;
   masteries?: readonly MasteryName[];
   slots?: readonly { slot: SlotName; spell?: SpellId }[]; goes?: readonly Goes[];
-  works?: readonly (Works | undefined)[] }
+  works?: readonly (Works | undefined)[]; words?: readonly (readonly Word[])[] }
 // What came of a thing that was picked up: it was put on, set in the socket of a spell, drunk, or kept in the pack.
 export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // What a hand does in a tick besides walking. strikes: a blow. signs: the signature, toward a place. sees: how far is

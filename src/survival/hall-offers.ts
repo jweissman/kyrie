@@ -1,11 +1,13 @@
-import { Charms, slotNames, type CharmName } from '../rules/charms';
+import { Charms, slotNames, type CharmName, type SlotName } from '../rules/charms';
 import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallArms } from './hall-arms';
 import type { HallDraws } from './hall-draws';
+import { HallHeld } from './hall-held';
 import { HallJoins } from './hall-joins';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import type { HallSelf } from './hall-self';
+import { HallSentence, type Word } from './hall-sentence';
 import type { ArmId, Offered, SpellId } from './hall-types';
 
 // What a level is a choice of (DR-726, DR-727): at some a spell, one of three; and at others a charm, and which slot it
@@ -25,9 +27,22 @@ export class HallOffers {
   private static told(offers: Offered, self: HallSelf): Offered {
     const spells = HallOffers.cast(offers);
     return { ...offers, ...spells.length && { goes: spells.map(s => self.goes(s)) },
-      ...HallJoins.offered({ ...offers, spells }, self.standing.map(s => s.spell)) };
+      ...HallJoins.offered({ ...offers, spells }, self.standing.map(s => s.spell)), words: this.words(offers, self) };
   }
-  private static cast({ spells }: Offered): SpellId[] { return spells.filter((s): s is SpellId => !HallArms.is(s));
+  private static cast({ spells }: Offered): SpellId[] { return spells.filter((s): s is SpellId => !HallArms.is(s)); }
+  // What would stand in each slot then, in the words of it.
+  private static words(offers: Offered, self: HallSelf): Word[][] {
+    const { charm, slots = [] } = offers;
+    return charm ? slots.map(({ slot, spell }) => slot === 'signature'
+      ? HallSentence.after(HallHeld.signature(), HallHeld.signature(charm))
+      : HallSentence.after(this.as(self, slot, spell), this.as(self, slot, spell, charm)))
+      : this.cast(offers).map(s => this.as(self, self.goes(s).slot, s));
+  }
+  private static as({ charms, charms: { grafts = {} }, pack }: HallSelf, slot: SlotName, spell?: SpellId,
+    charm?: CharmName): Word[] {
+    if (!spell) { return HallSentence.of({ slot, many: 0, room: 0, charms: [], alone: charm }); }
+    const all = { ...charms, grafts: { ...grafts, [spell]: [...grafts[spell] ?? [], ...charm ? [charm] : []] } };
+    return HallSentence.of({ slot, spell, ...HallHeld.cast(spell, pack.creature.base.level, all) });
   }
   private offers(level: number, self: HallSelf): Offered | undefined {
     const had = self.charms.masteries ?? [], all = Object.keys(HallLessons.masteries) as MasteryName[];
@@ -36,7 +51,8 @@ export class HallOffers {
   }
   // What there is to choose at once as a limit is gone: a spell for the slot, or a charm for where there is room.
   then(mastery: MasteryName, level: number, self: HallSelf): Offered | undefined {
-    const spells = mastery === 'second' ? this.some(self.lessons, level) : [];
+    // A ward would not go there.
+    const spells = mastery === 'second' ? this.some(self.lessons.filter(s => !HallLessons.ward(s)), level) : [];
     const then = spells.length ? { spells } : mastery === 'third' ? this.grafts(level, self) : undefined;
     return then && HallOffers.told(then, self);
   }

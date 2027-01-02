@@ -5,10 +5,13 @@ import type { Shot, Socket } from '../rules/shots';
 import type { HallPack } from '../survival/hall-pack';
 import { HallHeld, type Held } from '../survival/hall-held';
 import { HallLessons } from '../survival/hall-lessons';
+import { HallSentence, type Word } from '../survival/hall-sentence';
+import { HallWork } from '../survival/hall-work';
 import { DrawnEmblems } from './drawn-emblems';
 import { EffectSummary } from './effect-summary';
 import { MechanicsText } from './mechanics-text';
-import type { PackCharm, PackPlace, PackSpell, PackThing } from './pack-told';
+import type { PackCharm, PackPlace, PackSpell, PackThing, PackTold } from './pack-told';
+import { PackWork } from './pack-work';
 import { Words } from './words';
 
 type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
@@ -16,7 +19,8 @@ type Goes = Pick<PackThing, 'at' | 'first' | 'not'>;
 // many of it go off at once and every charm on it, by the rules' own numbers (HallHeld) and in the words of a level's
 // card; and of each spell and charm, what it would do in every place, or why it cannot go there.
 export class PackSpells {
-  constructor(private readonly pack: HallPack) {}
+  // work: what each slot did of late.
+  constructor(private readonly pack: HallPack, private readonly work = new HallWork()) {}
   static readonly spell = 'spell:';
   // The spell that a thing of the page is, if it is one.
   static of({ known }: HallPack, id: string): string | undefined { return known.find(k => this.spell + k === id); }
@@ -43,15 +47,28 @@ export class PackSpells {
     const item = charm && pack.thing(charm), shot = item ? pack.catalog.get(item.definition).socket : undefined;
     return spell ? [PackSpells.does(spell, pack), ...shot ? PackSpells.says(shot) : []].join(' ') : '';
   }
-  // Whoever fights with arms has no spell, nor a place for one.
-  get told(): PackSpell[] { return this.pack.armed ? [] : HallHeld.of(this.pack).map(held => this.held(held)); }
-  private held({ slot, place, spell, many, charms, alone, room }: Held): PackSpell {
+  // All that they have, each slot in its sentence, and what each of them did of late. Whoever fights with arms has no
+  // spell, nor a place for one.
+  private get lanes(): (Held & { words: Word[] })[] {
+    return this.pack.armed ? []
+      : HallHeld.of(this.pack).map(held => ({ ...held, words: HallSentence.of(held, this.shot(held)) }));
+  }
+  private shot({ place }: Held): Shot | undefined {
+    const charm = place === undefined ? undefined : this.pack.sockets[place]?.charm;
+    return charm ? this.pack.catalog.get(this.pack.thing(charm)!.definition).socket : undefined;
+  }
+  get told(): Pick<PackTold, 'spells' | 'joins' | 'fell'> {
+    const { lanes } = this, work = new PackWork(this.work, lanes);
+    return { spells: lanes.map(l => this.held(l, work)), joins: work.joins, fell: work.says };
+  }
+  private held(lane: Held & { words: Word[] }, work: PackWork): PackSpell {
+    const { slot, place, spell, many, charms, alone, room, words } = lane, did = work.of(lane);
     // A charm in the missile's socket changes each of the signature's too, which has none of its own.
     const { sockets } = this.pack, { charm } = sockets[place ?? sockets.findIndex(s => s.spell === spell)] ?? {};
     const signs = slot === 'signature', of = spell && HallLessons.all[spell], on = alone && HallLessons.charms[alone];
-    return { slot, label: HallLessons.slots[slot], room,
+    return { slot, key: PackWork.lane(lane), label: HallLessons.slots[slot], room, words, ...did && { did },
       ...spell && { of: signs ? slot : spell, ...!signs && { many: PackSpells.count(many) } },
-      ...of ? { name: of.name, says: signs ? PackSpells.signed : of.says } : { says: '' },
+      ...of ? { name: of.name, says: signs ? PackSpells.signed : of.says } : { says: on ? '' : PackWork.could(slot) },
       charms: [...charms.map(c => PackSpells.grafted(c, HallLessons.charms[c]?.on[spell!])),
         ...on ? [PackSpells.grafted(alone, on.alone[slot])] : [], ...charm ? [this.set(charm)] : []],
       ...place !== undefined && { cell: `spell-${place}`, socket: `socket-${place}`, ...charm && { charm },
