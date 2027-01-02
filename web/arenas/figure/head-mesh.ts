@@ -25,12 +25,12 @@ export class HeadMesh {
   private static readonly face: Half = { corners: {
     hair0: [0, 7.3, 9.3], hair1: [4.7, 5.2, 8.9], temple: [7.6, 1.8, 5.5],
     fore0: [0, 9.27, 5.6], fore1: [4.9, 7.9, 5.3], brow0: [0, 9.8, 3.1],
-    inner: [1.07, 9.73, 2.95], brow1: [3.42, 9.21, 3.73], brow2: [5.92, 7.32, 2.83],
-    bridge: [0, 9.41, 1.4], in: [1.59, 8.5, 0.92], out: [5.22, 7.14, 1.05],
-    over: [3.35, 8.76, 1.72], under: [3.38, 8.54, 0.4], tear: [2.6, 8.88, 1.01], far: [4.22, 8.52, 1.04],
+    inner: [1.21, 9.68, 3.01], brow1: [3.81, 9.18, 3.61], brow2: [5.92, 7.32, 2.83],
+    bridge: [0, 9.41, 1.4], in: [1.58, 8.53, 0.93], out: [5.22, 7.14, 1.05],
+    over: [3.22, 8.78, 1.57], under: [3.48, 8.56, 0.52], tear: [2.37, 8.86, 1.01], far: [4.38, 8.43, 1.08],
     tip: [0, 11.64, -2.41], wing: [1.94, 9.46, -3.19], base: [0, 10.05, -3.73],
     cheek: [5.78, 7.27, -1.39], hollow: [5.4, 6.83, -4.3],
-    corner: [2.94, 8.93, -5.48], lip0: [0, 10.1, -4.9], lip1: [0, 9.91, -6.29], chin: [0, 9.28, -9.16],
+    corner: [2.94, 8.93, -5.48], lip0: [0, 10.1, -4.9], lip1: [0, 9.99, -6.18], chin: [0, 9.28, -9.16],
       chin1: [2.75, 8.12, -8.8], jaw: [6.25, 2.06, -6.91],
     throat: [0, 4, -10], ear0: [7.8, -0.8, 2.2], ear1: [7.37, 0.45, -2.58], nape: [5.6, -3.5, -6],
     behind: [6.4, -6.2, 0] },
@@ -48,11 +48,11 @@ export class HeadMesh {
     lobe: [7.37, 0.45, -2.58] }, faces: ['root ear back', 'root back lobe'] };
   // Short hair: the crown, and round it from the brow to the nape.
   private static readonly hair: Half = { corners: {
-    top: [0, -1, 12.35], a0: [0, 6.4, 11.4],
-      a1: [4.9, 3.9, 11.1], a2: [6.3, -1.6, 10.7], a3: [4.4, -6.7, 10], a4: [0, -8.6, 9.8],
-    b0: [0, 8.62, 7.6], b1: [5.5, 6.4, 7.2], b2: [8.1, 2.6, 4.5], b3: [9, -3.8, 4], b4: [5.8, -9.2, 3.2],
-      b5: [0, -10.8, 3],
-    c2: [7.74, 1.52, 0.46], c3: [7.61, -3.41, -2.94], c4: [4.88, -7, -5.31], c5: [0, -8.35, -5.4] },
+    top: [0, -1, 12.35], a0: [0, 6.4, 10.93],
+      a1: [4.87, 3.9, 10.88], a2: [6.55, -1.6, 10.06], a3: [4.8, -6.7, 9.21], a4: [0, -8.6, 9.8],
+    b0: [0, 8.86, 7.46], b1: [5.24, 6.58, 7.58], b2: [8.1, 2.6, 4.5], b3: [8.64, -3.8, 4.8], b4: [5.8, -9.2, 3.2],
+      b5: [0, -10.29, 2.58],
+    c2: [7.74, 1.52, 0.46], c3: [7.61, -3.41, -2.94], c4: [4.88, -7, -5.31], c5: [0, -7.38, -5.8] },
   faces: ['top a0 a1', 'top a1 a2', 'top a2 a3', 'top a3 a4', 'a0 b0 b1', 'a0 b1 a1', 'a1 b1 b2', 'a1 b2 a2',
     'a2 b2 b3', 'a2 b3 a3', 'a3 b3 b4',
     'a3 b4 a4', 'a4 b4 b5', 'b2 c2 c3', 'b2 c3 b3', 'b3 c3 c4', 'b3 c4 b4', 'b4 c4 c5', 'b4 c5 b5'] };
@@ -254,8 +254,8 @@ export class HeadMesh {
   }
   // A swept fringe, fuller at the temples and cut just below the jaw.
   private static readonly bob: Readonly<Record<string, V>> = {
-    b0: [0.46, 0, -0.9], b1: [0.69, 0.32, -0.66], b2: [0.36, 0.59, -0.52], b3: [-0.8, 1.3, 0],
-    c2: [-1.98, 0.6, -5.14], c3: [-0.45, 1.5, -9.53], c4: [-1.45, 1.47, -8.5], c5: [-1.54, 0, -8.9],
+    b0: [0.36, 0, -0.81], b1: [0.6, 0.22, -0.86], b2: [0.64, 0.94, -0.6], b3: [-0.51, 1, 0],
+    c2: [0.35, 0.96, -3.84], c3: [-0.24, 1.56, -8.54], c4: [-1.91, 1.86, -8.3], c5: [-2.4, 0, -9.8],
   };
   private static readonly follows: Readonly<Record<string, string>> = {
     tear: 'in', far: 'in', tuft: 'chin', side: 'jaw',
@@ -288,7 +288,9 @@ export class HeadMesh {
   swept: boolean): number {
     const { head, face } = this.j;
     // Catch the light on the iris itself so the highlight cannot lift off in profile.
-    const dark = name === 'innerTop' && ink === Ink.eye ? 2.35 : HeadMesh.shade[name];
+    const dark = ink === Ink.white ? (name === 'over' || name === 'out' ? 0.55 : 0.72)
+      : ink === Ink.lip && name === 'corner' ? 0.5
+      : name === 'innerTop' && ink === Ink.eye ? 2.35 : HeadMesh.shade[name];
     return this.by.corner({ at: Space.off(head, face, [right * 1.09 * side, before * 1.09, up * 1.09]), on: head,
       bones: [Bone.head], ink, dark, traits: this.traits(name, ink, side, swept) });
   }

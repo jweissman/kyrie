@@ -1500,6 +1500,8 @@ Feature: Dungeons and sites
       At three quarters the far eye meets the field on either side (DR-766, test/beasts.test.ts)
       The shoulder rounds into the arm. The facings and undersleeves meet along shared seams
       (DR-767, test/beasts.test.ts, test/small/figure-mesh.test.ts)
+      A short skirt turns with the knees. The back of a robe lifts over the returning boot
+      (DR-768, test/beasts.test.ts). The cloak clears the coat through a stride (test/figure-cloak.test.ts)
       The dressed human keeps 1,200 triangles or fewer with a cloak, weapon, shield and charm.
       The thumb joins the palm. The fingers turn around the haft and clear the guard through a stroke
       The wrist stays at the end of the forearm and the blade keeps its length between poses

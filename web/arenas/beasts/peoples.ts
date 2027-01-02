@@ -84,6 +84,6 @@ export class Peoples {
     return { cloth: this.vat(dyes, n), hose: robe ? this.vat(dyes, n) : this.vat(hoses ?? dyes, n + 1),
       trim: this.vat(robe ? ['linen'] : trims, n), hood: this.vat(hood, n), cloak: this.vat(hood, n + 2),
       shield: this.vat(dyes, n),
-      skin, hair, ...coat && { leather: coat, mail: coat } };
+      skin, hair, lip: [skin[0] * 0.9, skin[1] * 0.66, skin[2] * 0.71], ...coat && { leather: coat, mail: coat } };
   }
 }

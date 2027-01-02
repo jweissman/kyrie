@@ -121,7 +121,12 @@ test('the two human builds share clothes, grips, poses and the body budget', () 
   }
   expect(mesh.faced('hands').flat().every(n => !mesh.told(n).traits)).toBe(true);
   expect(Peoples.crowd('villager').map(d => d.look.build)).toContain('woman');
-  expect(Peoples.crowd('herring-wife').every(d => d.look.build === 'woman')).toBe(true);
+  for (const { look } of Peoples.crowd('herring-wife')) {
+    expect(look.build).toBe('woman');
+    expect(look.parts).toContain('gown');
+    expect(look.parts).toContain('fitted jerkin.under');
+    expect(look.parts).not.toContain('fitted robe');
+  }
 });
 
 test('the study draws every body in the same six poses, including both rat rigs', () => {
@@ -196,6 +201,37 @@ function pierces(start: V, end: V, triangle: readonly V[]): boolean {
   const x = Space.dot(offset, h) / det, y = Space.dot(d, q) / det;
   return along > epsilon && along < 1 - epsilon && x > epsilon && y > epsilon && x + y < 1 - epsilon;
 }
+
+// Test the unretouched mesh, before the arena's depth offset. A raised boot
+// can enter through the back of the robe and come out through its side.
+function crosses(a: V[], b: V[]): boolean {
+  for (let i = 0; i < 3; i++) {
+    if (pierces(a[i]!, a[(i + 1) % 3]!, b) || pierces(b[i]!, b[(i + 1) % 3]!, a)) { return true; }
+  }
+  return false;
+}
+
+test('the walking and running hems clear the knees and boots', () => {
+  for (const [id, dress] of [['human', 'Tunic'], ['woman', 'Guard'], ['sitting-priest', 'Robe']] as const) {
+    const sitter = new Sitter(id, dress);
+    for (const pose of ['walk', 'run'] as const) {
+      for (let i = 0; i < 24; i++) {
+        const { faces, points } = sitter.study(pose, i / 24);
+        const between = (low: number, high: number): V[][] => faces.filter(face => face.every(n => {
+          const bone = points[n]!.bone;
+          return bone >= low && bone < high;
+        })).map(face => face.map(n => points[n]!.at));
+        const cloth = between(Bone.skirt, Bone.cloak), legs = between(Bone.thigh, Bone.right);
+        expect(Math.min(cloth.length, legs.length)).toBeGreaterThan(0);
+        const hits = cloth.some(c => {
+          const high = Math.max(c[0]![2], c[1]![2], c[2]![2]), low = Math.min(c[0]![2], c[1]![2], c[2]![2]);
+          return legs.some(l => !l.every(p => p[2] > high) && !l.every(p => p[2] < low) && crosses(c, l));
+        });
+        expect(hits, dress + ' ' + pose + ' ' + i).toBe(false);
+      }
+    }
+  }
+});
 
 test('the fingers and thumb share one continuous skin with the palm, open only at a sleeve', () => {
   const mesh = FigureMesh.mesh();

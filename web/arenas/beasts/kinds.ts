@@ -12,10 +12,11 @@ export type Blow = 'bite' | 'gore' | 'claw' | 'kick' | 'swing' | 'thrust';
 export interface Measures extends Winged { high: number; girth: number; deep: number; limb: number; neck: number;
   head: number; snout: number; jaw: number; ear: number; horn: number; tail: number; stoop: number }
 // On four legs. long: from its hips to its shoulders. hump: how far its shoulders stand over the line of its back;
-// broad: how wide its head is to either side, in parts of its length. croup: how high its hips are, and waist how
+// broad and muzzle give half the width at the cheek and nose in parts of the head's length.
+// croup: how high its hips are, and waist how
 // deep it is before them, in parts of its shoulder; rise: how steep its neck goes up; droop: how far its head hangs
 // down from that, both by an angle; mane: how long its hair stands along its neck; brush: how thick its tail is.
-export interface Four extends Measures { kind: 'four'; long: number; hump: number; broad: number; croup: number; waist: number; rise: number; droop: number;
+export interface Four extends Measures { kind: 'four'; muzzle?: number; long: number; hump: number; broad: number; croup: number; waist: number; rise: number; droop: number;
   mane: number; brush: number; foot: 'paw' | 'hoof' | 'pad'; trunk?: number; beak?: true; horns?: 'antlers' | 'bull' | 'ram' | 'tusks'; ears: 'up' | 'round' | 'side';
   blow: Blow; colours: Colours }
 // On two legs. wide: across its shoulders; hips, belly: across those, and how far that stands out; arm, leg: how

@@ -52,13 +52,13 @@ export class Callings {
     const boots = worn.has('shoes') && !(heavy && (worn.has('cowl') || worn.has('hood')));
     const tucked = boots && worn.has('hose') && worn.has('shafts');
     const on = parts.filter(p => p !== 'hands' && !(boots && p === 'shoes') && !(fine && p === 'head')
-      && !(tucked && p === 'hose'));
+      && !(tucked && p === 'hose') && !(coat && p === 'tunic.mid'));
     if (tucked) { on.push(worn.has('robe') ? 'stockings' : 'breeches'); }
     if (fine && !worn.has('portrait')) { on.push('portrait'); }
     on.push(worn.has('shield') ? 'left grip' : 'left fingers', weapon ? 'right grip' : 'right fingers');
     if (boots) { on.push('boots'); }
     if (!heavy && !worn.has('trunk') && !worn.has('stones')) {
-      on.push(worn.has('girdle') ? 'buckle' : 'clasp');
+      on.push(coat || worn.has('girdle') ? 'buckle' : 'clasp');
       if (worn.has('tunic') && !coat) { on.push('cuffs'); }
       if (fine && worn.has('tunic')) { on.push('laces'); }
     }
@@ -66,6 +66,14 @@ export class Callings {
     const portrait = on.includes('portrait');
     const cut = on.map(p => {
       if (portrait && p === 'beard') { return 'trimmed'; }
+      // Some villagers add a jerkin to a complete outfit. Keep the hanging cloth
+      // and close the coat at the shoulder in place of the shirt beneath it.
+      if (coat && p === 'tunic') { return 'lining'; }
+      if (coat && p === 'robe') { return 'gown'; }
+      if (coat && p === 'belt') { return 'girdle'; }
+      if (coat && (p === 'tunic.under' || p === 'robe.under')) {
+        return mail ? 'fitted mail.under' : 'fitted jerkin.under';
+      }
       return /^(tunic|robe|mail|jerkin)(\.|$)/.test(p) ? 'fitted ' + p : p;
     });
     return { ...look, parts: cut, adult: true };

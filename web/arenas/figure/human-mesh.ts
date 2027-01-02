@@ -114,7 +114,7 @@ export class HumanMesh {
   private stocking(side: 0 | 1): void {
     const { knee, ankle, front } = this.to.j.legs[side], shin = Bone.shin + side;
     this.to.limbs(this.to.limb([knee, ankle], front, [
-      [0.23, 3.4, 3.8, -0.45, [shin], Ink.hose], [0.47, 5.54, 5.8, -0.96, [shin], Ink.hose]],
+      [0.012, 4.1, 4.38, -0.12, [shin], Ink.hose], [0.47, 5.54, 5.8, -0.96, [shin], Ink.hose]],
     [Tailor.inner(side), 0.5]));
   }
   private boot(side: 0 | 1): void {

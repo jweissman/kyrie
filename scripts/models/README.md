@@ -9,8 +9,9 @@ menu for the face, chest, either hand or the boots. A detail follows its bone. T
 
 The workshop uses the arena's packed meshes, weights, colours and pose rows. Its orthographic camera, depth buffer
 and inspection light are local to this tool. The figure studies fit each view independently. Use the arena for relative
-scale, perspective, lighting, and timing. The workshop exposes raw intersections, including knees through cloth at
-some running angles. The arena applies a depth offset to the skirt.
+scale, perspective, lighting, and timing. The workshop exposes raw intersections. The arena applies a depth offset to the skirt.
+Turn a runner side on and watch the back hem rise above the returning boot. The lining of a coat starts
+on the coat's last ring. The short skirt follows the knees and the robe also follows the ankles.
 
 ## Review of 1 January 2027
 
@@ -24,12 +25,13 @@ The look texture grows by one RGBA texel per look. There are no additional bones
 | Head and hair | 152 | 148 |
 | Both hands | 42 | 48 |
 | Elephant | 478 | 497 |
-| All 57 entries of beasts.json, one of each | 24,496 | 24,587 |
+| All 57 entries of beasts.json, one of each | 24,496 | 24,579 |
 
 The first workshop used 598 triangles for a tunic, 646 for a robe and 758 for a guard in leather.
 The gallery also includes the hall's separate 239-triangle rat. The counts measure geometry only.
 
 - On four legs, check the ankle meeting the paw, the tail meeting the rump, and the weight over the feet.
+  Compare the width at the cheek and the end of the muzzle on the cat, rat, horse and boar.
   The elephant trades two sides of the torso for a trunk, fan ears, tusks and padded feet. Its trunk follows its head.
 - On two legs, compare the monkey and ape against the goblin and ogre. The primates have a lighter muzzle.
 - Turn a bird edge on. The tail fan keeps a central pair of feathers in profile. A bat has no fan.
@@ -49,7 +51,7 @@ roll away from the ground. The wrist, knees and boots use the existing bones.
 | Tunic | 1000 |
 | Robe | 988 |
 | Leather, sword and shield | 1064 |
-| Warrior in mail with cloak, helm, sword and shield | 1160 |
+| Warrior in mail with cloak, helm, sword and shield | 1156 |
 
 The budget is 1,200 per dressed human. A plain tunic or robe has room for the portrait head.
 An open hand uses 84 triangles and the closed hand behind a shield uses 36. Each thumb shares its

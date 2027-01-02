@@ -15,6 +15,7 @@ interface Ring { high: number; clear: number; goes: number; late: 0 | 1 | 2; kne
 // What is asked of a cloth: at what height, and whether it is a cloak, which goes over the rest and is not drawn.
 interface Asked extends Pick<Ring, 'high' | 'knee' | 'lifts'> { over?: true }
 interface Lift { on: number; up: number }
+type Drape = readonly [front: number, back: number, lift: number, slope: number];
 // A place on a leg, and how thick it is there.
 type Spot = readonly [V, number];
 
@@ -93,17 +94,42 @@ export class Cloths {
     this.rests.set(rest, all);
     return had;
   }
+  // A running hem clears the trailing boot by lifting over it. If the cloth
+  // follows the full spread of both feet it stretches into a horizontal shelf.
+  // Each row gives the front, back, lift and slope of one ring at speed.
+  private static stride(legs: Joints['legs'], speed: number): Drape[] {
+    const [a, b] = legs, near = Math.max(a.knee[0], b.knee[0]), far = Math.min(a.knee[0], b.knee[0]);
+    const lead = Math.max(a.ankle[0], b.ankle[0]), tail = Math.min(a.ankle[0], b.ankle[0]);
+    return [
+      [near * 0.8 + 4.8, Math.min(-10, far * 0.58 - 6), 0.9, 0.034],
+      [Math.max(near, lead) + 8.6, Math.min(-15, far * 0.84 - 8 - 13 * (1 - speed)), 1.2, 0.01],
+      [Math.max(lead, near * 0.8) + 9, Math.min(-18, tail * 0.52 - 7 - 17 * (1 - speed)), 8.9, -0.156],
+      [near + 3.5, Math.min(-11, far - 4.5), 3.6, -0.07],
+      [near * 0.81 + 4.5, Math.min(-10, far * 0.75 - 5), 0.2, -0.015],
+    ];
+  }
+  private static mix(speed: number, x: number, y: number): number { return x + (y - x) * speed; }
+  private static moving(reach: Reach, targets: Drape, speed: number, draw?: number): Reach {
+    const [front, back, lift, rises] = targets;
+    return { ...reach, ahead: this.mix(speed, reach.ahead, (front + back) / 2),
+      deep: this.mix(speed, reach.deep, (front - back) / 2),
+      drawn: draw ?? reach.drawn * 0.82, rises: this.mix(speed, reach.rises, rises), up: this.mix(speed, reach.up, lift),
+      wide: reach.wide + speed * 2 };
+  }
   // moments: how they hold themselves now, a little before, and a little before that, by which their clothes still
   // hang. All are told of somebody facing east.
   static of(moments: readonly [Joints, Joints, Joints], rest: Joints): Float32Array {
     const out = new Float32Array(this.many * 12), [now, before] = moments, { wind, pose: { feet } } = before;
     // A cloak sways as the feet go by turns.
     const sway = (feet[0].ahead - feet[1].ahead) * 0.08;
+    const speed = Math.min(1, wind), stride = speed ? this.stride(now.legs, speed) : undefined;
+    const draw = (now.legs[1].knee[0] - now.legs[0].knee[0]) * 0.012 * speed;
     for (const [n, ring] of this.skirt.entries()) {
       // Of somebody who sits, it lies as much lower as their hips do.
       const low = Math.max(0, rest.hips[2] - now.hips[2] - 10) * ring.high / 44;
       const a = this.rested(rest, ring),
-        b = this.about(now, { ...ring, high: ring.high - low }, moments[ring.late].legs);
+        base = this.about(now, { ...ring, high: ring.high - low }, moments[ring.late].legs);
+      const b = stride ? this.moving(base, stride[n]!, speed, ring.knee ? draw : undefined) : base;
       const still = ring.clear, ease = wind ? ring.goes : still;
       const [deep, wide] = [(b.deep + ease) / (a.deep + still), (b.wide + ease) / (a.wide + still)];
       const back = Math.max(0, 44 - ring.high) / 19 * wind * -1.5;

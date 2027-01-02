@@ -17,7 +17,8 @@ export class CloaksMesh {
   }
   private cloak(off: number): void {
     const { by } = this, { cloak: ink } = Ink, { blades } = this.to.over({ off, ink }, false);
-    const rows = [this.top(blades), ...CloaksMesh.rows.map((_, n) => this.row(n, off))], last = rows.pop()!;
+    const rows = CloaksMesh.rows.map((_, n) => this.row(n, off)), last = rows.pop()!;
+    this.top(blades, rows[0]!);
     rows.push(this.hem(rows.at(-1)!, last, ink));
     for (let i = 1; i < rows.length; i++) { by.sheet(rows[i - 1]!, rows[i]!); }
     by.sheet(this.hem(rows.at(-2)!, last, Ink.hem), last);
@@ -31,16 +32,16 @@ export class CloaksMesh {
         bones: [b.bones[0], a.bones[0], 1 - part], ink });
     });
   }
-  // Seven corners along the lower edge of the yoke, on the line between its own three.
-  private top(blades: readonly number[]): number[] {
-    const { by } = this, [left, middle, right] = [5, 6, 7].map(n => by.told(blades[n]!)) as [Corner, Corner, Corner];
-    return Array.from({ length: 7 }, (_, i) => {
-      if (i % 3 === 0) { return blades[5 + i / 3]!; }
-      const [a, b, part] = i < 3 ? [left, middle, i / 3] : [right, middle, 2 - i / 3],
-        [one, two = one, by2 = 0] = a.bones;
-      return by.corner({ ...a, at: Space.between(a.at, b.at, part), on: Space.between(a.on, b.on, part),
-        bones: [one, two, by2 * (1 - part)], dark: i % 2 ? 0.9 : 1 });
-    });
+  // Gather the seven folds into the three points of the yoke. An intermediate
+  // point interpolated at rest would split away as the shoulders twist.
+  private top(blades: readonly number[], row: readonly number[]): void {
+    for (const i of [0, 1]) {
+      const a = blades[i + 5]!, b = blades[i + 6]!, k = i * 3;
+      this.by.face(a, row[k]!, row[k + 1]!);
+      this.by.face(a, row[k + 1]!, b);
+      this.by.face(b, row[k + 1]!, row[k + 2]!);
+      this.by.face(b, row[k + 2]!, row[k + 3]!);
+    }
   }
   private row(n: number, off: number): number[] {
     const ink = n === CloaksMesh.rows.length - 1 ? Ink.hem : Ink.cloak;
@@ -48,7 +49,8 @@ export class CloaksMesh {
     const back = behind + off - 2.7, bones: Corner['bones'] = n ? [Bone.cloak + n - 1] : [Bone.chest, Bone.cloak, 0.5];
     return Array.from({ length: 7 }, (_, i) => {
       const side = i / 3 - 1, out = i % 2 ? 1 - fold : 1;
-      return this.by.corner({ at: [(edge * side * side * side * side - back) * out, side * wide, high],
+      const z = high + (n === 2 ? side ** 2 * 4 : 0);
+      return this.by.corner({ at: [(edge * side ** 4 - back) * out, side * wide, z],
         on: Space.plus(on, [-back * 0.4, side * wide * 0.4, 0]), bones, ink, dark: i % 2 ? 0.82 : 1 });
     });
   }
