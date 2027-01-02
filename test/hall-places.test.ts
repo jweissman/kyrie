@@ -58,19 +58,18 @@ describe('a spell by the place that it stands in (DR-758)', () => {
     self.learns('fireball');
     self.charmed('fork', { slot: 'area', spell: 'fireball' });
     self.charmed('fork', { slot: 'aura' });
-    expect(self.ways('fireball')).toEqual(['aura', 'reaction']);
-    self.moves('fireball', 'aura');
+    self.pack.puts('fireball', 2);
     expect(self.standing).toContainEqual({ slot: 'aura', spell: 'fireball' });
     expect(self.charms).toMatchObject({ grafts: { fireball: ['fork'] }, slots: { area: 'fork' } });
     expect(self.charms.slots?.aura).toBeUndefined();
-    expect(() => { self.moves('magic_missile', 'aura'); }).toThrow();
+    expect(self.pack.puts('magic_missile', 2)).toBe('Magic Missile does not go there');
   });
   test('every place that a spell can go to has words of its own, eight at the most', () => {
     for (const id of HallLessons.ids) {
       const all = HallPlaces.all(id).map(slot => HallPlaces.of(id, slot)!);
       expect(all.length).toBeGreaterThan(0);
       expect(new Set(all.map(c => c.says)).size).toBe(all.length);
-      for (const { says, on } of all.slice(1)) {
+      for (const { says, on } of all.filter(c => c.goes !== 'itself')) {
         for (const one of [says, ...Object.values(on)]) { expect(one.split(' ').length).toBeLessThan(9); }
       }
     }

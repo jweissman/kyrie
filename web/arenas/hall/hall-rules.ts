@@ -1,4 +1,4 @@
-import type { PackAsked } from '../../../src/presentation/pack-told';
+import type { BuildAsked } from '../../../src/presentation/build-told';
 import { HallClock } from '../../../src/survival/hall-clock';
 import type { Kept } from '../../../src/survival/hall-kept';
 import type { Calling, Hand, Place, Standing } from '../../../src/survival/hall-types';
@@ -61,7 +61,7 @@ export class HallRules {
   // What is asked of the things of whoever plays, or only to be shown them, while nobody goes anywhere; and who hears
   // how they are after it.
   packed?: (said: Extract<Said, { pack: unknown }>) => void;
-  packs(asked: PackAsked | 'shown'): void { this.far?.postMessage({ pack: asked }); }
+  packs(asked: BuildAsked | 'shown'): void { this.far?.postMessage({ pack: asked }); }
   // Done at the next tick there is.
   does(hand: Hand): void { this.hand = { ...this.hand, ...hand }; }
   // So many milliseconds gone by, in which they came to a place.

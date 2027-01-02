@@ -14,7 +14,7 @@ export class HallLessons {
   static readonly all: Readonly<Record<SpellId, { name: string; says: string; family: Family;
     slot?: SlotName }>> = {
     magic_missile: { name: 'Magic Missile', says: 'Goes after the nearest.',
-      family: 'missile' },
+      family: 'missile', slot: 'primary' },
     burning_hands: { name: 'Burning Hands', says: 'Flames at whoever comes close.',
       family: 'cone' },
     force_shield: { name: 'Shield', says: 'Stands up at a blow, and takes it.',
@@ -62,11 +62,15 @@ export class HallLessons {
   static readonly first: readonly SpellId[] = ['ray_of_frost'];
   // The missile is known from the beginning.
   static readonly ids = (Object.keys(this.all) as SpellId[]).filter(id => id !== 'magic_missile');
+  // Any of them, and the missile.
+  static has(id: string): id is SpellId { return id in this.all; }
   static is(id: string): id is SpellId { return (this.ids as readonly string[]).includes(id); }
   // The charms there are to be had, and what each does in a slot by itself and to each of the spells, as shortly.
-  static readonly charms: Readonly<Partial<Record<CharmName, { name: string; alone: Partial<Record<SlotName, string>>;
+  static readonly charms: Readonly<Partial<Record<CharmName, { name: string;
+    named: Partial<Record<SlotName, string>>; alone: Partial<Record<SlotName, string>>;
     on: Partial<Record<SpellId, string>> }>>> = {
       fork: { name: 'Fork',
+        named: { area: 'Two Likenesses', aura: 'Mirror Images', reaction: 'The Shared Blow' },
         alone: { area: 'Two likenesses run out, and draw them off.', aura: 'Mirror images stand about you, and deceive them.',
           reaction: 'Who stands nearest shares each blow with you.', signature: 'For a while two of you cast.' },
         on: { magic_missile: 'Each missile parts in two where it strikes.',

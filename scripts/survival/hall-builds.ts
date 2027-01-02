@@ -23,6 +23,7 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 
 // Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
+//     --build=rope                                                       one with a rope, at the eighth level
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
@@ -37,8 +38,15 @@ export class HallBuilds {
       charms: { slots: { area: 'fork', aura: 'fork', signature: 'fork' }, grafts: { magic_missile: ['fork'] } } },
   };
   private static readonly level = 15;
+  // And one of the eighth level, with a rope, to be tried in each place (DR-759); which is no way of its own yet.
+  private static readonly tried: Readonly<Record<string, Partial<Kept>>> = {
+    rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['burning_hands', 'fireball'],
+      places: { rope: 'primary', fireball: 'aura' }, charms: {} },
+  };
   // The run that is kept, taken up by one of them.
   static of(name: string, kept: Kept): Kept {
+    const tried = this.tried[name];
+    if (tried) { return { ...kept, got: 0, foes: kept.foes.slice(0, 12), gold: [], ...tried }; }
     const build = (this.all as Readonly<Record<string, Build>>)[name];
     if (!build) { throw new Error(`No build ${name}: ${Object.keys(this.all).join(', ')}`); }
     return { ...kept, level: this.level, got: 0, spells: build.spells, charms: build.charms,

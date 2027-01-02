@@ -1,7 +1,8 @@
 /// <reference lib="webworker" />
 import { Kyrie } from '../../../src/Kyrie';
+import { ItemCatalog } from '../../../src/item-catalog';
 import { CombatPresenter } from '../../../src/presentation/combat-presenter';
-import { PackTelling, type PackAsked } from '../../../src/presentation/pack-told';
+import { BuildTelling, type BuildAsked } from '../../../src/presentation/build-told';
 import { HallFilm } from '../../../src/survival/hall-film';
 import { HallRun } from '../../../src/survival/hall-run';
 import { HallNames } from '../../../src/survival/hall-names';
@@ -16,7 +17,7 @@ import type { Film, Said, Told } from './hall-told';
 class HallWorker {
   private static readonly scope = self as unknown as DedicatedWorkerGlobalScope;
   private static run?: HallRun;
-  private static telling?: PackTelling;
+  private static telling?: BuildTelling;
   // The hall, and its ground, kept for the next run there.
   private static floor: Floor = HallRoom.room();
   private static ground = HallRoom.ground(HallWorker.floor);
@@ -53,6 +54,7 @@ class HallWorker {
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
     if (r.kind === 'finds') { return this.found(r); }
+    if (r.kind === 'spent') { return `${ItemCatalog.canon.get(r.of).name}: it is burnt through, and gone.`; }
     const event = r.kind === 'rules' ? r.event : undefined;
     if ((event?.type !== 'wear' && event?.type !== 'spared') || event.target !== HallNames.you) { return undefined; }
     return event.type === 'spared' || !event.left
@@ -63,7 +65,7 @@ class HallWorker {
     return `${name}. ${this.telling!.says(of, true).replace(/\.$/, '')}.${use === 'kept' ? ' It is kept in the pack.' : ''}`;
   }
   // The things of whoever plays, by the game's own acts; and the fight has whatever that has changed.
-  private static packed(run: HallRun, asked: PackAsked | 'shown'): void {
+  private static packed(run: HallRun, asked: BuildAsked | 'shown'): void {
     const { telling } = this, not = asked === 'shown' ? undefined : telling!.does(asked);
     run.dressed();
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
@@ -82,7 +84,7 @@ class HallWorker {
       HallFilm.of({ spells: ['burning_hands'] }, { level: 2, start }, 0)!.on();
     }
     this.run = this.opened(key, calling);
-    this.telling = new PackTelling(this.run.pack);
+    this.telling = new BuildTelling(this.run.pack);
     const receipts = from && this.run.resumes(from);
     this.say({ ready: this.run.standing });
     if (receipts) { this.say({ receipts, you: this.run.standing, rats: this.rats(this.run.fight) }); }

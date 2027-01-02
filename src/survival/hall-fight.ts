@@ -92,12 +92,12 @@ export class HallFight {
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
       gives: this.gives.bind(this), alight: this.alight.bind(this), throws: this.throws.bind(this),
       slips: this.slips.bind(this), lights: this.lights.bind(this),
-      cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this) };
+      cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this),
+      flies: this.thrown.has.bind(this.thrown), heaves: this.thrown.throws.bind(this.thrown) };
     this.slots = new HallSlots(around);
     this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
     if (armed) {
-      this.arms = new HallArms({ ...around, strikes: this.hews.bind(this), flies: this.thrown.has.bind(this.thrown),
-        heaves: this.thrown.throws.bind(this.thrown) });
+      this.arms = new HallArms({ ...around, strikes: this.hews.bind(this) });
     }
     this.burning = new HallBurning({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       kindles: this.kindles.bind(this), fire: this.burns.bind(this) }, new HallDraws(`${key}:fire`));
@@ -164,7 +164,7 @@ export class HallFight {
   }
   // Those who can do anything now, and are not thrown or down, or held.
   private standing(): Body[] { return this.foes.filter(f => HallRules.able(f.fighter) && !this.thrown.has(f)
-    && !this.cold.frozen(f) && this.arms?.held !== f); }
+    && !this.cold.frozen(f) && this.arms?.held !== f && !this.slots.binds(f)); }
   // The dead who are on their way yet.
   get corpses(): readonly Body[] { return this.thrown.dead; }
   // One who was thrown has come against another.

@@ -6,21 +6,16 @@ import type { Locator, Page } from 'playwright-core';
 import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
-// The pack page by hand, its engine in a worker beside it (OR-14294).
-describe.skipIf(!process.env.KYRIE_BROWSER)('the pack by hand', () => {
+// How one fights and what one has, by hand, the engine in a worker beside it (OR-14432, OR-14435).
+describe.skipIf(!process.env.KYRIE_BROWSER)('the build and the pack by hand', () => {
   let site = '', browser: Awaited<ReturnType<typeof MonoBrowser.launch>>, page: Page;
   const server = Bun.serve({ port: 0, fetch: async r => SiteBuild.serve(site, r) });
-  const thing = (name: string): Locator => page.locator('.pack-tile', { hasText: name });
-  const cell = (id: string): Locator => page.locator(`[data-cell="${id}"]`);
-  const shows = async (id: string, value: string): Promise<void> =>
-    page.locator(`[data-number="${id}"] b`, { hasText: value }).waitFor({ timeout: 10000 });
-  const says = async (words: string): Promise<void> =>
-    page.locator('.pack-says', { hasText: words }).waitFor({ timeout: 10000 });
-  const drags = async (from: Locator, to: Locator): Promise<void> => {
-    await from.hover();
-    await page.mouse.down();
-    await to.hover({ force: true });
-  };
+  const place = (n: number): Locator => page.locator(`[data-key="place-${n}"]`);
+  const kept = (name: string): Locator => page.locator('.build-kept .build-line', { hasText: name });
+  const opens = async (): Promise<unknown> => page.goto(`http://localhost:${server.port}/arenas/pack/index.html`);
+  const has = async (n: number, words: string): Promise<void> => place(n).filter({ hasText: words }).waitFor({ timeout: 10000 });
+  // The engine has answered when the thing is no more among the others.
+  const gone = async (name: string): Promise<void> => kept(name).waitFor({ state: 'detached', timeout: 10000 });
   beforeAll(async () => {
     site = await mkdtemp(join(tmpdir(), 'kyrie-pack-'));
     await SiteBuild.pack(site);
@@ -28,52 +23,58 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the pack by hand', () => {
   }, 120000);
   afterAll(async () => { await browser.close(); await server.stop(true);
     await rm(site, { recursive: true, force: true }); });
-  test('a thing is dragged on as soon as the page is drawn, and the next one is not lost from the hand', async () => {
+  test('a thing is put in a place, and its words change along the lines before it is let go', async () => {
     page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
-    await page.goto(`http://localhost:${server.port}/arenas/pack/index.html`);
-    await drags(thing('Ring of Protection'), cell('ring'));
-    await page.mouse.up();
-    // The engine answers the first while the second is in the hand.
-    await drags(thing('Greater Boots of Speed'), cell('feet'));
-    await shows('armour', '9');
-    expect(await page.locator('.pack-ghost').count()).toBe(1);
-    await page.mouse.up();
-    await shows('pace', '112%');
-    await drags(cell('feet'), page.locator('.pack-none').first());
-    await page.mouse.up();
-    await shows('pace', '102%');
-    // A charm where it can do nothing is refused in words, and where it can the spell says what it does now.
-    const spell = (n: number, says: string): Promise<void> => cell(`spell-${n}`).filter({ hasText: says }).waitFor();
-    await drags(thing('Burning Hands'), cell('spell-1'));
-    await page.mouse.up();
-    await spell(1, 'Burning Hands');
-    await drags(thing('Long Needle'), cell('socket-1'));
-    await page.mouse.up();
-    await says('no one shot for the Long Needle');
-    await drags(thing('Long Needle'), cell('spell-2'));
-    await says('No spell stands there for the Long Needle to change');
-    await page.mouse.up();
-    // Any part of a spell's card is its socket to a charm; and what is let go beside every place goes back.
-    await drags(thing('Long Needle'), page.locator('.pack-load'));
-    await says('Let go here, it goes back.');
-    await page.mouse.up();
-    await says('Long Needle goes back where it was.');
-    await drags(thing('Long Needle'), page.locator('.pack-spell b').first());
-    await says('Let it go to put it in.');
-    await page.mouse.up();
-    await spell(0, 'Goes on through to the next behind.');
+    await opens();
+    await kept('Burning Hands').click();
+    await place(1).click();
+    // The next one is taken before the engine has answered, and is not lost from the hand.
+    await kept('Fireball').click();
+    await place(2).hover();
+    await has(2, 'Sets fire to whoever strikes you.');
+    await place(3).hover();
+    await has(3, 'Bursts from you, and throws them back.');
+    await has(2, 'Nothing yet');
+    await place(3).click();
+    await gone('Fireball');
+    await has(1, 'Burning Hands');
+    // By the keys it goes along the places that are its own, and what stood there is told before it is moved.
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('ArrowUp');
+    await page.keyboard.press('ArrowUp');
+    await has(1, 'Burning Hands goes back among your things.');
+    await page.keyboard.press('Escape');
+    await has(3, 'Fireball');
+    await has(1, 'Burning Hands');
     await page.close();
   }, 30000);
-  test('two touches put a thing on, and two take it off', async () => {
+  test('it is dragged there as well, and back among the things', async () => {
+    page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+    await opens();
+    await kept('Fireball').hover();
+    await page.mouse.down();
+    await place(2).hover({ force: true });
+    await page.mouse.up();
+    await gone('Fireball');
+    await place(2).hover();
+    await page.mouse.down();
+    await kept('Web').hover({ force: true });
+    await page.mouse.up();
+    await kept('Fireball').waitFor({ timeout: 10000 });
+    await has(2, 'Nothing yet');
+    await page.close();
+  }, 30000);
+  test('by touch: one press takes it, one shows it in a place, and one puts it there', async () => {
     const context = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
     page = await context.newPage();
-    await page.goto(`http://localhost:${server.port}/arenas/pack/index.html`);
-    for (const pace of ['107%', '102%']) {
-      const boots = pace === '107%' ? thing('Boots of Speed').first() : cell('feet');
-      await boots.tap();
-      await boots.tap();
-      await shows('pace', pace);
-    }
+    await opens();
+    await kept('Fireball').tap();
+    await place(2).tap();
+    await has(2, 'Sets fire to whoever strikes you.');
+    await place(2).tap();
+    await gone('Fireball');
+    await kept('Ring of Protection').tap();
+    await kept('Ring of Protection, worn').waitFor({ timeout: 10000 });
     await context.close();
   }, 30000);
 });

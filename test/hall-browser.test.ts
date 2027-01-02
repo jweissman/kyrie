@@ -138,8 +138,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     const at = await line.textContent(), stood = await page.evaluate(() => document.title);
     await page.waitForTimeout(1300);
     expect(await line.textContent()).toBe(at);
-    await page.locator('[data-cell="weapon"]').dblclick();
-    await page.locator('.pack-tile', { hasText: 'Staff' }).waitFor();
+    await page.locator('.build-line', { hasText: 'Staff, worn' }).click();
+    await page.locator('.build-line', { hasText: /^Staff(?!, worn)/ }).waitFor();
     await page.keyboard.press('Escape');
     await things.waitFor({ state: 'hidden' });
     expect([await page.evaluate(() => document.title), await how.innerText()]).toEqual([stood,

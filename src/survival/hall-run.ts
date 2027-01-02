@@ -1,7 +1,7 @@
 import { Masteries, type MasteryName } from '../rules/masteries';
 import { HallAnswers } from './hall-answers';
 import { HallBands } from './hall-bands';
-import { Charms, type Charmed } from '../rules/charms';
+import { Charms, type Charmed, type SlotName } from '../rules/charms';
 import { HallCast } from './hall-cast';
 import { HallDraws } from './hall-draws';
 import { HallClock } from './hall-clock';
@@ -40,6 +40,7 @@ export class HallRun {
   private next = 0;
   readonly things: HallThings;
   private readonly missile: Slot;
+  private readonly reach: number;
   private readonly storm: Signature;
   private readonly self: HallSelf;
   // The signature, when it last went off, and for how many ticks after that nothing that falls fills it: it would else
@@ -68,7 +69,7 @@ export class HallRun {
     this.tide = new HallTide(this.draws, ground, hall);
     this.sparks = new HallSparks(ground, this.say.bind(this));
     this.things = new HallThings(ground, this.draws, this.say.bind(this));
-    [this.missile, this.storm] = [slot, signature];
+    [this.missile, this.storm, this.reach] = [slot, signature, slot.reach];
   }
   // Whoever plays as the engine has them: their Creature, and what they wear and carry, while the run stands still.
   // What is put on or taken off there tells in the fight once it has been read again (dressed).
@@ -79,14 +80,17 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    const { standing } = this.self;
-    this.fight.slots.holds(standing.map(s => s.spell), this.self.charms,
-      Object.fromEntries(standing.map(s => [s.spell, s.slot])));
+    const all = this.stands;
+    this.fight.slots.holds(all.map(s => s.of), this.self.charms, Object.fromEntries(all.map(s => [s.of, s.slot])));
+    // The missile goes off by itself only as it stands in the first place.
+    this.missile.reach = all.some(s => s.of === this.missile.ability) ? this.reach : 0;
     this.fight.arms?.holds(this.self.arms);
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
-  // Each spell that they have, and the place that it is in.
-  get stands(): HallSelf['standing'] { return this.self.standing; }
+  // Each spell and tool of theirs that stands in a place, and which.
+  get stands(): readonly { slot: SlotName; of: string }[] {
+    return [...this.self.standing.map(({ slot, spell }) => ({ slot, of: spell })), ...this.self.tools];
+  }
   // What is grafted on each of their spells.
   get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
   // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
@@ -127,6 +131,7 @@ export class HallRun {
       this.leaves(foe, r.at);
       if (fight.tick > this.signed + HallRun.after) { this.signature.fills(HallRun.worth(foe), this.level); }
     }
+    for (const r of [...this.receipts]) { if (r.kind === 'spent') { this.self.loses(r.of); this.dressed(); } }
     this.sparks.gathers(fight.foes.filter(f => f.kind === 'ogre'));
     this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length);
     this.won = this.last && !fight.over && !this.due.length && !fight.foes.length;
@@ -162,10 +167,12 @@ export class HallRun {
     const { fight, fight: { player } } = this;
     player.at = at;
     while (this.level < level) { this.got = this.needs; this.rises(); }
-    for (const spell of spells) { this.self.learns(spell as SpellId | ArmId, places[spell]); }
+    for (const spell of spells) {
+      this.self.learns(spell as SpellId | ArmId, spell === primary ? 'primary' : places[spell]);
+    }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
+    for (const [of, slot] of Object.entries(places)) { if (found.includes(of)) { this.self.puts(of, slot); } }
     if (charms) { this.self.keeps(charms); }
-    if (primary) { [this.missile.reach, fight.slots.primary] = [0, primary]; }
     this.dressed();
     [this.got, this.offers, this.receipts, fight.tick] = [got, undefined, [], tick];
     for (const [kind, great, n, x, y, hp] of foes) {

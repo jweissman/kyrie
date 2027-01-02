@@ -14,7 +14,8 @@ export class HallThings {
   // any, and the great ones only after so many others; and a potion again and again.
   private static readonly boots: readonly string[] = ['boots_of_speed'];
   private static readonly charms: readonly string[] = ['rams_horn', 'long_needle', 'looking_glass'];
-  private static readonly all: readonly string[] = [...this.boots, ...this.charms, 'round_shield', 'suit_of_wood',
+  private static readonly tools: readonly string[] = ['rope'];
+  private static readonly all: readonly string[] = [...this.boots, ...this.charms, ...this.tools, 'round_shield', 'suit_of_wood',
     'ring_of_protection', 'bracers_of_defense', 'cloak_of_protection'];
   private static readonly great: readonly string[] = ['greater_boots_of_speed', 'cloak_of_swiftness'];
   private static readonly after = 5;

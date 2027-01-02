@@ -19,8 +19,7 @@ const begun = (foes: readonly Body[], spells: readonly SpellId[], charms: Charme
   Object.assign(you.fighter, { hp: 9000, maxHp: 9000 });
   const fight = new HallFight('builds', open, you, { foes, slots: [] });
   Object.assign(fight, { level: 15 });
-  fight.slots.primary = primary;
-  fight.slots.holds(spells, charms);
+  fight.slots.holds(spells, charms, primary && { [primary]: 'primary' });
   return fight;
 };
 const played = (fight: HallFight, seconds: number): Receipt[] =>

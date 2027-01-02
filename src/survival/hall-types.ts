@@ -137,6 +137,9 @@ export type Happening =
     hard: number }
   | { kind: 'seizes'; who: string; lasts: number }
   | { kind: 'heaves'; who: string; at: Place; way: Place }
+  | { kind: 'binds'; who: string; lasts: number; goes: string }
+  | { kind: 'frees'; who: string; burnt?: true }
+  | { kind: 'spent'; of: string }
   | { kind: 'braces'; set: boolean }
   | { kind: 'charges'; set: boolean }
   | { kind: 'circles'; at: Place; up: number; far: number; rounds: number; again: number }

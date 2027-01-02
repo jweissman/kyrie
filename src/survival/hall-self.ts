@@ -51,7 +51,7 @@ export class HallSelf {
     if (this.calling !== 'mage') { fighter.level = this.level; }
     const set = pack.sockets.map(s => s.charm);
     this.found = pack.things.filter(i => !i.equipped && !this.came.has(i.id) && !set.includes(i.id)
-      && (catalog.get(i.definition).slot ?? catalog.get(i.definition).socket)).length;
+      && !this.tools.some(t => t.of === i.definition) && (HallPlaces.tool(i.definition) || catalog.get(i.definition).slot ?? catalog.get(i.definition).socket)).length;
     this.body.pace = HallCast.pace(this.level, fighter,
       Burden.load(catalog, creature) > Burden.capacity(catalog, creature));
   }
@@ -70,7 +70,7 @@ export class HallSelf {
   get lessons(): readonly (SpellId | ArmId)[] {
     if (this.calling !== 'mage') { return HallArts.lessons(this.arms); }
     const { pack: { creature, sockets } } = this;
-    const books = Advancement.learnable(creature), full = sockets.every(s => s.spell);
+    const books = Advancement.learnable(creature), full = sockets.every(s => s.spell ?? s.thing);
     const first = HallLessons.first.filter(id => books.length && !creature.state.learnedAbilities.includes(id));
     const all = [...first, ...books];
     return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
@@ -79,9 +79,9 @@ export class HallSelf {
   // to: the place that was chosen for it, whatever stands there.
   learns(spell: SpellId | ArmId, to?: SlotName): void {
     if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
-    const { spells, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
-    const free = [own, 'area', 'aura', 'reaction'] as const, at = to ?? free.find(s => !spells[s] && !slots[s]);
-    const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
+    const { spells, tools, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
+    const free = [own, 'area', 'aura', 'reaction'] as const, at = to ?? free.find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
+    const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
     this.changes(creature => {
       if (!HallLessons.first.includes(spell)) { Advancement.learn(creature, spell); return; }
@@ -94,37 +94,19 @@ export class HallSelf {
     if (not) { throw new Error(not); }
     this.reads();
   }
-  // A spell that stands somewhere goes to another place, with all that is on it; and where something stands there, the
-  // two change places.
-  moves(spell: SpellId, to: SlotName): void {
-    const from = this.pack.sockets.findIndex(s => s.spell === spell), at = slotNames.indexOf(to);
-    if (from < 1 || from === at || !this.ways(spell).includes(to)) { throw new Error(`${spell} does not go to ${to}`); }
-    this.changes(({ state }) => {
-      const places = this.pack.sockets.map(s => ({ ...s })), was = HallSelf.at(from);
-      const { slots = {} } = state.charms ?? {};
-      [places[from], places[at]] = [places[at]!, places[from]!];
-      state.sockets = places;
-      const { [to]: alone, ...others } = slots;
-      if (alone) { state.charms = { ...state.charms, slots: { ...others, [was]: alone } }; }
-    });
-    this.reads();
-  }
-  // The other places that a spell which stands somewhere can go to, where whatever is there can come to its own.
-  ways(spell: SpellId): SlotName[] {
-    const { slot: own } = this.standing.find(s => s.spell === spell) ?? {}, { slots = {} } = this.charms;
-    return own ? HallPlaces.all(spell).filter(to => {
-      const { spell: other } = this.standing.find(s => s.slot === to) ?? {}, alone = slots[to];
-      return to !== own && (!other || !!HallPlaces.of(other, own))
-        && (!alone || !!HallLessons.charms[alone]?.alone[own]);
-    }) : [];
-  }
-  private static at(n: number): SlotName { return n < this.second ? slotNames[n]! : 'area'; }
-  // From which place on they are a second in a slot, which is the area's (Masteries).
-  private static readonly second = 4;
+  private static at(n: number): SlotName { return HallPack.slot(n); }
+  private static readonly second = HallPack.second;
   // Each spell that stands in a slot, and which; the signature is the missile's, all at once, and none stands there.
   get standing(): readonly { slot: SlotName; spell: SpellId }[] {
     return this.pack.sockets.flatMap(({ spell }, n) =>
       spell ? [{ slot: HallSelf.at(n), spell: spell as SpellId }] : []);
+  }
+  // The tools that stand in a place, by what each is in the catalogue.
+  get tools(): readonly { slot: SlotName; of: string }[] {
+    return this.pack.sockets.flatMap(({ thing }, n) => {
+      const of = thing && this.pack.thing(thing)?.definition;
+      return of ? [{ slot: HallSelf.at(n), of }] : [];
+    });
   }
   private get spells(): Partial<Record<SlotName, SpellId>> {
     return Object.fromEntries(this.standing.toReversed().map(({ slot, spell }) => [slot, spell]));
@@ -153,10 +135,32 @@ export class HallSelf {
     const { pack, pack: { store, catalog } } = this, { slot, socket } = catalog.get(of);
     this.rests();
     Items.take(store, HallNames.you, { id, definition: of });
-    const use = slot && this.betters(id) ? 'worn' : socket && this.sets(id) ? 'set' : 'kept';
+    const use = slot && this.betters(id) ? 'worn' : (socket && this.sets(id)) || this.stands(id) ? 'set' : 'kept';
     if (use === 'worn') { pack.wears(id); }
     this.reads();
     return use;
+  }
+  // A tool, to the last of the places that it can go to where nothing is yet: the spells have the first.
+  private stands(id: string, to?: SlotName): boolean {
+    const { pack, pack: { sockets }, charms: { slots = {} } } = this, kind = pack.kind(id);
+    if (!HallPlaces.tool(kind)) { return false; }
+    const at = to ?? HallPlaces.all(kind).findLast(s => !slots[s] && !sockets.some((o, n) => HallSelf.at(n) === s && (o.spell ?? o.thing)));
+    return !!at && pack.puts(id, slotNames.indexOf(at)) === undefined;
+  }
+  // A tool that is taken up with a run, where it stood.
+  puts(of: string, to: SlotName): void {
+    const one = this.pack.things.find(i => i.definition === of);
+    if (one) { this.stands(one.id, to); }
+  }
+  // One that is used up is gone out of its place, and from among their things.
+  loses(of: string): void {
+    const gone = this.pack.things.find(i => i.definition === of);
+    if (!gone) { return; }
+    this.changes(({ state }) => {
+      state.inventory = state.inventory!.filter(i => i.id !== gone.id);
+      state.sockets = this.pack.sockets.map(s => s.thing === gone.id ? {} : s);
+    });
+    this.reads();
   }
   // Whether anything is the better for wearing it, and nothing the worse.
   private betters(id: string): boolean {

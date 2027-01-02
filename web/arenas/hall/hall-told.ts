@@ -1,4 +1,4 @@
-import type { PackAsked, PackTold } from '../../../src/presentation/pack-told';
+import type { BuildAsked, BuildTold } from '../../../src/presentation/build-told';
 import type { Kept } from '../../../src/survival/hall-kept';
 import type { Calling, Hand, Place, Receipt, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
@@ -10,7 +10,7 @@ import type { Floor } from './hall-room';
 // whoever plays, or only to be shown them.
 export interface Trod extends Hand { at: Place }
 export type Told = { key: string; calling?: Calling; floor?: Floor; from?: Kept } | { trod: readonly Trod[] }
-  | { pack: PackAsked | 'shown' };
+  | { pack: BuildAsked | 'shown' };
 // One tick of a film of something that can be chosen (HallFilm), told as the run's own are; and where whoever plays is
 // in it. across: how many squares of it are seen.
 export interface Filmed { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>; at: Place }
@@ -24,4 +24,4 @@ export type Said = { ready: Standing }
   | { receipts: readonly Receipt[]; you: Standing; rats: Float32Array<ArrayBuffer>;
     found?: readonly string[] }
   | { film: Film; n: number }
-  | { pack: PackTold; you: Standing; not?: string };
+  | { pack: BuildTold; you: Standing; not?: string };

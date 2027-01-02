@@ -202,7 +202,7 @@ export class HallScene {
       play.casts.shown(rats, still), play.selves.shown(still), play.hexes.shown(rats.all, still),
       ...play.globe.shown(at, still).map(g => Globe.at(g)), ...play.shield.shown(at, still).map(w => Ward.at(w)),
       ...play.shield.given.thrown(still).map(t => WardThrown.at(t)), ...play.stones.hung.facets().map(f => Facet.at(f)),
-      play.rollings.shown(play.spells, still), play.novas.shown(still),
+      play.ropes.shown(rats.all, at, still), play.rollings.shown(play.spells, still), play.novas.shown(still),
       ...play.webs.any ? [play.webs.shown(rats.all, still, view)] : []]);
     return all.under.length || all.among.length || all.over.length || all.lights.length ? all : undefined;
   }
