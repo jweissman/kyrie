@@ -64,9 +64,10 @@ describe('a stair is a body', () => {
   test('one that goes up stands on the floor, and casts a shadow as high as it is', () => {
     const on = Looked.brush(), shape = new StairShape([1.5, 4, 5, 2], 0, 'up');
     new StairUp(on, Looked.brush(), shape, floor).paint();
-    expect(Math.max(...on.high) / unit).toBeGreaterThan(shape.rise);
+    expect([...on.high].some(h => h / unit > shape.rise)).toBe(true);
     // Its faces are seen over the floor behind it, as far up the page as it is high.
-    const top = Math.min(...[...on.surfaces!.values()].flatMap(r => r.filter((_, i) => i % 6 === 1)));
+    const top = [...on.surfaces!.values()].flatMap(r => r.filter((_, i) => i % 6 === 1))
+      .reduce((least, y) => Math.min(least, y), Infinity);
     expect(top / unit).toBeLessThan(4 - shape.rise);
   });
 });

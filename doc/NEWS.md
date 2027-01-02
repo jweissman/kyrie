@@ -620,6 +620,12 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Grease is a thin slick on the stones** (OR-14419), and whoever slips in it slides along the floor.
 - **The grove is sharper and fuller** (OR-14382, OR-14383): finer stone and leaf, water that does not flicker, and a cave that keeps back from its stair.
 - A warrior's first hour in the hall goes faster (OR-14283).
+- **The Flaming Sphere is one heavy ball** (OR-14411): it rolls over the small and shoves the large, lights whom it meets, leaves a line that burns, and bursts at its end.
+- **Fire catches** (OR-14410): whoever is burned may burn on, and light whoever is beside them.
+- **No more than two ogres come at once** (OR-14280), and a club is seen going up before it falls.
+- **Each spell of the hall has its worth told in one table** (OR-14412), from seeded runs, with a floor for each.
+- **Stairs have depth** (OR-14415, OR-14417): one sees down into them, and no shade falls from under a floor.
+- **A card at the Salt Quay says Speak** (OR-14402), and a way far off waits under More, where it says whose aim it is.
 
 ## Next to land
 
