@@ -18,7 +18,7 @@ export interface Wants {
   // What nothing of it can be drawn without.
   first: readonly Shaders[];
   // The spells, which are wanted where there is a fight, and there alone.
-  spells: readonly Shaders[]; fought?: boolean;
+  spells: readonly Shaders[]; fought?: boolean; asked?: boolean;
   // Nobody fights in it unless it is told otherwise, so that not even idle time goes to them.
   calm?: boolean;
 }
@@ -64,8 +64,8 @@ export class HallMaking {
     const { first, rest, spells, calm } = wants;
     if (fought && !wants.fought) { [wants.fought, wants.ready] = [true, undefined]; }
     const more = waited || calm && !fought ? rest : [...rest, ...spells];
-    // Of a place of solids that is fought in, those that a run begins with are there before anything is seen.
-    const soon = calm && fought ? [...HallMaking.boxed([outline, pictures]), ...PiecePainter.soon] : [];
+    // Where there is a fight, those that a run begins with are there before anything is seen.
+    const soon = fought ? [...HallMaking.boxed([outline, pictures]), ...PiecePainter.soon] : [];
     if (idle()) { this.card.asked([...first, ...more]); } else { this.card.asked(soon); }
     await Promise.all([this.all([...first, ...soon], wait, () => true),
       this.begun ? undefined : this.crowd(wait)]);
@@ -86,6 +86,8 @@ export class HallMaking {
     if (wants.ready) { return wants.ready; }
     const { card } = this, { of, rest, fought, spells } = wants;
     const all = fought ? [...rest, ...PiecePainter.soon, ...spells] : rest, left = all.find(s => !card.has(s));
+    // The card is at all of them from the first frame there is, by threads of its own; the last of each is done here.
+    if (fought && !wants.asked) { wants.asked = true; card.asked(all); }
     const spell = left && !rest.includes(left) && !PiecePainter.soon.includes(left);
     if (left && (rests || !spell && ++this.frames % HallMaking.breath === 0)) { card.made(left); }
     const [flames, water, net, mirrors, throws] = [of.flames, of.water, of.net, of.mirror, of.thrown]

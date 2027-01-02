@@ -638,6 +638,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A missile is a plain ball of light, and shows each part that is put on it** (OR-14434): a lens where it goes through, longer where it is quick, larger where it is heavy.
 - **Every choice of a level shows its change, moving** (OR-14442); the fifth level's page had failed as it was laid, and the fourth's stood in its place.
 - **Fireball is another thing in each place** (OR-14433): as one goes, about one, and when one is struck; what waits about one is seen.
+- **The stair down is dark for under a second** (OR-14392), where it had been three and more: only what a run begins with is made there; the card is at the other spells by itself, and each is finished while a level is chosen.
 
 ## Next to land
 
