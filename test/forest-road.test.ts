@@ -53,7 +53,8 @@ describe('the road through the forest (DR-757, OR-14429)', () => {
   // A body comes no nearer the edge of a floor than its own width.
   it('lets whoever walks up to it out at each of its ends, and out of the village by the east road', () => {
     for (const [kind, ways] of [['forest-road', ['to_the_village', 'to_the_city']], ['wending-cross', ['east_road']],
-      ['palace-court', ['to_fortress', 'house_front']]] as const) {
+      ['palace-court', ['to_fortress', 'house_front']],
+      ['gatehouse', ['road_to_the_city', 'way_to_the_hall']]] as const) {
       const { spawns, plan, start } = ArenaBook.all.laid(kind, 'one');
       const ground = new Reach(PlanStops.of(LooseThings.apart(plan).floor), 0.84);
       const far = ground.from(start);

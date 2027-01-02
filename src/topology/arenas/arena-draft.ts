@@ -249,6 +249,12 @@ export class ArenaDraft {
     if (key && through) { return { ...own, at: [x, y], through: ArenaDraft.before(through, own.facing), to, key }; }
     return { ...own, at: [x, y], through: through ?? [x - dx * 1.6 - w / 2, y - dy * 1.6 - h / 2, w, h], to };
   }
+  // The floor before a way that is gone out by on that side, and the edge of the way itself: as far as a body comes.
+  static upTo([x, y, w, h]: Box, side: Side): Box {
+    const [dx, dy] = this.toward[side], deep = 1.2, over = 0.2;
+    return dx ? [dx > 0 ? x + over - deep : x + w - over, y, deep, h]
+      : [x, dy > 0 ? y + over - deep : y + h - over, w, deep];
+  }
   // The last of the floor before a gate that is down, which is as near as one comes to going through it.
   private static before([x, y, w, h]: Box, facing: Side): Box {
     const [dx, dy] = this.toward[facing];

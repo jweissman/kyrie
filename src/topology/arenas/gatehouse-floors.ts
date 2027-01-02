@@ -28,7 +28,7 @@ export class GatehouseFloors {
   }
   // How far in from a road's end whoever comes by it stands: clear of the arch that is over that.
   private static readonly within = 5;
-  private static way(kind: string, { id, at, side, by, mouth: [line] = [] }: PlanLeaving): Spawn {
+  private static way(kind: string, { id, at, side, by, shut, mouth: [line] = [] }: PlanLeaving): Spawn {
     const to = ArenaLinks.to(kind, id);
     if (by === 'stair') { return { ...ArenaDraft.end(id, at, side), to: to! }; }
     // Its mouth is a box, told from its upper left corner about (ArenaDraft.box).
@@ -36,7 +36,9 @@ export class GatehouseFloors {
     const [left, top] = [Math.min(a[0], b[0]), Math.min(a[1], b[1])];
     const [w, h] = [Math.abs(b[0] - a[0]), Math.abs(b[1] - a[1])];
     const off = this.within, half = [w / 2 - dx * (w / 2 + off), h / 2 - dy * (h / 2 + off)] as const;
+    // Nobody can go in under a gate that is down, and the road's is: whoever comes up to it is let out before it.
+    const through = shut ? ArenaDraft.upTo([left, top, w, h], side) : [left, top, w, h] as const;
     return { id, at: [left + half[0], top + half[1]], facing: (side + 2) % 4 as Spawn['facing'],
-      through: [left, top, w, h], ...to ? { to } : { shut: 'barred' as const } };
+      through, ...to ? { to } : { shut: 'barred' as const } };
   }
 }
