@@ -2,6 +2,7 @@ import type { Frame } from '../arenas/arena-painter';
 import type { Arena } from '../arenas/arena-types';
 import type { Effect } from '../effects/effect-types';
 import type { GlCard } from '../effects/gl-card';
+import type { MadeFor } from '../effects/hall-making';
 import type { SolidLit } from './solid-lit';
 import type { SolidPainter } from './solid-painter';
 
@@ -11,7 +12,7 @@ export class SolidsAsked {
   private asked?: Promise<SolidPainter | undefined>;
   private painter: SolidPainter | undefined;
   constructor(private readonly card: GlCard) {}
-  async ahead(what: Pick<Frame, 'arena' | 'canvas'>, wait: () => Promise<unknown>): Promise<void> {
+  async ahead(what: Pick<Frame, 'arena' | 'canvas'> & Pick<MadeFor, 'fought'>, wait: () => Promise<unknown>): Promise<void> {
     if (!what.arena.storeyed?.solids) { return; }
     this.painter = await (this.asked ??= this.loaded());
     await this.painter?.ahead(what, wait);

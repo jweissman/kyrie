@@ -13,7 +13,7 @@ export class SolidLights {
     for (const name of names) {
       const place = SolidPlaces.of(name)!, to = join(site, `arenas/made/${name}`);
       await Bun.write(`${to}.light`, new SoftLight(place).bytes());
-      if (SolidPlaces.filed.includes(name)) { await Bun.write(`${to}.solids`, SolidFile.bytes(place)); }
+      if (SolidPlaces.filed.includes(name)) { await Bun.write(`${to}.solids`, Bun.gzipSync(SolidFile.bytes(place))); }
     }
   }
 }

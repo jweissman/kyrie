@@ -24,7 +24,7 @@ import { quay } from './quay-measures';
 import { QuaySalt } from './quay-salt';
 import { QuayStones } from './quay-stones';
 import { QuayTimbers } from './quay-timbers';
-import type { SolidPlace } from './solid-types';
+import type { SolidPlace, SolidStuff } from './solid-types';
 import { Ways } from './solid-ways';
 import { Solids } from './solids';
 import { WendingGround } from './wending-ground';
@@ -40,11 +40,16 @@ export class SolidPlaces {
     'wending-cross',
     'forest-road'];
   // Those that the site's build lays, once, and their page has from a file (SolidFile).
-  static readonly filed: readonly string[] = ['forest-road'];
+  static readonly filed: readonly string[] = ['forest-road', 'grove-corner'];
   // By what one is lit, which is known before it is made, for the card to begin on its programs.
   static light(name: string): 'lamp' | 'sun' | 'days' {
     return name === 'palace-court' ? 'lamp' : name === 'forest-road' ? 'days' : 'sun';
   }
+  // What each of these is made of, with whatever is loose there, known as soon: for a fight that opens in one of them.
+  static readonly few: Readonly<Partial<Record<string, readonly SolidStuff[]>>> = {
+    'grove-corner': ['rock', 'paving', 'wood', 'bark', 'grass', 'leaf', 'pool', 'clay'],
+    'kings-court': ['dirt', 'grass', 'paving', 'wall', 'pool', 'gold', 'fall', 'leaf', 'wood', 'iron', 'pane', 'slate', 'flame',
+      'clay'] };
   // And whether anything in it has leaves (Airy).
   static leafy(name: string): boolean { return name === 'grove-corner' || name === 'wending-cross'; }
   static of(name: string): SolidPlace | undefined {

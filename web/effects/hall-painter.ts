@@ -78,7 +78,7 @@ export class HallPainter implements ArenaPainter {
     const { wants } = this.of(arena);
     this.storeys.ahead(arena);
     if (wants.rest.length > 1) { void this.netted(); }
-    await Promise.all([this.solids.ahead({ arena, canvas }, wait), this.making.ahead(wants, wait, idle, who)]);
+    await Promise.all([this.solids.ahead({ arena, canvas, ...who }, wait), this.making.ahead(wants, wait, idle, who)]);
   }
   private async netted(): Promise<void> {
     if (this.asked || location.protocol === 'file:') { return; }
