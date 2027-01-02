@@ -10,19 +10,21 @@ import { Tailor, type Trunk } from './tailor';
 // and the shoulders of each apart, which a cloak hides.
 export class ClothesMesh {
   constructor(private readonly by: Mesh, private readonly to: Tailor) {
-    by.part('robe', () => { this.robe(); }, true);
-    by.part('tunic', () => { this.tunic(); }, true);
+    const cut = to.fitted ? 'fitted ' : '';
+    by.part(cut + 'robe', () => { this.robe(cut + 'robe'); }, true);
+    by.part(cut + 'tunic', () => { this.tunic(cut + 'tunic'); }, true);
+    by.part(cut + 'mail', () => { this.coat(Ink.mail, cut + 'mail'); }, true);
+    by.part(cut + 'jerkin', () => { this.coat(Ink.leather, cut + 'jerkin'); }, true);
+    if (to.fitted) { return; }
     by.part('hose', () => { for (const side of BodyMesh.sides) { to.leg(side, 0.5, [Ink.hose, Ink.hose]); } });
-    by.part('mail', () => { this.coat(Ink.mail, 'mail'); }, true);
-    by.part('jerkin', () => { this.coat(Ink.leather, 'jerkin'); }, true);
     by.part('belt', () => { this.belt(0); });
     by.part('girdle', () => { this.belt(1.9); });
     by.part('shafts', () => { for (const side of BodyMesh.sides) { this.shaft(side); } });
     by.part('shoes', () => { for (const side of BodyMesh.sides) { this.shoe(side); } });
   }
   // To the floor, with sleeves that widen to the hand and hang from it.
-  private robe(): void {
-    const { by, to } = this, { cloth, trim } = Ink, of = 'robe',
+  private robe(of: string): void {
+    const { by, to } = this, { cloth, trim } = Ink,
       { sockets } = to.trunk({ off: 1.2, ink: cloth }, of, 2);
     for (const side of BodyMesh.sides) {
       const { above } = Tailor.sleeve(side, { off: 1.1, ink: cloth }), fore = Bone.fore + side;
@@ -36,8 +38,8 @@ export class ClothesMesh {
     to.skirt(cloth, [0, 1, 2], trim);
   }
   // To over the knee, with sleeves to the wrist.
-  private tunic(): void {
-    const { by, to } = this, cut = { off: 0.9, ink: Ink.cloth }, of = 'tunic';
+  private tunic(of: string): void {
+    const { by, to } = this, cut = { off: 0.9, ink: Ink.cloth };
     let sockets: Trunk['sockets'] = [];
     by.within(Tailor.mid(of), () => { ({ sockets } = to.trunk(cut, of, 2)); });
     for (const side of BodyMesh.sides) { to.arm(side, { socket: sockets[side]!, ...Tailor.sleeve(side, cut), of }); }

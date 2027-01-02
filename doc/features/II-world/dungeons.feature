@@ -1496,8 +1496,8 @@ Feature: Dungeons and sites
       grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
       Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
       tried at either end of each measurement (DR-755, DR-756, test/beasts.test.ts)
-      The dressed human keeps a thousand triangles or fewer with a cloak, weapon, shield and charm.
-      An empty hand opens and a grip closes (DR-757, test/small/figure-mesh.test.ts, test/beasts.test.ts)
+      The dressed human keeps 1,200 triangles or fewer with a cloak, weapon, shield and charm.
+      An empty hand opens and a grip closes (DR-757, DR-759, test/small/figure-mesh.test.ts, test/beasts.test.ts)
       The two human builds and the nine sitters stand close to eight heads tall, measured without
       hair, hats or boots on the common rest pose (DR-758, test/beasts.test.ts)
     Status: open (1 Jan)

@@ -7237,7 +7237,7 @@ Trade-off: things compete with spells for five places, so a place has to be wort
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-more-sitters.md). Adds to DR-755. Row OR-14320.
 
-### DR-757 · Count the whole dressed human within a thousand triangles · 2027-01-01 · active
+### DR-757 · Count the whole dressed human within ~~a thousand triangles~~ 1,200 triangles (DR-759) · 2027-01-01 · active
 
 - Spend the room in a plain outfit on the head, the turn of the hand around a haft, the bend of
   the knee and the sole of the boot. A heavy outfit can keep the simpler hands or shoes.
@@ -7255,3 +7255,12 @@ Trade-off: things compete with spells for five places, so a place has to be wort
   the shape of a shield. Other peoples keep their own proportions.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-human-proportions.md). Adds to DR-757. Row OR-14320.
+
+### DR-759 · Give the dressed human up to 1,200 triangles · 2027-01-01 · active
+
+- Follow the turn of the shoulder, the gathering at the waist, the weight of the cloth on the hip
+  and the instep of the boot. A thumb opposes four fingers that close around a haft.
+- Count the whole outfit. Keep simpler parts under heavy gear and keep the existing limits for
+  the bare rig and the other peoples.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-human-cut.md). Revises DR-757. Row OR-14320.

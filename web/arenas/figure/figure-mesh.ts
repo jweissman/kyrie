@@ -18,6 +18,7 @@ export class FigureMesh {
     const mesh = new Mesh(), to = new Tailor(mesh);
     new BodyMesh(mesh, to);
     new ClothesMesh(mesh, to);
+    new ClothesMesh(mesh, new Tailor(mesh, true));
     new CloaksMesh(mesh, to);
     new HumanMesh(mesh, to);
     for (const corner of mesh.corners) {

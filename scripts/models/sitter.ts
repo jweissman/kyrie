@@ -68,7 +68,7 @@ export class Sitter {
       this.mesh = Sitter.person;
       this.head = rat ? RatBone.head : Bone.head;
       this.strides = rat ? [RatPoses.bound, RatPoses.bound] : [1, 1];
-      this.limit = rat ? 249 : id === 'woman' || id === 'human' || Likenesses.find(id) ? 1000 : 950;
+      this.limit = rat ? 249 : id === 'woman' || id === 'human' || Likenesses.find(id) ? 1200 : 950;
       if (rat) {
         look = { parts: RatMesh.parts, inks: { ...Looks.plain, hair: [92, 74, 62],
           skin: [150, 116, 104], eye: [13, 10, 9] } };
@@ -135,7 +135,8 @@ export class Sitter {
     const rest = Bones.of(Bones.rest);
     if (!plain) { return this.posed(rest, rest, 0, { adult: !original }); }
     const faces: number[][] = [];
-    for (const part of ['trunk', 'trunk.under', 'hands', 'legs', 'feet', 'portrait', 'scalp']) {
+    const parts = ['trunk', 'trunk.under', 'left fingers', 'right fingers', 'legs', 'feet', 'portrait', 'scalp'];
+    for (const part of parts) {
       const [first, count] = this.mesh.parts[part]!;
       for (let i = first * 3; i < (first + count) * 3; i += 3) {
         faces.push([...this.mesh.faces.subarray(i, i + 3)]);
