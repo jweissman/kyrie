@@ -185,7 +185,7 @@ export class HallFilm {
   // picture; a blow that is turned; and the panes and the likenesses that stand there.
   seen(receipts: readonly Receipt[]): Seen[] {
     const { standing: { panes = [], likenesses = [] } } = this;
-    return [...receipts.filter(r => r.kind === 'rules' ? r.event.type === 'turned' : 'at' in r && this.within(r.at)),
+    return [...receipts.filter(r => r.kind === 'turned' || ('at' in r && this.within(r.at))),
       ...panes.map(() => ({ kind: 'pane' })),
       ...likenesses.filter(l => this.within(l.at)).map(() => ({ kind: 'likeness' }))];
   }
