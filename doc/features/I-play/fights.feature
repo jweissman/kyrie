@@ -2579,7 +2579,11 @@ Feature: Fights that cost
     Wanted: "if it makes a difference in the game it should be reflected in the UI" | the owner, 1 January (asks/2027-01-01-the-ranger-and-a-broader-algebra.md; DR-740)
     How: five lanes, a sentence in each, charms on the parts they change, threads from maker to user, and the last minute's work of each.
       Acceptance: every word that the rules know has a picture, a name and a place, by a spec; the hall itself has no more on it than before; looked at, at 1280 and 390
-    Status: open (1 Jan)
+    Spec: test/hall-sentence.test.ts
+    Test: every word of the rules has a picture, a name and a place on the sheet
+    Status: closed (1 Jan, hall-sheet-0101): src/survival/hall-sentence.ts tells each slot in its words, hall-work.ts its last minute from the
+      record of blows, and web/arenas/pack draws both: on the sheet at Escape, small on the page of one's things, and on a level's card, where what
+      a charm changes is lit. That a slot says when, whatever the spell, is held by test/hall-when.test.ts
     When: M22-beta, Game
 
   @OR-14379 @P1 @requirement
@@ -2631,9 +2635,9 @@ Feature: Fights that cost
       Acceptance: whatever was chosen at a level is there at once, with its number; a number on the page is the number in the rules, by a spec
     Spec: test/hall-held.test.ts
     Test: so many go off at once as the page says, at any level, and the signature is one thing
-    Status: closed (1 Jan, hall-held-c-0101): five rows over the page of one's things, which I opens at any time and a touch of the top line; each
-      says how many go off at once, from the rules (src/survival/hall-held.ts), and every charm in the card's words; and a slot
-      with nothing in it says that it is empty
+    Status: closed (1 Jan, hall-sheet-0101): five rows over the page of one's things, which I opens at any time and a touch of the top line; each
+      has the slot's lane of the sheet made small, how many go off at once, from the rules (src/survival/hall-held.ts), and every charm in the
+      card's words; and a slot with nothing in it says what could stand there
     When: M22-beta, Game
 
   @OR-14392 @P1 @requirement

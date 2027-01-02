@@ -1,5 +1,7 @@
 import { HallLessons, type Choice } from '../../../src/survival/hall-lessons';
 import type { Offered } from '../../../src/survival/hall-types';
+import type { Word } from '../../../src/survival/hall-sentence';
+import { LaneDrawn } from '../pack/lane-drawn';
 import type { HallReels } from './hall-reels';
 import type { Film } from './hall-told';
 
@@ -19,7 +21,7 @@ export class HallLevel {
   // The page of them, the words at once and the pictures when they have come.
   lays(offers: Offered): HTMLElement[] {
     const { charm } = offers, all = HallLessons.told(offers);
-    this.cards = all.map(this.card.bind(this));
+    this.cards = all.map((choice, n) => this.card(choice, n, offers.words?.[n]));
     for (const [n, film] of this.early) { this.shows(film, n); }
     this.early.clear();
     return charm ? [this.middle(HallLessons.charms[charm]!.name), ...this.cards] : this.cards;
@@ -43,11 +45,13 @@ export class HallLevel {
     this.warned = true;
     return box;
   }
-  private card({ slot, name, says, works }: Choice, n: number): HTMLElement {
+  // With the sentence of what would stand in the slot then, and what the charm changes of it lit.
+  private card({ slot, name, says, works }: Choice, n: number, words?: readonly Word[]): HTMLElement {
     const card = HallLevel.made('button', 'hall-card'), title = HallLevel.made('b', '', name);
     title.prepend(HallLevel.made('kbd', '', String(n + 1)));
     if (slot) { title.append(HallLevel.made('i', '', slot)); }
     card.append(HallLevel.made('div', 'hall-reel'), title, HallLevel.made('span', '', says));
+    if (words) { card.append(LaneDrawn.small(words)); }
     if (works) { card.append(HallLevel.made('em', '', works)); }
     card.addEventListener('click', this.takes.bind(this, n));
     return card;

@@ -1,13 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import { PackTelling, type PackTold } from '../src/presentation/pack-told';
-import { charmNames, slotNames } from '../src/rules/charms';
+import { slotNames } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallHeld } from '../src/survival/hall-held';
 import { HallLessons } from '../src/survival/hall-lessons';
 import { HallRun } from '../src/survival/hall-run';
 import type { Body, Ground, Place, Receipt } from '../src/survival/hall-types';
-import { PackMarks } from '../web/arenas/pack/pack-marks';
 
 // What is in each slot, as the page of one's things shows it (OR-14389): the numbers of it are the rules' own.
 const open: Ground = { stood: at => at, clear: () => true };
@@ -67,9 +66,5 @@ describe('what stands in the five slots', () => {
       names.push(charm ?? spells[0]!);
     }
     expect(names).toHaveLength(3);
-  });
-  test('each spell of the hall and each charm has a picture of its own', () => {
-    const all = [...HallLessons.ids, ...charmNames, 'magic_missile', 'signature', 'set', 'room', 'none', 'you'];
-    expect(all.filter(id => !PackMarks.has(id))).toEqual([]);
   });
 });
