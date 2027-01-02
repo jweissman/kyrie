@@ -46,12 +46,9 @@ export class HallBelow implements Runs {
     const page = new HallPage(stage, { rules, room, leaves, near, leads, floor });
     // For whoever measures the run or plays it by script, as on its own page.
     Object.assign(window, { kyrieHall: page });
-    // Whatever spell was not made behind the title is made now, in the dark of the stair, which is longer once by it.
-    const { painters: { now: painter }, page: { dots } } = stage;
-    const spells = painter.ahead?.({ arena, canvas: dots, fought: true }, HallBelow.soon, () => true)
-      .catch((e: unknown) => { console.error('The spells were not made ahead', e); });
-    await Promise.race([Promise.all([page.ready, spells]),
-      new Promise(done => { setTimeout(done, HallBelow.most); })]);
+    // What the run begins with is made in the dark of the stair, and no more: each other spell is while a level is
+    // chosen (HallMaking.ready), or that dark was three seconds long and more.
+    await Promise.race([page.ready, new Promise(done => { setTimeout(done, HallBelow.most); })]);
     page.begun = true;
     return page;
   }
