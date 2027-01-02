@@ -32,9 +32,9 @@ export class FlaskSeen {
       for (const p of M.hard({ at, up: up - i * 0.03 }, [0, 0.05 + a / 900], { tint: 'grease', wide: 0.05, much: 1 - i / 7 })) { out.push(p); }
     }
     // The belly of it, and its neck, one about the other.
-    const neck: Held = { at: [now.at[0] + Math.cos(turn) * 0.13, now.at[1]], up: now.up + Math.sin(turn) * 0.13 };
-    for (const p of M.hard(now, [Math.cos(turn) * 0.05, Math.sin(turn) * 0.05], { tint: 'dry', wide: 0.17, much: 1 })) { out.push(p); }
-    for (const p of M.hard(neck, [Math.cos(turn) * 0.1, -Math.sin(turn) * 0.1], { tint: 'dry', wide: 0.08, much: 1 })) { out.push(p); }
+    const neck: Held = { at: [now.at[0] + Math.cos(turn) * 0.19, now.at[1]], up: now.up + Math.sin(turn) * 0.19 };
+    for (const p of M.hard(now, [Math.cos(turn) * 0.05, Math.sin(turn) * 0.05], { tint: 'dry', wide: 0.24, much: 1 })) { out.push(p); }
+    for (const p of M.hard(neck, [Math.cos(turn) * 0.1, -Math.sin(turn) * 0.1], { tint: 'dry', wide: 0.11, much: 1 })) { out.push(p); }
     return out;
   }
 }

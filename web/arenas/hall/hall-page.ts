@@ -72,13 +72,14 @@ export class HallPage implements OnStage {
     this.hands = new HallHands({ box, square: this.square.bind(this), stands: this.stands.bind(this),
       uses: this.play.uses.bind(this.play), nearer: this.zoomed.bind(this), other: this.other.bind(this),
       tabs: this.tabs.bind(this) });
-    this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound });
-    this.reels = new HallReels(this.play, this.lens, this.scene);
-    const level = this.level = new HallLevel(this.reels, { takes: this.chosen.bind(this),
+    const reels = this.reels = new HallReels(this.play, this.lens, this.scene);
+    this.things = new HallCarried(rules, { stops: this.play.stops.bind(this.play), leaves, sound: this.play.sound,
+      reels });
+    const level = this.level = new HallLevel(reels, { takes: this.chosen.bind(this),
       films: rules.films.bind(rules), deaf: this.deaf.bind(this) });
     this.words = new HallWords({ level, takes: this.play.takes.bind(this.play), begins: this.begins.bind(this),
       opens: this.opens.bind(this), ...given.leads && { leaves } });
-    rules.filmed = level.shows.bind(level);
+    rules.filmed = this.filmed.bind(this);
     rules.offered = this.offered.bind(this, level);
     box.after(this.words.box, this.lights.line);
     this.words.box.hidden = true;
@@ -87,6 +88,9 @@ export class HallPage implements OnStage {
     this.ready = this.small || this.isLit() ? this.readies() : this.lights.set();
   }
   private readonly level: HallLevel;
+  private filmed(said: Parameters<NonNullable<HallRules['filmed']>>[0]): void {
+    if ('tool' in said) { this.things.shows(said); } else { this.level.shows(said); }
+  }
   private chosen(which: number, into?: number): void { this.words.takes(which, into); }
   // Their things lie over the page of a level, and have the keys.
   private deaf(): boolean { return this.things.open; }
