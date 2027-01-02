@@ -10,6 +10,7 @@ import type { Ready } from './hall-making';
 import type { HallMarks } from './hall-marks';
 import { picture } from './hall-shader';
 import { Press } from './press';
+import { HallLedger } from './hall-ledger';
 import type { Hall, HallThings } from './hall-things';
 import { Mingled } from './mingled';
 import type { PoolPainter } from './pool-painter';
@@ -48,7 +49,10 @@ export class HallStanding {
     marks.holes(frame.holes, view, deeps.floor);
     clock.at('things');
     by.things.things(lit, hall, deeps.floor);
-    if (frame.spells) { this.pieces.draw(frame.spells.under, view, () => deeps.marks); }
+    if (frame.spells?.under.length) {
+      clock.at('spells');
+      this.pieces.draw(frame.spells.under, view, () => deeps.marks);
+    }
     clock.at('people');
     by.things.shadows(people, hall, deeps.floor);
     clock.at('water');
@@ -64,7 +68,10 @@ export class HallStanding {
     const through = frame.rings.filter(r => r.through);
     marks.rings(through, view, { points, deep });
     this.stood(hall, { loose, people }, by, frame.spells);
-    if (frame.spells) { this.pieces.over(frame.spells.over, view, deep); }
+    if (frame.spells?.over.length) {
+      clock.at('spells');
+      this.pieces.over(frame.spells.over, view, deep);
+    }
     clock.at('marks');
     gl.depthFunc(gl.GREATER);
     marks.rings(through, view, { points, hidden: true, deep });
@@ -125,11 +132,8 @@ export class HallStanding {
     const near = { loose: [] as Thing[], people: [] as Placed[] };
     for (const t of loose) { (HallStanding.behind(by.flames, t.at) ? far : near).loose.push(t); }
     for (const p of people) { (HallStanding.behind(by.flames, p.one.at) ? far : near).people.push(p); }
-    const { clock } = this.card;
-    clock.at('things');
     this.mingled(hall, far, by);
     by.effects.cells(by.flames, c => hall.deep(c.of.at[1]));
-    clock.at('things');
     this.mingled(hall, near, by);
   }
   // Asked of every loose thing in view at every fire: so nothing is made here, a point taken apart being thrown away.
@@ -140,11 +144,13 @@ export class HallStanding {
     }
     return false;
   }
+  // Each go is timed as what it is of: all of them together had been told as rings and blows wherever a spell was seen.
   // And where there is a spell among them, each piece of it after those who are behind it, and before whoever is drawn
   // over it.
   private mingled(hall: Hall, crowd: { loose: readonly Thing[]; people: readonly Placed[] }, { things, pools }: With,
     { among, thins }: Partial<Pieces> = {}): void {
     for (const go of Mingled.goes(crowd, among ?? [], hall.view)) {
+      this.card.clock.at(HallLedger.drawn(go.kind));
       if (go.kind === 'loose') { things.things(go.all, hall); } else if (go.kind === 'people') {
         things.figures(go.all, hall, pools.pools);
       } else { this.pieces.goes(go.all, hall.view, hall.deep, thins); }

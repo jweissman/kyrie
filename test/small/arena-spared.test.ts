@@ -37,4 +37,9 @@ describe('what an arena does without', () => {
     expect(HallLedger.gives).toEqual(['mist', 'smoke']);
     expect(Object.keys(HallLedger.parts).filter(p => HallLedger.gone(p, 1))).toEqual(['mist']);
   });
+  test('has whoever stands there, what stands there and spells each timed as itself, and never as rings', () => {
+    const drawn = ['people', 'loose', 'flame', 'nova'].map(kind => HallLedger.drawn(kind));
+    expect(drawn).toEqual(['people', 'things', 'spells', 'spells']);
+    expect(drawn.filter(part => !HallLedger.parts[part])).toEqual([]);
+  });
 });
