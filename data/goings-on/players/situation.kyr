@@ -23,7 +23,7 @@ Module players "The players on the green" {
   Initially Assert established(hat_gone).
 
   Relation stuck(group). Relation reckoned(group). Relation gone(group). Relation hatHome(group). Relation lemPaid(group).
-  Relation lemSent(group). Relation hatRound(group). Relation showPlayed(group).
+  Relation lemSent(group). Relation hatRound(group). Relation showPlayed(group). Relation lemBack(group).
   Initially Assert stuck(gosse).
 
   // ── The players ─────────────────────────────────────────────────────────────────────────────────────────────────
@@ -95,8 +95,12 @@ Module players "The players on the green" {
   Passage common_path "the path across the common" is path between edge and kiln taking 20 minutes hidden until lem_where.
   Observe kiln_scene at kiln when true "A squat old kiln of blackened stone at the end of the common, with a hawthorn growing out of its top. The fire-hole is big enough to sit in out of the wind.".
   Person lem "Lem Coyle" at kiln {
-    Role "the players' chain-man, sitting in the kiln's fire-hole". Ancestry human. Peaceable. Pronouns he. Manner grim.
-    Greets "A young man with a broken nose is sitting in the kiln's fire-hole with a bottle and a battered tall hat in his lap. He puts his arm round the hat when he sees you.".
+    Role "the players' chain-man, sitting in the kiln's fire-hole". Ancestry human. Calling ranger. Peaceable. Pronouns he. Manner grim.
+    Greets "A young man with a broken nose is sitting in the kiln's fire-hole with a bottle and a battered tall hat in his lap. He puts his arm round the hat when he sees you." when not knows(party, hat_loose).
+    Greets "Lem Coyle has found a strap that wants mending, and is mending it where everybody can see him." when lemBack(lem).
+    Greets "Lem Coyle stands by the kiln with his knees brushed and his shirt tucked in, and a button gone from it.".
+    Joins "'Walk on the side where the inn is,' says Lem Coyle. 'Then they will see you first.'".
+    Leaves "'I had thought that it might be as far as this,' says Lem Coyle. He holds out his hand, and you find that there is a toffee in it.".
   }
   Kind players_hat "the players' hat" is gear worth 0 weighing 1
     described "A tall black hat with a ribbon round it gone green, heavy with coins at the bottom. Somebody has written GOSSE inside the band.".
@@ -104,7 +108,7 @@ Module players "The players on the green" {
   // in the pack; it had been left on the ground at the kiln to be picked up).
   Item hat is players_hat at kiln hidden until hat_loose.
   Discovery hat_loose "Lem Coyle has let go of the players' hat.".
-  Topic lem_why with lem "Ask Lem why he took the hat" when not lemSent(lem) and not hatHome(gosse) once {
+  Topic lem_why with lem "Ask Lem why he took the hat" when not lemSent(lem) and not hatHome(gosse) and not knows(actor, hat_loose) once {
     Says "'Wages,' says Lem. 'Four months of them. Four coin. He says next town, next town, and at the next town there's a new cloak for the king.' He drinks. 'I took what was mine and then I sat here, because the rest isn't mine and I'm not a thief, I'm just a fool who can't walk back into town.' He looks at the hat. 'There's twelve in it. Take the eight that's theirs if you want. I'm keeping my four.'".
   }
   Action pay_lem(actor: group, site: place) "Pay Lem his four months' wages from your own purse, and take the hat back to the players" with lem {
@@ -116,14 +120,23 @@ Module players "The players on the green" {
     Result "Lem looks at the four coins in your hand a long time before he takes them. Then he gets up, and dusts off the hat, and holds it out to you with both hands like a deacon with the plate. 'Tell him I'll see the Trial,' he says. 'From the yard, with the fishwives. Tell Patience I said goodbye.' He goes off along the common, west, not looking back.".
   }
   Action talk_lem_back(actor: group, site: place) "Talk Lem into taking his four coin from the hat and giving the rest back" with lem {
+    // With Hepzibah's word of it there is no need to persuade him, and lem_walks_in stands in this one's place.
     Time 5 minutes.
     Requires not lemSent(lem) and not hatHome(gosse)
-      and not knows(actor, hat_loose).
+      and not knows(actor, hat_loose) and not knows(actor, lem_owed).
     Resolve check(actor, persuasion, dc_fair).
     On success { Assert lemSent(lem). Assert knows(actor, hat_loose). Give hat to actor. Assert knows(actor, lem_kept). Retract at(lem, kiln). }
-    Result "You tell him what Hepzibah said: that it is written down, that he is owed it, that nobody thinks him a thief who matters. He counts four coins out of the hat into his own pocket, slowly, so you can see it is four. Then he gives you the hat. 'Tell Patience I said goodbye,' he says, and goes off west along the common, toward the march.".
+    Result "You tell him that he is owed it, and that nobody thinks him a thief who matters. He counts four coins out of the hat into his own pocket, slowly, so you can see it is four. Then he gives you the hat. 'Tell Patience I said goodbye,' he says, and goes off west along the common, toward the march.".
     Otherwise "He holds the hat tighter. 'You're his,' he says. 'You talk like him.'".
   }
+  // Or he walks back in beside somebody, which he could not do alone, and goes with them (DR-752, OR-14421).
+  Action lem_walks_in(actor: group, site: place) "Tell Lem that it is written down, and that he need not walk in alone" with lem {
+    Time 5 minutes.
+    Requires knows(actor, lem_owed) and not lemSent(lem) and not hatHome(gosse) and not knows(actor, hat_loose).
+    On success { Assert knows(actor, hat_loose). Give hat to actor. Assert willing(lem, actor). }
+    Result "'Written down,' says Lem. 'She wrote it down.' He counts four coins out of the hat, slowly, so that you can see it is four, and holds the rest out to you. He looks along the path to the roofs. 'I can do a bear,' he says. 'I can do five hundred people, behind a bear. I can't do that street.' He gets up all the same, and brushes off his knees, and waits to be asked.".
+  }
+  Event lem_back at green when at(party, green) and travelsWith(lem, party) and not gone(gosse) and not lemBack(lem) "Gosse looks past you, and sees who it is. Nobody on the wagon says a word. 'You are late, Lem,' says Gosse, as one might to a man who had gone out for bread. Hepzibah turns back a page, and draws a line through something. And Patience gets up, all of her, and walks to the end of her rope, and puts her whole head under his arm." then { Assert lemBack(lem). }
   Action take_hat(actor: group, site: place) "Take the hat off Lem" with lem {
     Time 2 minutes.
     Requires not lemSent(lem) and not hatHome(gosse)

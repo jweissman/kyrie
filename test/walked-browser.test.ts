@@ -34,7 +34,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webk
   beforeAll(async () => {
     browser = await MonoBrowser.launch([...MonoBrowser.pictures, '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader']);
     ({ page } = await MonoBrowser.page(browser, { width: 640, height: 400 },
-      { query: '?walked&campaign=data/campaigns/dun-rierdan.campaign.json', site: process.env.KYRIE_SITE }));
+      { query: '?walked&campaign=data/campaigns/gosses-company.campaign.json&standing=aristocrat', site: process.env.KYRIE_SITE }));
     await shows('floor');
   }, 240000);
   afterAll(async () => browser.close());
