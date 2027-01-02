@@ -82,7 +82,8 @@ export class StairCut {
       // Its walls, in courses.
       const tall = 0.34, row = Math.floor(b / tall), part = a / 0.82 + row * 0.5, cell = Math.floor(part);
       const joint = Math.min((part - cell) * 0.82, (1 - part + cell) * 0.82, b - row * tall, (row + 1) * tall - b);
-      light = (way === 3 ? 0.82 : 0.58) * this.tone(cell * 3 + row * 11) * (joint < 0.018 ? 0.55 : joint < 0.04 ? 0.9 : 1);
+      light = (way === 3 ? 0.82 : 0.58) * this.tone(cell * 3 + row * 11);
+      light *= joint < 0.018 ? 0.55 : joint < 0.04 ? 0.9 : 1;
       // In the corner that it makes with a step it is darker; and so it is close under the rim.
       light *= 0.72 + 0.28 * Math.min(1, b / 0.12);
     }
@@ -116,7 +117,8 @@ export class StairCut {
         const light = 1.3 * tones[(i * 5 + of * 17) % 97]!, box: Box = wide ? [l + a * i / n, t - up, a / n, b]
           : [l, t - up + b * i / n, a, b / n];
         this.on.box(box, { colour: this.toned(light * 0.66) }, 0.03);
-        this.on.box([box[0] + 0.014, box[1] + 0.014, box[2] - 0.028, box[3] - 0.03], { colour: this.toned(light) }, 0.03);
+        this.on.box([box[0] + 0.014, box[1] + 0.014, box[2] - 0.028, box[3] - 0.03],
+          { colour: this.toned(light) }, 0.03);
         this.on.box([box[0] + 0.02, box[1] + 0.016, box[2] - 0.04, 0.022], { colour: this.toned(light * 1.16) }, 0);
       }
     }
