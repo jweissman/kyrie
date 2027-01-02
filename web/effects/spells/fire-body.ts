@@ -1,4 +1,5 @@
 import { noise } from '../effect-shader';
+import { KeptLoop } from './kept-loop';
 
 // Fire as a body in the round (DR-717): the card goes through it from the near side to the far one, and at each step
 // asks how much of it there is there and how hot it is. What is hot shines; what has cooled is smoke, which is lit from
@@ -83,13 +84,21 @@ void main() {
     if (float(i) >= n) { break; }
     float s = near - (float(i) + from) * each; vec3 p = vec3(at.x, -at.y * 0.5 + s, at.y * 0.5 + s);
     if ((k < 0.5 || k > 1.5) && p.z < 0.0) { break; }
-    float d = inside(p); if (d <= 0.0) { continue; }
+    // Asked at the place itself; and where what is there has gone dark, once more on the way to the light.
+    float d = 0.0, h = 1.0, shade = 1.0;
+    ${KeptLoop.of('j', 0, 2)}
+      float is = inside(j < 1 ? p : p + above * R * 0.34);
+      if (j > 0) { shade = smoothstep(-0.1, 0.55, d - is); break; }
+      d = is; if (d <= 0.0) { break; }
+      // The deeper the hotter, and so the cracks glow and the crust of it goes dark first.
+      h = k > 1.5 ? 0.0 : clamp(heat * (k < 0.5 ? mix(-0.06, 0.34, clamp(heat, 0.0, 1.0)) + 1.5 * d : 0.3 + 1.1 * d), 0.0, 1.0);
+      if (k > 0.5 && k < 1.5) { h *= 1.0 - 0.62 * smoothstep(0.0, 0.9, -dot(p, vec3(turned.x, -turned.y * 0.5, turned.y * 0.5)) / form.z); }
+      // What shines has no shade that could be seen.
+      if (h > 0.34) { break; }
+    }
+    if (d <= 0.0) { continue; }
     float much = smoothstep(0.0, k < 0.5 ? 0.09 : k < 1.5 ? 0.2 : 0.9, d) * thick, a = 1.0 - exp(-much * each * 6.0 / max(R, 0.18));
-    // The deeper the hotter, and so the cracks glow and the crust of it goes dark first.
-    float h = k > 1.5 ? 0.0 : clamp(heat * (k < 0.5 ? mix(-0.06, 0.34, clamp(heat, 0.0, 1.0)) + 1.5 * d : 0.3 + 1.1 * d), 0.0, 1.0);
-    if (k > 0.5 && k < 1.5) { h *= 1.0 - 0.62 * smoothstep(0.0, 0.9, -dot(p, vec3(turned.x, -turned.y * 0.5, turned.y * 0.5)) / form.z); }
-    // What shines has no shade that could be seen.
-    float shade = h > 0.34 ? 1.0 : smoothstep(-0.1, 0.55, d - inside(p + above * R * 0.34)), low = k < 0.5 ? clamp(1.0 - p.z / (R * 1.6), 0.0, 1.0) : 0.2;
+    float low = k < 0.5 ? clamp(1.0 - p.z / (R * 1.6), 0.0, 1.0) : 0.2;
     vec3 smoke = vec3(0.045, 0.042, 0.05) + vec3(0.25, 0.235, 0.25) * shade * shade + vec3(0.6, 0.17, 0.035) * heat * low * (1.0 - 0.5 * shade);
     vec3 own = mix(smoke, shines(h) * (0.75 + 0.75 * h), smoothstep(0.1, 0.34, h));
     c += own * a * left; left *= 1.0 - a; if (left < 0.02) { break; }

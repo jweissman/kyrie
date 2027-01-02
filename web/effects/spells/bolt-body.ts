@@ -1,3 +1,4 @@
+import { KeptLoop } from './kept-loop';
 import { noise } from '../effect-shader';
 
 // The pictures of a bolt (DR-758, OR-14434): one body for every bolt there is, whose shape is its parts and no name.
@@ -53,7 +54,7 @@ float any(float n) { return fract(sin(n * 12.9898 + stood.x * 3.17 + stood.y) * 
 void main() {
   float u = form.x, r = length(at); if (r > 1.0) { gl_FragColor = vec4(0.0); return; }
   float grown = 1.0 - pow(1.0 - u, 3.0), all = 0.0, hot = 0.0;
-  for (int i = 0; i < 10; i++) {
+  ${KeptLoop.of('i', 0, 10)}
     float n = float(i), part = n / 9.0 * 2.0 - 1.0, turn = (part + (any(n) - 0.5) * 0.2) * form.y * 3.14159;
     if (form.z > 0.0) { turn = turn * 0.4 + (mod(n, 2.0) < 0.5 ? form.z : -form.z); }
     vec2 w = vec2(cos(turn), sin(turn)); float l = dot(at, w), q = abs(at.y * w.x - at.x * w.y);

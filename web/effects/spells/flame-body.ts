@@ -1,3 +1,4 @@
+import { KeptLoop } from './kept-loop';
 import { noise } from '../effect-shader';
 import { FlameShape } from './flame-shape';
 
@@ -42,7 +43,7 @@ void main() {
   float long_ = smoothstep(4.0, 1.0, W / H);
   // No tongue goes so far aside, nor so high, nor under its foot: most of the box is only the glow.
   bool reached = abs(p.x) < W + 0.6 * c && y > 0.0 && y < ${FlameShape.is.tongues} * H;
-  for (int i = 0; i < 6; i++) {
+  ${KeptLoop.of('i', 0, 6)}
     if (!reached) { break; }
     float k = i < 3 ? 0.0 : 1.0, id = floor(p.x / c + n * 0.5 + k * 0.5) + float(i) - 1.0 - 3.0 * k;
     if (id < 0.0 || id > n - 1.0 + k) { continue; }
@@ -67,6 +68,6 @@ void main() {
   float glow = exp(-r * r * 3.2) * 0.34 * strong * max(0.0, 1.0 - 0.75 * r);
   // Its edge is light and not ink: it adds to what is behind it more than it hides it.
   vec3 all = shines(max(h, 0.15)) * (0.85 + 0.45 * h) * much + vec3(1.0, 0.36, 0.07) * glow * (1.0 - much);
-  for (int i = 0; i < 4; i++) { if (float(i) < turned.w) { all += spark(q, float(i), W, H); } }
+  ${KeptLoop.of('i', 0, 4)} if (float(i) < turned.w) { all += spark(q, float(i), W, H); } }
   gl_FragColor = vec4(all, much * much * 0.92) * self.w * within(at, W, H, turned);
 }`;
