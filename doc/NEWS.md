@@ -643,6 +643,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **No fire ends at a straight edge** (OR-14413), and the globe, grease and lightning are seen by day (OR-14437).
 - **A level is chosen on the page of one's build** (OR-14432, DR-758): three different charms or spells, each telling what it does to what one has; its line lights, and the same key or a press there takes it.
 - **One fights on the Salt Quay by day** (OR-14437), and whoever is thrown over the edge is gone.
+- **No run stands still at the sixth level** (OR-14432): a spell that went to a place with no way of its own for it had no words there, and the rules stopped. It is told by its own words until each has a way in every place.
+- **A hall opens as soon as it can be drawn** (OR-14437): on a slow card it had been dark for a quarter of a minute and then stood for nine seconds more; and most of the halts as a run begins are gone on a quick one.
+- **A rope is worth its place late in a run** (OR-14435): it takes more of them as one grows, goes round up to ten, and lets go of the fallen. In the hand it is the weaker choice early.
+- **What the fallen leave on a quay lies where it can be come to** (OR-14437), and a thing is put in its place in one way, by two presses, on both pages (DR-759).
 
 ## Next to land
 
