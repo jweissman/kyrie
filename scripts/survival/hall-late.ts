@@ -75,20 +75,23 @@ class HallLate {
     if (over) { throw new Error(over); }
   }
   private static readonly budget = new HallBudget();
-  // A run by a simple hand to the level, and half a minute on. It is not hurt, or it would hardly come so far.
+  // A run by a simple hand to the level, and, of the minute and a half after it, the moment with the most of them, who
+  // come in waves. It is not hurt, or it would hardly come so far.
   private static async keeps(): Promise<void> {
     const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));
     const ground = HallRoom.ground(room), run = new HallRun('late', ground, room, this.as),
       { fighter } = run.fight.player;
     const hand = this.hand(run, ground, room.start), draws = new HallDraws('late:hand');
-    for (let after = 0; after < 900; after += run.level >= this.level ? 1 : 0) {
+    let kept: Kept | undefined;
+    for (let after = 0; after < 2700; after += run.level >= this.level ? 1 : 0) {
       const { at, hand: does } = hand.next(() => draws.of('takes', run.level));
       const said = run.on(at, does);
       if (hand instanceof ArmsHand) { hand.heard(said); }
       fighter.hp = fighter.maxHp;
-      if (run.over) { throw new Error('The run ended before it was kept'); }
+      if (run.over) { break; }
+      if (after && run.fight.foes.length > (kept?.foes.length ?? 0)) { kept = HallKept.of(run); }
     }
-    const kept = HallKept.of(run);
+    if (!kept) { throw new Error('The run ended before it was kept'); }
     await Bun.write(this.kept, `${JSON.stringify(kept).replaceAll('],[', '],\n[')}\n`);
     console.log(`level ${kept.level}, ${kept.foes.length} foes, ${kept.gold.length} gold, ${kept.spells.join(', ')}`);
   }
