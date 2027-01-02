@@ -86,7 +86,7 @@ export class HallRun {
     const all = this.stands;
     this.fight.slots.holds(all.map(s => s.of), this.self.charms, Object.fromEntries(all.map(s => [s.of, s.slot])));
     // The missile goes off by itself only as it stands in the first place.
-    this.missile.reach = all.some(s => s.of === this.missile.ability) ? this.reach : 0;
+    this.missile.reach = all.some(s => s.of === this.missile.ability && s.slot === 'primary') ? this.reach : 0;
     this.fight.arms?.holds(this.self.arms);
     this.signature.costs = this.costs;
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);

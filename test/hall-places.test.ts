@@ -5,8 +5,10 @@ import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
 import { HallLessons } from '../src/survival/hall-lessons';
 import { HallPlaces } from '../src/survival/hall-places';
+import { HallRun } from '../src/survival/hall-run';
 import { HallSelf } from '../src/survival/hall-self';
 import type { Body, Ground, Happening, Place, Receipt } from '../src/survival/hall-types';
+import { HallRoom } from '../web/arenas/hall/hall-room';
 
 const open: Ground = { stood: at => at, clear: () => true };
 let many = 0;
@@ -63,6 +65,16 @@ describe('a spell by the place that it stands in (DR-758)', () => {
     expect(self.charms).toMatchObject({ grafts: { fireball: ['fork'] }, slots: { area: 'fork' } });
     expect(self.charms.slots?.aura).toBeUndefined();
     expect(self.pack.puts('magic_missile', 3)).toBe('Magic Missile does not go there');
+  });
+  test('the missile is loosed as one goes only from the first place, and from about one it answers alone', () => {
+    const room = HallRoom.floor(HallRoom.room()), ground = HallRoom.ground(room);
+    for (const [to, looses] of [[0, true], [2, false]] as const) {
+      const run = new HallRun('one', ground, room);
+      run.pack.puts('magic_missile', to);
+      run.dressed();
+      const all = Array.from({ length: 14 * HallClock.ticks }, () => run.over ? [] : run.on([14, 10], {})).flat();
+      expect([to, of(all, 'looses').length > 0, of(all, 'answers').length > 0]).toEqual([to, looses, !looses]);
+    }
   });
   test('every place that a spell can go to has words of its own, eight at the most', () => {
     for (const id of HallLessons.ids) {
