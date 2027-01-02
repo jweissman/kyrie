@@ -6,6 +6,8 @@ each place that is drawn is a part of it. The names and the streets are those th
 
 ![The wards, the ways and the water](2027-01-01-the-form-of-the-city.svg)
 
+How the castle at its head is planned, place by place: [the castle in six great places](2027-01-01-the-castle-in-six-great-places.md).
+
 ## One hill, one bend of the river
 
 The hill stands in a bend, with water on three sides. So the city has a low wet side and a high dry one, and everybody in it can tell which way they
