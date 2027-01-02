@@ -2531,6 +2531,15 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14428 @P1 @requirement
+  Scenario: A thing of a place of solids stands in one's way, is lit when pointed at and can be used, as in any other place
+    Wanted: "I could clip through pots and other objects; and I couldn't highlight objects" | the owner, 1 January (asks/2027-01-01-one-engine-and-the-village-walked.md; DR-756)
+    How: things are laid in the record, and the solids are made from that; ArenaSheets lets none go. Acceptance: over every place of solids, by
+      one spec: no solid higher than a knee stands on ground that can be walked; each thing of the record can be pointed at, and what can be
+      moved or broken in the hall can be there; the grove, the King's Court, the quay and the village pass it
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

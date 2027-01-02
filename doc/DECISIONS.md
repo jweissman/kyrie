@@ -7146,3 +7146,15 @@ The owner, 1 January: "none of this seems _urgent_ and I would like to go ahead 
 Trade-off: the way of goods, which ran on the east, goes round or under the east garden.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-gardens-on-both-sides-and-the-hall-in-three.md). Adds to: DR-753, DR-751. Rows: OR-14423, OR-14426, OR-14427.
+
+### DR-756 · One engine: a thing that is drawn is in the record of its place, and every way of seeing it has all that the others have · 2027-01-01 · active
+The owner, 1 January: "I could clip through pots and other objects; and I couldn't highlight objects etc (let's make sure we're not building 15 distinct engines if we can!)". Found that day: of a place of solids the record
+of its things was let go (ArenaSheets), so that they were drawn and were nothing else. The lead's calls, which can be taken back:
+
+- **The record comes first, and the drawing is made from it.** Each thing has its name, its foot and its height there; by that it stands in one's way, is lit when pointed at, is told of, moved and used, in tiles and in solids alike.
+  A drawer may add moss and pegs, and never a pot.
+- **A place is not shown to the owner without it:** nobody walks through what stands, and whatever could be used is lit.
+- **From one's own eyes it is the same place,** with its people, its loose things and its light on what is pointed at. The wheel goes there: nearer and nearer, and then behind one's own eyes, and out again by the same wheel.
+- **No new way of drawing, walking or pointing is begun** where there is one. What an old one lacks is added to it.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-one-engine-and-the-village-walked.md). Adds to: DR-692, DR-754, DR-752. Rows: OR-14337, OR-14428.
