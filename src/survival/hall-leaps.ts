@@ -15,7 +15,7 @@ export class HallLeaps implements Mind {
   private static readonly leaps = { every: 1.2, many: 2, each: 8, lasts: 0.7, rests: 0.4 } as const;
   // How near whoever plays one comes down, and how far off a wall may be; and how many ways it looks for one.
   private static readonly lands = { least: 3, most: 8, ways: 12 } as const;
-  private static readonly never: readonly FoeKind[] = ['ogre', 'zombie'];
+  private static readonly never: readonly FoeKind[] = ['ogre', 'zombie', 'captain'];
   // Since which tick each has waited; and until which one that has leapt stays where it came down.
   private readonly since = new WeakMap<Body, number>();
   private readonly until = new Map<Body, number>();

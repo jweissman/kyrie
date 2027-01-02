@@ -186,13 +186,13 @@ export class HallRun {
   }
   // The stronger leave more, and whatever they had gathered.
   private leaves(foe: Body, at: Place): void {
-    this.things.falls(at, HallRun.worth(foe), { tick: this.fight.tick, always: foe.kind === 'ogre',
+    this.things.falls(at, HallRun.worth(foe), { tick: this.fight.tick, always: foe.kind === 'ogre' || foe.kind === 'captain',
       has: this.self.has.bind(this.self) });
     for (let n = HallRun.worth(foe) + this.sparks.had(foe); n > 0; n--) { this.sparks.leaves(at, n); }
   }
   private static worth({ kind, great }: Body): number { return this.left[kind ?? (great ? 'great' : 'rat')]; }
   private static readonly left = { rat: 1, great: 2, slinger: 2, trapper: 2, archer: 2, ogre: 8, goblin: 2, wolf: 2,
-    zombie: 1, gnoll: 4, adept: 3 } as const;
+    zombie: 1, gnoll: 4, adept: 3, captain: 25 } as const;
   private say(what: Happening): void { this.receipts.push({ ...what, tick: this.fight.tick }); }
   // How near whoever stands about them at the end is, in squares.
   private static readonly about = 1.5;

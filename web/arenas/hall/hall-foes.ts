@@ -17,7 +17,7 @@ type Spot = readonly [number, number];
 export class HallFoes {
   // How much larger than a man each is, and how much broader than that.
   static readonly size = { slinger: 0.74, trapper: 0.74, archer: 0.72, ogre: 1.95, goblin: 0.72, zombie: 1,
-    gnoll: 1.15, adept: 0.76 } as const;
+    gnoll: 1.15, adept: 0.76, captain: 1.15 } as const;
   private static readonly broad = 1.28;
   // How tall and how wide each is, in squares, and how wide with its club up or down, or as it lies: no more than it
   // needs, as a painter with a sheet for them all is sent the whole of that in every frame.
@@ -29,6 +29,7 @@ export class HallFoes {
     adept: { tall: 1.3, wide: 0.8, up: 0.8, down: 0.8, lies: 1.2 },
     zombie: { tall: 1.5, wide: 0.8, up: 0.8, down: 0.8, lies: 1.6 },
     gnoll: { tall: 1.7, wide: 0.9, up: 0.9, down: 0.9, lies: 1.8 },
+    captain: { tall: 1.7, wide: 0.9, up: 0.9, down: 0.9, lies: 1.8 },
     wolf: { tall: 0.9, wide: 1.1, up: 1.1, down: 1.1, lies: 1.1 } } as const;
   private static readonly kobold: Look = { cloth: '#7a5c35', shade: '#584125', dim: '#3f2e1a', belt: '#2c2013',
     hose: '#93402c', far: '#63291c', shoe: '#7a3324', skin: '#b5523a', hair: '#98432e' };
@@ -39,7 +40,8 @@ export class HallFoes {
     goblin: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
     archer: { ...this.kobold, skin: '#70703f', hose: '#68683c', far: '#4e4e2e', shoe: '#4a4a2c', hair: '#3a3a22' },
     adept: { ...this.kobold, cloth: '#4b3a63', shade: '#37294b', dim: '#281d38', skin: '#70703f', hair: '#3a3a22' },
-    gnoll: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' } };
+    gnoll: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' },
+    captain: { ...this.kobold, skin: '#8f744c', hose: '#7e684c', far: '#5c4b36', shoe: '#3c2e28', hair: '#5c4a30' } };
   // All of those colours, for whoever asks that nobody else is taken for one of them.
   static readonly worn: Readonly<Record<string, Look>> = { kobold: this.kobold, dead: this.dead, ...this.looks };
   private static readonly kept = new HallKept();

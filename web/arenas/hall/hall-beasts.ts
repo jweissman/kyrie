@@ -14,7 +14,7 @@ import { HallRats, type Rat } from './hall-rats';
 export class HallBeasts {
   static readonly of = { slinger: 'slinger', trapper: 'trapper', archer: 'archer', ogre: 'ogre', goblin: 'goblin',
     wolf: 'wolf', zombie: 'dead', gnoll: 'gnoll',
-    adept: 'adept' } as const;
+    adept: 'adept', captain: 'gnoll' } as const;
   static readonly names: readonly string[] = Object.values(HallBeasts.of);
   // Those that walk, with how much of a full pace.
   private static readonly walks = 0.5;

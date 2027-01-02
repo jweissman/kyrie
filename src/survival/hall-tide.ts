@@ -121,7 +121,7 @@ export class HallTide {
     const met = foes.some(({ at }) => HallSpace.far(at, from) < HallTide.met && !HallTide.hidden(at, from, sees));
     this.alone = met ? 0 : this.alone + 1;
     this.sent &&= !met;
-    const free = foes.filter(foe => foe.slow !== 0 && foe.kind !== 'ogre');
+    const free = foes.filter(foe => foe.slow !== 0 && foe.kind !== 'ogre' && foe.kind !== 'captain');
     if (!this.hall.indoors || !free.length || this.alone < HallTide.quiet) { return undefined; }
     const last = free.reduce((a, b) => HallSpace.far(a.at, from) < HallSpace.far(b.at, from) ? b : a);
     const at = this.sent ? undefined : this.beyond(from, sees, { n: tick, round: last.round, ahead });

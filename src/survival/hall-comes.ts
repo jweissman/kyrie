@@ -41,7 +41,8 @@ export class HallComes {
   follows(tick: number, born: number): void { this.tide.follows(born); this.waves.follows(tick); }
   // A tick, before the fight has it. What part of a breath was left as it was ended by a knock, if it was.
   on(at: Place, sees: Place, level: number): number {
-    const { fight, fight: { tick, foes }, tide, waves, hall: { doors } } = this, now = waves.on(tick, foes.length);
+    const { fight, fight: { tick, foes }, tide, waves, hall: { doors } } = this;
+    const now = waves.on(tick, foes.length, this.here('captain') > 0);
     if (now === 'breath') {
       fight.routs();
       this.say({ kind: 'breath', lasts: (waves.now.breath!.until - tick) / HallClock.ticks });
@@ -83,7 +84,8 @@ export class HallComes {
     const by = from === 'sides' && n % 2 ? turn + Math.PI : turn, one = from === 'side' || from === 'sides';
     const { n: born, at: door } = tide.place(at, sees, { round, about: from !== 'doors',
       ...one && { side: [Math.cos(by), Math.sin(by)] } });
-    const foe = HallCast.comes(kind, born, door, HallLevels.foes(level));
+    const foe = HallCast.comes(kind, born, door,
+      kind === 'captain' ? HallLevels.captain(level) : HallLevels.foes(level));
     this.enters(foe);
     if (from === 'gallery') { this.fight.climbs(foe); }
   }

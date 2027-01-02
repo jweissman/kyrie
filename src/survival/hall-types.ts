@@ -26,7 +26,7 @@ export interface Hall { start: Place; doors: readonly Place[]; indoors?: true }
 // nothing else (HallRout). cold, slips: how much of its pace the cold that is in it leaves it (HallCold), and grease
 // that it stands in (HallGrounds).
 export type FoeKind = 'rat' | 'slinger' | 'trapper' | 'archer' | 'ogre' | 'goblin' | 'wolf' | 'zombie' | 'gnoll'
-  | 'adept';
+  | 'adept' | 'captain';
 export type Missile = 'stone' | 'arrow' | 'spell';
 export interface Body { fighter: Fighter; at: Place; round: number; pace: number; lane?: Place;
   wards?: number; reach?: number; slow?: number; quick?: number; kind?: FoeKind; great?: true; flung?: Place;
@@ -102,6 +102,11 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // seen for so long: from a place, or upon one; the way it goes, or the places that its line goes by; at whom, if at
 // one; and how far about. ceases: one that lay there is gone, and where the fire came from, if it burnt. chills: how
 // deep the cold in somebody is now, three being frozen; and splits: one that was frozen has been broken.
+// springs: a captain leaves the floor, and comes down upon a place after so long, as far about as it is wide (smites);
+// thrusts: its elbow goes back, and the point lands after so long (up), the first, the second or the third of them;
+// spent: it has reached too far, for so long; guards: it gives ground behind its shield, or does so no more; fends: that
+// turns a blow, from a place; aims: it stands side on with its arm back, and lets go after so long; flings: its spear is
+// in the air for so long, and then stands in the floor; arms: it has it again.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
     from?: string }
@@ -136,7 +141,15 @@ export type Happening =
   | { kind: 'dies'; stone: number; ability: string; from: Place; at: Place }
   | { kind: 'breaks'; stone: number; at: Place; in: 'floor' | 'wall' | 'body' }
   | { kind: 'raises'; who: string; at: Place; wide: number }
-  | { kind: 'smites'; who: string; at: Place }
+  | { kind: 'smites'; who: string; at: Place; wide?: number }
+  | { kind: 'springs'; who: string; at: Place; to: Place; lasts: number; wide: number }
+  | { kind: 'thrusts'; who: string; way: Place; nth: number; up: number; reach: number }
+  | { kind: 'spent'; who: string; lasts: number }
+  | { kind: 'guards'; who: string; set: boolean }
+  | { kind: 'fends'; who: string; from: Place }
+  | { kind: 'aims'; who: string; way: Place; up: number }
+  | { kind: 'flings'; who: string; at: Place; to: Place; lasts: number }
+  | { kind: 'arms'; who: string }
   | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;
     kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }

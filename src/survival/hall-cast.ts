@@ -38,6 +38,8 @@ export class HallCast {
   static readonly wolf = { round: 0.36, pace: 5.8 } as const;
   static readonly zombie = { round: 0.38, pace: 2.2 } as const;
   static readonly gnoll = { round: 0.45, pace: 4.9 } as const;
+  // A captain is as quick as whoever plays, and quicker as all of them are (HallTide.quickens).
+  static readonly captain = { round: 0.36, pace: 5 } as const;
   static readonly kind = { classId: 'mage', raceId: 'human' } as const;
   // A rat as the books have it, made once: each that comes in is that one again, under its own name.
   private static one?: Fighter;
@@ -56,19 +58,27 @@ export class HallCast {
   // level: how seasoned it is, which the books have a goblin, a wolf or a dead man the hardier for, and no other.
   static comes(kind: FoeKind, n: number, at: Place, level = 1): Body {
     if (kind === 'rat') { return this.foe(n, at); }
-    const key = `${kind}/${level}`, made = this.ones[key] ?? this.fighter(kind, { raceId: this.books[kind], level });
-    const fighter = structuredClone(this.ones[key] ??= this.shoots(made, HallShooters.shoots(kind)?.what));
+    const key = `${kind}/${level}`, made = this.ones[key] ?? this.fighter(kind, { raceId: this.books[kind],
+      ...kind === 'captain' && { classId: 'warrior' }, level });
+    const fighter = structuredClone(this.ones[key] ??= kind === 'captain' ? this.spears(made)
+      : this.shoots(made, HallShooters.shoots(kind)?.what));
     return { at, ...this[kind], kind, fighter: { ...fighter, id: `${kind}-${n}` } };
   }
   private static readonly books = { slinger: 'kobold_guard', trapper: 'kobold_guard', archer: 'goblin',
     ogre: 'ogre_zombie', goblin: 'goblin', wolf: 'wolf', zombie: 'zombie', gnoll: 'gnoll_guard',
-    adept: 'goblin' } as const;
+    adept: 'goblin', captain: 'gnoll' } as const;
   private static readonly ones: Record<string, Fighter | undefined> = {};
   private static shoots(one: Fighter, what?: Missile): Fighter {
     if (!what || what === 'spell') { return one; }
     const [id, name] = what === 'stone' ? ['sling/small', 'small sling'] : ['shortbow/small', 'small shortbow'];
     const { weapon } = ItemCatalog.canon.get(id);
     Object.assign(one.equipment!, { weapon: { id, name, ...weapon, attackBonus: 3 } });
+    return one;
+  }
+  // A captain has a spear for the sword of its calling.
+  private static spears(one: Fighter): Fighter {
+    const { weapon, name } = ItemCatalog.canon.get('spear');
+    Object.assign(one.equipment!, { weapon: { id: 'spear', name, ...weapon } });
     return one;
   }
   // How far whoever plays runs in a second at a level, by the engine's one rule of a pace and what they wear (DR-710).

@@ -4,6 +4,7 @@ import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
 import { HallBonds } from './hall-bonds';
 import { HallBurning } from './hall-burning';
+import { HallCaptain } from './hall-captain';
 import { HallCold } from './hall-cold';
 import { HallClock } from './hall-clock';
 import { HallCrowd } from './hall-crowd';
@@ -15,6 +16,7 @@ import { HallHunts } from './hall-hunts';
 import type { HallJars } from './hall-jars';
 import { HallLeaps } from './hall-leaps';
 import { HallOgres } from './hall-ogres';
+import { HallRing } from './hall-ring';
 import { HallRout } from './hall-rout';
 import { HallRules } from './hall-rules';
 import { HallShooters } from './hall-shooters';
@@ -46,6 +48,8 @@ export class HallFight {
   private readonly ogres: HallOgres;
   private readonly leaps: HallLeaps;
   readonly bonds: HallBonds;
+  readonly captain: HallCaptain;
+  private readonly ring: HallRing;
   private readonly rout = new HallRout();
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
@@ -75,7 +79,7 @@ export class HallFight {
     const nerves = { ground, player, say: this.say.bind(this), whom: this.whom.bind(this),
       those: this.those.bind(this), strikes: this.meets.bind(this),
       casts: this.cast.bind(this), stops: this.stops.bind(this), hangs: this.hangs.bind(this),
-      sees: this.seen.bind(this), soon: this.soon.bind(this) };
+      sees: this.seen.bind(this), soon: this.soon.bind(this), scatters: this.scatters.bind(this) };
     this.darts = new HallDarts(nerves);
     this.shooters = new HallShooters(nerves);
     this.blows = new HallBlows(nerves);
@@ -83,6 +87,7 @@ export class HallFight {
     this.ogres = new HallOgres(nerves, this.blows, sparks);
     this.leaps = new HallLeaps(nerves);
     this.bonds = new HallBonds(nerves);
+    [this.captain, this.ring] = [new HallCaptain(nerves), new HallRing(nerves)];
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
@@ -139,7 +144,8 @@ export class HallFight {
     this.cold.on(this.tick, this.foes);
     const able = this.standing(), sane = able.filter(f => !f.flees && !this.burning.wild(f));
     this.flees();
-    for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres, this.bonds, this.leaps]) {
+    for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres, this.bonds, this.leaps,
+      this.ring, this.captain]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
     // Whoever can do nothing is put back all the same.
@@ -251,6 +257,7 @@ export class HallFight {
   private breaks(at: Place, far: number, way?: Place): void { this.jars?.breaks(at, far, this.say.bind(this), way); }
   private lands({ id, ability, times = 1, back, toward, force = 1 }: Bolt, foe: Body): void {
     const { player } = this, way = toward ?? HallSpace.way(player.at, foe.at), act = this.rules.weaker(ability, force);
+    if (this.captain.fends(foe, [foe.at[0] - way[0], foe.at[1] - way[1]])) { return; }
     for (let i = 0; i < times && HallRules.up(foe.fighter); i++) {
       this.rules.does(player.fighter, act, foe.fighter.id, id + i * 1e6);
       this.told({ with: ability, way, bolt: id, back });
@@ -265,6 +272,14 @@ export class HallFight {
       this.thrown.throws(foe, HallSpace.way(at, foe.at), { squares: back });
     }
   }
+  // The lesser who are so near to where a captain has come down.
+  private scatters(by: Body, far: number): void {
+    for (const foe of this.foes) {
+      const off = far - HallSpace.far(by.at, foe.at);
+      if (foe === by || foe.kind === 'captain' || off <= 0) { continue; }
+      this.thrown.throws(foe, HallSpace.way(by.at, foe.at), { squares: 1.5 + off });
+    }
+  }
   // Whether one has rested a round since its last blow.
   private ready(by: Body): boolean { return this.tick >= (this.rested[by.fighter.id] ?? 0); }
   private near(by: Body, on: Body): boolean {
@@ -275,7 +290,7 @@ export class HallFight {
   // A blow of the hand, at the nearest. It can be struck at nobody, and is not wasted.
   private struck(): void {
     const { player } = this, foe = HallRules.able(player.fighter) && this.shots.nearest(player.at, Infinity);
-    if (foe && this.near(player, foe)) { this.strikes(player, foe); }
+    if (foe && this.near(player, foe) && !this.captain.fends(foe, player.at)) { this.strikes(player, foe); }
   }
   private stops(spell: Passing): Place | undefined { return this.slots.stops(spell); }
   // What is shot and stops in the air is a blow all the same to the rules, which take it from what the ward has left.

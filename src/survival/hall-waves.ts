@@ -9,8 +9,9 @@ export type Face = 'swarm' | 'pack' | 'file' | 'slings' | 'dead' | 'circle' | 's
 // another; or down from the gallery, at the walls.
 export type From = 'doors' | 'about' | 'side' | 'sides' | 'gallery';
 // Some who come in a wave. band: how many at each surge, at first; most: how many of them there may be at once; grows:
-// how many times as many they come to be, at the most.
-export interface Comers { kind: FoeKind; band: number; most: number; from: From; grows: number }
+// how many times as many they come to be, at the most. once: only as the wave begins, and two of them when it has been
+// before.
+export interface Comers { kind: FoeKind; band: number; most: number; from: From; grows: number; once?: true }
 // A wave, or the breath after it. n: which one it is, the first being one. faces: one, or two that help one another.
 // from: since which tick; until: when the breath is over. turn: from which way those who come from one side do, as an
 // angle. next: whoever comes after this breath, and from which way.
@@ -31,7 +32,8 @@ export class HallWaves {
       { kind: 'ogre', band: 1, most: 3, from: 'about', grows: 3 }] },
     circle: { rats: 0.8, own: [{ kind: 'adept', band: 2, most: 5, from: 'side', grows: 3 },
       { kind: 'gnoll', band: 5, most: 11, from: 'side', grows: 3 }] },
-    spear: { rats: 0.8, own: [{ kind: 'gnoll', band: 4, most: 9, from: 'side', grows: 4 }] },
+    spear: { rats: 0.4, own: [{ kind: 'captain', band: 1, most: 2, from: 'gallery', grows: 1, once: true },
+      { kind: 'gnoll', band: 3, most: 6, from: 'side', grows: 3 }] },
   };
   // Whoever is at the head of each, once they come seasoned.
   static readonly heads: Readonly<Record<Face, FoeKind>> = { swarm: 'ogre', pack: 'wolf', file: 'goblin',
@@ -41,8 +43,10 @@ export class HallWaves {
     ['swarm', 'circle'], ['spear', 'slings'], ['dead', 'circle']];
   // For how long they come in; how many seconds from one surge to the next; and how long a wave is at the most, and the
   // breath after it, which is shorter by so much each time.
-  static readonly lasts = { comes: 38, surge: 6, most: 47 } as const;
+  static readonly lasts = { comes: 38, surge: 6, most: 47, captain: 80 } as const;
   private static readonly breath = { first: 20, less: 3, least: 8 } as const;
+  // By which wave all have been met once.
+  private static readonly met = 7;
   // Of all there were, what part may be left for the rest of them to run.
   private static readonly down = 0.25;
   // From when more and more of them come in each band, and how many seconds it takes to be as many again.
@@ -77,8 +81,9 @@ export class HallWaves {
   get quiet(): boolean { return !!this.now.breath; }
   // Whether they still come in.
   comes(tick: number): boolean { return !this.quiet && tick - this.now.from < HallWaves.lasts.comes * HallClock.ticks; }
-  // What a tick does with the wave, where so many stand: nothing, or its breath begins, or the next of them does.
-  on(tick: number, here: number): 'breath' | 'wave' | undefined {
+  // What a tick does with the wave, where so many stand, and a captain or none: nothing, or its breath begins, or the
+  // next of them does.
+  on(tick: number, here: number, captain = false): 'breath' | 'wave' | undefined {
     const { now, now: { breath, from, n } } = this, { lasts, down } = HallWaves;
     if (breath) {
       if (tick < breath.until) { return undefined; }
@@ -86,8 +91,8 @@ export class HallWaves {
       return 'wave';
     }
     now.most = Math.max(now.most, here);
-    const over = tick - from >= lasts.most * HallClock.ticks;
-    if (!over && (this.comes(tick) || here > now.most * down)) { return undefined; }
+    const over = tick - from >= (captain ? lasts.captain : lasts.most) * HallClock.ticks;
+    if (!over && (this.comes(tick) || captain || here > now.most * down)) { return undefined; }
     now.breath = { from: tick, until: tick + HallWaves.breathes(n) };
     return 'breath';
   }
@@ -115,11 +120,12 @@ export class HallWaves {
   }
   // What part of the rats come, and the others who do at a tick, each so many, with so many of a kind here.
   get rats(): number { return Math.max(...this.now.faces.map(f => HallWaves.faces[f].rats)); }
-  surges(tick: number, here: (kind: FoeKind) => number): (Omit<Comers, 'most' | 'grows' | 'band'> & { many: number })[] {
-    const { now: { faces, from } } = this, { lasts: { surge }, grows } = HallWaves;
+  surges(tick: number, here: (kind: FoeKind) => number): (Pick<Comers, 'kind' | 'from'> & { many: number })[] {
+    const { now: { faces, from, n } } = this, { lasts: { surge }, grows } = HallWaves;
     if (!this.comes(tick) || (tick - from) % (surge * HallClock.ticks)) { return []; }
     const times = Math.max(1, 1 + (tick / HallClock.ticks - grows.from) / grows.as);
-    return faces.flatMap(f => HallWaves.faces[f].own).map(({ kind, band, most, from: where, grows: by }) => {
+    return faces.flatMap(f => HallWaves.faces[f].own).map(({ kind, band, most, from: where, grows: by, once }) => {
+      if (once) { return { kind, from: where, many: tick > from ? 0 : n > HallWaves.met ? most : band }; }
       const as = Math.min(by, times) / (faces.length > 1 ? 1.5 : 1), room = Math.round(most * as) - here(kind);
       return { kind, from: where, many: Math.max(0, Math.min(Math.round(band * as), room)) };
     });
