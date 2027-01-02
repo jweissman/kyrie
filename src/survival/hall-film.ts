@@ -22,9 +22,10 @@ interface Subject { slot: SlotName; spell?: SpellId | undefined; beside?: SpellI
 type Seen = Readonly<{ kind: string }>;
 // As whoever plays is, whom it is for: where they stand, with nothing near; their level, what is grafted on each of
 // their spells, and the spell in the signature's place; and into which place one would go that they learned now.
-// without: the same film without what it is of, which is what it is measured against.
+// way: the charm of the signature's place itself. without: the same film without what it is of, which is what it is
+// measured against.
 export interface Filming { level: number; start: Place; grafts?: Record<string, CharmName[]>;
-  signs?: string | undefined; at?: SlotName; without?: boolean }
+  signs?: string | undefined; way?: CharmName; at?: SlotName; without?: boolean }
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
 // go at; when the signature is let go, in seconds; how many squares at the most are
 // seen across it; how long it lasts; and what they are, if they are not rats. lit: after how long what is beside it is
@@ -66,6 +67,9 @@ export class HallFilm {
   // A few of them close together, and not far off.
   private static readonly close: readonly Place[] = [[3.9, 0], [4.3, -1.1], [4.4, 1.1], [5, -0.3], [5.2, 0.8],
     [5.5, -1.2], [6, 0.2]];
+  // And so that some of them are left, for the others to be thrown into.
+  private static readonly parted: readonly Place[] = [[3, 1.5], [3.4, 0.7], [3.8, 1.9], [4.1, 1.2], [2.9, 2.2],
+    [6.3, -1.4], [6.9, -0.8], [6.9, -2], [7.5, -1.4]];
   // Those who come after the first have gone.
   private static readonly late: readonly Place[] = [[12.5, -1.6], [13, 1.2], [13.4, 0], [14.6, -0.8], [15, 1], [16, 0],
     [17, -1.2], [17.6, 0.8]];
@@ -122,8 +126,8 @@ export class HallFilm {
     'parry more': { goes: 0, foes: [[6.5, -1.4], [7, 1.2], [-6.5, 0.5]], kind: 'archer', across: 17, lasts: 3.4 },
     // A rope is seen about somebody who is large enough, and who is not brought down by the first throw.
     heaves: { goes: 0, foes: this.file, kind: 'goblin', slow: 0.7, across: 11, lasts: 3 },
-    lassoes: { goes: 0, foes: this.close, kind: 'goblin', slow: 0.3, across: 11, lasts: 1.3 },
-    binds: { goes: 0, foes: [[2.4, -0.3], [-2.6, 0.5], [3.4, 0.7]], kind: 'goblin', across: 8, lasts: 2.8 },
+    lassoes: { goes: 0, foes: this.parted, kind: 'goblin', slow: 0.25, across: 11, lasts: 1.4 },
+    binds: { goes: 0, foes: [[2.2, -0.2], [-2.9, 0.5]], kind: 'goblin', across: 6.5, lasts: 2.8 },
     flings: { goes: 0, foes: this.close, slow: 0.3, across: 11, lasts: 3.4, lit: 1.3 },
     pools: { goes: 0, foes: this.close, slow: 0.3, across: 11, lasts: 3.6, lit: 1.6 },
     breaks: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], across: 11, lasts: 3.8, lit: 2 },
@@ -133,6 +137,8 @@ export class HallFilm {
   private readonly scene: Scene;
   private tick = 0;
   private readonly twice: boolean;
+  // Whether it is a film of the first spell of all, without that.
+  private readonly bare: boolean;
   // All that they have comes to stand in its place.
   private readonly holds: () => void;
   // has: what whoever plays has in it, where that is not all it is a film of.
@@ -141,6 +147,7 @@ export class HallFilm {
     const you = HallCast.you(start, calling), self = new HallSelf(you, calling);
     const first = HallCast.spells(), missile = (spell === 'magic_missile' && slot !== 'aura') || (!spell && slot === 'signature');
     this.twice = !!has.twice;
+    this.bare = spell === HallLessons.own && !has.spell;
     for (let n = 1; n < level; n++) { self.rises(); }
     for (const one of [has.spell, has.beside]) { if (one && one !== 'magic_missile') { self.learns(one); } }
     const scene = HallFilm.shown(of);
@@ -153,7 +160,7 @@ export class HallFilm {
     const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? has.grafts : []);
     this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature,
       ...HallSignature.grown(level, many) },
-      slots: missile ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
+      slots: missile && !this.bare ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
     this.fight.arms?.holds(has.arms ?? []);
     this.fight.level = level;
     const stands = slot === 'signature' ? undefined : has.tool ?? has.spell;
@@ -184,9 +191,19 @@ export class HallFilm {
     return subject && new HallFilm(how.start, how.level, subject,
       how.without ? this.less(subject, how.signs) : subject);
   }
-  // A thing that one has, in one of its places; and one that is for a fire, with a fire beside it: a small one, which
+  // A spell or a tool that one has, in one of its places.
+  static thing(of: string, slot: SlotName, how: Filming): HallFilm {
+    return HallLessons.has(of) ? this.spell(of, slot, how) : this.tool(of, slot, how);
+  }
+  // With all that is grafted on it. The first spell is let go by the hand where no other is.
+  private static spell(spell: SpellId, slot: SlotName, { start, level, grafts = {}, way, without }: Filming): HallFilm {
+    const signs = slot === 'signature', of: Subject = { slot, spell, grafts: grafts[spell] ?? [],
+      ...signs && spell !== HallLessons.own && { signs: spell }, ...signs && way && { alone: way } };
+    return new HallFilm(start, level, of, without ? { slot, grafts: [] } : of);
+  }
+  // A tool, in one of its places; and one that is for a fire, with a fire beside it: a small one, which
   // does not hide what it is there to light.
-  static tool(tool: string, slot: SlotName, { start, level, without }: Filming): HallFilm {
+  private static tool(tool: string, slot: SlotName, { start, level, without }: Filming): HallFilm {
     const { [HallPlaces.goes(tool, slot)]: beside } = this.fires;
     const of: Subject = { slot, tool, grafts: [], ...beside && { beside } };
     return new HallFilm(start, level, of, without ? { ...of, tool: '' } : of);
@@ -275,7 +292,7 @@ export class HallFilm {
     const { scene: { goes, signs, lit }, fight, fight: { player: { fighter } } } = this;
     const { start: [x, y] } = this, gone = ++this.tick / HallClock.ticks;
     const again = this.twice && signs !== undefined && Math.abs(gone - signs - 1) < 0.01;
-    const hand: Hand = gone === signs || again ? { signs: [x + 3, y] } : {};
+    const hand: Hand = !this.bare && (gone === signs || again) ? { signs: [x + 3, y] } : {};
     fighter.hp = fighter.maxHp;
     if (this.tick === (lit ?? 0) * HallClock.ticks) { this.holds(); }
     return fight.on([x + gone * goes, y], hand);

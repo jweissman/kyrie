@@ -13,7 +13,7 @@ import type { Body, Calling, Happening, Receipt } from '../../../src/survival/ha
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
-import type { Film, FilmAsked, Said, Told, ToolAsked } from './hall-told';
+import type { Film, FilmAsked, Said, Told, ThingAsked } from './hall-told';
 
 // The rules of the hall, in a worker of their own (OR-14202): told where whoever plays has been, it says what came of
 // it. The page never waits for it: until it is ready they walk, and nothing goes off.
@@ -34,9 +34,10 @@ class HallWorker {
     if (!run) { return; }
     if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
     if ('film' in data) {
-      if ('tool' in data.film) { HallWorker.tool(run, data.film); } else { HallWorker.films(run, [data.film]); }
+      if ('thing' in data.film) { HallWorker.thing(run, data.film); } else { HallWorker.films(run, [data.film]); }
       return;
     }
+    HallWorker.wanted = undefined;
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run.fight);
     const found = receipts.flatMap(r => HallWorker.says(r) ?? []);
     // What a level offers is told before the level, so that its page is never laid with nothing on it.
@@ -65,12 +66,19 @@ class HallWorker {
     this.say({ film: this.filmed(film, without, long), card, ...at && { at } });
     setTimeout(() => { this.films(run, more, offers); });
   }
-  // A tool of theirs, as it would do in one of its places. It is shown alone, over the films of a level at the most.
-  private static tool({ pack, filming }: HallRun, { tool, at }: ToolAsked): void {
-    const of = pack.kind(tool), slot = HallPack.slot(BuildTelling.number(at));
-    if (!HallPlaces.tool(of) || !HallPlaces.of(of, slot)) { return; }
-    const how = { ...filming, start: this.floor.start }, film = HallFilm.tool(of, slot, how);
-    this.say({ film: this.filmed(film, HallFilm.tool(of, slot, { ...how, without: true }), film.lasts * 2), tool, at });
+  // A thing of theirs, as it would do in one of its places. It is made once all that was asked has been heard: only
+  // the last of them, and none once the run goes on.
+  private static wanted?: ThingAsked | undefined;
+  private static thing(run: HallRun, asked: ThingAsked): void {
+    this.wanted = asked;
+    setTimeout(() => { if (this.wanted === asked && this.run === run) { this.acts(run, asked); } });
+  }
+  private static acts({ filming }: HallRun, { thing, at }: ThingAsked): void {
+    const of = this.telling!.kind(thing), slot = HallPack.slot(BuildTelling.number(at));
+    if (!HallPlaces.of(of, slot)) { return; }
+    const how = { ...filming, start: this.floor.start }, film = HallFilm.thing(of, slot, how);
+    const without = HallFilm.thing(of, slot, { ...how, without: true });
+    this.say({ film: this.filmed(film, without, film.lasts * 2), thing, at });
   }
   private static filmed(film: HallFilm, without: HallFilm, long: number): Film {
     const { framing } = film, seen: ReturnType<HallFilm['seen']>[] = [];

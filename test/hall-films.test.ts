@@ -1,6 +1,10 @@
 import { describe, expect, test } from 'bun:test';
 import { HallChoices } from '../src/survival/hall-choices';
+import { HallFilm } from '../src/survival/hall-film';
 import { HallFraming } from '../src/survival/hall-framing';
+import { HallLessons } from '../src/survival/hall-lessons';
+import { HallPlaces } from '../src/survival/hall-places';
+import type { Receipt } from '../src/survival/hall-types';
 import { Films } from './support/hall-films';
 
 describe('the films of what a level offers', () => {
@@ -23,6 +27,28 @@ describe('the films of what a level offers', () => {
     const { spells, arts, charms, signature, masteries } = Films;
     for (const [, offers] of [...spells, ...arts, ...charms, ...signature, ...masteries]) {
       expect(HallChoices.told(offers).flatMap(c => [c.name, c.says]).every(Boolean)).toBe(true);
+    }
+  });
+  test('of a spell that one has are another in each place, and have its charms as they are', () => {
+    const played = (film: HallFilm): readonly Receipt[][] => Array.from({ length: film.lasts }, () => [...film.on()]);
+    const how = { start: [0, 0], level: 24 } as const;
+    for (const id of Object.keys(HallLessons.all)) {
+      for (const slot of HallPlaces.all(id)) {
+        const film = HallFilm.thing(id, slot, how), without = HallFilm.thing(id, slot, { ...how, without: true });
+        expect([id, slot, HallFilm.tells(played(film), played(without)) !== undefined]).toEqual([id, slot, true]);
+      }
+    }
+    const plain = played(HallFilm.thing('fireball', 'area', how)).flat();
+    const forked = played(HallFilm.thing('fireball', 'area', { ...how, grafts: { fireball: ['fork'] } })).flat();
+    expect(HallFilm.tells(forked.map(r => [r]), plain.map(r => [r]))).toBeDefined();
+  });
+  test('of the rope have somebody besides whoever plays in the picture to the end of them', () => {
+    for (const slot of HallPlaces.all('rope')) {
+      const film = HallFilm.thing('rope', slot, { start: [0, 0], level: 8 }), { framing } = film;
+      for (let n = 0; n < film.lasts; n++) { framing.sees(film.on(), film.at); }
+      const { across, off: [x, y] } = framing.view;
+      expect(film.foes.some(({ at: [a, b] }) =>
+        Math.abs(a - x) < across / 2 && Math.abs(b - y) < across * 5 / 16)).toBe(true);
     }
   });
   test('differ for every art, and for each learned again', () => { expect(Films.same(Films.arts)).toEqual([]); });

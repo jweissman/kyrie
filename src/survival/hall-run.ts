@@ -104,8 +104,8 @@ export class HallRun {
   into(spell: SpellId): number { return this.self.into(spell); }
   // As they are for a film of what is offered (HallFilm).
   get filming(): Omit<Filming, 'start'> {
-    const { level, self: { charms: { grafts, signs } } } = this;
-    return { level, ...grafts && { grafts }, signs };
+    const { level, self: { charms: { grafts, signs, slots } } } = this, way = slots?.signature;
+    return { level, ...grafts && { grafts }, signs, ...way && { way } };
   }
   // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
   private lie(): readonly Place[] { return this.last ? [] : this.sparks.lying.map(s => s.at); }

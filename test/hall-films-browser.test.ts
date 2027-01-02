@@ -41,7 +41,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the films of a level on the page', 
     expect(new Set(is).size).toBe(cards);
     await page.close();
   }, 90000);
-  test('a tool is seen at work where it stands, and over each place that it is held over, and nowhere else', async () => {
+  test('a thing is seen at work once it is pointed at, where it stands, and over each place that it is held over', async () => {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
     await page.goto(`http://localhost:${server.port}/arenas/hall/index.html?key=one`);
     await page.waitForFunction(() => (window as unknown as { kyrieHall?: { begun: boolean } }).kyrieHall?.begun);
@@ -58,6 +58,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the films of a level on the page', 
       page.locator(`[data-key="place-${n}"] .hall-reel canvas`);
     const all = page.locator('.hall-things .hall-reel');
     const at = (n: number): Locator => page.locator(`[data-key="place-${n}"]`);
+    await at(1).waitFor();
+    await page.waitForTimeout(500);
+    // Nothing is made before the hand has pointed at anything.
+    expect(await all.count()).toBe(0);
     await at(1).hover();
     await film(1).waitFor();
     await page.waitForTimeout(1500);
@@ -65,8 +69,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the films of a level on the page', 
     const was = await picture(1);
     await page.waitForTimeout(700);
     expect(await picture(1)).not.toBe(was);
-    // What is no tool has none.
+    // A spell as well as a tool; and what is only worn has none.
     await at(0).hover();
+    await film(0).waitFor();
+    await page.locator('.build-kept .build-line', { hasText: 'Staff' }).hover();
     expect(await all.count()).toBe(0);
     await at(1).click();
     await at(0).hover();

@@ -1,8 +1,8 @@
 import type { BuildAsked, BuildPlace, BuildThing, BuildTold } from '../../../src/presentation/build-told';
 import { BuildDrawn } from './build-drawn';
 
-// A tool as it is to be seen at work: in which place, and on which line of the page.
-export interface BuildSeen { tool: string; at: string; line: HTMLElement }
+// A spell or a tool as it is to be seen at work: in which place, and on which line of the page.
+export interface BuildSeen { thing: string; at: string; line: HTMLElement }
 
 // What the engine says to the page: how all of it stands, and why what was asked last could not be.
 export interface BuildSaid { told: BuildTold; not?: string }
@@ -27,7 +27,7 @@ export class BuildPage {
   private readonly lines = new Map<string, HTMLElement>();
   private readonly heard = new AbortController();
   // within: all that the arrows go about in, where that is more than the page itself.
-  // aims: one of what is offered would go to a place; deaf: whether the keys are somebody else's now; sees: a tool is
+  // aims: one of what is offered would go to a place; deaf: whether the keys are somebody else's now; sees: one is
   // pointed at, or held over a place, or none is any more.
   constructor(private readonly root: HTMLElement, private readonly ask: (asked: BuildAsked) => void,
     private readonly within = root, private readonly asks: { aims?(id: string, at?: string): void;
@@ -106,11 +106,11 @@ export class BuildPage {
     this.root.toggleAttribute('data-holds', !!this.held);
     this.asks.sees?.(this.seen);
   }
-  // Which tool one is on now: in the place that it stands in, or would come to.
+  // Which spell or tool one is on now: in the place that it stands in, or would come to.
   private get seen(): BuildSeen | undefined {
-    const { held, on } = this, tool = held ?? this.thing(on), cell = held ? this.aim : this.place(on)?.cell;
-    const at = cell ?? (held ? undefined : this.next(tool)), line = this.lines.get(cell ?? on);
-    return tool && at && line && this.of(tool)?.acts && this.of(tool)!.at[at] ? { tool, at, line } : undefined;
+    const { held, on } = this, thing = held ?? this.thing(on), cell = held ? this.aim : this.place(on)?.cell;
+    const at = cell ?? (held ? undefined : this.next(thing)), line = this.lines.get(cell ?? on);
+    return thing && at && line && this.of(thing)?.acts && this.of(thing)!.at[at] ? { thing, at, line } : undefined;
   }
   // Where one goes first that is taken from among the others.
   private next(id?: string): string | undefined {

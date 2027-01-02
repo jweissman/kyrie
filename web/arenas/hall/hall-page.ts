@@ -89,7 +89,7 @@ export class HallPage implements OnStage {
   }
   private readonly level: HallLevel;
   private filmed(said: Parameters<NonNullable<HallRules['filmed']>>[0]): void {
-    if ('tool' in said) { this.things.shows(said); } else { this.level.shows(said); }
+    if ('thing' in said) { this.things.shows(said); } else { this.level.shows(said); }
   }
   private chosen(which: number, into?: number): void { this.words.takes(which, into); }
   // Their things lie over the page of a level, and have the keys.
