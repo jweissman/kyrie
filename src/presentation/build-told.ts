@@ -1,25 +1,32 @@
-import type { CharmName, SlotName } from '../rules/charms';
+import { slotNames, type CharmName, type SlotName } from '../rules/charms';
 import type { ItemInstance } from '../creature';
+import { HallChoices, type Choice } from '../survival/hall-choices';
 import { HallLessons } from '../survival/hall-lessons';
+import { HallOffers } from '../survival/hall-offers';
 import { HallPack } from '../survival/hall-pack';
 import { HallPlaces } from '../survival/hall-places';
+import type { ArmId, Offered, SpellId } from '../survival/hall-types';
 import { PackTelling } from './pack-told';
 import { Words } from './words';
 
 // What a thing does in a place, in one line, and a line for each charm that is on it. Of whatever stands there now,
 // comes: it, where it goes to the place that the other leaves; then: where it goes else, in words.
-export interface BuildLine { says: string; charms: readonly string[]; then?: string; comes?: string }
+// offered: of what a level offers, which of all that could be asked for it is there; what its card says of it; and, of
+// a charm, the name and the dots of the line that it would be on.
+export interface BuildLine { says: string; charms: readonly string[]; then?: string; comes?: string;
+  offered?: { n: number; card: string; name?: string; dots?: number } }
 // One of the places (DR-759): by its cell, which is its own, and the slot that it is; when it goes off; what stands
 // there, and what would if nothing does.
 export interface BuildPlace { cell: string; slot: SlotName; when: string; thing?: string; wants: string }
 // One of their things, wherever it is: how many charms are on it; what it does in each place that it can go to; or, of
 // one that is worn, what wearing it changes, or why it cannot be worn. put: what a press of it does, where it is worn;
-// stays: it is moved by nobody.
+// stays: it is moved by nobody. first: the place that it goes to, where no other is chosen.
 export interface BuildThing { id: string; name: string; dots: number; at: Readonly<Record<string, BuildLine>>;
-  says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true }
-// The whole of it: the places, always in one order; what they have besides, in the order that it is drawn.
+  says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true; first?: string }
+// The whole of it: the places, always in one order; what they have besides, in the order that it is drawn; and, at a
+// level, what is offered.
 export interface BuildTold { places: readonly BuildPlace[]; kept: readonly string[];
-  things: Readonly<Record<string, BuildThing>> }
+  things: Readonly<Record<string, BuildThing>>; offers?: readonly string[] }
 // What a hand asks: a thing to a place, or out of it, or on or off the body.
 export type BuildAsked = { puts: string; at: string } | { leaves: string } | { turns: string };
 
@@ -41,6 +48,53 @@ export class BuildTelling {
     const slot = n < 0 ? HallPlaces.all(kind)[0]! : HallPack.slot(n);
     return `${BuildTelling.when[slot]}: ${HallPlaces.of(kind, slot)!.says}`;
   }
+  // What a level offers, at the head of the same page (DR-773): nothing else is moved meanwhile. into: to which place a
+  // spell would go that was learned now.
+  offered(offers: Offered, into: (spell: SpellId) => number): BuildTold {
+    const { places, things } = this.told, all = HallChoices.told(offers);
+    const mine = HallOffers.heads(offers).map((n, i): BuildThing => ({ id: `offer-${i}`, dots: 0,
+      ...this.offer(offers, n, all), ...!offers.charm && !offers.masteries && this.fits(offers.spells[n]!, n, into) }));
+    return { places, kept: [], offers: mine.map(t => t.id), things: Object.fromEntries([
+      ...Object.values(things).map((t): BuildThing => ({ ...t, stays: true })), ...mine].map(t => [t.id, t])) };
+  }
+  // A spell, with each place that it can go to.
+  private fits(id: SpellId | ArmId, n: number, into: (spell: SpellId) => number): Partial<BuildThing> {
+    if (!HallLessons.has(id)) { return {}; }
+    const at = this.cells.filter(c => HallPlaces.of(id, c.slot)).map(c => {
+      const line = this.line(id, c);
+      return [`place-${c.n}`, { ...line, offered: { n, card: line.says } }];
+    });
+    return { at: Object.fromEntries(at) as BuildThing['at'], first: `place-${into(id)}` };
+  }
+  // One of them by its name and its words; and a charm with each place that it can go to.
+  private offer({ charm, slots = [] }: Offered, n: number, all: readonly Choice[]): Pick<BuildThing, 'name' | 'says' | 'at' | 'first'> {
+    const { name, says } = all[n]!, own = slots[n]?.charm;
+    if (!charm) { return { name, says: [says], at: {} }; }
+    const sign = !slots[n]!.spell && !HallLessons.charms[own!]?.alone[slots[n]!.slot];
+    const at = slots.flatMap((s, i) => s.charm === own ? [this.grafted(s, i, all[i]!.says)] : []);
+    return { name: sign ? name : HallLessons.charms[own!]!.name, says: [], first: at[0]![0],
+      at: Object.fromEntries(at) };
+  }
+  // What a place would be with a charm more on what stands there, or with the charm alone.
+  private grafted({ slot, spell, charm }: NonNullable<Offered['slots']>[number], n: number, says: string): [string, BuildLine] {
+    const { pack } = this, signs = slot === 'signature';
+    const own = signs ? HallPack.signature : slotNames.indexOf(slot);
+    const of = spell ?? (signs ? pack.stood(own) ?? HallPack.first : undefined);
+    const here = spell && !signs ? pack.at(spell) : own, name = spell && HallLessons.all[spell].name;
+    // The first spell is one in both of its places, and so is what is put on it.
+    const both = spell === HallPack.first && !pack.stood(HallPack.signature) && pack.at(spell) >= 0 ? ' In both its places.' : '';
+    const cell = `place-${here < 0 ? own : here}`, named = HallLessons.charms[charm!]?.named[slot];
+    return [cell, of ? { says: HallPlaces.of(of, slot)!.says,
+      charms: [...this.on(of, slot), spell ? BuildTelling.charm(charm!, says) : says],
+      offered: { n, card: name ? `${name}: ${BuildTelling.lower(says)}${both}` : says, name: HallLessons.all[of as SpellId].name,
+        dots: this.charms(of).length + (spell ? 1 : 0) } }
+      : { says, charms: [], offered: { n, card: `An empty place: ${BuildTelling.lower(says)}`, name: named ?? '', dots: 0 } }];
+  }
+  private static lower(says: string): string { return says.charAt(0).toLowerCase() + says.slice(1); }
+  // A charm by its name, and what it does.
+  private static charm(charm: CharmName, says: string): string {
+    return `${HallLessons.charms[charm]?.name ?? HallLessons.signature[charm]?.name ?? Words.upper(charm)}: ${BuildTelling.lower(says)}`;
+  }
   // What it asked done, by the game's own acts: why not, where it could not be.
   does(asked: BuildAsked): string | undefined {
     const { pack } = this;
@@ -53,7 +107,7 @@ export class BuildTelling {
     const n = BuildTelling.number(asked.at);
     return this.socket(asked.puts) ? pack.sets(asked.puts, n) : pack.puts(asked.puts, n);
   }
-  private static number(cell: string): number { return Number(cell.split('-')[1]); }
+  static number(cell: string): number { return Number(cell.split('-')[1]); }
   // The places in the order that they are told in, a second in one slot being after the first.
   private get cells(): { n: number; slot: SlotName }[] {
     const all = this.pack.sockets.map((_, n) => ({ n, slot: HallPack.slot(n) }));
@@ -111,7 +165,7 @@ export class BuildTelling {
     const sign = slot === 'signature' && own && (HallLessons.signature[own]?.says ?? HallLessons.charms[own]?.alone[slot]);
     return [...sign ? [sign] : [], ...this.charms(id).flatMap(c => {
       const says = HallPlaces.charm(pack.kind(id), slot, c);
-      return says ? [`${HallLessons.charms[c]?.name ?? Words.upper(c)}: ${says[0]!.toLowerCase()}${says.slice(1)}`] : [];
+      return says ? [BuildTelling.charm(c, says)] : [];
     }), ...set ? [`${pack.name(set)}: ${PackTelling.socketed(pack.catalog.get(pack.kind(set)).socket!)}`] : []];
   }
   private thing(id: string): BuildThing {

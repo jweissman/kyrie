@@ -3,7 +3,7 @@ import type { CharmName } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
-import { HallLessons } from '../src/survival/hall-lessons';
+import { HallChoices } from '../src/survival/hall-choices';
 import { HallSignature } from '../src/survival/hall-signature';
 import { HallSpace } from '../src/survival/hall-space';
 import type { Body, Ground, Place, Receipt } from '../src/survival/hall-types';
@@ -89,6 +89,6 @@ test('by the charm in its slot a second follows, they are drawn in before it, or
   expect(HallSpace.far(one!.at, [0, 0])).toBeGreaterThan(HallWave.is.wall - 0.5);
 });
 test('a level offers how it goes off, in words that hold whatever stands there', () => {
-  const offers = HallLessons.told({ spells: [], charm: 'echo', slots: [{ slot: 'signature', charm: 'return' }] });
+  const offers = HallChoices.told({ spells: [], charm: 'echo', slots: [{ slot: 'signature', charm: 'return' }] });
   expect(offers.map(o => [o.slot, o.name])).toEqual([['Signature', 'The Drawing In']]);
 });

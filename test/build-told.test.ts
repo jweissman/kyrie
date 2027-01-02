@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'bun:test';
 import { BuildTelling, type BuildTold } from '../src/presentation/build-told';
+import type { Offered } from '../src/survival/hall-types';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallSelf } from '../src/survival/hall-self';
 
@@ -8,7 +9,7 @@ const mage = (): BuildTelling => {
   const self = new HallSelf(HallCast.you([0, 0]));
   for (let n = 1; n < 6; n++) { self.rises(); }
   self.learns('burning_hands');
-  self.learns('fireball', 'aura');
+  self.learns('fireball', 2);
   self.charmed('fork', { slot: 'aura', spell: 'fireball' });
   return new BuildTelling(self.pack);
 };
@@ -24,7 +25,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     const build = mage(), { at, dots } = build.told.things.fireball!;
     expect([dots, Object.keys(at)]).toEqual([1, ['place-1', 'place-2', 'place-3', 'place-9']]);
     expect(at['place-2']).toEqual({ says: 'Sets fire to whoever strikes you.',
-      charms: ['Fork: somebody else near you is, too.'] });
+      charms: ['Fork: it strikes somebody else near you, too.'] });
     expect(at['place-3']!.says).not.toBe(at['place-1']!.says);
     expect(build.does({ puts: 'fireball', at: 'place-3' })).toBeUndefined();
     expect(stands(build.told)).toEqual(['magic_missile', 'burning_hands', undefined, 'fireball', 'first']);
@@ -49,6 +50,22 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     expect(build.told.things.magic_missile!.at['place-9']!.then).toBe('Fireball goes back among your things.');
     build.does({ puts: 'fireball', at: 'place-1' });
     expect(stands(build.told)).toEqual(['magic_missile', 'fireball', undefined, undefined, 'first']);
+  });
+  test('at a level what is offered stands at the head, and goes only to where it does something', () => {
+    const offers: Offered = { spells: [], charm: 'chain', slots: [{ slot: 'aura', spell: 'fireball', charm: 'chain' },
+      { slot: 'primary', spell: 'magic_missile', charm: 'chain' }, { slot: 'reaction', charm: 'fork' }] };
+    const told = mage().offered(offers, () => 1), [chain, fork] = told.offers!.map(id => told.things[id]!);
+    expect([told.kept, chain!.name, chain!.first, fork!.name]).toEqual([[], 'Chain', 'place-2', 'Fork']);
+    expect(chain!.at['place-2']).toMatchObject({ charms: [expect.stringMatching(/^Fork: /), expect.stringMatching(/^Chain: /)],
+      offered: { n: 0, name: 'Fireball', dots: 2, card: 'Fireball: it goes on to those behind them.' } });
+    expect([Object.keys(chain!.at), Object.keys(fork!.at)]).toEqual([['place-2', 'place-0'], ['place-3']]);
+    expect(fork!.at['place-3']!.offered).toMatchObject({ n: 2, name: 'The Shared Blow' });
+    expect(told.things.fireball!.stays).toBe(true);
+  });
+  test('a spell that is offered says what it does in each place, and what would go out of it', () => {
+    const told = mage().offered({ spells: ['web', 'ray_of_frost'] }, () => 1), ray = told.things['offer-1']!;
+    expect([ray.first, Object.keys(ray.at)]).toEqual(['place-1', ['place-0', 'place-1']]);
+    expect(ray.at['place-1']).toMatchObject({ then: 'Burning Hands goes back among your things.', offered: { n: 1 } });
   });
   test('a thing that is worn has no place, and says what it changes', () => {
     const build = BuildTelling.mage(), { kept, things } = build.told, ring = kept.find(k => things[k]!.name === 'Ring of Protection')!;

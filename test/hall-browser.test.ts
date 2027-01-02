@@ -99,7 +99,7 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     await page.waitForFunction(() => /^The ring is full/.test(document.querySelector('.hall-how')!.textContent!));
     await page.close();
   }, 30000);
-  // The second level gives a charm, and there is a card for each of the five slots that it can go to.
+  // The second level gives a charm, one of three. By its number a card is taken into the hand, and then put down.
   test('a run is played to its end: a card is taken by its key, what killed is named, and one press begins another',
     async () => {
     await opened('k45');
@@ -110,15 +110,16 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
     const cards: number[] = [];
     for (let i = 0; i < 400 && await told.getAttribute('data-laid') !== 'end'; i++) {
       if (await told.getAttribute('data-laid') === 'cards') {
-        cards.push(await told.locator('button').count());
+        cards.push(await told.locator('.hall-card').count());
         const at = await line.textContent();
         await page.waitForTimeout(300);
         expect(await line.textContent()).toBe(at);
         await page.keyboard.press('1');
+        if (await told.getAttribute('data-laid') === 'cards') { await page.keyboard.press('1'); }
       }
       await page.waitForTimeout(250);
     }
-    expect(cards[0]).toBe(5);
+    expect(cards[0]).toBe(3);
     expect(await told.innerText()).toMatch(/killed you|bled to death/);
     await page.waitForTimeout(700);
     await page.keyboard.press('Enter');
@@ -166,7 +167,8 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the plain hall by hand', () => {
       expect(await cards.innerText()).toBe(said);
     }
     expect(await page.locator('.hall-line').textContent()).toBe(at);
-    await page.keyboard.press('1');
+    // In the hand, and out of it again by Escape; and then along the lines, and down.
+    for (const key of ['1', 'Escape', '1', '1']) { await page.keyboard.press(key); }
     await cards.waitFor({ state: 'hidden' });
     await page.close();
   }, 90000);

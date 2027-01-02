@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import { HallLessons } from '../../../src/survival/hall-lessons';
+import { HallChoices } from '../../../src/survival/hall-choices';
 import type { Kept } from '../../../src/survival/hall-kept';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Calling, Happening, Harms, Offered, Receipt } from '../../../src/survival/hall-types';
@@ -139,12 +139,13 @@ export class HallPlay {
     this.rules.does({ sees: this.sees });
   }
   // One of the spells, by its place among them.
-  takes(which: number): void {
-    const one = this.offers && HallLessons.told(this.offers)[which];
+  // into: the place that was chosen for it, by its number.
+  takes(which: number, into?: number): void {
+    const one = this.offers && HallChoices.told(this.offers)[which];
     if (!one) { return; }
     this.taken.push(one.short);
     this.offers = undefined;
-    this.rules.does({ takes: which });
+    this.rules.does({ takes: which, ...into !== undefined && { into } });
   }
   get still(): boolean { return this.stopped || !!this.over || !!this.offers; }
   // Stood still by whoever plays, and gone on with from there.

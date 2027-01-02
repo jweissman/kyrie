@@ -4,13 +4,15 @@ import { ItemCatalog } from '../../../src/item-catalog';
 import { CombatPresenter } from '../../../src/presentation/combat-presenter';
 import { BuildTelling, type BuildAsked } from '../../../src/presentation/build-told';
 import { HallFilm } from '../../../src/survival/hall-film';
+import { HallOffers } from '../../../src/survival/hall-offers';
+import { HallPack } from '../../../src/survival/hall-pack';
 import { HallRun } from '../../../src/survival/hall-run';
 import { HallNames } from '../../../src/survival/hall-names';
 import type { Body, Calling, Happening, Receipt } from '../../../src/survival/hall-types';
 import { WorkerAbilities } from '../../engine/worker-abilities';
 import { HallRats } from './hall-rats';
 import { HallRoom, type Floor } from './hall-room';
-import type { Film, Said, Told } from './hall-told';
+import type { Film, FilmAsked, Said, Told } from './hall-told';
 
 // The rules of the hall, in a worker of their own (OR-14202): told where whoever plays has been, it says what came of
 // it. The page never waits for it: until it is ready they walk, and nothing goes off.
@@ -30,20 +32,34 @@ class HallWorker {
     const { run } = HallWorker;
     if (!run) { return; }
     if ('pack' in data) { HallWorker.packed(run, data.pack); return; }
+    if ('film' in data) { HallWorker.films(run, [data.film]); return; }
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run.fight);
     const found = receipts.flatMap(r => HallWorker.says(r) ?? []);
+    // What a level offers is told before the level, so that its page is never laid with nothing on it.
+    const films = run.offers && receipts.some(r => r.kind === 'level' || r.kind === 'masters') && HallWorker.offers(run);
     HallWorker.say({ receipts, you: run.standing, rats, ...found.length && { found } }, [rats.buffer]);
-    if (run.offers && receipts.some(r => r.kind === 'level' || r.kind === 'masters')) { HallWorker.films(run); }
+    if (films) { HallWorker.films(run, films); }
+  }
+  // What is offered, as it stands at the head of the page of their things; and which films there are to be of it, each
+  // where it would go.
+  private static offers(run: HallRun): FilmAsked[] {
+    const offers = run.offers!, level = this.telling!.offered(offers, run.into.bind(run));
+    this.say({ level, offers });
+    return level.offers!.map((id, card) => {
+      const { at, first } = level.things[id]!;
+      return { card, n: first ? at[first]!.offered!.n : HallOffers.heads(offers)[card]!, ...first && { at: first } };
+    });
   }
   // What each thing that is offered would do, acted while the run stands still for the choice: one after another, and
   // no more of them once one has been taken, so that the run never waits for what nobody will see.
-  private static films(run: HallRun, { offers, filming }: Pick<HallRun, 'offers' | 'filming'> = run, n = 0): void {
-    if (!offers || run !== this.run || run.offers !== offers) { return; }
-    const how = { ...filming, start: this.floor.start }, film = HallFilm.of(offers, how, n);
+  private static films(run: HallRun, [asked, ...more]: readonly FilmAsked[], offers = run.offers): void {
+    if (!asked || !offers || run !== this.run || run.offers !== offers) { return; }
+    const { card, n, at } = asked, to = at ? HallPack.slot(BuildTelling.number(at)) : undefined;
+    const how = { ...run.filming, start: this.floor.start, ...to && { at: to } }, film = HallFilm.of(offers, how, n);
     if (!film) { return; }
-    const long = HallFilm.long(offers, how);
-    this.say({ film: this.filmed(film, HallFilm.of(offers, { ...how, without: true }, n)!, long), n });
-    setTimeout(() => { this.films(run, { offers, filming }, n + 1); });
+    const long = HallFilm.long(offers, how), without = HallFilm.of(offers, { ...how, without: true }, n)!;
+    this.say({ film: this.filmed(film, without, long), card, ...at && { at } });
+    setTimeout(() => { this.films(run, more, offers); });
   }
   private static filmed(film: HallFilm, without: HallFilm, long: number): Film {
     const seen: ReturnType<HallFilm['seen']>[] = [], all = Array.from({ length: film.lasts }, () => {
@@ -72,6 +88,10 @@ class HallWorker {
     const { telling } = this, not = asked === 'shown' ? undefined : telling!.does(asked);
     run.dressed();
     this.say({ pack: telling!.told, you: run.standing, ...not && { not } });
+    // What is offered is for the places as they stand now.
+    if (!run.offers || asked === 'shown') { return; }
+    run.again();
+    if (run.offers) { this.films(run, this.offers(run)); }
   }
   // The living, and those of the dead who are still on their way.
   private static rats({ foes, corpses }: Record<'foes' | 'corpses', readonly Body[]>): Float32Array<ArrayBuffer> {
