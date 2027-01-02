@@ -9,6 +9,9 @@ import { StairUp } from './stair-up';
 import type { Stone } from './stones';
 import { StairShape } from '../stair-shape';
 
+// Where a way off a floor is painted: what stands there, what lies there, and the colour of the floor.
+interface Painted { on: Brush; lies: Brush; floor: Colour }
+
 // The ways on that a floor is left by, its stairs and its holes; and its doors, each hung where it stands (Doors).
 export class DoorsAndStairs {
   static of(sheet: Sheet, on: Brush, lies: Brush): void {
@@ -44,15 +47,16 @@ export class DoorsAndStairs {
   // A way off the floor; and, of one that nobody can go by now, what is across it.
   private static left(l: PlanLeaving, sheet: Sheet, { on, lies }: { on: Brush; lies: Brush }): void {
     const { plan, stone: { floor } } = sheet, middle: Point = [l.at[0] + 0.5, l.at[1] + 0.5];
+    const paint: Painted = { on, lies, floor };
     if (l.inside) {
-      if (l.mouth) { this.well(l, { on, lies }, floor); } else { this.hole(l, lies, floor); }
+      if (l.mouth) { this.climb(l, paint, false); } else { this.hole(l, lies, floor); }
       if (l.shut) { Doors.lid(l.at, on); }
       return;
     }
-    if (!l.mouth) { this.stair(l, lies, floor); }
-    else if (l.by !== 'passage') { this.flight(l, lies, floor); }
+    if (!l.mouth) { this.edged(l, paint); }
+    else if (l.by !== 'passage') { this.flight(l, paint); }
     else if (!l.door && l.dark) { this.off(l.mouth[0]!, [Ground.dx[l.side], Ground.dy[l.side]], [sheet, 2], lies); }
-    else if (!l.door && plan.shapes?.land === 'under') { this.stair(l, lies, floor); }
+    else if (!l.door && plan.shapes?.land === 'under') { this.edged(l, paint); }
     const edge = l.mouth ? Doors.hung(l.mouth, [Ground.dx[l.side], Ground.dy[l.side]], middle) : Doors.before(l);
     if (l.door && l.mouth) { this.leaf(l, sheet.stone, on); }
     else if (l.shut) { Doors.across(edge, on); }
@@ -92,38 +96,25 @@ export class DoorsAndStairs {
     return [l!, t!, r! - l!, f! - t!];
   }
   // A stair told by where it goes through the wall: steps from its room on, all the way of it.
-  private static flight({ mouth, side, goes, lit }: PlanLeaving, on: Brush, floor: Colour): void {
-    const [x, y, w, h] = this.bounds(mouth![0]!), n = Math.max(3, Math.round((side % 2 ? h : w) * 3));
-    for (let i = 0; i < n; i++) {
-      const far = (i + 0.5) / n, light = goes === 'up' ? 0.82 + 0.42 * far : 1 - 0.84 * far, long = side % 2 ? h : w;
-      const colour = lit ? this.footlit(floor, light, far) : this.toned(floor, light);
-      on.box(this.step([x, y, w, h], side, [i * long / n, long / n]), { colour }, 0);
-      on.box(this.step([x, y, w, h], side, [goes === 'up' ? i * long / n : (i + 1) * long / n - 0.07, 0.07]),
-        { colour: lit ? this.toned(colour, 0.5) : this.toned(floor, light * 0.5) }, 0);
-    }
+  private static flight(l: PlanLeaving, paint: Painted): void {
+    const at = this.bounds(l.mouth![0]!);
+    if (l.goes === 'out') { this.dark(at, l.side, paint); } else { this.climb({ ...l, at }, paint, true); }
   }
-  // A step down that is so light, so far down a stair with a fire at its foot: the last of them are warm with that.
-  private static footlit(floor: Colour, light: number, far: number): Colour {
-    const near = Math.max(0, (far - 0.45) / 0.55) ** 1.5, [r, g, b] = this.toned(floor, light);
-    return [r + 92 * near, g + 56 * near, b + 24 * near];
+  // A stair in a floor, or between two walls (walled): down through it, or up off it.
+  private static climb({ at, side, goes, lit }: PlanLeaving, { on, lies, floor }: Painted, walled: boolean): void {
+    const shape = new StairShape(at, side, goes === 'up' ? 'up' : 'down');
+    if (goes !== 'up') { new StairCut(lies, shape, { floor, lit, walled }).paint(); return; }
+    const up = new StairUp(on, lies, shape, floor);
+    if (walled) { up.walled(); } else { up.paint(); }
   }
-  // A stair in a floor: down through it, or up off it.
-  private static well({ at, side, goes, lit }: PlanLeaving, { on, lies }: { on: Brush; lies: Brush }, floor: Colour): void {
-    const shape = new StairShape(at, side);
-    if (goes === 'up') { new StairUp(on, lies, shape, floor).paint(); } else { new StairCut(lies, shape, { floor, lit }).paint(); }
+  private static edged(l: PlanLeaving, paint: Painted): void {
+    if (l.goes === 'out') { this.dark(l.at, l.side, paint); } else { this.climb(l, paint, true); }
   }
-  // Three steps to a square, going up into the light or down out of it; or a floor that runs on into the dark.
-  private static stair({ at, side, goes, lit }: PlanLeaving, on: Brush, floor: Colour): void {
+  // A floor that runs on into the dark.
+  private static dark(at: Box, side: Side, { lies, floor }: Painted): void {
     const long = side % 2 ? at[3] : at[2], n = Math.max(3, Math.round(long * 3));
     for (let i = 0; i < n; i++) {
-      const [far, a, b] = [(i + 0.5) / n, i * long / n, long / n];
-      const light = goes === 'up' ? 0.82 + 0.42 * far : goes === 'down' ? 1 - 0.84 * far : 0.95 - 0.88 * far;
-      const colour = lit ? this.footlit(floor, light, far) : this.toned(floor, light);
-      on.box(this.step(at, side, [a, b]), { colour }, 0);
-      if (goes === 'out') { continue; }
-      const edge = goes === 'up' ? a : a + b - 0.07;
-      on.box(this.step(at, side, [edge, 0.07]),
-        { colour: lit ? this.toned(colour, 0.5) : this.toned(floor, light * 0.5) }, 0);
+      lies.box(this.step(at, side, [i * long / n, long / n]), { colour: this.toned(floor, 0.95 - 0.88 * (i + 0.5) / n) }, 0);
     }
   }
   // So much of a stair, so far up it.

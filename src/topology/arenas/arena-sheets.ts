@@ -29,8 +29,13 @@ export class ArenaSheets {
     return { ...arena, start: { at: start }, wide, tall, fine, step, bolt,
       fires: Fires.of(floor),
       spawns: spawns.map((s): Spawn => ({ ...s, ...far[two.point(s.at)]! >= 0 && { wide: true },
-        ...plan.leaving.some(l => l.id === s.id && l.goes === 'up') && { up: true } })), loose,
+        ...this.stair(plan, s.id) })), loose,
       pointed: PointedAt.all(plan).filter(p => p.what !== 'thing' || !arena.storeyed?.solids), box: PlanRelief.box(plan) };
+  }
+  private static stair({ leaving }: FloorPlan, id: string): Pick<Spawn, 'up' | 'steps'> {
+    const l = leaving.find(one => one.id === id);
+    return { ...l?.goes === 'up' && { up: true }, ...l?.inside && l.mouth && l.goes !== 'out' && { steps: { at: l.at,
+      side: l.side } } };
   }
   // Where a body of two squares fits with everything in its place, and how far it goes to each: of the arena last asked
   // of, so that it is found once for how that is played in and for what is wrong with it.

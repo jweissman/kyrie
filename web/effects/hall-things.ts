@@ -1,4 +1,5 @@
-import type { Thing } from '../arenas/arena-painter';
+import { ArenaEye } from '../arenas/arena-eye';
+import type { OnStair, Thing } from '../arenas/arena-painter';
 import type { Effect, Point, Rgb, View } from './effect-types';
 import type { FigureSheet, Placed } from './figure-sheet';
 import { GlCard } from './gl-card';
@@ -33,7 +34,7 @@ export class HallThings {
     for (const p of all) {
       if (p.glows || p.one.burnt) { continue; }
       // Whoever lies on the floor is not so high off it.
-      const { at, row, short = 1, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
+      const { at, stair, row = stair && at[1], short = 1, tall, body } = p.one, high = tall * (1 - 0.75 * (body?.lies ?? 0));
       for (const s of light.shadows({ at, seconds, tall: high }, fires)) {
         // On a stair it falls on the steps about them, and none of those hides it.
         this.shadow(p, { ...s, long: s.long * short }, row === undefined ? deep : by(row + 3));
@@ -51,7 +52,9 @@ export class HallThings {
   // The sixteen numbers that are the same for all of a box, written again for each: there are hundreds of them to a
   // frame.
   private readonly told = Array<number>(16).fill(0);
-  private shadow({ one: { tall, unit, put }, from, feet, square }: Placed, { way, long, dark }: Shadow,
+  // How many parts of it there are on a stair, each on the step that it falls on.
+  private static readonly parts = 24;
+  private shadow({ one: { at, stair, tall, unit, put }, from, feet, square }: Placed, { way, long, dark }: Shadow,
     deep: number): void {
     const { told, quads } = this, across = square[0], down = square[1], wide = (from[2] - from[0]) / across;
     const middle = from[0] + feet[0] / unit * across, line = from[1] + feet[1] / unit * down, [wx, wy] = way;
@@ -62,11 +65,22 @@ export class HallThings {
     told.fill(0);
     told[0] = dark; told[1] = across; told[2] = down; told[12] = 1.05; told[15] = deep;
     for (let i = 0; i < 4; i++) { told[8 + i] = from[i]!; }
-    quads.begins(put[0] + fx - sx / 2, put[1] + fy - sy / 2, middle - wide / 2 * across, line - read);
-    quads.across(sx, sy, wide * across, 0);
-    quads.down(-fx, -fy, 0, read);
-    quads.stands(0, 0, -1.05, 0);
-    quads.tells(told);
+    for (let i = 0, n = stair ? HallThings.parts : 1; i < n; i++) {
+      const gone = i / n, far = (1 - gone) * 1.05 * long, next = far - 1.05 * long / n;
+      const bent = stair ? HallThings.bent(at, stair, [wx * far, wy * far]) * unit : 0;
+      const on = stair ? HallThings.bent(at, stair, [wx * next, wy * next]) * unit : 0;
+      quads.begins(put[0] + fx * (1 - gone) - sx / 2, put[1] + fy * (1 - gone) - sy / 2 + bent,
+        middle - wide / 2 * across, line - read * (1 - gone));
+      quads.across(sx, sy, wide * across, 0);
+      quads.down(-fx / n, -fy / n + on - bent, 0, read / n);
+      told[12] = 1.05 * (1 - gone);
+      quads.stands(0, 0, -1.05 / n, 0);
+      quads.tells(told);
+    }
+  }
+  // How much further down the page than on a level floor the shadow of somebody on a stair is, so far from them.
+  private static bent([x, y]: Point, { height }: OnStair, [dx, dy]: Point): number {
+    return (height([x, y]) - height([x + dx, y + dy])) * ArenaEye.rise;
   }
   // sunk: how far down in water somebody at a place is, in squares; the line where they meet it is at their place.
   mirrors(all: readonly Placed[], { seconds }: Hall, { deep, sunk }: { deep: number; sunk: Sunk }): void {
@@ -99,7 +113,10 @@ export class HallThings {
   // Whoever plays again, as through a veil, over whatever hides them (DR-733): where nothing does it changes nothing.
   // In a press there is hardly any veil.
   through(all: readonly Placed[], hall: Hall, press: number): void {
-    for (const p of all) { this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.75 + 0.2 * press }); }
+    // Nobody is seen through the floor that they go down under.
+    for (const p of all.filter(({ one }) => one.stair?.edge === undefined)) {
+      this.figure(p, hall, { sunk: 0, near: 0, hidden: 0.75 + 0.2 * press });
+    }
     this.people(figure, { how: [0, 0, 0, 0], ...this.veiled() });
   }
   private veiled({ veil }: Pick<Hall, 'veil'> = {}): { veil: number[]; thins: number[] } {
@@ -125,15 +142,17 @@ export class HallThings {
     told[1] = 2; told[15] = deep;
     this.quads.add(to, from, told);
   }
-  private figure({ one: { at, row = at[1], tall, unit, pale, seen, burnt }, from, to, feet, square }: Placed,
+  private figure({ one: { at, row = at[1], tall, unit, pale, seen, burnt, stair }, from, to, feet, square }: Placed,
     { fires, seconds, deep, light = this.light }: Hall,
     { sunk, near, hidden }: { sunk: number; near: number; hidden?: number }): void {
     const { dim, warm } = light.lit({ at, seconds, tall }, fires), by = tall / 1.42;
     const line = sunk ? from[1] + (feet[1] / unit - sunk) * square[1] : 2;
     const { told, quads } = this, wide = to[2] - to[0], high = to[3] - to[1];
     told.fill(0);
-    told[0] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : dim;
+    told[0] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : dim + (1 - dim) * (stair?.dark ?? 0);
     told[1] = hidden ? -1 : line; told[2] = hidden ?? 0.3; told[3] = near; told[14] = at[0] * 0.3; told[15] = deep(row);
+    // Past the edge of the floor there is nothing of whoever goes down under it.
+    if (stair?.edge !== undefined) { told[1] = from[1] + (stair.edge - to[1]) / high * (from[3] - from[1]); told[2] = 0; }
     told[12] = -feet[0] / unit / by; told[13] = -feet[1] / unit / by + 0.75;
     for (let i = 0; i < warm.length; i++) {
       const { from: way, strong, colour } = warm[i]!, n = 4 + i * 4;

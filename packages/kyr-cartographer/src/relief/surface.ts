@@ -20,6 +20,8 @@ export class Surface {
   private readonly sun: Float32Array;
   private facing = 0;
   glows = false;
+  // By how much what is laid on a face now is before it, in points, so that it is that which is seen.
+  before = 0;
   private readonly scale: number;
   constructor(private readonly on: Brush, [x, y, w, h]: Box, high: number) {
     const { unit, left, top } = on.from;
@@ -91,7 +93,7 @@ export class Surface {
         const u = (i + 0.5) / scale - x, p = (u * ey - v * ex) / det, q = (v * dx - u * dy) / det;
         if (p < -1e-6 || q < -1e-6 || p + q > 1.000001) { continue; }
         if (cast) { cast.at[j * w + i] = 1; continue; }
-        const z = a[2] + p * (b[2] - a[2]) + q * (c[2] - a[2]);
+        const z = a[2] + p * (b[2] - a[2]) + q * (c[2] - a[2]) + this.before;
         if (!colour) {
           if (this.left + i < 0 || this.left + i >= this.on.wide) { continue; }
           const s = (this.top + j) * this.on.wide + this.left + i;

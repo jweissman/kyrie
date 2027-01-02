@@ -9,6 +9,8 @@ export interface WayTo { arena: string; way: string }
 export interface Way { id: string; at: Point; facing: number; wide?: true; through?: Box; to?: WayTo; shut?: string;
   // It is a stair up.
   up?: true;
+  // It is a stair in the floor itself: on which squares, and the side that it goes to.
+  steps?: { at: Box; side: 0 | 1 | 2 | 3 };
   // What it is or leads to, and what is said of it (src/world/way-words.ts).
   told?: { title: string; says?: string; nobody?: string };
   // Of one that opens to whoever carries a thing: what that is called, and what it says to them.
