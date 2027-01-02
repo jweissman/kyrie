@@ -37,7 +37,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     build.does({ puts: 'burning_hands', at: 'place-0' });
     expect(stands(build.told).slice(0, 2)).toEqual(['burning_hands', undefined]);
     expect(build.told.kept).toContain('magic_missile');
-    expect(build.does({ puts: 'magic_missile', at: 'place-2' })).toBe('Magic Missile does not go there');
+    expect(build.does({ puts: 'magic_missile', at: 'place-3' })).toBe('Magic Missile does not go there');
     build.does({ leaves: 'fireball' });
     expect(build.told.kept).toContain('fireball');
   });
@@ -49,7 +49,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
     expect(stands(build.told)).toEqual(['magic_missile', 'burning_hands', undefined, undefined, 'fireball']);
     expect(build.told.things.magic_missile!.at['place-9']!.then).toBe('Fireball goes back among your things.');
     build.does({ puts: 'fireball', at: 'place-1' });
-    expect(stands(build.told)).toEqual(['magic_missile', 'fireball', undefined, undefined, 'first']);
+    expect(stands(build.told)).toEqual(['magic_missile', 'fireball', undefined, undefined, 'burning_hands']);
   });
   test('at a level what is offered stands at the head, and goes only to where it does something', () => {
     const offers: Offered = { spells: [], charm: 'chain', slots: [{ slot: 'aura', spell: 'fireball', charm: 'chain' },
@@ -64,7 +64,7 @@ describe('the one page of how one fights and what one has (DR-759)', () => {
   });
   test('a spell that is offered says what it does in each place, and what would go out of it', () => {
     const told = mage().offered({ spells: ['web', 'ray_of_frost'] }, () => 1), ray = told.things['offer-1']!;
-    expect([ray.first, Object.keys(ray.at)]).toEqual(['place-1', ['place-0', 'place-1']]);
+    expect([ray.first, Object.keys(ray.at)]).toEqual(['place-1', ['place-0', 'place-1', 'place-2', 'place-9']]);
     expect(ray.at['place-1']).toMatchObject({ then: 'Burning Hands goes back among your things.', offered: { n: 1 } });
   });
   test('a thing that is worn has no place, and says what it changes', () => {

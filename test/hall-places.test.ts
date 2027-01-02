@@ -62,7 +62,7 @@ describe('a spell by the place that it stands in (DR-758)', () => {
     expect(self.standing).toContainEqual({ slot: 'aura', spell: 'fireball' });
     expect(self.charms).toMatchObject({ grafts: { fireball: ['fork'] }, slots: { area: 'fork' } });
     expect(self.charms.slots?.aura).toBeUndefined();
-    expect(self.pack.puts('magic_missile', 2)).toBe('Magic Missile does not go there');
+    expect(self.pack.puts('magic_missile', 3)).toBe('Magic Missile does not go there');
   });
   test('every place that a spell can go to has words of its own, eight at the most', () => {
     for (const id of HallLessons.ids) {
