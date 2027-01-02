@@ -28,10 +28,14 @@ Module met "Met at Wending Cross" {
   }
   Topic bettrys_village with bettrys "Ask Bettrys about Wending Cross" when true once {
     Says "'Nothing here has been let fall down,' says Bettrys. 'I have seen to that. But nothing has been put up, either, since the chapel. They ask me for a door like the old door.'".
+    On discuss { Assert knows(actor, mended_all). }
   }
+  Discovery mended_all "Nothing has been built in Wending Cross since its chapel, and Bettrys Isgar has mended all the rest.".
   Topic bettrys_west with bettrys "Ask Bettrys why she has not gone after him" when knows(actor, father_gone) and not fatherTold(actor) and not knows(actor, swift_fresh) once {
     Says "'Which way?' says Bettrys. 'There are three roads out of this village. If I took the wrong one, I should be a person who had looked for him. I would rather be a person who is going to.'".
+    On discuss { Assert knows(actor, roads_three). }
   }
+  Discovery roads_three "Bettrys Isgar's father left Wending Cross by one of its three roads, and she did not know which.".
   Topic bettrys_swift with bettrys "Tell Bettrys of the swift on the milestone" when knows(actor, swift_fresh) and not fatherTold(actor) once {
     Says "She asks how long the wings are. You show her, with a finger and thumb. She asks which way it flies. 'West,' says Bettrys, after you. She sits down on the floor of the mill. 'This spring,' she says. 'He was well enough to cut stone this spring.' It is some time before she gets up. 'There is a stage at Pentrice, older than the minster,' she says. 'They were always sending to him to come and see to the boards. He always said next spring.' She wipes her hands. 'The wheel here will hold. Ask me.'".
     On discuss { Assert fatherTold(actor). Assert willing(bettrys, actor). }
@@ -45,13 +49,19 @@ Module met "Met at Wending Cross" {
   // ── What Lem says, who has come along ───────────────────────────────────────────────────────────────────────────
   Topic lem_village with lem "Ask Lem about Wending Cross" when lemAlong(actor) once {
     Says "'They are kind here,' says Lem. 'They would have put a penny in the hat for the man who stole it. I could not have borne that.'".
+    On discuss { Assert knows(actor, lem_kindness). }
   }
+  Discovery lem_kindness "Lem Coyle thinks that Wending Cross would have been kind to the man who robbed the players, and could not have borne it.".
   Topic lem_west with lem "Ask Lem what he will do in the west" when lemAlong(actor) once {
     Says "'See it from the front,' says Lem. 'Four years I have stood behind that cloth with a rope in my hand. I know every word of it, and I have never seen what they are all laughing at.'".
+    On discuss { Assert knows(actor, lem_wish). }
   }
+  Discovery lem_wish "Lem Coyle has stood four years behind the players' cloth, and has never seen a stage from the front.".
+  Relation frontSeen(group).
+  Objective lem_stand when knows(party, lem_wish) and lemAlong(party) and not frontSeen(party) until frontSeen(party) toward front "Go with Lem Coyle to the front of the Wheel's stage at Pentrice.".
 
   // ── What each of them went west for, at the Wheel in Pentrice ──────────────────────────────────────────────────
-  Event lem_front at front when at(party, front) and lemAlong(party) "Lem goes down through the yard to the edge of the stage, and puts his two hands on it, and looks. There is nobody there. It is a floor, with a door at either side. 'It is higher than I thought,' he says. He looks at it until the sweeping has gone all the way round him. 'You would hardly know that there was anybody at the back,' says Lem.".
+  Event lem_front at front when at(party, front) and lemAlong(party) "Lem goes down through the yard to the edge of the stage, and puts his two hands on it, and looks. There is nobody there. It is a floor, with a door at either side. 'It is higher than I thought,' he says. He looks at it until the sweeping has gone all the way round him. 'You would hardly know that there was anybody at the back,' says Lem." then { Assert frontSeen(party). }
   Thing rung "the ladder's third rung" at under {
     State new "The third rung of the ladder is newer than the others.".
   }
@@ -118,9 +128,11 @@ Module met "Met at Wending Cross" {
   }
   Action look_coffin "Look inside the coffin" once at shop before coffin {
     Time 2 minutes.
+    On success { Assert knows(actor, coffin_swift). }
     Result "Bettrys does not come any nearer than the cheese. 'There is a swift in the lid,' she says. 'He had me cut it. He said that I might as well learn.' It is a little crooked. You shut the lid gently." when wrightAlong(actor).
     Result "It is the best-made thing in the shop: there is not a nail in it. Inside the lid, where only one person would ever have seen it, a small swift is cut, a little crooked. {trader} watches you over the cheese. 'It is not a cupboard,' he says.".
   }
+  Discovery coffin_swift "A swift is cut inside the lid of the coffin at Wending Cross, a little crooked.".
 
   // ── The plate ───────────────────────────────────────────────────────────────────────────────────────────────────
   Thing plate "the collection-plate" at chapel {
@@ -128,9 +140,11 @@ Module met "Met at Wending Cross" {
   }
   Action ask_plate "Ask {priest} about the button in the plate" once at chapel with priest {
     Time 2 minutes.
+    On success { Assert knows(actor, button_given). }
     Result "{priest} looks past you. 'It is his,' she says. Lem has gone red to the ears. 'It was all I had that night,' says Lem. 'It was off my good shirt.' 'It is a good button,' says {priest}. 'It is the only thing anybody ever put in that has stayed.'" when lemAlong(actor).
     Result "'A man came in on Tuesday with nothing to put in it,' says {priest}, 'and he was ashamed. So he pulled the button off his shirt. It was just the size of the hole.' She shells another pea. 'I have been nineteen years looking for something the size of that hole.'".
   }
+  Discovery button_given "The button in the collection-plate at Wending Cross came off the good shirt of a man who had nothing else to give.".
 
   // ── The hatch, and the bell ─────────────────────────────────────────────────────────────────────────────────────
   Thing bell_hatch "the hatch to the bell" at chapel {
@@ -176,8 +190,10 @@ Module met "Met at Wending Cross" {
   }
   Action count_sheaf "Look closely at the sheaf" once at inn before sheaf {
     Time 2 minutes.
+    On success { Assert knows(actor, old_ear). }
     Result "The ears are all from this year's field but one, which is grey, and comes to dust where you breathe on it. The ribbon has been tied and untied so often that it has a waist. Whoever makes the new one each harvest puts a single ear of the old one in, and has done so for longer than there has been an inn.".
   }
+  Discovery old_ear "Every sheaf over the door of the inn at Wending Cross has an ear of the last one tied into it.".
 
   // ── The wheel, the bridge, the milestone ────────────────────────────────────────────────────────────────────────
   Thing mill_wheel "the mill's wheel" at mill {
@@ -195,15 +211,21 @@ Module met "Met at Wending Cross" {
   }
   Action lean_bridge "Lean on the parapet, in the hollow" once at green before bridge {
     Time 5 minutes.
+    On success { Assert knows(actor, bridge_hollow). }
     Result "Lem leans beside you. 'They have put two trout in there since Tuesday,' he says. 'No. It is one. It is the water.' He watches it for longer than it needs. 'I was going to go over this on Tuesday,' he says. 'I got as far as here.'" when lemAlong(actor).
     Result "It fits. So many have leaned just there that the stone has taken the shape of it, and it is a little lower than you would have chosen: most of them were children. A trout holds still below you, and the whole brook goes past it.".
   }
+  Discovery bridge_hollow "The hollow in the bridge at Wending Cross was worn by leaning, and most of those who leaned were children.".
+  // Whoever has looked at the four small things has seen the village as those who live in it do.
+  Milestone m_small "saw how Wending Cross is kept" worth 40
+    when knows(party, old_ear) and knows(party, button_given) and knows(party, bridge_hollow) and knows(party, coffin_swift).
   Thing milestone "the milestone" at west {
     State cut "A milestone leans at the roadside. PENTRICE, A DAY. Under it, in another hand, AND BACK.".
   }
   Action look_milestone "Look closely at the milestone" once at west before milestone {
     Time 2 minutes.
     On success { Assert knows(actor, swift_fresh). }
+    Result "The stone has been set up again, by somebody who knew how. Low on the side that faces the weather is the swift from the lid of the coffin, and here it is not crooked. It flies west. The moss has not come back to it, and the cut is as white as salt." when knows(actor, coffin_swift).
     Result "The stone has been set up again, by somebody who knew how: it is packed beneath with flat stones, each one chosen. Low on the side that faces the weather a small swift is cut. It flies west. The moss has not come back to it, and the cut is as white as salt.".
   }
 
@@ -214,26 +236,41 @@ Module met "Met at Wending Cross" {
   }
   Topic marl_cross with marl "Ask Marl Coddle about the cross" when not state(cross_stump, whole) once {
     Says "'Went in the night,' says Marl Coddle. 'My grandfather's time. They put it about that it was soldiers.' He works a rod in, and another. 'It was not soldiers. He told me, when he was dying. They had wanted something for the horses to stand on.'".
+    On discuss { Assert knows(actor, cross_taken). }
   }
+  Discovery cross_taken "The village took the head of its own cross down by night, for the horses to stand on.".
+  Objective slab_seek when knows(party, cross_taken) and not knows(party, slab_carved) until knows(party, slab_carved) toward slab "Look under the slab by the horse-trough at Wending Cross.".
   Topic marl_whole with marl "Ask Marl Coddle about the cross" when state(cross_stump, whole) once {
     Says "'I told them that it could not be done,' says Marl Coddle. He has set his stool on the other side of the door, where he can see it. 'I was hoping that somebody would show me.'".
+    On discuss { Assert knows(actor, marl_shown). }
   }
+  Discovery marl_shown "Marl Coddle had hoped that somebody would show him he was wrong about the cross.".
   Person menna "Menna Pask" at green {
     Role "a young mother, beating a rug at her door". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
     Greets "A young woman is beating a rug without any noise at all. She points behind her, at a window, and holds up two fingers, and lays her cheek on her hand.".
   }
   Topic menna_west with menna "Ask Menna Pask, softly, who goes by on the road" when true once {
     Says "'Everybody,' whispers Menna Pask. 'They all look at us as if we were a picture of something. I had one ask me whether I knew how lucky I was.' She hits the rug, quite gently. 'I said I would think about it when I had sat down.'".
+    On discuss { Assert knows(actor, menna_unsat). }
   }
+  Discovery menna_unsat "Everybody who goes by looks at Wending Cross as if it were a picture, and Menna Pask has not sat down yet.".
   Person perrin "Perrin" at green {
     Role "a boy of seven, with a goose under his arm". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
     Greets "A boy is standing in the road with a goose under one arm. It looks at you, and so does he, out of the same side of the head.".
   }
   Topic perrin_goose with perrin "Ask Perrin about the goose" when not lemAlong(actor) once {
     Says "'She is not frightened of the bear,' says Perrin. 'The other one was not frightened of the bear either.' He thinks about it. 'I hold this one.'".
+    On discuss { Assert knows(actor, goose_lost). }
   }
+  Discovery goose_lost "There were two geese on the green at Wending Cross before the bear came, and Perrin holds the other one.".
   Topic perrin_lem with perrin "Ask Perrin whether he knows Lem" when lemAlong(actor) once {
     Says "'He is the bear man,' says Perrin. 'He said sorry about the goose. He said it to me, and then he said it to the goose.' He looks up at Lem for some time. 'You can hold this one,' he says.".
+    On discuss { Assert knows(actor, goose_sorry). }
   }
+  Discovery goose_sorry "Lem Coyle said that he was sorry to Perrin, and then to the goose.".
+  // Whoever has heard out all three at their doors.
+  Milestone m_doors "heard out those at their doors in Wending Cross" worth 40
+    when knows(party, menna_unsat) and (knows(party, goose_lost) or knows(party, goose_sorry))
+      and (knows(party, cross_taken) or knows(party, marl_shown)).
   Goal false.
 }

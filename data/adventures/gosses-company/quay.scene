@@ -7,6 +7,14 @@ facts:
   lamp_kept: Digory Garrow kept a lamp burning at the Lapwing's empty mooring, out of the guild's oil.
   oil_counted: The Salt-Wives knew that the guild's oil was burning at an empty stair, and did not say so.
   rope_pulls: A word sent down the crane's rope is on the Salt Quay before its sender. One pull is a question, and two are thanks.
+  slab_handed: Ebba Garrow's slab on the Salt Quay was her mother's, and her grandmother's before that.
+  catch_owned: Ruan Garrow went up to the gallery by himself, and said out loud that he had lost his net.
+  salt_lies: Every fish that Pentrice eats in winter has lain under Digory Garrow's salt.
+  wives_count: The Salt-Wives count more than fish from their gallery. One of them counts who is on the quay.
+  catch_untold: The Lapwing has no stroke on the tally until her master goes up and tells his catch himself.
+  patch_known: Ebba Garrow keeps the scrap of sacking that came down the rope with word of her son's boat.
+  four_waited: The Salt-Wives, Ebba and Digory Garrow all waited for the Lapwing, and none of them said so to the others.
+  lamp_thanked: Digory Garrow has been told that the Lapwing came home by his lamp.
   lamp_steered: The Lapwing came home on a night with no moon, by the lamp at her own stair.
 ---
 // The Salt Quay by day: one of the herring-wives, at her slab (OR-14352). Whoever walks the quay can speak with her, a
@@ -22,6 +30,7 @@ the Lapwing is home: lapwingHome(party)
 it is light on the quay: hour(clock) >= 6 and hour(clock) < 18
 word went by the rope: sentByRope(party)
 the rope will serve: knows(party, rope_pulls) and hour(clock) >= 6 and hour(clock) < 18
+a tally waits on Ruan: knows(party, catch_untold)
 Ruan is lying down: restsAbed(lapwing_son)
 Ruan is up: not restsAbed(lapwing_son)
 the catch is told: catchTold(party)
@@ -42,6 +51,7 @@ the boat plank: a passage from the salt cellars to the lapwing, 1 minute, open w
 sail_watched: Look for the Lapwing's brown sail from the roof of the Tower of Lamps.; when the watch is promised and not the sail is seen; toward lamp_roof
 sail_told: Tell Ebba Garrow that the Lapwing is coming home.; when the sail is seen and not Ebba is told and not the rope will serve; toward salt_quay
 sail_sent: Send word down the rope to Ebba Garrow that the Lapwing is coming home.; when the sail is seen and not Ebba is told and the rope will serve; toward playhouse_row
+catch_asked: Ask Ruan Garrow what he brought home.; when a tally waits on Ruan and not the catch is told; toward lapwing
 
 ---
 PERSON herring_wife: Ebba Garrow, at salt_quay
@@ -64,6 +74,7 @@ SCENE quay-slab with herring_wife
 EBBA. Forty a minute, when there is a crowd to see it.
 *The knife goes in under the gill and out again.*
 EBBA. My mother had this slab, and hers before her. The stone is worn to our hands.
+(learn slab_handed)
 > [id quay_city] Ask Ebba what a stranger should see of the city
 *She points the knife over the roofs.*
 EBBA. The Tower of Lamps, up the hill from the Concourse. Anybody may climb to the roof, and see every sail out to the bar. Kings have gone up there, and come down quiet.
@@ -87,15 +98,18 @@ EBBA. Past the bar.
 EBBA. Forty years I have worked under that rope. Orders, it brings me, and bills.
 *She smooths the white patch with her thumb, and leaves a scale on it.*
 EBBA. I knew her before the basket stopped.
-> [id quay_after] [when the Lapwing is home and not the catch is counted] Ask Ebba how her son does
+(learn patch_known)
+> [id quay_after] [once] [when the Lapwing is home and not the catch is counted] Ask Ebba how her son does
 EBBA. Thin. He lost a good net, and he has been asleep ever since.
-*She picks out the best fish on the slab and wraps it in a dock leaf.*
+*She picks out the best fish on the slab and wraps it in a dock leaf for you.*
 EBBA. He knows who was on the roof. So does the whole Quay.
+(+1 rations)
 > [id quay_two] [when the catch is counted and at(lapwing_son, salt_quay)] Ask Ebba about the second knife
 *There are two at the slab now. Hers does forty a minute. His does nine.*
 EBBA. He went up to the gallery by himself, and said it out loud. Eleven fish, and no net.
 *She sets a herring on his side of the stone, and turns it the right way round for him.*
 EBBA (low). I have not told him that I could hear.
+(learn catch_owned)
 ---
 SCENE lamp-roof-watch at lamp_roof when the watch is promised and not the sail is seen and it is light on the quay
 * Look out past the bar for a brown sail [id watch_for_sail; 20 minutes]
@@ -119,6 +133,7 @@ SCENE cellar-rake with salt_raker
 DIGORY. Winter.
 *He draws the rake down the heap, and a little of the hill follows it.*
 DIGORY. Every fish they eat between the snow and the lambs has lain under this. They will tell you that it comes from the sea.
+(learn salt_lies)
 > [id raker_lamp] [once] [when not the Lapwing is home] Ask Digory about the lamp where no boat lies
 DIGORY. My brother's mooring. His boy's now. The Lapwing.
 *He looks up at the vault, as though it had ears.*
@@ -129,10 +144,12 @@ DIGORY. The guild gives oil for a boat that is in. I light it all the same. I wo
 DIGORY. Since when?
 *You tell him. He takes off his cap, and salt runs out of it like sand out of a glass.*
 DIGORY. Then there are four of us waiting.
+(learn four_waited)
 > [id raker_steered] [once] [if you know lamp_steered] Tell Digory what the Lapwing steered by
 *He does not answer. He goes along to the arch, and takes down the lamp that hangs over her, and trims it, though it did not want trimming.*
 DIGORY. It smokes, that one.
 *It is some time before he hangs it up again.*
+(learn lamp_thanked)
 ---
 // ── The gallery, over the slabs: the tally ───────────────────────────────────────────────────────────────────
 // By day the three are at their count; after it, and while a player is to ask them for salt (act2), in their hall.
@@ -151,12 +168,14 @@ SITUATION salt-gallery-scene at salt_gallery
 SCENE gallery-tally with salt_wives
 > [id salt_count] [when at(salt_wives, salt_gallery)] Ask the Salt-Wives what they count
 *'Fish,' says the eldest. 'Boats,' says the second. The third, who has the chalk, looks along the quay from one end to the other, and her lips move at every blue apron.*
+(learn wives_count)
 > [id salt_tally] [once] [when at(salt_wives, salt_gallery) and not the Lapwing is home] Ask the Salt-Wives about the line with no stroke
 *'The Lapwing,' says the eldest. 'Late.' 'A boat with a lamp at her stair is late,' says the second. 'A boat without one is lost.' All three look over the rail, at the small light burning in the day.*
 *'The guild gives no oil for an empty stair,' says the eldest. 'Somebody down there has been giving it for us. We can count. We have not said so.' The third puts a white finger to her lips.*
 (learn oil_counted)
 > [id salt_uncounted] [once] [when at(salt_wives, salt_gallery) and the Lapwing is home and not the catch is counted] Ask the Salt-Wives why the Lapwing still has no stroke
 *'A catch is told by the one who brought it in,' says the eldest. 'He has not come up.' 'He has a thing to say that he would rather not,' says the second. The third goes on looking down at the boat, and holds the chalk ready.*
+(learn catch_untold)
 > [id salt_procession] [once] [when royalCall(pentrice) and not herringKing(party) and not herringSkipped(party)] Ask the Salt-Wives about the procession on the quay
 *The eldest looks at you and her face is without expression. 'The Herring King,' she says. 'On the feast of the Shoal. Every year a man is dressed in nets and silver paper and carried the length of the Quay on a hurdle and thrown in the dock. It has always been a fishmonger. We would like it this year to be a player.' The second wife says, 'It's a great honour.' The third holds her tongue and is already smiling.*
 > [answers salt_procession] [id herring_yes] I'll be your Herring King
