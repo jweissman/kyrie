@@ -3,7 +3,9 @@ import { HallBurnt } from '../../web/arenas/hall/hall-burnt';
 import { HallRats } from '../../web/arenas/hall/hall-rats';
 import { EffectPlan } from '../../web/effects/effect-plan';
 import { BurningHands, type Aimed } from '../../web/effects/spells/burning-hands';
+import { FireBurst } from '../../web/effects/spells/fire-burst';
 import { FireLeft } from '../../web/effects/spells/fire-left';
+import { FireParts } from '../../web/effects/spells/fire-parts';
 import { Flame } from '../../web/effects/spells/flame';
 import { flame } from '../../web/effects/spells/flame-body';
 import { FlameShape } from '../../web/effects/spells/flame-shape';
@@ -69,4 +71,15 @@ test('flames out of a hand that is turned fast are torn, and no length of them i
     Math.hypot(x - line[i]!.at[0], y - line[i]!.at[1])));
   expect(gaps.length).toBeGreaterThan(0);
   expect(gaps.filter(gap => gap > far / 2)).toEqual([]);
+});
+test('a stream that goes through a burst is all before it, or all behind it, and never cut where its lengths join', () => {
+  const burst = FireBurst.at({ key: 'b', to: [0, -3], far: 2 }, 0.2);
+  const rows = ([x, y]: readonly [number, number], way: readonly [number, number]): number => {
+    const hand = { at: [x, y] as const, up: 1 }, aimed: Aimed[] = [0, 0.5].map(t => ({ t, hands: [hand, hand], way }));
+    const jets = BurningHands.at({ key: 'j', aimed, far: 4, lasts: 1, large: 1, burnt: [], among: [] }, 0.5);
+    const { among } = FireParts.all([burst, jets]), left = among.filter(p => p.of === 'fireJet');
+    return new Set(left.filter(p => p.self![0] === left[0]!.self![0]).map(p => p.row)).size;
+  };
+  expect([rows([0, 0], [0, -1]), rows([0, -6], [0, 1])]).toEqual([1, 1]);
+  expect(rows([9, 0], [0, -1])).toBeGreaterThan(1);
 });
