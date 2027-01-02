@@ -45,6 +45,15 @@ test('whoever burns runs wild and bites nobody, but the dead come on alight', ()
     if (near) { expect(HallSpace.far(foe.at, [0, 0])).toBeLessThan(1.5); }
   }
 });
+test('whoever burns and has their way taken from them goes another (the crash of 1 January)', () => {
+  const foe = one('goblin', 1, [30, 0]), fight = begun([foe]);
+  lit(fight, foe);
+  played(fight, 0.1);
+  expect(fight.burning.has(foe)).toBe(true);
+  foe.to = undefined;
+  fight.on([0, 0]);
+  expect(foe.to).toBeDefined();
+});
 test('fire goes from one to another in a crowd, and one spark does not clear it', () => {
   const counts = Array.from({ length: 20 }, (_, i) => {
     const foes = pack(40), fight = begun(foes, `crowd-${i}`);

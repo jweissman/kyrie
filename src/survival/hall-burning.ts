@@ -74,7 +74,8 @@ export class HallBurning {
   // This way and that, and as often as not at somebody who does not burn yet.
   private runs(one: Alight, tick: number): void {
     const { foe, foe: { at, fighter: { id } } } = one, { wild: { quicker, far, least, more } } = HallBurning;
-    if (tick < one.until && HallSpace.far(at, foe.to as Place) > 0.3) { return; }
+    // One who has been thrown, or has slipped, was going nowhere since, and goes another way.
+    if (foe.to && tick < one.until && HallSpace.far(at, foe.to) > 0.3) { return; }
     const { near: { ground, foes }, draws } = this, turn = draws.of('wild', id, tick) * 2 * Math.PI;
     const some = draws.of('at', id, tick) < 0.5
       && foes().find(f => !this.has(f) && !one.had.has(f.fighter.id) && HallSpace.far(f.at, at) < far);
