@@ -14,6 +14,7 @@ import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallOffers } from './hall-offers';
 import { HallPack } from './hall-pack';
+import { HallPlaces } from './hall-places';
 import { HallRules } from './hall-rules';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
@@ -92,7 +93,8 @@ export class HallRun {
   }
   // What it costs to let go, for a great sphere, or for the leap of whoever fights with arms, beside the small ones.
   private get costs(): number {
-    return this.calling !== 'mage' || this.fight.slots.signs.sphere ? HallSignature.sphere : 1;
+    const { calling, fight: { slots: { signs: { sphere, spell } } } } = this;
+    return calling !== 'mage' ? HallSignature.sphere : sphere ? HallSignature.sphere * HallPlaces.large(spell) : 1;
   }
   // Each spell and tool of theirs that stands in a place, and which.
   get stands(): readonly { slot: SlotName; of: string }[] {

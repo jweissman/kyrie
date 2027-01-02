@@ -1,5 +1,6 @@
 import { Charms, type Cast } from '../rules/charms';
 import { HallClock } from './hall-clock';
+import { HallSkins } from './hall-skins';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body } from './hall-types';
@@ -52,5 +53,6 @@ export class HallThorns implements Stands {
     const { around } = this, { player: { at, fighter: { id } } } = around, when = `thorns:${++this.many}`;
     around.say({ kind: 'answers', who: id, on: foe.fighter.id, ability: this.ability, from: at, at: foe.at });
     around.falls(this.ability, foe, { when, force: force * HallThorns.is.force });
+    if (HallSkins.of(this.ability).all.includes('cold')) { around.chills(foe, 1); }
   }
 }
