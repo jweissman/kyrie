@@ -34,9 +34,10 @@ export class ArenaFrames {
   drawn(when: number, gap: number, by: () => string, painter?: ArenaPainter): void {
     this.timed(painter);
     if (gap) { this.gaps.push({ when, gap }); }
-    if (this.all.hidden || when - this.since < 500) { return; }
+    if (when - this.since < 500) { return; }
     this.since = when;
     this.gaps = this.gaps.filter(g => when - g.when < ArenaFrames.long);
+    if (this.all.hidden) { return; }
     this.costs.shown(painter?.costs?.() ?? []);
     const { late, longest, rate } = ArenaFrames.late(this.gaps.map(g => g.gap));
     this.told.textContent = `${rate} a second; ${late} of ${this.gaps.length} frames late, the longest ${longest} ms`

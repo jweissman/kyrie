@@ -15,6 +15,7 @@ import { SpellFields } from '../../web/effects/spell-fields';
 import { Bolts } from '../../web/effects/spells/bolt';
 import { substances } from '../../web/effects/substances';
 import { Triangles } from '../../web/effects/triangles';
+import { SolidGlows } from '../../web/solids/solid-glows';
 
 // The language of effects (OR-14142, DR-688) and what stops their light (OR-14148, DR-690), without a canvas: what is
 // to be drawn is worked out as plain values from a key, a time and a view, and those are read here.
@@ -23,6 +24,38 @@ const fire: Effect = { key: 'hall/greatfire', at: [10, 10], substance: 'fire', s
 // A pier two squares wide and as high as two, its foot from (13, 9) to (15, 11).
 const pier = { what: 'pier', at: [13, 9, 2, 2], outline: [[13, 7], [15, 7], [15, 11], [13, 11]] };
 const blocks = Blocks.of([pier]);
+
+describe('the strongest lights on solids', () => {
+  it('matches full stable selection for mixed lights, attenuation, heights and daylight', () => {
+    const effects: Effect[] = Array.from({ length: 200 }, (_, i) => ({ ...fire, key: `light/${i}`,
+      substance: ['fire', 'smoke', 'dust', 'missing'][i % 4]!, at: [i % 31 + 5, Math.floor(i / 31) + 2],
+      strong: i % 7 ? (i * 17 % 101) / 100 : 0, reach: i % 13 ? 3 : 0, high: i / 200 }));
+    for (const day of [false, true]) {
+      const view = { from: [5, 2], about: [8, 8], up: 2, day, high: ([x]: Point) => x / 10 } as const;
+      const selected = effects.flatMap(e => {
+        const light = substances[e.substance]?.light, reach = light ? EffectPlan.reaches(e) : 0;
+        const strong = (e.bright ?? light?.bright ?? 0) * (e.strong ?? 1);
+        if (!light || reach <= 0 || strong <= 0) { return []; }
+        return [{ e, reach, strong, light, worth: strong * reach / (4 + Math.hypot(e.at[0] - 13, e.at[1] - 10)) }];
+      }).sort((a, b) => b.worth - a.worth).slice(0, 8);
+      const expected = selected.flatMap(({ e, reach, strong, light }) =>
+        [e.at[0] - 5, e.at[1] - 2, view.high(e.at) + e.high! + 0.6, reach,
+          ...light.colour.map(c => (c / 255) ** 2 * strong * (day ? 2.6 : 1)), 0]);
+      expect(SolidGlows.of(effects, view)).toEqual([...expected, ...SolidGlows.none.slice(expected.length)]);
+    }
+  });
+  it('keeps input order for equal lights and calculates terrain height only for the eight selected', () => {
+    const effects = Array.from({ length: 20 }, (_, i) => ({ ...fire, key: `equal/${i}`, high: i }));
+    const seen: Point[] = [], values = SolidGlows.of(effects, { from: [0, 0], about: [10, 10], up: 0,
+      high: at => { seen.push(at); return 0; } });
+    expect(Array.from({ length: 8 }, (_, i) => values[i * 8 + 2])).toEqual(
+      Array.from({ length: 8 }, (_, i) => i + 0.6));
+    expect(seen).toHaveLength(8);
+    const none = SolidGlows.of([{ ...fire, strong: 0 }, { ...fire, reach: 0 }], {
+      from: [0, 0], about: [10, 10], up: 0 });
+    expect(none).toBe(SolidGlows.none);
+  });
+});
 
 describe('An effect is a substance in a shape through its moments', () => {
   it('is plain values, each substance with whatever is seen with it, and any of them in any shape', () => {

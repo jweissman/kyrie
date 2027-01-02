@@ -28,13 +28,18 @@ vec3 glowing(vec3 p, vec3 n) {
   static of(effects: readonly Effect[], { from: [left, top], about: [x, y], up, high, day }: {
     day?: boolean | undefined; high?: ((at: Point) => number) | undefined; from: readonly [number, number];
     about: readonly [number, number]; up: number }): readonly number[] {
-    const all = effects.flatMap(e => {
+    const all: { e: Effect; reach: number; strong: number; colour: readonly number[]; worth: number }[] = [];
+    for (const e of effects) {
       const light = substances[e.substance]?.light, reach = light ? EffectPlan.reaches(e) : 0;
       const strong = (e.bright ?? light?.bright ?? 0) * (e.strong ?? 1);
-      if (!light || reach <= 0 || strong <= 0) { return []; }
-      const far = Math.hypot(e.at[0] - left - x, e.at[1] - top - y);
-      return [{ e, reach, strong, colour: light.colour, worth: strong * reach / (4 + far) }];
-    }).sort((a, b) => b.worth - a.worth).slice(0, this.many);
+      if (!light || reach <= 0 || strong <= 0) { continue; }
+      const far = Math.hypot(e.at[0] - left - x, e.at[1] - top - y), worth = strong * reach / (4 + far);
+      let at = 0;
+      while (at < all.length && !(worth > all[at]!.worth)) { at++; }
+      if (at >= this.many) { continue; }
+      all.splice(at, 0, { e, reach, strong, colour: light.colour, worth });
+      if (all.length > this.many) { all.pop(); }
+    }
     if (!all.length) { return this.none; }
     const told = all.flatMap(({ e, reach, strong, colour }) => [e.at[0] - left, e.at[1] - top,
       (high?.(e.at) ?? up) + (e.high ?? 0) + this.high, reach,

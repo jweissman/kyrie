@@ -2251,6 +2251,31 @@ Feature: Dungeons and sites
     Spec: test/solid-blocks.test.ts
     Test: stress places include their geometry in their bounds and repeat the whole tree
 
+  Scenario: Hidden frame diagnostics keep only a recent history and do not draw their table
+    Spec: test/small/arena-spared.test.ts
+    In: what an arena does without
+    Test: keeps a bounded recent frame history while its diagnostics are hidden, without drawing their table
+
+  Scenario: Solid programs keep uniform values without losing mutations or program-local state
+    Spec: test/small/arena-painters.test.ts
+    In: solid programs and their warm-up
+    Test: keeps uniform values across fresh arrays and program switches, but uploads mutations and signed zero
+
+  Scenario: Cached solid sampler units still rebind their textures and follow changes of order
+    Spec: test/small/arena-painters.test.ts
+    In: solid programs and their warm-up
+    Test: rebinds textures despite cached samplers and reassigns units when their order changes
+
+  Scenario: Solid warm-up leaves no temporary vertex arrays or buffers behind
+    Spec: test/small/arena-painters.test.ts
+    In: solid programs and their warm-up
+    Test: releases the temporary vertex array and buffer after every warm draw
+
+  Scenario: The strongest solid lights are selected without changing their attenuation or colour
+    Spec: test/small/effects.test.ts
+    In: the strongest lights on solids
+    Test: matches full stable selection for mixed lights, attenuation, heights and daylight
+
   @OR-14214 @P1 @requirement
   Scenario: The whole hall with every effect is drawn in less than half of a frame, so that there is room for more
     Wanted: "I can definitely feel a perceptual difference in responsiveness/framerate with fx on ... make sure we have headroom for

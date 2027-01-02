@@ -355,6 +355,12 @@ and a many-storeyed structure: geometry, compressed file size, light cells, and 
 Use `--json=<file>` to keep its readings. Larger defaults belong to On demand or the nightly. Leaf cards are counted
 separately from solid faces; GPU overdraw and rendering passes require the browser's own measurements.
 
+`scripts/machine/heavy.sh bun scripts/performance/rendering.ts` measures solid-light selection and records solid
+uniform/sampler calls, shader-readiness queries, warm-up resource retention and ten simulated minutes of hidden frame
+telemetry. Its GL context and DOM are recording stubs: it proves call counts and retained objects, not pixels, GPU
+times or FPS. Compare the same fixtures before and after, including their light-value checksums. Solid programs keep
+value snapshots so mutable uniform arrays remain safe; texture bindings are still established at every use.
+
 For a component's look, begin with the lookbook: `bin/kyrie lookbook --watch [--port 8090]` draws every component's
 states on one page here, takes up a saved stylesheet in place and draws a saved component again.
 
