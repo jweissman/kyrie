@@ -37,7 +37,9 @@ export class HallFalls {
     return still || !flies ? 0 : HallFalls.arc(flies) * 4 * s * (1 - s) + (flies.high ?? 0) * (1 - s);
   }
   // How high its way rises; whoever is hurled from over somebody's head goes flat, and into the rest.
-  private static arc({ far, high }: Flies): number { return HallFlown.high(far) * (high ? 0.3 : 1); }
+  private static arc({ far, high, low }: Flies): number {
+    return low ? 0.03 : HallFlown.high(far) * (high ? 0.3 : 1);
+  }
   // The same of one in somebody's hands: dragged, and then swung up over their head.
   private static lifted({ since, lasts }: NonNullable<Rat['lifted']>): number {
     const s = Math.min(1, since / lasts), u = Math.max(0, Math.min(1, (s - 0.2) / 0.55));

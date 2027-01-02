@@ -35,9 +35,10 @@ export interface Rat { was: Point; at: Point; since: number; facing: number; gon
 // of it, since when, and for how long; and where it was. leapt:
 // it comes down from a gallery (HallLeaps), from there to here.
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
-// when it lies, and since when it gets up; high: how high it was as that began.
+// when it lies, and since when it gets up; high: how high it was as that began; low: it is not off the floor at all,
+// for it has slipped.
 export interface Flies { since: number; way: Point; far: number; lasts: number; from: Point; lies?: number;
-  rises?: number; high?: number }
+  rises?: number; high?: number; low?: boolean }
 // How one was struck last, and how long since (Dealt).
 type Hit = Omit<Dealt, 'id' | 'who' | 'at' | 'harm'>;
 
@@ -99,14 +100,14 @@ export class HallRats {
     const rat = this.all.get(HallNames.number(id));
     if (rat) { rat.waits = true; }
   }
-  flies({ who, way, far, lasts }: Extract<Happening, { kind: 'flies' }>): void {
+  flies({ who, way, far, lasts, low }: Extract<Happening, { kind: 'flies' }>): void {
     const rat = this.all.get(HallNames.number(who));
     if (!rat) { return; }
     delete rat.waits;
     for (const what of ['crouches', 'snaps', 'bites', 'raised', 'whirls', 'draws', 'looses'] as const) {
       delete rat[what];
     }
-    rat.flies = { since: 0, way, far, lasts: lasts * 1000, from: HallRats.seen(rat),
+    rat.flies = { since: 0, way, far, lasts: lasts * 1000, from: HallRats.seen(rat), ...low && { low },
       ...rat.lifted && { high: HallRats.held } };
     delete rat.lifted;
     delete rat.leapt;
@@ -173,7 +174,7 @@ export class HallRats {
     if (rat) { rat.has = (rat.has ?? 0) + 1; }
   }
   // For how long one gets up that was thrown.
-  private static readonly rises = LooseBody.rises;
+  static readonly rises = LooseBody.rises;
   private static flying(rat: Rat, ms: number): void {
     const { flies } = rat;
     if (!flies) { return; }

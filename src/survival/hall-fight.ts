@@ -89,6 +89,7 @@ export class HallFight {
       ignites: this.ignites.bind(this), fire: this.burns.bind(this), casters: this.casters.bind(this),
       self: this.self.bind(this), sees: this.seen.bind(this), level: this.at.bind(this),
       gives: this.gives.bind(this), alight: this.alight.bind(this), throws: this.throws.bind(this),
+      slips: this.slips.bind(this),
       cold: this.cold.deep.bind(this.cold), chills: this.chills.bind(this), cracks: this.cracks.bind(this) };
     this.slots = new HallSlots(around);
     this.beliefs = new HallBeliefs(key, this.slots.targets.bind(this.slots));
@@ -205,6 +206,10 @@ export class HallFight {
     if (back && HallRules.up(on.fighter) && !this.thrown.has(on)) { this.thrown.throws(on, way, { squares: back }); }
   }
   private throws(on: Body, way: Place, squares: number): void { this.thrown.throws(on, way, { squares }); }
+  // Down, and on along the floor; and nobody is struck by it.
+  private slips(on: Body, way: Place, squares: number): void {
+    if (!this.thrown.has(on)) { this.thrown.throws(on, way, { squares, many: 0, low: true }); }
+  }
   private chills(on: Body, by: number): void { if (HallRules.up(on.fighter)) { this.cold.chills(on, by, this.tick); } }
   // One that is frozen is broken, and is frozen no more if they live.
   private cracks(on: Body, { when, force, from = this.player.at }: Falls): void {

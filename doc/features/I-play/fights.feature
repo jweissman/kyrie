@@ -2695,6 +2695,15 @@ Feature: Fights that cost
     Then one sphere goes out through everybody, harms and throws them as it passes, and no missile follows
     And each thing that is stacked is seen in the sphere, and does its work on whom it passes
 
+  @OR-14417 @P2
+  Scenario: Grease is a thin slick on the stones, and who slips in it is seen to slide
+    Spec: test/hall-spells-many.test.ts
+    Test: whoever slips in grease is down, and slides along the floor and strikes nobody
+    Sources: OR-14417 (the lead, 1 January, at the owner's window): "reads as a pit of brown mud with pale stones in it"
+    Status: closed (1 Jan, grease-0101): web/effects/spells/many-body.ts: the paving is seen through it, its sheen goes about with the light,
+      and its rim is thin and broken; whoever slips goes along the floor and leaves a smear, with drops before them
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts

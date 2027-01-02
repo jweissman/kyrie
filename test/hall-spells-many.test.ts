@@ -67,6 +67,13 @@ describe('the many spells of the hall', () => {
     expect(some(told, 'ceases').some(c => c.burnt)).toBe(true);
     expect(some(told, 'catches').length).toBeGreaterThan(0);
   });
+  test('whoever slips in grease is down, and slides along the floor and strikes nobody', () => {
+    const { told } = played('grease', { foes: crowd([[8.2, 5], [8.6, 5.5], [8.8, 4.6], [9.2, 5.2]]), ticks: 260 });
+    const slid = some(told, 'flies');
+    expect([slid.length > 0, slid.every(f => f.low)]).toEqual([true, true]);
+    expect(some(told, 'knocks')).toEqual([]);
+    expect(some(told, 'rises').length).toBeGreaterThan(0);
+  });
   test('a horn in the socket that a wind comes to goes back to the pack, as it can do nothing for it', () => {
     const self = new HallSelf(HallCast.you([5, 5]));
     for (let level = 2; level < 4; level++) { self.rises(); }

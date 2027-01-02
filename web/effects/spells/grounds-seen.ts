@@ -1,6 +1,6 @@
 import type { Effect, Point } from '../effect-types';
 import { FireParts as F, type Held, type Shown } from './fire-parts';
-import { ManyParts as M, type Went } from './many-parts';
+import { ManyParts as M, type Slid, type Went } from './many-parts';
 import type { Piece } from './piece';
 
 // What lies upon a place for a while: Ice Storm and Grease (DR-737).
@@ -49,18 +49,34 @@ export class GroundsSeen {
     }
     return out;
   }
-  // It falls as a clot, runs out over the floor and lies there shining. When it burns, fire runs over it from where it
+  // It falls as a clot, runs out over the floor and lies there, a thin slick that shines; and whoever slides in it
+  // leaves a smear, with drops of it before them. When it burns, fire runs over it from where it
   // came, and leaves it black.
   static grease(one: Went): Shown {
-    const { key, at, since: t, far, gone, burnt } = one, over: Piece[] = [], comes = F.nears(t - 0.12, 6);
+    const { key, at, since: t, far, gone, burnt, lit, slid = [] } = one, over: Piece[] = [];
+    const comes = F.nears(t - 0.12, 6);
     for (let i = 0; i < 14; i++) {
       const go = F.own(`${key}/clot/${i}`)[0] / 64 * 2 * Math.PI;
       for (const p of M.thrown(`${key}/clot/${i}`, { at, up: 0.1 }, t - 0.08, { tint: 'grease', turn: go, spread: 0.3, fast: far * 0.9, rise: 3,
         wide: 0.07, lives: 0.6 })) { over.push(p); }
     }
     const left = gone === undefined ? 1 : 1 - F.soft((gone - (burnt ? 0.5 : 0)) / 0.9);
-    const under = M.pool(key, at, 'grease', { far, come: comes, seen: left, t });
+    const under = M.pool(key, at, 'grease', { far, come: comes, seen: left, t, ...lit && { lit } });
+    for (const s of slid) { for (const p of this.smear(s)) { (p.of === 'ray' ? under : over).push(p); } }
     return gone !== undefined && burnt ? this.burns(one, under, { gone, burnt }) : { ...F.nothing, under, over };
+  }
+  private static smear({ key, from, to, since, left }: Slid): Piece[] {
+    const [dx, dy] = [to[0] - from[0], to[1] - from[1]], far = Math.hypot(dx, dy);
+    if (far < 0.1) { return []; }
+    const line = Array.from({ length: 7 }, (_, i): Held =>
+      ({ at: [from[0] + dx * i / 6, from[1] + dy * i / 6], up: 0 }));
+    const out = M.ray(`${key}/smear`, 'smear', line, { wide: 0.24, strong: left, t: since });
+    for (let i = 0; i < 9; i++) {
+      for (const p of M.thrown(`${key}/drop/${i}`, { at: [from[0] + dx * i / 12, from[1] + dy * i / 12], up: 0.05 },
+        since - i * 0.03, { tint: 'grease', turn: Math.atan2(dy, dx), spread: 0.9, fast: 3, rise: 1.5, wide: 0.045,
+          lives: 0.4 })) { out.push(p); }
+    }
+    return out;
   }
   private static burns({ key, at, far }: Went, under: Piece[], { gone, burnt }: { gone: number; burnt: Point }): Shown {
     const among: Piece[] = [], reach = Math.hypot(at[0] - burnt[0], at[1] - burnt[1]) || 1,

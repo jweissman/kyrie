@@ -55,7 +55,7 @@ export type SpellId = 'magic_missile' | 'burning_hands' | 'force_shield' | 'flam
   | 'acid_arrow' | 'shatter' | 'invulnerability' | 'protection_from_arrows';
 // What whoever plays is, by the name of their class in the rules.
 export type Calling = 'mage' | 'warrior';
-// What one who fights with arms can learn (HallArms).
+// What one who fights with arms can learn (HallArts).
 export type ArmId = 'sweep' | 'seize' | 'planted' | 'headlong' | 'parry';
 // What a level is a choice of: one of these spells, or of these arts of arms, some of them learned again; or, of a
 // charm, which of these slots it goes to: on the spell that stands there, for good, or alone where none does; or, past
@@ -98,8 +98,9 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // quenched: a foe has begun to burn, and of whom it caught it, if not of a spell; and burns no more, or is down.
 // harms: a blow has told on somebody (HallHarms): whose, with what, which way, a length of one, and nowhere for a
 // wound; how many points it took, of how many they had, and at the most have; whether they fell by it; and the bolt
-// that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor; knocks, slams: it
-// has come against another, or a wall; drops: it has come to rest; rises: it is up again.
+// that brought it. flies: one is thrown by a blow (HallThrown), for so many seconds off the floor,
+// or along it where they have slipped (low); knocks, slams: it has come against another, or a wall; drops: it has
+// come to rest; rises: it is up again.
 // descends: one comes down from a gallery, over a wall to its foot, in so many seconds (HallLeaps). jars, shatters:
 // where the jars stand (HallJars), and one is broken, by what came so. winds, strokes: a weapon is drawn back, and
 // lands so many seconds after (up), and has gone through its arc, from the right of whoever strikes or from their left
@@ -164,7 +165,7 @@ export type Happening =
   | { kind: 'harms'; who: string; by: string; with: string; way?: Place; harm: number; had: number; most: number;
     kills: boolean; bolt?: number }
   | { kind: 'falls'; who: string; at: Place }
-  | { kind: 'flies'; who: string; at: Place; way: Place; far: number; lasts: number }
+  | { kind: 'flies'; who: string; at: Place; way: Place; far: number; lasts: number; low?: true }
   | { kind: 'knocks'; who: string; on: string; at: Place }
   | { kind: 'slams'; who: string; at: Place; way: Place; hard: number }
   | { kind: 'drops'; who: string; at: Place }
