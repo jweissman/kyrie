@@ -5,8 +5,10 @@ import type { Piece } from './piece';
 import { WebHung, type Hung, type Pair, type Rope } from './web-hung';
 
 // Somebody in it: where, how wide and how tall they are, and for how many seconds it has had them. apart: whether they
-// are past an edge from it, so that no rope goes to them but those about them.
-export interface Caught { key: string; at: Point; round: number; tall: number; since: number; apart?: boolean }
+// are past an edge from it, so that no rope goes to them but those about them. whole: a thick rope is about them from
+// the feet to the shoulders, and nothing else holds them.
+export interface Caught { key: string; at: Point; round: number; tall: number; since: number; apart?: boolean;
+  whole?: boolean }
 // gone: for how many seconds it has been going, if it is, and fire: the place that fire came to it from, if one did.
 export interface Webbed extends Hung { caught: readonly Caught[]; gone?: number; fire?: Point | undefined }
 type Out = Record<'under' | 'among', Piece[]>;
@@ -184,17 +186,20 @@ export class WebSpell {
     const age = this.burnt(web, [x, y]), pulls = 0.05 * this.jerk(caught, t);
     if (much <= 0 || come < 0.05 || age > 0.5) { return out; }
     for (const p of age < 0 && !caught.apart ? this.leads(web, caught, t, [come, much]) : []) { out.push(p); }
-    for (const [i, part] of [0.18, 0.38, 0.58, 0.8].entries()) {
+    for (const [i, part] of (caught.whole ? this.whole : this.few).entries()) {
       const tilt = (F.part(`${key}/${own}/${i}`) - 0.5) * 0.35 * tall, wide = round * (i === 1 || i === 2 ? 1.2 : 1);
       const line = [0, 0.25, 0.5, 0.75, 1].map((u): Held => ({ at: [x + Math.cos(Math.PI * u * come) * wide, y],
         up: tall * part + tilt * (u - 0.5) - Math.sin(Math.PI * u) * wide * 0.3 + pulls }));
       // No end of a winding is seen, and so none is splayed.
-      const thick = 0.05 + 0.05 * tall;
+      const thick = (0.05 + 0.05 * tall) * (caught.whole ? 1.2 : 1);
       out.push({ ...this.bound(line, thick, [99, much, b + i]), row: y + 0.06, form: [9, 9 + wide * 3, much, b + i],
         turned: [age, age, -1, 99] });
     }
     return out;
   }
+  // How high about somebody each winding is, as a part of how tall they are.
+  private static readonly few: readonly number[] = [0.18, 0.38, 0.58, 0.8];
+  private static readonly whole: readonly number[] = [0.1, 0.24, 0.38, 0.52, 0.66];
   private static leads({ knots }: Webbed, caught: Caught, t: number, [come, much]: Point): Piece[] {
     const { at: [x, y], tall, since } = caught, high = tall * 0.55, snapt = since - this.snaps(caught);
     const pull = this.pull(caught, t);

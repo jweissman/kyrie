@@ -47,6 +47,13 @@ export class HallRopes {
     const at = all.flatMap(([n]) => { const rat = rats.get(n); return rat ? [HallFalls.at(rat, still)] : []; });
     return at.length ? [Noose.about(at, { at: you, up: 0.9 }, HallRopes.round, still ? 1 : all[0]![1].since)] : [];
   }
+  // The end that is left over of it, where it binds somebody: it lies on the floor before them.
+  private static loose([x, y]: Point, n: number): Rope {
+    const turn = 0.6 + n * 1.9 % 1.9, far = 0.95;
+    const end: Point = [x + Math.cos(turn) * far, y + Math.sin(turn) * far];
+    return { from: { at: [x, y + 0.08], up: 0.12 }, to: { at: end, up: 0.02 }, wide: this.is.wide, sag: 0.35, flung: 0,
+      own: [7, 52], frays: true };
+  }
   shown(rats: ReadonlyMap<number, Rat>, you: Point, still: boolean): Shown {
     return FireParts.all([FireParts.nothing, ...this.noose(rats, you, still),
       ...[...this.all].filter(([, o]) => !o.round || o.gone !== undefined)
@@ -56,8 +63,8 @@ export class HallRopes {
       const hand: Held = { at: you, up: 0.9 }, on: Held = { at, up }, { wide, sag } = HallRopes.is;
       const rope: Rope = { from: hand, to: on, wide, sag, flung: 0, own: [7, 20], frays: false };
       // The hand is no knot, which whoever is held would pull away from it.
-      const web = { key: `rope/${n}`, at, far: 1, knots: [], ropes: led ? [rope] : [], films: [],
-        caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since }],
+      const web = { key: `rope/${n}`, at, far: 1, knots: [], ropes: [led ? rope : HallRopes.loose(at, n)], films: [],
+        caught: [{ key: `${n}`, at, round, tall: Math.min(up * 1.6, 1.7), since, whole: !led }],
         ...gone !== undefined && { gone, fire: at } };
       // It is flung far quicker than a web is hung: they are held by it for no longer than that takes.
       const all = still ? WebSpell.still(web, since) : WebSpell.at(web, since);

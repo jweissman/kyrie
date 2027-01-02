@@ -20,7 +20,7 @@ export interface BuildLine { says: string; charms: readonly string[]; then?: str
 export interface BuildPlace { cell: string; slot: SlotName; when: string; thing?: string; wants: string }
 // One of their things, wherever it is: how many charms are on it; what it does in each place that it can go to; or, of
 // one that is worn, what wearing it changes, or why it cannot be worn. put: what a press of it does, where it is worn;
-// stays: it is moved by nobody. acts: it is a tool, and can be seen at work.
+// stays: it is moved by nobody. acts: a spell or a tool, which can be seen at work.
 // first: the place that it goes to, where no other is chosen.
 export interface BuildThing { id: string; name: string; dots: number; at: Readonly<Record<string, BuildLine>>;
   says: readonly string[]; put?: 'on' | 'off'; not?: string; stays?: true; acts?: true;
@@ -43,6 +43,8 @@ export class BuildTelling {
     area: 'A spell for many of them.', aura: 'A ward, or a spell for whoever touches you.',
     reaction: 'A ward, or a spell that answers a blow.', signature: '' };
   constructor(readonly pack: HallPack) { this.worn = new PackTelling(pack); }
+  // What a thing is, by its id on the page.
+  kind(id: string): string { return id === BuildTelling.own ? HallPack.first : this.pack.kind(id); }
   // What a thing that is found does, in the words its card has for it.
   says(kind: string, here = false): string {
     const { pack } = this, n = pack.sockets.findIndex(s => s.thing && pack.kind(s.thing) === kind);
@@ -155,6 +157,7 @@ export class BuildTelling {
   private get first(): BuildThing {
     const { pack } = this, id = HallPack.first;
     return { id: BuildTelling.own, name: pack.name(id), dots: this.charms(id).length + this.ways, says: [], stays: true,
+      acts: true,
       at: { [`place-${HallPack.signature}`]: { says: HallPlaces.of(id, 'signature')!.says,
         charms: this.on(id, 'signature') } } };
   }
@@ -182,7 +185,7 @@ export class BuildTelling {
       // The first spell is let go by the hand whenever no other is, and so it goes there only in place of another.
       const cells = this.cells.filter(c => HallPlaces.of(pack.kind(id), c.slot)
         && (id !== HallPack.first || c.n !== HallPack.signature || pack.stood(c.n)));
-      return { id, name, dots, says: [], ...HallPlaces.tool(pack.kind(id)) && { acts: true },
+      return { id, name, dots, says: [], acts: true,
         at: Object.fromEntries(cells.map(c => [`place-${c.n}`, this.line(id, c)])) };
     }
     return { id, name: item?.equipped ? `${name}, worn` : name, dots, at: {}, ...this.wears(id) };

@@ -32,8 +32,8 @@ export class HallReels {
     private readonly scene: HallScene) {}
   get on(): boolean { return this.shown.size > 0; }
   get weighs(): number { return this.reels.reduce((all, reel) => all + reel.weighs, 0); }
-  // The place of the one that is of no card: of a tool, on the page of their things, which may lie over a level.
-  static readonly tool = 9;
+  // The place of the one that is of no card: of a thing, on the page of their things, which may lie over a level.
+  static readonly thing = 9;
   // The canvas that a film is seen on, which is the one for its place among them.
   shows(film: Film, n: number, still: boolean): HTMLCanvasElement {
     const reel = this.reels[n] ??= new HallReel(this.hall);
@@ -49,8 +49,8 @@ export class HallReels {
     this.held.getContext('2d', { alpha: false })!.drawImage(from, 0, 0);
     from.after(this.held);
   }
-  // The films of a level are done with; or that of a tool is, and no other.
-  away(): void { for (const n of this.reels.keys()) { if (n !== HallReels.tool) { this.drops(n); } } }
+  // The films of a level are done with; or that of a thing is, and no other.
+  away(): void { for (const n of this.reels.keys()) { if (n !== HallReels.thing) { this.drops(n); } } }
   drops(n: number): void {
     const reel = this.reels[n];
     if (!reel || !this.shown.delete(reel)) { return; }

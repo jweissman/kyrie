@@ -111,7 +111,7 @@ describe('a flask of oil by the place that it stands in (DR-759)', () => {
   });
   test('in its films the oil lies there for a while, and they slip in it, before any fire comes', () => {
     for (const slot of HallPlaces.all(oil)) {
-      const film = HallFilm.tool(oil, slot, { start: [0, 0], level: 8 });
+      const film = HallFilm.thing(oil, slot, { start: [0, 0], level: 8 });
       const all = Array.from({ length: film.lasts }, () => film.on());
       const first = (is: (r: Receipt) => boolean): number => all.findIndex(some => some.some(is));
       const broke = first(r => r.kind === 'casts' && r.ability === oil);
@@ -125,8 +125,8 @@ describe('a flask of oil by the place that it stands in (DR-759)', () => {
   test('each tool has a film in each of its places, which is not the same without it', () => {
     for (const tool of ['rope', oil]) {
       for (const slot of HallPlaces.all(tool)) {
-        const how = { start: [0, 0], level: 8 } as const, [film, without] = [HallFilm.tool(tool, slot, how),
-          HallFilm.tool(tool, slot, { ...how, without: true })], ticks = Array.from({ length: film.lasts });
+        const how = { start: [0, 0], level: 8 } as const, [film, without] = [HallFilm.thing(tool, slot, how),
+          HallFilm.thing(tool, slot, { ...how, without: true })], ticks = Array.from({ length: film.lasts });
         const all = ticks.map(() => film.on()), other = ticks.map(() => without.on());
         expect(HallFilm.tells(all, other)).toBeDefined();
         if (tool === oil) { expect(all.flat().some(r => r.kind === 'ceases' && r.ability === oil && r.burnt)).toBe(true); }
