@@ -3,10 +3,9 @@ import type { ReaderApp } from './reader-app';
 
 // The arenas' page begun before the title's sword is pressed (OR-14392): two seconds went by with nothing seen from the
 // press to the first step, and it is the first thing that anyone meets who plays there. So it is laid out unseen once
-// the title has stood a while with nobody at anything, or as soon as the sword is pointed at or come to by the keys. It
-// makes all that it needs, draws nothing, and begins as it is shown (ArenasMain). Not where there is little to do it
-// by: a phone, whoever asks for less to be sent, or a page opened from a file, whose frames cannot tell each other
-// apart.
+// the title has stood a while with nobody at anything, or as soon as the sword is come to by the keys. It makes all
+// that it needs, draws nothing, and begins as it is shown (ArenasMain). Not where there is little to do it by: a phone,
+// whoever asks for less to be sent, or a page opened from a file, whose frames cannot tell each other apart.
 export class ArenasAhead {
   static readonly page = 'arenas/index.html';
   // What is said to it as it is shown.
@@ -31,8 +30,7 @@ export class ArenasAhead {
     clearTimeout(this.until);
     this.until = window.setTimeout(this.begins, ArenasAhead.stands);
   };
-  private readonly all = [['pointerover', this.toward], ['focusin', this.toward], ['pointerdown', this.again],
-    ['keydown', this.again]] as const;
+  private readonly all = [['focusin', this.toward], ['pointerdown', this.again], ['keydown', this.again]] as const;
   private ends(): void {
     clearTimeout(this.until);
     for (const [what, hears] of this.all) { window.removeEventListener(what, hears); }
