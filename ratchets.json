@@ -564,7 +564,7 @@
   "quantity.rung2": {"direction":"min","value":8},
   "quantity.sites": {"direction":"max","value":8},
   "quantity.staged": {"direction":"max","value":20},
-  "quantity.stranded": {"direction":"min","value":17},
+  "quantity.stranded": {"direction":"min","value":9},
   "quantity.strayed": {"direction":"min","value":0},
   "quantity.terrains": {"direction":"max","value":4},
   "quantity.trivial": {"direction":"min","value":26},
