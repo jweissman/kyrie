@@ -1,5 +1,0 @@
-Module pentrice "Gosse's Company" {
-  // The city wandered from the water (DR-731): one traveller put ashore at the Salt Quay, whom nobody there has met.
-  Company party "You" of 1 to 3 at salt_quay.
-  Initially Set quantity(party, gold) to 14. Initially Set quantity(party, rations) to 2.
-}

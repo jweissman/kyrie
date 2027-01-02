@@ -2283,7 +2283,7 @@ Feature: Dungeons and sites
       happens until interact, the portrait and the talk's own rows lie over the quay, and what was said is kept by the life; the page and the
       explorer offer the same rows there
     Status: open (1 Jan). Built: the three calls (src/frame/explored.ts), a life put ashore at the quay
-      (data/campaigns/dun-rierdan.campaign.json) and a herring-wife there, met by the page and the explorer alike
+      (data/campaigns/gosses-company.campaign.json, by its standing) and a herring-wife there, met by the page and the explorer alike
       (test/gosses-company-leads.test.ts); and the quay walked (web/reader/walked-reader.tsx, web/arenas/arena-life.ts,
       test/arena-people.test.ts, test/walked-browser.test.ts): she stands there, her portrait and rows lie over it at a press (a way out, which
       is walked there, is no row of them), and a door to it is behind the sword (L, "Dun Rierdan"); and in the Spectrum's dress the words lie over
@@ -2477,7 +2477,9 @@ Feature: Dungeons and sites
     How: the life's own company, a portrait each down the right side. Acceptance: two can be won in the village by what one does there; a press or a
       number goes over to one of them within a tenth of a second; what is asked then is asked by them, with their skills and things; the rest
       follow without standing in the way, or stay where they were told; after a load each is where they were
-    Status: open (1 Jan)
+    Status: open (1 Jan). Built, on the pages: Bettrys Isgar the wright, won by word of her father, and Lem Coyle of the players, won by walking
+      in beside him; the bell and the mill's wheel want her, the slab wants him and the bear, and the cross wants them both (data/adventures/gosses-company/road/met.kyr,
+      data/goings-on/players, test/gosses-company-leads.test.ts). To come: the portraits, the playing of each, and who asks by who is played: it goes by who is along
     When: M22-beta, Game
 
   @OR-14422 @P1 @requirement
@@ -2485,7 +2487,9 @@ Feature: Dungeons and sites
     Wanted: "Aristocrats and princes can still start in the big city so we can always get to it" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
     How: by the background chosen when a life is made. Acceptance: a noble begins in Dun Rierdan and a ploughman at Wending Cross, in the same world;
       each can go to the other's beginning by the road
-    Status: open (1 Jan)
+    Status: open (1 Jan). Built: the campaign says where a standing begins (CampaignManifest.begins, src/campaign/begun-where.ts): an aristocrat or a
+      prince at the Salt Quay, anybody else on the green, in one world that the road joins (test/gosses-company-leads.test.ts); the door behind the sword (L) opens the city.
+      To come: a life's making that asks it there, for the door is now the only thing that says a standing
     When: M22-beta, Game
 
   @OR-14423 @P1 @requirement

@@ -64,8 +64,7 @@ Module pentrice "Gosse's Company" {
   // ── The King's Road ──────────────────────────────────────────────────────────────────────────────────────────
   Place eastgate "the Eastgate" is room within pentrice outdoors.
   Passage east_street "East Street" is path between close and eastgate taking 5 minutes.
-  Passage kings_road "the King's Road" is road between eastgate and road_head taking 6 hours
-    opening when summoned(pentrice) "The Eastgate is a gate in a wall, and beyond it the road is a road to somewhere you have no business.".
+  Passage kings_road "the King's Road" is road between eastgate and road_head taking 6 hours.
   Passage river_gate_way "the road down to the River Gate" is road between road_head and river_gate taking 20 minutes.
   Passage gate_concourse "the Gate Street" is path between river_gate and concourse taking 5 minutes.
   Passage to_exchange "the Coin Stair" is path between concourse and exchange taking 5 minutes.
