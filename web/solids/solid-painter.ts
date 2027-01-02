@@ -4,12 +4,14 @@ import { ArenaWell } from '../arenas/arena-well';
 import type { GlCard, Target } from '../effects/gl-card';
 import { OwnEyes } from '../arenas/own-eyes';
 import { AiryPainter } from './airy-painter';
+import { SolidBlocks } from './solid-blocks';
 import { SolidLit } from './solid-lit';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
 import { heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned, sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
+import type { Block } from './solid-types';
 import { StoneNotes } from './stone-notes';
 import { laid, water, waterCorners, whole } from './solid-water';
 
@@ -34,6 +36,11 @@ export class SolidPainter {
   private readonly notes = new StoneNotes();
   private glass?: Glass;
   private full?: Glass;
+  // Of the last frame, for whoever measures it: how many blocks were asked for, and how many faces there are in those;
+  // and how many faces the lamp or the sun saw, which are drawn once and never again.
+  blocks = 0;
+  seen = 0;
+  cast = 0;
   constructor(private readonly card: GlCard) {}
   // Its programs, its faces and its light, before they are wanted.
   async ahead({ storeyed }: Arena, wait: () => Promise<unknown>): Promise<void> {
@@ -93,15 +100,18 @@ export class SolidPainter {
     const wet = Number.isFinite(place.edge);
     if (wet) {
       this.glass = this.sized(this.glass, [Math.ceil(wide / 2), Math.ceil(tall / 2)]);
-      this.onto(this.glass, () => { this.solids(kept, { ...told, flip: [place.water, 1, up, 0] }); });
+      const turned = { ...told, flip: [place.water, 1, up, 0] };
+      this.onto(this.glass, () => { this.solids(kept, turned, SolidBlocks.seen(place.solids.blocks, turned)); });
     }
     this.full = this.sized(this.full, [wide, tall]);
+    const seen = SolidBlocks.seen(place.solids.blocks, told);
+    [this.blocks, this.seen, this.cast] = [seen.length, SolidBlocks.faces(seen), scene.cast];
     this.onto(this.full, () => {
       if (OwnEyes.on) { this.heaven(kept, told); }
       // What the first kept is coloured and nothing else, so that what is open about whoever plays stays so.
-      this.nearest(kept, told);
+      this.nearest(kept, told, seen);
       gl.depthFunc(gl.EQUAL);
-      this.solids(kept, told);
+      this.solids(kept, told, seen);
       if (place.airy) { this.airy!.coloured(place.airy, told, scene.pictures); }
       gl.depthFunc(gl.LEQUAL);
       if (place.airy) { this.airy!.mist(place.airy, told, scene.pictures); }
@@ -127,15 +137,15 @@ export class SolidPainter {
     gl.bindVertexArray(null); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.enable(gl.DEPTH_TEST); gl.depthMask(true);
   }
-  private nearest({ scene, by }: Kept, told: Told): void {
+  private nearest({ scene, by }: Kept, told: Told, seen: readonly Block[]): void {
     const { card: { gl } } = this;
     gl.enable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(false, false, false, false);
     by.near.use(told);
-    scene.draw();
+    scene.draw(seen);
     if (scene.place.airy) { this.airy!.nearest(scene.place.airy, told); }
     gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE); gl.colorMask(true, true, true, true);
   }
-  private solids({ scene, by }: Kept, told: Told): void { by.solid.use(told, scene.pictures); scene.draw(); }
+  private solids({ scene, by }: Kept, told: Told, seen: readonly Block[]): void { by.solid.use(told, scene.pictures); scene.draw(seen); }
   // On the canvas, with the depth of each point, and the card left as the rest of the hall has it.
   private laid({ by, scene: { place: { lamp: [x, y, z], day } } }: Kept, { eye, page, flip, well }: Told,
     shown: WebGLTexture): void {

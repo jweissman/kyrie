@@ -1,0 +1,80 @@
+import type { Block, U, V } from './solid-types';
+
+type Told = Readonly<Record<string, readonly number[]>>;
+
+// A place of solids in blocks, so that the card is asked only for those that are in sight (OR-14424). A face is in the
+// block that its own middle is in. They go row by row, so that neighbours in sight are asked for together.
+export class SolidBlocks {
+  static readonly wide = 16;
+  // Further off than this nothing is drawn for whoever sees the place from their own eyes (seeing, in solid-shader).
+  private static readonly far = 100;
+  // corners: so many numbers to each, the first three being where it is.
+  static sorted(order: readonly number[], corners: readonly number[], each: number, first = 0): { order: number[]; blocks: Block[] } {
+    const all = new Map<number, number[]>(), at = (i: number, n: number): number => Math.fround(corners[order[i]! * each + n]!);
+    for (let i = 0; i < order.length; i += 3) {
+      const [x, y] = [0, 1].map(n => Math.floor((at(i, n) + at(i + 1, n) + at(i + 2, n)) / 3 / this.wide)) as [number, number];
+      const key = y * 4096 + x, had = all.get(key);
+      if (had) { had.push(i); } else { all.set(key, [i]); }
+    }
+    const out: number[] = [], blocks: Block[] = [];
+    for (const [, faces] of [...all].sort(([a], [b]) => a - b)) {
+      const from = first + out.length, lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (const face of faces) {
+        for (let i = face; i < face + 3; i++) {
+          out.push(order[i]!);
+          for (const n of [0, 1, 2]) { lo[n] = Math.min(lo[n]!, at(i, n)); hi[n] = Math.max(hi[n]!, at(i, n)); }
+        }
+      }
+      blocks.push({ from, many: faces.length * 3, lo: lo as unknown as V, hi: hi as unknown as V });
+    }
+    return { order: out, blocks };
+  }
+  // Those that any of may be seen in a frame, as the shader is told of it: from over the place, turned over in its
+  // water, or from somebody's own eyes. Each corner of a block's box is put where the shader puts it, and the block is
+  // left out only where all of them are past the same side of the view.
+  static seen(blocks: readonly Block[], told: Told): Block[] {
+    const put = told.looks?.[3] ? this.eyes(told) : this.over(told);
+    return blocks.filter(({ lo, hi }) => {
+      const past = [true, true, true, true, true, true];
+      for (let i = 0; i < 8; i++) {
+        const [x, y, w] = put([i & 1 ? hi[0] : lo[0], i & 2 ? hi[1] : lo[1], i & 4 ? hi[2] : lo[2]]);
+        const out = [x > w, x < -w, y > w, y < -w, w <= 0, w > this.far * (told.looks?.[3] ? 1 : Infinity)];
+        for (const [n, is] of out.entries()) { past[n] &&= is; }
+      }
+      return !past.includes(true);
+    });
+  }
+  // Where a place is on the view, before it is parted by how far off it is; that last.
+  private static over({ eye = [], page = [], flip = [] }: Told): (at: V) => V {
+    const [left, top, scale, focal] = eye as [number, number, number, number];
+    const [mx, my, wide, tall] = page as [number, number, number, number], [water, turned, up] = flip as [number, number, number];
+    return ([x, y, z]) => {
+      const high = (turned > 0.5 ? 2 * water - z : z) - up, w = 1 - high * scale / focal;
+      const [a, b] = [left + x * scale - mx, top + (y - 1.15 * high) * scale - my];
+      return [(mx * w + a) / wide * 2 - w, (my * w + b) / tall * 2 - w, w];
+    };
+  }
+  private static eyes({ head = [], looks = [], page = [], flip = [] }: Told): (at: V) => V {
+    const [yaw, pitch, lens] = looks as [number, number, number], [c, s] = [Math.cos(yaw), Math.sin(yaw)];
+    const [n, m] = [Math.cos(pitch), Math.sin(pitch)], thin = lens * page[3]! / page[2]!;
+    return ([x, y, z]) => {
+      const [p, q, r] = [x - head[0]!, y - head[1]!, (flip[1]! > 0.5 ? 2 * flip[0]! - z : z) - head[2]!];
+      return [(q * c - p * s) * thin, (r * n - (p * c + q * s) * m) * lens, (p * c + q * s) * n + r * m];
+    };
+  }
+  // Those that a lamp reaches, which sees so far.
+  static near(blocks: readonly Block[], [x, y, z]: V, far: number): Block[] {
+    return blocks.filter(({ lo, hi }) => Math.hypot(Math.max(lo[0] - x, 0, x - hi[0]), Math.max(lo[1] - y, 0, y - hi[1]),
+      Math.max(lo[2] - z, 0, z - hi[2])) < far);
+  }
+  // Where to begin and how many to ask for, one after another: as few askings as there can be.
+  static runs(blocks: readonly Block[]): U[] {
+    const runs: [number, number][] = [];
+    for (const { from, many } of blocks) {
+      const last = runs.at(-1);
+      if (last && last[0] + last[1] === from) { last[1] += many; } else { runs.push([from, many]); }
+    }
+    return runs;
+  }
+  static faces(blocks: readonly Block[]): number { return blocks.reduce((sum, b) => sum + b.many, 0) / 3; }
+}
