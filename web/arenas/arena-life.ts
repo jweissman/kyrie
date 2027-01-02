@@ -71,6 +71,8 @@ export class ArenaLife {
     // Nothing is done twice, and nobody goes on, until what came of it is told.
     this.told = { ...told, held: true };
     this.page?.holds(true);
+    // And the floor as it is seen now, for a page that has it behind what is said (ZxFloor).
+    this.page?.pictured(still => { parent.postMessage({ kyrie: 'life-still', still }, '*'); });
     parent.postMessage({ kyrie: 'life-press', row }, '*');
     return true;
   }

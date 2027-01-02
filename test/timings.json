@@ -3114,6 +3114,7 @@
     "test/found-by-known-name.test.ts": 2030,
     "test/small/village.test.ts": 6290,
     "test/small/place-rows-gathered.test.ts": 1700,
+    "test/small/places-roofed.test.ts": 1400,
     "test/village-pages.test.ts": 109101,
     "test/small/village-hours.test.ts": 4200,
     "test/village-folk.test.ts": 15000,
@@ -3309,6 +3310,7 @@
     "test/hall-arms.test.ts": 900,
     "test/hall-arts.test.ts": 700,
     "test/press-seen.test.ts": 1900,
-    "test/solids-level.test.ts": 5600
+    "test/solids-level.test.ts": 5600,
+    "test/small/zx-floor.test.ts": 1224
   }
 }

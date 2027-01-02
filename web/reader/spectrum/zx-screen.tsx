@@ -11,6 +11,7 @@ import { ZxAttention } from './zx-attention';
 import { ZxConsole } from './zx-console';
 import { ZxSky } from './zx-sky';
 import { ZxField, type ZxFieldParts } from './zx-field';
+import { ZxFloor } from './zx-floor';
 import type { ZxOurs } from './zx-company';
 import { ZxColour } from './zx-colour';
 import { ZxJuice } from './zx-juice';
@@ -136,6 +137,8 @@ export class ZxScreen {
     const amiss = useContext(ZxConsole.Warned).filter(w => parts.field && w.id !== 'unkept').map(w => w.said).join(' ');
     const air = ZxSky.asked(useContext(ZxSky.Air), parts.kind), colour = useContext(ZxColour.Asked);
     const ink = colour ? ZxColour.ink(colour.mode, colour.at, parts.kind) : undefined;
+    // Whoever is spoken with where one walks stands on a still of the floor (ZxFloor).
+    const still = useContext(ZxFloor.Under), floor = ZxFloor.kinds.has(parts.kind) ? still : undefined;
     const text = <><ZxScreen.Heading said={ZxScreen.heading(parts, grid)} /><ZxScreen.Words parts={parts} grid={grid} /></>;
     // The hand come to another row: what was said of the last one goes with it.
     const attend = (n: number) => { if (n !== lit) { say(undefined); } light(n); };
@@ -150,7 +153,8 @@ export class ZxScreen {
       width: `${grid.cols * grid.cell}px`, height: `${grid.rows * grid.cell}px` } as CSSProperties;
     return <div className={`zx zx-${parts.kind}${parts.picture ? ' pictured' : ''}${parts.named ? ' named' : ''}${grid.phone ? ' phone' : ''}`} id="page"
       data-page={parts.kind} data-template={parts.kind} aria-busy={parts.busy ? true : undefined} style={vars}>
-      {parts.picture && <ZxPainting.View src={parts.picture.src} grid={ZxGrids.bleed(grid)} kind={parts.kind} {...air ? { air } : {}}
+      {parts.picture && floor !== undefined && <ZxFloor.View still={floor} picture={parts.picture} grid={grid} {...ink ? { ink } : {}} />}
+      {parts.picture && floor === undefined && <ZxPainting.View src={parts.picture.src} grid={ZxGrids.bleed(grid)} kind={parts.kind} {...air ? { air } : {}}
         {...ink ? { ink } : {}}
         {...parts.picture.focus !== undefined ? { focus: parts.picture.focus } : {}}
         {...parts.picture.sitter ? { sitter: ZxPainting.held(parts.picture, ZxGrids.bled(ZxGrids.clear(grid, !!parts.field)),
