@@ -40,7 +40,8 @@ export class AtlasCensus {
   // The careful player's first act on s0 in the brothers' errand, asked for by name as a tester's ?origin= asks it (a
   // rolled life's reason is drawn by who it is: CreationFlow.circumstance): the priest who has the letter, the green,
   // the healer's house and the soldier there, the trader at the gate, and up the old ride to the fallen stones and down
-  // to the stair under them. Each a row's words as the one menu draws them, matched from its start.
+  // to the stair under them. Each a row's words as the one menu draws them, matched from its start, or the act
+  // that it does.
   // A talk the four lead for a word says it as it opens, at one press (Samwise's letter), no step of its own (OR-2324);
   // told the company is bound for the stones, Finnan asks who goes with it, and is answered (OR-10824); and a talk is
   // turned from with nothing done, no leave taken (OR-13285, OR-9744).
@@ -51,8 +52,10 @@ export class AtlasCensus {
   // this walk's end; test/missing-bell holds the witness's word, told as told, to its grounds.
   // And on 1 January: Finnan answers what the company chose to ask, and puts his own when he is next met and spoken
   // with (OR-14094), so the walk goes out to the green and back to him.
-  static readonly steps: readonly string[] = ['Talk to Samwise', 'Leave it there', 'To Streamhold green',
-    'Resolve to read what is written', "To Finnan's house", 'Talk to Finnan', 'Leave it there',
+  // And on the 2nd: the letter is given by its own row (OR-14262, a row is called by the act it does), where the talk
+  // it was said in had been opened and left again; so it and the errand taken up are asked for by what they do.
+  static readonly steps: readonly string[] = ['origin__give_letter', 'To Streamhold green',
+    'follow:origin__errand', "To Finnan's house", 'Talk to Finnan', 'Leave it there',
     'To Streamhold green', "To Finnan's house", 'Talk to Finnan',
     'Say you are going up to the old stones', 'Say you know no one here', 'Ask about the old woods',
     'Ask who would come along', 'Leave it there', 'Talk to Thea', 'Ask Thea to join', 'Leave it there',
@@ -86,7 +89,8 @@ export class AtlasCensus {
   // Or what a talk is left by, which its page draws apart from its rows (TalkAsked.dismiss).
   private static row(f: Frame, step: string): Choice | undefined {
     const away = f.question?.talk?.dismiss;
-    return [...this.rows(f).rows, ...away ? [away] : []].find(r => r.label.startsWith(step));
+    return [...this.rows(f).rows, ...away ? [away] : []]
+      .find(r => (r.command ?? r.id) === step || r.label.startsWith(step));
   }
   private static async press(host: EngineHost, row: Choice): Promise<Frame> {
     const command = row.command ?? row.id;
