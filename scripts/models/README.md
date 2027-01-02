@@ -126,7 +126,9 @@ portrait replaces the basic 110 triangles of the head with 198, including the ne
 separate. The detailed eye rim, nose, ears and lips share the rest pose and shader of the common head.
 Each vertex still takes at most two displacements. Normals stay at their rest values.
 
-The irises share their borders with the whites and lids. The beard rim follows the same landmarks,
+Compare the two 45° views. The outline dips under the brow, meets the far eye and comes out again
+at the cheekbone. Both brows share their edges with the skin. The irises meet the whites and lids.
+The beard rim follows the same landmarks,
 bones and displacements as the face. Turn Hector and the Priest past profile and tilt up under the jaw,
 then compare the fuller cut on Merlin and the Smith. Change jaw width, lip fullness and chin projection.
 At extreme combinations the interior of a beard or a lid can still intersect the face. The paintings give one
