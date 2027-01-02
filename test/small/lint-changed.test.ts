@@ -27,6 +27,14 @@ describe('the inner loop lints what changed (OR-9508)', () => {
     }
   });
 
+  // Over `.` eslint held one program of the whole tree, and ran out of node's 4 GB every night from 31 December.
+  test('the whole tree is linted in shares, every file in one and none ignored', () => {
+    const files = Array.from({ length: LintChanged.share * 2 + 1 }, (_, i) => `src/${i}.ts`);
+    const shares = LintChanged.shares([...files, 'README.md', 'out/e.js', 'src/0.ts']);
+    expect(shares.map(s => s.length)).toEqual([LintChanged.share, LintChanged.share, 1]);
+    expect(shares.flat()).toEqual([...files].sort());
+  });
+
   test('no origin/main to compare with lints the whole tree', () => {
     expect(LintChanged.choose(null)).toBe('all');
   });

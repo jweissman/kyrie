@@ -7,7 +7,9 @@
 // always in CI (`bun run lint`, the check job), so what a gate lints does not shrink.
 // Since 30 December the program is of the changed files and what they import, and not of the tree (OR-13821): nine
 // files took 2.1 GB and 12.5 s, and take 1.2 GB and 7.6 s; one took 2 GB, and takes 0.9.
-//   bun scripts/lint-changed.ts          (run by `bun run lint:fast`, a part of check:fast)
+// And since 2 January the whole tree is linted so too, a share of its files at a time, each share's program its own:
+// eslint over `.` held one program of some 9,000 files, and had run out of node's 4 GB every night from 31 December.
+//   bun scripts/lint-changed.ts [--all]  (run by `bun run lint:fast`, a part of check:fast; --all by `bun run lint`)
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 
 export class LintChanged {
@@ -35,21 +37,45 @@ export class LintChanged {
     return [...new Set(changed)].filter(f => LintChanged.lintable.test(f) && !LintChanged.ignored.test(f)).sort();
   }
 
-  static async main(): Promise<number> {
-    const files = process.env['KYRIE_LINT_ALL'] ? 'all' : LintChanged.choose(await LintChanged.changed());
+  // The whole tree's files in shares, those that lie together in one, for they import much the same.
+  static readonly share = 1200;
+  static shares(files: string[]): string[][] {
+    const all = [...new Set(files)].filter(f => LintChanged.lintable.test(f) && !LintChanged.ignored.test(f)).sort();
+    return Array.from({ length: Math.ceil(all.length / LintChanged.share) },
+      (_, i) => all.slice(i * LintChanged.share, (i + 1) * LintChanged.share));
+  }
+
+  static async main(whole = false): Promise<number> {
+    const files = whole || process.env['KYRIE_LINT_ALL'] ? 'all' : LintChanged.choose(await LintChanged.changed());
     if (files !== 'all' && files.length === 0) {
       console.log('lint: no file changed against origin/main');
       return 0;
     }
-    const existing = files === 'all' ? ['.'] : files.filter(f => existsSync(f));
-    console.log(files === 'all' ? 'lint: the whole tree' : `lint: ${existing.length} files changed against origin/main`);
-    const env = { ...process.env, NODE_OPTIONS: `${process.env['NODE_OPTIONS'] ?? ''} ${LintChanged.heap}`.trim() };
-    if (files !== 'all') {
-      mkdirSync('node_modules/.cache/eslint', { recursive: true });
-      writeFileSync(LintChanged.program, JSON.stringify(LintChanged.programOf(existing)));
+    const named = files === 'all' ? LintChanged.shares(await LintChanged.tree()) : [files];
+    console.log(files === 'all' ? `lint: the whole tree, ${named.flat().length} files in ${named.length} shares`
+      : `lint: ${files.length} files changed against origin/main`);
+    let status = 0;
+    for (const share of named) {
+      // Each is linted, whatever the one before had to say.
+      const told = await LintChanged.lint(share.filter(f => existsSync(f)));
+      status ||= told;
     }
-    const child = Bun.spawn([...LintChanged.eslint, ...files === 'all' ? [] : LintChanged.config, ...existing], { stdout: 'inherit', stderr: 'inherit', env });
-    return await child.exited;
+    return status;
+  }
+
+  private static async lint(files: string[]): Promise<number> {
+    mkdirSync('node_modules/.cache/eslint', { recursive: true });
+    writeFileSync(LintChanged.program, JSON.stringify(LintChanged.programOf(files)));
+    const env = { ...process.env, NODE_OPTIONS: `${process.env['NODE_OPTIONS'] ?? ''} ${LintChanged.heap}`.trim() };
+    return Bun.spawn([...LintChanged.eslint, ...LintChanged.config, ...files],
+      { stdout: 'inherit', stderr: 'inherit', env }).exited;
+  }
+
+  // Every file there is, kept or not yet kept.
+  private static async tree(): Promise<string[]> {
+    const listed = await LintChanged.git(['ls-files', '--cached', '--others', '--exclude-standard']);
+    if (!listed) { throw new Error('lint: the tree could not be listed'); }
+    return listed.split('\n');
   }
 
   // The paths changed since the merge base with origin/main, committed or not, and the untracked ones not ignored.
@@ -68,4 +94,4 @@ export class LintChanged {
     return status === 0 ? out : null;
   }
 }
-if (import.meta.main) { process.exitCode = await LintChanged.main(); }
+if (import.meta.main) { process.exitCode = await LintChanged.main(process.argv.includes('--all')); }
