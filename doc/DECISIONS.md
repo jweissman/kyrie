@@ -7158,3 +7158,16 @@ of its things was let go (ArenaSheets), so that they were drawn and were nothing
 - **No new way of drawing, walking or pointing is begun** where there is one. What an old one lacks is added to it.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-one-engine-and-the-village-walked.md). Adds to: DR-692, DR-754, DR-752. Rows: OR-14337, OR-14428.
+
+### DR-757 · A road is walked between the village and the city, through a great forest, over ground that rises and falls · 2027-01-01 · active
+The owner, 1 January: "I'd love to be able to travel on a road between the city and the town, maybe through a big forest -- itself probably a good design exercise, roots and some terrain height/biome changes etc".
+The lead's calls, which can be taken back:
+
+- **It is one long walk in five countries,** each known by its ground, its trees and its light: the hedged fields that the village's east road goes out by; a beech wood, where the road is sunk between banks and roots cross it; a ravine
+  with a brook, and a way over and a way through; pines on the height, and there, between the trunks, the city seen for the first time; and open heath, going down to the King's Road and the gate.
+- **The day goes by along it.** One leaves the village in the morning and comes to the gate at dusk: how far one has walked is how late it is. No clock and no map is added.
+- **Ground that rises and falls is one thing of the engine,** a height asked for at any place. Feet, eyes, things, shadows and water read it, and a stair is a case of it; it serves the village's rise and the gardens afterwards.
+- **It is composed whole and rough first** (DR-751), as a great place with its budget (DR-753); what moves is the near leaf and the water, and the rest is baked. A forest is read by its trunks, its roots and the light between them, and not by how many leaves it has.
+- **A few things are met and no more:** one to speak with, one to find off the road, one that is only seen. There is no fight on it that one cannot walk round.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-road-through-the-forest.md). Adds to: DR-752, DR-753, DR-756. Row: OR-14429.

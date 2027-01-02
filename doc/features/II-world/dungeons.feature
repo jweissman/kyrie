@@ -2540,6 +2540,16 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14429 @P1 @requirement
+  Scenario: The road between Wending Cross and Dun Rierdan is walked from end to end, through a great forest
+    Wanted: "travel on a road between the city and the town, maybe through a big forest ... roots and some terrain height/biome changes" | the owner, 1 January (asks/2027-01-01-a-road-through-the-forest.md; DR-757)
+    How: one long place of solids, in five countries, over a ground whose height is asked for at any place. Acceptance: walked from the
+      village's east road to the King's Road without leaving the page; the ground rises and falls by at least six squares and nobody floats
+      over it or sinks; no frame over 25 ms after the first seconds at 1622x1138; the five are told apart in stills with no words; the
+      light is later at each of them than at the last
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
