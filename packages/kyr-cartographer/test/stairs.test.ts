@@ -40,8 +40,8 @@ describe('a stair is a body', () => {
       new StairCut(dark, shape, { floor }).paint();
       new StairCut(lit, shape, { floor, lit: true }).paint();
       expect(mean(dark, foot)).toBeLessThan(mean(dark, head) * 0.6);
-      // Of one that comes toward the eye the foot is under the near edge, and only its glow is seen.
-      expect(mean(lit, foot) / mean(lit, foot, 2)).toBeGreaterThan(side === 1 ? 1.15 : 1.6);
+      // Of one that comes toward the eye or goes straight from it the foot is mostly hidden, and only its glow is seen.
+      expect(mean(lit, foot) / mean(lit, foot, 2)).toBeGreaterThan(side % 2 ? 1.15 : 1.6);
       expect(mean(lit, head) / mean(lit, head, 2)).toBeLessThan(1.3);
     }
   });
