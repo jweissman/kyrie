@@ -16,7 +16,8 @@ class Films {
     return all.filter(([, offers, more]) => {
       const how: Filming = { ...this.late, ...more }, film = HallFilm.of(offers, how, 0)!;
       const without = HallFilm.of(offers, { ...how, without: true }, 0)!, ticks = Array.from({ length: film.lasts });
-      return HallFilm.tells(ticks.map(() => film.on()), ticks.map(() => without.on())) === undefined;
+      return HallFilm.tells(ticks.map(() => film.seen(film.on())),
+        ticks.map(() => without.seen(without.on()))) === undefined;
     }).map(([name]) => name);
   }
   static get spells(): Asked[] {

@@ -37,7 +37,9 @@ export interface Page { size: [number, number]; canvas: readonly [number, number
   still: boolean; spared?: number;
   // Whether whoever draws it has lights. Nobody else is told of the dusk, nor of any light there is in it, and for them
   // none of that is worked out (OR-14296): theirs is the way out for a slow machine.
-  lit: boolean }
+  lit: boolean;
+  // Whether it is of a film (HallReels), for which the pictures that there are do, of whatever size they are.
+  small?: true }
 // The pictures made for one size of square.
 interface Made { unit: number; rats: HTMLCanvasElement; lines: readonly HTMLCanvasElement[] }
 
@@ -62,7 +64,7 @@ export class HallScene {
   private readonly mades = new Map<number, Made>();
   private static readonly sizes = 6;
   // play: what goes on in it; it can be given another (HallReels).
-  constructor(private play: HallPlay, private readonly lens: ArenaLens) {
+  constructor(public play: HallPlay, private readonly lens: ArenaLens) {
     const { calling } = play, one = new ArenaPerson({ [calling]: { ...ArenaPerson.nobody,
       holds: calling === 'mage' ? 'staff' : 'sword' } });
     one.becomes(calling);
@@ -70,9 +72,9 @@ export class HallScene {
   }
   // The pictures for the size that is seen, once the view has come to it, and for the last few that were: the films
   // of a level are each of another (HallReels).
-  private pictures(points: number): Made {
+  private pictures(points: number, small = false): Made {
     const { lens, mades } = this, unit = Math.round(lens.scale * points), had = mades.get(unit);
-    if (!had && this.made && !lens.resting) { return this.made; }
+    if (!had && this.made && (small || !lens.resting)) { return this.made; }
     const made = had ?? { unit, rats: HallPictures.rats(unit), lines: HallPictures.lines(unit) };
     mades.set(unit, made);
     if (mades.size > HallScene.sizes) { mades.delete(mades.keys().next().value!); }
@@ -235,12 +237,12 @@ export class HallScene {
   }
   frame(page: Page): Frame {
     const { size, canvas, points, seconds, still, spared, lit } = page, { at } = this.play.walk;
-    const ms = (seconds - this.last) * 1000;
+    const ms = Math.max(0, seconds - this.last) * 1000;
     this.last = seconds;
     const { play, play: { rats } } = this, by = [at, ...HallUnder.near(rats, at)];
     const floor = this.floor?.laid({ size, points, by, ms }) ?? { tiles: [], over: [], things: [] };
     const { jar, place } = floor;
-    const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points);
+    const { play: { walk, swing, ready }, lens } = this, made = this.pictures(points, page.small);
     const who = this.stood(points), lights = lit ? this.lights(page) : undefined;
     const spells = lit ? this.burns(page) : undefined;
     const stones = [...this.stones.aims(rats, at), ...this.stones.things(play.stones, walk, lit)];

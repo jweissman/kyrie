@@ -3,29 +3,33 @@ import type { Frame } from '../arena-painter';
 import type { HallFloor } from './hall-floor';
 import type { HallPlay } from './hall-play';
 import { HallReel } from './hall-reel';
-import { HallScene } from './hall-scene';
+import type { HallScene } from './hall-scene';
 import type { Film } from './hall-told';
 
 // How the page is while they are shown, and whoever draws the hall: what it paints is then on its canvas.
-interface Shown { points: number; lit: boolean; still: boolean; floor: HallFloor;
+interface Shown { points: number; seconds: number; lit: boolean; still: boolean; floor: HallFloor;
   paints(frame: Frame): HTMLCanvasElement | undefined }
 
 // The moving pictures of a level (HallReel), drawn by whoever draws the hall, and with its floor and its lights, while
 // the hall itself stands still: one after another on the one canvas, where each is kept as it is drawn. Once all of
 // them are, nothing more is drawn. What was last seen of the hall lies over that canvas meanwhile (held).
 export class HallReels {
-  // For how long they are drawn in a frame, in milliseconds: the last of them is begun before that is over. And how
-  // many pictures each that goes has before it.
-  private static readonly is = { long: 5, ahead: 4 } as const;
+  // For how long they are drawn in a frame, in milliseconds: the last of them is begun before that is over. From how
+  // long a picture the page is slow: then more are drawn in a frame, as nobody goes anywhere meanwhile, and each film
+  // is a short one. How many pictures each that goes has before it; and the longest time that goes by at once.
+  private static readonly is = { long: 9, slow: 5, most: 40, ahead: 4, gap: 200 } as const;
   // Kept from one level to the next: a play has much that it makes once.
   private readonly reels: HallReel[] = [];
   private readonly shown = new Set<HallReel>();
   // Which of them is pointed at.
   private chosen = 0;
-  private scene?: HallScene;
+  // How long the quickest picture took, in milliseconds.
+  private took = Infinity;
   private seconds = 0;
+  private last = -Infinity;
   readonly held = document.createElement('canvas');
-  constructor(private readonly hall: HallPlay, private readonly lens: ArenaLens) {}
+  constructor(private readonly hall: HallPlay, private readonly lens: ArenaLens,
+    private readonly scene: HallScene) {}
   get on(): boolean { return this.shown.size > 0; }
   get weighs(): number { return this.reels.reduce((all, reel) => all + reel.weighs, 0); }
   // The canvas that a film is seen on, which is the one for its place among them.
@@ -50,13 +54,17 @@ export class HallReels {
   }
   // The hall is drawn again.
   lets(): void { if (this.held.isConnected) { this.held.remove(); } }
+  private get slow(): boolean { return this.took < Infinity && this.took > HallReels.is.slow; }
   // They go on by what there is of them, and a little more of them is drawn.
-  draws(ms: number, how: Shown): void {
-    const since = performance.now();
-    for (const reel of this.shown) { reel.plays(ms); }
+  draws(how: Shown): void {
+    const since = performance.now(), { long, most, gap } = HallReels.is, ms = Math.min(gap, since - this.last);
+    this.last = since;
+    this.seconds = Math.max(this.seconds, how.seconds);
     for (let next = this.next(); next && this.draw(next, how); next = this.next()) {
-      if (performance.now() - since > HallReels.is.long) { return; }
+      if (performance.now() - since > (this.slow ? most : long)) { break; }
     }
+    for (const reel of this.shown) { reel.plays(ms); }
+    this.scene.play = this.hall;
   }
   // Which of them is drawn next: whichever is pointed at, until it is well ahead of what is seen of it; then any that
   // has no picture yet; then any that would have to wait; and then one after another, until each is whole.
@@ -69,18 +77,19 @@ export class HallReels {
   }
   // Whether there was anywhere to draw it.
   private draw(reel: HallReel, { points, lit, still, floor, paints }: Shown): boolean {
-    const { lens } = this, next = reel.next(points);
+    const { lens, scene } = this, since = performance.now(), next = reel.next(points, this.slow);
     if (!next) { return false; }
-    const { size, dots: canvas } = next, was = lens.points, scene = this.scene ??= new HallScene(reel.play, lens);
+    const { size, dots: canvas } = next, was = lens.points;
     Object.assign(scene, { play: reel.play, floor });
     lens.points = next.points;
     lens.given(size, lens.whole(next.scale));
     Object.assign(lens, { at: [...reel.at], resting: true });
     this.seconds += reel.every;
-    const from = paints({ ...scene.frame({ size, canvas, points: next.points, seconds: this.seconds, still, lit }),
-      part: true });
+    const from = paints({ ...scene.frame({ size, canvas, points: next.points, seconds: this.seconds, still, lit,
+      small: true }), part: true });
     lens.points = was;
     if (from) { reel.keeps(from); }
+    this.took = Math.min(this.took, performance.now() - since);
     return !!from;
   }
 }
