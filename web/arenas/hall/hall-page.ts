@@ -90,7 +90,7 @@ export class HallPage implements OnStage {
   private async readies(): Promise<boolean> {
     const { painters, page, play: { room: { arena } } } = this;
     const by = this.small || painters.now.ahead ? painters.now : painters.other();
-    await Promise.all([painters.ready({ arena, canvas: page.dots }, HallPage.waits, () => false),
+    await Promise.all([painters.ready({ arena, canvas: page.dots, fought: true }, HallPage.waits, () => false),
       this.floor(by ?? painters.now).ready?.()]);
     return !!painters.other();
   }

@@ -38,6 +38,21 @@ export class HandToEyeReads {
     const times = [this.key, ...this.after.filter(s => s.shown - this.key <= until).map(s => s.shown)];
     return Math.max(0, ...times.slice(1).map((t, i) => t - times[i]!));
   }
+  // A page opened: how long until there is a picture of it, and until whoever plays is seen to walk. And from then on,
+  // for so long: the longest that one picture stood, and how many stood longer than a screen's frame and a half.
+  opening(long = 6000): { shown: Read; longest: Read; late: Read } {
+    const walks = this.seen.findIndex((s, i) => i > 0 && this.so('stepped', s, this.seen[i - 1]!));
+    const first = this.seen.find(s => s.paints > 0), from = this.seen[walks];
+    if (!first || !from) { throw new Error('Nobody was seen to walk as it was opened'); }
+    const shown = { sign: first.shown - this.key, whole: from.shown - this.key, gap: 0 };
+    return { shown, ...HandToEyeReads.evenly(this.seen.slice(walks), long) };
+  }
+  static evenly(seen: readonly Seen[], long: number): { longest: Read; late: Read } {
+    const until = (seen[0]?.shown ?? 0) + long, times = seen.filter(s => s.shown <= until).map(s => s.shown);
+    const stood = times.slice(1).map((t, i) => t - times[i]!), gap = Math.max(0, ...stood);
+    return { longest: { sign: gap, gap }, late: { sign: stood.filter(ms => ms > this.late).length, gap } };
+  }
+  private static readonly late = 25;
   private so(what: So, now: Seen, was: Seen): boolean {
     switch (what) {
       case 'said': return now.words !== was.words;

@@ -23,6 +23,7 @@ class HandToEyePage {
   private readonly all: Seen[] = [];
   private readonly keys: Pressed[] = [];
   private readonly asks = window.requestAnimationFrame.bind(window);
+  private on?: Document;
   private queue = new Map<number, FrameRequestCallback>();
   private last?: Omit<Seen, 'shown'>;
   private painted?: Frame;
@@ -32,10 +33,21 @@ class HandToEyePage {
   constructor() {
     window.requestAnimationFrame = this.asked.bind(this);
     window.cancelAnimationFrame = this.lets.bind(this);
+    this.begins();
+  }
+  // A page within a page has the window of the empty one that it was at first, and begins in that; but its frames and
+  // its keys end with it. So it is begun again as the page that has come there asks for its first frame.
+  private begins(): void {
+    if (this.on === document) { return; }
+    this.on = document;
     for (const what of ['keydown', 'keyup', 'click']) { window.addEventListener(what, this.hears.bind(this), true); }
     this.asks(this.frame.bind(this));
   }
-  private asked(does: FrameRequestCallback): number { this.queue.set(++this.id, does); return this.id; }
+  private asked(does: FrameRequestCallback): number {
+    this.begins();
+    this.queue.set(++this.id, does);
+    return this.id;
+  }
   private lets(id: number): void { this.queue.delete(id); }
   private static get castle(): Castle | undefined {
     return (window as unknown as { kyrieArenasPage?: ArenaPage }).kyrieArenasPage as unknown as Castle | undefined;
@@ -103,10 +115,11 @@ class HandToEyePage {
     }
     return light;
   }
-  // Everything since it last was asked, and the last of what was told then, which is what stood as the next key came.
+  // Everything since it last was asked, and the last few of what was told then: what stood as the next key came, and
+  // how fast they went.
   says(): { seen: Seen[]; keys: Pressed[] } {
-    const last = this.all.at(-1), seen = this.all.splice(0);
-    if (last) { this.all.push(last); }
+    const seen = this.all.splice(0);
+    this.all.push(...seen.slice(-14));
     return { seen, keys: this.keys.splice(0) };
   }
   // Whoever walks the castle, stood before a thing of it so that they face it, by its name. Whether there is a place.
