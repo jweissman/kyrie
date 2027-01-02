@@ -7,6 +7,7 @@ import { SiteBuild } from '../../src/cli/site-build';
 import { HallDraws } from '../../src/survival/hall-draws';
 import { HallKept, type Kept } from '../../src/survival/hall-kept';
 import { HallRun } from '../../src/survival/hall-run';
+import { HallSpace } from '../../src/survival/hall-space';
 import type { Place } from '../../src/survival/hall-types';
 import { ArenaSheets } from '../../src/topology/arenas/arena-sheets';
 import type { ArenaGround } from '../../web/arenas/arena-ground';
@@ -77,20 +78,24 @@ class HallLate {
     if (over) { throw new Error(over); }
   }
   private static readonly budget = new HallBudget();
-  // A run by a simple hand to the level, and half a minute on. It is not hurt, or it would hardly come so far.
+  // A run by a simple hand to the level, and half a minute on; or, at the last, whose crowd comes all at once and is
+  // not followed by another, to whenever the most of them are close. It is not hurt, or it would hardly come so far.
   private static async keeps(): Promise<void> {
     const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid('hall-of-the-tree', 'one')));
     const ground = HallRoom.ground(room), run = new HallRun('late', ground, room, this.as),
       { fighter } = run.fight.player;
     const hand = this.hand(run, ground, room.start), draws = new HallDraws('late:hand');
+    let most = 0, best: Kept | undefined;
     for (let after = 0; after < 900; after += run.level >= this.level ? 1 : 0) {
       const { at, hand: does } = hand.next(() => draws.of('takes', run.level));
       const said = run.on(at, does);
       if (hand instanceof ArmsHand) { hand.heard(said); }
       fighter.hp = fighter.maxHp;
-      if (run.over) { throw new Error('The run ended before it was kept'); }
+      if (run.over) { if (best) { break; } throw new Error('The run ended before it was kept'); }
+      const close = run.last ? run.fight.foes.filter(f => HallSpace.far(f.at, at) < 14).length : 0;
+      if (close > most) { [most, best] = [close, HallKept.of(run)]; }
     }
-    const kept = HallKept.of(run);
+    const kept = best ?? HallKept.of(run);
     await Bun.write(this.kept, `${JSON.stringify(kept).replaceAll('],[', '],\n[')}\n`);
     console.log(`level ${kept.level}, ${kept.foes.length} foes, ${kept.gold.length} gold, ${kept.spells.join(', ')}`);
   }
