@@ -360,6 +360,10 @@ uniform/sampler calls, shader-readiness queries, warm-up resource retention and 
 telemetry. Its GL context and DOM are recording stubs: it proves call counts and retained objects, not pixels, GPU
 times or FPS. Compare the same fixtures before and after, including their light-value checksums. Solid programs keep
 value snapshots so mutable uniform arrays remain safe; texture bindings are still established at every use.
+It also measures own-eyes culling of 512 boxes and stationary loose-solid bookkeeping across four floors and three
+display passes. Compare the culling checksum, pose sum and draw count as well as timings. Unchanged loose rows and
+their rounded shadow signature are retained; the signature includes shape identity so breakage at the same pose
+still redraws shadows. These instruments do not measure the driver or establish an atmosphere budget.
 
 For a component's look, begin with the lookbook: `bin/kyrie lookbook --watch [--port 8090]` draws every component's
 states on one page here, takes up a saved stylesheet in place and draws a saved component again.

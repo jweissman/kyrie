@@ -2276,6 +2276,22 @@ Feature: Dungeons and sites
     In: the strongest lights on solids
     Test: matches full stable selection for mixed lights, attenuation, heights and daylight
 
+  Scenario: Prepared own-eyes culling keeps reflection and boundary decisions
+    Spec: test/solid-blocks.test.ts
+    Test: prepared own-eyes culling preserves reflected and boundary clip decisions
+
+  Scenario: Own-eyes culling prepares the camera basis once
+    Spec: test/solid-blocks.test.ts
+    Test: own-eyes culling prepares trigonometry once rather than once per block corner
+
+  Scenario: Stationary loose solids retain their rows and signature across floors
+    Spec: test/solid-blocks.test.ts
+    Test: stationary loose rows and their signature are kept while all floors remain drawn
+
+  Scenario: Loose-solid breakage at the same pose invalidates its shadow signature
+    Spec: test/solid-blocks.test.ts
+    Test: a loose shape change at the same pose invalidates its shadow signature and retains the new shape
+
   @OR-14214 @P1 @requirement
   Scenario: The whole hall with every effect is drawn in less than half of a frame, so that there is room for more
     Wanted: "I can definitely feel a perceptual difference in responsiveness/framerate with fx on ... make sure we have headroom for
