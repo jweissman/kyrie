@@ -626,6 +626,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Each spell of the hall has its worth told in one table** (OR-14412), from seeded runs, with a floor for each.
 - **Stairs have depth** (OR-14415, OR-14417): one sees down into them, and no shade falls from under a floor.
 - **A card at the Salt Quay says Speak** (OR-14402), and a way far off waits under More, where it says whose aim it is.
+- **The nova is one sphere** (OR-14414): it goes out through everybody, pillar or no pillar, and what one has stacked is in its skin: fire, cold or lightning; a charm in its slot makes a second follow, or draws them in first, or lets it stand.
 
 ## Next to land
 

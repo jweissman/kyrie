@@ -99,7 +99,7 @@ export class HallPlay {
     private readonly plain = false) {
     this.ground = hall?.ground ?? HallRoom.ground(room);
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
-    this.novas = new HallNovas(this.ground.clear.bind(this.ground));
+    this.novas = new HallNovas();
     this.walk = new HandWalk(this.ground, room.start);
   }
   // Another run, by its key; from: taken up where one stood, for whoever looks at the hall late in a run

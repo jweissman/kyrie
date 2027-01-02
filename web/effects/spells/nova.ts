@@ -5,12 +5,10 @@ import { FireParts as F, type Shown } from './fire-parts';
 import type { Piece } from './piece';
 
 // One that has been let go: from where, how far it goes, how long after, and for how long since, in seconds; what it is
-// clothed in; and how far out the walls stop it, in squares, in sixteen ways about, from the right and on round.
-export interface Let { key: string; at: Point; far: number; after: number; skins: Skins; stops: readonly number[];
-  t: number }
+// clothed in.
+export interface Let { key: string; at: Point; far: number; after: number; skins: Skins; t: number }
 // How far out a shell is, and how much of it is seen.
 interface Shell { wide: number; seen: number }
-type Eight = [number, number, number, number, number, number, number, number];
 
 // The nova, as it is seen (OR-14414): one sphere with a side beyond and a side before whoever is in it, as far out at
 // any time as the rules have it there (HallWave), and what it leaves on the stones.
@@ -53,17 +51,11 @@ export class Nova {
     return 1 - Math.sqrt(Math.max(0, 1 - (wide - from) / (far - from)));
   }
   private static readonly skins: readonly Skin[] = ['fire', 'cold', 'lightning'];
-  // Two to a number, each to an eighth of a square.
-  private static packed(stops: readonly number[]): Eight {
-    return Array.from({ length: 8 }, (_, n) => this.told(stops[n * 2]!) * 128 + this.told(stops[n * 2 + 1]!)) as Eight;
-  }
-  private static told(off: number): number { return Math.min(127, Math.round(off * 8)); }
   private static piece(one: Let, wide: number, [side, seen]: Point, row: number): Piece {
-    const { key, at, stops, t, skins: { all } } = one, tall = HallWave.is.tall * wide + 0.05;
-    const [a, b, c, d, e, f, g, h] = this.packed(stops), of = this.skins.map(s => all.includes(s) ? 1 : 0);
+    const { key, at, t, skins: { all } } = one, tall = HallWave.is.tall * wide + 0.05;
+    const of = this.skins.map(s => all.includes(s) ? 1 : 0);
     return { of: 'nova', at, row, box: [-wide, -tall, wide, side ? wide : tall],
-      form: [wide, t + F.part(key) * 9, side, seen], turned: [of[0]!, of[1]!, of[2]!, h],
-      self: [a, b, c, d], stood: [e, f, g] };
+      form: [wide, t + F.part(key) * 9, side, seen], turned: [of[0]!, of[1]!, of[2]!, 0] };
   }
   static at(one: Let, still: boolean): Shown {
     const { at, key, skins: { all } } = one, among: Piece[] = [], lights: Effect[] = [];

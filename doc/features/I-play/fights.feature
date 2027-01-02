@@ -2714,7 +2714,7 @@ Feature: Fights that cost
     Spec: test/hall-nova.test.ts
     Test: by the charm in its slot a second follows, they are drawn in before it, or it stands and lets nobody in
     Spec: test/hall-nova.test.ts
-    Test: a wall lets it through to nobody, and a level makes it larger and heavier
+    Test: it goes through pillar and wall to all who are in it, and a level makes it larger and heavier
     Spec: test/hall-nova.test.ts
     Test: its card says it in a sentence, and then what is stacked on it
     Sources: OR-14414 (the owner, 1 January; DR-750): "Nova really needs to be _one thing_ (radical expanding sphere of energy "spheres" or
