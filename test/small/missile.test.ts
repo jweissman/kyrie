@@ -1,17 +1,33 @@
 import { describe, expect, test } from 'bun:test';
+import { Aura } from '../../web/effects/spells/aura';
 import { Force, type Struck } from '../../web/effects/spells/force';
-import { MagicMissile } from '../../web/effects/spells/missile';
+import { HallParts } from '../../src/survival/hall-parts';
+import { Bolts, type Flying } from '../../web/effects/spells/bolt';
 
 const blow: Struck = { key: 'a blow', at: [3, 4], up: 0.6, way: [1, 0], with: 'magic_missile', hard: 0.4, share: 0.2,
   kills: false, last: false, large: 1, since: 0 };
 const frames = Array.from({ length: 90 }, (_, i) => i / 60);
 
+const flying: Flying = { with: 'magic_missile', parts: HallParts.none, way: [1, 0], flown: 3, part: 0.75,
+  through: Array.from({ length: 9 }, (_, i) => ({ at: [2 + i / 8, 4], up: 0.6 })) };
+
 // Magic Missile made by hand, and the parts that every blow shares (OR-14319, DR-717).
 describe('a missile of magic', () => {
+  test('is one ball and nothing else at first, and each part that it has changes its picture (OR-14434)', () => {
+    const plain = Bolts.flies(flying), ended = { ...flying, key: 'one', at: [3, 4] as const, up: 0.6, since: 0.05 };
+    expect(plain.map(p => p.of)).toEqual(['bolt']);
+    for (const part of ['through', 'speed', 'weight', 'parting', 'burst', 'seeking'] as const) {
+      const parts = { ...HallParts.none, [part]: 1 };
+      expect({ part, same: Bun.deepEquals(Bolts.flies({ ...flying, parts }), plain) }).toEqual({ part, same: false });
+    }
+    expect(Bolts.bursts({ ...ended, parts: { ...HallParts.none, burst: 1 } })!.box[2])
+      .toBeGreaterThan(Bolts.bursts(ended)!.box[2] * 1.4);
+    expect(Bolts.left({ key: 'one', at: [3, 4], since: 1, with: 'magic_missile', far: 0.8, lasts: 1 })).toBeUndefined();
+  });
   test('waits at the hand, goes quicker and quicker, and is there when the rules have it there', () => {
-    const law = { long: 9, lands: 0.5 }, went = frames.slice(0, 31).map(t => MagicMissile.flown(t, law));
+    const law = { long: 9, lands: 0.5 }, went = frames.slice(0, 31).map(t => Bolts.flown(t, law));
     const each = went.slice(1).map((n, i) => n - went[i]!).filter(n => n > 0);
-    expect([went[2], MagicMissile.flown(0.5, law)]).toEqual([0, 9]);
+    expect([went[2], Bolts.flown(0.5, law)]).toEqual([0, 9]);
     for (const [i, n] of each.slice(2).entries()) { expect(n).toBeGreaterThan(each[i + 1]! - 1e-9); }
   });
   test('throws whoever it meets the way it went, after it has held them, and lets them come back', () => {
@@ -28,6 +44,13 @@ describe('a missile of magic', () => {
     expect(lights[0]!.at[0]).toBeLessThan(3);
     for (let i = 1; i < bright.length;
       i++) { expect((bright[i]! - bright[i - 1]!) * (i <= top ? 1 : -1)).toBeGreaterThanOrEqual(0); }
+  });
+  test('hardly shows a fire that waits about one, which goes from them to whoever struck, and is gone (OR-14433)', () => {
+    const from = { at: [3, 4], up: 0.7 } as const, to = { at: [5, 4], up: 0.5 } as const;
+    const line = (since: number) => Aura.answers({ key: 'one', from, to, since }).among[0]?.line?.map(p => p.at[0]);
+    expect([line(0.1)![0], line(0.1)!.at(-1), line(Aura.lasts)]).toEqual([3, 5, undefined]);
+    const waits = Aura.waits({ at: [3, 4], t: 2, went: 9 }, false);
+    expect([waits.among.length, waits.lights[0]!.bright! < 0.25]).toEqual([3, true]);
   });
   test('shares four lights between as many as there are', () => {
     const many = Array.from({ length: 30 }, (_, i) => Force.light({ ...blow, key: `${i}`, since: 0.05 })!);

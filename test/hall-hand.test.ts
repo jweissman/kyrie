@@ -187,7 +187,8 @@ describe('a run in the hall as a painter is told of it', () => {
   test('keeps where a bolt broke and how the rat it met was struck, for whoever draws effects', () => {
     const worker = new Far(), play = new HallPlay(new HallRules(worker, 'one')), [x, y] = start;
     worker.says({ ready: Far.fresh });
-    const loosed = { kind: 'looses', bolt: 1, ability: 'magic missile', by: 'you', to: 'rat-7', at: start, tick: 1 };
+    const loosed = { kind: 'looses', bolt: 1, ability: 'magic missile', by: 'you', to: 'rat-7', at: start, tick: 1,
+      parts: HallParts.none };
     worker.tells([loosed as Receipt], [7, x + 3, y]);
     play.on(frame, { asked: [] });
     worker.tells([{ kind: 'lands', bolt: 1, on: 'rat-7', at: [x + 3, y], tick: 9 }], [7, x + 3, y]);

@@ -5,7 +5,8 @@ import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { flame } from './flame-body';
 import { fireClings, fireJet } from './jet-body';
-import { bit, forceDart, forceSplash, forceTrail, steelCut } from './force-body';
+import { bolt, boltBurst, boltHeavy, boltLeft, boltTail } from './bolt-body';
+import { bit, steelCut } from './force-body';
 import { mist, pool, ray } from './many-body';
 import { nova } from './nova-body';
 import { roll } from './roll-body';
@@ -19,7 +20,8 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
-  static readonly sources = { flame, roll, nova, fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
+  static readonly sources = { flame, roll, nova, fireBody, fireFloor, fireSpark, bolt, boltTail,
+    boltBurst, boltHeavy, boltLeft,
     bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, wardThrown,
     wardFacet, globeBody, globePane, globeFleck, ray, mist, pool, steelCut } as const;
   // What the card must make before any of them is drawn (HallMaking).
@@ -39,9 +41,9 @@ export class PiecePainter {
     for (const one of all) { (by[one.of] ??= []).push(one); }
     for (const of of PiecePainter.kinds) { if (by[of]) { this.goes(by[of], view, deep); } }
   }
-  static readonly kinds: readonly Piece['of'][] = ['webShade', 'pool', 'fireFloor', 'webSilk', 'nova', 'globePane',
-    'globeBody', 'globeFleck', 'mist', 'roll', 'flame', 'fireClings', 'fireJet', 'ray', 'forceTrail', 'fireBody',
-    'forceSplash', 'forceDart', 'steelCut', 'bit', 'fireSpark', 'wardBody', 'wardFacet', 'wardThrown', 'wardFleck'];
+  static readonly kinds: readonly Piece['of'][] = ['webShade', 'pool', 'fireFloor', 'boltLeft', 'boltHeavy', 'webSilk', 'nova', 'globePane',
+    'globeBody', 'globeFleck', 'mist', 'roll', 'flame', 'fireClings', 'fireJet', 'ray', 'boltTail', 'fireBody',
+    'boltBurst', 'bolt', 'steelCut', 'bit', 'fireSpark', 'wardBody', 'wardFacet', 'wardThrown', 'wardFleck'];
   // All of one kind, in one go.
   goes(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {
     const { gl } = this.card, { of } = all[0]!;

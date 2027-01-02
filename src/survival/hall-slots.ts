@@ -90,6 +90,8 @@ export class HallSlots {
     for (const one of this.standing.values()) { if (one instanceof kind) { return one; } }
     return undefined;
   }
+  // The spell that is always about whoever plays, for whoever strikes them.
+  get about(): string | undefined { return this.of(HallThorns)?.ability; }
   has(slot: SlotName, charm: string): boolean { return this.held.slots?.[slot] === charm; }
   burns(at: Place, far: number): void { for (const one of this.standing.values()) { one.burns?.(at, far); } }
   on(tick: number): void {
