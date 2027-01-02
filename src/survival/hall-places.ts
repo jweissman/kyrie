@@ -50,7 +50,7 @@ export class HallPlaces {
     },
     // What is in a vessel is for a fire that comes from another place.
     vessel: {
-      primary: { goes: 'flings', says: 'Thrown, and breaks. Fire harms them threefold.', on: {} },
+      primary: { goes: 'flings', says: 'Harms nobody by itself. Fire then harms them threefold.', on: {} },
       area: { goes: 'pools', says: 'A pool that any fire sets alight.', on: {} },
       reaction: { goes: 'breaks', says: 'Breaks on whoever strikes you. Fire does more.', on: {} },
     },

@@ -651,6 +651,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Flames come out of the hands** (OR-14413), narrow and white; and whoever burns does so from their feet, or along their length where they lie.
 - **Every spell does something of its own in each place it can go to** (OR-14433): at a blow it goes off whole at whoever struck; always about one, it answers them or is left along one's way. Two that can each go where the other was change places.
 - **A level always offers three things** (OR-14432), charms and spells beside one another: a third of them had offered fewer.
+- **One fights on the gardens' terraces** (OR-14437): the king's court and his gardens are one floor of two heights, with foes on the stairs, and whoever is thrown over a wall falls to the floor below.
+- **A flask of oil goes in a place, as the rope does** (OR-14435): thrown, laid as a pool, or broken on whoever strikes. It is next to nothing alone, and three times the harm of any fire.
 
 ## Next to land
 
