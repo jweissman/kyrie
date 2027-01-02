@@ -238,7 +238,8 @@ class HallLate {
       .map(c => ({ part: c.is, thread: c.thread?.toFixed(2), card: c.card?.toFixed(2) })));
     const thread = costs.reduce((n, c) => n + (c.thread ?? 0), 0), card = costs.reduce((n, c) => n + (c.card ?? 0), 0);
     console.log(`painter: thread ${thread.toFixed(1)} ms, card ${card.toFixed(1)} ms`);
-    this.budget.takes(this.level, { script: rows.script!, card, rules: this.spread(ticks) });
+    this.budget.takes(this.level, { script: rows.script!, card, rules: this.spread(ticks),
+      gaps: took.map(t => t.gap) });
   }
   // When the longest waits came, and how long the script of the frame before each took: a wait that no script explains
   // is the browser's, the card's or the machine's.

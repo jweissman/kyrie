@@ -2600,6 +2600,17 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14448 @P1 @requirement
+  Scenario: The mill's wheel is one wheel, in the explorer, in the storybook and after a load
+    Wanted: "Make the mill wheel the first complete demonstration of world integration" | the review the owner sent, 2 January
+      (asks/2027-01-02-one-world-lived-in.md; DR-778)
+    How: the floor is told of the things of a place as it is of its people, each with the rows that the page has; a step into the mill is a step
+      into it in the life. Acceptance: with Bettrys along, whoever walks stands at the wheel and is offered what the page offers, and no more;
+      it is pressed once and turns; it turns when seen from the bridge, after the village is left and come back to, after a load, and
+      in the storybook's words
+    Status: open (2 Jan)
+    When: M22-beta, Game and World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

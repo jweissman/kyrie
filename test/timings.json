@@ -3244,6 +3244,7 @@
     "test/figure-cloak.test.ts": 2300,
     "test/hall-hand.test.ts": 900,
     "test/hall-browser.test.ts": 340,
+    "test/hall-budget.test.ts": 1200,
     "test/hall-pack.test.ts": 2400,
     "test/beasts-browser.test.ts": 340,
     "test/pack-browser.test.ts": 340,

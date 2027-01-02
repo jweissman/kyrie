@@ -7405,3 +7405,16 @@ Counted in 24 careful runs, before and after: at the fifteenth level 36 of 54 th
 Trade-off: most wards take no charm, or two, and most other spells two or three; so from the seventeenth level a build may be full of all that would do anything in it, and no more room would help that. New charms for those kinds would.
 
 Adds to: DR-773, DR-776. Rows: OR-14447, OR-14433.
+
+### DR-778 · What is there is joined before more is made: one village, the same by every way it is played · 2027-01-02 · active
+The owner, 2 January, with a review of the whole ("if it helps order our work at all"). Its claims on the code that were acted on were read again on main and hold. The lead's calls, which can be taken back:
+
+- **The order.** First what measures us is made true: the nightly's red, the Atlas census, and a budget of the hall that can fail. Beside that, the mill's wheel at Wending Cross, as the one proof of a thing that is the same in the explorer, the storybook and a save. Then the
+  hall late in a run, judged by the frames that come late; then whoever joins, played; then one fight met in a life.
+- **No new kinds of foe after the one that charges,** and no new great places, until the wheel, the late hall and a played companion are in. DR-772's other foes keep their places in the line.
+- **Three judgments of speed, never one for another:** dearer than it was; within its budget or not; and how many frames come late.
+- **What a survival run forgives is the run's own.** That no one blow fells whoever plays from full health (DR-775), and spells cast for nothing, are rules of the hall. A fight met in a life goes by the life's rules, and the two are told apart in the code before the first
+  such fight is joined.
+- **Old defects are counted apart** from those made and mended within the week.
+
+Trade-off: the hall has fewer new things in it for some days, which is what the owner has asked for most; it is taken because what is joined is played in both.
