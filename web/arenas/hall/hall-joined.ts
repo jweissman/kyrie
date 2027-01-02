@@ -1,9 +1,9 @@
-import { GroundHeights, Runs, type GroundTold, type Point } from 'kyr-cartographer';
+import { GroundHeights, Runs, type GroundTold, type Point, type Pointed } from 'kyr-cartographer';
 import type { Arena, Flight, Storeyed } from '../arena-types';
 
-// What is asked of each of the storeys to have them as one floor.
+// What is asked of each of the storeys to have them as one floor. lies: of that, whatever stands on any of them.
 export type Joins = Pick<Arena, 'kind' | 'wide' | 'tall' | 'fine' | 'step' | 'start' | 'spawns' | 'loose' | 'fires'
-  | 'stands' | 'people'> & { storeyed?: Storeyed };
+  | 'stands' | 'people'> & { storeyed?: Storeyed; pointed?: readonly Pointed[]; lies?: readonly Pointed[] };
 type Level = Readonly<{ up: number; grid: Uint8Array }>;
 
 // Storeys that lie beside one another, and none over another (Storeyed.beside), as the one floor that a fight is had on
@@ -27,7 +27,7 @@ export class HallJoined {
       start: storeyed.up || !foot ? start : { at: foot },
       spawns: spawns.filter(s => !s.steps), loose: floors.flatMap(f => f.loose ?? []),
       fires: floors.flatMap(f => f.fires ?? []), stands: floors.flatMap(f => f.stands ?? []),
-      people: floors.flatMap(f => f.people ?? []),
+      people: floors.flatMap(f => f.people ?? []), lies: floors.flatMap(f => f.pointed ?? []),
       storeyed: { ...storeyed, stairs: [], ground: this.ground(all.map(({ up }, i) => ({ up, grid: grids[i]! })),
         arena, storeyed.stairs ?? []) } };
   }

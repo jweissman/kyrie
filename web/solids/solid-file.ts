@@ -7,7 +7,8 @@ interface Head { place: Omit<SolidPlace, 'solids' | 'airy'>; casting: number; bl
 // and then its numbers, which are its corners, its faces, its leaves and its sheets of mist. What only the light is
 // worked out from (Body) stays where that is done. It is packed small, to be sent, and unpacked beside the page.
 export class SolidFile {
-  static bytes({ solids: { floats, order, casting, blocks, stairs }, airy, ...place }: SolidPlace): Uint8Array {
+  static bytes({ solids: { floats, order, casting, blocks, stairs }, airy,
+    ...place }: SolidPlace): Uint8Array<ArrayBuffer> {
     const parts = [floats, order, airy?.leaves ?? new Float32Array(), airy?.sheets ?? new Float32Array()];
     const head: Head = { place, casting, blocks, stairs, many: parts.map(p => p.length) };
     const told = new TextEncoder().encode(JSON.stringify(head, (_, v: unknown) => v === Infinity ? 'Infinity' : v));

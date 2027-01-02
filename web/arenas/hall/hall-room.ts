@@ -16,7 +16,7 @@ export type Floor = Hall & Measured & { flies?: readonly number[]; brinks?: Aren
 export type Room = Floor & { arena: Arena; find?(kind: string): Arena | undefined };
 // What of a place may stand in the way besides its walls.
 type Stands = Partial<Pick<Arena, 'loose' | 'people' | 'stands' | 'spawns'>>
-  & { pointed?: readonly Pointed[]; storeyed?: Partial<Storeyed> | undefined };
+  & { pointed?: readonly Pointed[]; lies?: readonly Pointed[]; storeyed?: Partial<Storeyed> | undefined };
 
 // The plainest hall there is (OR-13983): a floor, a wall about it, and a few more to go behind. It is told as any other
 // arena is, so that whoever draws one can draw it; the play asks nothing else of it.
@@ -56,7 +56,7 @@ export class HallRoom {
     const { brinks, throws, storeyed: { ground } = {} } = arena, sheer = ground?.fine ? ground : undefined;
     if (sheer) { HallSheer.stops(step, arena, sheer); }
     if (arena.storeyed) { this.shut(step, arena); }
-    const flies = sheer ? HallSheer.flies(arena, arena.pointed) : brinks ? this.past(arena, brinks)
+    const flies = sheer ? HallSheer.flies(arena, arena.lies ?? arena.pointed) : brinks ? this.past(arena, brinks)
       : arena.storeyed?.solids?.wet ? arena.bolt : (arena.water || about.length) && arena.step;
     return { ...this.measured(arena), step: Runs.of(step), ...flies && { flies }, ...brinks && { brinks },
       ...throws && { throws }, ...sheer && { ground: sheer }, start: arena.start.at,
