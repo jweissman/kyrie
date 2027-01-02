@@ -41,6 +41,20 @@ describe('the thrown', () => {
     expect(dying).toBeGreaterThan(whole);
     expect(ogre).toBeLessThan(dying / 2);
   });
+  // A floor as far as a row of squares, and past that water.
+  const quay: Ground = { stood: ([x, y], round) => [Math.min(x, 3 - round), y], clear: () => true,
+    deep: ([x]) => x >= 3 ? 2.5 : undefined };
+  for (const [how, hp] of [['living', 9000], ['dead', 1]] as const) {
+    test(`over the edge of a quay are gone, ${how} or not, and what they had is left where they went over it`, () => {
+      const foe = straw([2, 0], hp), fight = begun([foe], quay), all = signed(fight), [sinks] = of(all, 'sinks');
+      expect(sinks).toMatchObject({ who: foe.fighter.id, deep: 2.5 });
+      expect(sinks!.at[0]).toBeGreaterThan(3);
+      expect(of(all, 'falls').map(f => f.who)).toEqual([foe.fighter.id]);
+      expect(of(all, 'falls')[0]!.at[0]).toBeLessThan(3);
+      expect(fight.foes).toEqual([]);
+      expect([...of(all, 'slams'), ...of(all, 'rises')]).toEqual([]);
+    });
+  }
   test('stop at a wall, and are hurt by it', () => {
     const wall: Ground = { stood: ([x, y], round) => [Math.min(x, 3.5 - round), y],
       clear: (a, b) => (a[0] < 3.5) === (b[0] < 3.5) };

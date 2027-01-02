@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
 import { FigurePlayed } from '../../web/arenas/figure/figure-played';
 import { HallLights } from '../../web/arenas/hall/hall-lights';
+import { HallOpens } from '../../web/arenas/hall/hall-opens';
 
 // Whoever plays is in the hall, in the round, from the first that is seen of it (OR-14311).
 describe('who is drawn in the round first', () => {
@@ -35,6 +36,25 @@ describe('the hall before its lights', () => {
     come();
     await set;
     expect(one.isDark(0)).toBe(false);
+  });
+  test('is dark for longer in a place of solids, which cannot be seen without them', async () => {
+    const one = lights(async () => new Promise(() => undefined));
+    void one.set();
+    expect([4100, 12_100].map(ms => one.isDark(ms, true))).toEqual([true, false]);
+    return Promise.resolve();
+  });
+  test('is opened when the card has come to the end of its first pictures, and in four seconds at the latest', () => {
+    const open = (ms: number, through: (frame: number) => boolean): number => {
+      const box = { style: { opacity: '' } } as HTMLElement, one = new HallOpens(box);
+      let frame = 1;
+      while (!one.on(ms, through(frame), true)) { expect(box.style.opacity).toBe('0'); frame++; }
+      expect(box.style.opacity).toBe('');
+      return frame;
+    };
+    expect(open(16, () => true)).toBe(6);
+    expect(open(16, frame => frame > 40)).toBe(46);
+    // No frame of a slow card is quick, and it is not waited for for ever.
+    expect(open(100, () => true)).toBe(40);
   });
   test('is not dark where nobody has asked for them', () => {
     expect(lights(async () => Promise.resolve(true)).isDark(0)).toBe(false);

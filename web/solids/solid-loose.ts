@@ -12,6 +12,8 @@ type Moved = readonly [x: number, y: number, z: number, turn: number];
 // What is loose in a place of solids, each a solid of its own that lies where it was left: the same things, pushed and
 // broken by the same hand, as in any other place (ArenaLoose). Those of a floor that nobody is on lie where they lay.
 export class SolidLoose {
+  // A fight puts jars in every place (HallJars), and some have none of their own.
+  private static readonly jar = { kind: 'urn', foot: 0.23, high: 0.83 } as const;
   private readonly shapes = new Map<string, Shape | undefined>();
   private readonly lie = new Map<string, { shape: Shape; moved: Moved }[]>();
   private readonly floors = new Map<string, number | GroundHeights>();
@@ -20,7 +22,7 @@ export class SolidLoose {
   ahead({ kind, loose = [], storeyed }: Arena): void {
     if (this.lie.has(kind)) { return; }
     this.floors.set(kind, storeyed?.ground ? new GroundHeights(storeyed.ground) : storeyed?.up ?? 0);
-    for (const one of loose) { this.shape(one); }
+    for (const one of [...loose, SolidLoose.jar]) { this.shape(one); }
     this.lies(kind, loose.map(one => ({ ...one, up: 0, turn: one.turn * Math.PI / 8 })));
   }
   private shape(one: Pick<Loose, 'kind' | 'foot' | 'high'>): void {

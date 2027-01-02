@@ -1,11 +1,14 @@
 import type { Point } from 'kyr-cartographer';
 import type { Thing } from '../arena-painter';
 import type { Box } from '../arena-types';
+import type { Stuff } from './hall-pieces';
 
-// The pictures of what breaks in a hall, made once: a tall jar of clay, and four shapes each of a shard and a chip.
+// The pictures of what breaks in a hall, made once: a tall jar of clay, and four shapes each of a shard, a chip and
+// a drop.
 export class HallPiecesDrawn {
   // How many points each is across, and how many there are to a square.
   private static readonly is = { jar: [64, 96], unit: 92, bit: 24, bits: 110 } as const;
+  private static readonly rows: readonly Stuff[] = ['clay', 'stone', 'water'];
   private static jars?: HTMLCanvasElement;
   private static bits?: HTMLCanvasElement;
   private static canvas(wide: number, tall: number): readonly [HTMLCanvasElement, CanvasRenderingContext2D] {
@@ -17,9 +20,9 @@ export class HallPiecesDrawn {
     return { key: 'hall/jar', picture: this.jars ??= this.jarred(), cut: [0, 0, w, h], shade: [w, 0, w, h],
       foot: [w / 2, h - 10], unit, at, up: 0, wide: 0.5 };
   }
-  static piece(at: Point, { up, clay, shape, size }: { up: number; clay: boolean; shape: number;
+  static piece(at: Point, { up, of, shape, size }: { up: number; of: Stuff; shape: number;
     size: number }): Thing {
-    const { bit, bits } = this.is, cut: Box = [shape * bit, clay ? 0 : bit, bit, bit];
+    const { bit, bits } = this.is, cut: Box = [shape * bit, HallPiecesDrawn.rows.indexOf(of) * bit, bit, bit];
     return { key: 'hall/bits', picture: this.bits ??= this.broken(), cut, shade: [4 * bit, 0, bit, bit],
       foot: [bit / 2, bit / 2], unit: bits / Math.max(0.1, size), at, up: up + 0.03, wide: 0.15 };
   }
@@ -59,9 +62,9 @@ export class HallPiecesDrawn {
     on.stroke();
   }
   private static broken(): HTMLCanvasElement {
-    const { bit } = this.is, [canvas, on] = this.canvas(bit * 5, bit * 2);
+    const { bit } = this.is, [canvas, on] = this.canvas(bit * 5, bit * 3);
     const shapes = ['M5 8 L16 4 L20 13 L10 19 Z', 'M4 12 L12 5 L19 10 L13 18 Z', 'M7 5 L18 8 L15 18 L6 15 Z', 'M4 10 L19 7 L17 14 L8 17 Z'];
-    for (const [row, [of, edge]] of [['#b87a4c', '#5d341f'], ['#8d8a86', '#3c3a3a']].entries()) {
+    for (const [row, [of, edge]] of [['#b87a4c', '#5d341f'], ['#8d8a86', '#3c3a3a'], ['#c4dce4', '#6f97a8']].entries()) {
       for (const [n, path] of shapes.entries()) {
         on.save();
         on.translate(n * bit, row * bit);

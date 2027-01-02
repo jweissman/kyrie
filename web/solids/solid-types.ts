@@ -62,7 +62,8 @@ export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array
   blocks: readonly Block[]; bodies: readonly Body[]; stairs: readonly Steps[] };
   lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
   // rooms: the houses that can be gone into, each opened from over the head of whoever is in it.
-  rooms?: readonly Room[]; day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
+  // misty: it ends in a mist all about, and not in the dark (by day alone).
+  rooms?: readonly Room[]; day?: true; misty?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
   pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[];
   // Where the day is not the same all over it, five of them; lamp and bright are then those of the first.
   days?: readonly Day[] }

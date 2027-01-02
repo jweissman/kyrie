@@ -89,6 +89,7 @@ export class HallPainter implements ArenaPainter {
     } catch (e) { console.error('There is no net of light', e); }
   }
   rounds(arena: Arena, kind: string): boolean { return this.solids.has(arena, kind); }
+  through(): boolean { return this.card.through(); }
   timed(on: boolean): void { this.card.clock.turned(on); }
   // How many effects were done without in the last frame.
   private spared = 0;

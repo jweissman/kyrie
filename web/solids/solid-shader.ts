@@ -49,11 +49,14 @@ void main() {
 }`;
 // The opening about whoever plays (ArenaWell). rows: where the arena's rows begin, how many there are, and the row of
 // whoever plays, all from the solids' own first.
-export const opened = `${owned}uniform vec4 well, rows, home, lid; ${wells}
+// Solids are opened with an edge that is seen as one, a quarter as broad as that of a flat floor: a wide one is a smear
+// over a roof.
+export const cut = 'float cut(float left) { return clamp((left - .5) * 4. + .5, 0., 1.); }';
+export const opened = `${owned}uniform vec4 well, rows, home, lid; ${wells} ${cut}
 // home: the house that they are in, by its two corners; lid: how high it is cut off for them, and how much of it is gone.
 float lidded() { return 1. - lid.y * step(lid.x, at.z) * step(home.x, at.x) * step(home.y, at.y) * step(at.x, home.z) * step(at.y, home.w); }
 float stays() { return looks.w > .5 ? 1. : lidded() * max(keeps * step(.02, flip.z),
-  left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy)); }
+  cut(left(well, vec3(at.z - flip.z - .6, at.y - rows.z, 0.), gl_FragCoord.xy))); }
 // How much there is of a net at a place on it: its cords, which are as thin as they are seen.
 float corded(vec2 q) {
   vec2 p = q * vec2(11., 9.); p = vec2(p.x + p.y, p.x - p.y); vec2 d = abs(fract(p) - .5), f = fwidth(p);
@@ -149,12 +152,15 @@ void main() {
   vec2 q = (on * 2. - 1.) * vec2(page.z / page.w, 1.) / looks.z;
   colour = vec4(heaven(normalize(toward() + rightward() * q.x + upward() * q.y)), .9);
 }`;
+// Where a place ends by day in a mist off the water, and not in the dark.
+export const SolidMist = [0.085, 0.106, 0.12] as const;
 export const inPlace = `${owned}uniform highp sampler3D open, back; uniform vec4 lo, span, lamp, when, haze, chosen[2];
 #define V (looks.w > .5 ? normalize(head.xyz - at) : vec3(0., .7546, .6562))
-#define none (looks.w > .5 ? heaven(normalize(at - head.xyz)) : unlit)
+#define none (looks.w > .5 ? heaven(normalize(at - head.xyz)) : lo.w > .5 ? seaMist : unlit)
+const vec3 seaMist = vec3(${SolidMist.join(', ')});
 ${heavens}
 float faded(vec3 p) { return smoothstep(1.1, 4.2, p.x - lo.x) * smoothstep(-.8, -4., p.x - lo.x - span.x); }`;
-export const lights = inPlace + lampLit;
+export const lights = inPlace + lampLit, sunlight = inPlace + sunLit;
 
 // How far from flat each stuff is, at a place in its piece.
 const roughness = `float rough(vec3 p) {

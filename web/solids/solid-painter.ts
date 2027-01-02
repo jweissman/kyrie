@@ -15,7 +15,7 @@ import { SolidLoose } from './solid-loose';
 import { SolidPlaces } from './solid-places';
 import { SolidProgram } from './solid-program';
 import { SolidScene } from './solid-scene';
-import { dayed, heavenInks, lampCorners, lampSees, solid, solidCorners, solidNear, sunned,
+import { dayed, heavenInks, lampCorners, lampSees, SolidMist, solid, solidCorners, solidNear, sunned,
   sunSees } from './solid-shader';
 import { SoftLight } from './soft-light';
 import type { Block, Four, SolidPlace, V } from './solid-types';
@@ -123,7 +123,7 @@ export class SolidPainter {
     return { heaven: new SolidProgram(gl, whole, heavenInks), near: new SolidProgram(gl, solidCorners, solidNear),
       solid: new SolidProgram(gl, solidCorners,
         { lamp: solid, sun: sunned, days: dayed }[light]),
-      water: new SolidProgram(gl, waterCorners, water), laid: new SolidProgram(gl, whole, laid),
+      water: new SolidProgram(gl, waterCorners, water[light === 'lamp' ? 'lamp' : 'sun']), laid: new SolidProgram(gl, whole, laid),
       lamp: new SolidProgram(gl, lampCorners, light === 'lamp' ? lampSees : sunSees) };
   }
   // Whether an arena is drawn so, and how whoever is there is lit.
@@ -155,6 +155,7 @@ export class SolidPainter {
     const { card: { gl } } = this, { view: { x, y, scale, wide, tall }, focal, up, well } = storeys!;
     const [far, open] = ArenaWell.through(well, up), { lo, hi } = place;
     this.lies(kept, frame);
+    this.misty = !!place.misty;
     const flicker = place.day ? 1 : 1 + 0.05 * Math.sin(seconds * 9) * Math.sin(seconds * 3.7);
     const { lamp, bright } = SolidDays.at(place, (well.at[0] - x) / scale - left);
     const who = [(well.at[0] - x) / scale - left, well.row - over, up] as const;
@@ -163,7 +164,7 @@ export class SolidPainter {
       eye: [x + left * scale, y + over * scale, scale, focal],
       page: [wide / 2, tall / 2, wide, tall], flip: [place.water, 0, up, 0],
       rows: [top - over, high, well.row - over, place.edge],
-      well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, 0],
+      well: [well.at[0], tall - well.at[1], far, Math.max(open, well.open)], lo: [...lo, place.misty ? 1 : 0],
       span: [hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2], place.foot], lamp: [...lamp, bright * flicker],
       ...this.housed(place, who, seconds), ...OwnEyes.tells(who, tall), when: [seconds % 6400, 0, 0, 0],
       ...place.days ? SolidDays.told(place, who[0], scene.days) : place.day && { sun: scene.sun },
@@ -253,10 +254,13 @@ export class SolidPainter {
     gl.depthFunc(gl.LEQUAL); gl.enable(gl.BLEND);
     card.back();
   }
+  private static readonly dark = [0.0016, 0.0022, 0.004] as const;
+  private misty = false;
   private onto({ drawn, laid: { frame, wide, tall } }: Glass, draw: () => void): void {
     const { card: { gl } } = this;
     gl.bindFramebuffer(gl.FRAMEBUFFER, drawn); gl.viewport(0, 0, wide, tall);
-    gl.clearColor(0.0016, 0.0022, 0.004, 0.9); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+    const [r, g, b] = this.misty ? SolidMist : SolidPainter.dark;
+    gl.clearColor(r, g, b, 0.9); gl.clearDepth(1); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     draw();
     gl.bindFramebuffer(gl.READ_FRAMEBUFFER, drawn); gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, frame);
     gl.blitFramebuffer(0, 0, wide, tall, 0, 0, wide, tall, gl.COLOR_BUFFER_BIT, gl.NEAREST);

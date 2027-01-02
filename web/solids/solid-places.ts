@@ -43,7 +43,7 @@ export class SolidPlaces {
   static readonly filed: readonly string[] = ['forest-road'];
   // By what one is lit, which is known before it is made, for the card to begin on its programs.
   static light(name: string): 'lamp' | 'sun' | 'days' {
-    return name === 'quay-bay' || name === 'palace-court' ? 'lamp' : name === 'forest-road' ? 'days' : 'sun';
+    return name === 'palace-court' ? 'lamp' : name === 'forest-road' ? 'days' : 'sun';
   }
   // And whether anything in it has leaves (Airy).
   static leafy(name: string): boolean { return name === 'grove-corner' || name === 'wending-cross'; }
@@ -111,7 +111,8 @@ export class SolidPlaces {
     const of = new Solids();
     new QuayStones(of).put(); new QuayTimbers(of).put(); new QuayJars(of).put(); new QuaySalt(of).put();
     const { floats, faces, bodies, stairs } = of;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp: quay.lamp, bright: 7.5, water: quay.water,
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.55, 0.62, 0.56]), bright: 1.75,
+      water: quay.water, day: true, misty: true, each: 0.5,
       edge: quay.edge, foot: quay.wall, lo: [-7, 0, -3], hi: [17, 12, 7] };
   }
 }

@@ -10,6 +10,10 @@ export type Place = readonly [x: number, y: number];
 // there are across and down, where a way is to be found about it. parts: what HallWays has found of it, which is
 // long to find in a great hall, kept for the next run there.
 export interface Ground { stood(at: Place, round: number): Place; clear(from: Place, to: Place): boolean;
+  // stopped: whether a place is within what stops a body.
+  stopped?(at: Place): boolean;
+  // deep: how far down it is past an edge, where a place is over one, with nothing to stand on.
+  deep?(at: Place): number | undefined;
   readonly size?: Place; parts?: Parts }
 // Which parts of a floor can be stood on, and which can be gone to from each (HallWays).
 export interface Parts { fits: Uint8Array; out: Int32Array }
@@ -186,6 +190,7 @@ export type Happening =
   | { kind: 'knocks'; who: string; on: string; at: Place }
   | { kind: 'slams'; who: string; at: Place; way: Place; hard: number }
   | { kind: 'drops'; who: string; at: Place }
+  | { kind: 'sinks'; who: string; at: Place; way: Place; pace: number; deep: number }
   | { kind: 'rises'; who: string }
   | { kind: 'descends'; who: string; from: Place; at: Place; lasts: number }
   | { kind: 'jars'; all: readonly { jar: number; at: Place }[] }

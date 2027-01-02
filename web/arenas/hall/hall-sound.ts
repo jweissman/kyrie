@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
+import { HallFalls } from './hall-falls';
 import type { HallRats } from './hall-rats';
 
 // A noise through a narrow window of pitch: where that begins and ends, how narrow it is, how loud, and how many
@@ -47,7 +48,7 @@ export class HallSound {
     const at = 'at' in r ? r.at : 'who' in r && r.who ? rats.stands(r.who) : undefined;
     if (!at || (r.kind !== 'draws' && r.kind !== 'whirls' && r.kind !== 'throws' && r.kind !== 'breaks'
       && r.kind !== 'strokes' && r.kind !== 'heaves' && r.kind !== 'circled' && r.kind !== 'parries'
-      && r.kind !== 'leaps' && r.kind !== 'treads')) { return; }
+      && r.kind !== 'leaps' && r.kind !== 'treads' && r.kind !== 'sinks')) { return; }
     const on = this.context(), to = on && HallSound.from(on, at, you);
     if (!on || !to) { return; }
     if (r.kind === 'draws') { this.creaks(on, to); }
@@ -69,7 +70,13 @@ export class HallSound {
       HallSound.note(on, to, { from: 82, to: 34, loud: 0.7, long: 0.3 });
       this.hiss(on, to, { from: 700, to: 140, narrow: 0.8, loud: 0.4, long: 0.24 });
     }
+    if (r.kind === 'sinks') { this.splashes(on, to, HallFalls.sinks(r.deep) / 1000); }
     if (r.kind === 'heaves') { this.hiss(on, to, { from: 420, to: 190, narrow: 1.4, loud: 0.3, long: 0.3 }); }
+  }
+  // Somebody in the water, and what they throw up coming down in it after.
+  private splashes(on: AudioContext, to: AudioNode, after: number): void {
+    this.hiss(on, to, { from: 900, to: 220, narrow: 0.7, loud: 0.42, after, long: 0.34 });
+    this.hiss(on, to, { from: 2600, to: 1100, narrow: 1.2, loud: 0.12, after: after + 0.3, long: 0.5 });
   }
   // The wind of a blade, the lower of the greatest of three; and a dull beat under it where it has met anybody.
   private cuts(on: AudioContext, to: AudioNode, great: boolean, met: number): void {

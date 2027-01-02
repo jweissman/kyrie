@@ -28,6 +28,7 @@ export class HallFalls {
   private static readonly gallery = 2.6;
   // How high off the floor one is that was thrown so, or that comes down from there.
   static up(rat: Rat, still: boolean): number {
+    if (rat.sinks) { return -HallFalls.down(rat.sinks.since); }
     const { flies } = rat, s = flies ? Math.min(1, flies.since / flies.lasts) : 1;
     if (rat.lifted) { return HallFalls.lifted(rat.lifted); }
     if (rat.leapt) { return still ? 0 : HallFalls.gallery * (1 - Math.min(1, rat.leapt.since / rat.leapt.lasts) ** 2); }
@@ -36,6 +37,11 @@ export class HallFalls {
     }
     return still || !flies ? 0 : HallFalls.arc(flies) * 4 * s * (1 - s) + (flies.high ?? 0) * (1 - s);
   }
+  // How fast one falls that has gone over an edge, in squares to a second and a second; how far down it is by then; and
+  // after how many milliseconds it has come so far down, where the water closes over it.
+  private static readonly heavy = 17;
+  private static down(ms: number): number { return HallFalls.heavy / 2 * (ms / 1000) ** 2; }
+  static sinks(deep: number): number { return Math.sqrt(2 * deep / HallFalls.heavy) * 1000; }
   // How high its way rises; whoever is hurled from over somebody's head goes flat, and into the rest.
   private static arc({ far, high, low }: Flies): number {
     return low ? 0.03 : HallFlown.high(far) * (high ? 0.3 : 1);
@@ -47,6 +53,7 @@ export class HallFalls {
   }
   // How much of it has: 0 while it is whole, and 1 once it is gone.
   static burnt(rat: Rat): number {
+    if (rat.sinks) { return rat.sinks.since < HallFalls.sinks(rat.sinks.deep) ? 0 : 1; }
     const { flies } = rat, dead = (rat.dead ?? 0) - (flies ? flies.lasts + HallFalls.lain : 0);
     const { from, to } = HallFalls.blasted(rat) ? HallFalls.blast : HallFalls.burns;
     return Math.max(0, Math.min(1, (dead - from) / (to - from)));

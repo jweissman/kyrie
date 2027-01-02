@@ -2792,7 +2792,7 @@ Feature: Fights that cost
     How: the same run on the record of any place; each place says from where foes come and what its ground does. Acceptance: each of the three is
       begun from that place and from the sword; on the quay somebody is thrown into the water in most runs; the careful hand comes as far in
       each as in the hall within two levels; no frame over 25 ms at the sixteenth level at 1622x1138
-    Status: open (1 Jan); the green is fought on, at levels 1 and 16, middle frame 16.7 ms and a few of 150 to 283; the quay and the terraces are not begun
+    Status: open (1 Jan); the green is fought on, at levels 1 and 16, middle frame 16.7 ms; the quay too, by day, where whoever is thrown over its edge is gone; the terraces are not begun
     When: M22-beta, Game
 
   @OR-14438 @P1 @requirement

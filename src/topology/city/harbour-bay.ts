@@ -17,6 +17,8 @@ export class HarbourBay {
         { id: 'at_the_slab', at: [3.7, 8.7], facing: 1 }, { id: 'before_the_slab', at: [3.7, 11.4], facing: 3 }] },
     'harbour-bay-gallery': { floor: 1, name: 'The Quay Stairs', asks: 'Boards over the store; Playhouse Row is east.',
       start: [11, 7], theme: 'basalt', stands: [{ id: 'at_the_rail', at: [10.5, 8.4], facing: 1 }] } };
+  // The water off the quay, and how far down it is (web/solids/quay-measures.ts).
+  private static readonly brinks: Laid['brinks'] = [{ at: [0, 13, 24, 7], deep: 2.55 }];
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
@@ -40,6 +42,6 @@ export class HarbourBay {
   }
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
-    return { ...laid, storeyed: { ...storeyed!, solids: { of: 'quay-bay', at: this.at } } };
+    return { ...laid, ...kind === 'harbour-bay' && { brinks: this.brinks }, storeyed: { ...storeyed!, solids: { of: 'quay-bay', at: this.at } } };
   }
 }

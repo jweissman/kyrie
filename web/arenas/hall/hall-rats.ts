@@ -33,9 +33,12 @@ type May = { [what in 'bites' | 'whirls' | 'draws' | 'looses' | 'has' | 'large' 
   | 'burns' | 'alight' | 'quenched' | 'deep' | 'chilled' | 'cracked' | 'acid']?: number | undefined }
   & { raised?: Blow | undefined; smote?: Blow | undefined; held?: boolean | undefined; waits?: boolean | undefined;
     struck?: Hit | undefined; lick?: Point | undefined; flies?: Flies | undefined;
+    sinks?: Sinks | undefined;
     lifted?: { since: number; lasts: number; from: Point } | undefined;
     leapt?: { since: number; from: Point; at: Point; lasts: number } | undefined;
     rests?: { from: Point; at: Point } | undefined };
+// One who goes down over an edge: since when, by how many squares in a second each way, and how far down.
+export interface Sinks { since: number; pace: Point; deep: number }
 // One who is thrown (HallThrown): since when, which way, how far and for how long off the floor; from where; since
 // when it lies, and since when it gets up; high: how high it was as that began; low: it is not off the floor at all,
 // for it has slipped.
@@ -81,7 +84,8 @@ export class HallRats {
     return { was: at, at, since: 0, facing: 0, gone: 0, stood: 0, held, large, kind, ...HallRats.idle,
       smote: undefined, has: undefined, hung: undefined, dead: undefined, struck: undefined, burns: undefined,
       alight: undefined, quenched: undefined, lick: undefined, flies: undefined, waits: undefined, deep: undefined,
-      chilled: undefined, cracked: undefined, acid: undefined, lifted: undefined, leapt: undefined, rests: undefined };
+      chilled: undefined, cracked: undefined, acid: undefined, lifted: undefined, leapt: undefined, rests: undefined,
+      sinks: undefined };
   }
   where(id: string): Point | undefined {
     const rat = this.all.get(HallNames.number(id));
@@ -122,6 +126,12 @@ export class HallRats {
     rat.lifted = undefined;
     rat.leapt = undefined;
   }
+  // It goes on a little as it goes down, and is dead by then.
+  private static sunk(rat: Rat, { at, way: [x, y], pace, deep }: Extract<Happening, { kind: 'sinks' }>): void {
+    Object.assign(rat, { was: at, at, waits: undefined, dead: rat.dead ?? 0,
+      sinks: { since: 0, pace: [x * pace, y * pace], deep } });
+  }
+  private static sinking({ sinks }: Rat, ms: number): void { if (sinks) { sinks.since += ms; } }
   // One comes down from the gallery: it is at the foot of the wall for the rules, and on its way there for the eye.
   private static descends(rat: Rat, { from, at, lasts }: Extract<Happening, { kind: 'descends' }>): void {
     Object.assign(rat, { was: at, at, leapt: { since: 0, from, at, lasts: lasts * 1000 },
@@ -151,6 +161,7 @@ export class HallRats {
       if (r.kind === 'drops') { rat.flies.lies ??= 0; }
       if (r.kind === 'rises') { rat.flies.rises ??= 0; }
     }
+    if (r.kind === 'sinks') { HallRats.sunk(rat, r); }
     if (r.kind === 'descends') { HallRats.descends(rat, r); }
     if (r.kind === 'crouches') { if (rat.kind === 'wolf') { rat.bites = 0; } else {
       rat.crouches = HallRats.crouches; }
@@ -236,7 +247,8 @@ export class HallRats {
     const turn = Math.atan2(dy, dx) - rat.facing;
     rat.facing += Math.atan2(Math.sin(turn), Math.cos(turn)) * (1 - Math.exp(-ms / 70));
   }
-  static seen({ was, at, since, leapt }: Rat): Point {
+  static seen({ was, at, since, leapt, sinks }: Rat): Point {
+    if (sinks) { const s = sinks.since / 1000; return [at[0] + sinks.pace[0] * s, at[1] + sinks.pace[1] * s]; }
     if (leapt) {
       const { from: [x, y], at: to, lasts } = leapt, s = Math.min(1, leapt.since / lasts);
       return [x + (to[0] - x) * s, y + (to[1] - y) * s];
@@ -272,6 +284,7 @@ export class HallRats {
       HallRats.ages(rat, ms);
       HallRats.flying(rat, ms);
       HallRats.lands(rat, ms);
+      HallRats.sinking(rat, ms);
       if (rat.lifted && you) { HallRats.lifts(rat, rat.lifted, you, ms); continue; }
       if (rat.dead !== undefined) {
         rat.dead += ms;
