@@ -6,11 +6,12 @@ import { SolidPainter } from '../web/solids/solid-painter';
 // The trees of a place, about whoever fights under them (Frame.opens).
 const told = { well: [800, 500, 300, 0], rows: [0, 90, 28, Infinity], eye: [0, 0, 80, 1400] };
 const storeys = { view: { scale: 80 } } as Frame['storeys'] & object;
-type Told = ReturnType<typeof SolidPainter.crowned>;
-const left = ({ well: [x, y, wide, open] = [], rows: [, , row] = [], bough: [low] = [] }: Told,
-  [off, down, high]: readonly [number, number, number]): number =>
-  ArenaWell.left({ at: [x!, y!], wide: wide!, open: open!, row: row!, up: low! },
+type Told = Readonly<Record<string, readonly number[]>>;
+const left = (to: Told, [off, down, high]: readonly [number, number, number]): number => {
+  const [x, y, wide, open] = to.well!;
+  return ArenaWell.left({ at: [x!, y!], wide: wide!, open: open!, row: to.rows![2]!, up: to.bough![0]! },
     [x! + off * 80, y! + down * 80], high, { at: 28 + down });
+};
 
 test('in a fight a crown is open about whoever plays, behind them too, and softly at its edge', () => {
   const open = SolidPainter.crowned(told, { opens: { at: [10, 28], reach: 7 }, storeys });
