@@ -110,7 +110,7 @@ describe('a life walked at the Salt Quay', () => {
     const { talk } = await life.press(life.ebba.talk);
     expect(talk?.rows).toEqual(TalkQuestion.menu(life.page)!.choices);
     expect([talk?.name, labels(talk?.rows), talk?.portrait]).toEqual(['Ebba Garrow', ['Ask Ebba what a stranger should see of the city',
-      'Ask Ebba about her work', 'Ask Ebba why she looks at the water',
+      'Ask Ebba why she looks at the water', 'Ask Ebba about her work',
       'To Mistress Pardew\'s draper\'s'], life.ebba.portrait]);
     const left = await life.press(talk!.leave);
     expect([left.talk, left.page, left.here.arena]).toEqual([undefined, false, 'harbour-bay']);
