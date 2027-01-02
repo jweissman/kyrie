@@ -2814,6 +2814,26 @@ Feature: Fights that cost
     Status: open (1 Jan)
     When: M22-beta, Game
 
+  @OR-14441 @P1 @requirement
+  Scenario: The signature begins as small spheres of Magic Missile, and a great sphere is had by putting Fireball there
+    Wanted: "that nova _looks_ way too powerful now for a starting spell ... tiny energy spheres or something ... some mage spell in the signature slot" | the owner, 1 January
+      (asks/2027-01-01-a-signature-begins-small.md; DR-773)
+    How: by the one table of kind and place. Acceptance: at the first level, in stills, it is smaller than a fireball and is told for Magic Missile; no
+      sphere goes out from whoever plays before a ball stands in that place; the slope holds with its bounds as they are; the page names the
+      spell that stands there
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14442 @P1 @requirement
+  Scenario: Every choice of a level shows what it changes, and the picture moves
+    Wanted: "on many upgrade screens we've lost the preview, ie only 1 in 5 showed the effective change animation and even that wasn't animated" | the owner, 1 January
+      (asks/2027-01-01-a-signature-begins-small.md; DR-773)
+    How: the same short fight with the choice and without it, drawn by the run's own painter on a loop. Acceptance: a spec goes through every choice
+      there can be, of spells, charms, places and masteries, and counts those with no moving picture, which are none; no choice costs the
+      fight behind it a frame over 25 ms
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
