@@ -16,7 +16,7 @@ export class Noose {
   // t: for how long it has had them, in seconds.
   static about(all: readonly Point[], hand: Held, { wide, sag, hemp }: Hemp, t: number): Shown {
     const at: Point = [this.mean(all.map(p => p[0])), this.mean(all.map(p => p[1]))];
-    const off = Math.max(...all.map(p => Math.hypot(p[0] - at[0], p[1] - at[1]))) + this.is.past;
+    const off = all.reduce((most, p) => Math.max(most, Math.hypot(p[0] - at[0], p[1] - at[1])), 0) + this.is.past;
     const far = off * (1.6 - 0.6 * F.soft(t / 0.18));
     const ring = { at, far, from: Math.atan2(hand.at[1] - at[1], hand.at[0] - at[0]) };
     const rope = { from: hand, to: this.place(ring, 0), wide, sag, flung: 0, own: [7, 20] as const, frays: false };
@@ -35,7 +35,7 @@ export class Noose {
   private static part(ring: { at: Point; far: number; from: number }, i: number, wide: number): Piece {
     const { each, many } = this, line = Array.from({ length: each + 1 }, (_, n) => this.place(ring, i * each + n));
     const long = ring.far * 2 * Math.PI * each / many;
-    return { of: 'webSilk', at: line[2]!.at, row: Math.max(...line.map(p => p.at[1])) + 0.05, box: [0, 0, 0, 0], line,
+    return { of: 'webSilk', at: line[2]!.at, row: line.reduce((most, p) => Math.max(most, p.at[1]), -Infinity) + 0.05, box: [0, 0, 0, 0], line,
       wides: [wide, wide], turns: [this.place(ring, i * each - 1), this.place(ring, (i + 1) * each + 1)],
       form: [9 + long * i, 9 + long * (i + 1), 1, 7], turned: [-9, -9, -1, 99] };
   }
