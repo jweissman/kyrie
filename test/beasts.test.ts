@@ -313,11 +313,41 @@ test('every edge around a beard meets the lip, cheek or jaw, including the under
   expect(look.parts).toContain('trimmed');
 });
 
-test('on both heads the irises meet the whites and lids throughout the eye opening', () => {
+test('at three quarters the far eye reaches the silhouette on both sides', () => {
+  const mesh = FigureMesh.mesh(), size = 256;
+  for (const id of ['human', 'woman', ...Sitter.groups.Sittings]) {
+    const model = new Sitter(id, 'Guard'), study = model.bust(), head = model.parts.portrait ? 'portrait' : 'head';
+    // Mark the eyes and lids alone. Leave the rest of the model opaque, including the temple.
+    const eyes = new Set(mesh.faced(head).flat().filter(i => {
+      const { ink, at } = mesh.told(i);
+      return (ink === Ink.eye || ink === Ink.white) && at[2] > Stature.centre[2];
+    }));
+    study.points.forEach((point, i) => { point.ink = eyes.has(i) ? [255, 0, 0] : [0, 0, 0]; });
+    for (const side of [-1, 1]) {
+      const { pixels } = new Plate(size, size).draw(study, { yaw: side * Math.PI / 4, pitch: 0,
+        zoom: 1.15, focus: 'head', mode: 'Lit', bust: true });
+      let exposed = 0;
+      for (let row = 0; row < size; row++) {
+        let i = 4 * (row * size + (side > 0 ? size - 1 : 0));
+        for (let x = 0; x < size / 2; x++, i -= side * 4) {
+          if (!pixels[i + 3]) { continue; }
+          if (pixels[i]) { exposed++; }
+          break;
+        }
+      }
+      expect(exposed, id).toBeGreaterThanOrEqual(3);
+    }
+  }
+});
+
+test('the brows join the skin and the irises meet the whites and lids on both heads', () => {
   const mesh = FigureMesh.mesh();
   for (const name of ['head', 'portrait']) {
     const skin = headEdges(mesh, name, Ink.skin), lips = headEdges(mesh, name, Ink.lip);
     const white = headEdges(mesh, name, Ink.white), eye = headEdges(mesh, name, Ink.eye);
+    for (const [edge, count] of headEdges(mesh, name, Ink.hair)) {
+      if (count === 1) { expect(skin.has(edge), name).toBe(true); }
+    }
     let shared = 0;
     for (const [edge, count] of eye) {
       if (count !== 1) { continue; }

@@ -1497,6 +1497,7 @@ Feature: Dungeons and sites
       Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
       tried at either end of each measurement. The irises meet the whites and the beards follow
       the moving jaw from the lower lip to the throat (DR-755, DR-756, DR-761, test/beasts.test.ts)
+      At three quarters the far eye meets the field on either side (DR-763, test/beasts.test.ts)
       The dressed human keeps 1,200 triangles or fewer with a cloak, weapon, shield and charm.
       The thumb joins the palm. The fingers turn around the haft and clear the guard through a stroke
       The wrist stays at the end of the forearm and the blade keeps its length between poses
