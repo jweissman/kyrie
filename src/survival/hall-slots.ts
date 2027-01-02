@@ -79,7 +79,9 @@ export class HallSlots {
     return undefined;
   }
   has(slot: SlotName, charm: string): boolean { return this.held.slots?.[slot] === charm; }
-  burns(at: Place, far: number): void { for (const one of this.standing.values()) { one.burns?.(at, far); } }
+  burns(at: Place, far: number, by: string): void {
+    for (const one of this.standing.values()) { one.burns?.(at, far, by); }
+  }
   on(tick: number): void {
     this.double.on(tick);
     for (const one of this.standing.values()) { one.on(tick); }

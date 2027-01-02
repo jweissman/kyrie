@@ -14,7 +14,7 @@ import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
-import type { ArmId, Body, Calling, SpellId, Use } from './hall-types';
+import type { ArmId, Body, Calling, Goes, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
 // (pack), and the body of them that fights, which is read again from it at a level and whenever what they wear has
@@ -75,13 +75,23 @@ export class HallSelf {
     const all = [...first, ...books];
     return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
   }
-  // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
-  learns(spell: SpellId | ArmId): void {
-    if (HallArms.is(spell)) { this.arms = [...this.arms, spell]; return; }
+  // Where a spell that is learned goes: into the slot that its family is for, or else the next that has neither a spell
+  // nor a charm (DR-727). instead: whose place it takes, where there is none.
+  goes(spell: SpellId): Goes {
+    const { slot, instead } = this.place(spell);
+    return { slot, ...instead && { instead } };
+  }
+  private place(spell: SpellId): Goes & { n: number } {
     const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
+    const had = this.pack.sockets[n]!.spell as SpellId | undefined;
+    return { n, slot: n < HallSelf.second ? slotNames[n]! : 'area', ...had && { instead: had } };
+  }
+  learns(spell: SpellId | ArmId): void {
+    if (HallArms.is(spell)) { this.arms = [...this.arms, spell]; return; }
+    const { n } = this.place(spell);
     this.changes(creature => {
       if (!HallLessons.first.includes(spell)) { Advancement.learn(creature, spell); return; }
       creature.state.learnedAbilities.push(spell); creature.state.advances!.spells--;
