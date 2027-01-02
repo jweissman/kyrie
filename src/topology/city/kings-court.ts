@@ -30,13 +30,23 @@ export class KingsCourt {
     ward.end(0, [15, 27, 6, 1], 'to_court').end(0, [1, 25, 1, 2], 'postern').end(1, [16, 5, 4, 2], 'court_tower');
     ward.thing('basin', 0, [15, 16.1, 6, 6]);
     for (const x of [11, 25]) { ward.thing('trough', 0, [x - 1.2, 13, 2.4, 1.4]); }
-    for (const x of [4.4, 31.6]) { for (const y of [11.6, 14.9, 18.2]) { ward.thing('cypress', 1, [x - 0.5, y - 0.5]); } }
+    for (const x of [4.4, 31.6]) {
+      // Of a knot its border is as low as the knee, and nobody steps over it to the tree within (GrandGardens).
+      for (const y of [11.6, 14.9, 18.2]) {
+        ward.thing('cypress', 1, [x - 0.5, y - 0.5])
+          .lays(1, { kind: 'hedge', at: [x < 18 ? 3 : x - 1.62, y - 1.62, 3.02, 3.24], facing: 1, high: 0.5 });
+      }
+    }
     return new WardFloors({ ...ward.record({ id: 'kings-court', principle: 'one line, seen from its beginning',
       land: 'under', theme: 'palace' }), masses: [] }, this.floors);
   }
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
-    return { ...laid, stops: { basin: 'step' }, storeyed: { ...storeyed!, beside: true,
+    // Whoever comes up by a side stair stands clear of the knot that is over it.
+    const beside: Readonly<Partial<Record<string, number>>> = kind === 'kings-court-gardens'
+      ? { west_stair: 6.6, east_stair: 29.4 } : {};
+    const spawns = laid.spawns.map(s => ({ ...s, at: [beside[s.id] ?? s.at[0], s.at[1]] as const }));
+    return { ...laid, spawns, stops: { basin: 'step' }, storeyed: { ...storeyed!, beside: true,
       solids: { of: 'kings-court', at: [0, 0], across: 44, seen: [-2, -13, 40, 42], ahead: 9, under: [] } } };
   }
 }

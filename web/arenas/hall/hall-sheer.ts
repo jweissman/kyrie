@@ -18,7 +18,7 @@ export class HallSheer {
   private static readonly climbs = 0.72;
   private static readonly wall = 99;
   // What is so low is flown over, in squares.
-  private static readonly low = 0.5;
+  private static readonly low = 0.6;
   // What of a place would be stepped off, or up against, is as good as a wall.
   static stops(step: Uint8Array, { wide, tall, fine }: Omit<Grid, 'step'>, told: GroundTold): void {
     const high = new GroundHeights(told), by = 1 / (told.fine ?? 1), { edge } = this;

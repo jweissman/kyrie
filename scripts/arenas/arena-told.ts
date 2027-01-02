@@ -10,7 +10,8 @@ import { WayWords, type WayTold } from '../../src/world/way-words';
 // What the page is told of an arena besides its floor (web/arenas/arena-types.ts): how many rats it has, where one who
 // falls there wakes, and what its shelves, crates and tombs hold, by the name of each.
 // opens: of a way that opens to whoever carries a thing, what it says to them.
-export interface ArenaTold extends Omit<ArenaSheet, 'bolt' | 'spawns'> { rats: number; wakes: WayTo;
+export interface ArenaTold extends Omit<ArenaSheet, 'bolt' | 'spawns'>,
+  Partial<Pick<ArenaSheet, 'bolt'>> { rats: number; wakes: WayTo;
   spawns: readonly (Spawn & { told?: WayTold; opens?: WayTold })[]; held: Record<string, Held>;
   errands?: readonly ErrandTold[]; kinds?: object; holes?: readonly HoleAt[];
   // Who stands in it where it is walked with no life; a life tells its own (ArenaLife).
@@ -29,14 +30,16 @@ export class ArenaTellings {
   // The rats are of the floor under the hall first of all, and a few have come up.
   private static readonly rats: Readonly<Record<string, number>> = { 'under-the-hall': 8, 'great-hall': 6,
     'gatehouse-under': 5 };
-  static of({ bolt: _, ...sheet }: ArenaSheet): ArenaTold {
+  static of({ bolt, ...sheet }: ArenaSheet): ArenaTold {
     const { kind, pointed, spawns } = sheet, errands = this.errands(sheet), holes = this.holes(sheet),
       people = ExploredPlaces.folk(kind);
     const told = spawns.map(s => {
       const opens = s.key && Errands.opened(kind, s.id);
       return { ...s, ...WayWords.of(kind, s.id), ...opens && { opens } };
     });
-    return { ...sheet, ...errands.length && { errands }, ...holes.length && { holes }, ...people.length && { people },
+    // Where a bolt goes is told of a place whose water is gone round alone (HallRoom).
+    return { ...sheet, ...sheet.storeyed?.solids?.wet && { bolt },
+      ...errands.length && { errands }, ...holes.length && { holes }, ...people.length && { people },
       ...ArenaLinks.beyond(kind) && { later: true as const },
       rats: this.rats[kind] ?? 0, wakes: this.wakes, held: this.held(sheet),
       spawns: kind === this.wakes.arena ? [...told, ...this.throne(pointed)] : told };

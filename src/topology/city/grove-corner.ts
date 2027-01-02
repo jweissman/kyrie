@@ -1,3 +1,4 @@
+import type { Point } from 'kyr-cartographer';
 import type { Laid } from '../arenas/arena-types';
 import { Ward } from './ward';
 import { WardFloors, type WardFloor } from './ward-floors';
@@ -22,6 +23,17 @@ export class GroveCorner {
       start: [6, 2.5], theme: 'palace', stands: [{ id: 'at_the_spring', at: [10.4, 5.4], facing: 3 }],
       own: { thing: 'the stone lip of the spring', who: 'the birds that sit in a row' },
       roosts: [{ at: [9.4, 5.2], reach: 1.1, many: 7 }, { at: [15.6, 4.9], reach: 1, many: 0 }] } };
+  // The water of each floor, by its line, as it lies among the solids (GroveWater): nobody wades, and it is gone
+  // over by its stones, or by a slab, where it is left open so far that one's middle keeps to them.
+  private static readonly water: readonly (readonly (readonly Point[])[])[] = [
+    [[[11.3, 15.4], [14.7, 15.4], [16.6, 16.4], [17, 17.4], [16.9, 19], [18, 20], [18.6, 22.5],
+      [16.8, 22.5], [16.3, 20.5], [15.8, 20.1], [15.1, 20.2], [14.3, 20.7], [11.5, 20.7], [10.8, 20.2],
+      [9.5, 19.6], [9.2, 18], [9.25, 17.3], [9.9, 16.4]], [[17.7, 24.5], [19.3, 24.5], [19.6, 28], [18, 28]]],
+    [[[12.4, 7.4], [13.9, 7.4], [15, 8], [15.6, 9], [15.3, 10.2], [14.7, 10.9], [13.7, 11.1], [13.6, 11.8],
+      [12.1, 11.8], [12.1, 11.1], [11.3, 10.9], [10.8, 10.2], [10.6, 9], [11.1, 8]],
+      [[12.1, 14], [13.7, 14], [13.9, 15], [12.3, 15]]],
+    [[[11.4, 1], [14.7, 1], [15.3, 1.5], [15.9, 2.5], [15.4, 3.6], [14.1, 4.3], [12.3, 4.3], [10.9, 3.6],
+      [10.2, 2.5], [10.9, 1.5]], [[12.3, 6.5], [14, 6.5], [14, 7], [12.3, 7]]]];
   static readonly kinds: readonly string[] = Object.keys(this.floors);
   private static made: WardFloors | undefined;
   private static ward(): WardFloors {
@@ -33,17 +45,17 @@ export class GroveCorner {
       .stair('broad_stair', 1, broad, 1).stair('hollow_stair', 1, narrow, 1).stair('spring_stair', 2, higher, 1)
       .stair('log_stair', 2, logs, 1);
     ward.end(0, [1, 22, 1, 3], 'statues').end(0, [20, 22, 1, 3], 'court').end(1, [1, 9, 1, 3], 'long_terrace');
-    ward.thing('basin', 0, [9.8, 15.4, 6.6, 4.9]).thing('basin', 0, [16, 19.2, 2, 3.2]).thing('basin', 0, [17.8, 24.6, 1.6, 3.4])
-      .thing('pillar', 0, [3.7, 17.4, 2.6, 2.4]).thing('bench', 0, [10.6, 21.55, 2, 0.6]);
-    ward.thing('basin', 1, [10.7, 7.3, 4.6, 3.7]).thing('basin', 1, [12.2, 11, 1.4, 1.1]).thing('basin', 1, [12.3, 13.6, 1.4, 1.4]);
-    ward.thing('basin', 2, [10.3, 1, 5.4, 3.1]).thing('basin', 2, [12.5, 4, 1.4, 0.7]).thing('basin', 2, [12.4, 6.1, 1.4, 0.9]);
+    for (const [floor, all] of GroveCorner.water.entries()) {
+      for (const line of all) { ward.shape(floor, line, { lies: 'water' }); }
+    }
+    ward.thing('pillar', 0, [3.7, 17.4, 2.6, 2.4]).thing('bench', 0, [10.6, 21.55, 2, 0.6]);
     return new WardFloors({ ...ward.record({ id: 'grove-corner', principle: 'one water, from the top to the foot',
       land: 'under', theme: 'palace' }), masses: [] }, this.floors);
   }
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
-    return { ...laid, storeyed: { ...storeyed!, solids: { of: 'grove-corner', at: [0, 0], across: 25,
-      seen: [-4, -6, 30, 36], ahead: 6.5, under: ['hollow_stair'], opens: 3.2,
+    return { ...laid, storeyed: { ...storeyed!, solids: { of: 'grove-corner', at: [0, 0],
+      across: 25, wet: true, seen: [-4, -6, 30, 36], ahead: 6.5, under: ['hollow_stair'], opens: 3.2,
       over: [{ id: 'crown', outline: [[-6, 13], [7.5, 13], [7.5, 22], [-6, 22]], from: 9, to: 14, roof: 'flat', stuff: 'timber' }] } } };
   }
 }

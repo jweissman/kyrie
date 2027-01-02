@@ -68,7 +68,7 @@ export interface Flight { id: string; at: Box; up: 0 | 1 | 2 | 3; from: number; 
 // with the arena that each is; what stands there that nobody goes into; and the stairs between them.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
   solids?: { of: string; at: Point; across?: number; seen?: Box; ahead?: number; over?: readonly StructureMass[];
-    under?: readonly string[]; opens?: number };
+    under?: readonly string[]; opens?: number; wet?: true };
   // ground: how high it is everywhere, where it rises and falls (GroundHeights). beside: no part of one storey is over
   // another, and a fight is had on all of them (HallJoined).
   beside?: true;
@@ -84,7 +84,8 @@ export interface Somebody { id: string; name: string; note?: string; stand: stri
 // An arena as scripts/arenas/tiles.ts writes it: its picture's corner and size in squares; the points to a square it is
 // kept at, the fewest first, each half the next; how many points of it a tile is, each way, and how many more it has
 // on every side, by which it lies over the next; and all that can be pointed at in it, the nearest first.
-// step: where a body is stopped, in runs over the whole of its squares, so many points to each (fine).
+// step: where a body is stopped, in runs over the whole of its squares, so many points to each (fine); bolt: where what
+// is loosed is, told of a place of solids with water in it (wet) alone.
 export interface Arena {
   key: string; kind: string; name: string; asks: string;
   box: Box; picture: Kept; pointed?: Standing[];
@@ -104,4 +105,5 @@ export interface Arena {
   // people: whoever is there now besides who plays, told from outside (ArenaLife).
   stands?: readonly Stand[]; people?: readonly Somebody[];
   start: { at: Point }; wide: number; tall: number; fine: number; step: readonly number[];
+  bolt?: readonly number[];
 }
