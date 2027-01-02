@@ -3,6 +3,7 @@ import type { GlCard, Shaders } from '../gl-card';
 import { Mingled } from '../mingled';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
+import { flame } from './flame-body';
 import { fireClings, fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail, steelCut } from './force-body';
 import { mist, pool, ray } from './many-body';
@@ -16,7 +17,7 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
-  static readonly sources = { fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
+  static readonly sources = { flame, fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
     bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, wardThrown,
     wardFacet, globeBody, globePane, globeFleck, ray, mist, pool, steelCut } as const;
   // What the card must make before any of them is drawn (HallMaking).
