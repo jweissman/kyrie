@@ -133,7 +133,7 @@ export class HallScene {
   }
   private sparks({ size, lit: glows, still }: Page): Thing[] {
     const { play: { sparks: { stirs } } } = this, out: Thing[] = [], [l, t, r, b] = this.seen(size);
-    for (const lit of stirs.values()) {
+    for (const lit of stirs) {
       const { at, at: [x, y] } = lit;
       if (x < l || x > r || y < t || y > b) { continue; }
       out.push(glows ? this.glows.gold(at, HallSparks.size(lit), still ? 0.18 : HallSparks.up(lit))
@@ -144,8 +144,8 @@ export class HallScene {
   // Those that lie still, each the same thing in every frame, the furthest from the eye first.
   private lying({ size, lit: glows }: Page): Thing[] {
     const { play: { sparks } } = this, [l, t, r, b] = this.seen(size), all = sparks.lying([l, t], [r, b]);
-    return glows ? all.map(lit => lit.rests ??= this.glows.gold(lit.at, 1, 0.18))
-      : all.map(({ at }) => this.small(at, 1));
+    return glows ? all.map(lit => lit.rests ??= this.glows.gold(lit.at, HallSparks.size(lit), 0.18))
+      : all.map(lit => this.small(lit.at, HallSparks.size(lit)));
   }
   // Small as it comes, and so more points to a square.
   private small(at: Point, size: number): Thing {
