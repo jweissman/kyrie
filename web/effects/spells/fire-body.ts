@@ -8,7 +8,7 @@ import { noise } from '../effect-shader';
 // how long it is, how hot. turned: the way it goes on the screen, how much of it is eaten away, how thick it is.
 // self: two numbers of its own, how far it has flowed, and how strongly it is seen. stood: how high its middle is, how
 // much taller than wide it is, and how far from the eye.
-export const bodies = { blast: 0, comet: 1, flame: 2, smoke: 3 } as const;
+export const bodies = { blast: 0, comet: 1, smoke: 2 } as const;
 export const steps = 44;
 // Into how many slabs a burst is cut, how far out the first and the last of them are in parts of its size, and how many
 // steps there are in each.
@@ -62,14 +62,7 @@ float inside(vec3 p) {
   }
   float u = p.z / L, sway = solid(vec3(own.x, p.z * 1.3 / R * 0.4 - flow, own.y)) * u;
   // turned.xy: how far its top leans, or drifts.
-  vec2 o = (p.xy - turned.xy * u * u - vec2(sway, sway * 0.5) * (k < 2.5 ? R * 0.8 : R * 1.6)) / R;
-  if (k < 2.5) {
-    if (dot(o, o) > 3.4) { return -1.0; }
-    // Each side of it goes up to a height of its own, and so it has tongues, which part from it as they go.
-    float high = 0.5 + 0.95 * solid(vec3(o * 1.55, flow * 0.42) + own) + 0.3 * solid(vec3(o * 3.4, flow * 0.8) + own), v = u / max(0.2, high);
-    return (1.0 - 0.3 * v) * sqrt(clamp(1.0 - v, 0.0, 1.0)) - length(o) - 0.08
-      + (0.22 + 0.9 * v) * rags(vec3(p.xy / R * vec2(1.0, 1.4), p.z / R * 0.62 - flow) + own) - turned.z - max(0.0, v - 1.0) * 2.0;
-  }
+  vec2 o = (p.xy - turned.xy * u * u - vec2(sway, sway * 0.5) * R * 1.6) / R;
   return (0.45 + 0.9 * u) - length(o) + 0.8 * (lobes(vec3(p.xy / R * vec2(0.75, 1.1), p.z / R * 0.8 - flow) + own) - 0.3) - turned.z
     - 1.4 * smoothstep(0.45, 1.0, u) - smoothstep(0.1, 0.0, u);
 }
@@ -80,8 +73,8 @@ vec3 shines(float h) {
   return mix(c, vec3(1.0, 0.86, 0.5), smoothstep(0.58, 1.0, h));
 }
 void main() {
-  float k = form.x, R = form.y, heat = form.w, thick = turned.w, far = R * 1.5, n = k < 1.5 ? ${steps}.0 : k < 2.5 ? 16.0 : 22.0;
-  float mid = k < 1.5 ? 0.0 : k < 2.5 ? -at.y * 0.5 + R : 0.0, near = mid + far, each = 2.0 * far / n;
+  float k = form.x, R = form.y, heat = form.w, thick = turned.w, far = R * 1.5, n = k < 1.5 ? ${steps}.0 : 22.0;
+  float near = far, each = 2.0 * far / n;
   // A burst is drawn in slabs, the furthest first, so that whoever is in it has some of it before them.
   if (k < 0.5) { parts(); n = ${slabs.steps}.0; each = R * ${(slabs.deep * 2 / slabs.of / slabs.steps).toFixed(5)}; near = at.y * 0.5 + R * (${(slabs.deep * 2 / slabs.of).toFixed(5)} * (stood.z + 1.0) - ${slabs.deep.toFixed(2)}); }
   float left = 1.0, from = 0.25 + 0.5 * fract(52.98 * fract(dot(gl_FragCoord.xy, vec2(0.0671, 0.00584))));
@@ -91,11 +84,10 @@ void main() {
     float s = near - (float(i) + from) * each; vec3 p = vec3(at.x, -at.y * 0.5 + s, at.y * 0.5 + s);
     if ((k < 0.5 || k > 1.5) && p.z < 0.0) { break; }
     float d = inside(p); if (d <= 0.0) { continue; }
-    float much = smoothstep(0.0, k < 0.5 ? 0.09 : k < 2.5 ? 0.2 : 0.9, d) * thick, a = 1.0 - exp(-much * each * 6.0 / max(R, 0.18));
+    float much = smoothstep(0.0, k < 0.5 ? 0.09 : k < 1.5 ? 0.2 : 0.9, d) * thick, a = 1.0 - exp(-much * each * 6.0 / max(R, 0.18));
     // The deeper the hotter, and so the cracks glow and the crust of it goes dark first.
-    float h = k > 2.5 ? 0.0 : clamp(heat * (k < 0.5 ? mix(-0.06, 0.34, clamp(heat, 0.0, 1.0)) + 1.5 * d : 0.3 + 1.1 * d), 0.0, 1.0);
+    float h = k > 1.5 ? 0.0 : clamp(heat * (k < 0.5 ? mix(-0.06, 0.34, clamp(heat, 0.0, 1.0)) + 1.5 * d : 0.3 + 1.1 * d), 0.0, 1.0);
     if (k > 0.5 && k < 1.5) { h *= 1.0 - 0.62 * smoothstep(0.0, 0.9, -dot(p, vec3(turned.x, -turned.y * 0.5, turned.y * 0.5)) / form.z); }
-    if (k > 1.5 && k < 2.5) { h *= 1.15 - 0.75 * p.z / form.z; }
     // What shines has no shade that could be seen.
     float shade = h > 0.34 ? 1.0 : smoothstep(-0.1, 0.55, d - inside(p + above * R * 0.34)), low = k < 0.5 ? clamp(1.0 - p.z / (R * 1.6), 0.0, 1.0) : 0.2;
     vec3 smoke = vec3(0.045, 0.042, 0.05) + vec3(0.25, 0.235, 0.25) * shade * shade + vec3(0.6, 0.17, 0.035) * heat * low * (1.0 - 0.5 * shade);

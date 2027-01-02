@@ -45,26 +45,3 @@ void main() {
   }
   gl_FragColor = vec4(c, 1.0 - left);
 }`;
-
-// Fire that clings to somebody and goes with them: one box to a body, and flat, so that forty may burn at once. Tongues
-// of it stand up from all over them, with them to be seen between, and lean the way that the air goes by. at: from
-// their feet, in squares, up being more. form: how tall and how wide they are; how strongly they burn; how long it has.
-// turned: how far it leans aside, for each square that it is high, and how far down or up the screen. self: two numbers
-// of its own.
-export const fireClings = `${noise}
-vec3 shines(float h) {
-  vec3 c = mix(vec3(0.4, 0.04, 0.005), vec3(0.95, 0.24, 0.03), smoothstep(0.0, 0.35, h));
-  return mix(mix(c, vec3(1.0, 0.52, 0.1), smoothstep(0.3, 0.6, h)), vec3(1.0, 0.88, 0.55), smoothstep(0.6, 1.0, h));
-}
-void main() {
-  float tall = form.x, wide = form.y, t = form.w, y = at.y / tall, up = max(0.0, y);
-  float x = (at.x - turned.x * up * up * tall) / wide;
-  // So many tongues, each with its own height and its own time; they part as they rise.
-  float size = 1.7 / (0.35 + tall * 0.55), lick = noise(vec2(x * 2.3 + self.x, at.y * size * 1.5 - t * 3.4)) + 0.5 * noise(vec2(x * 5.1 + self.y, at.y * size * 3.1 - t * 5.6));
-  float patches = noise(vec2(x * 1.6 + self.y + t * 0.35, y * 2.2 + self.x - t * 0.8));
-  // Narrower at the feet, as they are, and with no edge there.
-  float waist = 0.5 + 0.5 * smoothstep(-0.05, 0.45, y), body = 1.0 - smoothstep(0.3, 1.0, abs(x) / waist + 0.34 * lick * (0.5 + up));
-  float high = 1.0 - smoothstep(0.3, 1.25, up - 0.45 * lick), low = smoothstep(-0.12, 0.28, y + 0.22 * lick);
-  float h = body * high * low * (0.3 + 0.85 * lick + 0.95 * patches) * form.z, a = smoothstep(0.07, 0.24, h);
-  gl_FragColor = vec4(shines(clamp(h * 1.25, 0.0, 1.0)) * (0.7 + 0.6 * h), 0.62 + 0.3 * h) * a;
-}`;

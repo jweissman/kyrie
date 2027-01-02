@@ -4,7 +4,7 @@ import { Mingled } from '../mingled';
 import { Quads } from '../quads';
 import { fireBody, fireFloor, fireSpark } from './fire-body';
 import { flame } from './flame-body';
-import { fireClings, fireJet } from './jet-body';
+import { fireJet } from './jet-body';
 import { bit, forceDart, forceSplash, forceTrail, steelCut } from './force-body';
 import { mist, pool, ray } from './many-body';
 import { nova } from './nova-body';
@@ -20,7 +20,7 @@ interface On { left: number; top: number; scale: number; across: number; down: n
 // Draws the pieces of spells (DR-717), those of one program that follow each other in one go.
 export class PiecePainter {
   static readonly sources = { flame, roll, nova, fireBody, fireFloor, fireSpark, forceDart, forceTrail, forceSplash,
-    bit, fireJet, fireClings, webSilk, webShade, wardBody, wardFleck, wardThrown,
+    bit, fireJet, webSilk, webShade, wardBody, wardFleck, wardThrown,
     wardFacet, globeBody, globePane, globeFleck, ray, mist, pool, steelCut } as const;
   // What the card must make before any of them is drawn (HallMaking).
   static readonly wants: readonly Shaders[] = Object.values(PiecePainter.sources).map(source => ({ source }));
@@ -40,7 +40,7 @@ export class PiecePainter {
     for (const of of PiecePainter.kinds) { if (by[of]) { this.goes(by[of], view, deep); } }
   }
   static readonly kinds: readonly Piece['of'][] = ['webShade', 'pool', 'fireFloor', 'webSilk', 'nova', 'globePane',
-    'globeBody', 'globeFleck', 'mist', 'roll', 'flame', 'fireClings', 'fireJet', 'ray', 'forceTrail', 'fireBody',
+    'globeBody', 'globeFleck', 'mist', 'roll', 'flame', 'fireJet', 'ray', 'forceTrail', 'fireBody',
     'forceSplash', 'forceDart', 'steelCut', 'bit', 'fireSpark', 'wardBody', 'wardFacet', 'wardThrown', 'wardFleck'];
   // All of one kind, in one go.
   goes(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {

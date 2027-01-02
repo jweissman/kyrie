@@ -1672,6 +1672,7 @@
     "test/small/yard.test.ts": 719,
     "test/small/zx-depth-said.test.ts": 9,
     "test/small/zx-floor.test.ts": 20,
-    "test/small/zx-light.test.ts": 98
+    "test/small/zx-light.test.ts": 98,
+    "test/small/one-fire.test.ts": 20
   }
 }

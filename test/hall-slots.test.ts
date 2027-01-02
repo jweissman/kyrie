@@ -119,7 +119,7 @@ describe('the spells on the page', () => {
     expect(walled.every(e => e.up > 0.5)).toBe(true);
     webs.told({ kind: 'frays', web: 1, burnt: true, from: [2, 5] });
     webs.on(150, rats);
-    const flames = shown().among.filter(p => p.of === 'fireClings').map(p => p.at[0]);
+    const flames = shown().among.filter(p => p.of === 'flame').map(p => p.at[0]);
     expect(flames.length).toBeGreaterThan(0);
     expect(Math.max(...flames)).toBeLessThan(5);
     for (let i = 0; i < 200; i++) { webs.on(17, rats); }

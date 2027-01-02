@@ -1,5 +1,6 @@
 import type { Effect, Point } from '../effect-types';
 import { FireParts as F, type Held, type Shown } from './fire-parts';
+import { Flame } from './flame';
 import type { Piece } from './piece';
 import { WebHung, type Hung, type Pair, type Rope } from './web-hung';
 
@@ -163,8 +164,8 @@ export class WebSpell {
       const age = ages[i]!, strong = F.soft((age + 0.06) / 0.1) * (1 - F.soft((age - 0.3) / 0.5));
       if (i % 2 || strong < 0.02) { continue; }
       const [a, b] = F.own(`${key}/${i}`), tall = 0.4 + 0.4 * a / 64;
-      out.push({ of: 'fireClings', at, up: up - 0.08, row: at[1] + 0.04, box: [-0.5, -0.1, 0.5, tall * 1.75],
-        form: [tall, 0.16, strong, age + a], turned: [0.1, 0, 0, 0], self: [a, b, 0, 1] });
+      out.push(Flame.at(`${key}/${i}`, { at, up: up - 0.05, row: at[1] + 0.04 },
+        { wide: 0.16, high: tall, strong, t: age + a, sparks: b > 48 ? 1 : 0 }));
     }
   }
   // Ropes about somebody, and from them to the two knots that are nearest, of which the second snaps in time; they jerk
