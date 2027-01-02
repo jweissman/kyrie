@@ -9,6 +9,7 @@ import type { Box, Point, Substance } from './effect-types';
 
 // A substance to be drawn wherever it is, all at once.
 interface Batch { what: Substance; lights: boolean; of: (readonly [Cell, Layer])[] }
+type Ink = Readonly<Record<string, readonly number[]>>;
 
 // Draws effects, and the light they throw, on whatever the card is drawing on. A substance is drawn once for all that
 // burns of it, since it is the number of times that the card is spoken to that costs.
@@ -20,6 +21,8 @@ export class EffectPainter {
   private readonly row = new Uint8Array(FireLight.ways);
   private round?: WebGLTexture;
   private readonly quads: Quads;
+  private readonly inks = new WeakMap<Substance, Ink>();
+  private readonly lit = new WeakMap<Substance, Ink>();
   constructor(private readonly card: GlCard, private readonly light: FireLight) { this.quads = new Quads(card); }
   // The light on the floor: where there is none, black; and two lights together are more than either.
   lights(cells: readonly Cell[]): void {
@@ -65,8 +68,10 @@ export class EffectPainter {
   }
   // Eight places at the most that a mist gives way at, and how far.
   private static parted(walkers: readonly Point[]): number[] {
+    if (!walkers.length) { return EffectPainter.unparted; }
     return Array.from({ length: 8 }, (_, i) => walkers[i] ? [...walkers[i], 1.25, 0.85] : [0, 0, 0, 0]).flat();
   }
+  private static readonly unparted = Array<number>(32).fill(0);
   // The first layer of every cell, then the second of every one, each substance of them together.
   private drawn(cells: readonly Cell[], deep: (cell: Cell) => number): void {
     for (let i = 0; cells.some(c => c.layers[i]); i++) {
@@ -116,20 +121,29 @@ export class EffectPainter {
     }
   }
   private batch({ what, lights }: Batch): void {
-    const { rises, widens, sways, starts = 0, grain, strong, hides, shy = 0 } = what, { card } = this;
+    const { card } = this;
     if (lights) {
-      card.use(light, { light: GlCard.part(what.light!.colour) }, { rounds: this.round! });
+      card.use(light, this.ink(what, true), { rounds: this.round! });
     } else if (what.flames) { card.use(flame, {}); } else {
-      card.use(effect, {
-        colours: what.colours.flatMap(c => GlCard.part(c)),
-        body: [rises, widens, sways, starts],
-        grain: [grain.size, grain.long, grain.ragged, 0],
-        last: [grain.aside ?? 0, grain.gaps ?? 0, shy, 0],
-        more: [grain.loose ?? 0, grain.sharp ?? 0, strong, hides],
-        ...shy ? { holes: this.holes } : {},
-      });
+      const values = this.ink(what, false);
+      card.use(effect, what.shy ? { ...values, holes: this.holes } : values);
     }
     this.quads.sent();
+  }
+  // Substance definitions are fixed; only the holes about walkers change from frame to frame.
+  private ink(what: Substance, lights: boolean): Ink {
+    const kept = lights ? this.lit : this.inks, known = kept.get(what);
+    if (known) { return known; }
+    const { rises, widens, sways, starts = 0, grain, strong, hides, shy = 0 } = what;
+    const values: Ink = lights ? { light: GlCard.part(what.light!.colour) } : {
+      colours: what.colours.flatMap(c => GlCard.part(c)),
+      body: [rises, widens, sways, starts],
+      grain: [grain.size, grain.long, grain.ragged, 0],
+      last: [grain.aside ?? 0, grain.gaps ?? 0, shy, 0],
+      more: [grain.loose ?? 0, grain.sharp ?? 0, strong, hides],
+    };
+    kept.set(what, values);
+    return values;
   }
   // Whether it lies on the floor, under whoever walks there.
   static lies({ of }: Cell): boolean { return EffectPlan.lies(of); }

@@ -345,6 +345,16 @@ does not turn it red (OR-14016). Where play goes elsewhere on purpose, keep it a
 
 ### Contact sheets
 
+For CPU-only rendering measurements, run
+`scripts/machine/heavy.sh bun scripts/performance/effects.ts`: it records batch preparation times, distinct uniform
+arrays and submitted boxes without a GPU. Compare the same machine's before and after readings; these are not frame
+times or GPU costs.
+
+`scripts/machine/heavy.sh bun scripts/performance/monuments.ts --wood=1,2 --monument=2,6` measures repeated great trees
+and a many-storeyed structure: geometry, compressed file size, light cells, and culling from overhead and own eyes.
+Use `--json=<file>` to keep its readings. Larger defaults belong to On demand or the nightly. Leaf cards are counted
+separately from solid faces; GPU overdraw and rendering passes require the browser's own measurements.
+
 For a component's look, begin with the lookbook: `bin/kyrie lookbook --watch [--port 8090]` draws every component's
 states on one page here, takes up a saved stylesheet in place and draws a saved component again.
 
