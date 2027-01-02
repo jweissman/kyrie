@@ -1,3 +1,4 @@
+import { RegionIds } from '../region-ids';
 import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
 import { type Operator, WorldReads, EntityIndex, ModuleWriter, ObservationText } from 'kyr-lang';
 import { ReadoutReads } from '../campaign/readout-reads';
@@ -182,6 +183,11 @@ export class CampaignReading {
       ({ who: who!, weekly: true, andShare: world.test(ModuleWriter.call('andShare', who!)) }));
   }
   // Whom one of the party joined it as; none of whoever began it.
+  // How a thing stands, by the name of its state within its module (SeenAbroad).
+  static state({ world }: CampaignView, id: string): string | undefined {
+    const state = world.one('state', id);
+    return state && RegionIds.bare(state);
+  }
   static joined(campaign: CampaignView, ref: string | undefined): string | undefined {
     return ref && campaign.world.relates('joinedAs') ? campaign.world.one('joinedAs', ref) : undefined;
   }

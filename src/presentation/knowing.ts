@@ -47,11 +47,6 @@ export class Knowing {
     const id = this.campaign.module.entities.find(e => e.id === member)?.creatureId ?? member;
     return this.campaign.readout.creatures.find(c => c.id === id)?.state.hp ?? 0;
   }
-  // How something stands that is seen from where the company is, by the name of the state (SeenAbroad).
-  stands(id: string): string | undefined {
-    const state = this.world.one('state', id);
-    return state && RegionIds.bare(state);
-  }
   static here(campaign: CampaignView): string | undefined {
     return campaign.playerActor ? campaign.world.one('at', campaign.playerActor) : undefined;
   }
