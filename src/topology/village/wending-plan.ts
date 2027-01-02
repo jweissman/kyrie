@@ -49,7 +49,7 @@ export class WendingPlan {
     stable: { at: [89, 46, 9, 7], ridge: 'east', floors: 1, doors: [[92, 46, 2, 1], [92, 52, 2, 1]] },
     chapel: { at: [56, 12, 10, 14], ridge: 'south', floors: 1, doors: [[60, 25, 2, 1]] },
     shop: { at: [38, 49, 10, 10], ridge: 'east', floors: 1, doors: [[43, 49, 2, 1], [41, 58, 2, 1]] },
-    mill: { at: [42, 9, 10, 11], ridge: 'east', floors: 2, doors: [[46, 19, 2, 1], [42, 11, 1, 2]], stair: { at: [45, 16, 4, 2], up: 0 } },
+    mill: { at: [42, 9, 10, 11], ridge: 'east', floors: 2, doors: [[46, 19, 2, 1], [42, 11, 1, 2]], stair: { at: [45, 10, 4, 2], up: 0 } },
     cottage_1: { at: [59, 62, 8, 6], ridge: 'east', floors: 1, shut: true },
     cottage_2: { at: [58, 71, 7, 6], ridge: 'east', floors: 1, shut: true },
     cottage_3: { at: [44, 72, 8, 6], ridge: 'east', floors: 1, shut: true },

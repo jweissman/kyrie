@@ -33,10 +33,11 @@ export class OwnEyes {
     kept.yaw += aside;
     kept.pitch = Math.max(-1.2, Math.min(1.2, kept.pitch + up));
   }
-  static ask(asked: boolean): void {
+  // facing: which way whoever it is faces, and so which way they look first.
+  static ask(asked: boolean, facing = this.over.yaw): void {
     const { kept } = this;
     if (asked === kept.asked) { return; }
-    const anew = asked && !kept.on && { part: 0, pitch: -0.04 };
+    const anew = asked && !kept.on && { part: 0, pitch: -0.04, yaw: facing };
     Object.assign(kept, { asked, when: performance.now(), on: true, ...anew });
     if (asked) { this.was = undefined; }
   }

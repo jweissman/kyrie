@@ -32,7 +32,7 @@ export class WendingLaid {
     ...this.all('barrel', 1, [81, 34, 1, 1], [81, 35, 1, 1]), this.lie('table', [84, 34, 2, 1]), this.lie('sacks', [86, 42]),
     this.lie('urn', [83, 34]), this.lie('urn', [86, 34]), this.lie('crate', [83, 44.6]), this.lie('barrel', [86, 44.8]),
     // The chapel.
-    ...[15, 18, 21].flatMap(y => [this.lie('pew', [58, y, 3, 1], 3), this.lie('pew', [62, y, 2, 1], 3)]),
+    ...[15, 18, 21].flatMap(y => [this.lie('pew', [58, y, 2, 1], 3), this.lie('pew', [62, y, 2, 1], 3)]),
     this.lie('altar', [60, 13, 2, 1], 1, 'altar'), this.lie('candlestand', [62, 24], 1, 'plate'),
     this.lie('candlestand', [58, 13.1]), this.lie('candlestand', [63, 13.1]),
     // The shop: a shelf of crocks, the counter, and a coffin on its end.
@@ -41,7 +41,7 @@ export class WendingLaid {
     this.lie('sacks', [39, 56, 1.4, 1.4]), ...this.all('urn', 1, [45, 53, 1, 1], [45.8, 53.5, 1, 1], [46, 52.5, 1, 1]), this.lie('chest', [39, 54.6], 0),
     this.lie('barrel', [45.9, 55.2]),
     // The mill.
-    this.lie('millstone', [45, 12, 3, 3], 1, 'millstones'), ...this.all('sacks', 1, [49.9, 10, 1, 1], [49.9, 11.1, 1, 1], [49.9, 17.8, 1, 1]),
+    this.lie('millstone', [45, 12, 3, 3], 1, 'millstones'), ...this.all('sacks', 1, [49.9, 13, 1, 1], [49.9, 14.6, 1, 1], [49.9, 17.8, 1, 1]),
     this.lie('waterwheel', [39.6, 13.6, 2, 4.8], 2, 'mill_wheel'),
     // The stable and the yard.
     this.lie('manger', [90, 47, 1, 4], 0), this.lie('hay', [95, 47, 2, 2]), ...this.all('barrel', 1, [96.4, 33.6, 1, 1], [96.5, 34.7, 1, 1]),

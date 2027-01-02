@@ -8,6 +8,8 @@ interface Finger { at: Point; id: number }
 interface Told { look(at: Point): void; press(at: Point): void; walk(to: Point): void; moved(): void;
   // Whether the place is of solids, which can be seen from within.
   solid(): boolean;
+  // Which way whoever is walked there faces.
+  faces(): number | undefined;
   strike(): void; use(): void; frames(): void; effects(): void }
 
 // How an arena is gone about by hand: dragged by the mouse or a finger; brought nearer or further by the wheel, by two
@@ -34,6 +36,9 @@ export class ArenaHands {
   private static readonly walks = 0.34;
   private slow = false;
   private lent = false;
+  // How far the wheel has been turned past the nearest, or back from their own eyes; and how far is through.
+  private pushed = 0;
+  private static readonly through = 0.12;
   private static readonly keys: Readonly<Record<string, number>> = { '+': 1.35, '=': 1.35, '-': 1 / 1.35, _: 1 / 1.35 };
   constructor(private readonly view: ArenaView, private readonly told: Told) { this.takes(); }
   // Whether anything of the hands is heard here: not while the page is lent to a run, whose own hands are heard then.
@@ -130,13 +135,23 @@ export class ArenaHands {
     e.preventDefault();
     // A trackpad's pinch comes as a wheel with Control held, in smaller steps; some mice count in lines.
     const by = e.deltaY * (e.deltaMode ? 30 : 1) * (e.ctrlKey ? 0.01 : 0.0017);
-    // As near as it comes from above, and nearer still: into their own eyes.
-    const { lens } = this.view;
-    if (OwnEyes.asked) { if (by > 0.02) { this.eyes(false); } return; }
-    if (by < -0.02 && lens.scale > lens.greatest * 0.985 && this.told.solid()) { this.eyes(true); return; }
+    if (this.past(by)) { return; }
     this.told.moved();
     this.view.lens.nearer(Math.exp(-Math.max(-0.7, Math.min(0.7, by))), this.at(e));
     this.view.wake();
+  }
+  // As near as it comes from above, and nearer still: into their own eyes; and out of them again. A wheel tells of many
+  // small turns or of few great ones, and so they are added up. Whether the turn is taken so.
+  private past(by: number): boolean {
+    const { lens } = this.view, { asked } = OwnEyes;
+    if (!asked && (by > 0 || lens.going < lens.greatest * 0.999 || !this.told.solid())) {
+      this.pushed = 0;
+      return false;
+    }
+    this.pushed = Math.max(0, this.pushed + (asked ? by : -by));
+    if (this.pushed < ArenaHands.through) { return true; }
+    this.eyes(!asked);
+    return true;
   }
   // The way the keys held down now ask for, told again to whoever walks there.
   headed(): void {
@@ -153,7 +168,8 @@ export class ArenaHands {
   }
   // Into their own eyes, where the mouse is lent to them, and out again (OwnEyes).
   private eyes(asked = !OwnEyes.asked): void {
-    OwnEyes.ask(asked);
+    this.pushed = 0;
+    OwnEyes.ask(asked, this.told.faces());
     if (asked) { this.lends(); } else { document.exitPointerLock(); }
     this.headed();
     this.view.wake();
