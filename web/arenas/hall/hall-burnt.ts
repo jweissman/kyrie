@@ -94,8 +94,8 @@ export class HallBurnt {
     const { kind, facing, dead } = rat, lies = dead !== undefined && kind !== 'rat';
     const { tall: { [kind]: tall }, wide: { [kind]: broad } } = HallBurnt, high = tall * (lies ? 0.55 : 1);
     const runs = dead === undefined && HallRats.runs(rat) ? 0.45 * high : 0;
-    return Flame.at(`burns/${n}`, { at, up: HallFalls.up(rat, still) + tall * 0.06, row: at[1] + 0.03 },
-      { wide: lies ? tall * 0.5 : broad, high, strong, t: s + n, foot: tall * (lies ? 0.1 : 0.55),
+    return Flame.at(`burns/${n}`, { at, up: HallFalls.up(rat, still) + tall * 0.1, row: at[1] + 0.03 },
+      { wide: lies ? tall * 0.5 : broad, high, strong, t: s + n, foot: tall * (lies ? 0.1 : 0.42),
         lean: [-Math.cos(facing) * runs, -Math.sin(facing) * runs], sparks: 1 });
   }
 }
