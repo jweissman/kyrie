@@ -103,7 +103,7 @@ export class HallPlay {
     private readonly plain = false) {
     this.ground = hall?.ground ?? HallRoom.ground(room);
     const high = this.ground.high?.bind(this.ground);
-    for (const one of [this.rats, this.stones, this.balls, this.hexes, this.bolts]) { one.high = high; }
+    for (const one of [this.rats, this.stones, this.balls, this.hexes, this.bolts, this.sparks]) { one.high = high; }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
     this.novas = new HallNovas();
     this.walk = new HandWalk(this.ground, room.start);
