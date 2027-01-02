@@ -8,6 +8,7 @@ import { ArenaLens } from './arena-lens';
 import { ArenaLevel } from './arena-level';
 import { ArenaOpened } from './arena-opened';
 import { ArenaOutline } from './arena-outline';
+import { OwnEyes } from './own-eyes';
 import { ArenaOver } from './arena-over';
 import type { ArenaPainter, Frame } from './arena-painter';
 import { ArenaPainters } from './arena-painters';
@@ -344,7 +345,9 @@ export class ArenaView {
   private painted(now: number, ms: number, shown: Shown): boolean {
     const { frame, more } = this.told(now, ms, shown);
     const { painters } = this, wants = painters.paint(frame);
-    this.outline.drawn(painters.now.outlines ? undefined : frame.outlined, frame.canvas, frame.points);
+    // Not from their own eyes, where a line on the floor's picture would lie beside the thing.
+    const flat = !painters.now.outlines && !OwnEyes.on;
+    this.outline.drawn(flat ? frame.outlined : undefined, frame.canvas, frame.points);
     if (wants !== undefined) { return wants || more; }
     void this.inTurn(async () => this.set(shown.standing.play));
     return true;
