@@ -49,7 +49,7 @@ export class HallBurnt {
       const at: Point = HallFalls.at(rat, still), [strong, since] = HallBurnt.burning(rat);
       if (at[0] < l || at[0] > r || at[1] < t || at[1] > b + 2) { continue; }
       const lit = { n, at, strong, s: still ? 0.4 : since };
-      if (strong > 0.01) { out.push(HallBurnt.clings(rat, lit, still)); }
+      for (const p of strong > 0.01 ? HallBurnt.clings(rat, lit, still) : []) { out.push(p); }
       for (const p of still ? [] : HallBurnt.goes(rat, lit)) { out.push(p); }
     }
     return out;
@@ -88,14 +88,25 @@ export class HallBurnt {
     return { of: 'fireJet', at: [u, v], row: Math.max(y, v) + 0.05, box: [0, 0, 0, 0], line, wides: [0.1, 0.24],
       form: [1.7, 2.7, 1.3 * (1 - tail), s * 7], turned: [0, 0, 0, 2.8], stood: [0, 0, 0], self: [a, b, 1.7, 0.6] };
   }
-  // The flames on one of them: they go up from the shoulders, so that whoever burns is seen under them. They stream
-  // behind it as it runs. Whoever lies is wide, and not tall.
-  private static clings(rat: Rat, { n, at, strong, s }: Lit, still: boolean): Piece {
-    const { kind, facing, dead } = rat, lies = dead !== undefined && kind !== 'rat';
-    const { tall: { [kind]: tall }, wide: { [kind]: broad } } = HallBurnt, high = tall * (lies ? 0.55 : 1);
-    const runs = dead === undefined && HallRats.runs(rat) ? 0.45 * high : 0;
-    return Flame.at(`burns/${n}`, { at, up: HallFalls.up(rat, still) + tall * 0.1, row: at[1] + 0.03 },
-      { wide: lies ? tall * 0.5 : broad, high, strong, t: s + n, foot: tall * (lies ? 0.1 : 0.42),
-        lean: [-Math.cos(facing) * runs, -Math.sin(facing) * runs], sparks: 1 });
+  // The flames on one of them, from their feet up, who is seen in them; they stream behind it as it runs. Whoever lies
+  // burns in three places along their length, each a small fire, whichever way that is: one who has gone down is on
+  // their back, with their feet where they stood; and a beast, and whoever was thrown, is about the middle of it.
+  private static clings(rat: Rat, lit: Lit, still: boolean): Piece[] {
+    const { kind, facing, dead, flies } = rat, { n, at, strong, s } = lit, up = HallFalls.up(rat, still);
+    const { tall: { [kind]: tall }, wide: { [kind]: wide } } = HallBurnt;
+    if (dead === undefined || kind === 'rat') {
+      const high = tall * 1.45, runs = dead === undefined && HallRats.runs(rat) ? 0.45 * tall : 0;
+      return [Flame.at(`burns/${n}`, { at, up, row: at[1] + 0.03 }, { wide, high, strong, t: s + n,
+        lean: [-Math.cos(facing) * runs, -Math.sin(facing) * runs], sparks: 1, worn: true })];
+    }
+    const along = flies ? Math.atan2(flies.way[1], flies.way[0]) : HallFalls.facing(rat, still);
+    const mid = flies || kind === 'wolf' ? 0 : -0.45;
+    return [-1, 0, 1].map(i => {
+      const off = (mid + i * 0.3) * tall, on: Point = [at[0] + Math.cos(along) * off, at[1] + Math.sin(along) * off];
+      // Each has a round foot, and all are before the body, which is drawn by where its feet are.
+      const held = { at: on, up: up + 0.1 * tall, row: Math.max(on[1], at[1]) + 0.05 };
+      return Flame.at(`burns/${n}/${i}`, held, { wide: tall * (i ? 0.15 : 0.19), foot: -0.1 * tall, strong,
+        high: tall * (0.5 - 0.06 * i - (i ? 0.08 : 0)), t: s + n + i * 0.37, sparks: i ? 0 : 1 });
+    });
   }
 }

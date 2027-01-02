@@ -96,3 +96,13 @@ test('flames come out of the hands of whoever plays, which go only so far round,
   expect(round(0, 2.9)).toBeCloseTo(1.5);
   expect(round(3, 3.5 - 4 * Math.PI)).toBeCloseTo(0.5);
 });
+test('whoever burns does so from their feet, and along the whole of their length where they lie', () => {
+  const rats = new HallRats();
+  rats.told(new Float32Array([1, 5, 5, 0, 0]));
+  const one = Object.assign(rats.all.get(1)!, { kind: 'goblin', alight: 900, facing: 0 });
+  const where = (): number[][] => HallBurnt.pieces(rats.all, false, [0, 0, 20, 20]).filter(p => p.of === 'flame')
+    .map(({ at, up = 0, row = 0 }) => [at[0] - 5, at[1] - 5, up, row - 5].map(n => Math.round(n * 100) / 100));
+  expect(where()).toEqual([[0, 0, 0, 0.03]]);
+  Object.assign(one, { dead: 400 });
+  expect(where()).toEqual([[-0.67, 0, 0.09, 0.05], [-0.41, 0, 0.09, 0.05], [-0.13, 0, 0.09, 0.05]]);
+});

@@ -14,7 +14,9 @@ export const shines = `vec3 shines(float h) {
 // at: in squares from the middle of its foot, up being more. form: half of how wide its foot is; how high it goes; how
 // strongly it burns, by which its tongues go out one by one and it sinks; and for how long it has. turned: how far its
 // top leans over the floor, east and south; how much higher the middle of its foot is than its ends; and how many
-// sparks it has. self: two numbers of its own; how many tongues it is wide; and how much of it is seen.
+// sparks it has, and half more where it is on somebody: it is thin before the middle of them, who stand in it from
+// its foot up, and whole along their sides and over them. self: two numbers of its own; how many tongues it is wide;
+// and how much of it is seen.
 export const flame = `${noise}${shines}
 ${FlameShape.program}
 float one(float a, float b) { float h = max(0.3 - abs(a - b), 0.0) / 0.3; return max(a, b) + h * h * 0.075; }
@@ -64,10 +66,14 @@ void main() {
   float heart = exp(-p.x * p.x / (0.64 * W * W)) * (1.0 - smoothstep(0.05, 0.7, u));
   float h = clamp(1.02 * F + 0.2 * heart - 0.2 * up - 0.1 * (1.0 - smoothstep(0.0, 0.1, u)), 0.0, 1.2);
   float much = smoothstep(0.0, 0.16, F) * smoothstep(0.0, 0.09 * H, y);
+  if (fract(turned.w) > 0.0) {
+    float in_ = length(vec2(at.x / (0.95 * W), max(0.0, at.y / H - 0.42) / 0.3)) + 0.3 * ragged;
+    much *= 1.0 - 0.85 * smoothstep(1.0, 0.45, in_) * (1.0 - 0.5 * smoothstep(0.55, 1.0, F));
+  }
   float r = length(vec2(q.x / (W + 0.38 * H), (q.y - 0.34 * H) / (0.85 * H)));
   float glow = exp(-r * r * 3.2) * 0.34 * strong * max(0.0, 1.0 - 0.75 * r);
   // Its edge is light and not ink: it adds to what is behind it more than it hides it.
   vec3 all = shines(max(h, 0.15)) * (0.85 + 0.45 * h) * much + vec3(1.0, 0.36, 0.07) * glow * (1.0 - much);
-  ${KeptLoop.of('i', 0, 4)} if (float(i) < turned.w) { all += spark(q, float(i), W, H); } }
+  ${KeptLoop.of('i', 0, 4)} if (float(i) < floor(turned.w)) { all += spark(q, float(i), W, H); } }
   gl_FragColor = vec4(all, much * much * 0.92) * self.w * within(at, W, H, turned);
 }`;
