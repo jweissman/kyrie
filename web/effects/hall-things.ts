@@ -68,6 +68,7 @@ export class HallThings {
     for (let i = 0; i < 4; i++) { told[8 + i] = from[i]!; }
     for (let i = 0, n = stair ? HallThings.parts : 1; i < n; i++) {
       const gone = i / n, far = (1 - gone) * 1.05 * long, next = far - 1.05 * long / n;
+      if (stair && HallThings.under(at, stair, [wx * far, wy * far], (1 - gone) * tall)) { continue; }
       const bent = stair ? HallThings.bent(at, stair, [wx * far, wy * far]) * unit : 0;
       const on = stair ? HallThings.bent(at, stair, [wx * next, wy * next]) * unit : 0;
       quads.begins(put[0] + fx * (1 - gone) - sx / 2, put[1] + fy * (1 - gone) - sy / 2 + bent,
@@ -78,6 +79,10 @@ export class HallThings {
       quads.stands(0, 0, -1.05 / n, 0);
       quads.tells(told);
     }
+  }
+  // Whether that part of them is still under the floor whose shade would fall on it, past the edge of the stair.
+  private static under([x, y]: Point, { height }: OnStair, [dx, dy]: Point, high: number): boolean {
+    return high < -2 * height([x, y]) && height([x + dx, y + dy]) === 0;
   }
   // How much further down the page than on a level floor the shadow of somebody on a stair is, so far from them.
   private static bent([x, y]: Point, { height }: OnStair, [dx, dy]: Point): number {
@@ -153,7 +158,9 @@ export class HallThings {
     told[0] = burnt ? 1 + burnt : pale ? -pale : seen ? -1 - seen : dim + (1 - dim) * (stair?.dark ?? 0);
     told[1] = hidden ? -1 : line; told[2] = hidden ?? 0.3; told[3] = near; told[14] = at[0] * 0.3; told[15] = deep(row);
     // Past the edge of the floor there is nothing of whoever goes down under it.
-    if (stair?.edge !== undefined) { told[1] = from[1] + (stair.edge - to[1]) / high * (from[3] - from[1]); told[2] = 0; }
+    if (stair?.edge !== undefined) {
+      told[1] = from[1] + (stair.edge - to[1]) / high * (from[3] - from[1]); told[2] = 0;
+    }
     told[12] = -feet[0] / unit / by; told[13] = -feet[1] / unit / by + 0.75;
     for (let i = 0; i < warm.length; i++) {
       const { from: way, strong, colour } = warm[i]!, n = 4 + i * 4;

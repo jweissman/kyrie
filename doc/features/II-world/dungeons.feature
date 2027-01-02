@@ -2430,6 +2430,17 @@ Feature: Dungeons and sites
     When one comes up to them from any side
     Then each step has a tread and a riser with its own light, the sides of the cut are seen to go down, and one's own shadow bends on it
     And whoever goes down is hidden by its edge, step by step
+    Spec: packages/kyr-cartographer/test/stairs.test.ts
+    In: a stair is a body
+    Test: whoever goes on it is so far under the floor or over it as the step that they stand on
+    Test: of one that goes down the far wall is seen, and the steps go in under the near edge
+    Test: one that goes up stands on the floor, and casts a shadow as high as it is
+    Spec: test/arena-treads.test.ts
+    In: the stairs of a plain floor
+    Test: whoever goes down one is seen lower step by step, and is hidden from its near edge on
+    Status: closed (1 Jan, stairs-with-volume-0101): one shape tells a stair to whoever draws it and whoever goes on it.
+      Down, it is a true cut, which darkens and is warm at its foot where something burns there; up, it is a body in the round
+    When: M22-beta, World
 
   @OR-14417 @P1 @requirement
   Scenario: Nothing of the ground is seen through a stair that stands on it
@@ -2437,6 +2448,12 @@ Feature: Dungeons and sites
     When each is seen from every side, at each height that one can stand at
     Then no strip of grass, floor or water shows between its steps, but where it is built open, and then the dark under it is seen
     And no edge of the rock or the turf lies over a step
+    Spec: test/stairs-closed.test.ts
+    In: every stair of a place of solids
+    Test: is closed: no ground, rock or water is seen between its steps, and none of it lies over them
+    Status: closed (1 Jan, stairs-with-volume-0101): the timber stair has boards with risers between logs, over dark rock.
+      Each stair of solids is looked at through its steps from four slopes, and a stair left open over the turf fails it
+    When: M22-beta, World
 
   @OR-14418 @P1 @requirement
   Scenario: The king's gardens are one walk, through grove, statues, terrace, labyrinth and menagerie, and back by the fountain

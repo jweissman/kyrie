@@ -22,29 +22,38 @@ export class BuiltStairs {
     if (up % 2) { this.rail(flight, [0, thick], how); }
     this.rail(flight, [broad - thick, broad], how);
   }
-  private rail({ at: [l, t, w, h], up, from, to }: Flight, [near, far]: readonly [number, number], how: Of): void {
-    const long = up % 2 ? h : w, { over } = BuiltStairs.rail, { thick, over: high } = BuiltStairs.post;
-    const at = (a: number, b: number, z: number): V => [...([[l + a, t + b], [l + b, t + a], [l + w - a, t + b],
-      [l + b, t + h - a]] as const)[up], z];
-    const slope = (a: number): number => from + (to - from) * a / long, top = (a: number): number => slope(a) + over;
+  private rail(flight: Flight, [near, far]: readonly [number, number], how: Of): void {
+    const { at: [, , w, h], up, from, to } = flight, long = up % 2 ? h : w, { over } = BuiltStairs.rail;
+    const foot = from + over, head = to + over;
     const lid = { ...how, stuff: BuiltStuffs.of('marble'), out: [0, 0, 1] } as const;
     const side = up % 2 ? [1, 0, 0] as const : [0, 1, 0] as const, stone = BuiltStuffs.of('ashlar');
     for (const [b, out] of [[near, -1], [far, 1]] as const) {
-      this.mesh.face([at(0, b, from), at(long, b, slope(long)), at(long, b, top(long)), at(0, b, top(0))],
-        [[0, 0], [long, slope(long) - from], [long, top(long) - from], [0, over]],
+      this.mesh.face([this.at(flight, 0, b, from), this.at(flight, long, b, to), this.at(flight, long, b, head),
+        this.at(flight, 0, b, foot)],
+        [[0, 0], [long, to - from], [long, head - from], [0, over]],
         { ...how, stuff: stone, out: [side[0] * out, side[1] * out, 0] });
     }
-    this.mesh.face([at(0, near, top(0)), at(long, near, top(long)), at(long, far, top(long)), at(0, far, top(0))],
-      [[0, 0], [long, 0], [long, far - near], [0, far - near]], lid);
-    const middle = (near + far) / 2, [b, c] = [middle - thick / 2, middle + thick / 2];
-    const round = [[0, b], [thick, b], [thick, c], [0, c]] as const, head = from + high;
+    this.mesh.face([this.at(flight, 0, near, foot), this.at(flight, long, near, head), this.at(flight, long, far, head),
+      this.at(flight, 0, far, foot)], [[0, 0], [long, 0], [long, far - near], [0, far - near]], lid);
+    this.post(flight, (near + far) / 2, how);
+  }
+  // So far up it, so far across it, and so high.
+  private at({ at: [l, t, w, h], up }: Flight, a: number, b: number, z: number): V {
+    return [...([[l + a, t + b], [l + b, t + a], [l + w - a, t + b], [l + b, t + h - a]] as const)[up], z];
+  }
+  private post(flight: Flight, middle: number, how: Of): void {
+    const { thick, over } = BuiltStairs.post, { from } = flight, [b, c] = [middle - thick / 2, middle + thick / 2];
+    const round = [[0, b], [thick, b], [thick, c], [0, c]] as const, head = from + over;
+    const [ox, oy] = this.at(flight, 0, 0, 0);
     for (const [i, [a, d]] of round.entries()) {
-      const [e, f] = round[(i + 1) % 4]!, way = [[0, -1], [1, 0], [0, 1], [-1, 0]][i]!, [x, y] = at(way[0]!, way[1]!, 0);
-      const [ox, oy] = at(0, 0, 0);
-      this.mesh.face([at(a, d, from), at(e, f, from), at(e, f, head), at(a, d, head)],
-        [[0, 0], [thick, 0], [thick, high], [0, high]], { ...how, stuff: stone, out: [x - ox, y - oy, 0] });
+      const [e, f] = round[(i + 1) % 4]!, [along, aside] = ([[0, -1], [1, 0], [0, 1], [-1, 0]] as const)[i]!;
+      const [x, y] = this.at(flight, along, aside, 0);
+      this.mesh.face([this.at(flight, a, d, from), this.at(flight, e, f, from), this.at(flight, e, f, head),
+        this.at(flight, a, d, head)], [[0, 0], [thick, 0], [thick, over], [0, over]],
+      { ...how, stuff: BuiltStuffs.of('ashlar'), out: [x - ox, y - oy, 0] });
     }
-    this.mesh.face(round.map(([a, d]) => at(a, d, head)), round, lid);
+    this.mesh.face(round.map(([a, d]) => this.at(flight, a, d, head)), round,
+      { ...how, stuff: BuiltStuffs.of('marble'), out: [0, 0, 1] });
   }
   private steps({ at: [l, t, w, h], up, from, to }: Flight, how: Of): void {
     const long = up % 2 ? h : w, many = Math.round(long * BuiltStairs.each), turned = up > 1;

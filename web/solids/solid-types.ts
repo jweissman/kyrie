@@ -44,6 +44,7 @@ export interface Airy { leaves: Float32Array; sheets: Float32Array }
 // whatever lies on its water, twelve places, each with how much of the time has gone by there; sounds: the stones that
 // give a note, each by its middle and how far it goes, the lowest note first.
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
-  bodies: readonly Body[]; stairs: readonly Steps[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
+  bodies: readonly Body[]; stairs: readonly Steps[] };
+  lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
   day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
   pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[] }

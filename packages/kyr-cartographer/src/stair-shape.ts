@@ -6,7 +6,7 @@ import type { Box, Point, Side } from './plan-types';
 export interface Struck { of: 'tread' | 'riser' | 'wall'; way: Side | 'up'; at: Point; deep: number; step: number }
 
 // A stair as a body, which is told once for whoever draws one and for whoever goes on it: on which squares, the side
-// that it goes to, and how far down or up it goes there. Its treads are all of one depth and its steps all of one height.
+// that it goes to, and how far down or up it goes there. Its treads are all of one depth, and its steps of one height.
 export class StairShape {
   // So many steps to a square, and how far it goes up or down in a square.
   private static readonly each = 2;
@@ -35,11 +35,12 @@ export class StairShape {
     const [l, t, w, h] = this.at;
     return x > l && x < l + w && y > t && y < t + h;
   }
-  // How far over the floor somebody is who goes on it, and under that less than nothing: they come on to each step in the
-  // first part of it, and go along it level.
+  // How far over the floor somebody is who goes on it, and under that less than nothing: they come on to each step in
+  // the first part of it, and go along it level.
   height(at: Point): number {
     if (!this.on(at)) { return 0; }
-    const far = this.along(at) * this.steps, step = Math.floor(far), part = Math.min(1, (far - step) / StairShape.treads);
+    const far = this.along(at) * this.steps, step = Math.floor(far);
+    const part = Math.min(1, (far - step) / StairShape.treads);
     return (step + part * part * (3 - 2 * part)) / this.steps * this.rise * (this.goes === 'up' ? 1 : -1);
   }
 }
