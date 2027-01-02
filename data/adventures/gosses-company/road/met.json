@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "source": "met.kyr",
+  "rules": ["world"],
+  "globals": ["party"],
+  "imports": ["party", "green", "inn", "chapel", "shop", "mill", "west", "front", "under", "priest", "trader", "lem", "bear"],
+  "roles": { "party": { "type": "group" }, "green": { "type": "place" }, "inn": { "type": "place" }, "chapel": { "type": "place" },
+    "shop": { "type": "place" }, "mill": { "type": "place" }, "west": { "type": "place" }, "front": { "type": "place" }, "under": { "type": "place" }, "priest": { "type": "group" },
+    "trader": { "type": "group" }, "lem": { "type": "group" }, "bear": { "type": "group" } },
+  "exports": { "bettrys": "bettrys", "father_gone": "father_gone" }
+}

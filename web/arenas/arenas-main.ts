@@ -3,6 +3,7 @@ import type { Rules } from './arena-person';
 import type { Arena } from './arena-types';
 import type { Act } from './arena-uses';
 import { HallPainter } from '../effects/hall-painter';
+import { WalkedWays } from '../reader/walked-ways';
 import { ArenaLife } from './arena-life';
 import { ArenaPage, type Given } from './arena-page';
 import { FigurePlayed } from './figure/figure-played';
@@ -37,7 +38,7 @@ class ArenasMain {
   private static beasts(this: void, from = ''): void { location.href = `beasts/index.html?from=${from}`; }
   // A life put ashore at the Salt Quay, which is walked (WalkedReader): the storybook's page has it, and its address.
   private static ashore(this: void): void {
-    if (parent === window) { location.href = '../mono.html?walked&campaign=data/campaigns/dun-rierdan.campaign.json'; } else { parent.postMessage({ kyrie: 'life-begins' }, '*'); }
+    if (parent === window) { location.href = `../${WalkedWays.city}`; } else { parent.postMessage({ kyrie: 'life-begins' }, '*'); }
   }
   private static opens(page: HTMLElement, arenas: readonly Arena[], given: Given): ArenaPage {
     const made = ArenasMain.page = new ArenaPage(page, arenas, given);

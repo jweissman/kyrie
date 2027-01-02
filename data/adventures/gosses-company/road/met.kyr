@@ -1,0 +1,239 @@
+Module met "Met at Wending Cross" {
+  // Whoever can be won in Wending Cross to go west, and the small things there that answer being looked at or tried
+  // (DR-752, OR-14420, OR-14421): several of them by who is along. The places are the village's (village.kyr), and the
+  // players' chain-man is the players' (data/goings-on/players); what is his here asks that he is along.
+  Description "Those who may be won at Wending Cross, and the small things of the village.".
+  Entity party: group "Your company".
+  Place green "The green" is room. Place inn "The inn" is room. Place chapel "The chapel" is room.
+  Place shop "The shop" is room. Place mill "The mill" is room. Place west "The west road" is room.
+  Place front "Before the stage" is room. Place under "Under the stage" is room.
+  Entity priest: group "Whoever keeps the chapel". Entity trader: group "Whoever sells".
+  Entity lem: group "The players' chain-man". Entity bear: group "The players' bear".
+  Query lemAlong(c: group) means travelsWith(lem, c).
+  Query wrightAlong(c: group) means travelsWith(bettrys, c).
+
+  // ── Bettrys Isgar, the wright ───────────────────────────────────────────────────────────────────────────────────
+  // She wants to know whether the coffin she made for her father will be wanted. He cuts a swift on whatever he mends;
+  // it is in the lid of the coffin, and on the milestone of the west road, newer than the coffin is.
+  Person bettrys "Bettrys Isgar" at mill {
+    Role "the wright of Wending Cross". Ancestry human. Calling warrior. Background carpenter. Peaceable. Pronouns she. Manner stoic.
+    Greets "A broad young woman is lying along the axle of the mill's wheel with a mallet in her teeth. She takes it out to speak. 'If it is a door,' she says, 'I come tomorrow. If it is a coffin, I have one made.'".
+    Joins "Bettrys Isgar hangs her apron on the axle, and looks at it there, and takes it down again and puts it on. 'I shall want it,' she says.".
+    Leaves "'There is always a door somewhere,' says Bettrys Isgar, and shoulders her tools.".
+  }
+  Relation fatherTold(group).
+  Topic bettrys_coffin with bettrys "Ask Bettrys who the coffin is for" when not fatherTold(actor) once {
+    Says "'My father,' says Bettrys. 'He was three weeks dying, and he asked to see it. So I brought it up to him. He put his hand all along the inside. He said that it was good work.' She sets the mallet down. 'In the morning his bed was made, and his tools were gone. That is two years. Cobbet has put a price on it. I have not asked him to take it off.'".
+    On discuss { Assert knows(actor, father_gone). }
+  }
+  Topic bettrys_village with bettrys "Ask Bettrys about Wending Cross" when true once {
+    Says "'Nothing here has been let fall down,' says Bettrys. 'I have seen to that. But nothing has been put up, either, since the chapel. They ask me for a door like the old door.'".
+  }
+  Topic bettrys_west with bettrys "Ask Bettrys why she has not gone after him" when knows(actor, father_gone) and not fatherTold(actor) and not knows(actor, swift_fresh) once {
+    Says "'Which way?' says Bettrys. 'There are three roads out of this village. If I took the wrong one, I should be a person who had looked for him. I would rather be a person who is going to.'".
+  }
+  Topic bettrys_swift with bettrys "Tell Bettrys of the swift on the milestone" when knows(actor, swift_fresh) and not fatherTold(actor) once {
+    Says "She asks how long the wings are. You show her, with a finger and thumb. She asks which way it flies. 'West,' says Bettrys, after you. She sits down on the floor of the mill. 'This spring,' she says. 'He was well enough to cut stone this spring.' It is some time before she gets up. 'There is a stage at Pentrice, older than the minster,' she says. 'They were always sending to him to come and see to the boards. He always said next spring.' She wipes her hands. 'The wheel here will hold. Ask me.'".
+    On discuss { Assert fatherTold(actor). Assert willing(bettrys, actor). }
+  }
+  Discovery father_gone "Bettrys Isgar's father cuts a swift on whatever he has mended.".
+  Discovery swift_fresh "The swift in the milestone on the west road out of Wending Cross was cut no longer ago than this spring.".
+  Objective swift_seek when knows(party, father_gone) and not fatherTold(party) and not knows(party, swift_fresh) until knows(party, swift_fresh) toward west "Look for the mark of Bettrys's father by the roads out of Wending Cross.".
+  Objective swift_tell when knows(party, swift_fresh) and knows(party, father_gone) and not fatherTold(party) until fatherTold(party) toward bettrys "Tell Bettrys of the swift on the milestone.".
+  Milestone m_father "brought Bettrys word of her father" worth 60 when fatherTold(party).
+
+  // ── What Lem says, who has come along ───────────────────────────────────────────────────────────────────────────
+  Topic lem_village with lem "Ask Lem about Wending Cross" when lemAlong(actor) once {
+    Says "'They are kind here,' says Lem. 'They would have put a penny in the hat for the man who stole it. I could not have borne that.'".
+  }
+  Topic lem_west with lem "Ask Lem what he will do in the west" when lemAlong(actor) once {
+    Says "'See it from the front,' says Lem. 'Four years I have stood behind that cloth with a rope in my hand. I know every word of it, and I have never seen what they are all laughing at.'".
+  }
+
+  // ── What each of them went west for, at the Wheel in Pentrice ──────────────────────────────────────────────────
+  Event lem_front at front when at(party, front) and lemAlong(party) "Lem goes down through the yard to the edge of the stage, and puts his two hands on it, and looks. There is nobody there. It is a floor, with a door at either side. 'It is higher than I thought,' he says. He looks at it until the sweeping has gone all the way round him. 'You would hardly know that there was anybody at the back,' says Lem.".
+  Thing rung "the ladder's third rung" at under {
+    State new "The third rung of the ladder is newer than the others.".
+  }
+  Relation rungShown(group).
+  Action look_rung "Look under the ladder's third rung" at under before rung {
+    Time 2 minutes.
+    Requires not knows(actor, swift_rung) or (wrightAlong(actor) and not rungShown(actor)).
+    On success { Assert knows(actor, swift_rung). If wrightAlong(actor), Assert rungShown(actor). }
+    Result "Bettrys has put her palm on it already. 'Ash,' she says. 'Pegged. He never would use a nail where somebody was to stand.' She lies down on her back in the dust to see the under side. There is a swift there, flying west, and the wings are longer than they used to be. She stays where she is for some time. 'It will not be wanted yet,' says Bettrys. 'The coffin.'" when wrightAlong(actor).
+    Result "It is of ash, and pegged, where the others are nailed. On the under side, where only somebody lying on the ground would see it, a swift is cut. It flies west.".
+  }
+  Discovery swift_rung "A rung of the ladder under the Wheel's stage at Pentrice was mended not long ago, and has a swift cut beneath it, flying west.".
+  Objective swift_west when wrightAlong(party) and fatherTold(party) and not rungShown(party) until rungShown(party) toward under "Go west with Bettrys Isgar, and look under the Wheel's stage at Pentrice for what her father has mended.".
+  Milestone m_rung "showed Bettrys that her father was living" worth 90 when rungShown(party).
+
+  // ── The pump ────────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing pump "the pump" at green {
+    State dry "The pump on the green has a bucket of water standing by it, and a card: FILL ME AGAIN.".
+    State sweet "The pump on the green stands by itself. Somebody has taken the card away.".
+  }
+  Action try_pump "Work the pump" once at green before pump {
+    Time 2 minutes.
+    Requires state(pump, dry).
+    On success { If wrightAlong(actor), Retract state(pump, dry). If wrightAlong(actor), Assert state(pump, sweet). }
+    Result "Bettrys takes the handle out of your hand before the second stroke. She has the head off, and turns a ring of leather over, and puts it back. It draws at once. 'Nine years they have been pouring a bucket in at the top,' she says. 'Nobody told me. They thought that I knew.'" when wrightAlong(actor).
+    Result "It groans, and gives nothing. You pour the bucket in at the top, as the card would have you, and then it gives, and you fill the bucket again. It is how it has been done here for so long that the stone is worn where the bucket stands.".
+  }
+
+  // ── The head of the cross ───────────────────────────────────────────────────────────────────────────────────────
+  Thing slab "the slab by the trough" at green {
+    State down "By the horse-trough lies a great flat slab, for the horses to stand on out of the mud.".
+    State turned "By the horse-trough lies the head of a stone cross, face up, with the earth still in it.".
+    State raised "The cross stands whole on the green. All down one side of it a vine is cut, and there is a bird in every fork, and no two are the same.".
+  }
+  Thing cross_stump "the stump of the cross" at green {
+    State bare "Where the three roads meet stands the stump of a cross, as high as a table, with a hole in the top of it.".
+    State whole "Flowers have been left on the step where the three roads meet.".
+  }
+  Action feel_slab "Look under the edge of the slab" once at green before slab {
+    Time 2 minutes.
+    Requires state(slab, down).
+    Result "You lie down in the mud and put your arm beneath it as far as the elbow. The top is worn hollow by horses. Underneath, your fingers go over a leaf, and a stem, and a small round eye. It is heavier than four men.".
+    On success { Assert knows(actor, slab_carved). }
+  }
+  Discovery slab_carved "The slab by the trough at Wending Cross is carved on the side that nobody sees, and is heavier than four men.".
+  Action turn_slab "Ask Lem to bring Patience to the slab" once at green before bear {
+    Time 10 minutes.
+    Requires state(slab, down) and knows(actor, slab_carved) and lemAlong(actor).
+    On success { Retract state(slab, down). Assert state(slab, turned). }
+    Result "Lem does not pull. He walks ahead of her, talking, and lays his hand flat on the edge of the stone. Patience looks at the hand. Then she puts her two paws beside it, and leans, as she might on a gate. The slab comes up out of the mud with a long breath, and stands, and goes over. There is a vine on it, and there are birds in the vine. {priest} has come out of the chapel with peas in her apron, and lets them fall. 'So that is where you were,' she says.".
+  }
+  Action raise_cross "Set the head of the cross on its stump" once at green before cross_stump {
+    Time 1 hour.
+    Requires state(slab, turned) and wrightAlong(actor) and lemAlong(actor).
+    On success { Retract state(slab, turned). Assert state(slab, raised). Retract state(cross_stump, bare). Assert state(cross_stump, whole). }
+    Result "Bettrys makes three legs of the mill's spare beams, and a pulley, and will not be hurried. Lem has the rope, and the bear has the end of it. Half the village comes out to say that it cannot be done. When the head goes down into its socket it makes a small sound, like a cup set on a table, and after that nobody says anything. Then old Marl Coddle takes off his hat.".
+  }
+  Objective cross_up when state(slab, turned) and wrightAlong(party) and lemAlong(party) until state(cross_stump, whole) toward cross_stump "Raise the cross on the green at Wending Cross, with Bettrys Isgar and Lem Coyle.".
+  Milestone m_cross "raised the cross at Wending Cross" worth 120 when state(cross_stump, whole).
+
+  // ── The coffin ──────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing coffin "the coffin" at shop {
+    State stood "The coffin in the corner has a card on it, EIGHT COIN, and under that, smaller, OR NEAREST.".
+  }
+  Action look_coffin "Look inside the coffin" once at shop before coffin {
+    Time 2 minutes.
+    Result "Bettrys does not come any nearer than the cheese. 'There is a swift in the lid,' she says. 'He had me cut it. He said that I might as well learn.' It is a little crooked. You shut the lid gently." when wrightAlong(actor).
+    Result "It is the best-made thing in the shop: there is not a nail in it. Inside the lid, where only one person would ever have seen it, a small swift is cut, a little crooked. {trader} watches you over the cheese. 'It is not a cupboard,' he says.".
+  }
+
+  // ── The plate ───────────────────────────────────────────────────────────────────────────────────────────────────
+  Thing plate "the collection-plate" at chapel {
+    State mended "The collection-plate by the door has one coin in it, and a button sewn over the hole.".
+  }
+  Action ask_plate "Ask {priest} about the button in the plate" once at chapel with priest {
+    Time 2 minutes.
+    Result "{priest} looks past you. 'It is his,' she says. Lem has gone red to the ears. 'It was all I had that night,' says Lem. 'It was off my good shirt.' 'It is a good button,' says {priest}. 'It is the only thing anybody ever put in that has stayed.'" when lemAlong(actor).
+    Result "'A man came in on Tuesday with nothing to put in it,' says {priest}, 'and he was ashamed. So he pulled the button off his shirt. It was just the size of the hole.' She shells another pea. 'I have been nineteen years looking for something the size of that hole.'".
+  }
+
+  // ── The hatch, and the bell ─────────────────────────────────────────────────────────────────────────────────────
+  Thing bell_hatch "the hatch to the bell" at chapel {
+    State shut "Over the door is a hatch, nailed shut, and out of it hangs a hand's breadth of bell-rope, cut off short.".
+    State open "A ladder stands up through the hatch over the door, and a new rope hangs beside it.".
+  }
+  Action ask_bell "Ask {priest} why the hatch is nailed" once at chapel with priest {
+    Time 2 minutes.
+    Requires state(bell_hatch, shut).
+    On success { Assert knows(actor, bell_nailed). }
+    Result "'It was rung for my brother,' says {priest}, 'when he was late over the march in the snow. All night. In the morning I had it nailed up, so that nobody should ring it for a smaller thing.' She looks at her peas. 'I was a good deal younger. I have thought since that they might have liked to be called to their dinners.'".
+  }
+  Discovery bell_nailed "Only a wright could open the hatch to the bell at Wending Cross without bringing the lintel down.".
+  Action open_hatch "Ask Bettrys to open the hatch" once at chapel before priest {
+    Time 20 minutes.
+    Requires state(bell_hatch, shut) and knows(actor, bell_nailed) and wrightAlong(actor).
+    On success { Retract state(bell_hatch, shut). Assert state(bell_hatch, open). }
+    Result "Bettrys draws eleven nails, and puts each of them into her apron. A little dust comes down, and a swallow's nest, whole. She goes up, and is some time up there. Then she looks out of the hatch, upside down. 'It only wants a rope,' she says. {priest} has one. It has been in the chest beneath her own good blanket.".
+  }
+  Action ring_bell "Ring the bell" once at chapel before bell_hatch {
+    Time 2 minutes.
+    Requires state(bell_hatch, open).
+    Result "It is a much larger sound than the chapel. It goes out over the brook and the stubble, and the sheep all lift their heads. By the time it stops there are nine people at the gate, with their sleeves rolled up. Nobody is lost. {priest} looks at them all. 'Dinner,' she says.".
+  }
+  Milestone m_bell "had the bell rung at Wending Cross" worth 60 when done(ring_bell).
+
+  // ── The settle and the sheaf ────────────────────────────────────────────────────────────────────────────────────
+  Thing settle "the settle" at inn {
+    State plain "The settle by the fire is black with sitting, and has a loose board in its back.".
+  }
+  Kind lost_page "a page of a play" is document worth 0 weighing 0
+    described "A player's part, in a small hard hand. The cue is, 'Is nobody coming?' The line is, 'I am.' The rest of the page is blank, and somebody has written along the bottom: say it as if it were easy.".
+  Item page_of_play is lost_page at inn hidden until page_found.
+  Discovery page_found "A player's part is hidden behind the settle in the Wheatsheaf.".
+  Action feel_settle "Try the loose board of the settle" once at inn before settle {
+    Time 2 minutes.
+    On success { Assert knows(actor, page_found). Give page_of_play to actor. }
+    Result "Lem has his hand on the board before you have. 'I hid it,' he says. 'She gave me a line. One line, for Saturday, at the end. I can lead a bear before five hundred people.' He gives you the page. 'You had better have it. I know it.'" when lemAlong(actor).
+    Result "Behind it somebody has put a sheet of paper, folded very small. It is a player's part, and it is two words long.".
+  }
+  Thing sheaf "the sheaf over the door" at inn {
+    State hung "The sheaf over the door is tied with a blue ribbon.".
+  }
+  Action count_sheaf "Look closely at the sheaf" once at inn before sheaf {
+    Time 2 minutes.
+    Result "The ears are all from this year's field but one, which is grey, and comes to dust where you breathe on it. The ribbon has been tied and untied so often that it has a waist. Whoever makes the new one each harvest puts a single ear of the old one in, and has done so for longer than there has been an inn.".
+  }
+
+  // ── The wheel, the bridge, the milestone ────────────────────────────────────────────────────────────────────────
+  Thing mill_wheel "the mill's wheel" at mill {
+    State still "The great wheel hangs still, with the brook going by beneath it.".
+    State going "The great wheel turns, and the whole floor hums with it.".
+  }
+  Action start_wheel "Ask Bettrys to let the water on to the wheel" once at mill before mill_wheel {
+    Time 10 minutes.
+    Requires state(mill_wheel, still) and wrightAlong(actor).
+    On success { Retract state(mill_wheel, still). Assert state(mill_wheel, going). }
+    Result "'You do it,' says Bettrys, and shows you the board to lift. For a moment there is only the noise of the water. Then a paddle fills, and dips, and the next one comes down to be filled. She has her palm flat on the post, and her eyes shut. 'There,' she says. 'Now I can leave it.'".
+  }
+  Thing bridge "the bridge" at green {
+    State stands "The stone bridge is one cart wide, and the parapet has a hollow in it.".
+  }
+  Action lean_bridge "Lean on the parapet, in the hollow" once at green before bridge {
+    Time 5 minutes.
+    Result "Lem leans beside you. 'They have put two trout in there since Tuesday,' he says. 'No. It is one. It is the water.' He watches it for longer than it needs. 'I was going to go over this on Tuesday,' he says. 'I got as far as here.'" when lemAlong(actor).
+    Result "It fits. So many have leaned just there that the stone has taken the shape of it, and it is a little lower than you would have chosen: most of them were children. A trout holds still below you, and the whole brook goes past it.".
+  }
+  Thing milestone "the milestone" at west {
+    State cut "A milestone leans at the roadside. PENTRICE, A DAY. Under it, in another hand, AND BACK.".
+  }
+  Action look_milestone "Look closely at the milestone" once at west before milestone {
+    Time 2 minutes.
+    On success { Assert knows(actor, swift_fresh). }
+    Result "The stone has been set up again, by somebody who knew how: it is packed beneath with flat stones, each one chosen. Low on the side that faces the weather a small swift is cut. It flies west. The moss has not come back to it, and the cut is as white as salt.".
+  }
+
+  // ── Three who are at work before their own doors ────────────────────────────────────────────────────────────────
+  Person marl "Marl Coddle" at green {
+    Role "an old hurdle-maker, at his door". Ancestry human. Peaceable. Pronouns he. Manner grim.
+    Greets "An old man is weaving a hurdle with his eyes on the road. 'If you are going, go,' he says. 'If you are stopping, hold this.'".
+  }
+  Topic marl_cross with marl "Ask Marl Coddle about the cross" when not state(cross_stump, whole) once {
+    Says "'Went in the night,' says Marl Coddle. 'My grandfather's time. They put it about that it was soldiers.' He works a rod in, and another. 'It was not soldiers. He told me, when he was dying. They had wanted something for the horses to stand on.'".
+  }
+  Topic marl_whole with marl "Ask Marl Coddle about the cross" when state(cross_stump, whole) once {
+    Says "'I told them that it could not be done,' says Marl Coddle. He has set his stool on the other side of the door, where he can see it. 'I was hoping that somebody would show me.'".
+  }
+  Person menna "Menna Pask" at green {
+    Role "a young mother, beating a rug at her door". Ancestry human. Peaceable. Pronouns she. Manner cheerful.
+    Greets "A young woman is beating a rug without any noise at all. She points behind her, at a window, and holds up two fingers, and lays her cheek on her hand.".
+  }
+  Topic menna_west with menna "Ask Menna Pask, softly, who goes by on the road" when true once {
+    Says "'Everybody,' whispers Menna Pask. 'They all look at us as if we were a picture of something. I had one ask me whether I knew how lucky I was.' She hits the rug, quite gently. 'I said I would think about it when I had sat down.'".
+  }
+  Person perrin "Perrin" at green {
+    Role "a boy of seven, with a goose under his arm". Ancestry human. Peaceable. Pronouns he. Manner cheerful.
+    Greets "A boy is standing in the road with a goose under one arm. It looks at you, and so does he, out of the same side of the head.".
+  }
+  Topic perrin_goose with perrin "Ask Perrin about the goose" when not lemAlong(actor) once {
+    Says "'She is not frightened of the bear,' says Perrin. 'The other one was not frightened of the bear either.' He thinks about it. 'I hold this one.'".
+  }
+  Topic perrin_lem with perrin "Ask Perrin whether he knows Lem" when lemAlong(actor) once {
+    Says "'He is the bear man,' says Perrin. 'He said sorry about the goose. He said it to me, and then he said it to the goose.' He looks up at Lem for some time. 'You can hold this one,' he says.".
+  }
+  Goal false.
+}

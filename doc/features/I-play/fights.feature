@@ -2815,6 +2815,8 @@ Feature: Fights that cost
     When: M22-beta, Game
 
   @OR-14441 @P1
+
+  @OR-14441 @P1 @requirement
   Scenario: The signature begins as small spheres of Magic Missile, and a great sphere is had by putting Fireball there
     Wanted: "that nova _looks_ way too powerful now for a starting spell ... tiny energy spheres or something ... some mage spell in the signature slot" | the owner, 1 January
       (asks/2027-01-01-a-signature-begins-small.md; DR-773)
@@ -2828,6 +2830,8 @@ Feature: Fights that cost
     Spec: test/build-told.test.ts
     Test: the missile is let go by the hand until another spell is, which goes from where it was
     Status: closed (1 Jan, build-0101): src/survival/hall-volley, hall-places; 24 careful runs, none under the sixteenth level
+
+    Status: open (1 Jan)
     When: M22-beta, Game
 
   @OR-14442 @P1 @requirement

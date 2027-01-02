@@ -11,6 +11,8 @@ import { TalkQuestion } from '../src/frame/talk-question';
 import { AdventureHeads } from '../src/world/adventure-heads';
 import { Countries } from '../src/world/countries';
 import { Explored, type Came, type Met } from '../src/frame/explored';
+import { Campaign } from '../src/campaign/campaign';
+import { VisitedPlaces } from '../src/presentation/visited-places';
 
 // Gosse and Hepzibah lead somewhere after their first lines (US-06): the week's first step is the book, in a parcel
 // left with Merriman for whoever played the Fool, and the proof is Gosse's old playbill in the property chest. Each
@@ -57,13 +59,17 @@ describe("Gosse's hat at Pentrice", () => {
   }, 30000);
 });
 
+// The highborn begin in the city, in the one world with Wending Cross (OR-14422).
+const country = 'data/campaigns/gosses-company.campaign.json';
+const highborn = [{ name: 'Wren', raceId: 'human', classId: 'bard', standing: 'aristocrat' }];
+
 // A life put ashore at the Salt Quay, walked as the explorer walks it: by what is here, a press, and what came of it.
 class Ashore {
   private constructor(private readonly host: EngineHost, private frame: Frame) {}
   static async start(): Promise<Ashore> {
     const host = new EngineHost(() => undefined);
-    return new Ashore(host, await host.handle({ kind: 'begin', campaign: 'data/campaigns/dun-rierdan.campaign.json',
-      seed: 'quay', apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame);
+    return new Ashore(host, await host.handle({ kind: 'begin', campaign: country, seed: 'quay', apart: true,
+      party: highborn } as Request) as Frame);
   }
   get came(): Came { return Explored.came(this.frame); }
   get page(): Frame { return this.frame; }
@@ -137,7 +143,7 @@ describe('a life walked at the Salt Quay', () => {
     expect(life.page.screen.objectives.join()).not.toContain('Lapwing');
   }, 90_000);
   it('has her at the slabs by daylight, and the world says so when she has gone in', async () => {
-    const j = await Journey.start('data/campaigns/dun-rierdan.campaign.json', 'quay');
+    const j = await Journey.start(country, 'quay', { party: highborn });
     const ebba = () => j.at('pentrice__herring_wife');
     expect(ebba()).toBe('pentrice__salt_quay');
     await j.play('=18:30');
@@ -150,7 +156,7 @@ describe('a life walked at the Salt Quay', () => {
 
 // The quay's four storeys (OR-14373), had on the pages: one is heard of from another, and nobody is told twice.
 describe('the four storeys of the Salt Quay', () => {
-  const quay = () => Journey.start('data/campaigns/dun-rierdan.campaign.json', 'quay');
+  const quay = () => Journey.start(country, 'quay', { party: highborn });
   const is = (j: Journey, fact: string) => j.holds(`pentrice__${fact}`, 'party');
   it('leads to whoever is met on each, before the ways on, with four things to press', async () => {
     const life = await Ashore.start(), first = () => labels(life.page.question?.place?.rows)!;
@@ -215,5 +221,112 @@ describe('the four storeys of the Salt Quay', () => {
     expect(await j.play('about the second knife')).toContain('I have not told him');
     await j.play('To the gallery');
     expect([j.seen().includes('a new one, small'), j.offers(count)]).toEqual([true, false]);
+  }, 90_000);
+});
+
+// A life begun in the village (DR-752, OR-14421): two who may be won there, each by what one does; what each opens that
+// one cannot open alone; the small things, several of them otherwise by who is along; and one world for the highborn
+// and anybody else, each beginning in their own place (OR-14422).
+const begun = (standing?: string) => Journey.start(country, 'village',
+  { party: [{ name: 'Wren', raceId: 'human', classId: 'bard', ...standing && { standing } }] });
+const along = (j: Journey, who: string) => j.holds('travelsWith', who, 'party');
+const aims = (j: Journey) => j.screen().objectives.join();
+const green = '>wending__cross_green', mill = '>wending__mill_room', chapel = '>wending__chapel_room';
+const bettrys = [mill, 'Ask Bettrys who the coffin', '>wending__road_out', 'at the milestone', mill,
+  'Tell Bettrys of the swift', 'Ask Bettrys Isgar to join'];
+const lem = ['Ask Gosse what has happened', 'Ask Hepzibah about Lem', chapel, 'what the matter is', 'about the players',
+  '>players__kiln', 'need not walk in alone', 'Ask Lem Coyle to join'];
+
+describe('Wending Cross', () => {
+  it('has Bettrys won by word of her father, who opens what nobody else can', async () => {
+    const j = await begun();
+    await j.play(mill, 'Ask Bettrys who the coffin');
+    expect([j.offers('Isgar to join'), j.offers('let the water on'), aims(j)]).toEqual([false, false,
+      expect.stringContaining('by the roads out of Wending Cross')]);
+    await j.play(...bettrys.slice(2));
+    expect(along(j, 'met__bettrys')).toBe(true);
+    await j.play('let the water on', chapel, 'why the hatch is nailed', 'to open the hatch');
+    expect(await j.play('Ring the bell')).toContain('Nobody is lost');
+    expect(aims(j)).toContain('Go west with Bettrys Isgar');
+  }, 60_000);
+  it('has Lem won by walking in beside him, and Gosse and the bear are the ones to see it', async () => {
+    const j = await begun();
+    await j.play(...lem);
+    expect(along(j, 'players__lem')).toBe(true);
+    expect(j.latest).toContain('Then they will see you first');
+    await j.play(green);
+    expect(j.latest).toContain('You are late, Lem');
+    expect(await j.play('Ask Perrin whether he knows Lem')).toContain('He is the bear man');
+    await j.play('=+1');
+    expect(j.holds('players__gone', 'players__gosse')).toBe(false);
+  }, 60_000);
+  it('has the cross raised by both of them and the bear, and by no fewer', async () => {
+    const j = await begun();
+    await j.play('under the edge of the slab');
+    expect(j.offers('bring Patience to the slab')).toBe(false);
+    await j.play(...lem, green, 'bring Patience to the slab');
+    expect(j.offers('head of the cross on its stump')).toBe(false);
+    await j.play(...bettrys, green);
+    expect(aims(j)).toContain('Raise the cross on the green');
+    expect(await j.play('head of the cross on its stump')).toContain('takes off his hat');
+    expect(j.seen()).toContain('a bird in every fork');
+  }, 60_000);
+  it('has what each went west for at the Wheel in Pentrice', async () => {
+    const j = await begun();
+    await j.play(...lem, ...bettrys);
+    expect(await j.play('>pentrice__wheel')).toContain('anybody at the back');
+    expect(await j.play('>pentrice__under_stage', 'third rung')).toContain('It will not be wanted yet');
+    expect(aims(j)).not.toContain('Go west with Bettrys');
+  }, 90_000);
+  it('answers otherwise by who is along', async () => {
+    const plate = async (...first: string[]) => { const j = await begun(); return j.play(...first, chapel, 'button in the plate'); };
+    expect([await plate(), await plate(...lem)]).toEqual([expect.stringContaining('just the size of the hole'),
+      expect.stringContaining('the only thing anybody ever put in that has stayed')]);
+  }, 60_000);
+});
+
+// As the explorer has the green: what answers there, by the page's own rows, and the place that each way goes to.
+describe('the green, explored', () => {
+  it('has its things and its houses', async () => {
+    const host = new EngineHost(() => undefined);
+    const { things, ways } = Explored.here(await host.handle({ kind: 'begin', campaign: country, seed: 'village',
+      apart: true, party: [{ name: 'Wren', raceId: 'human', classId: 'bard' }] } as Request) as Frame);
+    expect(things.map(t => [t.id, t.rows.length])).toEqual([['pump', 1], ['slab', 1], ['bridge', 1]]);
+    expect(ways.map(w => `${w.way} ${w.to}`).sort()).toEqual(['chapel_door wending__chapel_room',
+      'mill_path wending__mill_room', 'sheaf_door wending__sheaf_taproom', 'shop_door wending__cobbet_room',
+      'west_lane wending__road_out']);
+  }, 60_000);
+});
+
+describe('where a life begins', () => {
+  it('is by its standing, in one world', async () => {
+    const places = [];
+    for (const standing of [undefined, 'commoner', 'aristocrat', 'prince']) {
+      places.push((await begun(standing)).at('party'));
+    }
+    expect(places).toEqual(['wending__cross_green', 'wending__cross_green', 'pentrice__salt_quay', 'pentrice__salt_quay']);
+  }, 60_000);
+  it('is where they have been, and nowhere else, and is so after a load', async () => {
+    const { campaign } = await begun('aristocrat'), loaded = Campaign.restore(JSON.parse(JSON.stringify(campaign.save())));
+    for (const c of [campaign, loaded]) {
+      expect([...VisitedPlaces.of(c, 'party')]).toEqual(['pentrice__salt_quay']);
+      expect(c.world.related('been', 'party').map(r => r.args[1])).toEqual(['pentrice__salt_quay']);
+    }
+  }, 60_000);
+  it('has the road between the two, either way', async () => {
+    const low = await begun(), high = await begun('aristocrat');
+    await low.play('>pentrice__salt_quay');
+    await high.play(green);
+    expect([low.at('party'), high.at('party')]).toEqual(['pentrice__salt_quay', 'wending__cross_green']);
+  }, 90_000);
+  // The city before the Trial is the city, and no act of the King's Players'; and the summons brings them there after.
+  it('has the city, and not the play\'s fifth act, for whoever comes there unsummoned', async () => {
+    const j = await begun(), called = () => j.holds('pentrice__royalCall', 'pentrice__pentrice');
+    await j.play('>pentrice__river_gate', '>pentrice__concourse');
+    expect(called()).toBe(false);
+    const { campaign: c } = j;
+    c.commitWorld(c.world.apply([{ kind: 'assert', call: ModuleWriter.call('pentrice__summoned', 'pentrice__pentrice') }]));
+    await j.play('>pentrice__road_head');
+    expect(called()).toBe(true);
   }, 90_000);
 });
