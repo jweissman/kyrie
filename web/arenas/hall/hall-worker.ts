@@ -37,14 +37,13 @@ class HallWorker {
   }
   // What each thing that is offered would do, acted while the run stands still for the choice: one after another, and
   // no more of them once one has been taken, so that the run never waits for what nobody will see.
-  private static films(run: HallRun, { offers, level, grafts }: Pick<HallRun, 'offers' | 'level' | 'grafts'> = run,
-    n = 0): void {
+  private static films(run: HallRun, { offers, filming }: Pick<HallRun, 'offers' | 'filming'> = run, n = 0): void {
     if (!offers || run !== this.run || run.offers !== offers) { return; }
-    const how = { level, grafts, start: this.floor.start }, film = HallFilm.of(offers, how, n);
+    const how = { ...filming, start: this.floor.start }, film = HallFilm.of(offers, how, n);
     if (!film) { return; }
     const long = HallFilm.long(offers, i => HallFilm.of(offers, how, i));
     this.say({ film: this.filmed(film, HallFilm.of(offers, { ...how, without: true }, n)!, long), n });
-    setTimeout(() => { this.films(run, { offers, level, grafts }, n + 1); });
+    setTimeout(() => { this.films(run, { offers, filming }, n + 1); });
   }
   private static filmed(film: HallFilm, without: HallFilm, long: number): Film {
     const all = Array.from({ length: film.lasts }, () => {
