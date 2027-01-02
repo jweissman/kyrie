@@ -3275,6 +3275,7 @@
     "test/hall-signature.test.ts": 1300,
     "test/shots.test.ts": 1500,
     "test/shields-wear.test.ts": 3500,
+    "test/hall-terraces.test.ts": 1100,
     "test/hall-things.test.ts": 1700,
     "test/beasts.test.ts": 2400,
     "test/city-ward.test.ts": 4200,

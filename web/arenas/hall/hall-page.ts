@@ -1,7 +1,9 @@
 import type { Point } from 'kyr-cartographer';
+import { ArenaEye } from '../arena-eye';
 import type { ArenaLeads } from '../arena-leads';
 import type { ArenaPainter, Frame } from '../arena-painter';
 import { HallCarried } from './hall-carried';
+import { HallHigh } from './hall-high';
 import { HallFalls } from './hall-falls';
 import { HallTiles, type HallFloor } from './hall-floor';
 import { HallHands } from './hall-hands';
@@ -114,7 +116,11 @@ export class HallPage implements OnStage {
     this.painters.turned();
     this.spared.again();
   }
-  private square(view: Point): Point { return this.lens.square(view); }
+  private square(view: Point): Point {
+    const { lens, page: { size }, play: { walk: { floor }, room: { ground } } } = this;
+    if (!ground || floor === undefined) { return lens.square(view); }
+    return HallHigh.heights(ground).met(up => ArenaEye.storey(lens, size, up - floor).square(view));
+  }
   private stands(): Point { return this.play.walk.at; }
   // The things of whoever plays, from the floor and over a card, which waits; not once the run is at its end.
   private tabs(): boolean { return this.things.open || !this.play.over; }

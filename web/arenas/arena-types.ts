@@ -67,9 +67,11 @@ export interface Flight { id: string; at: Box; up: 0 | 1 | 2 | 3; from: number; 
 // The building of several storeys that a place is one of: how high its own floor is, and all of them, the lowest first,
 // with the arena that each is; what stands there that nobody goes into; and the stairs between them.
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
-  solids?: { of: string; at: Point; across?: number; seen?: Arena['box']; ahead?: number; over?: readonly StructureMass[];
+  solids?: { of: string; at: Point; across?: number; seen?: Box; ahead?: number; over?: readonly StructureMass[];
     under?: readonly string[]; opens?: number };
-  // ground: how high it is everywhere, where it rises and falls (GroundHeights).
+  // ground: how high it is everywhere, where it rises and falls (GroundHeights). beside: no part of one storey is over
+  // another, and a fight is had on all of them (HallJoined).
+  beside?: true;
   masses?: readonly StructureMass[]; stairs?: readonly Flight[]; ground?: GroundTold }
 // tiles: those there are, where there is nothing on the rest.
 export interface Kept { units: number[]; tile: number; over: number; tiles?: readonly string[] }
@@ -85,7 +87,7 @@ export interface Somebody { id: string; name: string; note?: string; stand: stri
 // step: where a body is stopped, in runs over the whole of its squares, so many points to each (fine).
 export interface Arena {
   key: string; kind: string; name: string; asks: string;
-  box: [number, number, number, number]; picture: Kept; pointed?: Standing[];
+  box: Box; picture: Kept; pointed?: Standing[];
   spawns?: readonly Way[]; loose?: readonly Loose[]; kinds?: Readonly<Record<string, LooseKind>>;
   fires?: readonly Fire[]; water?: readonly Pool[];
   // The edges that whoever is thrown over is gone by, and how far down it is there.
@@ -100,5 +102,5 @@ export interface Arena {
   rats?: number; wakes?: WayTo;
   // people: whoever is there now besides who plays, told from outside (ArenaLife).
   stands?: readonly Stand[]; people?: readonly Somebody[];
-  start: { at: Point }; wide: number; tall: number; fine: number; step: number[];
+  start: { at: Point }; wide: number; tall: number; fine: number; step: readonly number[];
 }

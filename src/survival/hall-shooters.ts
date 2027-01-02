@@ -96,7 +96,7 @@ export class HallShooters implements Mind {
         continue;
       }
       const met = those().find(one => HallSpace.past(from, at, one.at) <= one.round + HallShooters.round);
-      const stops = !!met || !ground.clear(from, at);
+      const stops = !!met || !HallSpace.goes(ground, from, at);
       [shot.at, shot.left] = [at, stops ? 0 : shot.left - by];
       if (shot.left > 1e-6) { continue; }
       // What does no harm to whoever it comes to falls at their feet.

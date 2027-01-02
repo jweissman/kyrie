@@ -41,6 +41,8 @@ export interface Flight { id: string; at: Box; up: Side; from: number; to: numbe
 // the view is, where what they go to lies there; opens: how far about them what is over them is opened (ArenaWell).
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
   masses?: Structure['masses']; stairs?: readonly Flight[];
+  // beside: no part of one storey lies over another, and a fight is had on all of them (HallJoined).
+  beside?: true;
   // How high the ground is everywhere, where it rises and falls (GroundHeights): of a place of solids alone.
   ground?: GroundTold;
   solids?: { of: string; at: Point; across?: number; seen?: Box; ahead?: number; over?: Structure['masses'];

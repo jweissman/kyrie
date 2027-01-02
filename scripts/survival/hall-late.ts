@@ -126,7 +126,7 @@ class HallLate {
   private static moved(kept: Kept): Kept {
     const where = this.told('in');
     if (!where) { return kept; }
-    const room = HallRoom.told(ArenaSheets.sheet(ArenaBook.all.laid(where, 'one')));
+    const room = HallRoom.sheet(where, kind => ArenaSheets.sheet(ArenaBook.all.laid(kind, 'one')));
     const to = this.stood.bind(this, room, HallRoom.ground(room), kept.at);
     return { ...kept, at: to(kept.at), gold: kept.gold.map(to),
       foes: kept.foes.map(([kind, great, n, px, py, hp]) => [kind, great, n, ...to([px, py]), hp]),

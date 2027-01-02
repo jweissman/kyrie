@@ -72,7 +72,7 @@ export class SolidPlaces {
     new GrandGround(of).put(); new GrandFountain(of).put(); new GrandGardens(of).put(); new GrandHouse(of).put();
     const { floats, faces, bodies, stairs } = of;
     return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.62, 0.68, 0.62]), bright: 1.75,
-      water: -9, edge: Infinity, foot: -50, lo: [-6, -8, -1], hi: [42, 31, 22], day: true, each: 0.5 };
+      water: -9, edge: Infinity, foot: -50, lo: [-6, -8, -1], hi: [42, 31, 22], day: true, misty: true, each: 0.5 };
   }
   // With the sun low in the west, which comes down through the crown along the rock.
   private static corner(): SolidPlace {

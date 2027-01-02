@@ -30,7 +30,7 @@ class HallMain {
   // is asked for (in=plain) or there is no picture of any.
   private static room(): Room {
     const { find } = HallMain, arena = find(HallMain.asked('in') ?? 'hall-of-the-tree');
-    return arena ? { ...HallRoom.of(arena), find } : HallRoom.room();
+    return arena ? { ...HallRoom.of(arena, find), find } : HallRoom.room();
   }
   private static find(this: void, kind: string): Arena | undefined {
     return (window as { kyrieArenas?: Arena[] }).kyrieArenas?.find(a => a.kind === kind);

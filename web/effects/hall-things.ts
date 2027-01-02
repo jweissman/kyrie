@@ -185,13 +185,13 @@ export class HallThings {
   // It, or its shadow, which falls further off the higher it is.
   private thing(t: Thing, hall: Hall, lies?: number): void {
     const { view: { x, y, scale, wide, tall }, deep } = hall, shadow = lies !== undefined;
-    const { key, picture: { width, height }, at, up, foot, unit } = t, by = scale / unit;
+    const { key, picture: { width, height }, at: real, on: at = real, up, foot, unit } = t, by = scale / unit;
     const [l, top, w, h] = shadow ? t.shade : t.cut, [dx, dy] = shadow ? [up * 0.35, up * 0.25] : [0, -up];
     if (!w) { return; }
     const [left, over] = [x + (at[0] + dx) * scale - foot[0] * by, y + (at[1] + dy) * scale - foot[1] * by];
     if (left > wide || over > tall || left + w * by < 0 || over + h * by < 0) { return; }
     this.pictures.add(key, [[l / width, top / height, (l + w) / width, (top + h) / height],
       [left, over, left + w * by, over + h * by]], { part: 1, lit: shadow ? 0 : 1, fires: 0.85,
-      deep: lies ?? deep(at[1]), read: [(x + at[0] * scale) / wide, 1 - (y + (at[1] + 0.2) * scale) / tall] }, hall);
+      deep: lies ?? deep(real[1]), read: [(x + at[0] * scale) / wide, 1 - (y + (at[1] + 0.2) * scale) / tall] }, hall);
   }
 }

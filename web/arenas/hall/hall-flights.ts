@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import { HallShooters } from '../../../src/survival/hall-shooters';
+import { OverGround, type High } from '../../effects/spells/over-ground';
 import type { FoeKind, Happening, Missile } from '../../../src/survival/hall-types';
 import { HallHung } from './hall-hung';
 
@@ -10,7 +11,9 @@ type Breaks = Extract<Happening, { kind: 'breaks' }>;
 // it; how far that is in a second; and where it ends, once the rules have said so. off: which way it goes from there,
 // turned aside by a shield. hangs: it is stopped in the air there.
 export interface Flying { by: string; what: Thing; at: Point; way: Point; gone: number; far: number; pace: number;
-  ends?: Breaks; off?: Point; hangs?: boolean }
+  ends?: Breaks; off?: Point; hangs?: boolean;
+  // from, over: where it was let go, and how much higher over the floor it is than on a level one.
+  from?: Point; over?: number }
 // What has come down: where it is, over the floor and so high, and for how many milliseconds, which is less than
 // nothing until it is there. turned: of what is in whoever plays, which way it went, as they face: it goes about with
 // them. lies: of what lies flat, which way, in turns of a circle.
@@ -30,11 +33,14 @@ export class HallFlights {
   static readonly lasts = { arrow: { floor: 9000, wall: 9000, body: 5000 },
     stone: { floor: 1600, wall: 900, body: 500 } } as const;
   private static readonly most = 48;
+  // How high the floor is, where it is not all of one height.
+  high?: High | undefined;
   clear(): void { this.all.clear(); this.hung.clear(); this.down = []; }
   told(r: Happening, facing = 0): void {
     if (r.kind === 'throws' && r.what !== 'spell') {
       const kind = r.who.split('-')[0] as FoeKind, { pace = 13 } = HallShooters.shoots(kind) ?? {};
-      this.all.set(r.stone, { by: r.who, what: r.what, at: r.at, way: r.way, gone: 0, far: r.far, pace });
+      this.all.set(r.stone, { by: r.who, what: r.what, at: r.at, way: r.way, gone: 0, far: r.far, pace,
+        from: r.at });
     }
     const stops = r.kind === 'hangs' ? this.all.get(r.stone) : undefined;
     if (stops && r.kind === 'hangs') {
@@ -63,9 +69,9 @@ export class HallFlights {
   // Which way whoever plays faces, as they are hit.
   private facing = 0;
   // How high one is, and how steeply it goes up there, in squares to a square.
-  static arc({ gone, far }: Pick<Flying, 'gone' | 'far'>): { up: number; climbs: number } {
+  static arc({ gone, far, over = 0 }: Pick<Flying, 'gone' | 'far' | 'over'>): { up: number; climbs: number } {
     const { from, by } = HallFlights.high, part = Math.min(1, gone / far), top = 4 * by * far;
-    return { up: from * (1 - part) + top * part * (1 - part), climbs: (top * (1 - 2 * part) - from) / far };
+    return { up: over + from * (1 - part) + top * part * (1 - part), climbs: (top * (1 - 2 * part) - from) / far };
   }
   on(ms: number): void {
     for (const down of this.down) { down.since += ms; }
@@ -81,8 +87,11 @@ export class HallFlights {
       // One whose end has not been told of yet waits for it over the floor.
       const goes = ends ? by : Math.min(by, Math.max(0, far - gone));
       [shot.at, shot.gone] = [[x + way[0] * goes, y + way[1] * goes], gone + goes];
+      const { from } = shot, part = shot.gone / far;
+      if (from) { shot.over = OverGround.more(this.high, [from, HallFlights.goal(from, way, far)], part, shot.at); }
     }
   }
+  private static goal([x, y]: Point, [a, b]: Point, far: number): Point { return [x + a * far, y + b * far]; }
   private comes(shot: Flying, { at: [x, y], in: where, stone }: Breaks): void {
     if (shot.hangs) {
       this.hung.adds(stone, { ...shot, at: [x, y] }, Math.max(0.5, HallFlights.arc(shot).up));

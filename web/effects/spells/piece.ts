@@ -10,8 +10,9 @@ export type Drawn = 'flame' | 'roll' | 'nova' | 'fireBody' | 'fireFloor' | 'fire
 // own. form, turned, self and stood are its program's. line, wide: a ribbon through those places in the air, the last
 // of them its head, and half as wide as that at the most; it has no box. wides: half of how wide it is at its two
 // ends, where it is the length of a stream; turns: the places before its first and after its last, by which it is
-// turned there as the next length is.
-export interface Piece { of: Drawn; at: Point; up?: number; box: Box; way?: Point; row?: number;
+// turned there as the next length is. floor: how high the floor is that it is over, where that is not the one beneath
+// it (HallHigh).
+export interface Piece { of: Drawn; at: Point; up?: number; box: Box; way?: Point; row?: number; floor?: number;
   line?: readonly Air[]; wide?: number; wides?: Point; turns?: readonly [Air?, Air?];
   form: Four; turned?: Four; self?: Four; stood?: Three }
 export interface Air { at: Point; up: number }

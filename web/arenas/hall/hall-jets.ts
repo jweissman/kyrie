@@ -1,5 +1,5 @@
 import type { Point } from 'kyr-cartographer';
-import type { Happening } from '../../../src/survival/hall-types';
+import type { Ground, Happening } from '../../../src/survival/hall-types';
 import { BurningHands, type Aimed, type Jets } from '../../effects/spells/burning-hands';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
 import { ArenaFigure } from '../arena-figure';
@@ -24,7 +24,7 @@ export class HallJets {
   private static readonly kept = BurningHands.times.runs + 0.1;
   private static readonly marks = 0.14;
   // within: the play, whose ground tells whether nothing stands between two places that stops a flame.
-  constructor(private readonly within?: { readonly ground: { clear(from: Point, to: Point): boolean } }) {}
+  constructor(private readonly within?: { readonly ground: Pick<Ground, 'clear' | 'goes'> }) {}
   clear(): void { this.all = []; }
   // level: of whoever plays; their flames are the greater for it.
   // you: where they are.
@@ -67,7 +67,8 @@ export class HallJets {
   private stopped([x, y]: Point, way: Point, far: number): { open?: number } {
     let [from, to] = [0, far * 1.4], off = to;
     for (let i = 0; i < 7; i++, off = (from + to) / 2) {
-      const open = this.within?.ground.clear([x, y], [x + way[0] * off, y + way[1] * off]) ?? true;
+      const ground = this.within?.ground, end: Point = [x + way[0] * off, y + way[1] * off];
+      const open = (ground?.goes ? ground.goes([x, y], end) : ground?.clear([x, y], end)) ?? true;
       if (open) { from = off; } else { to = off; }
       if (from === to) { return {}; }
     }

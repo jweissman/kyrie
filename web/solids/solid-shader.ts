@@ -10,7 +10,8 @@ import { laid, thatch, turf } from './straw-and-turf';
 // Solids as the card draws them, by the eye that all storeys are seen with (ArenaEye), each place by how near it is.
 // eye: where their first square is on the canvas, its points to a square, and how far off the eye is, in points. page:
 // the middle of the view, and the canvas's size. flip: how high the water lies, whether all is seen turned over in it,
-// and how high whoever plays stands, by which the eye is.
+// and how high whoever plays stands, by which the eye is; and how high the upper of two floors is, where
+// both are fought on.
 // head, looks: of whoever sees the place from their own eyes (OwnEyes).
 export const owned = `
 #ifndef OWNED
@@ -272,13 +273,24 @@ void coloured(vec3 p) {
   else { ink = vec3(.085, .075, .062) * (.6 + .8 * broad); }
   ink *= shade * mix(1., .5, wet);
 }`;
+const depth = `float far() {
+  if (looks.w > .5) { return dot(at - head.xyz, toward()) / 40. - 1.; }
+  float level = at.z - flip.z, y = at.y - .35 * step(.7, N.z); bool on = abs(level) < .16;
+  // Where a fight goes on at two heights and on the stairs between them (flip.w, steps), all of those are its floor.
+  if (flip.w > 0. && N.z > .7) {
+    on = on || abs(at.z) < .16 || abs(at.z - flip.w) < .16;
+    for (int i = 0; i < 3; i++) { on = on || at.x > steps[i].x && at.y > steps[i].y && at.x < steps[i].z && at.y < steps[i].w; }
+  }
+  return N.z > .7 && on ? .9 : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.);
+}
+`;
 // bent: the way a face is seen to go, for its roughness. In the picture that is made, what a point has last is how far
 // off it is for whoever stands there (HallPainter.deep): by its row, and for what is stood on, past them.
 class Inked {
   static by(light: string, land = 'void landed() { grassed(); }'): string { return `#version 300 es
 precision highp float; precision highp int;
 in vec3 at, n, q; flat in int kind; flat in float own, shade; in float edge; out vec4 colour;
-uniform vec4 flip, eye;
+uniform vec4 flip, eye, steps[3];
 ${grain}${inPlace}${light}
 uniform vec4 rows;
 float px, h, broad, mid, worn, wet = 0., gloss = .12, damp; vec3 N, ink;
@@ -297,12 +309,7 @@ vec3 rippled() {
   lean += vec2(cos(q.x * 2.), sin(q.x * 2.)) * .035 * sin(q.z * 30. - t * 4.) * smoothstep(.68, .2, q.z) * seen(px, .2);
   return normalize(vec3(lean, 1.));
 }
-float far() {
-  if (looks.w > .5) { return dot(at - head.xyz, toward()) / 40. - 1.; }
-  float level = at.z - flip.z, y = at.y - .35 * step(.7, N.z);
-  return N.z > .7 && abs(level) < .16 ? .9 : .8 - 1.6 * clamp((y - rows.x) / rows.y, 0., 1.);
-}
-void main() {
+${depth}void main() {
   if (flip.y > .5 && (at.z < flip.x || ${Kinds.is('net')})) { discard; }
   px = looks.w > .5 ? length(at - head.xyz) / head.w : 1. / eye.z; N = normalize(n); vec3 p = (${Kinds.is('clay', 'land')} ? at : q) + (${Kinds.is('land')} ? 0. : own * 61.); h = rough(p); dayed(); vec3 bent = turned(p);
   if (${Kinds.is('pool')}) { N = rippled(); bent = N; }

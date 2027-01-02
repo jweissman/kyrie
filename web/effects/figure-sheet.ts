@@ -62,9 +62,9 @@ export class FigureSheet {
   }
   // Whatever lies loose there and has a body that can be drawn here, as somebody who stands.
   raised(t: Stood | Thing, { x, y, scale }: View): Stood | Thing {
-    const { body, at, up = 0, key, wide, pale, seen, burnt } = t as Thing;
+    const { body, at, on = at, up = 0, key, wide, pale, seen, burnt } = t as Thing;
     if ('draw' in t || !body) { return t; }
-    const stood = { id: key, at, put: [x + at[0] * scale, y + (at[1] - up) * scale] as [number, number], unit: scale,
+    const stood = { id: key, at, put: [x + on[0] * scale, y + (on[1] - up) * scale] as [number, number], unit: scale,
       tall: body.tall, wide, body, pale, seen, burnt, draw: FigureSheet.none };
     return this.crowd?.draws(stood) ? stood : t;
   }
@@ -118,7 +118,7 @@ export class FigureSheet {
   // A small light, by its own picture, kept near the size that it is seen in: a large picture read small is not smooth.
   // A thousand pieces of gold are alike but for where they are.
   private light(t: Thing, { x, y, scale }: View): Placed | undefined {
-    const { at, up } = t, left = x + at[0] * scale, top = y + (at[1] - up) * scale, { alike } = this;
+    const { at, on = at, up } = t, left = x + on[0] * scale, top = y + (on[1] - up) * scale, { alike } = this;
     if (!alike || alike.of.cut !== t.cut || alike.of.unit !== t.unit || alike.of.key !== t.key) {
       const as = this.lit(t, [left, top], scale);
       this.alike = as && { of: t, as, from: [as.to[0] - left, as.to[1] - top, as.to[2] - left, as.to[3] - top] };

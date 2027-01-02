@@ -14,6 +14,14 @@ export interface Ground { stood(at: Place, round: number): Place; clear(from: Pl
   stopped?(at: Place): boolean;
   // deep: how far down it is past an edge, where a place is over one, with nothing to stand on.
   deep?(at: Place): number | undefined;
+  // Of ground that is higher here and lower there, with sheer edges. high: how high a place is, in squares; treads:
+  // whether a body could go straight from one place to another; goes: whether a thing could that is in the air already,
+  // and has only to be stopped by no wall; slows: how much of their pace anybody keeps there. Where these are told,
+  // clear is whether one could be struck from the other, who may stand higher.
+  high?(at: Place): number;
+  treads?(from: Place, to: Place): boolean;
+  goes?(from: Place, to: Place): boolean;
+  slows?(at: Place): number;
   readonly size?: Place; parts?: Parts }
 // Which parts of a floor can be stood on, and which can be gone to from each (HallWays).
 export interface Parts { fits: Uint8Array; out: Int32Array }
@@ -190,6 +198,7 @@ export type Happening =
   | { kind: 'knocks'; who: string; on: string; at: Place }
   | { kind: 'slams'; who: string; at: Place; way: Place; hard: number }
   | { kind: 'drops'; who: string; at: Place }
+  | { kind: 'tumbles'; who: string; at: Place; way: Place; deep: number }
   | { kind: 'sinks'; who: string; at: Place; way: Place; pace: number; deep: number }
   | { kind: 'rises'; who: string }
   | { kind: 'descends'; who: string; from: Place; at: Place; lasts: number }

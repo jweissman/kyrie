@@ -29,13 +29,14 @@ export class KingsCourt {
       .stair('east_stair', 1, stairs[2], 1);
     ward.end(0, [15, 27, 6, 1], 'to_court').end(0, [1, 25, 1, 2], 'postern').end(1, [16, 5, 4, 2], 'court_tower');
     ward.thing('basin', 0, [15, 16.1, 6, 6]);
+    for (const x of [11, 25]) { ward.thing('trough', 0, [x - 1.2, 13, 2.4, 1.4]); }
     for (const x of [4.4, 31.6]) { for (const y of [11.6, 14.9, 18.2]) { ward.thing('cypress', 1, [x - 0.5, y - 0.5]); } }
     return new WardFloors({ ...ward.record({ id: 'kings-court', principle: 'one line, seen from its beginning',
       land: 'under', theme: 'palace' }), masses: [] }, this.floors);
   }
   static laid(key: string, kind: string): Laid {
     const laid = (this.made ??= this.ward()).laid(key, kind), { storeyed } = laid;
-    return { ...laid, storeyed: { ...storeyed!, solids: { of: 'kings-court', at: [0, 0], across: 44,
-      seen: [-5, -13, 46, 44], ahead: 9 } } };
+    return { ...laid, stops: { basin: 'step' }, storeyed: { ...storeyed!, beside: true,
+      solids: { of: 'kings-court', at: [0, 0], across: 44, seen: [-5, -13, 46, 44], ahead: 9, under: [] } } };
   }
 }

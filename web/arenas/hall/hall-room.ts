@@ -1,18 +1,22 @@
-import { Runs, type Point, type Pointed } from 'kyr-cartographer';
+import { Runs, type GroundTold, type Point, type Pointed } from 'kyr-cartographer';
 import type { Ground, Hall, Place } from '../../../src/survival/hall-types';
 import { ArenaGround } from '../arena-ground';
 import { ArenaThings } from '../arena-things';
-import type { Arena, Box } from '../arena-types';
+import type { Arena, Box, Storeyed } from '../arena-types';
+import { HallJoined, type Joins } from './hall-joined';
+import { HallSheer } from './hall-sheer';
 
 // A hall as the rules are told of it: its ground, where whoever plays begins, and its doors. And the same with all that
 // is seen of it. flies: where a bolt is stopped, in runs, if not where a body is: it goes over water. brinks: the edges
-// that whoever is thrown over is gone by.
+// that whoever is thrown over is gone by. ground: how high it is, where it is not all of one height (HallSheer).
 type Measured = Pick<Arena, 'wide' | 'tall' | 'fine'> & { step: readonly number[] };
-export type Floor = Hall & Measured & { flies?: readonly number[]; brinks?: Arena['brinks'] };
+export type Floor = Hall & Measured & { flies?: readonly number[]; brinks?: Arena['brinks'];
+  ground?: GroundTold };
 // find: any other storey of the same place.
 export type Room = Floor & { arena: Arena; find?(kind: string): Arena | undefined };
 // What of a place may stand in the way besides its walls.
-type Stands = Partial<Pick<Arena, 'loose' | 'people' | 'stands' | 'spawns'>> & { storeyed?: object | undefined };
+type Stands = Partial<Pick<Arena, 'loose' | 'people' | 'stands' | 'spawns'>>
+  & { pointed?: readonly Pointed[]; storeyed?: Partial<Storeyed> | undefined };
 
 // The plainest hall there is (OR-13983): a floor, a wall about it, and a few more to go behind. It is told as any other
 // arena is, so that whoever draws one can draw it; the play asks nothing else of it.
@@ -32,16 +36,29 @@ export class HallRoom {
     return { ...this.measured(arena), start, doors, arena };
   }
   // Any arena, as a hall to play in: whoever comes, comes by its gates and its stairs, and its water is gone round.
-  static of(arena: Arena): Room { return { ...this.told(arena), arena }; }
+  // find: the other storeys of it, all of which are one floor where they lie beside one another (HallJoined).
+  static of(one: Arena, find: (kind: string) => Arena | undefined = HallRoom.none): Room {
+    const arena = HallJoined.of(one, find);
+    return { ...this.told(arena), arena };
+  }
+  // The same with nothing drawn.
+  static sheet(kind: string, sheet: (kind: string) => Joins & Parameters<typeof HallRoom.told>[0]): Floor {
+    return this.told(HallJoined.of(sheet(kind), sheet));
+  }
+  private static none(this: void): undefined { /* It has no other storey. */ }
   static told(arena: Pick<Arena, 'start' | 'spawns' | 'water' | 'brinks'> & Measured & Stands): Floor {
     const step = Runs.laid(arena.step, arena.wide * arena.tall * arena.fine ** 2);
     for (const { at } of arena.water ?? []) { this.stops(step, arena, at); }
     const about = [...arena.storeyed ? this.about(arena) : [], ...(arena.brinks ?? []).map(b => this.round(b.at))];
     for (const at of about) { this.stops(step, arena, at); }
+    // Of several heights, where its edges are sheer.
+    const { brinks, storeyed: { ground } = {} } = arena, sheer = ground?.fine ? ground : undefined;
+    if (sheer) { HallSheer.stops(step, arena, sheer); }
     if (arena.storeyed) { this.shut(step, arena); }
-    const { brinks } = arena, flies = brinks ? this.past(arena, brinks) : (arena.water || about.length) && arena.step;
+    const flies = sheer ? HallSheer.flies(arena, arena.pointed) : brinks ? this.past(arena, brinks)
+      : (arena.water || about.length) && arena.step;
     return { ...this.measured(arena), step: Runs.of(step), ...flies && { flies }, ...brinks && { brinks },
-      start: arena.start.at, doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
+      ...sheer && { ground: sheer }, start: arena.start.at, doors: (arena.spawns ?? []).map(s => s.at), indoors: true };
   }
   // What nobody can come to from where they begin is as good as a wall: nothing stands there, and nobody comes by it.
   private static shut(step: Uint8Array,
@@ -84,16 +101,18 @@ export class HallRoom {
       y + out * Math.sin(i * Math.PI / 4)]);
   }
   // What the rules are told of one, and no more.
-  static floor({ start, doors, indoors, flies, brinks, ...room }: Room): Floor {
+  static floor({ start, doors, indoors, flies, brinks, ground, ...room }: Room): Floor {
     return { ...this.measured(room), start, doors, ...indoors && { indoors }, ...flies && { flies },
-      ...brinks && { brinks } };
+      ...brinks && { brinks }, ...ground && { ground } };
   }
   private static measured({ wide, tall, fine, step }: Measured): Measured {
     return { wide, tall, fine, step };
   }
   static ground(floor: Floor): ArenaGround & Ground {
-    const { wide, tall, flies, brinks } = floor, ground = new ArenaGround(floor), size = [wide, tall] as const;
+    const { wide, tall, fine, flies, brinks, ground: sheer } = floor, size = [wide, tall] as const;
+    const ground = new ArenaGround(floor);
     if (!flies) { return Object.assign(ground, { size }); }
+    if (sheer) { return HallSheer.ground(Object.assign(ground, { size }), { wide, tall, fine, step: flies }, sheer); }
     const dry = new ArenaGround({ ...floor, step: flies });
     return Object.assign(ground, { size, clear: dry.clear.bind(dry),
       ...brinks && { deep: this.deep.bind(this, brinks) } });

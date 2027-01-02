@@ -23,7 +23,9 @@ export class ArenaStoreys {
   private constructor(private readonly arena: Arena, private readonly floors: ArenaFloors,
     private readonly own: NonNullable<Arena['storeyed']>) {
     this.stairs = new ArenaStairs(arena);
-    this.over = { floors: floors.all, masses: [...own.masses ?? [], ...own.solids?.over ?? []], stairs: own.stairs };
+    // No part of storeys that lie beside one another is over whoever is on a lower one.
+    this.over = { floors: own.beside ? [] : floors.all,
+      masses: [...own.masses ?? [], ...own.solids?.over ?? []], stairs: own.stairs };
   }
   static of(arena: Arena, floors: ArenaFloors): ArenaStoreys | undefined {
     return arena.storeyed && new ArenaStoreys(arena, floors, arena.storeyed);
