@@ -36,9 +36,9 @@ export class PiecePainter {
     for (const one of all) { (by[one.of] ??= []).push(one); }
     for (const of of PiecePainter.kinds) { if (by[of]) { this.goes(by[of], view, deep); } }
   }
-  private static readonly kinds: readonly Piece['of'][] = ['webShade', 'pool', 'fireFloor', 'webSilk', 'globePane',
+  static readonly kinds: readonly Piece['of'][] = ['webShade', 'pool', 'fireFloor', 'webSilk', 'globePane',
     'globeBody', 'globeFleck', 'mist', 'fireClings', 'fireJet', 'ray', 'forceTrail', 'fireBody', 'forceSplash',
-    'forceDart', 'bit', 'fireSpark', 'wardBody', 'wardFacet', 'wardThrown', 'wardFleck'];
+    'forceDart', 'steelCut', 'bit', 'fireSpark', 'wardBody', 'wardFacet', 'wardThrown', 'wardFleck'];
   // All of one kind, in one go.
   goes(all: readonly Piece[], view: View, deep: (row: number) => number, thins?: Pieces['thins']): void {
     const { gl } = this.card, { of } = all[0]!;
