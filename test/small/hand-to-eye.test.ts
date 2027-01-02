@@ -17,6 +17,13 @@ import { HallWords, type Saying } from '../../web/arenas/hall/hall-words';
 import { GlCard } from '../../web/effects/gl-card';
 import { Both } from '../support/arena-both';
 
+// Whatever a spec stood in for is as it was: what was not there is not there, for others of this process ask that.
+const again = (was: Record<string, unknown>): void => {
+  for (const [name, one] of Object.entries(was)) {
+    if (one === undefined) { Reflect.deleteProperty(globalThis, name); continue; }
+    Object.assign(globalThis, { [name]: one });
+  }
+};
 // From the hand to the eye (DR-744, OR-14392): nothing is waited for between a key and what it does. Each of these was
 // found by the one measure of it (scripts/arenas/hand-to-eye.ts), and is held here by what made it slow.
 describe('what a hand asks', () => {
@@ -95,7 +102,7 @@ describe('a level\'s card', () => {
   const was = globalThis.document;
   beforeAll(() => { Object.assign(globalThis, { document: { createElement: () => Both.any({ style: {}, dataset: {} }) },
     matchMedia: () => ({ matches: false }) }); });
-  afterAll(() => { Object.assign(globalThis, { document: was }); });
+  afterAll(() => { again({ document: was }); });
   test('is taken by its number as soon as it is seen: no number is a key of the hall\'s (OR-14405)', () => {
     const took: number[] = [], words = new HallWords({ level: { lays: () => [], away: () => undefined } as never,
       takes: which => { took.push(which); }, begins: () => undefined, opens: () => undefined });
@@ -129,14 +136,15 @@ test('what is kept of the measure only goes down, and whatever is slower is told
 });
 describe('the pictures of things', () => {
   // A card of four rows at once that says what was put on it, and a page that may be fetched from.
-  const fetched = globalThis.fetch, bitmap = globalThis.createImageBitmap, place = globalThis.location;
+  const fetched = globalThis.fetch, bitmap = globalThis.createImageBitmap, place = globalThis.location,
+    canvas = globalThis.HTMLCanvasElement;
   const closed: number[] = [];
   beforeAll(() => {
     Object.assign(globalThis, { location: { protocol: 'http:' }, fetch: async () => Promise.resolve(new Response('')),
       HTMLCanvasElement: globalThis.HTMLCanvasElement ?? class {},
       createImageBitmap: async () => Promise.resolve({ width: 9, height: 9, close: () => { closed.push(1); } }) });
   });
-  afterAll(() => { Object.assign(globalThis, { location: place, fetch: fetched, createImageBitmap: bitmap }); });
+  afterAll(() => { again({ location: place, fetch: fetched, createImageBitmap: bitmap, HTMLCanvasElement: canvas }); });
   const painter = () => {
     const told: string[] = [];
     return { told, bitmaps: true, comes: async (key: string) => { told.push(`comes ${key}`); return Promise.resolve(); },
