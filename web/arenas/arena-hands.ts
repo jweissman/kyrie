@@ -1,5 +1,6 @@
 import type { Point } from 'kyr-cartographer';
 import type { ArenaView } from './arena-view';
+import { OwnEyes } from './own-eyes';
 
 interface Finger { at: Point; id: number }
 // What the hands ask for: a point of the view looked at, under the mouse; one pressed; a way to walk, by the keys; and
@@ -77,6 +78,7 @@ export class ArenaHands {
     this.going = { x: 0, y: 0, nearer: 0, when: e.timeStamp };
   }
   private moved(e: PointerEvent): void {
+    if (OwnEyes.on) { this.looked(e); return; }
     const at = this.at(e), finger = this.down.find(f => f.id === e.pointerId);
     if (e.pointerType === 'mouse') { this.over = at; }
     if (!finger) { this.again(); return; }
@@ -133,13 +135,25 @@ export class ArenaHands {
     const ways = [...this.held].map(k => ArenaHands.ways[k]!);
     const [x, y] = [0, 1].map(i => Math.sign(ways.reduce((n, w) => n + w[i]!, 0))) as [number, number];
     const by = this.slow ? ArenaHands.walks / (Math.hypot(x, y) || 1) : 1;
-    this.told.walk([x * by, y * by]);
+    this.told.walk(OwnEyes.on ? OwnEyes.way([x * by, y * by]) : [x * by, y * by]);
   }
   // Whether Shift has gone down or up, while a way is asked for.
   private paced({ shiftKey }: KeyboardEvent): boolean {
     const turned = shiftKey !== this.slow;
     this.slow = shiftKey;
     return turned && this.held.size > 0;
+  }
+  // Into their own eyes, where the mouse is lent to them, and out again (OwnEyes).
+  private eyes(): void {
+    OwnEyes.toggle();
+    if (OwnEyes.on) { void Promise.resolve(this.view.box.requestPointerLock()).catch(() => undefined); } else { document.exitPointerLock(); }
+    this.headed();
+    this.view.wake();
+  }
+  private looked({ movementX, movementY }: PointerEvent): void {
+    OwnEyes.turn(movementX * 0.0026, -movementY * 0.0022);
+    if (this.held.size) { this.headed(); }
+    this.view.wake();
   }
   private keyed(e: KeyboardEvent): void {
     const times = ArenaHands.keys[e.key], { box, lens } = this.view;
@@ -154,6 +168,7 @@ export class ArenaHands {
     }
     if (e.code === 'Space' && !(e.target instanceof HTMLButtonElement)) { e.preventDefault(); this.told.strike(); return; }
     if (e.code === 'KeyE') { if (!e.repeat) { this.told.use(); } return; }
+    if (e.code === 'KeyV' && !e.repeat) { this.eyes(); return; }
     if (e.code === 'KeyF') { this.told.frames(); }
     if (e.code === 'KeyX' && !e.repeat) { this.told.effects(); }
     if (!times) { return; }
