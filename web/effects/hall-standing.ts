@@ -1,8 +1,8 @@
 import { ArenaBlows } from '../arenas/arena-blows';
-import type { Frame, Thing } from '../arenas/arena-painter';
+import type { Frame, Stood, Thing } from '../arenas/arena-painter';
 import type { EffectPainter } from './effect-painter';
 import type { Cell } from './effect-plan';
-import type { Point } from './effect-types';
+import type { Point, View } from './effect-types';
 import type { Placed } from './figure-sheet';
 import { GlCard, type Kept } from './gl-card';
 import type { HallFloor } from './hall-floor';
@@ -37,13 +37,11 @@ export class HallStanding {
   get ground(): HallMarks['ground'] { return this.marks.ground; }
   draw(frame: Frame, whole: Hall, by: With): void {
     const { marks, card: { gl } } = this, { view, deep } = whole, { points } = frame, { deeps } = HallStanding;
-    const { things: { sheet } } = by, all = frame.things.map(t => sheet.raised(t, view)), { clock } = this.card;
+    const { things: { sheet } } = by, { clock } = this.card;
     this.pieces.lies(!frame.dusk);
     clock.at('people');
-    // Until the card can draw flames, whatever has a picture besides is seen by that, or it would not be seen at all.
-    const seen = all.filter(t => 'draw' in t || !(t.mark && by.has.flames));
-    const lit = seen.filter((t): t is Thing => !('draw' in t)), loose = lit.filter(t => !t.glows && !(t.says && frame.opens));
-    const people = sheet.place(seen.filter(t => 'draw' in t || t.glows), view, frame.seconds);
+    const { stood, lit, loose } = HallStanding.sorted(frame, by, view);
+    const people = sheet.place(stood, view, frame.seconds);
     const own = frame.opens ? people.filter(p => frame.who.some(w => w.id === p.one.id)) : [];
     const press = by.press.now(own[0], people, frame), hall = HallStanding.veiled(whole, own[0], press);
     clock.at('marks');
@@ -93,6 +91,23 @@ export class HallStanding {
     const low = edges ? people.filter(({ glows, one: { tall, burnt, body } }) =>
       !glows && !burnt && !body?.lies && tall < edges) : [];
     if (low.length) { by.things.outlined(low, { wide: 0.9 * points, colour: [226, 204, 168], part: 0.8, deep }); }
+  }
+  // Those who have a place on the sheet, and the lights that have; all that has a picture, in which those are too; and
+  // of that whatever is drawn among whoever stands there. Late in a run there are a thousand pieces of gold among them,
+  // and they are gone through once.
+  private static sorted({ things, opens }: Frame, { things: { sheet }, has }: With, view: View):
+  { stood: (Stood | Thing)[]; lit: Thing[]; loose: Thing[] } {
+    const stood: (Stood | Thing)[] = [], lit: Thing[] = [], loose: Thing[] = [];
+    for (const told of things) {
+      const t = 'draw' in told || !told.body ? told : sheet.raised(told, view);
+      if ('draw' in t) { stood.push(t); continue; }
+      // Until the card can draw flames, whatever has a picture besides is seen by that, or it would not be seen at all.
+      if (t.mark && has.flames) { continue; }
+      // A light has no shadow.
+      if (t.shade[2] || t.says) { lit.push(t); }
+      if (t.glows) { stood.push(t); } else if (!(t.says && opens)) { loose.push(t); }
+    }
+    return { stood, lit, loose };
   }
   // How much of those who stand before whoever plays is not seen, just about them, and how far about, in squares.
   private static readonly thins = 0.6;

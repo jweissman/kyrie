@@ -12,7 +12,7 @@ export class Batches {
   private readonly open: Open[] = [];
   get all(): readonly Batch[] { return this.open; }
   add(kind: string, one: unknown, at: Box): void {
-    const { open } = this, [l, t, r, b] = at;
+    const { open } = this, l = at[0], t = at[1], r = at[2], b = at[3];
     let i = open.length - 1;
     while (i >= 0 && open[i]!.kind !== kind) { i = Batches.meets(open[i]!, at) ? -1 : i - 1; }
     if (i < 0) { open.push({ kind, all: [one], boxes: [l, t, r, b], l, t, r, b }); return; }
@@ -24,7 +24,8 @@ export class Batches {
     if (r > to.r) { to.r = r; }
     if (b > to.b) { to.b = b; }
   }
-  private static meets(of: Open, [l, t, r, b]: Box): boolean {
+  private static meets(of: Open, at: Box): boolean {
+    const l = at[0], t = at[1], r = at[2], b = at[3];
     if (l >= of.r || r <= of.l || t >= of.b || b <= of.t) { return false; }
     const { boxes } = of;
     for (let i = 0; i < boxes.length; i += 4) {

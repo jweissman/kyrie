@@ -36,9 +36,9 @@ export class EffectPlan {
       const reach = EffectPlan.reaches(of);
       if (reach <= 0 || !EffectPlan.sees(view, of.at, reach)) { continue; }
       const r = reach / of.size, within: Box = [-r, -r, r, r], shape = EffectPlan.shape(of);
-      for (const l of EffectPlan.layers(of, seconds)) {
-        if (!l.what.light) { continue; }
-        EffectPlan.placed({ of, shape, layers: [{ ...l, broad: r }], within, lights: true }, view, out);
+      for (const { name, what, own, up } of EffectPlan.layers(of, seconds)) {
+        if (!what.light) { continue; }
+        EffectPlan.placed({ of, shape, layers: [{ name, what, own, up, broad: r }], within, lights: true }, view, out);
       }
     }
     return out;
@@ -73,9 +73,10 @@ export class EffectPlan {
     return own;
   }
   private static readonly owns = new Map<string, Point>();
-  private static drawn(key: string): Point {
+  // The same of a name that is asked for once, and is not to take the place of one that is asked for in every frame.
+  static drawn(key: string): Point {
     let n = 2166136261;
-    for (const c of key) { n = Math.imul(n ^ c.codePointAt(0)!, 16777619); }
+    for (let i = 0; i < key.length; i++) { n = Math.imul(n ^ key.charCodeAt(i), 16777619); }
     n = Math.imul(n ^ n >>> 15, 2246822507) >>> 0;
     return [n % 6400 / 100, Math.floor(n / 6400) % 6400 / 100];
   }
@@ -87,7 +88,7 @@ export class EffectPlan {
     const those = EffectPlan.withs.get(substance) ?? EffectPlan.seen(substance), { keys } = EffectPlan;
     let owns = keys.get(key);
     if (owns?.of !== substance) {
-      if (keys.size > 1000) { keys.clear(); }
+      if (keys.size > 4000) { keys.clear(); }
       keys.set(key, owns = { of: substance, all: those.map(({ name }) => EffectPlan.own(`${key}/${name}`)) });
     }
     return those.map(({ name, what, broad }, i) =>

@@ -73,11 +73,11 @@ export class FigureSheet {
   place(all: readonly (Stood | Thing)[], view: View, seconds = 0): Placed[] {
     const who = all.filter(one => !('draw' in one) || this.near(one)), by = new Map<Stood | Thing, Placed>();
     if (!who.length) { return []; }
-    const people = who.filter(one => 'draw' in one), round = people.filter(one => this.crowd?.draws(one));
-    const others = people.filter(one => !this.crowd?.draws(one));
+    const people = who.filter(one => 'draw' in one), round: Stood[] = [], others: Stood[] = [];
+    for (const one of people) { (this.crowd?.draws(one) ? round : others).push(one); }
     this.keeps ||= who.length > people.length || others.some(one => one.pose);
     const shelves = ArenaShelves.within(round), least = this.sheet(Math.max(1, shelves.wide), shelves.tall + 1);
-    if (this.keeps) { this.keep(who.filter(one => !('draw' in one) || one.pose && !round.includes(one)), view, by); }
+    if (this.keeps) { this.keep(who.filter(one => !('draw' in one) || one.pose && others.includes(one)), view, by); }
     const hand = new ArenaShelves(others.filter(one => !by.has(one)));
     const sheet = hand.all.length ? this.sheet(hand.wide, shelves.tall + hand.tall) : least;
     // A larger one is empty, and they are kept anew on it.
@@ -90,9 +90,11 @@ export class FigureSheet {
   // Where there is no room for one more, all of them are let go and those who are seen now are drawn again.
   private keep(all: readonly (Stood | Thing)[], view: View, by: Map<Stood | Thing, Placed>): void {
     const { kept } = this, unit = kept.unit(view.scale);
+    this.alike = undefined;
     kept.onto(this.made!);
     if (all.every(one => this.lays(one, { view, unit, by }))) { return; }
     kept.clear();
+    this.alike = undefined;
     by.clear();
     for (const one of all) { this.lays(one, { view, unit, by }); }
   }
@@ -114,12 +116,25 @@ export class FigureSheet {
   private static posing(this: void, { pose }: Stood, feet: readonly [number, number], unit: number,
     on: CanvasRenderingContext2D): void { pose!.draw(on, feet, unit); }
   // A small light, by its own picture, kept near the size that it is seen in: a large picture read small is not smooth.
+  // A thousand pieces of gold are alike but for where they are.
   private light(t: Thing, { x, y, scale }: View): Placed | undefined {
-    const { cut: [l, top, w, h], foot: [fx, fy], at, up, unit, key } = t, by = scale / unit;
+    const { at, up } = t, left = x + at[0] * scale, top = y + (at[1] - up) * scale, { alike } = this;
+    if (!alike || alike.of.cut !== t.cut || alike.of.unit !== t.unit || alike.of.key !== t.key) {
+      const as = this.lit(t, [left, top], scale);
+      this.alike = as && { of: t, as, from: [as.to[0] - left, as.to[1] - top, as.to[2] - left, as.to[3] - top] };
+      return as;
+    }
+    const { as: { from, feet, square }, from: [l, u, r, d] } = alike;
+    return { one: { id: t.key, at, put: [left, top], unit: scale, tall: t.wide }, glows: true, from, feet, square,
+      to: [left + l, top + u, left + r, top + d] };
+  }
+  // The last that was laid in this frame; and how far its corners are from where it is put.
+  private alike?: { of: Thing; as: Placed; from: Box } | undefined;
+  private lit(t: Thing, put: [number, number], scale: number): Placed | undefined {
+    const { cut: [l, top, w, h], foot: [fx, fy], at, unit, key } = t, by = scale / unit;
     const size = Math.ceil(2 ** (Math.ceil(Math.log2(Math.max(4, w * by)) * 4) / 4)), much = size / w;
     const slot = this.kept.slot(`${key}/${l},${top}/${size}`, () => ({ wide: size, tall: Math.ceil(h * much),
       feet: [fx * much, fy * much], draw: FigureSheet.lighting.bind(undefined, t, much) }));
-    const put: [number, number] = [x + at[0] * scale, y + (at[1] - up) * scale];
     return slot && { ...this.laid({ id: key, at, put, unit: scale, tall: t.wide }, slot, put, by / much), glows: true };
   }
   private static lighting(this: void, { picture, cut: [x, y, w, h] }: Thing, by: number,

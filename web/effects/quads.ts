@@ -24,8 +24,8 @@ export class Quads {
     this.down(0, to[3] - to[1], 0, from[3] - from[1]);
     this.tells(told);
   }
-  // One more: its first corner, in points of the canvas, and what is read there. Everything else of it is nothing
-  // until it is told.
+  // One more: its first corner, in points of the canvas, and what is read there. After it come what is across and down
+  // from there and the sixteen that are alike, in any order; and where there is any more of it, that (bends, stands).
   begins(x: number, y: number, u: number, v: number): void {
     const { wide } = Quads;
     if (!this.long) { ({ wide: this.width, tall: this.height } = this.card); }
@@ -35,7 +35,8 @@ export class Quads {
       this.all.set(was);
     }
     const { all, long: at } = this;
-    all.fill(0, at, at + wide);
+    // Nearly all of them are always told: these alone may not be.
+    for (let i = at + 28; i < at + wide; i++) { all[i] = 0; }
     all[at] = x / this.width * 2 - 1; all[at + 1] = 1 - y / this.height * 2; all[at + 2] = u; all[at + 3] = v;
     this.at = at;
     this.long += wide;
