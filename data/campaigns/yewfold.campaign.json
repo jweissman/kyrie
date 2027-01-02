@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "name": "The Long Way Out",
+  "pitch": {
+    "heading": "The Long Way Out",
+    "text": "For sixty-one years Yewfold has walked its yew maze and asked at the centre whether anyone is still in. This Lammas, after dark, something answered. The Lady's gardeners go up at noon on the third day, and a wedding of Harle's people is coming."
+  },
+  "modules": [
+    {
+      "id": "yewfold",
+      "bundle": "../adventures/yewfold/module.json"
+    }
+  ],
+  "party": [
+    {
+      "name": "Tester",
+      "raceId": "elf",
+      "classId": "ranger",
+      "backgroundId": "hunter"
+    }
+  ]
+}

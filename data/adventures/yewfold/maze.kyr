@@ -1,0 +1,28 @@
+Module yewfold "The Long Way Out" {
+  Relation gapOpen(group). Relation ladyYielded(group). Relation piersWilling(group). Relation mabynWilling(group).
+  Relation ledOut(group). Relation nameSaid(group). Relation lawnLaid(group). Relation walkDone(group). Relation toldWystan(group).
+  Discovery roll_known "The Walk calls fifty-three names, one at each turn, and at the centre the Crier asks whether anyone is still in. It has been asked for sixty-one years.".
+  Discovery voice_heard "Since Tuesday, when the Crier asks at the centre, something answers after dark. It says: Here.".
+  Discovery hob_word "Joss Hartsease, the hedger, cut through the Shut Hedge, sewed it up with hazel, and told his apprentice not to open it for anyone who had not first heard what was behind.".
+  Discovery goodnight_known "Every evening of his last twenty years Joss Hartsease said goodnight to the hedge at the Shut Turn. He died on Tuesday.".
+  Discovery hid_known "Meriel Gorse, the shepherd who led the Levy of Dun Ri out of the fog, went back in for a wounded trooper of the Harle Horse, hid him in the centre of the yews, and sent a child with bread until he died.".
+  Discovery piers_kin "Piers Aldenmoor's great-grandfather Wystan rode up Coldharbour Down with the Harle Horse in the fog, and the horse came home without him.".
+  Discovery recall_known "The Harle Horse's Recall is four falling notes. Piers Aldenmoor's family whistle it at graves, for the ones they cannot find.".
+  Discovery name_known "The man at the centre of the Walk is Wystan Aldenmoor, trooper of the Harle Horse. He was told to wait there until somebody came for him.".
+  Discovery lady_plan "Lady Covenhoe's gardeners will grub out the Walk at noon on the third day unless she is turned. Harle's wedding guests come that evening.".
+  Objective find_voice when knows(party, roll_known) and not knows(party, voice_heard) until knows(party, voice_heard) toward turn by turn "After dark, at the Fog Turn, something answers the Crier's question.".
+  Objective open_cut when knows(party, voice_heard) and not gapOpen(party) and not lawnLaid(party) until gapOpen(party) toward tamsin by gate "Joss Hartsease's apprentice keeps the shears, and the last cut he made.".
+  Objective bring_out when gapOpen(party) and not ledOut(party) and not walkDone(party) until ledOut(party) or walkDone(party) toward wystan by centre "Somebody at the centre has been waiting a long time. Mabyn Brackenridge and Piers Aldenmoor should be there when he is fetched.".
+  Action listen_turn(actor: group, site: place) "Stand at the Fog Turn in the dark and listen" {
+    Requires able(actor) and company(actor) and at(actor, turn) and at(actor, site) and dark() and not knows(actor, voice_heard).
+    Time 1 hour.
+    On success { Assert knows(actor, voice_heard). }
+    Result "You wait in the angle of the lane. The yews tick as they cool. Somewhere past the hedge a voice says one word, quietly, as if to a person in the next room: 'Here.' It does not say it again.".
+  }
+  Rule gardeners when day(clock) >= 3 and hour(clock) >= 12 and not ladyYielded(party) and not ledOut(party) and not lawnLaid(party) and not walkDone(party)
+    says "At noon on the third day eleven gardeners from the Hall climb the down with a cart, mattocks and a long chain. By evening the Walk is a field of stumps." {
+    Assert lawnLaid(party). }
+  Rule the_walk when day(clock) >= 3 and hour(clock) >= 18 and not ledOut(party) and not lawnLaid(party) and not walkDone(party)
+    says "At dusk on the third day Mabyn Brackenridge takes her stick and the slate, and Yewfold walks the Walk as it has for sixty-one years. The fifty-third name is called at the Fog Turn. At the centre she asks her question." {
+    Assert walkDone(party). }
+}

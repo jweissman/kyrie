@@ -1,0 +1,29 @@
+---
+id: yewfold
+title: The Long Way Out
+description: A yew maze on Coldharbour Down, planted along the line a shepherd walked an army out of the fog. Each Lammas the village walks it and calls a roll of the dead. This year, at the centre, something answered.
+---
+SITUATION road-scene at road
+ *The road comes up between hay-meadows to a village of flint and thatch. Above it the down is bare and green except for one dark square at the top, clipped as sharp as a table.*
+---
+SITUATION green-scene at green
+[id green_scene] *Yewfold green has a pump, a lych-gate and a long bench under the pump-house eave. Someone has chalked fifty-three names on a slate and propped it against the bench.*
+---
+SITUATION terrace-scene at terrace
+ *Covenhoe Hall keeps its terrace swept for a wedding. Trestles stand along the balustrade with cloths folded on them, and a marquee lies rolled on the flags like a sleeping animal.*
+---
+SITUATION gate-scene at gate
+ *The yew gate is a gap in a hedge twice a man's height. A hut leans against it, full of shears, and on the door are nailed sixty-one sprigs of yew, one to a year.*
+---
+SITUATION lane-scene at lane
+ *The Long Lane runs straight between yew walls, so narrow that your shoulders brush both. It is quiet here in a way the down is not.*
+---
+SITUATION turn-scene at turn
+[id turn_scene] *At the Fog Turn the lane bends back on itself like a hairpin. A flat stone stands in the angle, and on it lie fifty-three pebbles in rows, one for each name called on the Walk.*
+---
+SITUATION shut-scene at shut
+[id shut_closed] [unless gapOpen] *A blind wall of yew. Halfway along, the growth is paler and the branches go a different way: a gap was cut here once, and sewn up with hazel withies.*
+[id shut_open] [if gapOpen] *The gap in the hedge stands open, its hazel stitches lying cut on the ground.*
+---
+SITUATION centre-scene at centre
+ *The yews here are old, and taller than anywhere else on the Walk. In the middle stands a stone with nothing carved on it, the grass around it cropped short. It is the only place in the Walk where the wind is quite still.*

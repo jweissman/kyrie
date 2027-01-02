@@ -1,0 +1,25 @@
+// The Long Way Out, played by the labels a player sees: one walk to each ending (specs/walks.json).
+Module yewfold_first "The Long Way Out, the walks" {
+  Spec arrives "the road comes to the green" seed yewfold {
+    Play arrive.
+    Expect at(party, green).
+  }
+  Spec whole "The Fifty-fourth Name: Wystan is fetched by the long way" seed yewfold from whole {
+    Expect reached(e_whole).
+    Expect told "It is the fifty-fourth name".
+  }
+  Spec named "A Name Said in Harle: the promise, and the old Walk" seed yewfold from named {
+    Expect reached(e_named).
+  }
+  Spec here "Here: the Lady turned, nobody goes in" seed yewfold from here {
+    Expect reached(e_here).
+    Expect not lawnLaid(party).
+  }
+  Spec lawn "A Lawn: the gardeners go up at noon" seed yewfold from lawn {
+    Expect reached(e_lawn).
+  }
+  Spec early "Tamsin will not open the hedge for one who has not heard" seed yewfold from arrive {
+    Play "To the yew gate", "Ask Tamsin about the mended place in the Shut Hedge", "Ask Tamsin to open the Shut Hedge".
+    Expect not gapOpen(party).
+  }
+}

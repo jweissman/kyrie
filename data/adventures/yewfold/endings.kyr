@@ -1,0 +1,22 @@
+Module yewfold "The Long Way Out" {
+  Ending e_whole "The Fifty-fourth Name" when ledOut(party)
+    "On Mabyn Brackenridge's slate there are fifty-four names, and the last is in a hand that is not hers: Piers Aldenmoor chalked it. On Saturday the Walk is walked by the whole village, with seventy guests in their good coats at the back, and nobody stands to one side. At the centre the grass has been cut and a plain stone set in it with a name on. The wedding is held on the terrace at dusk. The Harle Horse's Recall is whistled once by the bridegroom at the church wall, and after the last note, from the hill, there is nothing, in the way that a room has nothing in it when someone has left it finally and on purpose."
+    also when ladyYielded(party) "Lady Covenhoe walks the Walk in grey, at the back, and is given a pebble to lay. She lays it for the first time in thirty years."
+    also when toldWystan(party) "Tamsin Orrick will say later that the man at the stone looked pleased, and that she had not known until then that he could."
+    .
+  Ending e_named "A Name Said in Harle" when walkDone(party) and nameSaid(party)
+    "The Walk goes the old way. Mabyn asks her question at the centre and a voice answers it, low, and nobody but you and she hears. She nods as she would to a neighbour. In the autumn you carry a name to Harle on a scrap of slate, rank and troop, and say it at the church wall. It is received with some gravity. Nobody in Harle whistles the Recall for him, because nobody in Harle knows where he is. A man is sitting against a stone on Coldharbour Down, with his jacket straight, and that will have to do."
+    .
+  Ending e_here "Here" when walkDone(party)
+    "The Walk goes the old way. Fifty-three names are called, and at the stone Mabyn Brackenridge asks her question, and the yews answer it with one word. Nobody else on the down hears. Mabyn does. She stands a long time with both hands on her stick. The wedding is held by lamplight on the terrace. In the morning the gardeners go up, though it is a Sunday, and come down again at noon with their mattocks on their shoulders and will not say why."
+    .
+  Ending e_lawn "A Lawn" when lawnLaid(party)
+    "By dusk there is a lawn on Coldharbour Down, a mile round and very smooth, with a marquee on it. When the chain is drawn out of the centre, a brass button comes up in the turf with a horse on it. The steward puts it in his waistcoat. At the wedding supper nobody in Yewfold speaks above a murmur. In the first week of November a great many people in the village say they have heard a man at the bottom of their garden, saying the same word, somewhere near the gate, and listening for an answer."
+    .
+
+  Milestone m_heard "heard what answers the Crier" worth 40 when knows(party, voice_heard).
+  Milestone m_hid "learned who lies under the stone" worth 60 when knows(party, hid_known).
+  Milestone m_cut "had Joss Hartsease's last cut opened" worth 40 when gapOpen(party).
+  Milestone m_lady "turned the Lady's gardeners" worth 50 when ladyYielded(party).
+  Milestone m_out "brought Wystan Aldenmoor out by the long way" worth 150 when ledOut(party).
+}

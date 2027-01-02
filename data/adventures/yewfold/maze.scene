@@ -1,0 +1,13 @@
+---
+id: yewfold
+title: The Long Way Out
+---
+SITUATION lead-walk at green
+> [id lead_walk] [if gapOpen] [if piersWilling] [if mabynWilling] [unless ledOut] [when at(mabyn, site)] Go up the down with Mabyn and Piers, and bring Wystan out
+*Whoever is awake in Yewfold comes out to watch it go. Mabyn leads, with the slate and her stick. Piers comes a pace behind her, in his good coat, not whistling.*
+*At the Fog Turn she calls the fifty-three names, one at each stone, and a pebble is laid for each. Nobody on the Walk has a dry eye, and nobody says so. Tamsin holds the cut open with both arms. At the centre Mabyn stops at the stone and asks, as Meriel Gorse asked, whether anyone is still in.*
+*'Here,' says Wystan Aldenmoor. Piers stands very still. Then he whistles the Recall: four notes falling, the last one held. Wystan gets to his feet and puts his jacket straight.*
+MABYN. Wystan Aldenmoor. Trooper. The Harle Horse. Third troop.
+*It is the fifty-fourth name. She says it with the same weight as the others. The grass beside the stone has not moved.*
+*They go out the long way, the whole Walk in reverse, and Piers whistles at the back. At the yew gate there is one whistle, and then, for a breath, two. Then one again.*
+(3 hours) (ledOut) (Retract at(piers, green).) (piers to gate)

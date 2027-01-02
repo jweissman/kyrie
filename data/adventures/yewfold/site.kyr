@@ -1,0 +1,23 @@
+Module yewfold "The Long Way Out" {
+  Description "A yew maze on Coldharbour Down, planted along the line a shepherd walked an army out of the fog. Each Lammas the village walks it and calls a roll of the dead. This year, at the centre, something answered.".
+  Place country "the Yewfold country" is region within imbar.
+  Place yewfold "Yewfold" is settlement within country.
+  Place walk "the Yewfold Walk" is wilderness within country.
+  Place hall "Covenhoe Hall" is building within yewfold.
+  Place road "the road into Yewfold" is room within yewfold outdoors.
+  Place green "Yewfold green" is room within yewfold outdoors.
+  Place terrace "the Hall terrace" is room within hall.
+  Place gate "the yew gate" is room within walk outdoors.
+  Place lane "the Long Lane" is room within walk outdoors.
+  Place turn "the Fog Turn" is room within walk outdoors.
+  Place shut "the Shut Hedge" is room within walk outdoors.
+  Place centre "the centre of the Walk" is room within walk outdoors.
+  Passage road_to_green "the street" is road between road and green taking 5 minutes.
+  Passage hall_door "the Hall door" is door between green and terrace.
+  Passage green_up "the chalk track up the down" is path between green and gate taking 25 minutes.
+  Passage gate_in "the yew gate" is path between gate and lane taking 10 minutes.
+  Passage lane_turn "the Long Lane" is path between lane and turn taking 25 minutes.
+  Passage turn_shut "the hedge on the left hand" is path between turn and shut taking 10 minutes.
+  Passage shut_centre "Joss Hartsease's last cut" is path between shut and centre taking 10 minutes
+    opening when gapOpen(party) "The hedge is a wall of yew, and across the one place that was cut, someone has stitched the branches together with hazel.".
+}

@@ -1,0 +1,162 @@
+---
+id: yewfold
+title: The Long Way Out
+---
+PERSON mabyn: Mabyn Brackenridge, at green
+Role "the Crier of Yewfold". Ancestry human. Level 2. Peaceable. Manner stoic. Pronouns she.
+*An old woman sits on the bench under the pump-house eave with a slate on her knees and a blackthorn stick between her boots. She is eighty-eight and does not turn her head until she has finished the name she is reading.*
+MABYN. Mind the slate. It is this week's, and it has to last.
+AGAIN:
+*Mabyn rubs out a smudge with her thumb and writes the name again, exactly as before.*
+---
+PERSON tamsin: Tamsin Orrick, at gate
+Role "the hedger's apprentice". Ancestry human. Level 1. Peaceable. Manner stoic. Pronouns she.
+*A girl of sixteen stands in the door of the hut with a pair of shears longer than her arm. She has clipped the same hand's-breadth of hedge for some time, and has not seen it.*
+TAMSIN. The Walk is shut to visitors until Lammas. Those are Joss's rules, and he's dead, so they're mine.
+AGAIN:
+*Tamsin puts the shears down, picks them up, and puts them down.*
+---
+PERSON ismay: Ismay Covenhoe, at terrace
+Role "the Lady of Covenhoe". Ancestry human. Level 3. Peaceable. Manner proud. Pronouns she.
+*A woman in grey stands at the balustrade with her back to the hall, looking up the down at the dark square on top of it. She has a list in her hand. She is not reading it.*
+ISMAY. You will be the person about the roads. The steward said. It is mended, I believe. Thank you.
+AGAIN:
+*Lady Covenhoe turns her list over, to a blank side.*
+---
+PERSON piers: Piers Aldenmoor, at terrace
+Role "the groom, of Harle". Ancestry human. Level 2. Peaceable. Manner cheerful. Pronouns he.
+*A young man in a riding coat sits on the balustrade whistling quietly between his teeth. He stops when he sees you, and does it again when he thinks you are not listening.*
+PIERS. Morning! You are not a Covenhoe, are you? Thank God. I have met nine.
+AGAIN:
+*Piers starts whistling and catches himself.*
+---
+PERSON wystan: Wystan Aldenmoor, at centre
+Role "a trooper of the Harle Horse". Ancestry human. Level 2. Peaceable. Manner stoic. Pronouns he.
+*A man sits against the stone with one leg stretched out in front of him. He wears a blue jacket with the buttons done up wrong. He is perhaps twenty-five, and the grass has not been pressed down where he sits.*
+WYSTAN. You are not the girl with the bread.
+AGAIN:
+*Wystan looks past you at the hedge, as if for someone else.*
+---
+// Mabyn
+SCENE m-walk with mabyn
+> [id m_walk] [once] Ask Mabyn what the Walk is
+MABYN. Sixty-one years ago the Levy of Dun Rì came off the Harle field with the Duke's horse behind it, and a fog came down on Coldharbour. Meriel Gorse had forty ewes up there. She said, walk where I walk and put your feet where mine go. She took three hundred men through that down by a line nobody would have chosen.
+*She taps the stick on the ground, once.*
+MABYN. Next spring they planted yews along it. A sapling for every step she took. That is the Walk.
+> [id m_question] [once] Ask Mabyn what she asks at the centre
+MABYN. Is anyone still in?
+MABYN. Fifty-three names, one at each turn: the ones who died on the field and were never found. At the centre I ask what Meriel asked.
+MABYN. Sixty-one years the yews have said nothing. It is the only good manners I know of in a hedge.
+(learn roll_known)
+> [id m_voice] [once] [if you know voice_heard] [unless you know hid_known] Tell Mabyn that something answered at the Fog Turn
+*Mabyn does not look surprised. She looks like someone hearing a step on a stair she has listened for all her life.*
+MABYN. I was nine. Meriel came to our door in the night and said, Mabyn, can you carry, and can you hold your tongue. I could.
+MABYN. A loaf under my smock, up the down, three times a week, to where she had left a turning open in the yews. A soldier lay in the middle on his coat, with a broken leg. Harle's blue. He was afraid of me, and then not.
+MABYN. Wystan, he said he was called. Never the rest. I never asked.
+*She turns the stick a quarter-turn in the dust.*
+MABYN. He had the third winter in there. Meriel buried him under the stone and sewed the turning shut, and the Levy's widows came every Lammas and wept on his grave and did not know. Fifty-three names I have called on top of a Harle man. I could not think where to put his.
+(learn hid_known)
+> [id m_aldenmoor] [once] [if you know hid_known] [if you know piers_kin] Tell Mabyn that the bridegroom is an Aldenmoor
+*Mabyn shuts her eyes.*
+MABYN. Then it is his.
+MABYN. I have wanted to say that name to someone who would know it for sixty years. Go carefully with him. He is a boy, and it is a great thing to be handed in a morning.
+> [id m_ask] [once] [if piersWilling] [unless mabynWilling] Ask Mabyn to call the fifty-fourth name
+MABYN. In Yewfold. With a Harle man at my elbow, and Hannah Tallis on that bench, whose father is on the roll.
+*She looks at the bench. Then at the slate.*
+MABYN. Meriel never asked whether it was allowed. She took what was in front of her and walked it out. I have been asking for sixty-one years.
+MABYN. Tell the boy to come to the green and bring his whistle. I will not do it without the whistle.
+(mabynWilling) (Retract at(piers, terrace).) (piers to green)
+---
+// Tamsin
+SCENE t-hedge with tamsin
+> [id t_joss] [once] Ask Tamsin about Joss Hartsease
+TAMSIN. Forty-four years on the Walk. He left me the shears and a list of what not to do, and the list is one line long.
+*She turns the shears over.*
+TAMSIN. He said goodnight to the hedge. Every evening, at the Shut Turn, out loud, in his coat. Twenty years. I thought it was manners.
+(learn goodnight_known)
+> [id t_cut] [once] [unless you know hob_word] Ask Tamsin about the mended place in the Shut Hedge
+TAMSIN. That is Joss's. The spring before last he cut a gap through it, stood there an hour, and sewed it up again with his own hands shaking. He said nobody opens that who has not first heard what is behind.
+*She looks at you.*
+TAMSIN. So. What is behind?
+(learn hob_word)
+> [id t_early] [once] [unless you know voice_heard] [if you know hob_word] Ask Tamsin to open the Shut Hedge
+TAMSIN. No.
+TAMSIN. I am sorry. He said heard. I do not know what I am hearing for, but I will not be the one who cuts what Joss took an hour over.
+> [id t_open] [once] [if you know voice_heard] [if you know hob_word] [unless gapOpen] Tell Tamsin you have heard what is behind the hedge
+*Tamsin says nothing for a long moment. Then she picks up the shears.*
+TAMSIN. What did it say?
+*You tell her. She nods slowly, and starts up the Lane ahead of you. At the Shut Hedge she cuts the hazel one stitch at a time and lays each withy on the grass, as though it might be wanted again.*
+TAMSIN. He always did say it was a good hedge.
+(2 hours) (gapOpen)
+> [id t_lady] [once] [if you know lady_plan] Ask Tamsin about the Lady's gardeners
+TAMSIN. She offered me a place in the Hall gardens and my keep. I would be clipping a lawn.
+*She says it as though it were a sentence passed on her.*
+TAMSIN. I told her I had a hedge.
+---
+// Lady Covenhoe
+SCENE l-hall with ismay
+> [id l_wedding] [once] Ask Lady Covenhoe about the wedding
+ISMAY. Saturday evening, here on the terrace. My daughter has waited two years for the Aldenmoors to stop being Harle. They have got as far as the church door.
+*She looks at the marquee.*
+ISMAY. I will not have Harle's people walk past a slate with Harle on every line of it.
+> [id l_plan] [once] Ask Lady Covenhoe about the Walk
+ISMAY. It is my down. My husband liked a walk, and so I let it stand, for thirty years, and on the evening of the third day every Lammas the village marches up it and recites its grievance. On that evening, this year, I will have seventy guests on the terrace and an army of widows on the skyline.
+ISMAY. My gardeners go up at noon on the third day. It will make a good lawn.
+(learn lady_plan)
+> [id l_tell] [once] [if you know hid_known] [unless ladyYielded] Tell Lady Covenhoe what lies under the stone at the centre
+*Lady Covenhoe listens to all of it with her face turned to the down. When you have finished she goes on standing there.*
+ISMAY. Harle.
+ISMAY. And my tenants have been weeping on him for sixty years.
+*She laughs once, badly, and covers her mouth.*
+ISMAY. Send to the gardeners. They are to mend the terrace steps. I would be grateful if the Aldenmoors were told before they are told by somebody who enjoys it.
+(ladyYielded)
+---
+// Piers
+SCENE p-groom with piers
+> [id p_family] [once] Ask Piers about his family
+PIERS. Harle horse-breeders, three hundred years. My great-grandfather Wystan was in the Horse when they went up Coldharbour Down after the Levy, in the fog. The horse came home at dusk with the saddle turned. He did not.
+PIERS. My great-grandmother kept his place at table until she died. We say he took the wrong road and is walking it still.
+(learn piers_kin)
+> [id p_recall] [once] [if you know piers_kin] Ask Piers what he was whistling
+*He whistles it: four notes, falling, the last one held a little long.*
+PIERS. The Recall. The Horse blew it to bring the troops in. We whistle it at Lammas at the churchyard wall, for the ones who are not found. You do it until you feel a fool, and then a little more.
+(learn recall_known)
+> [id p_tell] [once] [if you know hid_known] [if you know piers_kin] [unless piersWilling] Tell Piers where Wystan Aldenmoor has been
+*Piers sits down on the balustrade. It takes him some time.*
+PIERS. Up there.
+PIERS. A mile from the church I am getting married in. Sixty-one years, and someone has been taking bread to him.
+*He looks at the down.*
+PIERS. Will they let me in? It is their hill. It is their dead, and he is in among them.
+*You say that the Crier will call his name, if he asks her to. He nods for a while without looking up.*
+PIERS. Then I will ask her.
+(piersWilling)
+> [id p_lady] [once] [if piersWilling] [unless ladyYielded] Ask Piers to speak to Lady Covenhoe
+*Piers crosses the terrace to the Lady. He speaks to her for about four minutes. You cannot hear it. She does not turn round, and then she does.*
+PIERS. She says the gardeners will mend the steps.
+*He sits down again, rather suddenly.*
+PIERS. That was the hardest thing I will do this year and it is not yet noon.
+(ladyYielded)
+---
+// Wystan
+SCENE w-stone with wystan
+> [id w_who] [once] Ask the man by the stone who he is
+WYSTAN. Wystan Aldenmoor. Trooper, the Harle Horse, third troop.
+*He says it steadily, like a man who has been asked for it many times in his head.*
+WYSTAN. I was told to wait. The shepherd said, answer when you are asked, and somebody will come for you by the right way. She was young. I did not like to say I doubted.
+(learn name_known)
+> [id w_wait] [once] [if you know name_known] Ask Wystan why he answered now
+WYSTAN. A man came every year with shears, and every evening he stopped at the hedge and said goodnight. Twenty years. I said it back, and he never heard me.
+WYSTAN. On Tuesday he did not come. So when the old woman asked her question the next dusk, I thought: I had better.
+> [id w_kin] [once] [if you know name_known] [unless toldWystan] Tell Wystan his great-grandson is to be married on the hill
+*Wystan is quiet for some time.*
+WYSTAN. Great. I am twenty-five.
+*He counts, and gives up.*
+WYSTAN. Does he whistle?
+*You say that he does.*
+(toldWystan)
+> [id w_promise] [once] [if you know name_known] [unless nameSaid] Promise to say his name in Harle
+WYSTAN. All of it. Rank and troop. They will want the troop.
+*He puts the end of his jacket straight.*
+WYSTAN. It will not be the same as being fetched. But I am obliged.
+(nameSaid)
+---
