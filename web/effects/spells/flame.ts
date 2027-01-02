@@ -16,10 +16,9 @@ export class Flame {
   private static readonly round = 3600;
   static at(key: string, { at, up, row }: Held & { row?: number }, { wide, high, t, strong = 1, lean = [0, 0],
     foot = 0, sparks = 2 }: Burning): Piece {
-    const [a, b] = FireParts.own(key), [x, y] = lean, [l, d, r, u] = FlameShape.within({ wide, high, foot });
+    const [a, b] = FireParts.own(key), [x, y] = lean, box = FlameShape.within({ wide, high, foot, sparks, lean });
     return { of: 'flame', at, up, row: row ?? at[1] + 0.02,
-      box: [l + Math.min(0, x), d - Math.max(0, y), r + Math.max(0, x), u + Math.max(0, -y)],
-      form: [wide, high, strong, t % Flame.round], turned: [x, y, foot, sparks],
+      box, form: [wide, high, strong, t % Flame.round], turned: [x, y, foot, sparks],
       self: [a, b, FlameShape.tongues({ wide, high }), 1] };
   }
 }

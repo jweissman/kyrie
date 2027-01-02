@@ -1,4 +1,5 @@
 import { noise } from '../effect-shader';
+import { FlameShape } from './flame-shape';
 
 // What shines at so much heat, for every fire there is (DR-749): a red edge, orange, yellow, and a pale heart.
 export const shines = `vec3 shines(float h) {
@@ -14,6 +15,7 @@ export const shines = `vec3 shines(float h) {
 // top leans over the floor, east and south; how much higher the middle of its foot is than its ends; and how many
 // sparks it has. self: two numbers of its own; how many tongues it is wide; and how much of it is seen.
 export const flame = `${noise}${shines}
+${FlameShape.program}
 float one(float a, float b) { float h = max(0.3 - abs(a - b), 0.0) / 0.3; return max(a, b) + h * h * 0.075; }
 // Something small that goes up out of it, in a bend, and pales.
 vec3 spark(vec2 p, float i, float W, float H) {
@@ -29,7 +31,7 @@ vec3 spark(vec2 p, float i, float W, float H) {
 void main() {
   float W = form.x, H = form.y, strong = form.z, t = form.w, n = self.z, c = 2.0 * W / n; vec2 own = self.xy, p = at, whole = floor(own);
   p.y -= turned.z * max(0.0, 1.0 - p.x * p.x / (W * W));
-  float up = max(0.0, p.y / H); p += vec2(-turned.x, turned.y) * up * up;
+  float up = max(0.0, p.y / H); p += vec2(-turned.x, turned.y) * carried(up);
   float u = p.y / H; up = max(0.0, u); vec2 w = p / c, q = p;
   p.x -= c * (0.55 * up * noise(vec2(w.x * 0.15 + own.y, w.y * 0.55 - t * 1.5 + own.x)) + 0.34 * min(1.0, up * 2.0) * noise(vec2(w.x * 0.8 + own.y, w.y * 1.25 - t * 2.9 + own.x)));
   float ragged = noise(vec2(w.x * 2.6 + own.x, w.y * 1.5 - t * 4.2 + own.y));
@@ -39,7 +41,7 @@ void main() {
   float F = y > 0.0 ? 0.85 * max(-1.0, min(1.0 - y / max(low, 0.001), 1.0 - out_)) : -0.85;
   float long_ = smoothstep(4.0, 1.0, W / H);
   // No tongue goes so far aside, nor so high, nor under its foot: most of the box is only the glow.
-  bool reached = abs(p.x) < W + 0.6 * c && y > 0.0 && y < 1.45 * H;
+  bool reached = abs(p.x) < W + 0.6 * c && y > 0.0 && y < ${FlameShape.is.tongues} * H;
   for (int i = 0; i < 6; i++) {
     if (!reached) { break; }
     float k = i < 3 ? 0.0 : 1.0, id = floor(p.x / c + n * 0.5 + k * 0.5) + float(i) - 1.0 - 3.0 * k;
@@ -66,5 +68,5 @@ void main() {
   // Its edge is light and not ink: it adds to what is behind it more than it hides it.
   vec3 all = shines(max(h, 0.15)) * (0.85 + 0.45 * h) * much + vec3(1.0, 0.36, 0.07) * glow * (1.0 - much);
   for (int i = 0; i < 4; i++) { if (float(i) < turned.w) { all += spark(q, float(i), W, H); } }
-  gl_FragColor = vec4(all, much * much * 0.92) * self.w;
+  gl_FragColor = vec4(all, much * much * 0.92) * self.w * within(at, W, H, turned);
 }`;
