@@ -12,11 +12,13 @@ export type KeptFoe = readonly [kind: FoeKind, great: boolean, n: number, x: num
 // places: where each of the spells and the tools stands.
 // primary: the spell that has taken the missile's place, and goes off as often as that slot has it.
 // holds: what the signature lets go is ready.
+// left: how much there is yet in each vessel, where that is not all of it.
 // whole: no blow brings whoever plays down, for a run that is to be looked at for long.
 export interface Kept { tick: number; at: Place; level: number; got: number; spells: readonly string[];
   found: readonly string[]; foes: readonly KeptFoe[]; gold: readonly Place[];
   things: readonly (readonly [of: string, x: number, y: number])[]; whole?: true;
-  places?: Readonly<Record<string, SlotName>>; charms?: Charmed; primary?: SpellId; holds?: true }
+  places?: Readonly<Record<string, SlotName>>; charms?: Charmed; primary?: SpellId; holds?: true;
+  left?: Readonly<Record<string, number>> }
 
 export class HallKept {
   private static round(n: number): number { return Math.round(n * 100) / 100; }
@@ -26,7 +28,7 @@ export class HallKept {
     return { tick, at: this.place(player.at), level, got,
       spells: [...pack.sockets.flatMap(s => s.spell && s.spell !== 'magic_missile' ? s.spell : []),
         ...charms?.signs ? [charms.signs] : [], ...arms],
-      places: Object.fromEntries(stands.map(s => [s.of, s.slot])), charms,
+      places: Object.fromEntries(stands.map(s => [s.of, s.slot])), charms, left: fight.slots.left,
       found: pack.things.filter(i => i.id.startsWith('found-')).map(i => i.definition),
       foes: foes.filter(f => f.fighter.hp > 0 && !fight.over).map(({ kind = 'rat', great = false, at, fighter }) =>
         [kind, great, this.number(fighter.id), ...this.place(at), fighter.hp]),
