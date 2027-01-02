@@ -23,7 +23,8 @@ export class HallLedger {
     water: { is: 'water' },
     marks: { is: 'rings and blows' },
     things: { is: 'all that stands' },
-    flames: { is: 'flames and spells' },
+    flames: { is: 'flames' },
+    spells: { is: 'spells' },
     smoke: { is: 'smoke', gives: 2 },
     crown: { is: 'what hangs over' },
     over: { is: 'the storeys over this one' },
@@ -34,6 +35,10 @@ export class HallLedger {
   // which went first, and takes a twentieth of a millisecond (the owner, 1 January: "Were the caustics too expensive").
   static readonly gives: readonly string[] = Object.entries(HallLedger.parts)
     .filter(([, p]) => p.gives !== undefined).sort(([, a], [, b]) => a.gives! - b.gives!).map(([name]) => name);
+  // Which part a go of those who stand there is timed as (Mingled.goes).
+  static drawn(kind: string): string {
+    return kind === 'loose' ? 'things' : kind === 'people' ? 'people' : 'spells';
+  }
   // Whether a part has given way, so many of them having.
   static gone(part: string, spared: number): boolean {
     const at = HallLedger.gives.indexOf(part);
