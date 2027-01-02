@@ -49,7 +49,7 @@ export class HallTaken {
     return { with: by, parts, through: this.through({ arc, flown }, still ? flown : Math.min(flown, was)), way, flown,
       part: flown / (HallArc.long(arc) || 1) };
   }
-  private static pieces(bolts: HallBolts, still: boolean): Piece[] {
+  private static pieces(bolts: HallBolts, still: boolean, under: Piece[]): Piece[] {
     const out: Piece[] = [];
     for (const bolt of bolts.all) {
       const { law, volley, since, at, up } = bolt, { times: { gathers } } = Bolts, now = since / 1000;
@@ -58,22 +58,27 @@ export class HallTaken {
         out.push(Bolts.gathers(bolt.with, { at, up }, 1 - Math.min(1, (waits - now) / Math.min(waits, gathers))));
       } else { for (const p of Bolts.flies(this.flying(bolt, still))) { out.push(p); } }
     }
-    for (const one of bolts.broken) { this.ended(one, still, out); }
+    for (const one of bolts.broken) { this.ended(one, still, [out, under]); }
     return out;
   }
   // Where one has burst; and the end of its ribbon, which comes after it to there.
-  private static ended(one: Broken, still: boolean, out: Piece[]): void {
-    const { id, at, up, arc, flown = 0, law, since, came = 0, with: by, parts } = one, now = since / 1000;
+  private static ended(one: Broken, still: boolean, [out, under]: readonly [Piece[], Piece[]]): void {
+    const { id, at, up, way, arc, flown = 0, law, since, came = 0, with: by, parts } = one, now = since / 1000;
     const trails = Bolts.trails(parts), left = trails ? 1 - now / trails : 0;
-    const burst = Bolts.bursts({ key: `bolt/${id}`, at, up, with: by, parts, since: still ? this.rests : now });
-    if (burst) { out.push(burst); }
+    if (!one.one) {
+      const ends = { key: `bolt/${id}`, at, up, way, with: by, parts, since: still ? this.rests : now };
+      const [burst, drives] = [Bolts.bursts(ends), Bolts.drives(ends)];
+      if (burst) { out.push(burst); }
+      if (drives) { under.push(drives); }
+    }
     if (still || !arc || !law || left <= 0) { return; }
     const was = Math.max(0, Math.min(flown, Bolts.flown(came / 1000 + now - trails, law)));
     const tail = Bolts.tail({ with: by, parts, through: this.through({ arc, flown }, was) }, left);
     if (tail) { out.push(tail); }
   }
   static shown({ bolts, blows }: Pick<HallPlay, 'bolts' | 'blows'>, still: boolean): Shown {
-    const over = this.pieces(bolts, still), lights: Effect[] = bolts.all.map(({ id, at, flown }) =>
+    const under = bolts.left.flatMap(l => Bolts.left(l) ?? []), over = this.pieces(bolts, still, under);
+    const lights: Effect[] = bolts.all.map(({ id, at, flown }) =>
       Bolts.light(`bolt/${id}`, at, flown));
     for (const dealt of blows.all) {
       if (dealt.who === 'you') { continue; }
@@ -81,7 +86,6 @@ export class HallTaken {
       if (light) { lights.push(light); }
       for (const p of Force.bits(one)) { over.push(p); }
     }
-    const under = bolts.left.flatMap(l => Bolts.left(l) ?? []);
     return { ...FireParts.nothing, under, over, lights: Force.shared(lights) };
   }
   // Where somebody is thrown to by a blow, from where they stand. far: how far that is at the most, in squares.

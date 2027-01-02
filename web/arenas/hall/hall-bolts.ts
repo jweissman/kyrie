@@ -19,10 +19,11 @@ export interface Shown extends Aloft { id: number; with: string; parts: BoltPart
   // How many milliseconds since it was loosed; and by what law it flies (Bolts.flown).
   since: number; law: { long: number; lands: number; after: number } }
 // One that has broken: where, which way it went, and how many milliseconds since.
-// arc, flown: the way that it came, for what is still seen of it there.
+// arc, flown: the way that it came, for what is still seen of it there. one: it broke where another just had, and is
+// one burst with that.
 export type Broken = Pick<Shown, 'id' | 'at' | 'up' | 'way' | 'with' | 'parts'>
   & Partial<Pick<Shown, 'arc' | 'flown' | 'law'>>
-  & { since: number; came?: number };
+  & { since: number; came?: number; one?: boolean };
 // Where on somebody a bolt meets them: how high, and how far from the middle of them.
 export interface Meets { up: number; round: number }
 
@@ -78,11 +79,17 @@ export class HallBolts {
   passes(id: number, at: Point): void {
     const bolt = this.all.find(b => b.id === id);
     if (!bolt || this.broken.length >= HallBolts.most) { return; }
-    this.broken.push({ id: -++this.passed, at, up: bolt.up, way: bolt.way, since: 0, with: bolt.with,
-      parts: bolt.parts });
+    this.breaks({ id: -++this.passed, at, up: bolt.up, way: bolt.way, since: 0, with: bolt.with, parts: bolt.parts });
   }
   stays({ bolt, ability, at, far, lasts }: Extract<Happening, { kind: 'stays' }>): void {
     this.left.push({ key: `bolt/${bolt}/left/${at[0]}`, at: [at[0], at[1]], since: 0, with: ability, far, lasts });
+  }
+  // Where many land together there is one burst, or nobody could be seen for them.
+  private breaks(one: Broken): void {
+    const near = Bolts.reaches(one.parts) * 0.7;
+    this.broken.push({ ...one, one: this.broken.some(b => !b.one && b.since < 110
+      && Bolts.reaches(b.parts) >= Bolts.reaches(one.parts)
+      && Math.hypot(b.at[0] - one.at[0], b.at[1] - one.at[1]) < near) });
   }
   private passed = 0;
   private static readonly most = 28;
@@ -124,7 +131,7 @@ export class HallBolts {
         const { from: [x, y] } = arc, { id, at, up, way, with: by, parts } = bolt;
         over.push({ ends: { ...ends, last: this.alone(bolt) },
           way: long ? [(at[0] - x) / long, (at[1] - y) / long] : way, met: { at, up } });
-        this.broken.push({ id, at, up, way, with: by, parts, since: 0, arc, flown: bolt.flown, law, came: bolt.since });
+        this.breaks({ id, at, up, way, with: by, parts, since: 0, arc, flown: bolt.flown, law, came: bolt.since });
       }
     }
     if (over.length) { this.all = this.all.filter(b => !b.ends || !this.broken.some(c => c.id === b.id)); }

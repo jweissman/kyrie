@@ -20,7 +20,7 @@ describe('a missile of magic', () => {
       expect({ part, same: Bun.deepEquals(Bolts.flies({ ...flying, parts }), plain) }).toEqual({ part, same: false });
     }
     expect(Bolts.bursts({ ...ended, parts: { ...HallParts.none, burst: 1 } })!.box[2])
-      .toBeGreaterThan(Bolts.bursts(ended)!.box[2] * 1.5);
+      .toBeGreaterThan(Bolts.bursts(ended)!.box[2] * 1.4);
     expect(Bolts.left({ key: 'one', at: [3, 4], since: 1, with: 'magic_missile', far: 0.8, lasts: 1 })).toBeUndefined();
   });
   test('waits at the hand, goes quicker and quicker, and is there when the rules have it there', () => {

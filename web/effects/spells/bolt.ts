@@ -9,8 +9,8 @@ export interface Made { with: string; parts: BoltParts }
 // One in the air: the places it has lately come through, the last of them where it is; which way it is seen to go
 // there, across the screen and down it, a length of one; how far it has come, in squares, and of its whole way.
 export interface Flying extends Made { through: readonly Held[]; way: Point; flown: number; part: number }
-// One that has ended: a name for it; where; and how many seconds since.
-export interface Ended extends Made, Held { key: string; since: number }
+// One that has ended: a name for it; where; which way it went, as it was seen; and how many seconds since.
+export interface Ended extends Made, Held { key: string; way: Point; since: number }
 // What stays of one, where that is.
 export interface Left { key: string; at: Point; since: number; with: string; far: number; lasts: number }
 
@@ -21,7 +21,7 @@ export class Bolts {
   // seconds.
   static readonly times = { gathers: 0.07, after: 0.035 } as const;
   // How large a plain one is, from its middle to its edge, in squares.
-  private static readonly round = 0.16;
+  private static readonly round = 0.21;
   // For how long it is at the hand, of one that comes there at a time; so that one loosed at somebody near is as quick.
   static leaves(lands: number, after = 0): number { return Math.min(lands * 0.5, this.times.gathers + after); }
   // How far along its way one is, so long after it was loosed: its speed gathers as it goes.
@@ -45,19 +45,18 @@ export class Bolts {
   }
   static flies(one: Flying): Piece[] {
     const on = one.through.at(-1)!, tail = this.tail(one, 1), body = this.body(one, on, { way: one.way, part: one.part,
-      size: 1 });
+      size: 1, turn: one.flown * 1.5 });
     return tail ? [tail, body] : [body];
   }
-  private static body({ with: what, parts }: Made, { at, up }: Held, { way: [x, y], size, part }: { way: Point;
-    size: number; part: number }): Piece {
+  private static body({ with: what, parts }: Made, { at, up }: Held,
+    { way: [x, y], size, part, turn = 0 }: { way: Point; size: number; part: number; turn?: number }): Piece {
     const { through, speed, parting, burst } = parts, R = this.large(parts) * size;
-    // It is the more cleft the nearer it is to parting.
-    const near = 0.45 + 0.55 * F.soft(part), cleft = Math.min(1, parting) * 0.75 * near;
-    const across = Math.max(0, Math.min(1, parting - 1)) * 0.2 * near, { turned, self: [r, g, b] } = this.inks(what, 1);
-    const long = 1 + 0.55 * through, fore = long + 0.7, back = long * (1 + 0.75 * speed) + 0.7;
-    const side = 1.75 + 0.2 * cleft;
+    // The beads of one that will part stand the further off the nearer it is to that, four of them closer than two.
+    const beads = parting && (parting > 1.5 ? -0.86 : 0.66) * (0.9 + 0.35 * F.soft(part));
+    const { turned, self: [r, g, b] } = this.inks(what, 1), long = 1 + 0.55 * through, off = Math.abs(beads);
+    const fore = long + 0.7 + off, back = long * (1 + 0.75 * speed) + 0.7 + off, side = 1.75 + off;
     return { of: 'bolt', at, up, row: at[1] + 0.3, box: [-back * R, -side * R, fore * R, side * R], way: [x, -y],
-      form: [through, speed, cleft, burst], turned, self: [r, g, b, across], stood: [back, fore, side] };
+      form: [through, speed, beads, burst], turned, self: [r, g, b, turn], stood: [back, fore, side] };
   }
   // Its ribbon, of so much strength; for one that has ended too, until the last of it has come there.
   static tail({ with: what, parts, through }: Pick<Flying, 'with' | 'parts' | 'through'>, strong: number): Piece
@@ -77,13 +76,24 @@ export class Bolts {
       strong: 0.3 * on };
   }
   // For how long it is seen to burst, in seconds.
-  static bursting({ burst, weight }: BoltParts): number { return 0.24 + 0.04 * burst + 0.03 * weight; }
-  // Where it bursts.
-  static bursts({ key, at, up, since, with: what, parts }: Ended): Piece | undefined {
-    const u = since / this.bursting(parts), [a, b] = F.own(key);
-    const far = (0.46 + 0.36 * parts.burst) * (this.large(parts) / this.round) ** 0.75;
-    return u >= 1 ? undefined : { of: 'boltBurst', at, up, row: at[1] + 0.5, box: [-far, -far, far, far],
-      form: [u, parts.burst, 0, 0], ...this.inks(what, 1), stood: [a, b, far] };
+  static bursting({ burst, weight }: BoltParts): number { return 0.17 + 0.05 * burst + 0.03 * weight; }
+  // How far about it is seen to burst, in squares.
+  static reaches(parts: BoltParts): number {
+    return (0.62 + 0.3 * parts.burst + 0.16 * parts.through) * (this.large(parts) / this.round) ** 0.6;
+  }
+  // Where it bursts: onward, the way that it came; narrowly where it goes through, two ways where it parts, and all
+  // about where it bursts hard.
+  static bursts({ key, at, up, since, way: [x, y], with: what, parts }: Ended): Piece | undefined {
+    const { through, parting, burst } = parts, u = since / this.bursting(parts), [a, b] = F.own(key);
+    const far = this.reaches(parts), wide = Math.max(0.3 / (1 + 1.5 * through), Math.min(1, burst));
+    return u >= 1 ? undefined : { of: 'boltBurst', at, up, row: at[1] + 0.5, box: [-far, -far, far, far], way: [x, -y],
+      form: [u, wide, parting && 0.75, burst], ...this.inks(what, 1), stood: [a, b, 0] };
+  }
+  // What a heavy one drives out along the floor there.
+  static drives({ key, at, since, with: what, parts }: Ended): Piece | undefined {
+    const u = since / 0.3, far = 0.55 + 0.3 * parts.weight, [a, b] = F.own(key);
+    return u >= 1 || !parts.weight ? undefined : { of: 'boltHeavy', at, box: [-far, -0.62 * far, far, 0.62 * far],
+      form: [u, Math.min(1, 0.5 + 0.25 * parts.weight), 0, 0], ...this.inks(what, 1), stood: [a, b, far] };
   }
   // What stays of it there, on the floor: so far about, for so many seconds.
   static left({ key, at, since, with: what, far, lasts }: Left): Piece | undefined {
