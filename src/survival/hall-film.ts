@@ -6,6 +6,7 @@ import { HallClock } from './hall-clock';
 import { HallFight } from './hall-fight';
 import { HallFraming } from './hall-framing';
 import { HallLessons } from './hall-lessons';
+import { HallOffers } from './hall-offers';
 import { HallPlaces } from './hall-places';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
@@ -23,7 +24,7 @@ type Seen = Readonly<{ kind: string }>;
 // their spells, and the spell in the signature's place; and into which place one would go that they learned now.
 // without: the same film without what it is of, which is what it is measured against.
 export interface Filming { level: number; start: Place; grafts?: Record<string, CharmName[]>;
-  signs?: string | undefined; to?: (spell: SpellId) => SlotName; without?: boolean }
+  signs?: string | undefined; at?: SlotName; without?: boolean }
 // How whoever plays goes, in squares a second, across; where the foes stand, from them, and how much of their pace they
 // go at; when the signature is let go, in seconds; how many squares at the most are
 // seen across it; how long it lasts; and what they are, if they are not rats.
@@ -68,6 +69,10 @@ export class HallFilm {
       return [Math.cos(turn) * off, Math.sin(turn) * off];
     });
   }
+  // A few on either side, so far off.
+  private static sidesAt(far: number): Place[] {
+    return [[-far, 2.6], [-far - 0.4, 1.8], [-far - 0.8, 2.9], [far, 3], [far + 0.5, 2.2]];
+  }
   private static readonly scenes: Readonly<Record<string, Scene>> = {
     missile: { goes: 0, foes: this.file, slow: 0.4, across: 14, lasts: 2.4 },
     servant: { goes: 2.6, foes: [...this.ahead, [11, -0.4], [11.6, 0.9]], slow: 0.5, lasts: 2.6 }, 
@@ -84,6 +89,13 @@ export class HallFilm {
     'shatter more': { goes: 0, foes: HallFilm.fours, slow: 0.2, across: 17 },
     cone_of_cold: { goes: 0, foes: HallFilm.pairs, slow: 0.5, across: 17 },
     thorns: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], lasts: 2.6 },
+    'thorns more': { goes: 0, foes: [...this.round(2.4), ...this.round(5)], lasts: 3.2 },
+    // What goes on from where it burst is seen where there is another crowd not far from there.
+    'ball chain': { goes: 0, foes: [...this.crowds, [6.4, 4.2], [7.2, 4.9], [6.1, 5.3], [7, 3.9]], slow: 0.2, across: 21 },
+    'outburst chain': { goes: 0, foes: [...this.near, [-3.4, 0.4], ...this.sidesAt(8), ...this.sidesAt(10)],
+      slow: 0.9, across: 17, lasts: 3 },
+    'flaming_sphere chain': { goes: 1.2, foes: [...this.ahead, ...this.round(9), ...this.round(11)],
+      slow: 0.2, across: 17, lasts: 7 },
     outburst: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6], [0.3, 3.6]], across: 11, lasts: 2.6 },
     ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
     aura: { goes: 1.2, foes: [...this.sides, ...this.crowds], across: 15, lasts: 3.6 },
@@ -123,34 +135,40 @@ export class HallFilm {
       slots: missile ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
     this.fight.arms?.holds(has.arms ?? []);
     this.fight.level = level;
-    this.fight.slots.holds(has.spell ? [has.spell, has.beside] : [], { ...spell && { grafts: { [spell]: has.grafts } },
+    const stands = slot === 'signature' ? undefined : has.spell;
+    this.fight.slots.holds(stands ? [stands, has.beside] : [], { ...spell && { grafts: { [spell]: has.grafts } },
       ...has.signs && { signs: has.signs }, ...has.alone && { slots: { [slot]: has.alone } } },
-    has.spell ? { [has.spell]: slot } : {});
+    stands ? { [stands]: slot } : {});
   }
   // The scene for one of them: by what it is, and more of it; or how it goes off in its place; or its family.
   private static shown({ spell, slot, grafts, arms: [arm, again] = [] }: Subject): Scene {
+    if (slot === 'signature') { return this.scenes.signature!; }
     const { scenes } = this, goes = spell && HallPlaces.goes(spell, slot), name = spell ?? arm ?? slot;
-    const more = (grafts.length || again) && scenes[`${name} more`];
-    return (goes && scenes[goes]) || more || scenes[name] || (spell && scenes[HallLessons.family(spell)])
+    const kind = goes && scenes[goes] ? [goes] : [name, spell && HallLessons.family(spell)], on = `${grafts.at(-1)}`;
+    const more = (grafts.length || again) && kind.map(k => scenes[`${k} ${on}`] ?? scenes[`${k} more`]).find(Boolean);
+    return more || (goes && scenes[goes]) || scenes[name] || (spell && scenes[HallLessons.family(spell)])
       || { goes: 0, foes: this.sides };
   }
   // One of the things that are offered, as a film of itself.
   static of(offers: Offered, how: Filming, n: number): HallFilm | undefined {
-    const one = this.subjects(offers, how)[n], subject = one && { ...one, signs: how.signs };
-    return subject && new HallFilm(how.start, how.level, subject, how.without ? this.less(subject) : subject);
+    const one = this.subjects(offers, how)[n], own = one?.slot === 'signature' ? one.spell : undefined;
+    const subject = one && { ...one, signs: own ?? how.signs };
+    return subject && new HallFilm(how.start, how.level, subject,
+      how.without ? this.less(subject, how.signs) : subject);
   }
   private static subjects({ spells, charm, slots = [], masteries, again = [] }: Offered,
-    { grafts = {}, to = HallLessons.slot.bind(HallLessons) }: Filming): Subject[] {
+    { grafts = {}, at }: Filming): Subject[] {
     return masteries ? masteries.map(m => this.mastered(m))
       : charm ? slots.map(({ slot, spell, charm: own = charm }) => spell
       ? { slot, spell, grafts: [...grafts[spell] ?? [], own] } : { slot, grafts: [], alone: own })
       : spells.map(one => HallArts.is(one)
         ? { slot: 'area', arms: again.includes(one) ? [one, one] : [one], grafts: [] }
-        : { slot: to(one), spell: one, grafts: [] });
+        : { slot: at ?? HallLessons.slot(one), spell: one, grafts: [] });
   }
   // How long all of those together are, in ticks.
   static long(offers: Offered, how: Filming): number {
-    return this.subjects(offers, how).reduce((all, one) => all + this.ticks(this.shown(one)), 0);
+    const all = this.subjects(offers, how);
+    return HallOffers.heads(offers).reduce((sum, n) => sum + this.ticks(this.shown(all[n]!)), 0);
   }
   private static ticks({ lasts = 3.6 }: Scene): number { return lasts * HallClock.ticks; }
   // At which tick of one the most is seen of what it is a film of: where what comes of it in a fifth of a second is
@@ -172,14 +190,14 @@ export class HallFilm {
     return [...many.values()].reduce((all, one) => all + Math.abs(one), 0);
   }
   // A subject without the last thing that was chosen of it.
-  private static less({ slot, spell, beside, arms, grafts, twice, signs }: Subject): Subject {
+  private static less({ slot, spell, beside, arms, grafts, twice, signs }: Subject, was?: string): Subject {
     if (beside || grafts.length || twice) { return { slot, spell, signs, grafts: grafts.slice(0, -1) }; }
-    return { slot, signs, grafts: [], arms: arms?.slice(1) };
+    return { slot, signs: was, grafts: [], arms: arms?.slice(1) };
   }
   // What there is once a limit is gone.
   private static mastered(mastery: MasteryName): Subject {
     return mastery === 'second' ? { slot: 'area', spell: 'fireball', beside: 'burning_hands', grafts: [] }
-      : mastery === 'third' ? { slot: 'primary', spell: 'magic_missile', grafts: ['fork', 'fork', 'fork'] }
+      : mastery === 'third' ? { slot: 'primary', spell: 'magic_missile', grafts: ['fork', 'chain', 'linger'] }
         : { slot: 'signature', grafts: [], twice: true };
   }
   // All that can be seen in it at a tick, of which so much came: what happens somewhere, and not past the edge of the

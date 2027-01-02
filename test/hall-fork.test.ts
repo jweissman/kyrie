@@ -3,7 +3,7 @@ import { Charms, type Charmed } from '../src/rules/charms';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
 import { HallFight } from '../src/survival/hall-fight';
-import { HallLessons } from '../src/survival/hall-lessons';
+import { HallChoices } from '../src/survival/hall-choices';
 import { HallLevels } from '../src/survival/hall-levels';
 import { HallRun } from '../src/survival/hall-run';
 import { HallSpace } from '../src/survival/hall-space';
@@ -103,21 +103,41 @@ describe('fork on a spell', () => {
   });
 });
 
+const begins = (key: string): { run: HallRun; levels(): void } => {
+  const floor = HallRoom.room(), run = new HallRun(key, HallRoom.ground(floor), floor);
+  const own = run as unknown as { got: number; rises(): void };
+  return { run, levels: () => { own.got = run.needs; own.rises(); } };
+};
+
 describe('a level of charms', () => {
-  test('offers one for every slot it does something in, in at most eight words each, and it stays there', () => {
-    const floor = HallRoom.room(), run = new HallRun('one', HallRoom.ground(floor), floor);
-    const own = run as unknown as { got: number; rises(): void; next: number };
-    const levels = (): void => { own.got = run.needs; own.rises(); };
+  test('offers three beside one another, each for every slot it does something in, in at most eight words each, and it stays there', () => {
+    const { run, levels } = begins('two'), { start } = HallRoom.room();
     levels();
-    const offers = run.offers!, told = HallLessons.told(offers), at = offers.slots!.findIndex(s => s.slot === 'aura');
-    expect(offers).toMatchObject({ spells: [], charm: 'fork' });
-    expect(offers.slots!.map(s => s.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
+    const offers = run.offers!, told = HallChoices.told(offers), at = offers.slots!.findIndex(s => s.slot === 'aura');
+    expect([offers.spells, new Set(offers.slots!.map(s => s.charm)).size]).toEqual([[], 3]);
+    expect(offers.slots!.filter(s => s.charm === 'fork').map(s => s.slot)).toEqual(['primary', 'area', 'aura', 'reaction', 'signature']);
     for (const { says } of told) { expect(says.split(' ').length).toBeLessThanOrEqual(8); }
-    expect(own.next - run.fight.tick).toBe(HallLevels.wait(run.level));
-    run.on(floor.start, { takes: at });
+    expect((run as unknown as { next: number }).next - run.fight.tick).toBe(HallLevels.wait(run.level));
+    run.on(start, { takes: at });
     expect(run.pack.creature.state.charms).toEqual({ slots: { aura: 'fork' }, grafts: {} });
-    run.on(floor.start);
+    run.on(start);
     const { likenesses }: Standing = run.standing;
     expect(likenesses.length).toBeGreaterThan(0);
+  });
+  test('never begins with the same charm as the last while there is another, and never offers a spell one that it has', () => {
+    for (const key of ['one', 'two', 'three', 'four', 'five', 'six']) {
+      const { run, levels } = begins(key);
+      let led: string | undefined;
+      for (let n = 0; n < 12; n++) {
+        levels();
+        const { offers } = run, { grafts = {} } = run.pack.creature.state.charms ?? {}, { slots = [] } = offers ?? {};
+        for (const { spell, charm } of slots) { expect(grafts[spell ?? ''] ?? []).not.toContain(charm!); }
+        // The signature's own are others, by whatever name.
+        const own = slots.every(s => s.slot === 'signature' && !s.spell);
+        if (!own && new Set(slots.map(s => s.charm)).size > 1) { expect(offers!.charm).not.toBe(led as never); }
+        led = own ? led : offers!.charm;
+        if (offers) { run.on([5, 5], { takes: 0 }); }
+      }
+    }
   });
 });

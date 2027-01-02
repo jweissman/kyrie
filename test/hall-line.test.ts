@@ -64,7 +64,7 @@ describe('a rope by the place that it stands in (DR-759)', () => {
     const self = new HallSelf(HallCast.you([0, 0]));
     expect(self.finds('found-1', 'rope')).toBe('set');
     expect(self.tools).toEqual([{ slot: 'reaction', of: 'rope' }]);
-    self.puts('rope', 'area');
+    self.lays('rope', 'area');
     expect(self.tools).toEqual([{ slot: 'area', of: 'rope' }]);
     self.loses('rope');
     expect([self.tools, self.has('rope')]).toEqual([[], false]);

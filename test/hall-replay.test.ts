@@ -23,7 +23,7 @@ class Near implements Far {
   private run?: HallRun;
   postMessage(told: Told): void {
     if ('key' in told) { this.run = begun(told.key); this.says({ ready: this.run.standing }); return; }
-    if ('pack' in told) { return; }
+    if (!('trod' in told)) { return; }
     const run = this.run!, receipts = told.trod.flatMap(({ at, ...hand }) => run.on(at, hand));
     this.trod.push(...told.trod);
     this.receipts.push(...receipts);

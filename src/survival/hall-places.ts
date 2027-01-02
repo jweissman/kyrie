@@ -1,6 +1,7 @@
 import { slotNames, type CharmName, type SlotName } from '../rules/charms';
 import type { Family } from '../rules/spell-family';
 import { HallLessons } from './hall-lessons';
+import type { SpellId } from './hall-types';
 
 // What a thing is, to whoever would put it in a place (DR-759): a spell, by how its family goes; or a tool, by what it
 // is made to do. worn: it has no place, and is only ever put on.
@@ -20,16 +21,17 @@ export interface Cell { goes: Goes; says: string; on: Readonly<Partial<Record<Ch
 export class HallPlaces {
   private static readonly kinds: Readonly<Partial<Record<Kind, Partial<Record<SlotName, Cell>>>>> = {
     ball: {
-      aura: { goes: 'thorns', says: 'Whoever strikes you is struck by it.', on: { fork: 'Somebody else near you is, too.',
+      aura: { goes: 'thorns', says: 'Whoever strikes you is struck by it.', on: { fork: 'It strikes somebody else near you, too.',
         chain: 'It goes on to those behind them.', linger: 'Then it stays about you a while.',
-        widen: 'So is whoever stands beside them.' } },
+        widen: 'And it strikes whoever stands beside them.' } },
       reaction: { goes: 'outburst', says: 'Bursts from you, and throws them back.', on: {
         fork: 'And bursts where the blow came from.', chain: 'Then bursts on the next of them.',
         widen: 'Half as far again.' } },
       signature: { goes: 'sphere', says: 'One great sphere goes out from you.', on: {
         fork: 'A second follows it.', linger: 'It stands a while, and lets nobody in.', widen: 'Half as far again.' } },
     },
-    cone: { primary: { goes: 'often', says: 'Held on whoever is close.', on: {} } },
+    // It is held there for as long as there is anybody in it, and no longer by any charm.
+    cone: { primary: { goes: 'often', says: 'Held on whoever is close.', on: { linger: '' } } },
     ward: { primary: { goes: 'often', says: 'Stands up again the sooner.', on: {} } },
     ray: { primary: { goes: 'often', says: 'Again and again, at the nearest.', on: {} } },
     // A rope about oneself does nothing to anybody, and so it has no place there.
@@ -64,10 +66,20 @@ export class HallPlaces {
   // The places that it can go to, in the order that they are always told in.
   static all(id: string): SlotName[] { return slotNames.filter(slot => this.of(id, slot)); }
   static goes(id: string, slot: SlotName): Goes { return this.of(id, slot)?.goes ?? 'itself'; }
-  // What a charm upon it does there; nothing, where it does nothing.
+  // What a charm upon it does there; nothing, or no words, where it does nothing.
   static charm(id: string, slot: SlotName, charm: CharmName): string | undefined {
     const own = this.of(id, slot);
     return own?.on[charm] ?? (own && ['itself', 'often', 'all'].includes(own.goes) && HallLessons.has(id)
       ? HallLessons.charms[charm]?.on[id] : undefined);
+  }
+  // Whether one more charm can be put on it there: one that does something, and that it has not, as a second of one is
+  // only more of it (DR-773). A sphere goes in one way at a time. sign: the charm of the signature's place itself.
+  static takes(id: SpellId, slot: SlotName, charm: CharmName, { had, sign }: { had: readonly CharmName[];
+    sign?: CharmName | undefined }): boolean {
+    if (had.includes(charm) || !this.charm(id, slot, charm)) { return false; }
+    if (this.goes(id, slot) === 'sphere' && charm !== 'widen') {
+      return !had.some(c => c === 'fork' || c === 'linger') && (!sign || sign === 'fork');
+    }
+    return true;
   }
 }

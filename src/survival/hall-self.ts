@@ -78,13 +78,14 @@ export class HallSelf {
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
   // to: the place that was chosen for it, whatever stands there.
-  learns(spell: SpellId | ArmId, to?: SlotName): void {
+  learns(spell: SpellId | ArmId, to?: number): void {
     if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
-    const n = to ? slotNames.indexOf(to) : this.place(spell);
+    const n = this.pack.sockets[to ?? -1] ? to! : this.into(spell);
     this.changes(creature => {
       if (!HallLessons.first.includes(spell)) { Advancement.learn(creature, spell); return; }
       creature.state.learnedAbilities.push(spell); creature.state.advances!.spells--;
     });
+    if (to !== undefined && this.puts(spell, to)) { return; }
     // The charm in that socket may not be for this spell: then it goes back into the pack.
     const { charm } = this.pack.sockets[n]!, first = this.pack.stands(spell, n);
     if (first && charm) { this.pack.sets(charm); }
@@ -92,22 +93,32 @@ export class HallSelf {
     if (not) { throw new Error(not); }
     this.reads();
   }
+  // Into the place that was chosen for it, where the table has a way for it there.
+  private puts(spell: SpellId, to: number): boolean {
+    const { pack } = this, charm = pack.sockets[to]?.charm;
+    if (!HallPlaces.of(spell, HallPack.slot(to))) { return false; }
+    if (pack.puts(spell, to) !== undefined && charm) { pack.sets(charm); pack.puts(spell, to); }
+    this.reads();
+    return pack.at(spell) === to;
+  }
   // Which socket it would go to.
-  private place(spell: SpellId): number {
+  into(spell: SpellId): number {
     const { spells, tools, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
     const at = ([own, 'area', 'aura', 'reaction'] as const)
       .find(s => !spells[s] && !slots[s] && !tools.some(t => t.slot === s));
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell && !s.thing);
     return at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
   }
-  // Into which place a spell would go that they learned now.
-  goes(spell: SpellId): SlotName { return HallSelf.at(this.place(spell)); }
   private static at(n: number): SlotName { return HallPack.slot(n); }
   private static readonly second = HallPack.second;
   // Each spell that stands in a slot, and which; the signature is the missile's, all at once, and none stands there.
   get standing(): readonly { slot: SlotName; spell: SpellId }[] {
     return this.pack.sockets.flatMap(({ spell }, n) =>
       spell ? [{ slot: HallSelf.at(n), spell: spell as SpellId }] : []);
+  }
+  // What the signature lets go; of the missile, whether it stands in another place besides or not.
+  get signed(): readonly { slot: SlotName; spell: SpellId }[] {
+    return [{ slot: 'signature', spell: (this.charms.signs ?? HallPack.first) as SpellId }];
   }
   // The tools that stand in a place, by what each is in the catalogue.
   get tools(): readonly { slot: SlotName; of: string }[] {
@@ -157,7 +168,7 @@ export class HallSelf {
     return !!at && pack.puts(id, slotNames.indexOf(at)) === undefined;
   }
   // A tool that is taken up with a run, where it stood.
-  puts(of: string, to: SlotName): void {
+  lays(of: string, to: SlotName): void {
     const one = this.pack.things.find(i => i.definition === of);
     if (one) { this.stands(one.id, to); }
   }
