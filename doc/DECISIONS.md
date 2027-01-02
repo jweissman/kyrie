@@ -7393,3 +7393,15 @@ It does not last: from about the fifteenth level most charms have no room left, 
 Trade-off: a great spell offered at the eleventh level may put out the spell of the same place, where nothing has been put upon that.
 
 Adds to: DR-758, DR-773. Row: OR-14445.
+
+### DR-777 · From the fifteenth level every spell has room for one charm more · 2027-01-02 · active
+The owner, 1 January: "clear development of your build is the whole thing here"; "It should go at least to 30". The lead asked how a build goes on growing from the fifteenth level to the twentieth; the call, which can be taken back:
+
+- **Every spell has room for a third charm from the fifteenth level,** and by the mastery for a fourth. It was chosen over a charm taken a step deeper, since a second of the same is only more of it (DR-773), while another one is another way to play that has its words and its film already.
+- **The room is seen on the page:** beside the full dots of a spell is a ring for each charm that would yet do something there. A spell that nothing more can be put on has none.
+
+Counted in 24 careful runs, before and after: at the fifteenth level 36 of 54 things offered are charms, where it was 19 of 54. From the seventeenth on, half of them are, as before.
+
+Trade-off: most wards take no charm, or two, and most other spells two or three; so from the seventeenth level a build may be full of all that would do anything in it, and no more room would help that. New charms for those kinds would.
+
+Adds to: DR-773, DR-776. Rows: OR-14447, OR-14433.

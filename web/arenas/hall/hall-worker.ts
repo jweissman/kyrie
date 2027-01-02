@@ -1,6 +1,7 @@
 /// <reference lib="webworker" />
 import { Kyrie } from '../../../src/Kyrie';
 import { ItemCatalog } from '../../../src/item-catalog';
+import { Charms } from '../../../src/rules/charms';
 import { CombatPresenter } from '../../../src/presentation/combat-presenter';
 import { BuildTelling, type BuildAsked } from '../../../src/presentation/build-told';
 import { HallFilm } from '../../../src/survival/hall-film';
@@ -93,6 +94,7 @@ class HallWorker {
   }
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
+    if (r.kind === 'level' && r.level === Charms.late) { return 'Every spell has room for one charm more.'; }
     if (r.kind === 'finds') { return this.found(r); }
     if (r.kind === 'spent') { return `${ItemCatalog.canon.get(r.of).name}: ${r.burnt ? 'it is burnt through, and gone' : 'that was the last of it'}.`; }
     if (r.kind === 'wanes') { return `${ItemCatalog.canon.get(r.of).name}: there is little of it left.`; }

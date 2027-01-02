@@ -1,5 +1,5 @@
 import { Charms, slotNames, type CharmName, type SlotName } from '../rules/charms';
-import { Masteries, type MasteryName } from '../rules/masteries';
+import type { MasteryName } from '../rules/masteries';
 import type { HallDraws } from './hall-draws';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
@@ -87,9 +87,9 @@ export class HallOffers {
     return [...all].sort((a, b) => by.get(a)! - by.get(b)!).slice(0, HallOffers.most);
   }
   // Every place that one can go to: the spell there has room for it, and it does something more there.
-  private static slots({ standing, tools, signed, charms, charms: { slots = {}, grafts = {} } }: HallSelf,
+  private static slots({ pack, standing, tools, signed, charms, charms: { slots = {}, grafts = {} } }: HallSelf,
     charm: CharmName): { slot: SlotName; spell?: SpellId; charm: CharmName }[] {
-    const { alone } = HallLessons.charms[charm]!, room = Masteries.grafts(charms, Charms.places);
+    const { alone } = HallLessons.charms[charm]!, room = Charms.room(charms, pack.creature.base.level);
     const spells = [...standing, ...signed].map(s => ({ ...s, had: grafts[s.spell] ?? [] }));
     const all = slotNames.flatMap(slot => {
       const here = spells.filter(s => s.slot === slot && s.had.length < room

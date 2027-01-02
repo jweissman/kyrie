@@ -29,8 +29,12 @@ export interface Charmed { slots?: Partial<Record<SlotName, CharmName>>; grafts?
 // there one of its own for a family, which goes before it. So a new charm is good for every spell there is, and a new
 // spell for every charm. Two on one spell are done in the order that they were grafted in.
 export class Charms {
-  // How many a spell has room for.
+  // How many a spell has room for at first; and from which level of whoever casts it for one more (DR-777).
   static readonly places = 2;
+  static readonly late = 15;
+  static room(of: Charmed | undefined, level: number): number {
+    return Masteries.grafts(of, this.places + (level >= this.late ? 1 : 0));
+  }
   // A copy of a copy is weaker, and beneath this nothing comes of it, so that none goes on for ever.
   static readonly least = 1 / 16;
   // The most there may be of each part, whatever is grafted.
@@ -87,9 +91,9 @@ export class Charms {
     return Array.from({ length: many }, (_, i) => many > 1 ? spread * (i / (many - 1) - (about ? 0.5 : 0)) : 0);
   }
   static is(name: string): name is CharmName { return (charmNames as readonly string[]).includes(name); }
-  // Whether what a creature has of them can be.
-  static valid(of: Charmed = {}): boolean {
-    const { slots = {}, grafts = {} } = of, places = Masteries.grafts(of, this.places);
+  // Whether what a creature of a level has of them can be.
+  static valid(of: Charmed = {}, level = 1): boolean {
+    const { slots = {}, grafts = {} } = of, places = this.room(of, level);
     return Masteries.valid(of)
       && Object.entries(slots).every(([slot, c]) => (slotNames as readonly string[]).includes(slot) && this.is(c))
       && Object.values(grafts).every(all => all.length <= places && all.every(c => this.is(c)));

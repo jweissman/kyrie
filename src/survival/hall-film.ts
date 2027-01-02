@@ -105,6 +105,8 @@ export class HallFilm {
     trails: { goes: 2.2, foes: [...this.near, ...this.sides, [-3.4, 0.4]], across: 15, lasts: 3.6 },
     thorns: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], lasts: 2.6 },
     'thorns more': { goes: 0, foes: [...this.round(2.4), ...this.round(5)], lasts: 3.2 },
+    // With two charms it comes to most of those who are near already.
+    'thorns third': { goes: 0, foes: [...this.round(2.4), ...this.round(3.6), ...this.round(4.8), ...this.round(6)], lasts: 3.2 },
     // What goes on from where it burst is seen where there is another crowd not far from there.
     'ball fork': { goes: 0, foes: this.asunder, slow: 0.3, across: 21 },
     'ball chain': { goes: 0, foes: [...this.asunder, [6.4, 4.2], [7.2, 4.9], [6.1, 5.3], [7, 3.9]], slow: 0.2, across: 21 },
@@ -112,6 +114,9 @@ export class HallFilm {
       slow: 0.9, across: 17, lasts: 3 },
     'flaming_sphere chain': { goes: 1.2, foes: [...this.ahead, ...this.round(9), ...this.round(11)],
       slow: 0.2, across: 17, lasts: 7 },
+    // Two that have parted burst later than one.
+    'flaming_sphere third': { goes: 1.2, foes: [...this.ahead, ...this.round(9), ...this.round(11)],
+      slow: 0.2, across: 17, lasts: 8.6 },
     outburst: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6], [0.3, 3.6]], across: 11, lasts: 2.6 },
     ice_storm: { goes: 0, foes: HallFilm.crowds, slow: 0.3, across: 21, lasts: 3.4 },
     aura: { goes: 1.2, foes: [...this.sides, ...this.crowds], across: 15, lasts: 3.6 },
@@ -180,7 +185,8 @@ export class HallFilm {
     // A ward is seen as it ever is, by whoever it is for.
     const goes = spell && !(slot === 'reaction' && HallLessons.family(spell) === 'ward') && HallPlaces.goes(spell, slot);
     const kind = goes && scenes[goes] ? [goes] : [name, spell && HallLessons.family(spell)], on = `${grafts.at(-1)}`;
-    const more = (grafts.length || again) && kind.map(k => scenes[`${k} ${on}`] ?? scenes[`${k} more`]).find(Boolean);
+    const more = (grafts.length || again) && kind.map(k => (grafts.length > 2 ? scenes[`${k} third`] : undefined)
+      ?? scenes[`${k} ${on}`] ?? scenes[`${k} more`]).find(Boolean);
     return more || (goes && scenes[goes]) || scenes[name] || (spell && scenes[HallLessons.family(spell)])
       || { goes: 0, foes: this.sides };
   }

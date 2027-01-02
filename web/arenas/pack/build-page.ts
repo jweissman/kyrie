@@ -139,7 +139,9 @@ export class BuildPage {
     const puts = n ? [`Press ${n} again, or here, to take it.`] : moved && on ? ['Press here to put it down.']
       : on && !this.held && id && this.moves(id) ? ['Press to move it.'] : [];
     const { name, dots } = (on ? at?.offered : undefined) ?? {};
-    BuildDrawn.line(this.lines.get(cell)!, { name: name ?? thing?.name ?? 'Nothing yet', dots: dots ?? thing?.dots ?? 0, when, slot, on,
+    // A charm that would go there takes one of them.
+    const room = id === place.thing || dots ? (this.of(place.thing)?.room ?? 0) - (dots ? 1 : 0) : 0;
+    BuildDrawn.line(this.lines.get(cell)!, { room: Math.max(0, room), name: name ?? thing?.name ?? 'Nothing yet', dots: dots ?? thing?.dots ?? 0, when, slot, on,
       quiet: !thing || (!!this.held && !this.of(this.held)!.at[cell] && !on),
       words: on || (moved && !!id) ? [...why, ...says, ...puts] : [] });
   }
