@@ -27,8 +27,8 @@ Module pentrice "Gosse's Company" {
   Place salt_cellars "the salt cellars" is room within rierdan.
   Place lapwing "the Lapwing" is room within rierdan outdoors.
   Place field "the Field of Exposure" is room within rierdan outdoors.
-  Place draper "Mistress Pardew's draper's" is room within rierdan outdoors.
-  Place pardew_back "the draper's back room" is room within rierdan.
+  Place draper "Mistress Pardew's draper's" is room within rierdan indoors.
+  Place pardew_back "the draper's back room" is room within rierdan indoors.
   Place sparrow "the Brazen Sparrow" is building within rierdan.
   Place sparrow_taproom "the Brazen Sparrow's taproom" is room within sparrow.
   Place sparrow_loft "the Sparrow's long loft" is room within sparrow.

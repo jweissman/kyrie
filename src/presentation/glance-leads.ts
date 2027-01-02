@@ -123,6 +123,10 @@ export class GlanceLeads {
       return { ...leads, acts: fold.acts };
     }
     const held = HeldWay.folded(fold, page), aside = HeldActs.aside({ acts: fold.acts, continuance }, pull, screen);
+    // Nor one that is of nobody and nothing here, and says no more than whom it is about: that is under More.
+    if (held.pull && fold.acts.length && HeldLead.apart(campaign, screen, held.pull)) {
+      return { ...leads, acts: fold.acts, aside: [held.pull] };
+    }
     return { ...leads, ...held, aside: aside.filter(a => a.choice !== held.pull?.choice) };
   }
   // That aim among the acts, where its weight puts it (HeldActs.with).

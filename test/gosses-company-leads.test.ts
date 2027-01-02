@@ -203,12 +203,15 @@ describe('the four storeys of the Salt Quay', () => {
     expect([j.seen().includes('Lapwing'), j.offers('how her son does')]).toEqual([false, true]);
     await j.play('To the gallery');
     expect([j.seen().includes('brown sail'), j.offers(count)]).toEqual([true, true]);
-    await j.play('To the Salt Quay', 'To the salt cellars', 'To the Lapwing', 'what he steered by', 'what he brought home',
-      'To the salt cellars');
+    await j.play('To the Salt Quay', 'To the salt cellars', 'To the Lapwing');
+    // Nobody wakes him for a bed of their own, as weary as they are (OR-14403).
+    const lies = () => j.holds('restsAbed', 'pentrice__lapwing_son');
+    expect([lies(), j.offers('after a bed')]).toEqual([true, false]);
+    await j.play('what he steered by', 'what he brought home', 'To the salt cellars');
     expect(await j.play('Tell Digory what the Lapwing steered by')).toContain('It smokes');
     // His mother was told nothing by whoever plays: he has said it himself, and works beside her.
     await j.play('To the Salt Quay');
-    expect([j.at('pentrice__lapwing_son'), j.offers('how her son does')]).toEqual(['pentrice__salt_quay', false]);
+    expect([j.at('pentrice__lapwing_son'), lies(), j.offers('how her son does')]).toEqual(['pentrice__salt_quay', false, false]);
     expect(await j.play('about the second knife')).toContain('I have not told him');
     await j.play('To the gallery');
     expect([j.seen().includes('a new one, small'), j.offers(count)]).toEqual([true, false]);
