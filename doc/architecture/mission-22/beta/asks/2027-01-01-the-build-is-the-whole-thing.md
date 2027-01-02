@@ -12,3 +12,15 @@ The owner, 1 January 2027, about 21:40, after playing the version then up. Verba
 - **The steps are large and few:** a whole spell or a doubling, and nothing between them that is seen.
 
 Ruled in DR-758.
+
+## The same evening
+
+Of the first drawing of the page, about 21:45:
+
+> Maybe you could iterate a little further on that, it's very busy?
+
+And of the second, a few minutes later:
+
+> I feel like it really needs to be on the same page as gear/inventory. You should be able to put certain items into slots (rope could go in primary to grab and throw an opponent; in area to lasso a big group and hurl them etc)
+
+Ruled in DR-759.
