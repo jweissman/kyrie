@@ -8,7 +8,7 @@ import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
 import type { Family } from '../rules/spell-family';
-import { HallArms } from './hall-arms';
+import { HallArts } from './hall-arts';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
@@ -68,7 +68,7 @@ export class HallSelf {
   // The spells that a level is a choice of: what the books would have them learn now, of those that the hall has a way
   // for, while there is a slot for one more; and of the third circle even when there is none.
   get lessons(): readonly (SpellId | ArmId)[] {
-    if (this.calling !== 'mage') { return HallArms.lessons(this.arms); }
+    if (this.calling !== 'mage') { return HallArts.lessons(this.arms); }
     const { pack: { creature, sockets } } = this;
     const books = Advancement.learnable(creature), full = sockets.every(s => s.spell);
     const first = HallLessons.first.filter(id => books.length && !creature.state.learnedAbilities.includes(id));
@@ -77,7 +77,7 @@ export class HallSelf {
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
   learns(spell: SpellId | ArmId): void {
-    if (HallArms.is(spell)) { this.arms = [...this.arms, spell]; return; }
+    if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
     const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
     const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
