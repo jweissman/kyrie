@@ -659,6 +659,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **A build grows before it changes** (OR-14445): once every place is taken, two of the three that a level offers are charms on what there is, and a new spell goes where least has been built.
 - **The rope and the flask are seen at work on the page of one's things** (OR-14442, OR-14435), in the place that each stands in, and a kept run keeps the oil that was left.
 - **The quay is as hard as the hall** (OR-14437), within a level: more who throw and shoot come there, and by the furthest door.
+- **No foe stands in a wall or a stream** (OR-14437), in the grove or on the terraces: they come in on ground that is walked on, and a crowd presses nobody through a wall. The terraces' low hedges are gone round, and shot over.
 
 ## Next to land
 
