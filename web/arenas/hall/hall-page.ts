@@ -161,7 +161,10 @@ export class HallPage implements OnStage {
     if (!this.begun && this.opening) {
       const { painters: { now: by }, opening, scene, page: { points } } = this;
       if (opening.fresh) { scene.ahead(by, points); }
-      if (opening.on(ms, by.through?.() ?? true, this.still)) { [this.begun, this.words.box.hidden] = [true, false]; }
+      // What nobody sees holds up no frame: a slow card was given four seconds of them, and then stood for nine more.
+      const through = by.through?.() ?? true;
+      if (opening.on(now, through, this.still)) { [this.begun, this.words.box.hidden] = [true, false]; }
+      if (!this.begun && !through) { return; }
     }
     if (this.begun) { this.play.on(ms, this.hands.read(now)); }
     if (this.reels.on) { this.films(ms, now); } else { this.hall(ms, now); }

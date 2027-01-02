@@ -2829,8 +2829,6 @@ Feature: Fights that cost
     Test: the missile is let go by the hand until another spell is, which goes from where it was
     Status: closed (2 Jan): src/survival/hall-volley, hall-places; the page names Magic Missile in that place. Of 72 careful runs, 66 to the end and
       4 under the sixteenth level; the slope's own spec holds
-
-    Status: open (1 Jan)
     When: M22-beta, Game
 
   @OR-14442 @P1

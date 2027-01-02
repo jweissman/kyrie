@@ -47,14 +47,14 @@ describe('the hall before its lights', () => {
     const open = (ms: number, through: (frame: number) => boolean): number => {
       const box = { style: { opacity: '' } } as HTMLElement, one = new HallOpens(box);
       let frame = 1;
-      while (!one.on(ms, through(frame), true)) { expect(box.style.opacity).toBe('0'); frame++; }
+      while (!one.on(1000 + frame * ms, through(frame), true)) { expect(box.style.opacity).toBe('0'); frame++; }
       expect(box.style.opacity).toBe('');
       return frame;
     };
     expect(open(16, () => true)).toBe(6);
     expect(open(16, frame => frame > 40)).toBe(46);
     // No frame of a slow card is quick, and it is not waited for for ever.
-    expect(open(100, () => true)).toBe(40);
+    expect([100, 200, 500].map(ms => (open(ms, () => true) - 1) * ms)).toEqual([4000, 4000, 4000]);
   });
   test('is not dark where nobody has asked for them', () => {
     expect(lights(async () => Promise.resolve(true)).isDark(0)).toBe(false);
