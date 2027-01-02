@@ -3,10 +3,10 @@ import type { Happening, SpellId } from '../../../src/survival/hall-types';
 import { BlastsSeen } from '../../effects/spells/blasts-seen';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
 import { GroundsSeen } from '../../effects/spells/grounds-seen';
-import type { Went } from '../../effects/spells/many-parts';
+import type { Slid, Went } from '../../effects/spells/many-parts';
 import { RaysSeen } from '../../effects/spells/rays-seen';
 import type { Ring } from '../arena-painter';
-import type { HallRats } from './hall-rats';
+import { HallRats } from './hall-rats';
 import { HallTaken } from './hall-taken';
 
 type Casts = Extract<Happening, { kind: 'casts' }>;
@@ -31,6 +31,8 @@ export class HallCasts {
     grease: { draws: GroundsSeen.grease.bind(GroundsSeen), after: 4.2, rests: 1 },
   };
   all: Gone[] = [];
+  // Where whoever plays is, whose light it is that shines on what lies there.
+  private you: Point = [0, 0];
   clear(): void { this.all = []; }
   // you: where whoever plays is, out of whose hand most of them go.
   told(r: Happening): void {
@@ -39,6 +41,7 @@ export class HallCasts {
     if (one) { Object.assign(one, { gone: 0, ...r.burnt && { burnt: r.burnt } }); }
   }
   on(ms: number, you: Point): void {
+    this.you = [you[0], you[1]];
     for (const one of this.all) {
       const own = one.by ?? (one.since === 0 && Math.hypot(one.from[0] - you[0], one.from[1] - you[1]) < 1.5);
       if (own) { one.by = [you[0], you[1]]; }
@@ -74,12 +77,21 @@ export class HallCasts {
         { draws, rests, after } = HallCasts.ways[ability]!;
       const went: Went = { key: `${ability}/${id}`, at: [at[0], at[1]], far, lasts, since: still ? rests : since,
         ...way && { way: [way[0], way[1]] }, ...line && { line: this.line(one, rats) },
-        ...gone !== undefined && !still && { gone }, ...burnt && { burnt } };
+        ...gone !== undefined && !still && { gone }, ...burnt && { burnt }, ...ability === 'grease' && { lit: this.you, slid: HallCasts.slid(one, rats) } };
       const { soft } = FireParts,
         left = gone === undefined ? 1 - soft((since - lasts - after * 0.3) / (after * 0.6)) : 1 - soft(gone / 0.8);
       out.push(still ? FireParts.faint(draws(went), soft(since / 0.15) * left) : draws(went));
     }
     return FireParts.all(out);
+  }
+  // Those who have slipped in it, and slide.
+  private static slid({ at: [x, y], far }: Gone, rats: HallRats): Slid[] {
+    return [...rats.all].flatMap(([n, rat]) => {
+      const { flies } = rat, { from } = flies ?? { from: [0, 0] as const };
+      if (!flies?.low || Math.hypot(from[0] - x, from[1] - y) > far + 0.6) { return []; }
+      return [{ key: `slid/${n}`, from, to: HallRats.seen(rat), since: flies.since / 1000,
+        left: 1 - Math.min(1, (flies.rises ?? 0) / HallRats.rises) }];
+    });
   }
   // For a painter without a card: a ring where each comes upon a place, and along the way of each that goes straight.
   rings(): Ring[] { return this.all.flatMap(HallCasts.marks); }

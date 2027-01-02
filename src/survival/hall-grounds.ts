@@ -1,7 +1,6 @@
 import { Charms, type Cast } from '../rules/charms';
 import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
-import { HallCrowd } from './hall-crowd';
 import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
@@ -79,7 +78,7 @@ export class HallGrounds extends HallRested implements Stands {
     for (const foe of this.in(at)) {
       around.falls(ability, foe, { when: `${id}:${tick}`, force: way.slides ? 1 : cast.force * way.force, from: at });
       if (!way.slides) { around.chills(foe, 0.5); } else if (HallGrounds.slipped(foe)) {
-        HallCrowd.flings(foe, HallSpace.way(foe.at, around.player.at), far);
+        around.slips(foe, HallSpace.way(foe.at, around.player.at), far);
       }
     }
   }
