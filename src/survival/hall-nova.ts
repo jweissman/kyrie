@@ -21,8 +21,8 @@ interface Bites { on: Body; at: number }
 interface Wall { at: Place; wide: number; until: number; met: Map<Body, number> }
 
 // The nova (DR-750, OR-14414): one sphere that grows out of whoever lets it go, through everybody, and harms and throws
-// each of them as its skin passes them; no pillar or wall hides them.
-// What is stacked on it is done by that same skin: fire lights, cold slows and then freezes, lightning leaps on from its edge to those it did not come to.
+// each of them as its skin passes them; no pillar or wall hides them. What is stacked on it is done by that same skin:
+// fire lights, cold slows and then freezes, lightning leaps on from its edge to those it did not come to.
 export class HallNova {
   // How far cold goes into one as it passes, and once more so many seconds after.
   private static readonly cold = { first: 1.6, then: 1.5, after: 0.7 } as const;
