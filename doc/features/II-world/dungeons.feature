@@ -2430,6 +2430,20 @@ Feature: Dungeons and sites
     Then each step has a tread and a riser with its own light, the sides of the cut are seen to go down, and one's own shadow bends on it
     And whoever goes down is hidden by its edge, step by step
 
+  @OR-14417 @P1 @requirement
+  Scenario: Nothing of the ground is seen through a stair that stands on it
+    Given the stone stairs and the timber stairs of the grove, the quay and the castle
+    When each is seen from every side, at each height that one can stand at
+    Then no strip of grass, floor or water shows between its steps, but where it is built open, and then the dark under it is seen
+    And no edge of the rock or the turf lies over a step
+
+  @OR-14418 @P1 @requirement
+  Scenario: The king's gardens are one walk, through grove, statues, terrace, labyrinth and menagerie, and back by the fountain
+    Given the whole of the gardens, rough, at its true size and height
+    When it is walked from the falls to the top of the aviary and home
+    Then each place is come to from one that is narrower or darker, and shows the next with no sign and no word
+    And the labyrinth's figure is seen whole from the terrace, and the sound of its sluice leads to its heart
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December

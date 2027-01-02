@@ -7085,3 +7085,15 @@ The owner, 1 January: "Nova really needs to be _one thing_ (radical expanding sp
 - **A card says it in one sentence** of that kind: a sphere goes out, and then what its skin does.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-still-underbaked.md). Supersedes in part: DR-743. Adds to: DR-741. Row: OR-14414.
+
+### DR-751 · The king's gardens are one walk, composed whole before any part of it is finished · 2027-01-01 · active
+The owner, 1 January: "integration with the menagerie, a labyrinth, a statuary etc ... make this a really striking environment". The lead's calls, which can be taken back:
+
+- **The whole stands rough first:** grove, statues, flowers, labyrinth, menagerie and the fountain's court, in plain masses at their true size and height, on one water and under one sun. It is walked and filmed so, and
+  moved about until the walk is good. Then each is finished, one at a time.
+- **Four great moments,** each prepared by a narrow or a dark place before it: out of the grove's shade to the fountain; round the last yew to the kings; up to the Rose Terrace, from which the labyrinth's figure is seen
+  whole before one is lost in it; and out of the labyrinth's far door to the aviary.
+- **From each place the next is seen,** and is never told of by a sign: a statue's arm, a fall heard, the top of the aviary over the hedge.
+- **It comes before the harbour,** and after the stairs, whose faults are seen here first.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-the-gardens-made-striking.md); [the design](design/2027-01-01-the-palace-and-its-gardens.md). Adds to: DR-736, DR-747, DR-738. Rows: OR-14365, OR-14417, OR-14418.
