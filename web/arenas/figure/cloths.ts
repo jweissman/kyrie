@@ -113,7 +113,8 @@ export class Cloths {
     const [front, back, lift, rises] = targets;
     return { ...reach, ahead: this.mix(speed, reach.ahead, (front + back) / 2),
       deep: this.mix(speed, reach.deep, (front - back) / 2),
-      drawn: draw ?? reach.drawn * 0.82, rises: this.mix(speed, reach.rises, rises), up: this.mix(speed, reach.up, lift),
+      drawn: draw ?? reach.drawn * 0.82, rises: this.mix(speed, reach.rises, rises),
+      up: this.mix(speed, reach.up, lift),
       wide: reach.wide + speed * 2 };
   }
   // moments: how they hold themselves now, a little before, and a little before that, by which their clothes still

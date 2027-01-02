@@ -121,8 +121,10 @@ test('the two human builds share clothes, grips, poses and the body budget', () 
   }
   expect(mesh.faced('hands').flat().every(n => !mesh.told(n).traits)).toBe(true);
   expect(Peoples.crowd('villager').map(d => d.look.build)).toContain('woman');
+  for (const id of ['herring-wife', 'goodwife', 'dame']) {
+    expect(Peoples.crowd(id).every(d => d.look.build === 'woman'), id).toBe(true);
+  }
   for (const { look } of Peoples.crowd('herring-wife')) {
-    expect(look.build).toBe('woman');
     expect(look.parts).toContain('gown');
     expect(look.parts).toContain('fitted jerkin.under');
     expect(look.parts).not.toContain('fitted robe');
