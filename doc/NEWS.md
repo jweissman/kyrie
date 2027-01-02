@@ -670,7 +670,8 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The view goes with whoever set off before the first picture came** (OR-14448): it had stayed on the green.
 - **Whoever joins is seen to walk with one** (OR-14421): from where they stood, behind one on the same ground, in their own clothes, and out of the way of whoever turns back. A portrait each stands down the right side: a press on one, or its number, and it is that one who is walked. What is asked is still asked by the company, whoever is walked.
 - **Whoever walks under a tree is seen** (OR-14421): the leaves before them open close about them, where both they and who was with them had been lost.
-- **Four spells are worth more in the first place** (OR-14433, DR-758): thin rays of frost go out one for each of the nearest, lightning leaps among them, Fireball goes there as small balls, and flames are held on whoever is close. By a second count frost is still well behind the missile there, and Scorching Ray is hardly any use.
+- **Four spells are worth more in the first place** (OR-14433, DR-758): thin rays of frost go out one for each of the nearest, lightning leaps among them, Fireball goes there as small balls, and flames are held on whoever is close. Scorching Ray goes there as small rays, at whoever does not burn yet. Frost alone is still well behind the missile.
+- **Wards and webs take charms of their own** (OR-14433): a web can be two, draw in who is near, or take fire; and what a shield, a globe or the ward against arrows stops can go back to whoever sent it, or throw all who are near.
 
 ## Next to land
 
