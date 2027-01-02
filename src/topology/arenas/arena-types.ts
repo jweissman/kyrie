@@ -1,5 +1,5 @@
 import type { Box, Fire, FloorPlan, Loose, Point, Pointed, Side, StructureCut, StopsAsked,
-  Structure } from 'kyr-cartographer';
+  Structure, GroundTold } from 'kyr-cartographer';
 import type { WayTo } from './arena-links';
 
 // A way in and out: the middle of whoever comes in by it as they stand there, in squares, and the side they face, 0
@@ -38,6 +38,8 @@ export interface Flight { id: string; at: Box; up: Side; from: number; to: numbe
 // the view is, where what they go to lies there; opens: how far about them what is over them is opened (ArenaWell).
 export interface Storeyed { up: number; all: readonly { arena: string; floor: number; up: number }[];
   masses?: Structure['masses']; stairs?: readonly Flight[];
+  // How high the ground is everywhere, where it rises and falls (GroundHeights): of a place of solids alone.
+  ground?: GroundTold;
   solids?: { of: string; at: Point; across?: number; seen?: Box; ahead?: number; over?: Structure['masses'];
     under?: readonly string[]; opens?: number } }
 // A place to fight in (OR-14116). asks: what it asks of whoever fights there, in a line.

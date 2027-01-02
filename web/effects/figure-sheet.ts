@@ -1,3 +1,4 @@
+import type { GroundHeights } from 'kyr-cartographer';
 import type { Stood, Thing } from '../arenas/arena-painter';
 import { ArenaShelves, type Laid } from '../arenas/arena-shelves';
 import type { Eyed } from '../arenas/own-eyes';
@@ -17,10 +18,11 @@ type Stand = Pick<Stood, 'id' | 'at' | 'row' | 'short' | 'stair' | 'tall' | 'uni
 export interface Cast { one: Stood; feet: readonly [number, number] }
 // Whoever can draw bodies in the round on a sheet so large, its first row the uppermost (web/arenas/figure). It takes
 // the card up with its own programs and corners, and leaves it with none.
-// from: the first square of the place that the eyes are told by; up: how high they all stand; light: how
+// from: the first square of the place that the eyes are told by; up: how high they all stand, or the
+// ground where it rises and falls; light: how
 // bright it is where one of them does.
 export interface Standing { from: readonly [number, number]; up: number; canvas: readonly [number, number];
-  seconds: number; eyed: Eyed; light(this: void, one: Stood): number }
+  ground?: GroundHeights; seconds: number; eyed: Eyed; light(this: void, one: Stood): number }
 export interface Crowd {
   // All that it must make first, while the page goes on: wait is until the page has had its turn; onto has something
   // drawn on a sheet such as they will have, which nobody sees.

@@ -53,9 +53,9 @@ export class ForestGround {
   }
   static off(x: number, y: number): number { return this.near(this.brook, x, y).far; }
   static wet(x: number, y: number): boolean { return !this.decked(x, y) && this.height(x, y) < this.water; }
-  static decked(x: number, y: number): boolean {
+  static decked(x: number, y: number, more = 0): boolean {
     const { from, to, half } = this.bridge;
-    return x > from && x < to && this.near(this.road.along, x, y).far < half;
+    return x > from && x < to && this.near(this.road.along, x, y).far < half + more;
   }
   // The land with the ravine in it, before any way is laid: it is never flat, and least so in the woods.
   private static wild(x: number, y: number): number {
@@ -65,14 +65,21 @@ export class ForestGround {
     const far = this.off(x, y), down = 1 - this.smooth((far - 2.2) / 7.5);
     return top + (this.bed - top) * down;
   }
+  // As it is walked on, which at the bridge is that, a little past its sides, where its walls stand.
   static height(x: number, y: number): number {
+    if (!this.decked(x, y, 0.75)) { return this.bare(x, y); }
+    const { i, t } = this.near(this.road.along, x, y), [a, b] = [this.road.along[i]![2], this.road.along[i + 1]![2]];
+    return a + (b - a) * t;
+  }
+  // The ground itself, which goes down under the bridge.
+  static bare(x: number, y: number): number {
     const { bridge, road } = this, over = x > bridge.from && x < bridge.to;
     let up = this.wild(x, y);
     for (const way of [...this.ways, road]) {
-      const { far, i, t } = this.near(way.along, x, y), { half, bank } = way, free = way === road && over;
-      if (far > half + (free ? 0 : bank)) { continue; }
+      const { far, i, t } = this.near(way.along, x, y), { half, bank } = way;
+      if (far > half + bank || (way === road && over)) { continue; }
       const own = way.along[i]![2] + (way.along[i + 1]![2] - way.along[i]![2]) * t;
-      up = own + (up - own) * (free ? 0 : this.smooth((far - half) / bank));
+      up = own + (up - own) * this.smooth((far - half) / bank);
     }
     return up;
   }

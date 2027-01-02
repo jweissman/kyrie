@@ -3,7 +3,7 @@ export type U = readonly [number, number];
 // What solids are of, by the number that the card knows each by: its place among them.
 export const stuffs = ['wet', 'paving', 'wall', 'wood', 'clay', 'iron', 'flame', 'dirt', 'pool', 'leaf',
   'cloth', 'net', 'salt', 'gold', 'scale', 'sack', 'fall', 'pane', 'slate',
-  'grass', 'rock', 'bark'] as const;
+  'grass', 'rock', 'bark', 'land'] as const;
 export type SolidStuff = (typeof stuffs)[number];
 // What is to be known of a solid besides its faces: whether a place is in it.
 export interface Body { lo: V; hi: V; has(x: number, y: number, z: number): boolean }
@@ -27,7 +27,7 @@ export interface Turned { shade?: number; sides?: number; lean?: U; cast?: boole
 // round, its middle so far down, which it looks away from; and then it throws a shadow.
 export interface Hung { many: U; at: (this: void, across: number, down: number) => V; out?: V; stuff: SolidStuff;
   about?: (this: void, down: number) => V; shade?: number;
-  worn?: (x: number, y: number) => number; whole?: boolean }
+  worn?: (x: number, y: number) => number; whole?: boolean; cast?: boolean }
 // What is long and round, and bends: where its middle goes, and how thick it is at each of those. lobes: how deep its
 // sides are folded, and into how many.
 export interface Tube { along: readonly V[]; thick: readonly number[]; sides?: number; lobes?: U; shade?: number;
@@ -45,8 +45,13 @@ export interface Airy { leaves: Float32Array; sheets: Float32Array }
 // give a note, each by its middle and how far it goes, the lowest note first.
 // A house: its first corner and its size, how high it is lived in, and where its fire is.
 export interface Room { at: Four; high: number; hearth?: V }
+// One part of a long place that one goes through as the day goes on, from west to east: the row of squares it ends at;
+// the way to its sun, and how bright that is; and the colours of that and of its sky.
+export interface Day { to: number; lamp: V; bright: number; ink: V; sky: V }
 export interface SolidPlace { solids: { floats: Float32Array; order: Uint32Array; casting: number;
   bodies: readonly Body[]; stairs: readonly Steps[] }; lamp: V; bright: number; water: number; edge: number; foot: number; lo: V; hi: V;
   // rooms: the houses that can be gone into, each opened from over the head of whoever is in it.
   rooms?: readonly Room[]; day?: true; each?: number; crown?: Four; falls?: Four; airy?: Airy;
-  pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[] }
+  pools?: readonly number[]; course?: readonly number[]; sounds?: readonly V[];
+  // Where the day is not the same all over it, five of them; lamp and bright are then those of the first.
+  days?: readonly Day[] }

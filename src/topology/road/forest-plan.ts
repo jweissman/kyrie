@@ -41,7 +41,9 @@ export class ForestPlan {
         const [x, y] = [from + chance(i, from) * (to - from), chance(i, from + 1) * tall] as const;
         const thick = least + (most - least) * chance(i, from + 2);
         const clear = x > 2 && x < wide - 2 && ForestGround.clear(x, y) > (id === 'fields' ? 3.6 : 1.3) + thick;
-        if (clear && ForestGround.slope(x, y) < 1.1 && [...this.great, ...all].every(([a, b, t]) =>
+        const stands = clear && [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]].every(([a, b]) =>
+          this.walked(x + a! * (thick + 0.7), y + b! * (thick + 0.7)));
+        if (stands && [...this.great, ...all].every(([a, b, t]) =>
           Math.hypot(a - x, b - y) > apart + t)) { all.push([x, y, thick, kind]); }
       }
     }
@@ -52,10 +54,12 @@ export class ForestPlan {
     const n = Math.sin(a * 127.1 + b * 311.7) * 43758.5453;
     return n - Math.floor(n);
   }
-  // Whether somebody walks there: nowhere too steep, nor in the water, nor through a trunk.
+  // Whether somebody walks there: nowhere too steep, nor in the water, nor through a hedge. What stands there
+  // is in the record by itself.
   static walked(x: number, y: number): boolean {
     const [wide, tall] = this.size;
+    if (ForestGround.decked(x, y, 1.6)) { return ForestGround.decked(x, y, -0.2); }
     return x > 1 && y > 2 && x < wide - 1 && y < tall - 2 && ForestGround.slope(x, y) < ForestGround.steep
-      && !ForestGround.wet(x, y) && !this.hedges.some(h => ForestGround.far(h, x, y) < 0.8) && !this.trunks.some(([a, b, t]) => Math.abs(a - x) < 3 && Math.hypot(a - x, b - y) < t);
+      && !ForestGround.wet(x, y) && !this.hedges.some(h => ForestGround.far(h, x, y) < 0.8);
   }
 }

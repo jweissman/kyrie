@@ -1,4 +1,4 @@
-import type { Point } from 'kyr-cartographer';
+import { GroundHeights, type Point } from 'kyr-cartographer';
 import { ArenaEye } from './arena-eye';
 import type { Arena, Flight } from './arena-types';
 
@@ -10,8 +10,11 @@ export class ArenaStairs {
   static readonly over = 0.55;
   private readonly all: readonly Flight[];
   private readonly up: number;
+  // The ground itself, where that rises and falls; a stair on it goes by its own steps.
+  readonly ground?: GroundHeights;
   constructor({ storeyed }: Pick<Arena, 'storeyed'>) {
     this.up = storeyed?.up ?? 0;
+    if (storeyed?.ground) { this.ground = new GroundHeights(storeyed.ground); }
     this.all = (storeyed?.stairs ?? []).filter(s => s.from === this.up || s.to === this.up);
   }
   on([x, y]: Point): Flight | undefined {
@@ -45,7 +48,8 @@ export class ArenaStairs {
   // How high a place is over the floor of the storey, in squares; less than nothing on the way down.
   lift(at: Point): number {
     const flight = this.on(at);
-    return flight ? flight.from + (flight.to - flight.from) * ArenaStairs.part(flight, at) - this.up : 0;
+    return flight ? flight.from + (flight.to - flight.from) * ArenaStairs.part(flight, at) - this.up
+      : this.ground ? this.ground.at(at) - this.up : 0;
   }
   // How far off any floor a place on a stair is: from 0 at either end to 1, which it is for the most of it.
   off(at: Point): number {
@@ -60,12 +64,14 @@ export class ArenaStairs {
   // How high the other end of one is.
   other({ from, to }: Flight): number { return from === this.up ? to : from; }
   leads(id: string): boolean { return this.all.some(s => s.id === id); }
+  // On ground that leans they are slower by how steep it is, up it and down it alike.
+  private static going([a, b]: Point): number { return 1 / Math.hypot(1, 0.8 * a, 0.8 * b); }
   // How much of their pace whoever is there keeps, so that nothing goes faster over the page on a stair than on a
   // floor: a little less than that, since what is about them comes nearer too, or goes further off (near).
   private static readonly near = 0.88;
   pace(at: Point): number {
     const flight = this.on(at);
-    if (!flight) { return 1; }
+    if (!flight) { return this.ground ? ArenaStairs.going(this.ground.lean(at)) : 1; }
     const { at: [, , w, h], up, from, to } = flight, steep = (to - from) / (up % 2 ? h : w) * ArenaEye.rise;
     const [x, y] = ArenaStairs.ways[up];
     return ArenaStairs.near / Math.max(1, Math.hypot(x, y - steep));

@@ -1,6 +1,7 @@
 import type { GlCard } from '../effects/gl-card';
 import { Dapple } from './dapple';
 import { SoftLight } from './soft-light';
+import { SolidDays } from './solid-days';
 import { SolidGrain } from './solid-grain';
 import type { SolidLoose } from './solid-loose';
 import type { SolidProgram } from './solid-program';
@@ -33,7 +34,7 @@ export class SolidScene {
       back: [gl.TEXTURE_3D, this.box(light.subarray(whole), size, [gl.RG8, gl.RG])],
       grain: [gl.TEXTURE_3D, this.box(SolidGrain.made(), cube, [gl.R8, gl.RED], true)],
       spots: [gl.TEXTURE_2D, this.spots()], tile: [gl.TEXTURE_2D, net ?? this.card.tile(document.createElement('canvas'))],
-      dark: place.day ? [gl.TEXTURE_2D, this.sunned(lamp)] : [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
+      dark: place.days ? [gl.TEXTURE_2D_ARRAY, this.dayed(lamp)] : place.day ? [gl.TEXTURE_2D, this.sunned(lamp)] : [gl.TEXTURE_CUBE_MAP, this.seen(lamp)] };
     gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
     this.back();
   }
@@ -106,20 +107,39 @@ export class SolidScene {
     this.suns(by, made);
     return made;
   }
+  // A picture for each of its days, of that part of it and a little past it.
+  get days(): readonly (readonly number[])[] {
+    return this.each ??= SolidDays.parts(this.place).map(SolidScene.from.bind(SolidScene));
+  }
+  private each?: readonly (readonly number[])[];
+  private dayed(by: SolidProgram): WebGLTexture {
+    const { gl } = this.card, made = gl.createTexture(), { suns } = SolidScene, kind = gl.TEXTURE_2D_ARRAY;
+    gl.bindTexture(kind, made);
+    gl.texStorage3D(kind, 1, gl.DEPTH_COMPONENT24, suns, suns, this.days.length);
+    this.asked(kind);
+    this.suns(by, made);
+    return made;
+  }
   private suns(by: SolidProgram, made: WebGLTexture, loose?: SolidLoose): void {
+    if (!this.place.days) { this.seenBy(by, this.sun, [made], loose); return; }
+    for (const [i, to] of this.days.entries()) { this.seenBy(by, to, [made, i], loose); }
+  }
+  private seenBy(by: SolidProgram, to: readonly number[], [made, layer]: readonly [WebGLTexture, number?],
+    loose?: SolidLoose): void {
     const { gl } = this.card, { suns: wide } = SolidScene, frame = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, frame); gl.drawBuffers([gl.NONE]);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, made, 0);
+    if (layer === undefined) { gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, made, 0); }
+    else { gl.framebufferTextureLayer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, made, 0, layer); }
     gl.viewport(0, 0, wide, wide);
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.depthMask(true); gl.disable(gl.BLEND);
     gl.clear(gl.DEPTH_BUFFER_BIT); gl.bindVertexArray(this.faces);
-    by.use({ to: this.sun, moved: SolidScene.still });
+    by.use({ to, moved: SolidScene.still });
     gl.drawElements(gl.TRIANGLES, this.place.solids.casting, gl.UNSIGNED_INT, 0);
     loose?.each(moved => { by.use({ moved }); });
     gl.deleteFramebuffer(frame);
   }
   // As wide as the whole place is from there.
-  private static from({ lamp, lo, hi }: SolidPlace): number[] {
+  private static from({ lamp, lo, hi }: Pick<SolidPlace, 'lamp' | 'lo' | 'hi'>): number[] {
     const back = Ways.unit(lamp), aside = Ways.unit(Ways.cross([0, 0, 1], back)), up = Ways.cross(back, aside);
     const rows = [aside, up, [-back[0], -back[1], -back[2]] as V].map(way => {
       const [least, most] = [0, 1, 2].reduce(([a, b], i) => {

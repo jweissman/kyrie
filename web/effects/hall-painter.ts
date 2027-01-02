@@ -1,3 +1,4 @@
+import { GroundHeights } from 'kyr-cartographer';
 import { OwnEyes, type Eyed } from '../arenas/own-eyes';
 import { ArenaCanvas } from '../arenas/arena-canvas';
 import type { ArenaPainter, Cost, Frame, Picture, Stood } from '../arenas/arena-painter';
@@ -155,10 +156,10 @@ export class HallPainter implements ArenaPainter {
   // Whoever is there, as they are seen from the eyes of one of them, who sees nothing of their own but on the way in.
   private eyed({ storeys, arena, arena: { storeyed }, who, canvas, seconds }: Frame, eyed: Eyed): void {
     const light = HallPainter.shone.bind(HallPainter, this.solids.light(arena, storeys!.up), seconds);
-    const { at: from } = storeyed!.solids!, { up } = storeys!, { card: { gl } } = this, [x, y, z] = eyed.head;
+    const { solids, ground } = storeyed!, { at: from } = solids!, { up } = storeys!, { card: { gl } } = this, [x, y, z] = eyed.head;
     gl.enable(gl.DEPTH_TEST); gl.disable(gl.BLEND);
     this.sheet.stand(who.filter(({ id, at }) => id !== 'walker' || Math.hypot(at[0] - from[0] - x!, at[1] - from[1] - y!, z! - up - 1.5) > 2.5),
-      { from, up, canvas, seconds, eyed, light });
+      { from, up, canvas, seconds, eyed, light, ...ground && { ground: new GroundHeights(ground) } });
     gl.enable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
   }
   // How bright it is where somebody stands.

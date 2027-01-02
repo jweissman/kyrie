@@ -140,7 +140,7 @@ export class Solids {
     if (cast) { this.bodies.push(new TurnedBody([x, y, z], line)); }
   }
   // What hangs, as so many places across and down.
-  hung({ many: [wide, tall], at, out = [0, 1, 0], about, worn, stuff, shade = 1, whole }: Hung): void {
+  hung({ many: [wide, tall], at, out = [0, 1, 0], about, worn, stuff, shade = 1, whole, cast = !!about }: Hung): void {
     const own = this.chance.next() + (whole ? 1 : 0), ids: number[] = [];
     for (let i = 0; i <= tall; i++) {
       for (let k = 0; k <= wide; k++) {
@@ -152,7 +152,7 @@ export class Solids {
           [stuffs.indexOf(stuff), own, worn?.(here[0], here[1]) ?? 0, shade]));
       }
     }
-    this.nets.push({ cast: !!about, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
+    this.nets.push({ cast, net: { ids, wide: wide + 1, out: [0, 0, 0] } });
   }
   // What is long and round. It is known by balls along it, for the light about it.
   tube(tube: Tube): void {

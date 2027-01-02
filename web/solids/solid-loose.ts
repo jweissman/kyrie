@@ -1,6 +1,6 @@
 import type { Arena } from '../arenas/arena-types';
 import type { Lying } from '../arenas/arena-painter';
-import type { Loose } from 'kyr-cartographer';
+import { GroundHeights, type Loose } from 'kyr-cartographer';
 import type { SolidScene } from './solid-scene';
 import { SolidThings } from './solid-things';
 
@@ -13,12 +13,12 @@ type Moved = readonly [x: number, y: number, z: number, turn: number];
 export class SolidLoose {
   private readonly shapes = new Map<string, Shape | undefined>();
   private readonly lie = new Map<string, { shape: Shape; moved: Moved }[]>();
-  private readonly floors = new Map<string, number>();
+  private readonly floors = new Map<string, number | GroundHeights>();
   constructor(private readonly scene: SolidScene, private readonly from: readonly [number, number]) {}
   // A floor of the place as it is told of first.
   ahead({ kind, loose = [], storeyed }: Arena): void {
     if (this.lie.has(kind)) { return; }
-    this.floors.set(kind, storeyed?.up ?? 0);
+    this.floors.set(kind, storeyed?.ground ? new GroundHeights(storeyed.ground) : storeyed?.up ?? 0);
     for (const one of loose) { this.shape(one); }
     this.lies(kind, loose.map(one => ({ ...one, up: 0, turn: one.turn * Math.PI / 8 })));
   }
@@ -31,9 +31,9 @@ export class SolidLoose {
   has(kind: string): boolean { return !!this.shapes.get(kind); }
   // As they lie now on the floor that is played on.
   lies(arena: string, all: readonly Lying[]): void {
-    const { from: [left, top] } = this, up = this.floors.get(arena) ?? 0;
+    const { from: [left, top] } = this, floor = this.floors.get(arena) ?? 0;
     this.lie.set(arena, all.flatMap(({ kind, at: [x, y], up: over, turn }) => {
-      const shape = this.shapes.get(kind);
+      const shape = this.shapes.get(kind), up = typeof floor === 'number' ? floor : floor.at([x, y]);
       return shape ? [{ shape, moved: [x - left, y - top, up + over, turn] as const }] : [];
     }));
   }
