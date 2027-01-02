@@ -32,7 +32,7 @@ class HallWorker {
     const receipts = data.trod.flatMap(({ at, ...hand }) => run.on(at, hand)), rats = HallWorker.rats(run.fight);
     const found = receipts.flatMap(r => HallWorker.says(r) ?? []);
     HallWorker.say({ receipts, you: run.standing, rats, ...found.length && { found } }, [rats.buffer]);
-    if (run.offers && receipts.some(r => r.kind === 'level' || r.kind === 'masters')) { HallWorker.films(run); }
+    if (run.offers && receipts.some(r => 'offers' in r)) { HallWorker.films(run); }
   }
   // What each thing that is offered would do, acted while the run stands still for the choice: one after another, and
   // no more of them once one has been taken, so that the run never waits for what nobody will see.

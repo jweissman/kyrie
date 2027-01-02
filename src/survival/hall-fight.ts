@@ -2,6 +2,7 @@ import type { ArenaAbility } from 'kyr-lang';
 import { HallBeliefs } from './hall-beliefs';
 import { HallBites } from './hall-bites';
 import { HallBlows } from './hall-blows';
+import { HallBonds } from './hall-bonds';
 import { HallBurning } from './hall-burning';
 import { HallCold } from './hall-cold';
 import { HallClock } from './hall-clock';
@@ -14,6 +15,7 @@ import { HallHunts } from './hall-hunts';
 import type { HallJars } from './hall-jars';
 import { HallLeaps } from './hall-leaps';
 import { HallOgres } from './hall-ogres';
+import { HallRout } from './hall-rout';
 import { HallRules } from './hall-rules';
 import { HallShooters } from './hall-shooters';
 import { HallShots } from './hall-shots';
@@ -43,6 +45,8 @@ export class HallFight {
   readonly blows: HallBlows;
   private readonly ogres: HallOgres;
   private readonly leaps: HallLeaps;
+  readonly bonds: HallBonds;
+  private readonly rout = new HallRout();
   private readonly darts: HallDarts;
   private readonly bites: HallBites;
   private readonly hunts: HallHunts;
@@ -78,6 +82,7 @@ export class HallFight {
     this.hunts = new HallHunts(nerves);
     this.ogres = new HallOgres(nerves, this.blows, sparks);
     this.leaps = new HallLeaps(nerves);
+    this.bonds = new HallBonds(nerves);
     this.bites = new HallBites(nerves, this.ready.bind(this));
     this.thrown = new HallThrown({ ground, foes: this.all.bind(this), say: this.say.bind(this),
       strikes: this.knocked.bind(this), touched: this.touched.bind(this), passes: this.breaks.bind(this) });
@@ -104,6 +109,17 @@ export class HallFight {
   get over(): boolean { return !HallRules.up(this.player.fighter); }
   // One more foe, come in by a door.
   enters(foe: Body): void { this.foes.push(foe); this.rules.enters(foe.fighter); }
+  // One who has just come in comes down from the gallery instead, where there is a wall that they can.
+  climbs(foe: Body): void { this.leaps.comes(foe, this.tick); }
+  // All who are there run away.
+  routs(): void { this.rout.begins(this.foes, this.tick); }
+  private flees(): void {
+    const { foes, tick, player: { at: you }, shots: { sees }, crowd } = this;
+    const gone = this.rout.on(foes, tick, { you, sees, away: crowd.away.bind(crowd) });
+    if (!gone.length) { return; }
+    this.foes = foes.filter(f => !gone.includes(f));
+    for (const foe of gone) { this.say({ kind: 'gone', who: foe.fighter.id }); }
+  }
   // The next tick, whoever plays being where they have walked to, with whatever else their hand does. What happened.
   on(at: Place, { strikes, signs, sees }: Hand = {}): readonly Receipt[] {
     this.receipts = [];
@@ -121,8 +137,9 @@ export class HallFight {
     this.beliefs.clear();
     this.thrown.on(this.tick);
     this.cold.on(this.tick, this.foes);
-    const able = this.standing(), sane = able.filter(f => !this.burning.wild(f));
-    for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres, this.leaps]) {
+    const able = this.standing(), sane = able.filter(f => !f.flees && !this.burning.wild(f));
+    this.flees();
+    for (const mind of [this.hunts, this.darts, this.shooters, this.blows, this.ogres, this.bonds, this.leaps]) {
       if (!this.over) { mind.on(sane, this.tick); }
     }
     // Whoever can do nothing is put back all the same.

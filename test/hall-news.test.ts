@@ -1,11 +1,12 @@
 import { describe, expect, test } from 'bun:test';
 import { HallNews } from '../scripts/survival/hall-news';
 import { HallRuns } from '../scripts/survival/hall-runs';
-import { HallBands } from '../src/survival/hall-bands';
 import { HallCast } from '../src/survival/hall-cast';
 import { HallClock } from '../src/survival/hall-clock';
+import { HallDraws } from '../src/survival/hall-draws';
 import { HallFight } from '../src/survival/hall-fight';
 import type { Body, FoeKind, Ground, Place, Receipt } from '../src/survival/hall-types';
+import { HallWaves } from '../src/survival/hall-waves';
 
 // A run always has something that it has not shown yet, and nothing in it hurts that was not seen coming (OR-14330).
 const open: Ground = { stood: at => at, clear: () => true };
@@ -16,16 +17,16 @@ const played = (fight: HallFight, seconds: number, hand: (tick: number) => Place
 const many = (all: readonly Receipt[], kind: Receipt['kind']): number => all.filter(r => r.kind === kind).length;
 
 describe('what a run has to show', () => {
-  test('a kind of foe that is new comes at least once in each minute, and a band is not made up past its most', () => {
-    const first = new Map<FoeKind, number>();
-    for (let tick = 0; tick < 300 * HallClock.ticks; tick++) {
-      for (const { kind } of HallBands.come(tick, () => 0)) { if (!first.has(kind)) { first.set(kind, tick / 30); } }
+  test('every wave brings a kind of foe that is new, for as long as there are any', () => {
+    for (const key of ['one', 'two', 'three', 'four']) {
+      const waves = new HallWaves(new HallDraws(key)), known = new Set<FoeKind>(), fresh: number[] = [];
+      for (let n = 2; n <= 7; n++) {
+        const kinds = waves.faces(n).flatMap(f => HallWaves.faces[f].own.map(c => c.kind));
+        fresh.push(kinds.filter(k => !known.has(k)).length);
+        for (const kind of kinds) { known.add(kind); }
+      }
+      expect([fresh.every(n => n > 0), known.size]).toEqual([true, 9]);
     }
-    expect([...first.keys()]).toEqual(['slinger', 'ogre', 'trapper', 'goblin', 'archer', 'wolf',
-      'zombie', 'adept', 'gnoll']);
-    const at = [...first.values()];
-    expect(at.slice(1).every((s, i) => s - at[i]! <= 60)).toBe(true);
-    expect(HallBands.come(75 * HallClock.ticks, kind => kind === 'goblin' ? 12 : 99)).toEqual([]);
   });
   test('who runs about for a minute is never half a minute without a foe, a thing or a choice that is new', () => {
     const { news, seconds } = HallRuns.played('go-1', 'circles', undefined, 75);

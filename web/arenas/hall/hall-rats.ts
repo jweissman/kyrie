@@ -118,6 +118,7 @@ export class HallRats {
   does(r: Happening): void {
     const rat = 'who' in r && r.who !== undefined ? this.all.get(HallNames.number(r.who)) : undefined;
     if (!rat) { return; }
+    if (r.kind === 'gone') { this.all.delete(HallNames.number(r.who)); return; }
     if (r.kind === 'drops') { delete rat.waits; }
     if (rat.flies) {
       if (r.kind === 'drops') { rat.flies.lies ??= 0; }

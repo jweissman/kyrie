@@ -11,6 +11,7 @@ import type { Aloft } from './hall-arc';
 import { HallBalls } from './hall-balls';
 import { HallBlowsSeen } from './hall-blows-seen';
 import { HallBolts, type End } from './hall-bolts';
+import { HallBreath } from './hall-breath';
 import { HallFeel } from './hall-feel';
 import { HallFound } from './hall-found';
 import { HallFlights } from './hall-flights';
@@ -48,6 +49,7 @@ export class HallPlay {
   readonly hurts = new HallHurts();
   readonly blows = new HallBlowsSeen();
   readonly feel = new HallFeel();
+  readonly breath = new HallBreath();
   readonly pieces = new HallPieces();
   readonly sound = new HallSound();
   private readonly gathers = { where: this.rats.stands.bind(this.rats), had: this.rats.has.bind(this.rats),
@@ -82,7 +84,7 @@ export class HallPlay {
   private readonly cast = { aim: 0, since: Infinity, was: 0 };
   private sees: Point = [0, 0];
   // For how long it is said what a thing does, once it has been picked up, in milliseconds.
-  private static readonly told = 3500;
+  private static readonly told = 4500;
   private static readonly blow = { long: 270, rests: 1000 } as const;
   // How long the arm is going up, is held out, and is let down.
   private static readonly arm = { up: 50, out: 170, down: 160 } as const;
@@ -101,7 +103,7 @@ export class HallPlay {
     this.rules.opens(key, undefined, from);
     for (const those of [this.rats, this.sparks, this.bolts, this.spells, this.stones, this.found, this.blows,
       this.feel, this.balls, this.shield, this.globe, this.hexes, this.selves, this.jets, this.scorched, this.pieces,
-      this.casts]) {
+      this.casts, this.breath]) {
       those.clear();
     }
     this.webs = new HallWebs(this.ground.clear.bind(this.ground));
@@ -159,6 +161,8 @@ export class HallPlay {
     this.pieces.on(held);
     this.stones.on(ms);
     this.found.on(ms);
+    this.breath.on(ms);
+    this.says(this.breath.says());
     if (this.finds && (this.finds.since += ms) > HallPlay.told) { this.finds = undefined; }
     sparks.on(ms, walk.at, this.gathers);
     this.spells.on(ms, rules.you?.balls);
@@ -218,7 +222,7 @@ export class HallPlay {
   }
   // What the rules have told of. Who falls by a bolt is seen to fall when it comes to them; by a blow, at once.
   private hear({ receipts, rats, found }: Heard): void {
-    if (found) { this.finds = { says: found.at(-1)!, since: 0 }; }
+    this.says(found?.at(-1));
     let last: End | undefined, tick = 0;
     for (const r of receipts) {
       if (r.tick !== tick) { [last, tick] = [undefined, r.tick]; }
@@ -233,21 +237,23 @@ export class HallPlay {
     }
     this.rats.told(rats);
   }
+  private says(line?: string): void { if (line) { this.finds = { says: line, since: 0 }; } }
   private told(r: Receipt): void {
     if (r.kind === 'looses') { this.looses(r); }
     if (r.kind === 'signs') { this.learned.fan = true; }
     if (r.kind === 'falls' && r.who !== HallNames.you) { this.rats.falls(r.who); this.done.fell++; }
-    if ((r.kind === 'level' || r.kind === 'masters') && r.offers) { this.offers = r.offers; }
+    if ((r.kind === 'level' || r.kind === 'masters' || r.kind === 'offers') && r.offers) { this.offers = r.offers; }
     if (r.kind === 'finds') { this.had.push(r.name); }
     // Of a thing that they have seen before, as a potion, no more is said.
     if (r.kind === 'lies' && !this.seen.has(r.name)) {
       this.seen.add(r.name);
-      this.finds = { says: `On the floor: ${r.name}.`, since: 0 };
+      this.says(`On the floor: ${r.name}.`);
     }
     if (r.kind === 'ends') { this.over = r; }
     // They turn to the way the flames go out of their hand.
     if (r.kind === 'fans') { Object.assign(this.cast, { aim: Math.atan2(r.way[1], r.way[0]), since: 0 }); }
     this.feel.told(r, this.walk.at);
+    this.breath.told(r, this.walk.at);
     this.sound.told(r, this.rats, this.walk.at);
     if (r.kind === 'hurls') {
       Object.assign(this.cast, { aim: Math.atan2(r.to[1] - r.at[1], r.to[0] - r.at[0]), since: 0 });

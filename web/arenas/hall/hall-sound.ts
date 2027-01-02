@@ -1,12 +1,13 @@
 import type { Point } from 'kyr-cartographer';
 import type { Happening } from '../../../src/survival/hall-types';
+import type { Face } from '../../../src/survival/hall-waves';
 import type { HallRats } from './hall-rats';
 
 // A noise through a narrow window of pitch: where that begins and ends, how narrow it is, how loud, and how many
 // seconds after now it begins and how long it goes on.
 interface Hiss { from: number; to: number; narrow: number; loud: number; after?: number; long: number }
-// A note that falls: where it begins and ends, in turns a second.
-interface Note { from: number; to: number; loud: number; long: number; shape?: OscillatorType }
+// A note that falls, or rises: where it begins and ends, in turns a second; and so many seconds after now.
+interface Note { from: number; to: number; loud: number; long: number; shape?: OscillatorType; after?: number }
 
 // What is heard of whoever shoots (OR-14334): the creak of a bow as it is drawn and the beat of its string, the wind of
 // a sling, and an arrow as it comes home in the floor, a wall or somebody. Made, and not recorded, and quiet; from the
@@ -16,6 +17,8 @@ export class HallSound {
   private static readonly kept = 'kyrie-hall-sound';
   private on?: AudioContext;
   private noise?: AudioBuffer;
+  private static readonly heard: ReadonlySet<Happening['kind']> = new Set(['draws', 'whirls', 'throws', 'breaks',
+    'tells', 'calls']);
   isOn = HallSound.was();
   // Whoever shows whether it is on.
   shown?: () => void;
@@ -45,7 +48,7 @@ export class HallSound {
   }
   told(r: Happening, rats: HallRats, you: Point): void {
     const at = 'at' in r ? r.at : 'who' in r && r.who ? rats.stands(r.who) : undefined;
-    if (!at || (r.kind !== 'draws' && r.kind !== 'whirls' && r.kind !== 'throws' && r.kind !== 'breaks')) { return; }
+    if (!at || !HallSound.heard.has(r.kind)) { return; }
     const on = this.context(), to = on && HallSound.from(on, at, you);
     if (!on || !to) { return; }
     if (r.kind === 'draws') { this.creaks(on, to); }
@@ -59,6 +62,48 @@ export class HallSound {
       this.hiss(on, to, { from: 1500, to: 500, narrow: 2, loud: 0.12, long: 0.16 });
     }
     if (r.kind === 'breaks') { this.comes(on, to, r.in); }
+    if (r.kind === 'calls') { for (const after of [0, 0.22, 0.44]) { this.knocks(on, to, { after, loud: 0.5 }); } }
+    if (r.kind === 'tells') { for (const face of r.faces) { this.tells(on, HallSound.by(on, at, you), face); } }
+  }
+  // As near as a door across the hall, whatever lies between: it is meant to be heard.
+  private static by(on: AudioContext, [x, y]: Point, [ax, ay]: Point): AudioNode {
+    const far = Math.hypot(x - ax, y - ay) || 1, near = Math.min(5, far) / far;
+    return HallSound.from(on, [ax + (x - ax) * near, ay + (y - ay) * near], [ax, ay]);
+  }
+  private knocks(on: AudioContext, to: AudioNode, { after, loud, pitch = 110 }: { after: number; loud: number;
+    pitch?: number }): void {
+    HallSound.note(on, to, { from: pitch, to: pitch * 0.5, loud, long: 0.16, after });
+    this.hiss(on, to, { from: 900, to: 300, narrow: 1, loud: loud * 0.3, after, long: 0.05 });
+  }
+  // Who comes next, as they are heard behind the doors.
+  private tells(on: AudioContext, to: AudioNode, face: Face): void {
+    if (face === 'pack') {
+      for (const [from, after] of [[330, 0], [392, 0.5], [294, 1.1]] as const) {
+        HallSound.note(on, to, { from, to: from * 1.5, loud: 0.16, long: 0.7, shape: 'triangle', after });
+        HallSound.note(on, to, { from: from * 1.5, to: from * 1.1, loud: 0.14, long: 1, shape: 'triangle', after: after + 0.6 });
+      }
+    }
+    if (face === 'swarm') {
+      for (let i = 0; i < 14; i++) {
+        this.hiss(on, to, { from: 3200 + i % 3 * 500, to: 2400, narrow: 5, loud: 0.1, after: i * 0.11, long: 0.06 });
+      }
+    }
+    if (face === 'slings') {
+      for (const after of [0, 0.4, 0.8, 1.2]) {
+        this.hiss(on, to, { from: 260, to: 620, narrow: 3, loud: 0.14, after, long: 0.34 });
+      }
+    }
+    // Feet: many in step, one pair, or the dead.
+    const feet = ({ file: [0.5, 5, 0.34], spear: [0.62, 4, 0.3], dead: [1.1, 3, 0.6] } as
+      Partial<Record<Face, readonly [number, number, number]>>)[face];
+    for (let i = 0; feet && i < feet[1]; i++) {
+      this.knocks(on, to, { after: i * feet[0], loud: feet[2], pitch: face === 'spear' ? 240 : 80 });
+    }
+    if (face === 'circle') {
+      for (const [from, loud] of [[98, 0.16], [147, 0.1], [196, 0.06]] as const) {
+        HallSound.note(on, to, { from, to: from * 0.98, loud, long: 2.4, shape: 'triangle' });
+      }
+    }
   }
   // Fainter with its distance, and on its own side.
   private static from(on: AudioContext, [x, y]: Point, [ax, ay]: Point): AudioNode {
@@ -94,8 +139,8 @@ export class HallSound {
     source.connect(window).connect(HallSound.swells(on, to, [at, long, loud]));
     source.start(at, Math.random() * 0.5, long + 0.02);
   }
-  private static note(on: AudioContext, to: AudioNode, { from, to: end, loud, long, shape = 'sine' }: Note): void {
-    const one = on.createOscillator(), at = on.currentTime;
+  private static note(on: AudioContext, to: AudioNode, { from, to: end, loud, long, shape = 'sine', after = 0 }: Note): void {
+    const one = on.createOscillator(), at = on.currentTime + after;
     one.type = shape;
     one.frequency.setValueAtTime(from, at);
     one.frequency.exponentialRampToValueAtTime(end, at + long);

@@ -42,7 +42,8 @@ export class HallLeaps implements Mind {
     since.set(foe, from);
     return tick - from >= long * HallClock.ticks;
   }
-  private comes(foe: Body, tick: number): void {
+  // One comes down from the gallery now, where there is a wall near enough to do it by.
+  comes(foe: Body, tick: number): void {
     const { lasts, rests } = HallLeaps.leaps, to = this.place(foe);
     if (!to) { return; }
     this.since.delete(foe);

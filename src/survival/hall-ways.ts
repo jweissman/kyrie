@@ -120,5 +120,19 @@ export class HallWays {
       s = best;
     }
     return this.middle(s);
+  }  // Where somebody at a place goes next who would be as far off as they can; nothing where there is no way further.
+  away(at: Place): Place | undefined {
+    const { fits, out } = this, from = this.open(this.part(at));
+    if (!fits[from]) { return undefined; }
+    let s = from;
+    for (let i = 0; i < HallWays.ahead; i++) {
+      let [best, most] = [s, this.off(s)];
+      for (let j = s * 8; j < s * 8 + 8; j++) {
+        const next = out[j]!, far = next < 0 ? HallWays.lost : this.off(next);
+        if (far < HallWays.lost && far > most) { [best, most] = [next, far]; }
+      }
+      s = best;
+    }
+    return s === from ? undefined : this.middle(s);
   }
 }
