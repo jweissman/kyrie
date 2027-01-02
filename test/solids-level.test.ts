@@ -62,17 +62,19 @@ class Sounded {
 // Of two surfaces that lie nearly as high, the card shows now the one and now the other as the view goes over them: the
 // owner saw it on the middle pool of the grove, whose water was as high to the last hair as the rock under it.
 describe('the surfaces of a place made of solids', () => {
-  for (const name of SolidPlaces.names) {
-    const tops = new Sounded(SolidPlaces.of(name)!).tops();
-    it(`lie far enough apart to be told from one another in ${name}`, () => {
-      const close = tops.filter(({ top, next }) => top.level && next.level && top.up - next.up < 0.02);
-      expect(close.map(({ at, top, next }) => `${at} ${top.stuff} over ${next.stuff}`)).toEqual([]);
-    });
-    it(`leave the bed clear under the water in ${name}, but where a bank comes up through it`, () => {
+  const places = SolidPlaces.names.map(name => ({ name, tops: new Sounded(SolidPlaces.of(name)!).tops() }));
+  it('lie far enough apart to be told from one another', () => {
+    const close = places.flatMap(({ name, tops }) => tops.filter(({ top, next }) => top.level && next.level
+      && top.up - next.up < 0.02).map(({ at, top, next }) => `${name} ${at} ${top.stuff} over ${next.stuff}`));
+    expect(close).toEqual([]);
+  });
+  it('leave the bed clear under water, but where a bank comes up through it', () => {
+    const shoals = places.flatMap(({ name, tops }) => {
       const water = tops.filter(({ top, next }) => top.stuff === 'pool' && next.stuff !== 'pool');
       const shoal = water.filter(({ top, next }) => top.up - next.up < 0.05).map(({ at, top, next }) =>
-        `${at} ${(top.up - next.up).toFixed(3)} over ${next.stuff}`);
-      expect(shoal.length <= 2 + water.length * 0.1 ? [] : shoal).toEqual([]);
+        `${name} ${at} ${(top.up - next.up).toFixed(3)} over ${next.stuff}`);
+      return shoal.length <= 2 + water.length * 0.1 ? [] : shoal;
     });
-  }
+    expect(shoals).toEqual([]);
+  });
 });

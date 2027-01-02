@@ -2368,7 +2368,7 @@ Feature: Dungeons and sites
   Scenario: Water in a place of solids is one surface, and nothing under it is seen through by turns
     Spec: test/solids-level.test.ts
     In: the surfaces of a place made of solids
-    Test: lie far enough apart to be told from one another in grove-corner
+    Test: lie far enough apart to be told from one another
     Status: closed (1 Jan, grove-sharper-0101): the top of the rock under the middle terrace lay as high, to the last
       hair, as its water. No two level surfaces of any such place are nearer than a fiftieth of a square, and the bed is
       clear under the water; over thirty frames, the view moved by parts of a point, no patch of it changes its stuff
