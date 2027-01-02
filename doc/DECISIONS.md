@@ -7324,3 +7324,19 @@ The owner, 1 January, of the figures modelled from their sittings: "so they coul
 Trade-off: nine are modelled and the village has ten people, so the casting follows the nine at first.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-sitters-who-speak.md). Adds to: DR-756, DR-769. Row: OR-14436.
+
+### DR-772 · A fight can be had in any place that can be walked, and a place is an arena by what its ground does · 2027-01-01 · active
+The owner, 1 January: "make sure we're building one engine, that combat is possible anywhere"; "We should design another few arenas because this one is a little tired to me already"; "increase the variety and interest of enemies"; "make sure basically all
+wizard combat spells do something here". The lead's calls, which can be taken back:
+
+- **The same fight, in the same place, by the same walk.** No arena is made for fighting only: a place of the world is fought in as it stands, with its doors, water and heights, and is the same place afterwards.
+- **Three first, which differ by what their ground does to a fight.** The quay: an edge, and whoever is thrown over it is gone. The gardens' terraces: heights and stairs, which are held or lost. The village green: doors to shut, a trough, a wagon to go round, and
+  people to keep alive. The forest's bridge is the fourth, when its road is done.
+- **Foes come in by the question they ask,** and each place has its own: the captain with the spear first, who is made already; then one that charges in a line, one that flies over what is laid on the floor, one that raises the fallen, one that hides and seizes, and one that
+  many others keep alive. Six well made, before more.
+- **Every spell of the wizard's that is for a fight does something,** by its family and its place (DR-758), in the rough and true to its words; whatever does nothing in ten runs is not offered. The great ones are made by hand, a few at a time.
+- **A menu for commands, and a designer of scenes in it, are wanted later:** walls, floors and furniture laid by hand, in the same record that every place is made from (DR-756). Whoever plays can reach it, as anything else (DR-234).
+
+Trade-off: places made for walking were not made for a hundred foes, so each is measured before it is opened to a fight.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-fights-anywhere-and-a-scene-designer.md). Adds to: DR-745, DR-749, DR-756, DR-758. Rows: OR-14437, OR-14438, OR-14439, OR-14440.
