@@ -52,6 +52,7 @@ export class HallBelow implements Runs {
       .catch((e: unknown) => { console.error('The spells were not made ahead', e); });
     await Promise.race([Promise.all([page.ready, spells]),
       new Promise(done => { setTimeout(done, HallBelow.most); })]);
+    page.begun = true;
     return page;
   }
 }

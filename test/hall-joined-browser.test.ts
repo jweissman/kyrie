@@ -61,6 +61,10 @@ describe.skipIf(!process.env.KYRIE_BROWSER)('the hall and the run under it', () 
     await card.getByText('Its light has gone into you.').waitFor();
     await Joined.held(page, 'a', 1900);
     await run.waitFor({ state: 'attached', timeout: 20000 });
+    // Nobody walks there until the dark of the stair has gone.
+    await page.locator('.arena-frame:not([data-away])').waitFor();
+    // And nothing has gone on in that dark.
+    await page.locator('.hall-line').filter({ hasText: /^5 of 5 hit points.*Level 1.*0:0[01]/ }).waitFor({ timeout: 2000 });
     // One page and one canvas, and none of the hall's own words over the run.
     expect([await page.locator('.arena-frame > canvas').count(), await card.isVisible()]).toEqual([1, false]);
     await Joined.held(page, 'd', 300);

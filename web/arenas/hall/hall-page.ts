@@ -56,6 +56,7 @@ export class HallPage implements OnStage {
   constructor(private readonly stage: HallStage, private readonly given: Given) {
     const { box } = stage, { rules, room, leaves, near = 0 } = given;
     this.nearer = near;
+    this.begun = !given.leads;
     this.rules = rules;
     if (given.floor) { this.floors.set(given.floor.by, given.floor.floor); }
     [this.still, this.lens, this.page] = [stage.still, stage.lens, stage.page];
@@ -140,8 +141,11 @@ export class HallPage implements OnStage {
     if (!this.still && !this.given.leads) { this.box.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 400, easing: 'ease-out' }); }
     return this.seen = true;
   }
+  // Nothing goes on in the dark of a stair, where nobody sees what comes for them: whoever brought them there says when
+  // it is light. On a slow card the run had gone three seconds by then, and they had been bitten.
+  begun: boolean;
   draws(ms: number, now: number): void {
-    this.play.on(ms, this.hands.read(now));
+    if (this.begun) { this.play.on(ms, this.hands.read(now)); }
     if (this.reels.on) { this.films(ms, now); } else { this.hall(ms, now); }
     this.says();
   }

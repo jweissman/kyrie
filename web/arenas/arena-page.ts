@@ -83,14 +83,19 @@ export class ArenaPage {
     if (this.page.matches('[data-held], [data-life]')) { return; }
     if (e.key === 'Escape' && !e.repeat) {
       e.preventDefault();
-      if (!this.below?.escapes()) { this.away(); }
+      this.escapes();
     } else if (e.code === 'KeyL' && !e.repeat) { this.choice.toggleAttribute('data-listed');
     } else if (this.person.tried && !this.below && !e.repeat) {
       if (e.code === 'Digit1') { this.keeps(); } else if (e.code === 'Digit2') { this.gives(); }
     }
   }
+  private escapes(): void {
+    if (this.goes) { this.then = this.escapes.bind(this); } else if (!this.below?.escapes()) { this.away(); }
+  }
   // Out of a run, up to the hall; and out of that, to the title.
-  private away(): void { if (this.below) { this.up(); } else { this.given.leave(); } }
+  private away(): void {
+    if (this.goes) { this.then = this.up.bind(this); } else if (this.below) { this.up(); } else { this.given.leave(); }
+  }
   // way: the one they came in by, where they came by one.
   async show(arena: Arena, way?: string): Promise<void> {
     const play = this.playOf(arena);
@@ -197,6 +202,10 @@ export class ArenaPage {
   // The run that is played here now. Whoever comes there by any way is in it, and nobody in particular is a mage
   // from then on.
   private below?: Run | undefined;
+  // In the dark of the stair, before the run is there, nobody is in the hall any more: what is asked then, to leave or
+  // to see their things, is done as soon as it is light, and never leaves for the title.
+  private then?: (() => void) | undefined;
+  private get goes(): boolean { return !this.below && this.page.hasAttribute('data-below'); }
   private async runs(): Promise<void> {
     if (this.passing || this.below) { return; }
     const { within: arena, by: way } = this.given.runs!;
@@ -217,6 +226,9 @@ export class ArenaPage {
       leaves: this.up.bind(this) });
     this.lights();
     this.passing = false;
+    const { then } = this;
+    this.then = undefined;
+    then?.();
   }
   // Up the stair, which ends the run: what it came to is said there. Its hurts are left below.
   private news = '';

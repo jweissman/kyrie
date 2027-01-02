@@ -633,6 +633,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **One fights on the village green** (OR-14437, DR-772): the run is the hall's, drawn in the place's own daylight among its people; the quay and the terraces are next.
 - **Thatch, turf and paths are drawn from close to** (OR-14424): straw in courses, tufts of grass, and earth with stones in it.
 - **The road to Dun Rierdan is walked from end to end** (OR-14429, DR-757): five countries over a ground that rises and falls, each in a later light. The wood is bare yet.
+- **Nothing goes on in the dark of the stair**: a run begins when it is light. Before this, on a slow card, three seconds of it had gone by and whoever played was bitten; and Escape pressed in that dark left for the title.
 
 ## Next to land
 
