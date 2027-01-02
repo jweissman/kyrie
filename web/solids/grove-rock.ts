@@ -92,8 +92,8 @@ export class GroveRock {
         0.5 * grove.rise / many), [0.17, 0.17], { stuff: 'wood', round: 0.07, whole: true });
     }
   }
-  // What a stair goes up between: as far as it is cut in, the side of the cut, with a rim of stones on the turf; and past
-  // the wall's line, where it stands free, a low wall that goes down with it.
+  // What a stair goes up between: as far as it is cut in, the side of the cut, with a rim of stones on the turf; and
+  // past the wall's line, where it stands free, a low wall that goes down with it.
   private cheeks([x, y, w, h]: readonly [number, number, number, number], foot: number): void {
     const { of, of: { chance: r } } = this, { rise, terraces } = grove, top = foot + rise;
     const end = Math.min(y + h, terraces.find(t => t.up === top)!.lip - 0.25), many = Math.round((y + h - end) / 0.62);

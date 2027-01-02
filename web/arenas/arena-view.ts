@@ -387,7 +387,8 @@ export class ArenaView {
         ...birds.filter(b => b.up <= high)]
         .sort((a, b) => a.at[1] - b.at[1]), aloft: birds.filter(b => b.up > high),
       marks: play.flames.marks({ ...play.bearing, at: on }),
-      rings: [...play.treads.clear(at, wide) ? [{ at: on, row, wide, through: 0.6 }] : [], ...goal ? [{ at: goal, wide: 0.3 }] : []],
+      rings: [...play.treads.clear(at, wide) ? [{ at: on, row, wide, through: 0.6 }] : [],
+        ...goal ? [{ at: goal, wide: 0.3 }] : []],
       ...swing && { swing: { at: on, facing, part: swing } } } };
   }
 }

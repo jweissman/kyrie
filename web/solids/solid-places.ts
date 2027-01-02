@@ -49,8 +49,8 @@ export class SolidPlaces {
     const of = new Solids();
     new GrandGround(of).put(); new GrandFountain(of).put(); new GrandGardens(of).put(); new GrandHouse(of).put();
     const { floats, faces, bodies, stairs } = of;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.62, 0.68, 0.62]), bright: 1.75, water: -9,
-      edge: Infinity, foot: -50, lo: [-6, -8, -1], hi: [42, 31, 22], day: true, each: 0.5 };
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: Ways.unit([-0.62, 0.68, 0.62]), bright: 1.75,
+      water: -9, edge: Infinity, foot: -50, lo: [-6, -8, -1], hi: [42, 31, 22], day: true, each: 0.5 };
   }
   // With the sun low in the west, which comes down through the crown along the rock.
   private static corner(): SolidPlace {
@@ -58,9 +58,8 @@ export class SolidPlaces {
     new GroveRock(of).put(); new GroveTree(of, leaves).put(); new GroveGround(of).put(); new GroveGrown(leaves).put();
     new GroveEdges(of, leaves).put(); new GroveWater(of).put();
     const { floats, faces, bodies, stairs } = of;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp, bright: 5, water: -9, edge: Infinity, foot: -50, lo: [-10, -3,
-      -1.2],
-      hi: [32, 33, 17], day: true, each: 0.5, crown: [9, 25, 20, 1], falls: [grove.fall, 0.9, 15.4, 3.4],
+    return { solids: { floats, ...faces, bodies, stairs }, lamp, bright: 5, water: -9, edge: Infinity, foot: -50,
+      lo: [-10, -3, -1.2], hi: [32, 33, 17], day: true, each: 0.5, crown: [9, 25, 20, 1], falls: [grove.fall, 0.9, 15.4, 3.4],
       pools: GroveWater.pools, course: GroveWater.way, sounds: GroveWater.stones,
       airy: { leaves: leaves.cards, sheets: GroveGrown.sheets(lamp) } };
   }
@@ -68,7 +67,7 @@ export class SolidPlaces {
     const of = new Solids();
     new QuayStones(of).put(); new QuayTimbers(of).put(); new QuayJars(of).put(); new QuaySalt(of).put();
     const { floats, faces, bodies, stairs } = of;
-    return { solids: { floats, ...faces, bodies, stairs }, lamp: quay.lamp, bright: 7.5, water: quay.water, edge: quay.edge,
-      foot: quay.wall, lo: [-7, 0, -3], hi: [17, 12, 7] };
+    return { solids: { floats, ...faces, bodies, stairs }, lamp: quay.lamp, bright: 7.5, water: quay.water,
+      edge: quay.edge, foot: quay.wall, lo: [-7, 0, -3], hi: [17, 12, 7] };
   }
 }

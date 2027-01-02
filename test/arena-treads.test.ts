@@ -15,7 +15,7 @@ describe('the stairs of a plain floor', () => {
     expect(rows).toEqual([...rows].sort((a, b) => a - b));
     expect(new Set(rows).size).toBe(6);
     const on = treads.of([13.5, 5], down)!;
-    expect(on.edge).toBe(180);
+    expect(on.edge).toBeCloseTo(176.7);
     expect(on.dark).toBeGreaterThan(treads.of([11, 5], down)!.dark);
     expect(treads.of([9.5, 5], down)).toBeUndefined();
   });

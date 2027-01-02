@@ -103,9 +103,15 @@ export class DoorsAndStairs {
   // A stair in a floor, or between two walls (walled): down through it, or up off it.
   private static climb({ at, side, goes, lit }: PlanLeaving, { on, lies, floor }: Painted, walled: boolean): void {
     const shape = new StairShape(at, side, goes === 'up' ? 'up' : 'down');
+    if (this.past(at, shape.rise, on)) { return; }
     if (goes !== 'up') { new StairCut(lies, shape, { floor, lit, walled }).paint(); return; }
     const up = new StairUp(on, lies, shape, floor);
     if (walled) { up.walled(); } else { up.paint(); }
+  }
+  // Whether nothing of a stair, or of its shade, comes on to the part of a floor that is painted now.
+  private static past([x, y, w, h]: Box, rise: number, { wide, tall, from: { unit, left, top } }: Brush): boolean {
+    const off = 1 + rise * 1.5;
+    return x + w + off < left || x - off > left + wide / unit || y + h + off < top || y - off > top + tall / unit;
   }
   private static edged(l: PlanLeaving, paint: Painted): void {
     if (l.goes === 'out') { this.dark(l.at, l.side, paint); } else { this.climb(l, paint, true); }
@@ -114,7 +120,8 @@ export class DoorsAndStairs {
   private static dark(at: Box, side: Side, { lies, floor }: Painted): void {
     const long = side % 2 ? at[3] : at[2], n = Math.max(3, Math.round(long * 3));
     for (let i = 0; i < n; i++) {
-      lies.box(this.step(at, side, [i * long / n, long / n]), { colour: this.toned(floor, 0.95 - 0.88 * (i + 0.5) / n) }, 0);
+      const colour = this.toned(floor, 0.95 - 0.88 * (i + 0.5) / n);
+      lies.box(this.step(at, side, [i * long / n, long / n]), { colour }, 0);
     }
   }
   // So much of a stair, so far up it.
