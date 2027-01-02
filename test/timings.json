@@ -3318,7 +3318,7 @@
     "test/hall-slope-few.test.ts": 8000,
     "test/small/places-roofed.test.ts": 1400,
     "test/small/zx-floor.test.ts": 1224,
-    "test/hall-worth.test.ts": 26000,
+    "test/hall-worth.test.ts": 45000,
     "test/hall-sphere.test.ts": 1650,
     "test/hall-nova.test.ts": 950,
     "test/forest-road.test.ts": 5700,

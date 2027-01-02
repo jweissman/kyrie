@@ -661,6 +661,7 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **The quay is as hard as the hall** (OR-14437), within a level: more who throw and shoot come there, and by the furthest door.
 - **No foe stands in a wall or a stream** (OR-14437), in the grove or on the terraces: they come in on ground that is walked on, and a crowd presses nobody through a wall. The terraces' low hedges are gone round, and shot over.
 - **Each spell is seen at work on the page of one's things** (OR-14442): in the place that it stands in, with its charms, and in any other that it is held over, before it is put there. Whoever is bound by the rope has it about the arms and the feet.
+- **A web is spun where the most of them are, and never past a wall** (OR-14446).
 
 ## Next to land
 

@@ -11,7 +11,7 @@ describe('what a spell does in play', () => {
   });
   for (const spell of Object.keys(HallLessons.all) as SpellId[]) {
     test(`${spell} is not under its floor, and what is wanted of it besides is wanted yet`, async () => {
-      const worth = await HallWorth.tells('late', spell, { runs: 1, seconds: 20 }), wants = HallWorth.wants[spell];
+      const worth = await HallWorth.tells('late', spell, { runs: 2, seconds: 20 }), wants = HallWorth.wants[spell];
       expect(worth.cast).toBeGreaterThan(0);
       expect(HallWorth.under(worth, HallWorth.floors[spell])).toEqual([]);
       const done = Object.entries(wants ?? {}).filter(([end, n]) => !HallWorth.under(worth, { [end]: n }).length);

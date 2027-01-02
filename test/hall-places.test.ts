@@ -90,6 +90,18 @@ describe('a spell by the place that it stands in (DR-758)', () => {
       expect(of(played('aura', [rat([20, 0])], [], { seconds: 2, spell }), kind)).toEqual([]);
     }
   });
+  test('a web goes where the most of them are on this side of a wall, and is never spun past one', () => {
+    const wall = (x: number): Ground => ({ stood: at => at, clear: ([a], [b]) => a < x === b < x });
+    const spun = (ground: Ground): Place[] => {
+      const all = [[3.5, 0], [4, 1], [4.5, -1], [5, 0], [7, 0], [7, 2], [8, 0], [9, 0], [9, 1]] as const;
+      const fight = new HallFight('walled', ground, HallCast.you([0, 0]), { foes: all.map(at => rat([...at])), slots: [] });
+      fight.slots.holds(['web'], {}, { web: 'area' });
+      return of(Array.from({ length: 2 * HallClock.ticks }, () => fight.on([0, 0])).flat(), 'spins').map(r => r.at);
+    };
+    expect(spun(open).map(([x]) => x)).toEqual([expect.closeTo(7.2)]);
+    expect(spun(wall(6)).map(([x]) => x)).toEqual([expect.closeTo(5.9)]);
+    expect(spun(wall(3))).toEqual([]);
+  });
   test('a field for a blow is laid only then: grease they slide away in, hail about one, a web on whoever struck', () => {
     for (const spell of ['grease', 'ice_storm'] as const) {
       const near = [rat([0.8, 0], 2), rat([-2, 0])], all = played('reaction', near, [], { seconds: 4, spell });

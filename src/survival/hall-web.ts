@@ -15,9 +15,10 @@ export class HallWeb extends HallRested implements Stands {
   readonly ability = 'web';
   // The books' twenty feet about its middle, in squares.
   static readonly far = 4;
-  // How far off its edge is from whoever spins it; for how many it waits; how many seconds one stays; and how many to
-  // the next. The same of one on whoever strikes, who is in it and whoever they strike is not; and of the small ones.
-  private static readonly is = { far: this.far, off: 3.2, least: 3, lasts: 24, every: 8 } as const;
+  // How far off its edge is from whoever spins it at the most, and at the least; for how many it waits; how many
+  // seconds one stays; and how many to the next. The same of one on whoever strikes, who is in it and whoever they
+  // strike is not; and of the small ones.
+  private static readonly is = { far: this.far, off: 3.2, near: 0.6, least: 3, lasts: 24, every: 8 } as const;
   private static readonly answer = { off: 0.3, least: 1, lasts: 12 } as const;
   // near: how near somebody must be that any is left.
   private static readonly trail = { far: 1.6, off: 0.4, least: 0, lasts: 7, every: 1.6, near: 7 } as const;
@@ -26,7 +27,7 @@ export class HallWeb extends HallRested implements Stands {
   all: Spun[] = [];
   private many = 0;
   constructor(private readonly around: Around, private readonly trails = false) { super(); }
-  private in({ at, far }: Spun, body: Body): boolean {
+  private in({ at, far }: Pick<Spun, 'at' | 'far'>, body: Body): boolean {
     return HallSpace.far(body.at, at) <= far && this.around.ground.clear(at, body.at);
   }
   on(tick: number): void {
@@ -52,9 +53,16 @@ export class HallWeb extends HallRested implements Stands {
   private spins(tick: number): void {
     const { around, around: { player: { at: own }, ground }, by, trails } = this, [x, y] = own;
     const { far, off, lasts, every, least } = { ...HallWeb.is, ...by && HallWeb.answer, ...trails && HallWeb.trail };
-    const [dx, dy] = by ? HallSpace.way(own, by.at) : around.back(), out = far + off;
-    const at = ground.stood([x + dx * out, y + dy * out], 0.3);
-    if (around.foes().filter(f => f.slow === undefined && HallSpace.far(f.at, at) <= far).length < least) { return; }
+    const [dx, dy] = by ? HallSpace.way(own, by.at) : around.back();
+    const free = around.foes().filter(f => f.slow === undefined);
+    const all = (by || trails ? [off] : [off, (off + HallWeb.is.near) / 2, HallWeb.is.near]).map(edge => {
+      const at = ground.stood([x + dx * (far + edge), y + dy * (far + edge)], 0.3);
+      const clear = ground.clear(own, at);
+      return { at, many: clear ? free.filter(this.in.bind(this, { at, far })).length : -1 };
+    });
+    // Where the most of them are whom it would reach, and of those alike the furthest off; and never past a wall.
+    const { at, many } = all.reduce((a, b) => b.many > a.many ? b : a);
+    if (many < least) { return; }
     if (trails && (this.all.some(w => HallSpace.far(w.at, at) < far * 1.5)
       || !around.foes().some(f => HallSpace.far(f.at, own) < HallWeb.trail.near))) { return; }
     const web = { id: ++this.many, at, far, until: tick + lasts * HallClock.ticks, held: new Set<string>() };

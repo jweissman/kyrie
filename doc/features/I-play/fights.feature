@@ -2865,6 +2865,15 @@ Feature: Fights that cost
     Sources: OR-14445 (the lead, 2 January, from a run played to level 14; DR-776)
     Status: closed (2 Jan): from the eleventh level on, each of 178 spells offered in twelve runs would have gone to the one place
 
+  @OR-14446 @P1
+  Scenario: A web is spun where the most of them are, and never past a wall
+    Spec: test/hall-places.test.ts
+    In: a spell by the place that it stands in (DR-758)
+    Test: a web goes where the most of them are on this side of a wall, and is never spun past one
+    Sources: OR-14446 (the lead, 2 January; the floor of OR-14412 showed it)
+    Status: closed (2 Jan): it lay seven squares behind whoever spun it, be there a wall between or not. From the kept crowd of the sixteenth
+      level 23 webs of 23 met somebody, where with the crowd no longer jammed in walls 7 of 24 had
+
   @OR-14280 @P1
   Scenario: Two foes of a run ask for other feet than a rat does: one keeps off, and one is slow and goes to the sparks
     Spec: test/hall-foes.test.ts
