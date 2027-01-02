@@ -42,10 +42,9 @@ export class Spoken {
     const discoveries = feedback.discoveries.filter((_, i) => taught.has(feedback.learned?.[i] ?? ''));
     const kept = { ...feedback, discoveries, learned, leads: [] };
     if (!feedback.fromFacts) { return kept; }
-    const { ids, warning } = feedback.fromFacts;
+    const { ids } = feedback.fromFacts;
     const words = discoveries.filter((_, i) => ids.includes(learned![i]!));
-    if (warning) { words.push(warning); }
-    return { ...kept, fromFacts: { ids: ids.filter(id => taught.has(id)), warning },
+    return { ...kept, fromFacts: { ids: ids.filter(id => taught.has(id)) },
       result: FictionalTime.prose(words.join(' ')) };
   }
   // A word said to someone that may not come off is told by its roll, then by what they say back (OR-850): the roll

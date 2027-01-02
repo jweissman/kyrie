@@ -1,5 +1,8 @@
 import { PresentationResources } from '../ports/presentation-resources';
-import type { CampaignView } from '../campaign-view'; import type { CampaignEvent } from '../record';
+import type { CampaignView } from '../campaign-view';
+import { type CampaignEvent, Services } from '../record';
+import type { ActionFeedback } from './action-feedback';
+import { ToldConsequences } from './told-consequences';
 import { type Call, type Objective, type Predicate, World, ModuleWriter, ObservationText } from 'kyr-lang';
 import { Undertakings } from './undertakings';
 import { Acquaintance } from './acquaintance';
@@ -104,32 +107,27 @@ export class Outmatched {
   static stranger(campaign: CampaignView, who: string): boolean {
     return Strangers.unmet({ campaign }, { id: who, name: CompanySenses.label(campaign, who) });
   }
-  // What the one who gave an aim says of it, where its fight is beyond the company as it stands, one or several
+  // What the one who gave an aim (giver) says of it, where its fight is beyond the company as it stands, one or several
   // (DR-707): by those aims just taken. Once of each band, not again as the aim's next part is given: had, the aims
   // held before, of which any that somebody gave had its warning then.
-  static warning(campaign: CampaignView, event: CampaignEvent, taken: { id: string }[],
-    had: readonly { id: string }[] = []): string | undefined {
-    const w = campaign.world, giver = campaign.operator(event.action)?.speaker;
-    const given = this.of(campaign, taken), told = this.of(campaign, had);
+  static warning(campaign: CampaignView, giver: string, taken: readonly Objective[], had: readonly Objective[]):
+    string | undefined {
+    const w = campaign.world;
     // Nobody warns the company of their own people, nor of themselves (Morrow, asked for his price at the grate, had
     // said "Not on your own" of the fight with Kell, whom he had set on it).
-    if (!giver || !this.past(campaign, given, told)
+    if (!this.past(campaign, taken, had)
       .some(b => b !== giver && !w.test(ModuleWriter.call('allied', giver, b)))) { return undefined; }
     const hand = this.hand(campaign), helper = hand?.gone ? undefined : hand;
     // Someone where the company stands is pointed to, never placed (Finnan, in her own house, had said "Thea at
     // Finnan's house is looking for work").
-    const here = helper && helper.at === CompanyRecall.where(campaign, giver);
+    const here = helper && helper.at === Knowing.here(campaign);
     return this.words(campaign, here ? 'here' : helper ? 'help' : 'alone')
       .replace('{giver}', ObservationText.label(w, giver))
       .replace('{helper}', helper ? ObservationText.label(w, helper.who) : '')
       .replace('{where}', helper ? ObservationText.label(w, helper.at) : '');
   }
-  private static of(campaign: CampaignView, aims: readonly { id: string }[]): Objective[] {
-    const ids = new Set(aims.map(a => a.id));
-    return (campaign.module.objectives ?? []).filter(o => ids.has(o.id));
-  }
   // The bands that these aims go to, and that no aim held before did which somebody gave, beyond the company.
-  private static past(campaign: CampaignView, given: Objective[], had: Objective[]): string[] {
+  private static past(campaign: CampaignView, given: readonly Objective[], had: readonly Objective[]): string[] {
     const alone = Recourses.alone(campaign);
     const said = new Set(had.filter(o => AimGiver.of(campaign, o).length).flatMap(o => Recourses.bands(campaign, o)));
     return given.flatMap(o => Recourses.bands(campaign, o)).filter(b => !said.has(b)
@@ -143,4 +141,44 @@ export class Outmatched {
   }
   private static readonly plain: Warned = { help: 'Ask {helper}, at {where}, to go with you.',
     here: 'Ask {helper} to go with you.', alone: 'The fight may be beyond you alone.' };
+  // An aim given whose fight is beyond the company is said so by whoever gave it (OR-64, DR-707; warning): on
+  // the first page after their talk, once the company has read what the aim is, and never on a page of the talk, which
+  // holds the answer and what can be said next. What a talk gave is read from its turns in the record, each
+  // with what it
+  // wrote, so that no account is kept of a warning owed. Said as the company goes, where that takes it from them.
+  static warned(campaign: CampaignView, event: CampaignEvent, arisen: readonly { id: string }[]):
+    Pick<ActionFeedback, 'warned'> {
+    const op = campaign.operator(event.action);
+    if (Services.turn(op)) { return {}; }
+    const talk = this.talk(campaign, event), by = op?.speaker, now = new Set(by ? arisen.map(a => a.id) : []);
+    if (!talk.length && !now.size) { return {}; }
+    const held = Undertakings.held(campaign);
+    const given = held.flatMap(o => {
+      const giver = now.has(o.id) ? by : this.giver(campaign, o, talk);
+      return giver ? [{ o, giver }] : [];
+    });
+    const had = held.filter(o => !given.some(g => g.o === o));
+    for (const giver of new Set(given.map(g => g.giver))) {
+      const text = this.warning(campaign, giver, given.filter(g => g.giver === giver).map(g => g.o), had);
+      if (text) { return { warned: { text: this.near(campaign, giver) ? text : `As you go, ${text}`, by: giver } }; }
+    }
+    return {};
+  }
+  // The turns of a talk that came straight before an act: none, where another act came between.
+  private static talk(campaign: CampaignView, event: CampaignEvent): CampaignEvent[] {
+    const log = campaign.history, first = ToldConsequences.units(campaign, event)[0]!, out: CampaignEvent[] = [];
+    let i = log.findLastIndex(e => e === first || (e.action === first.action && e.elapsed === first.elapsed)) - 1;
+    for (; i >= 0 && Services.turn(campaign.operator(log[i]!.action)); i--) { out.push(log[i]!); }
+    return out;
+  }
+  // Who gave an aim on one of these turns: whoever it was said to, where it wrote something that the aim is held by.
+  private static giver(campaign: CampaignView, aim: Objective, talk: readonly CampaignEvent[]): string | undefined {
+    const by = new Set(AimGiver.calls(aim.when).map(c => World.format(c)));
+    const turn = talk.find(e => campaign.changed(e).changes.some(c => c.sign === '+'
+      && by.has(World.format(ModuleWriter.call(c.name, ...c.args)))));
+    return turn && campaign.operator(turn.action)?.speaker;
+  }
+  private static near(campaign: CampaignView, who: string): boolean {
+    return CompanyRecall.where(campaign, who) === Knowing.here(campaign);
+  }
 }

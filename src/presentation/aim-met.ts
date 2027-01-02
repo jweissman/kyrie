@@ -59,8 +59,9 @@ export class AimMet {
   // One that lapsed is said to have, before what is followed now: the chance is gone, and nothing was won. One put off
   // waits for what is followed now: the wall the crypt goes on by had been "past doing" for the silver taken up beside
   // it, and stood among the company's aims thirty pages on (returner-v3-3, P49 and P82; OR-13478).
-  static lines({ given, ...on }: Pick<ActionFeedback, Followed | 'given'>): ExchangeLine[] {
-    return [...this.followed(on), ...(given ?? []).map(aim => ({ text: `An aim to take up: ${aim}`, kind: 'change' as const }))];
+  static lines({ given, warned, ...on }: Pick<ActionFeedback, Followed | 'given' | 'warned'>): ExchangeLine[] {
+    return [...this.followed(on), ...(given ?? []).map(aim => ({ text: `An aim to take up: ${aim}`, kind: 'change' as const })),
+      ...warned ? [{ ...warned, kind: 'speech' as const }] : []];
   }
   private static named(aim: string): string {
     return !aim ? '.' : `: ${AimSaid.doing(aim) ? this.led(aim) : aim}.`;

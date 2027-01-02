@@ -46,9 +46,7 @@ export class PlaceRest {
   // with and each says what it costs: two rows to each of them had made the company's own pages two and three beside
   // every place of a town, and whoever looks about had turned them at each who joined (OR-14249).
   private static along({ screen }: RestingPage['frame'], own: Choice[]): Choice[] {
-    const theirs = own.some(c => TalkFocus.orders.has(c.does ?? ''))
-      ? screen.party.flatMap(m => m.terms ? HeroPage.faced(screen, m.terms.who) ?? [] : []) : [];
-    return theirs.length ? [...own.filter(c => !TalkFocus.orders.has(c.does ?? '')), ...theirs] : own;
+    return [...own, ...HeroPage.along(screen)];
   }
   // The question's pages: the four, those its counted rows turn to, the rest by kind; then the company's own, which are
   // the person lens's (OR-8198), on pages after the rest and never turned to by next. The waits and rests are neither

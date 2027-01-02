@@ -62,6 +62,7 @@ export class WatchLoop {
   // On a journey, every watch but the last is spent on the way; the company arrives for the last.
   private static watches(host: WatchHost, action: Operator, { before, combat, journey, page }: Passing) {
     const npc: TickDecision[] = [], happenings: Happening[] = [];
+    if (host.persistent) { page?.parting(host, happenings); }
     const player = host.playerActor, watches = WatchLoop.spend(host, ActionTime.minutes(action, before));
     const watch = Interruption.begin(host.world, action, player, host.tickState.current.elapsed);
     let why: BrokenBy | undefined, present = Arrivals.present(host.world, player), asking = Comers.present(host);

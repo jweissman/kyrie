@@ -3,6 +3,7 @@ import type { CampaignEvent } from '../record/command-event';
 import { Services } from '../record/services';
 import { AwaitedWord } from './awaited-word';
 import type { Campaign } from './campaign';
+import { Happenings } from './happening';
 import { OneStory } from './one-story';
 
 type Said = NonNullable<CampaignEvent['perceptions']>;
@@ -55,13 +56,8 @@ export class TalkOver {
     if (AwaitedWord.by(before, who)) { return []; }
     const free = before.apply([this.ended(who, player)]);
     return LineIndex.of(before.module.observations).placed(who).filter(o => o.aspect === 'hearsay' && o.anchor === 'near'
-      && free.test(o.when)).map(o => ({ id: o.id, kind: 'observation', text: this.asWent(ObservationText.render(o.text,
+      && free.test(o.when)).map(o => ({ id: o.id, kind: 'observation', text: Happenings.asWent(ObservationText.render(o.text,
       free, true)) }));
-  }
-  // Told where the company has come to, and said where it was: "Cedric has news for you" on the green, and Cedric at
-  // his counter.
-  private static asWent(text: string): string {
-    return `As you go, ${text.replace(/^(?:The|An?) /, the => the.toLowerCase())}`;
   }
   // Whether an act is somebody's: spoken with them, or done with them.
   private static theirs(op: Operator, who: string): boolean {

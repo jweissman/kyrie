@@ -2,6 +2,7 @@ import { EngineOwned, EntityIndex, LineIndex, ModuleWriter, PutQuestions, QueryI
   type Operator, type Predicate, type World, type WorldRule } from 'kyr-lang';
 import { InstalledBy } from '../installed-by';
 import type { CampaignEvent } from '../record/command-event';
+import { Services } from '../record/services';
 import { EventDelta } from '../record/event-delta';
 import { Anchoring } from './anchoring';
 import { CampaignTick } from './campaign-tick';
@@ -13,6 +14,8 @@ import type { Hears, Host, Telling } from './one-story';
 // Up from the crypt with the founder's tub, a company had been told by the shrine-keeper, in the one breath, of a party
 // gone in for a king's horn, of the bed there was for it, since it had left the founder his bracers, and of the seed he
 // lent every farm.
+// Nor is anybody's said on a turn of a talk, which holds the answer and what can be said next: it is for the company's
+// next act that is none, and where that takes it away from whoever has it to say, is said as it goes.
 // What answers an act done where they are is that act's own; nor does a question put wait here (OneStory), nor what
 // they have called the company over to hear, nor what the clock has a part in, nor a warning of who lies in wait, nor
 // anything done to the company; and what one story has them say is one thing, as its author wrote it.
@@ -23,6 +26,7 @@ export class OneVoice {
     const { world, playerActor: player } = host, { rule, binding } = t;
     const said = OneVoice.speaker(rule) ?? '', by = binding[said] ?? said;
     if (!by || !player || !this.unasked(host, t)) { return false; }
+    if (Services.turn(this.act) && hears(rule, binding)) { return true; }
     // Kept back, and the company gone from them: it is for the next time.
     if (!hears(rule, binding)) {
       return rule.anchor === 'near' && Anchoring.perceives(this.before, player, by, 'near');
@@ -37,6 +41,27 @@ export class OneVoice {
       .map(([effects, b]) => ({ rule: r, binding: b, effects, instance: r.id }))
       .some(x => this.unasked(host, x) && hears(r, x.binding)));
   }
+  // What a talk alone kept back, as the company goes off straight from a turn of it: one word of somebody's there, as
+  // the world stood before it went. hears: whether it would have heard one there.
+  owed(host: Host, hears: Hears): Telling | undefined {
+    const { before } = this, { playerActor: player, history } = host, last = history?.at(-1);
+    if (!player || !last || !OneVoice.turned(before, last) || !this.came(host.world, player)) { return undefined; }
+    const here = before.one('at', player);
+    for (const rule of before.module.rules ?? []) {
+      const said = rule.say && OneVoice.speaker(rule);
+      if (!said || (!said.startsWith('?') && before.one('at', said) !== here)) { continue; }
+      for (const [effects, binding] of CampaignTick.solved(rule, before)) {
+        const of = Object.values(binding), instance = of.length ? `${rule.id}@${of.join(',')}` : rule.id;
+        const t = { rule, binding, effects, instance }, told = host.tickState?.current.standing?.[instance];
+        if (told === undefined && before.one('at', binding[said] ?? said) === here && this.unasked(host, t)
+          && hears(rule, binding)) { return t; }
+      }
+    }
+    return undefined;
+  }
+  private static turned({ module }: World, event: CampaignEvent): boolean {
+    return Services.turn(LineIndex.of(module.actions).get(event.action.split('(')[0]!));
+  }
   // Whether a word said on the last act had been kept back for another of theirs: since anything it turns on, they have
   // told the company something of another story. A journey through where they are goes on past it, and tells it where
   // it ends (Travel.aside): the keeper's thanks for a quiet crypt, kept back for a bed there was to let, had stopped
@@ -44,6 +69,7 @@ export class OneVoice {
   static kept({ world, history = [] }: Host, rule: WorldRule): boolean {
     const by = this.speaker(rule), earlier = history.slice(0, -1), rules = LineIndex.of(world.module.rules);
     if (!by || Reads.names(world.module, [rule.when]).some(n => this.clock.has(n))) { return false; }
+    if (earlier.length && this.turned(world, earlier.at(-1)!)) { return true; }
     return earlier.slice(this.since({ world, history: earlier }, rule) + 1).some(e => e.perceptions?.some(p => {
       const other = p.kind === 'event' ? rules.get(p.id.split('@')[0]!) : undefined;
       return !!other && this.speaker(other) === by && this.apart(other, rule);

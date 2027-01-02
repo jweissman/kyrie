@@ -1,6 +1,12 @@
 // The acts had of somebody for coin or work, by name (TalkFocus sets them apart for trading; TalkOver holds a talk
 // open for them).
 export class Services {
+  // A turn of a talk: something asked of somebody, or an answer given them. Its page is theirs: what they say to it,
+  // and what can be said next. What else there is to tell waits for the next act that is none (OneVoice,
+  // Outmatched.warned).
+  static turn(op: { topic?: unknown; answers?: unknown } | undefined): boolean {
+    return !!op && !!(op.topic || op.answers);
+  }
   // What is told to one who has joined, and not said in a talk with them: to wait where they are, or that the company
   // parts with them (people.kyr). It stands on their own page (HeroPage), and no page of a place or a talk has it.
   static readonly orders: ReadonlySet<string> = new Set(['hold_here', 'part_with', 'pay_off']);

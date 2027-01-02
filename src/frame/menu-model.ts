@@ -17,6 +17,7 @@ import { MapWays } from '../presentation/map-ways';
 import { WalkRows } from '../presentation/walk-rows';
 import { RowPerson } from '../presentation/row-person';
 import { RehearsalRows } from '../presentation/rehearsal-view';
+import { Services } from '../record';
 import type { SheetPage } from './sheet-menu';
 
 // A journey under way: from where, to where, by what way and how long. Said while the engine works it out, never
@@ -61,7 +62,10 @@ export class MenuModel {
     // Each talk's row done by its command (MenuTree.turning: the owner's one "Talk to" row, OR-1451).
     const glance = frame.leaf.glance, kept = { ...found, near: this.taking(found.near, glance),
       far: this.taking(found.far, glance),
-      subjects: found.subjects.map(x => ({ ...x, choices: x.choices.map(MenuTree.turning) })),
+      // Nor what one of the company is told to do (Services.orders): their own page has it, one press from here
+      // (HeroPage.faced), and two rows to each who joined had been two verbs more of every place.
+      subjects: found.subjects.map(x => ({ ...x, choices: x.choices.filter(c => !Services.orders.has(c.does ?? ''))
+        .map(MenuTree.turning) })),
       // The spells to prepare are the caster's own page's, first of what waits there to be decided (SheetMenu): the
       // row here opened that page and did nothing, and stood on 62 pages of the 164 of four first hours (OR-12934).
       you: found.you.filter(c => !/^prepare:/.test(c.id))

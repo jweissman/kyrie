@@ -24,7 +24,7 @@ export class AimGiver {
     return of;
   }
   // What a condition asks to be so, leaving out what it asks not to be.
-  private static calls(p: Predicate): Call[] {
+  static calls(p: Predicate): Call[] {
     return p.kind === 'call' ? [p] : p.kind === 'and' || p.kind === 'or' ? [p.left, p.right].flatMap(x => this.calls(x))
       : [];
   }

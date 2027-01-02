@@ -107,6 +107,10 @@ export class HeroPage {
     const m = party.find(x => x.terms?.who === who);
     return m && { id: `${who}#page`, label: m.name, tone: 'company', command: `view:hero:${m.id}` };
   }
+  // Each who goes with the company and can be told to wait or parted with here, as the row that opens their page.
+  static along(screen: Pick<Screen, 'party'>): Choice[] {
+    return screen.party.flatMap(m => m.terms && this.told(m).length ? this.faced(screen, m.terms.who) ?? [] : []);
+  }
   // Each by the one name there is room for at their feet, but where two of them share it.
   private static others({ party }: Shown, shown?: MemberRow): Choice[] {
     const all = party.map(p => Words.given(p.name));
