@@ -6,7 +6,7 @@ import { wells } from '../effects/well-shader';
 // grow from the ground are bent from their foot; those on a bough go with it, and tremble; those that are loose lie.
 export const leafCorners = `#version 300 es
 precision highp float; layout(location=0) in vec4 put4; layout(location=1) in vec4 look; layout(location=2) in float dark;
-invariant gl_Position; uniform vec4 when, well, rows, course[12]; out vec3 at, n; out vec2 on; flat out vec3 told;
+invariant gl_Position; uniform vec4 when, well, rows, bough, course[12]; out vec3 at, n; out vec2 on; flat out vec3 told;
 ${seeing}${Breeze.words}${wells}
 void main() {
   vec2 c = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float kind = look.x, t = when.x, size = put4.w, own = fract(dot(put4.xyz, vec3(3.1, 7.7, 5.3)));
@@ -36,9 +36,9 @@ void main() {
   n = normalize(X * d.x + vec3(0., .2, 1.) * (d.y * .8 + .35) + vec3(0., .5, .2));
   on = (vec2(mod(kind, 4.), floor(kind / 4.)) + c * vec2(.5, -.5) * .985 + .5) / vec2(4., 2.);
   told = vec3(kind, look.z, abs(dark) * (.86 + .28 * own));
-  // Those that are over whoever plays go one by one, each whole.
+  // Those that are over whoever plays go one by one, each whole. bough: how far over their feet the lowest of those is.
   vec3 root = look.w < 0. ? p : put4.xyz; vec4 middle = put(root); vec2 page2 = (middle.xy * .5 + .5) * page.zw;
-  float here = dark < 0. || looks.w > .5 ? 1. : left(well, vec3(root.z - flip.z - (grown ? .6 : 2.2), root.y - rows.z, 0.), page2), goes = smoothstep(-.12, .12, here - .13 - .8 * fract(own * 7.3));
+  float here = dark < 0. || looks.w > .5 ? 1. : left(well, vec3(root.z - flip.z - (grown ? .6 : bough.x), root.y - rows.z, 0.), page2), goes = smoothstep(-.12, .12, here - .13 - .8 * fract(own * 7.3));
   at = root + (at - root) * goes; gl_Position = goes < .02 ? vec4(2., 2., 2., 1.) : put(at);
 }`;
 const shape = `uniform sampler2D leaves; in vec2 on;

@@ -228,6 +228,7 @@
     "test/crossing-order.test.ts": 922,
     "test/crow-route-country.test.ts": 26528,
     "test/crown-sold.test.ts": 14633,
+    "test/crowns-open.test.ts": 620,
     "test/crypt-led.test.ts": 15884,
     "test/cure-wounds.test.ts": 938,
     "test/cut-order.test.ts": 2670,
