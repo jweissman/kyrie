@@ -1,9 +1,11 @@
 /// <reference lib="dom" />
 /// <reference lib="dom.iterable" />
-import { Plate, type View } from './plate';
-import { Sitter, type Focus, type Pose, type Study } from './sitter';
+import { Heads } from './heads';
+import { Plate } from './plate';
+import { Sitter, type Focus, type Pose } from './sitter';
 
 class Workshop {
+  private readonly heads = new Heads();
   private readonly model = document.querySelector<HTMLSelectElement>('#model')!;
   private readonly focus = document.querySelector<HTMLSelectElement>('#focus')!;
   private readonly wear = document.querySelector<HTMLSelectElement>('#wear')!;
@@ -20,6 +22,7 @@ class Workshop {
   private sitter!: Sitter;
   private request = 0;
   private static label(name: string): string {
+    if (name.startsWith('sitting-')) { return Workshop.label(name.slice(8)); }
     if (name === 'woman') { return 'Human · female'; }
     if (name === 'human') { return 'Human · male'; }
     return name[0]!.toUpperCase() + name.slice(1).replaceAll('_', ' ');
@@ -60,7 +63,13 @@ class Workshop {
       });
     }
     this.controls();
-    this.choose(this.names.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'woman');
+    const id = location.hash.slice(1);
+    const heads = id.startsWith('head/') || (!id && document.body.hasAttribute('data-heads'));
+    this.choose(this.names.includes(id) ? id : 'woman');
+    if (heads) { this.showHeads(true, id.slice(5)); }
+    document.getElementById('switch')!.addEventListener('click', () => {
+      this.showHeads(!!document.getElementById('heads')!.hidden, this.model.value);
+    });
     new ResizeObserver(() => this.refresh()).observe(this.large);
   }
   private static button(id: string, name: string, image: boolean): HTMLButtonElement {
@@ -92,6 +101,19 @@ class Workshop {
     document.getElementById('full')!.addEventListener('click', () => large.requestFullscreen());
     document.getElementById('full')!.hidden = !document.fullscreenEnabled;
   }
+  private showHeads(open: boolean, id: string): void {
+    this.gallery(false);
+    document.getElementById('heads')!.hidden = !open;
+    document.getElementById('sitters')!.hidden = !open;
+    document.getElementById('models')!.hidden = open;
+    document.getElementById('desk')!.hidden = open;
+    document.getElementById('switch')!.textContent = open ? 'Full figure' : 'Head studies';
+    document.querySelector('h1')!.textContent = open ? 'Head studies' : 'Figure studies';
+    if (open) { this.heads.open(id); } else {
+      this.all.replaceChildren();
+      this.choose(this.heads.current);
+    }
+  }
   private frame(focus: Focus): void {
     this.focus.value = focus;
     this.yaw.value = focus === 'left' ? '-75' : focus === 'right' ? '75' : this.sitter.human ? '28' : '65';
@@ -107,8 +129,8 @@ class Workshop {
     this.frame('whole');
   }
   private load(): void {
-    const sitter = this.sitter = new Sitter(this.model.value, this.wear.value);
-    this.wear.hidden = !sitter.human;
+    const sitter = this.sitter = this.heads.model(this.model.value, this.wear.value);
+    this.wear.hidden = !sitter.human || !!sitter.look.sitting;
     for (const option of this.focus.options) { option.disabled = option.index >= 2 && !sitter.human; }
     document.getElementById('name')!.textContent = Workshop.label(sitter.id);
     document.querySelector('#hand span')!.textContent = sitter.human ? 'Right hand' : 'From above';
@@ -137,45 +159,36 @@ class Workshop {
       title.textContent = group;
       this.all.append(title);
       for (const name of names) {
-        const button = Workshop.button('all', name, true), sitter = new Sitter(name);
+        const button = Workshop.button('all', name, true), sitter = this.heads.model(name);
         button.addEventListener('click', () => { this.choose(name); window.scrollTo(0, 0); });
         const view = { yaw: sitter.human ? 0.45 : 1.24, pitch: 0.22, focus: 'whole', mode: 'Lit', zoom: 1 } as const;
         const canvas = button.querySelector('canvas')!;
         canvas.className = 'lit';
-        Workshop.draw(canvas, sitter.study('stand', 0.25), view, [340, 280]);
+        Plate.paint(canvas, sitter.study('stand', 0.25), view, [340, 280]);
       }
     }
-  }
-  private static draw(canvas: HTMLCanvasElement, study: Study, view: View, size?: [number, number]): void {
-    const dpr = Math.min(2, Math.max(1.25, devicePixelRatio));
-    const [w, h] = size ?? [Math.round(canvas.clientWidth * dpr), Math.round(canvas.clientHeight * dpr)];
-    if (!w || !h) { return; }
-    const { pixels } = new Plate(w, h).draw(study, view);
-    canvas.width = w;
-    canvas.height = h;
-    canvas.getContext('2d')!.putImageData(new ImageData(pixels, w, h), 0, 0);
   }
   private refresh(): void {
     cancelAnimationFrame(this.request);
     this.request = requestAnimationFrame(() => this.render());
   }
   private render(): void {
-    if (!this.all.hidden) { return; }
+    if (!this.all.hidden || !this.large.clientWidth) { return; }
     const { sitter, mode, large } = this, study = sitter.study(this.pose, this.phase.valueAsNumber / 100);
     const rad = Math.PI / 180, focus = this.focus.value as Focus;
     const view = { yaw: this.yaw.valueAsNumber * rad, pitch: this.pitch.valueAsNumber * rad,
       focus, mode, zoom: this.zoom.valueAsNumber / 100 };
     large.classList.toggle('sil', mode === 'Silhouette');
-    Workshop.draw(large, study, view);
-    Workshop.draw(document.querySelector('#face canvas')!, study,
+    Plate.paint(large, study, view);
+    Plate.paint(document.querySelector('#face canvas')!, study,
       { focus: 'head', yaw: sitter.human ? 0.32 : 0.82, pitch: 0.12, mode: 'Lit', zoom: 1.33 });
-    Workshop.draw(document.querySelector('#hand canvas')!, study,
+    Plate.paint(document.querySelector('#hand canvas')!, study,
       { focus: sitter.human ? 'right' : 'whole', yaw: 1.35, pitch: sitter.human ? 0.17 : 1.34, mode: 'Lit', zoom: 1 });
     for (const button of document.querySelectorAll<HTMLButtonElement>('#modes button, #poses button')) {
       button.setAttribute('aria-pressed', String(button.value === mode || button.value === this.pose));
       const canvas = button.querySelector('canvas'), pose = button.value as Pose;
       if (!canvas) { continue; }
-      Workshop.draw(canvas, sitter.study(pose, this.poses[pose] / 100),
+      Plate.paint(canvas, sitter.study(pose, this.poses[pose] / 100),
         { ...view, focus: 'whole', zoom: 1, mode: 'Silhouette' });
     }
   }

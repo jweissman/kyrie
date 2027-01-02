@@ -3,14 +3,15 @@ import { BeastPlayed } from '../../web/arenas/beasts/beast-played';
 import { Beasts } from '../../web/arenas/beasts/beasts';
 import { BirdBone } from '../../web/arenas/beasts/bird-frame';
 import { FourBone } from '../../web/arenas/beasts/four-frame';
+import { Likenesses } from '../../web/arenas/beasts/likenesses';
 import { PeopleMesh } from '../../web/arenas/beasts/people-mesh';
 import { Peoples } from '../../web/arenas/beasts/peoples';
 import { Rig } from '../../web/arenas/beasts/rig';
 import { SnakeBone } from '../../web/arenas/beasts/snake-frame';
 import { TwoBone } from '../../web/arenas/beasts/two-frame';
-import { Bone } from '../../web/arenas/figure/bones';
+import { Bone, Bones } from '../../web/arenas/figure/bones';
 import { FigureMesh } from '../../web/arenas/figure/figure-mesh';
-import { Looks, type Look } from '../../web/arenas/figure/inks';
+import { Looks, type Face, type Look } from '../../web/arenas/figure/inks';
 import { Mesh, type Made } from '../../web/arenas/figure/mesh';
 import { PersonPlayed, type Played } from '../../web/arenas/figure/played';
 import { Poses } from '../../web/arenas/figure/poses';
@@ -26,6 +27,7 @@ export interface Study { points: Point[]; faces: number[][]; head: number }
 
 export class Sitter {
   static readonly groups = {
+    Sittings: Object.keys(Likenesses.all),
     People: ['woman', ...Peoples.names],
     'Four legs': ['hall_rat', ...this.kind('four')],
     'Birds & bats': this.kind('bird'), 'Serpents & kin': this.kind('snake'), 'Two legs': this.kind('two'),
@@ -47,7 +49,8 @@ export class Sitter {
   readonly limit: number;
   readonly parts: Record<string, number> = {};
   readonly human: boolean;
-  constructor(readonly id: string, dress = 'Tunic') {
+  readonly look: Look;
+  constructor(readonly id: string, dress = 'Tunic', face?: Face) {
     const beast = Object.hasOwn(Beasts.all, id) ? Beasts.all[id as keyof typeof Beasts.all] : undefined;
     const rat = id === 'hall_rat', poses = Sitter.poses;
     let look: Look;
@@ -70,14 +73,17 @@ export class Sitter {
           skin: [150, 116, 104], eye: [13, 10, 9] } };
         this.played = new RatPoses(poses);
       } else {
-        const dressed = Peoples.dressed(id === 'woman' ? 'human' : id, { n: id === 'woman' ? 2 : 0,
+        const dressed = Likenesses.find(id) ? Peoples.dressed('human', { sitting: id })
+          : Peoples.dressed(id === 'woman' ? 'human' : id, { n: id === 'woman' ? 2 : 0,
           ...id === 'woman' && { build: 'woman' },
-          ...dress === 'Robe' && { robe: true }, ...dress === 'Guard' && { soldier: true, arms: 'blade', body: 'leather' } });
+          ...dress === 'Robe' && { robe: true },
+          ...dress === 'Guard' && { soldier: true, arms: 'blade', body: 'leather' } });
         look = dressed.look;
         this.played = new PersonPlayed(poses, dressed.stance);
       }
     }
-    this.row = Looks.row(look);
+    this.look = face ? { ...look, face } : look;
+    this.row = Looks.row(this.look);
     for (const name of look.parts) {
       const [first, count] = this.mesh.parts[name]!;
       this.parts[name] = count;
@@ -101,11 +107,25 @@ export class Sitter {
     const i = p[12]! * 4, ink: V = [row[i]! * p[13]!, row[i + 1]! * p[13]!, row[i + 2]! * p[13]!];
     return { at: [x * wide, y * wide, z * tall], bone, normal, ink };
   }
+  // The shared rest pose keeps the eyes level across stances.
+  bust(): Study {
+    const study = this.posed(Bones.of(Bones.rest));
+    // Omit the held spear from the profile. Leave the neck and shoulders in frame.
+    if (this.parts.spear) {
+      const [first, count] = this.mesh.parts.spear!;
+      const spear = new Set(this.mesh.faces.subarray(first * 3, (first + count) * 3));
+      study.faces = study.faces.filter(face => !spear.has(face[0]!));
+    }
+    return study;
+  }
   study(pose: Pose, part: number): Study {
     const pace = pose === 'run' ? 1 : pose === 'walk' ? 0.3 : 0, swing = pose === 'strike' ? part : 0;
     const [i, j, t] = this.played.pose({ of: this.id, facing: 0, pace, gone: part * this.strides[pace === 1 ? 1 : 0]!,
       swing, bites: swing, hurt: pose === 'hurt' ? part : 0, lies: pose === 'fall' ? part : 0 }, part * 3.2);
     const a = Sitter.poses.row(i), b = Sitter.poses.row(j);
+    return this.posed(a, b, t);
+  }
+  private posed(a: Float32Array, b = a, t = 0): Study {
     const bones = Array.from({ length: a.length / 12 }, (_, k) =>
       Array.from({ length: 12 }, (__, n) => a[k * 12 + n]! * (1 - t) + b[k * 12 + n]! * t));
     const points: Point[] = [];

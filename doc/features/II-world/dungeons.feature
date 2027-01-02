@@ -1494,6 +1494,8 @@ Feature: Dungeons and sites
       and turns any one about, with the creatures made as it is (test/beasts-browser.test.ts).
       The workshop (bun scripts/models/build.ts) draws every model in six poses. Both human builds share their clothes,
       grips and stance (DR-748, test/beasts.test.ts). The body count includes the shoulders (test/small/figure-mesh.test.ts)
+      Nine heads take their measures, colours and details by sitting id. Each can be turned beside its painting and
+      tried at either end of each measurement (DR-755, DR-756, test/beasts.test.ts)
     Status: open (1 Jan)
     When: M22-beta, Game
 
