@@ -39,7 +39,8 @@ export class PlayTranscript {
       // Of several fights, the last's (bout): each fight's end is its own, though its words are another's (OR-8701).
       ...last.map(text => ({ text, concluded: true as const, ...f.downed ? { down: f.downed } : {},
         ...f.bout === undefined ? {} : { bout: f.bout } })),
-      ...(c.moved ? [] : f.observations).map(PlayTranscript.as), ...[...f.events, ...asks].map(this.worded)];
+      ...(c.moved ? [] : f.observations).map(PlayTranscript.as),
+      ...[...f.events, ...asks, ...f.warned ? [f.warned] : []].map(this.worded)];
     const told = Narration.tidy(lines.filter((l, i) => l.text
       && lines.findIndex(o => o.text === l.text && o.bout === l.bout) === i),
       fight ? event.combat.filter(e => e.type === 'action').length : 0);

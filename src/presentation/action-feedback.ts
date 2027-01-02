@@ -9,13 +9,12 @@ import type { CampaignView } from '../campaign-view'; import { ToldWitness, type
 import { PlayerView, type PlayerSnapshot } from './player-view'; import { Chronicle } from './chronicle';
 import { CombatPresenter } from './combat-presenter';
 import { Fought } from './fought'; import { LightWaning } from './light-waning'; import { Presence } from './presence';
-import { Outmatched } from './outmatched';
 import { Stories } from './stories';
 import { FictionalTime } from '../time';
 import { EntityIndex, LineIndex, type Operator, type Predicate, ObservationText, Delta } from 'kyr-lang';
 import { Itineraries } from './itinerary';
 import { Telling } from '../narrative/telling'; import { Days } from '../narrative/days'; import { Answers } from '../narrative/answers';
-import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken'; import { AimMet } from './aim-met'; import { LitPlace } from './lit-place'; import { ToldConsequences } from './told-consequences';
+import { RuleWords } from '../narrative/rule-words'; import { Spoken, type Greeted } from './spoken'; import { AimMet } from './aim-met'; import { Outmatched } from './outmatched'; import { LitPlace } from './lit-place'; import { ToldConsequences } from './told-consequences';
 type Observed = NonNullable<CampaignView['module']['observations']>[number];
 
 // A line of what happened, made from its event: what it is (a roll, a level, something seen through:
@@ -53,7 +52,10 @@ export interface ActionFeedback {
   viewed?: (SightPart | null)[];
   // Of the discoveries, each one's fact, in step with them (Spoken.kept keeps a talk's by the facts its topic teaches).
   learned?: string[];
-  fromFacts?: { ids: string[]; warning?: string };
+  fromFacts?: { ids: string[] };
+  // What the giver of an aim says of its fight, where that is beyond the company (Outmatched.warned):
+  // told after the aim.
+  warned?: { text: string; by: string };
   // Of the events, what came with the purse changing (RuleWords.paying): told as a change, never held for room.
   paid?: string[];
   // Whether the result is how a fight ended, which is told after its blows; and who of the company it left down, said
@@ -471,16 +473,13 @@ export class ActionFeedbackView {
     const result = answered ?? facts ?? (fallback === 'arrival' ? `You arrive at ${after.location?.name}.` :
       fallback === 'wait' ? FictionalTime.waited(before.elapsed, after.elapsed) : !combat.length && changed[0] ? FictionalTime.prose(changed[0].text) : '');
     const resources = FeedbackResources.changed(before, after);
-    // An aim given whose fight is beyond a company alone is said so by whoever gave it (OR-64; see Outmatched), taken
-    // or offered to take up (OR-248): Eamon warns a lone mage of the quarry as he tells of it.
-    const warned = Outmatched.warning(campaign, event, [...taken, ...arose.arisen], before.objectives);
     return { resources, attempt: this.attempt(campaign, event, before),
-      result: FictionalTime.prose(warned ? `${result} ${warned}`.trim() : result), ...fallback && !warned ? { fallback } : {},
+      result: FictionalTime.prose(result), ...fallback ? { fallback } : {},
       time: this.time(before, { elapsed: event.elapsed, minutes: after.minutes }),
       immediate: [...combat, ...waning.map(text => ({ text })), ...Chronicle.witnessed(campaign, before, event)
         .map(e => ({ text: `You witness: ${e.text}`, witnessed: e.text }))],
       ...this.ran(event, names, waning), discoveries: learned.map(k => shown.get(k.id) ?? k.text),
-      ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id), warning: warned } } : {},
+      ...facts !== undefined ? { fromFacts: { ids: unsaid.map(k => k.id) } } : {},
       learned: learned.map(k => k.id), ...this.leads(campaign, learned, new Set(before.knowledge.map(k => k.id))),
       ...!response && battleResult ? { ended: true, ...FightFates.downed(event.combat, before, after),
         ...this.bout(event) } : {}, ...FightFates.told(event.combat, before, after),
@@ -497,6 +496,7 @@ export class ActionFeedbackView {
       ...this.opened(before, after, old), ...this.closed(before, after),
       ...AimMet.of(before, after, () => ToldConsequences.units(campaign, event)),
       ...AimMet.given(after, Undertakings.taken(campaign, event.action, arose.arisen)),
+      ...Outmatched.warned(campaign, event, arose.arisen),
       shown: before.observations.map(o => o.text), ...LitPlace.lit(before, after) };
   }
   // What could be done before it: to talk again to somebody whose talk it ended (TalkOver) is nothing an act opened.

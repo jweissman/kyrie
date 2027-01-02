@@ -1,10 +1,11 @@
 import { EngineOwned, ModuleWriter, PutQuestions, Reads, type Change, type Operator, type World, type WorldRule }
   from 'kyr-lang';
 import type { CampaignEvent } from '../record/command-event';
-import { CampaignTick } from './campaign-tick';
+import { CampaignTick, type TickHost } from './campaign-tick';
 import { Happenings, type Happening } from './happening';
 import { OneVoice } from './one-voice';
-import type { RuleTold } from './rule-telling';
+import { Membership } from './membership';
+import { RuleTelling, type RuleTold } from './rule-telling';
 
 // What a rule would do and tell now, and of what: its instance, each binding its own identity for the trace and for
 // whoever hears the rule.
@@ -58,6 +59,18 @@ export class OneStory {
       && (told.some(h => OneStory.long(h.text)) || this.answered(host, hears));
     if (waits) { this.waited.set(t.instance, host.world); }
     return waits;
+  }
+  // What a talk had kept back (OneVoice.owed), done and told as the company goes off from it, before its way's time has
+  // passed: it had waited for the company to come again, and a shrine-keeper's asking for a horn might wait for good.
+  parting(host: TickHost, happenings: Happening[]): void {
+    const t = this.voice.owed(host, (r, b) => CampaignTick.heard(host, r, [this.before], b));
+    const told = host.tickState?.current;
+    if (!t || !told) { return; }
+    const { rule, binding, effects, instance } = t, prior = host.world;
+    const next = prior.apply(CampaignTick.yielding(host, rule, effects));
+    host.commitPaid(next, { rule: rule.id });
+    happenings.push(Happenings.went(Happenings.heard(instance, RuleTelling.of(told, rule, instance), rule,
+      { prior, next, effects, player: host.playerActor, binding, you: Membership.you(host) })));
   }
   // Whether a rule is somebody's question that would be their second turn in the one breath: put as they answer or are
   // asked something, unless what was said opened it, in its own story ("'Good. And will you carry it?'"); or put over

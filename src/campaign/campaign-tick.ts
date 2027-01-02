@@ -406,7 +406,7 @@ export class CampaignTick {
   // beside her, as did one near her in the watch her routine moved her, and its latch spent it unheard (the Grand
   // Tour's friction 2, GTR-02). What the company perceived in none of them it did not hear: that is news, told later.
   // One near a variable (`Rule r near ?who`) is heard near whoever its binding gives (Wapshott's Circus friction 3).
-  private static heard(host: RuleHost, rule: WorldRule, worlds: World[],
+  static heard(host: RuleHost, rule: WorldRule, worlds: World[],
     binding: Record<string, string> = {}): boolean {
     const player = host.playerActor, place = rule.place?.startsWith('?') ? binding[rule.place] : rule.place;
     if (!player || !worlds.at(-1)!.test(ModuleWriter.call('able', player))) { return false; }
@@ -423,7 +423,7 @@ export class CampaignTick {
   // routine: Rupert, asked to come and tell his mother, walked off to the King's Bath at two, the Banns at Hessel's
   // friction 5, whose forty routines each said "and not following") does not take them anywhere else. One that ends
   // the following (Gosse's bear put back in her pen) does.
-  private static yielding(host: RuleHost, rule: WorldRule, effects: Change[]): Change[] {
+  static yielding(host: RuleHost, rule: WorldRule, effects: Change[]): Change[] {
     const player = host.playerActor, world = host.world, ties = ['following', 'travelsWith'];
     const held = ties.filter(t => world.relates(t));
     if (!player || !held.length || effects.some(c => ties.includes(c.call.name))) { return effects; }

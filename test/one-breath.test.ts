@@ -75,4 +75,22 @@ describe('one breath of a talk', () => {
       expect(Breath.told(t)).toContain('Will you see to the rats?');
     }
   });
+  // Of a hand short of bushel, Samwise had answered, and told in the same breath of a party gone in for a king's horn:
+  // the page of a talk holds the answer and what can be said next, and the other story is told once it is left.
+  it('holds an answer and no word of another story, which is told once, on the first page after the talk', async () => {
+    const horn = `Place lane "the lane" is room outdoors.
+      Passage gap "the gap" is path between yard and lane.
+      Entity horn: fact "a party went in for the horn".
+      Rule tells when at(party, yard) and not knows(party, horn)
+        says "'A party went in for the horn,' says Gek." teaches horn { Assert toldBy(party, gek, horn). }`;
+    const about = `Topic about with gek "Tell Gek that Hal is dead" when not knows(actor, dead) once {
+        Says "'Dead,' says Gek.". On discuss { Assert knows(actor, dead). } }
+      Topic who with gek "Ask who saw it" when knows(actor, dead) once { Says "'Nobody,' says Gek.". }`;
+    for (const [after, told] of [['wait', /^(?!As you go).*went in for the horn/], ['go(t__gap,t__lane)', /As you go, .*went in for the horn/]] as const) {
+      const t = await Breath.yard(`${horn} ${about}`), pages: string[] = [];
+      for (const act of ['t__about', 't__who', after, 'wait']) { await t.perform(act); pages.push(Breath.told(t)); }
+      expect(pages.map(p => p.includes('the horn'))).toEqual([false, false, true, false]);
+      expect(pages[2]).toMatch(told);
+    }
+  });
 });

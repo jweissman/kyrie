@@ -25,7 +25,11 @@ class Quarry {
       Called.town(r.session).like(/^Ask {innkeeper} about the old quarry$/)]) {
       s = await RunnerFind.act(r, s, label);
     }
-    return s.scene.lines.join(' ');
+    // The warning is told on the first page after the talk, never beside the answer (the aim is read before it).
+    const answer = s.scene.lines.join(' ');
+    expect(answer).not.toContain('on your own');
+    s = await RunnerFind.act(r, s, /^(Take your leave|Wait a while)/);
+    return `${answer} ${s.scene.lines.join(' ')}`;
   }
   // Following the quarry's aim, what the place leads with for it: the reasons of its four.
   static async led(calling: string): Promise<string[]> {

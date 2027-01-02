@@ -84,6 +84,9 @@ describe('somebody hired for a week', () => {
     const own = Hire.place(t, Hire.place(t).page.own).rows, giles = t.screen.party.find(m => m.terms)!;
     expect(own.map(r => [r.label, r.command])).toEqual([['Your character', 'view:hero'],
       ['Giles Marsh', `view:hero:${giles.id}`]]);
+    // And the place's own menu asks neither: both are on the page that row opens.
+    const menu = MenuTree.of({ screen: t.screen, leaf: t.leaf });
+    expect(menu.choices.map(r => r.label).filter(l => /wait here|^Part with/.test(l))).toEqual([]);
     expect(HeroPage.of(t.screen, giles.id, HeroPage.part)!.rows.map(r => r.label)).toEqual(['Wait here',
       'Part with Giles', 'Back']);
   }, 30000);

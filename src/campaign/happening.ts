@@ -30,6 +30,15 @@ export class Happenings {
     return effects.length > 0 && !told.lines?.some(l => l.by)
       && effects.every(({ kind, call }) => kind === 'assert' && call.name === 'at' && call.args[0] !== player);
   }
+  // Told where the company has come to, and said where it was: "Cedric has news for you" on the green, and Cedric at
+  // his counter.
+  static asWent(text: string): string {
+    return `As you go, ${text.replace(/^(?:The|An?) /, the => the.toLowerCase())}`;
+  }
+  static went(h: Happening): Happening {
+    return { ...h, text: this.asWent(h.text),
+      ...h.lines ? { lines: h.lines.map((l, i) => i ? l : { ...l, text: this.asWent(l.text) }) } : {} };
+  }
   static heard(id: string, say: string, rule: WorldRule,
     at: { prior: World; next: World; effects: Change[]; player: string | undefined;
       binding: Record<string, string>; you?: string }): Happening {
