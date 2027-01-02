@@ -127,7 +127,7 @@ export class HallTide {
       const stood = ground.stood(at, round);
       if ((at[0] - x) * dx + (at[1] - y) * dy < 0.7 * HallSpace.far(at, [x, y]) * Math.hypot(dx, dy)) { continue; }
       if (at[0] > 1 && at[1] > 1 && at[0] < size[0] - 1 && at[1] < size[1] - 1
-        && Math.hypot(stood[0] - at[0], stood[1] - at[1]) < 0.01) { return at; }
+        && !ground.stopped?.(at) && Math.hypot(stood[0] - at[0], stood[1] - at[1]) < 0.01) { return at; }
     }
     return undefined;
   }
