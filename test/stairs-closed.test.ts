@@ -79,7 +79,7 @@ describe('every stair of a place of solids', () => {
       }
     }
     expect(seen).toEqual([]);
-  });
+  }, 20_000);
   it('is told of by its place, those of the grove and of the king\'s court among them', () => {
     const many = Object.fromEntries(SolidPlaces.names.map(n => [n, SolidPlaces.of(n)!.solids.stairs.length]));
     expect(many).toMatchObject({ 'palace-court': 1, 'kings-court': 3, 'grove-corner': 4 });

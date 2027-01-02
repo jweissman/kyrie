@@ -2,10 +2,8 @@ import { Candles } from './candles';
 import type { FloorPlan, PlanFixture, Point } from './plan-types';
 import { PlanSolids } from './plan-solids';
 import { PointedAt } from './pointed-at';
-import type { StructureThing } from './structure-types';
+import { LooseMade, type Stuff } from './loose-made';
 
-// What a thing is made of, for whoever would break it.
-export type Stuff = 'wax' | 'wood' | 'clay' | 'iron' | 'stone' | 'cloth';
 // Something that stands on a floor and is no part of it: it may be pushed, thrown or broken. name: as it is pointed at
 // (Pointed). kind: which of the pictures of it is its own (LooseLook). at: its middle on the floor, in squares. turn:
 // how many sixteenths of a whole turn it stands clockwise from how it is pictured first, lying across the page with its
@@ -18,11 +16,7 @@ export interface Loose { name: string; kind: string; at: Point; turn: number; fo
 export class LooseThings {
   static readonly turns = 16;
   // Of each kind that is loose: what it is made of, and how heavy a square of it is.
-  static readonly made: Partial<Record<StructureThing, readonly [Stuff, number]>> = { chair: ['wood', 15],
-    gabledchair: ['wood', 18], pegchair: ['wood', 27], latticechair: ['wood', 14],
-    bentchair: ['wood', 11], bronzechair: ['wood', 36], sailchair: ['wood', 9], stool: ['wood', 8],
-    crate: ['wood', 40], barrel: ['wood', 70], urn: ['clay', 15], candles: ['wax', 6], bench: ['wood', 25],
-    shelf: ['wood', 110], bier: ['stone', 500], chest: ['wood', 60], table: ['wood', 40], books: ['cloth', 9] };
+  static readonly made = LooseMade.of;
   // The floor with none of it there, and all that was; and the gems, which are fast in their places and are pictured by
   // themselves because each is dark or lit. The names are those it has with everything in its place.
   static apart(plan: FloorPlan): { floor: FloorPlan; loose: Loose[]; looks: Map<string, PlanFixture>;
@@ -59,7 +53,7 @@ export class LooseThings {
   // The same thing lying across the page, facing the foot of it.
   private static first(f: PlanFixture): PlanFixture {
     const [long, deep] = this.long(f);
-    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.prop && { prop: f.prop },
+    return { kind: f.kind, at: [0, 0, long, deep], facing: 1, ...f.high !== undefined && { high: f.high }, ...f.prop && { prop: f.prop },
       ...f.laid && { laid: f.laid } };
   }
   // One that lies the other way than it faces is turned as it lies.

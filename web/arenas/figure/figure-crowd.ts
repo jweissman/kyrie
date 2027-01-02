@@ -14,7 +14,7 @@ export interface Sight { left: number; top: number; unit: number; canvas: readon
 // Somebody: where they stand, how high off the floor, and which way they face; the two poses they are between and how
 // far (Poses.at); how they look, by number; and how far they lean along the floor, so much to each of their height.
 export interface Somebody { at: readonly [number, number]; up?: number; facing: number;
-  pose: readonly [number, number, number]; look: number; leans?: readonly [number, number] | undefined }
+  pose: readonly [number, number, number]; look: number; leans?: readonly [number, number] | undefined; light?: number }
 interface Given { vao: WebGLVertexArrayObject; wires: number; parts: Made['parts'] }
 // Those who have a part on, as they lie in the buffer, and the faces that part is of.
 interface Group { from: number; many: number; first: number; faces: number; open: boolean }
@@ -154,7 +154,7 @@ export class FigureCrowd {
         const i = n++ * each;
         room[i] = at[0]; room[i + 1] = at[1]; room[i + 2] = one.up ?? 0; room[i + 3] = one.facing;
         room[i + 4] = pose[0]; room[i + 5] = pose[1]; room[i + 6] = pose[2]; room[i + 7] = look;
-        room[i + 8] = leans?.[0] ?? 0; room[i + 9] = leans?.[1] ?? 0;
+        room[i + 8] = leans?.[0] ?? 0; room[i + 9] = leans?.[1] ?? 0; room[i + 10] = one.light ?? 1;
       }
       if (n > from) { this.groups.push({ from, many: n - from, first, faces, open }); }
     }

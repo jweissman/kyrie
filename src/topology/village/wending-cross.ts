@@ -3,6 +3,7 @@ import type { Laid } from '../arenas/arena-types';
 import { Squares, type Rect } from '../city/squares';
 import { Ward } from '../city/ward';
 import { WardFloors, type WardFloor } from '../city/ward-floors';
+import { WendingLaid } from './wending-laid';
 import { WendingPlan, type House } from './wending-plan';
 
 // Wending Cross as it is walked (DR-752, OR-14420): the ground with the houses that stand open on it, and what lies over
@@ -31,12 +32,12 @@ export class WendingCross {
   }
   // Whether the ground is gone on at a place.
   static ground(x: number, y: number): boolean {
-    const { in: within, over, climbs, things, furniture, walls, hedges, trees } = WendingPlan;
+    const { in: within, over, climbs, parapets, walls, hedges, trees } = WendingPlan;
     if (climbs.some(c => within(c.at, x, y))) { return true; }
-    if (Object.values(things).some(t => t.on && !t.up && within(t.on, x, y)) || furniture.some(f => within(f, x, y))) { return false; }
     const house = this.all.find(h => within(h.at, x, y));
     if (house) { return this.room(house, house.inner, [x, y]); }
     if (walls.some(([a, b, c, d]) => within([a, b, Math.max(1, c - a), Math.max(1, d - b)], x, y))) { return false; }
+    if (parapets.some(p => within(p, x, y))) { return false; }
     if (Object.values(over).some(o => within(o, x, y))) { return true; }
     return WendingPlan.bank(x, y) > 0.35 && WendingPlan.risen(x, y) < 0.03
       && !hedges.some(h => WendingPlan.off(h, x, y) < 0.8) && !trees.some(([a, b]) => Math.hypot(a - x, b - y) < 0.72);
@@ -62,6 +63,7 @@ export class WendingCross {
     for (const [id, { stair }] of Object.entries<House>(WendingPlan.houses)) {
       if (stair) { ward.stair(`${id}_stair`, 1, stair.at, (stair.up + 2) % 4 as 0 | 1 | 2 | 3); }
     }
+    ward.lays(0, ...WendingLaid.ground).lays(1, ...WendingLaid.above);
     ward.end(0, [1, 44, 1, 4], 'west_lane').end(0, [98, 60, 1, 4], 'east_road').end(1, [98, 7, 1, 2], 'common');
     return new WardFloors({ ...ward.record({ id: 'wending-cross', principle: 'three ways about a green', land: 'under',
       theme: 'palace' }), masses: [] }, this.floors);

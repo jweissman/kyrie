@@ -101,7 +101,8 @@ vec3 warmed(vec3 c, float a, vec4 fire) {
 }
 void main() {
   vec4 c = texture2D(shown, at);
-  c.rgb = form.x < -1.0 ? min(vec3(c.a),
+  // In the open, by day, they are as bright as the ground that they stand on.
+  c.rgb = form.x < -2.99 ? min(vec3(c.a), c.rgb * (-form.x - 3.0)) : form.x < -1.0 ? min(vec3(c.a),
     mix(vec3(dot(c.rgb, vec3(0.34, 0.5, 0.16))), c.rgb, form.x < -1.99 ? 1.0 : 0.62)
       * vec3(1.02, 1.0, 0.95) * (form.x < -1.99 ? 1.6 : 1.0 - 1.45 * (form.x + 1.0)))
     : form.x < 0.0 ? mix(c.rgb, vec3(0.97, 0.92, 1.0) * c.a, -form.x)

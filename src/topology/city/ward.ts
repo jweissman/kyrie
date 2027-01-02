@@ -21,7 +21,7 @@ export class Ward {
   private readonly marks: StructureMark[] = [];
   private readonly stairs: { id: string; upper: number; at: Rect; down: Side }[] = [];
   private readonly ends: { floor: number; at: Rect; id?: string }[] = [];
-  private readonly things: { kind: StructureThing; floor: number; at: Rect; facing: Side }[] = [];
+  private readonly things: (Omit<StructureFixture, 'room'> & { floor: number })[] = [];
   // laid: what its floors are laid in, each by its number, of a ward whose low walls stand only where there is a drop
   // (WardEdges); one of them that is not told is of its own stone's flags. With none, every floor is of setts, and has
   // a low wall about all of it. storey: how high its own floors are over one another, where that is not as elsewhere.
@@ -66,6 +66,11 @@ export class Ward {
   thing(kind: StructureThing, floor: number, [x, y, w = 1, h = 1]: readonly [number, number, number?, number?],
     facing: Side = 1): this {
     this.things.push({ kind, floor, at: [x, y, w, h], facing });
+    return this;
+  }
+  // Something told of whole: with a name of its own, or as high as it stands (StructureFixture).
+  lays(floor: number, ...all: readonly Omit<StructureFixture, 'room'>[]): this {
+    for (const { at, ...told } of all) { this.things.push({ ...told, floor, at }); }
     return this;
   }
   static box([x, y, w, h]: Rect): Point[] { return [[x, y], [x + w, y], [x + w, y + h], [x, y + h]]; }
@@ -139,7 +144,7 @@ export class Ward {
     })];
   }
   private fixtures(rooms: readonly { room: StructureRoom }[]): StructureFixture[] {
-    return this.things.map(({ kind, floor, at, facing }) =>
-      ({ kind, room: this.room(rooms, floor, Ward.near([at[0], at[1]])), at, facing }));
+    return this.things.map(({ floor, at, ...told }) =>
+      ({ ...told, room: this.room(rooms, floor, Ward.near([at[0], at[1]])), at }));
   }
 }
