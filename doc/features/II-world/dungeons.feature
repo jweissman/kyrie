@@ -2576,6 +2576,15 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
+  @OR-14440 @P3 @requirement
+  Scenario: A house is designed by hand, its walls, floors and furniture laid from a palette
+    Wanted: "before too long it would be nice to have a `~` menu for special commands ... `/build` could open a doodad palette and let you start drawing walls/floors/furniture" | the owner, 1 January
+      (asks/2027-01-01-fights-anywhere-and-a-scene-designer.md; DR-772)
+    How: a menu of commands, and in it a designer that writes the record a place is made from; what is laid is walked in at once. "More just something
+      for the register" for now. Acceptance: somebody who has not seen it draws a house of three rooms in ten minutes, and walks in it
+    Status: open (1 Jan)
+    When: M22-beta, World
+
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet
     Wanted: "try to think about other ways to give character/verisimilitude" | the owner, 31 December
