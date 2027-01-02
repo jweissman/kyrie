@@ -1,3 +1,4 @@
+import { KeptLoop } from './spells/kept-loop';
 import { pick } from './grain';
 import { laid } from './summed-light';
 
@@ -26,7 +27,7 @@ float cloud(vec2 p) { return noise(p) + 0.5 * noise(p * 2.0 + 7.0) + 0.25 * nois
 // The edges between cells: an angular grain.
 float shards(vec2 p) {
   vec2 i = floor(p), f = fract(p); float one = 9.0, two = 9.0;
-  for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
+  ${KeptLoop.of('y', -1, 2)} ${KeptLoop.of('x', -1, 2)}
     vec2 o = vec2(x, y); float d = length(o + pick(i + o) - f);
     if (d < one) { two = one; one = d; } else { two = min(two, d); }
   } }

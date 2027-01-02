@@ -1,3 +1,4 @@
+import { KeptLoop } from './kept-loop';
 import { WardShape } from './ward-shape';
 
 const [half, top, foot, high, bow, thick, horn, round] = WardShape.told;
@@ -41,7 +42,7 @@ vec2 seed(float i) {
 // Which piece of it a place is in, and how far it is from that one's edge.
 vec2 piece(vec2 p) {
   float one = 9.0, two = 9.0, which = 0.0;
-  for (int i = 0; i < ${breaks.into}; i++) {
+  ${KeptLoop.of('i', 0, breaks.into)}
     float d = length(p - seed(float(i)));
     if (d < one) { two = one; one = d; which = float(i); } else { two = min(two, d); }
   }
@@ -99,7 +100,7 @@ void main() {
   } else {
     // Broken: each piece flies off from where it was struck, turns, and falls.
     bool inward = self.y > 5.0; float t = inward ? self.y - 10.0 : self.y, gone = 1.0 - smoothstep(0.35, 1.0, t / ${breaks.lasts.toFixed(2)}), near = form.y < 0.0 ? -1.0 : 1.0;
-    for (int i = 0; i < ${breaks.into}; i++) {
+    ${KeptLoop.of('i', 0, breaks.into)}
       float k = float(i); vec2 own = any(k + 20.0), o = seed(k), from = put(o), out_ = from - put(turned.xy);
       vec2 fly = out_ * (2.2 + 2.0 * own.x) + vec2(own.y - 0.5, 0.5 + own.x) * 0.9 + vec2(form.x, -form.y) * (inward ? -2.6 : -0.35);
       float held = 1.0 - exp(-t * 5.0), turn = (own.x - 0.5) * 9.0 * t, a = cos(turn), b = sin(turn);

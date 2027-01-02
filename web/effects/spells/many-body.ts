@@ -1,3 +1,4 @@
+import { KeptLoop } from './kept-loop';
 import { noise } from '../effect-shader';
 
 // What the many spells of the hall are drawn with besides fire and bits (DR-737): what goes straight, what hangs in
@@ -70,7 +71,7 @@ export const pool = `${noise}
 // Rime: each cell of it a star of six feathers, with barbs along every one.
 float rime(vec2 p) {
   vec2 i = floor(p), f = fract(p), near = vec2(9.0); float own = 0.0;
-  for (int y = -1; y <= 1; y++) { for (int x = -1; x <= 1; x++) {
+  ${KeptLoop.of('y', -1, 2)} ${KeptLoop.of('x', -1, 2)}
     vec2 o = vec2(x, y), c = pick(i + o), v = f - o - c; if (dot(v, v) < dot(near, near)) { near = v; own = c.x; }
   } }
   float r = length(near), off = abs(fract(atan(near.y, near.x) * 0.9549 + own) - 0.5) * r * 1.047;
@@ -114,7 +115,9 @@ void main() {
   if (k < 0.5) {
     c = slick(at, edge + 0.08 * noise(at * 0.7 - own), own);
   } else if (k < 1.5) {
-    q += 0.2 * vec2(noise(q * 1.3), noise(q * 1.3 + 31.0)); float thick = noise(q * 0.9 + 3.0), feathers = max(rime(q * 1.05) * smoothstep(-0.9, 0.5, thick), 0.7 * rime(q * 2.3 + 5.0)), much = smoothstep(1.05, 0.5, edge + 0.18 * noise(q * 2.3));
+    q += 0.2 * vec2(noise(q * 1.3), noise(q * 1.3 + 31.0)); float thick = noise(q * 0.9 + 3.0), feathers = 0.0, much = smoothstep(1.05, 0.5, edge + 0.18 * noise(q * 2.3));
+    ${KeptLoop.of('i', 0, 2)}
+      float one = rime(i < 1 ? q * 1.05 : q * 2.3 + 5.0); feathers = max(feathers, one * (i < 1 ? smoothstep(-0.9, 0.5, thick) : 0.7)); }
     c = vec4(mix(vec3(0.44, 0.58, 0.76), vec3(0.86, 0.94, 1.02), feathers), much * (0.2 + 0.1 * noise(q * 1.7) + 0.5 * feathers));
   } else if (k < 2.5) { c = cracks(at, r); } else {
     edge = r + 0.3 * noise(at / form.x * 1.6 + own) + 0.1 * noise(at / form.x * 5.0 + own);

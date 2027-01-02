@@ -30,6 +30,11 @@ export class PiecePainter {
   // Those of them that whoever begins a run has in their hand, a mage or a warrior.
   static readonly soon: readonly Shaders[] = (['bolt', 'boltTail', 'boltBurst', 'boltLeft', 'bit', 'steelCut'] as const)
     .map(of => PiecePainter.wants.find(w => w.source === PiecePainter.sources[of])!);
+  // Those that a card may take longer over than a frame, by how long it took: where there is a fight they are made in
+  // the dark before it, since none can be made in parts and the page stands still for each.
+  static readonly large: readonly Shaders[] = (['fireBody', 'wardBody', 'pool', 'nova', 'roll', 'fireJet', 'globeBody',
+    'webSilk', 'ray', 'globePane', 'fireFloor'] as const)
+    .map(of => PiecePainter.wants.find(w => w.source === PiecePainter.sources[of])!);
   private static readonly none: Four = [0, 0, 0, 1];
   private static readonly stood = [0, 1, 0] as const;
   private readonly quads: Quads;

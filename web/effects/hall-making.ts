@@ -47,6 +47,11 @@ export class HallMaking {
     ...[light, shine].map(source => ({ source })), ...HallMaking.boxed([figure, shade, mark])];
   // How many frames go by from one to the next, so that the hand is not held for all of them together.
   private static readonly breath = 4;
+  // For how long at the most a fight is held back for its spells, the large ones first, in milliseconds; and how long
+  // goes by from one that is left to the next while a page is read.
+  private static readonly dark = 950;
+  private static readonly apart = 40;
+  private last = -Infinity;
   private frames = 0;
   private begun = false;
   constructor(private readonly card: GlCard, private readonly sheet: FigureSheet) {}
@@ -69,8 +74,11 @@ export class HallMaking {
     // Where there is a fight, those that a run begins with are there before anything is seen.
     const soon = fought ? [...HallMaking.lit, ...HallMaking.boxed([outline, pictures]), ...PiecePainter.soon] : [];
     if (idle()) { this.card.asked([...first, ...more]); } else { this.card.asked(soon); }
-    await Promise.all([this.all([...first, ...soon], wait, () => true),
-      this.begun ? undefined : this.crowd(wait)]);
+    const { large } = PiecePainter;
+    if (fought) { this.card.asked([...large, ...spells]); }
+    await Promise.all([this.all([...first, ...soon], wait, () => true), this.begun ? undefined : this.crowd(wait)]);
+    const until = performance.now() + HallMaking.dark;
+    if (fought) { await this.all([...large, ...spells], wait, () => performance.now() < until); }
     await this.all(more, wait, idle);
   }
   private async all(all: readonly Shaders[], wait: Wait, go: () => boolean): Promise<void> {
@@ -91,7 +99,9 @@ export class HallMaking {
     // The card is at all of them from the first frame there is, by threads of its own; the last of each is done here.
     if (fought && !wants.asked) { wants.asked = true; card.asked(all); }
     const spell = left && !rest.includes(left) && !PiecePainter.soon.includes(left);
-    if (left && (rests || !spell && ++this.frames % HallMaking.breath === 0)) { card.made(left); }
+    const at = performance.now(), due = rests ? at - this.last > HallMaking.apart : !spell
+      && ++this.frames % HallMaking.breath === 0;
+    if (left && due && card.made(left)) { this.last = at; }
     const [flames, water, net, mirrors, throws] = [of.flames, of.water, of.net, of.mirror, of.thrown]
       .map(all => all.every(s => card.has(s))) as [boolean, boolean, boolean, boolean, boolean];
     const now = { flames, water, net, mirror: mirrors, thrown: throws };

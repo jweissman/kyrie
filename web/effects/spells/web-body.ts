@@ -1,3 +1,4 @@
+import { KeptLoop } from './kept-loop';
 import { noise } from '../effect-shader';
 
 // How what burns of it looks, by for how long it has: it glows before the fire, and is eaten after it.
@@ -19,7 +20,7 @@ const rope = `
 void rope() {
   float hemp = step(150.0, form.w), s = mix(form.x, form.y, at.y), loops = max(0.0, -turned.z), x = at.x / mix(1.0, 0.35 + 0.65 * sin(3.14 * at.y), loops), age = mix(turned.x, turned.y, at.y), own = form.w - 200.0 * hemp, best = -9.0, side = 0.0, whole = 0.0;
   float rest = max(0.0, turned.w - s), frays = max(0.0, turned.z) * exp(-rest * 2.6), splays = max(exp(-min(s, rest) * 5.0) * (1.0 - hemp), frays), thick = 0.34 + 0.16 * noise(vec2(s * 2.7, own)) + 0.46 * splays;
-  for (int k = 0; k < 5; k++) {
+  ${KeptLoop.of('k', 0, 5)}
     float n = float(k) * 1.2566 + own, turn = n + s * mix((1.3 + 0.4 * sin(n * 3.0)) / (0.3 + splays), 11.0, hemp);
     // Frayed, each strand goes its own way, thins, and ends where it will.
     float ends = rest - 0.5 * fract(n * 7.31) * max(0.0, turned.z), thins = 1.0 - 0.72 * frays; if (ends < 0.0) { continue; }
@@ -29,7 +30,7 @@ void rope() {
     float high = 0.6 * cos(turn) + sqrt(1.0 - d * d); if (high > best) { best = high; side = d; }
   }
   float fine = noise(vec2(s * 9.0, x * 1.5 + own)), seen = whole * 0.97;
-  for (int k = 0; k < 3; k++) {
+  ${KeptLoop.of('k', 0, 3)}
     float n = float(k) * 2.3 + own; seen = max(seen, (0.5 - 0.4 * hemp) * smoothstep(0.09, 0.02, abs(x - 0.95 * noise(vec2(s * 1.9 + n, n * 5.0)))));
   }
   float shade = clamp(0.5 + 0.3 * frays + 0.24 * max(best, -0.1) - 0.24 * side + 0.16 * fine, 0.0, 1.0);

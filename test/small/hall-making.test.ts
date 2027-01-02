@@ -1,4 +1,4 @@
-import { expect, test } from 'bun:test';
+import { expect, spyOn, test } from 'bun:test';
 import type { Arena } from '../../web/arenas/arena-types';
 import type { FigureSheet } from '../../web/effects/figure-sheet';
 import type { GlCard, Shaders } from '../../web/effects/gl-card';
@@ -52,7 +52,7 @@ test('the hall comes in with its floor, its light and whoever plays, and the res
   expect(came).toEqual(['flames', 'water', 'net', 'mirror', 'thrown']);
   expect(making.people).toBe(1);
 });
-test('nobody at a door waits for a spell, and none is made as a hall is walked; in a fight they are while a level is chosen', async () => {
+test('nobody at a door waits for a spell, and none is made as a hall is walked; what a slow card has not made before a fight it makes while a level is chosen', async () => {
   // A brazier that is walked by burns with the spells' own flame (OR-14413): it is the hall's here.
   const burns = flame, making = new Making(), spells = (): number =>
     making.wants.spells.filter(s => s.source !== burns && Making.in(making, s)).length;
@@ -60,11 +60,23 @@ test('nobody at a door waits for a spell, and none is made as a hall is walked; 
   await making.ahead(true, { waited: true });
   walks();
   expect([making.hall.ready(making.wants).thrown, spells()]).toEqual([true, 0]);
+  // A card so slow that each thing asked of it takes a fifth of a second: the fight is held back for a few, the large
+  // ones first, and for no longer.
+  let ms = 0;
+  const clock = spyOn(performance, 'now').mockImplementation(() => ms += 200);
   await making.ahead(false, { fought: true });
   walks();
-  expect(spells()).toBe(PiecePainter.soon.length);
+  const few = spells();
+  expect(few).toBeGreaterThan(PiecePainter.soon.length);
+  expect(few).toBeLessThan(PiecePainter.soon.length + PiecePainter.large.length);
   walks(true);
+  clock.mockRestore();
   expect(spells()).toBe(making.wants.spells.filter(s => s.source !== burns).length);
+});
+test('a fight is not begun until a quick card has every spell, and no page is held up for one', async () => {
+  const making = new Making();
+  await making.ahead(false, { fought: true });
+  expect(making.wants.spells.filter(s => !Making.in(making, s))).toEqual([]);
 });
 test('a place of solids waits for what draws whoever is there, and no spell is made for it', async () => {
   const making = new Making(HallMaking.wants({ storeyed: { up: 0, solids: { of: 'green', at: [0, 0] } } } as unknown as Arena, []));

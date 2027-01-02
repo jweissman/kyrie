@@ -1,3 +1,4 @@
+import { KeptLoop } from './kept-loop';
 import { noise } from '../effect-shader';
 import { shines } from './flame-body';
 
@@ -12,7 +13,7 @@ vec3 seed(vec3 i) { vec2 a = pick(i.xy + i.z * vec2(17.0, 31.0)); return vec3(a,
 // How near the next plate is, and a number of the plate itself.
 vec2 plates(vec3 p) {
   vec3 i = floor(p), f = fract(p); float a = 9.0, b = 9.0, own = 0.0;
-  for (int x = -1; x < 2; x++) { for (int y = -1; y < 2; y++) { for (int z = -1; z < 2; z++) {
+  ${KeptLoop.of('x', -1, 2)} ${KeptLoop.of('y', -1, 2)} ${KeptLoop.of('z', -1, 2)}
     vec3 o = vec3(float(x), float(y), float(z)), r = seed(i + o), d = o + 0.15 + 0.7 * r - f; float l = dot(d, d);
     if (l < a) { b = a; a = l; own = r.z; } else if (l < b) { b = l; }
   } } }
