@@ -634,6 +634,10 @@ All of it, batch by batch, is in [the news of r5](architecture/mission-22/beta/n
 - **Thatch, turf and paths are drawn from close to** (OR-14424): straw in courses, tufts of grass, and earth with stones in it.
 - **The road to Dun Rierdan is walked from end to end** (OR-14429, DR-757): five countries over a ground that rises and falls, each in a later light. The wood is bare yet.
 - **Nothing goes on in the dark of the stair**: a run begins when it is light. Before this, on a slow card, three seconds of it had gone by and whoever played was bitten; and Escape pressed in that dark left for the title.
+- **The signature begins small** (DR-773, OR-14441): five little spheres of Magic Missile gather about the mage and leave together, one more with each level; the great sphere is Fireball's, in that place.
+- **A missile is a plain ball of light, and shows each part that is put on it** (OR-14434): a lens where it goes through, longer where it is quick, larger where it is heavy.
+- **Every choice of a level shows its change, moving** (OR-14442); the fifth level's page had failed as it was laid, and the fourth's stood in its place.
+- **Fireball is another thing in each place** (OR-14433): as one goes, about one, and when one is struck; what waits about one is seen.
 
 ## Next to land
 
