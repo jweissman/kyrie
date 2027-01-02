@@ -1,11 +1,19 @@
 import { afterAll, beforeAll, describe, expect, test } from 'bun:test';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import type { Browser, Page } from 'playwright-core';
+import { ArenasKept } from '../scripts/arenas/kept';
+import { LightNet } from '../scripts/light-net';
+import { SolidLights } from '../scripts/solid-lights';
+import { SiteBuild } from '../src/cli/site-build';
 import { MonoBrowser } from './support/mono-browser';
 
 // A life walked at the Salt Quay, in the page as it is built (OR-14352): what is seen of the floor is read from the
-// picture itself, since every word of it had been there over a floor that was black (1 January).
+// picture itself, since every word of it had been there over a floor that was black (1 January). KYRIE_SITE names one
+// already built; without it a site is built here with the quay's two storeys drawn in it, as no lane has another.
 describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webkit')('a life that is walked', () => {
-  let browser: Browser, page: Page;
+  let browser: Browser, page: Page, built = '';
   const shows = async (what: string) => page.waitForFunction(w =>
     document.documentElement.getAttribute('data-walked') === w, what, { timeout: 120000 });
   const floor = () => page.frames().find(f => f.url().includes('arenas/'))!;
@@ -31,13 +39,26 @@ describe.skipIf(!process.env.KYRIE_BROWSER || process.env.KYRIE_ENGINE === 'webk
     await page.waitForTimeout(3000);
     return await lit() > 0.3;
   };
+  const quay = async () => {
+    built = await mkdtemp(join(tmpdir(), 'kyrie-walked-'));
+    await SiteBuild.site(built, {});
+    const shown = ArenasKept.shown.filter(a => a.kind.startsWith('harbour-bay'));
+    await ArenasKept.put(built, shown);
+    await LightNet.put(built);
+    await SolidLights.put(built, shown);
+    return built;
+  };
   beforeAll(async () => {
+    const site = process.env.KYRIE_SITE ?? await quay();
     browser = await MonoBrowser.launch([...MonoBrowser.pictures, '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader']);
     ({ page } = await MonoBrowser.page(browser, { width: 640, height: 400 },
-      { query: '?walked&campaign=data/campaigns/gosses-company.campaign.json&standing=aristocrat', site: process.env.KYRIE_SITE }));
+      { query: '?walked&campaign=data/campaigns/gosses-company.campaign.json&standing=aristocrat', site }));
     await shows('floor');
   }, 240000);
-  afterAll(async () => browser.close());
+  afterAll(async () => {
+    await browser?.close();
+    if (built) { await rm(built, { recursive: true, force: true }); }
+  });
   test('has the quay to be seen, and whoever is near as one comes ashore', async () => {
     expect(await lights()).toBe(true);
     await floor().waitForFunction(() => document.querySelector('.arena-card h1')?.textContent === 'Ebba Garrow');
