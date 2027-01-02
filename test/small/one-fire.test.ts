@@ -2,6 +2,7 @@ import { expect, test } from 'bun:test';
 import { HallBurnt } from '../../web/arenas/hall/hall-burnt';
 import { HallRats } from '../../web/arenas/hall/hall-rats';
 import { EffectPlan } from '../../web/effects/effect-plan';
+import { BurningHands, type Aimed } from '../../web/effects/spells/burning-hands';
 import { FireLeft } from '../../web/effects/spells/fire-left';
 import { Flame } from '../../web/effects/spells/flame';
 import { flame } from '../../web/effects/spells/flame-body';
@@ -55,4 +56,17 @@ test('a brazier costs its flames and what lies and goes up with them: three pict
   const cells = EffectPlan.cells([{ key: 'f', at: [5, 5], substance: 'fire', shape: 'ball', size: 0.5 }],
     { x: 0, y: 0, scale: 40, wide: 800, tall: 600 }, 2);
   expect(cells.flatMap(c => c.layers.map(l => l.name))).toEqual(['smoke', 'coals', 'fire']);
+});
+test('flames out of a hand that is turned fast are torn, and no length of them is drawn across the turn', () => {
+  const far = 4, aimed: Aimed[] = [];
+  for (let aim = 0, n = 0; n < 36; n++) {
+    aim += ((n > 17 ? 3 : 0) - aim) * 0.3;
+    const hand = { at: [0, 0] as const, up: 1 };
+    aimed.push({ t: n / 60, hands: [hand, hand], way: [Math.cos(aim), Math.sin(aim)] });
+  }
+  const { among } = BurningHands.at({ key: 'j', aimed, far, lasts: 1, large: 1, burnt: [], among: [] }, 35 / 60);
+  const gaps = among.flatMap(({ line = [] }) => line.slice(1).map(({ at: [x, y] }, i) =>
+    Math.hypot(x - line[i]!.at[0], y - line[i]!.at[1])));
+  expect(gaps.length).toBeGreaterThan(0);
+  expect(gaps.filter(gap => gap > far / 2)).toEqual([]);
 });
