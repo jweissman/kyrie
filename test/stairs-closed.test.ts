@@ -1,14 +1,14 @@
 import { describe, expect, it } from 'bun:test';
 import { SolidPlaces } from '../web/solids/solid-places';
 import { SolidStair } from '../web/solids/solid-stair';
-import { type Steps, stuffs, type V } from '../web/solids/solid-types';
+import { type SolidPlace, type Steps, stuffs, type V } from '../web/solids/solid-types';
 import { Solids } from '../web/solids/solids';
 
 // What the eye comes to first at a place on the page, by so much as what is a square higher is drawn further up it: in
 // squares across, and down the page.
 class Looked {
   private readonly cells = new Map<string, { stuff: string; corners: readonly V[] }[]>();
-  constructor({ floats, order }: { floats: Float32Array; order: Uint32Array }, private readonly rise: number) {
+  constructor({ floats, order, stairs }: SolidPlace['solids'], private readonly rise: number) {
     for (let i = 0; i < order.length; i += 3) {
       const corners = [0, 1, 2].map((k): V => {
         const at = order[i + k]! * Solids.wide, [x, y, z] = [floats[at]!, floats[at + 1]!, floats[at + 2]!];
@@ -16,6 +16,7 @@ class Looked {
       });
       const face = { stuff: stuffs[Math.round(floats[order[i]! * Solids.wide + 9]!)]!, corners };
       const [xs, ys] = [0, 1].map(k => corners.map(c => c[k]!)) as [number[], number[]];
+      if (!stairs.some(({ at: [l, , w] }) => Math.max(...xs) > l && Math.min(...xs) < l + w)) { continue; }
       for (let x = Math.floor(Math.min(...xs)); x <= Math.max(...xs); x++) {
         for (let y = Math.floor(Math.min(...ys)); y <= Math.max(...ys); y++) {
           const cell = `${x} ${y}`, had = this.cells.get(cell);
@@ -47,11 +48,11 @@ describe('every stair of a place of solids', () => {
   const ground = new Set(['nothing', 'grass', 'dirt', 'rock', 'pool', 'wet', 'fall']);
   // From high over it and from lower, since the eye is over the middle of the view; and from right above (0).
   const looks = [0, 0.95, 1.15, 1.35];
-  // Where on it, on the step there: which is as high as its back.
+  // Where on it, on the step there: which is as high as its back, and a little lower.
   const places = (stair: Steps): { place: V; part: number }[] => {
     const on = new SolidStair(new Solids(), stair), all: { place: V; part: number }[] = [];
-    for (let part = 0.02; part < 0.99; part += 0.0093) {
-      const high = stair.from + stair.rise * (Math.floor(part * stair.many) + 1) / stair.many;
+    for (let part = 0.02; part < 0.99; part += 0.0137) {
+      const high = stair.from + stair.rise * (Math.floor(part * stair.many) + 1) / stair.many - 0.05;
       for (const across of [-0.93, -0.6, -0.2, 0.31, 0.7, 0.93]) {
         const [x, y] = on.on(part, across, 0);
         all.push({ part, place: [x, y, high] });

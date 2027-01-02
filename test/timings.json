@@ -3314,6 +3314,7 @@
     "test/hall-slope-few.test.ts": 8000,
     "test/small/places-roofed.test.ts": 1400,
     "test/small/zx-floor.test.ts": 1224,
-    "test/arena-treads.test.ts": 300
+    "test/arena-treads.test.ts": 300,
+    "test/stairs-closed.test.ts": 5200
   }
 }
