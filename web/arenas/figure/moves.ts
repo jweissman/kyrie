@@ -9,7 +9,7 @@ export class Moves {
   // How many moments of each are drawn and kept; how long one goes about, in seconds; and how far over the floor it
   // goes meanwhile, in squares, which is as whoever walks an arena does (ArenaGait).
   static readonly moments: Readonly<Record<Move, number>> = { stand: 8, walk: 24, run: 24 };
-  static readonly lasts: Readonly<Record<Move, number>> = { stand: 4.2, walk: 0.57, run: 0.548 };
+  static readonly lasts: Readonly<Record<Move, number>> = { stand: 4.2, walk: 0.57, run: 0.4625 };
   static readonly goes: Readonly<Record<Move, number>> = { stand: 0, walk: 1.15, run: 3.7 };
   // A walk in haste, one foot down as the other leaves the floor; and a run, each foot down for an eighth of it and
   // both off it between. The foot comes down all but under them and goes off far behind, the heel thrown up; then the

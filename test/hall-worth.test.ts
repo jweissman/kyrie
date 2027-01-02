@@ -11,7 +11,9 @@ describe('what a spell does in play', () => {
   });
   for (const spell of Object.keys(HallLessons.all) as SpellId[]) {
     test(`${spell} is not under its floor, and what is wanted of it besides is wanted yet`, async () => {
-      const worth = await HallWorth.tells('late', spell, { runs: 2, seconds: 20 }), wants = HallWorth.wants[spell];
+      // One that is cast a dozen times in two runs would be judged by a single miss: it is counted over six.
+      const tells = (runs: number) => HallWorth.tells('late', spell, { runs, seconds: 20 }), two = await tells(2);
+      const worth = two.cast < 24 ? await tells(6) : two, wants = HallWorth.wants[spell];
       expect(worth.cast).toBeGreaterThan(0);
       expect(HallWorth.under(worth, HallWorth.floors[spell])).toEqual([]);
       const done = Object.entries(wants ?? {}).filter(([end, n]) => !HallWorth.under(worth, { [end]: n }).length);

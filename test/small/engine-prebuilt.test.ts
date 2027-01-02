@@ -69,7 +69,7 @@ describe('the engine as the site builds it', () => {
     expect(text.split('JSON.parse(')).toHaveLength(2);
     try {
       (0, eval)(text);
-      expect(scope.held).toStrictEqual({ conditions, stones });
+      expect(scope.held).toStrictEqual({ conditions: ScriptText.unsaid(conditions), stones });
     } finally { delete scope.held; }
   });
   it('writes every letter past ASCII by its number, in the engine\'s script and in the authored files\' beside it', () => {

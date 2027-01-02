@@ -15,7 +15,7 @@ export class Poses {
   private static readonly late = [0.05, 0.09] as const;
   // How many rows there is room for: some thirty stances in all of their movements, and a few of them striking as they
   // go.
-  static readonly tall = 4096;
+  static readonly tall = 8192;
   // Those of them, at the end, that are written again and again, for whoever is thrown (Loose).
   readonly loose = { first: Poses.tall - 96, many: 96 } as const;
   private written: [number, number] = [Poses.tall, 0];

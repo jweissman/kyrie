@@ -82,3 +82,13 @@ describe('the authored files\' texts, apart from the engine\'s script', () => {
     expect(begun).toBe(1);
   });
 });
+
+describe('a file\'s own word of what it is for', () => {
+  it('is left out of the script, and nothing else is', () => {
+    expect(ScriptText.unsaid({ about: 'What this file is for.', rows: [{ about: 'a thing' }] }))
+      .toEqual({ rows: [{ about: 'a thing' }] });
+    for (const kept of [{ about: ['a', 'b'] }, [{ about: 'one' }], 'a text', 3]) {
+      expect(ScriptText.unsaid(kept)).toEqual(kept);
+    }
+  });
+});

@@ -15,10 +15,18 @@ export class ScriptText {
   // For the bundler: data of any size is a string the script parses as it is run, where it is read at all.
   static parsed(this: void, build: PluginBuilder) {
     build.onLoad({ filter: /\.json$/ }, async ({ path }) => {
-      const value = ScriptText.played(path, JSON.parse(await readFile(path, 'utf8'))), json = JSON.stringify(value);
+      const value = ScriptText.unsaid(ScriptText.played(path, JSON.parse(await readFile(path, 'utf8'))));
+      const json = JSON.stringify(value);
       return typeof value === 'object' && json.length > ScriptText.least
-        ? { contents: `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(json)});`, loader: 'js' } : undefined;
+        ? { contents: `export default /* @__PURE__ */ JSON.parse(${JSON.stringify(json)});`, loader: 'js' }
+        : { contents: json, loader: 'json' };
     });
+  }
+  // A file's own word of what it is for (`about`, at its head) is for whoever writes in it: nothing at play reads it.
+  static unsaid(value: unknown): unknown {
+    if (typeof value !== 'object' || value === null || Array.isArray(value)) { return value; }
+    const { about, ...said } = value as Record<string, unknown>;
+    return typeof about === 'string' ? said : value;
   }
   // What play reads of each painting's record (PaintingLook). What else was written of it, who it could sit for and
   // when it was painted, is for the tool that files the paintings, and had been a third of it in both scripts.
