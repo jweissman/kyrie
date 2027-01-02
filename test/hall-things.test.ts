@@ -29,7 +29,7 @@ test('a new thing is left after twelve have fallen, and then one each twenty-sev
 test('each but the potion is left once, and all are in the catalogue', () => {
   const all = left(20000).lying.map(l => l.of), once = all.filter(of => of !== HallThings.potion);
   expect(new Set(once).size).toBe(once.length);
-  expect(once).toHaveLength(12);
+  expect(once).toHaveLength(13);
   expect(all.indexOf('cloak_of_swiftness')).toBeGreaterThan(4);
   for (const of of all) { expect(ItemCatalog.canon.get(of).name).toBeString(); }
 });

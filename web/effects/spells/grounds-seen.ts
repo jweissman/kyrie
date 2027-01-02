@@ -79,23 +79,28 @@ export class GroundsSeen {
     }
     return out;
   }
-  private static burns({ key, at, far }: Went, under: Piece[], { gone, burnt }: { gone: number; burnt: Point }): Shown {
+  private static burns({ key, at, far, burns = 0 }: Went, under: Piece[],
+    { gone, burnt }: { gone: number; burnt: Point }): Shown {
+    // As many flames as it has room for; and what burns on burns lower.
+    const many = Math.max(8, Math.min(26, Math.round(4.4 * far * far)));
+    const low = burns ? 0.4 * F.soft((gone - 0.5) / 0.6) : 0;
     const among: Piece[] = [], reach = Math.hypot(at[0] - burnt[0], at[1] - burnt[1]) || 1,
       near = Math.min(reach, far) / reach;
     const from: Point = [at[0] + (burnt[0] - at[0]) * near, at[1] + (burnt[1] - at[1]) * near];
-    for (let i = 0; i < 26; i++) {
-      const own = `${key}/flame/${i}`, [a, b] = F.own(own), go = i * 2.39996, R = far * Math.sqrt((i + 0.5) / 26) * 0.95;
+    for (let i = 0; i < many; i++) {
+      const own = `${key}/flame/${i}`, [a, b] = F.own(own), go = i * 2.39996, R = far * Math.sqrt((i + 0.5) / many) * 0.95;
       const place: Point = [at[0] + Math.cos(go) * R, at[1] + Math.sin(go) * R],
         s = gone - Math.hypot(place[0] - from[0], place[1] - from[1]) / 9;
-      const strong = F.soft(s / 0.14) * (1 - F.soft((s - 0.7 - a / 100) / 0.6)), tall = 0.55 + b / 90;
+      const strong = F.soft(s / 0.14) * (1 - F.soft((s - burns - 0.7 - a / 100) / 0.6));
+      const tall = (0.55 + b / 90) * (1 - low);
       if (strong > 0.02) {
         among.push(Flame.at(own, { at: place, up: 0 },
-          { wide: 0.4, high: tall, strong, t: s + a, sparks: i % 4 ? 0 : 1 }));
+          { wide: 0.4 * (1 - low / 3), high: tall, strong, t: s + a, sparks: i % 4 ? 0 : 1 }));
       }
     }
-    under.push({ of: 'fireFloor', at, box: [-far * 1.3, -far * 1.3, far * 1.3, far * 1.3], form: [0, far, Math.max(0, 1 - gone / 2.4), 0.75],
-      self: [...F.own(key), gone, F.soft(gone / 0.5) * (1 - F.soft((gone - 2.6) / 1.4))] });
-    const on = F.soft(gone / 0.15) * (1 - F.soft((gone - 0.8) / 0.9));
+    under.push({ of: 'fireFloor', at, box: [-far * 1.3, -far * 1.3, far * 1.3, far * 1.3], form: [0, far, Math.max(0, 1 - gone / (2.4 + burns)), 0.75],
+      self: [...F.own(key), gone, F.soft(gone / 0.5) * (1 - F.soft((gone - burns - 2.6) / 1.4))] });
+    const on = F.soft(gone / 0.15) * (1 - F.soft((gone - burns - 0.8) / 0.9));
     return { under, among: among.sort(F.rows), over: [], lights: on > 0.02 ? [F.light(key, at, far * 1.2,
       1.2 * on)] : [] };
   }

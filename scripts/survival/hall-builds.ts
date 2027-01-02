@@ -23,7 +23,7 @@ interface Went { build: string; by: Plays; lasted: number; near: number; goes: n
 
 // Three builds as unlike as the hall can make them yet, to be played by hand and measured with no page.
 //   bun scripts/survival/hall-late.ts plays --build=<fire|shield|many>     an address to play one at
-//     --build=<first|second|sphere|ring|found|ways|choice|rope>   and others that are only to be tried
+//     --build=<first|second|sphere|ring|found|ways|choice|rope|oil>   and others that are only to be tried
 //   bun scripts/survival/hall-builds.ts [runs] [seconds]                   how each goes by its own hand, and others'
 // Two of them are two strategies, and not one in two coats, where the hand of each does clearly worse with the things
 // of the other than the hand that they are for (OR-14371): each hand plays each build over the same runs, and the last
@@ -39,7 +39,8 @@ export class HallBuilds {
   };
   private static readonly level = 15;
   // And some that are no way of their own, to be tried: whoever has just begun, with what the signature is then; one
-  // with a great sphere in its place (DR-773); and one with a rope (DR-759).
+  // with a great sphere in its place (DR-773); and one with a rope, and with a flask of
+  // oil, beside a fire (DR-759).
   private static readonly tried: Readonly<Record<string, Partial<Kept>>> = {
     first: { level: 1, tick: 20 * HallClock.ticks, found: [], spells: [], charms: {}, things: [], holds: true },
     second: { level: 1, tick: 20 * HallClock.ticks, got: 1e6, found: [], spells: [], charms: {}, things: [] },
@@ -55,12 +56,14 @@ export class HallBuilds {
       places: { fireball: 'aura' }, charms: { grafts: { magic_missile: ['fork'] } } },
     rope: { level: 8, tick: 120 * HallClock.ticks, found: ['rope'], spells: ['ray_of_frost'],
       places: { rope: 'primary', ray_of_frost: 'area' }, charms: {}, holds: true },
+    oil: { level: 8, tick: 120 * HallClock.ticks, found: ['oil_flask'], spells: ['fireball', 'burning_hands'],
+      places: { oil_flask: 'area', fireball: 'aura', burning_hands: 'reaction' }, charms: {}, holds: true },
   };
   // The run that is kept, taken up by one of them.
   static of(name: string, kept: Kept): Kept {
     const tried = this.tried[name];
     if (tried) {
-      const foes = tried.level === 1 || name === 'rope' ? this.rats(kept.at) : kept.foes.slice(0, 12);
+      const foes = tried.level === 1 || name === 'rope' || name === 'oil' ? this.rats(kept.at) : kept.foes.slice(0, 12);
       return { ...kept, got: 0, foes, gold: [], ...tried };
     }
     const build = (this.all as Readonly<Record<string, Build>>)[name];

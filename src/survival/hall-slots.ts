@@ -20,7 +20,8 @@ import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands, Target } from './hall-standing';
 import { HallStroke } from './hall-stroke';
 import { HallThorns } from './hall-thorns';
-import type { Body, Likeness, Place, Rolling, Signed, SpellId } from './hall-types';
+import type { Body, Likeness, Place, Rolling, Signed, SpellId, VesselId } from './hall-types';
+import { HallVessel, type Stock } from './hall-vessel';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
 
@@ -34,6 +35,7 @@ export class HallSlots {
   private held: Charmed = {};
   // What each that stands there was made with, so that it is made again when that has changed.
   private readonly made = new Map<string, string>();
+  private readonly stocks = new Map<string, Stock>();
   constructor(private readonly around: Around) {}
   // The spells and the tools that stand there now: each that is new begins, and each that is gone is over.
   // where: in which place each stands, where that is not the one it was made for.
@@ -84,7 +86,12 @@ export class HallSlots {
     }
   }
   private tool(id: string, slot: SlotName): Stands | undefined {
-    return HallPlaces.kind(id) === 'line' ? new HallLine(id, this.around, HallPlaces.goes(id, slot)) : undefined;
+    const { around, stocks } = this, goes = HallPlaces.goes(id, slot), kind = HallPlaces.kind(id);
+    if (kind !== 'vessel') { return kind === 'line' ? new HallLine(id, around, goes) : undefined; }
+    // In another place there is no more of it than there was; and of one that was used up, all there is in the next.
+    const stock = stocks.get(id)?.left ? stocks.get(id)! : { left: HallVessel.most };
+    stocks.set(id, stock);
+    return new HallVessel(id as VesselId, around, goes, stock);
   }
   // A charm alone in a slot, where there is a way for it in the hall yet.
   private alone(id: string): Stands | undefined {

@@ -33,7 +33,7 @@ export class Force {
   private static readonly of: Readonly<Record<string, keyof typeof Force.tints>> = { magic_missile: 'magic',
     burning_hands: 'fire', flaming_sphere: 'fire', fireball: 'fire', burning: 'fire',
     scorching_ray: 'fire', ray_of_frost: 'cold', cone_of_cold: 'cold', ice_storm: 'cold', shatter: 'cold',
-    acid_arrow: 'acid', acid_clinging: 'acid' };
+    oil_flask: 'fire', acid_arrow: 'acid', acid_clinging: 'acid' };
   static tint(what: string): Tint { return this.tints[this.of[what] ?? 'dust']; }
   // How strong it is, from 0.15 to 1.
   static strong({ hard, share, kills, last, large }: Pick<Struck, 'hard' | 'share' | 'kills' | 'last' | 'large'>):

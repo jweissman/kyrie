@@ -110,6 +110,6 @@ export class HallLine implements Stands {
     this.burnt = true;
     for (const { body } of this.bound) { this.around.say({ kind: 'frees', who: body.fighter.id, burnt: true }); }
     this.bound = [];
-    this.around.say({ kind: 'spent', of: this.ability });
+    this.around.say({ kind: 'spent', of: this.ability, burnt: true });
   }
 }

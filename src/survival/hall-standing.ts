@@ -1,5 +1,5 @@
 import type { Thrust } from './hall-thrown';
-import type { Body, Ground, Happening, Place, SpellId } from './hall-types';
+import type { Body, Ground, Happening, Place, SpellId, VesselId } from './hall-types';
 
 // When a spell comes to somebody: a word of its own for this casting, with how much of its force, from where, and
 // how many squares it throws them back, besides what the blow itself does.
@@ -19,7 +19,7 @@ export interface Target { at: Place; round: number; image?: string; goes?: Place
 // one is thrown by hand, or by a rope; flies: whether one is thrown already, or lies for it.
 export interface Around { ground: Ground; player: Body; way(): Place; back(): Place; foes(): readonly Body[];
   say(what: Happening): void; falls(ability: string, on: Body, how: Falls): void;
-  ignites(on: Body, when: string, of?: SpellId): void;
+  ignites(on: Body, when: string, of?: SpellId | VesselId): void;
   fire(at: Place, far: number): void; casters(): readonly Place[];
   self(ability: string, when: string): void; sees(): Place; level(): number;
   gives(by: Body, on: Body, how: Falls): void; alight(foe: Body): boolean;

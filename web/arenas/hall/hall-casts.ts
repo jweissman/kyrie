@@ -1,7 +1,8 @@
 import type { Point } from 'kyr-cartographer';
-import type { Happening, SpellId } from '../../../src/survival/hall-types';
+import type { Happening } from '../../../src/survival/hall-types';
 import { BlastsSeen } from '../../effects/spells/blasts-seen';
 import { FireParts, type Held, type Shown } from '../../effects/spells/fire-parts';
+import { FlaskSeen } from '../../effects/spells/flask-seen';
 import { GroundsSeen } from '../../effects/spells/grounds-seen';
 import type { Slid, Went } from '../../effects/spells/many-parts';
 import { RaysSeen } from '../../effects/spells/rays-seen';
@@ -19,7 +20,7 @@ interface Way { draws(this: void, one: Went): Shown; after: number; rests: numbe
 // The spells that go off by the way of their families (HallRays and the rest), as the page carries them from when the
 // rules tell of them to when nothing of them is left.
 export class HallCasts {
-  private static readonly ways: Readonly<Partial<Record<SpellId, Way>>> = {
+  private static readonly ways: Readonly<Partial<Record<Casts['ability'], Way>>> = {
     scorching_ray: { draws: RaysSeen.scorching.bind(RaysSeen), after: 0.4, rests: 0.12 },
     ray_of_frost: { draws: RaysSeen.frost.bind(RaysSeen), after: 1.1, rests: 0.1 },
     lightning_bolt: { draws: RaysSeen.lightning.bind(RaysSeen), after: 0.3, rests: 0.05 },
@@ -29,7 +30,11 @@ export class HallCasts {
     shatter: { draws: BlastsSeen.shatter.bind(BlastsSeen), after: 2.4, rests: 0.3 },
     ice_storm: { draws: GroundsSeen.ice.bind(GroundsSeen), after: 1.7, rests: 1 },
     grease: { draws: GroundsSeen.grease.bind(GroundsSeen), after: 4.2, rests: 1 },
+    oil_flask: { draws: FlaskSeen.draws.bind(FlaskSeen), after: 5.6, rests: 1.4 },
   };
+  // What lies on the floor until it is said to be gone; and what one slides in.
+  private static readonly lie: readonly string[] = ['ice_storm', 'grease', 'oil_flask'];
+  private static readonly wet: readonly string[] = ['grease', 'oil_flask'];
   all: Gone[] = [];
   // Where whoever plays is, whose light it is that shines on what lies there.
   private you: Point = [0, 0];
@@ -49,7 +54,7 @@ export class HallCasts {
       if (one.gone !== undefined) { one.gone += ms / 1000; }
     }
     this.all = this.all.filter(({ ability, since, gone, lasts }) => {
-      const { after } = HallCasts.ways[ability]!, lies = ability === 'ice_storm' || ability === 'grease';
+      const { after } = HallCasts.ways[ability]!, lies = HallCasts.lie.includes(ability);
       return lies ? (gone ?? 0) < after : since < lasts + after;
     });
   }
@@ -77,7 +82,8 @@ export class HallCasts {
         { draws, rests, after } = HallCasts.ways[ability]!;
       const went: Went = { key: `${ability}/${id}`, at: [at[0], at[1]], far, lasts, since: still ? rests : since,
         ...way && { way: [way[0], way[1]] }, ...line && { line: this.line(one, rats) },
-        ...gone !== undefined && !still && { gone }, ...burnt && { burnt }, ...ability === 'grease' && { lit: this.you, slid: HallCasts.slid(one, rats) } };
+        ...gone !== undefined && !still && { gone }, ...burnt && { burnt },
+        ...HallCasts.wet.includes(ability) && { lit: this.you, slid: HallCasts.slid(one, rats) } };
       const { soft } = FireParts,
         left = gone === undefined ? 1 - soft((since - lasts - after * 0.3) / (after * 0.6)) : 1 - soft(gone / 0.8);
       out.push(still ? FireParts.faint(draws(went), soft(since / 0.15) * left) : draws(went));

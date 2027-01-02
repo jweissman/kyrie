@@ -145,7 +145,7 @@ export class HallRun {
       this.leaves(foe, r.at);
       if (fight.tick > this.signed + HallRun.after) { this.signature.fills(HallRun.worth(foe), this.level); }
     }
-    for (const r of [...this.receipts]) { if (r.kind === 'spent') { this.self.loses(r.of); this.dressed(); } }
+    for (const r of [...this.receipts]) { if (r.kind === 'spent') { this.self.loses(r.of); this.things.again(r.of); this.dressed(); } }
     this.sparks.gathers(fight.foes.filter(f => f.kind === 'ogre'));
     this.answers.sees(this.receipts, fight.player, fight.slots.likenesses.length);
     this.won = this.last && !fight.over && !this.due.length && !fight.foes.length;
@@ -240,10 +240,10 @@ export class HallRun {
   // A thing is put to use as it is picked up. A potion is for one who has been hurt, and lies on until then.
   private picks({ id, of }: Lying): boolean {
     const { self, self: { pack: { catalog } }, fight } = this, { fighter } = fight.player;
-    const { use, name } = catalog.get(of);
-    if (use && fighter.hp >= fighter.maxHp) { return false; }
+    const { use, name } = catalog.get(of), drunk = use && !HallPlaces.tool(of);
+    if (drunk && fighter.hp >= fighter.maxHp) { return false; }
     let done: Use = 'drunk';
-    if (use) { fight.drinks(catalog.use(of)!); } else { done = self.finds(`found-${id}`, of); }
+    if (drunk) { fight.drinks(catalog.use(of)!); } else { done = self.finds(`found-${id}`, of); }
     this.say({ kind: 'finds', thing: id, of, name, use: done });
     return true;
   }

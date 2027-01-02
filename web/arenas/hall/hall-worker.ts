@@ -75,7 +75,8 @@ class HallWorker {
   // What there is to say of a thing: of one that is found, and of one that is broken by a blow.
   private static says(r: Receipt): string | undefined {
     if (r.kind === 'finds') { return this.found(r); }
-    if (r.kind === 'spent') { return `${ItemCatalog.canon.get(r.of).name}: it is burnt through, and gone.`; }
+    if (r.kind === 'spent') { return `${ItemCatalog.canon.get(r.of).name}: ${r.burnt ? 'it is burnt through, and gone' : 'that was the last of it'}.`; }
+    if (r.kind === 'wanes') { return `${ItemCatalog.canon.get(r.of).name}: there is little of it left.`; }
     const event = r.kind === 'rules' ? r.event : undefined;
     if ((event?.type !== 'wear' && event?.type !== 'spared') || event.target !== HallNames.you) { return undefined; }
     return event.type === 'spared' || !event.left

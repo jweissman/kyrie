@@ -7,17 +7,17 @@ import { HallFight } from './hall-fight';
 import { HallFraming } from './hall-framing';
 import { HallLessons } from './hall-lessons';
 import { HallOffers } from './hall-offers';
-import { HallPlaces } from './hall-places';
+import { HallPlaces, type Goes } from './hall-places';
 import { HallSelf } from './hall-self';
 import { HallSignature } from './hall-signature';
 import type { ArmId, Body, FoeKind, Ground, Hand, Offered, Place, Receipt, SpellId, Standing } from './hall-types';
 
 // What a film is of: a spell with what is grafted on it, and another beside it, or a charm alone in a slot, or an art
 // of arms, learned once or again. twice: the signature is let go again.
-// signs: the spell in the signature's place.
+// signs: the spell in the signature's place. tool: a thing that stands in a place, as one that is found does.
 interface Subject { slot: SlotName; spell?: SpellId | undefined; beside?: SpellId; grafts: CharmName[];
   arms?: readonly ArmId[] | undefined; alone?: CharmName; twice?: true;
-  signs?: string | undefined }
+  signs?: string | undefined; tool?: string }
 // One thing that is seen in a tick.
 type Seen = Readonly<{ kind: string }>;
 // As whoever plays is, whom it is for: where they stand, with nothing near; their level, what is grafted on each of
@@ -116,6 +116,12 @@ export class HallFilm {
     sweep: { goes: 0, foes: this.round(2.2), across: 11, lasts: 2.6 },
     parry: { goes: 0, foes: this.near, lasts: 2.8 },
     'parry more': { goes: 0, foes: [[6.5, -1.4], [7, 1.2], [-6.5, 0.5]], kind: 'archer', across: 17, lasts: 3.4 },
+    heaves: { goes: 0, foes: this.ahead, slow: 0.6, across: 15, lasts: 3 },
+    lassoes: { goes: 0, foes: this.file, slow: 0.5, across: 15, lasts: 3 },
+    binds: { goes: 0, foes: [...this.near, [-3.4, 0.4]], across: 11, lasts: 3.2 },
+    flings: { goes: 0, foes: this.file, slow: 0.4, across: 15, lasts: 3.4 },
+    pools: { goes: 0, foes: this.file, slow: 0.4, across: 15, lasts: 3.4 },
+    breaks: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], across: 11, lasts: 3.4 },
     signature: { goes: 2.4, foes: [...this.ahead, ...this.crowds, ...this.late], slow: 0.5, signs: 0.3, across: 11 },
   };
   private readonly fight: HallFight;
@@ -143,13 +149,14 @@ export class HallFilm {
       slots: missile ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
     this.fight.arms?.holds(has.arms ?? []);
     this.fight.level = level;
-    const stands = slot === 'signature' ? undefined : has.spell;
-    this.fight.slots.holds(stands ? [stands, has.beside] : [], { ...spell && { grafts: { [spell]: has.grafts } },
+    const stands = slot === 'signature' ? undefined : has.tool ?? has.spell;
+    this.fight.slots.holds([stands, has.beside], { ...spell && { grafts: { [spell]: has.grafts } },
       ...has.signs && { signs: has.signs }, ...has.alone && { slots: { [slot]: has.alone } } },
     stands ? { [stands]: slot } : {});
   }
   // The scene for one of them: by what it is, and more of it; or how it goes off in its place; or its family.
-  private static shown({ spell, slot, grafts, arms: [arm, again] = [] }: Subject): Scene {
+  private static shown({ spell, tool, slot, grafts, arms: [arm, again] = [] }: Subject): Scene {
+    if (tool) { return this.scenes[HallPlaces.goes(tool, slot)]!; }
     if (slot === 'signature') { return this.scenes.signature!; }
     const { scenes } = this, name = spell ?? arm ?? slot;
     // A ward is seen as it ever is, by whoever it is for.
@@ -166,6 +173,14 @@ export class HallFilm {
     return subject && new HallFilm(how.start, how.level, subject,
       how.without ? this.less(subject, how.signs) : subject);
   }
+  // A thing that one has, in one of its places; and one that is for a fire, with a fire beside it.
+  static tool(tool: string, slot: SlotName, { start, level, without }: Filming): HallFilm {
+    const { [HallPlaces.goes(tool, slot)]: beside } = this.fires;
+    const of: Subject = { slot, tool, grafts: [], ...beside && { beside } };
+    return new HallFilm(start, level, of, without ? { ...of, tool: '' } : of);
+  }
+  private static readonly fires: Partial<Record<Goes, SpellId>> = { flings: 'fireball', pools: 'fireball',
+    breaks: 'burning_hands' };
   private static subjects({ spells, charm, slots = [], masteries, again = [] }: Offered,
     { grafts = {}, at }: Filming): Subject[] {
     return masteries ? masteries.map(m => this.mastered(m))
