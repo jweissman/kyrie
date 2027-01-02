@@ -79,10 +79,14 @@ export class HallRun {
   dressed(): void {
     this.self.reads();
     this.self.rests();
-    this.fight.slots.holds(this.self.pack.sockets.map(s => s.spell), this.self.charms);
+    const { standing } = this.self;
+    this.fight.slots.holds(standing.map(s => s.spell), this.self.charms,
+      Object.fromEntries(standing.map(s => [s.spell, s.slot])));
     this.fight.arms?.holds(this.self.arms);
     this.missile.cast = Charms.cast('missile', this.self.charms.grafts?.[this.missile.ability]);
   }
+  // Each spell that they have, and the place that it is in.
+  get stands(): HallSelf['standing'] { return this.self.standing; }
   // What is grafted on each of their spells.
   get grafts(): Charmed['grafts'] { return this.self.charms.grafts; }
   // Where gold lies for a dead ogre to go to: at the last nowhere, and it comes on like all the others.
@@ -154,11 +158,11 @@ export class HallRun {
   }
   // Taken up where another stood, before its first tick; and what there is to be told of it.
   resumes(kept: Kept): readonly Receipt[] {
-    const { tick, at, level, got, spells, charms, found, foes, gold, things, whole, primary } = kept;
+    const { tick, at, level, got, spells, charms, found, foes, gold, things, whole, primary, places = {} } = kept;
     const { fight, fight: { player } } = this;
     player.at = at;
     while (this.level < level) { this.got = this.needs; this.rises(); }
-    for (const spell of spells) { this.self.learns(spell as SpellId | ArmId); }
+    for (const spell of spells) { this.self.learns(spell as SpellId | ArmId, places[spell]); }
     for (const [n, of] of found.entries()) { this.self.finds(`found-was-${n}`, of); }
     if (charms) { this.self.keeps(charms); }
     if (primary) { [this.missile.reach, fight.slots.primary] = [0, primary]; }

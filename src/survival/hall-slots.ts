@@ -10,12 +10,15 @@ import { HallGlobe } from './hall-globe';
 import { HallGrounds } from './hall-grounds';
 import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
+import { HallOutburst } from './hall-outburst';
+import { HallPlaces } from './hall-places';
 import { HallRays } from './hall-rays';
 import { HallShatter } from './hall-shatter';
 import { HallSkins } from './hall-skins';
 import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands, Target } from './hall-standing';
 import { HallStroke } from './hall-stroke';
+import { HallThorns } from './hall-thorns';
 import type { Body, Likeness, Place, Rolling, Skins, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
@@ -34,10 +37,12 @@ export class HallSlots {
   private readonly made = new Map<string, string>();
   constructor(private readonly around: Around) {}
   // The spells that stand there now: each that is new begins, and each that is gone is over.
-  holds(spells: readonly (string | undefined)[], charmed: Charmed = {}): void {
+  // where: in which place each stands, where that is not the one it was made for.
+  holds(spells: readonly (string | undefined)[], charmed: Charmed = {},
+    where: Readonly<Record<string, SlotName>> = {}): void {
     const { slots = {}, grafts = {} } = this.held = charmed;
     const wanted = new Map<string, string>();
-    for (const id of spells) { if (id && HallLessons.is(id)) { wanted.set(id, (grafts[id] ?? []).join()); } }
+    for (const id of spells) { if (id && HallLessons.is(id)) { wanted.set(id, [where[id] ?? '', ...grafts[id] ?? []].join()); } }
     for (const slot of ['area', 'aura', 'reaction'] as const) {
       if (slots[slot]) { wanted.set(`${slot}:${slots[slot]}`, ''); }
     }
@@ -45,15 +50,18 @@ export class HallSlots {
       if (wanted.get(id) !== this.made.get(id)) { this.standing.delete(id); one.ends?.(); }
     }
     for (const [id, how] of wanted) {
-      const one = this.standing.has(id) ? undefined : HallLessons.is(id) ? this.spell(id) : this.alone(id);
+      const one = this.standing.has(id) ? undefined : HallLessons.is(id) ? this.spell(id, where[id]) : this.alone(id);
       this.made.set(id, how);
       if (!one) { continue; }
       if (id === this.primary) { one.pace = HallSlots.often; }
       this.standing.set(id, one);
     }
   }
-  private spell(id: SpellId): Stands {
+  private spell(id: SpellId, slot?: SlotName): Stands {
     const { around } = this, family = HallLessons.family(id), cast = Charms.cast(family, this.held.grafts?.[id]);
+    const goes = slot && id !== this.primary ? HallPlaces.goes(id, slot) : 'itself';
+    if (goes === 'thorns') { return new HallThorns(id, around, cast); }
+    if (goes === 'outburst') { return new HallOutburst(id, around, cast); }
     if (HallRays.is(id)) { return new HallRays(id, around, cast); }
     if (HallBlast.is(id)) { return new HallBlast(id, around, cast); }
     if (HallGrounds.is(id)) { return new HallGrounds(id, around, cast); }
@@ -119,6 +127,8 @@ export class HallSlots {
   }
   // What its sphere is clothed in, and how it goes.
   get skins(): Skins { return HallSkins.of(this.standing.keys(), this.held.slots?.signature); }
+  // Somebody strikes at whoever plays, whether it tells on them or not.
+  blown(by: Body, tick: number): void { for (const one of this.standing.values()) { one.blown?.(by, tick); } }
   // Whether a ward takes a blow that somebody strikes.
   turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.

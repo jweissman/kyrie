@@ -328,6 +328,7 @@ export class HallFight {
     if (!HallRules.up(on.fighter)) { return false; }
     this.rested[by.fighter.id] = this.tick + HallFight.ticks;
     this.say({ kind: 'swings', who: by.fighter.id });
+    if (on === this.player) { this.slots.blown(by, this.tick); }
     if (on.wards) { this.say({ kind: 'wards', who: on.fighter.id, left: --on.wards }); return false; }
     const you = on === this.player;
     if (you && (this.slots.turns(by) || this.arms?.turns(by))) { return false; }

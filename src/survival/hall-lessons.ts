@@ -51,6 +51,11 @@ export class HallLessons {
   };
   // By how each goes, as the list of the books' spells has it (data/catalog/spell-families.json).
   static family(id: SpellId): Family { return this.all[id].family; }
+  // Which place each is made for.
+  static slot(id: SpellId): SlotName {
+    const { slot, family } = this.all[id];
+    return slot ?? (family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area');
+  }
   // What is offered even to one whose slots are all full, and then takes the place of the last of them.
   static readonly late: readonly SpellId[] = ['fireball', 'lightning_bolt', 'ice_storm', 'cone_of_cold'];
   // A mage has the lesser ones, which no level of the books teaches, from their school; here it is one of the choices.

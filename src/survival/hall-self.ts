@@ -7,13 +7,13 @@ import { Advancement } from '../rules/advancement';
 import { Burden } from '../rules/burden';
 import { slotNames, type Charmed, type CharmName, type SlotName } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
-import type { Family } from '../rules/spell-family';
 import { HallArts } from './hall-arts';
 import { HallCast } from './hall-cast';
 import { HallLessons } from './hall-lessons';
 import { HallLevels } from './hall-levels';
 import { HallNames } from './hall-names';
 import { HallPack } from './hall-pack';
+import { HallPlaces } from './hall-places';
 import type { ArmId, Body, Calling, SpellId, Use } from './hall-types';
 
 // Whoever plays, as the engine has them (DR-710): one Creature for the whole run, with what they wear and carry
@@ -76,10 +76,11 @@ export class HallSelf {
     return (full ? HallLessons.late : HallLessons.ids).filter(id => all.includes(id));
   }
   // Into the slot that its family is for, or else the next that has neither a spell nor a charm (DR-727).
-  learns(spell: SpellId | ArmId): void {
+  // to: the place that was chosen for it, whatever stands there.
+  learns(spell: SpellId | ArmId, to?: SlotName): void {
     if (HallArts.is(spell)) { this.arms = [...this.arms, spell]; return; }
-    const { spells, charms: { slots = {} } } = this, own = HallSelf.slot(spell);
-    const free = [own, 'area', 'aura', 'reaction'] as const, at = free.find(s => !spells[s] && !slots[s]);
+    const { spells, charms: { slots = {} } } = this, own = HallLessons.slot(spell);
+    const free = [own, 'area', 'aura', 'reaction'] as const, at = to ?? free.find(s => !spells[s] && !slots[s]);
     const second = this.pack.sockets.findIndex((s, n) => n >= HallSelf.second && !s.spell);
     const n = at ? slotNames.indexOf(at) : second >= 0 ? second : slotNames.indexOf('reaction');
     this.changes(creature => {
@@ -93,19 +94,37 @@ export class HallSelf {
     if (not) { throw new Error(not); }
     this.reads();
   }
-  private static slot(spell: SpellId): SlotName {
-    const family = HallLessons.family(spell);
-    return HallLessons.all[spell].slot ?? HallSelf.of(family);
+  // A spell that stands somewhere goes to another place, with all that is on it; and where something stands there, the
+  // two change places.
+  moves(spell: SpellId, to: SlotName): void {
+    const from = this.pack.sockets.findIndex(s => s.spell === spell), at = slotNames.indexOf(to);
+    if (from < 1 || from === at || !this.ways(spell).includes(to)) { throw new Error(`${spell} does not go to ${to}`); }
+    this.changes(({ state }) => {
+      const places = this.pack.sockets.map(s => ({ ...s })), was = HallSelf.at(from);
+      const { slots = {} } = state.charms ?? {};
+      [places[from], places[at]] = [places[at]!, places[from]!];
+      state.sockets = places;
+      const { [to]: alone, ...others } = slots;
+      if (alone) { state.charms = { ...state.charms, slots: { ...others, [was]: alone } }; }
+    });
+    this.reads();
   }
-  private static of(family: Family): SlotName {
-    return family === 'ward' ? 'reaction' : family === 'servant' || family === 'change' ? 'aura' : 'area';
+  // The other places that a spell which stands somewhere can go to, where whatever is there can come to its own.
+  ways(spell: SpellId): SlotName[] {
+    const { slot: own } = this.standing.find(s => s.spell === spell) ?? {}, { slots = {} } = this.charms;
+    return own ? HallPlaces.all(spell).filter(to => {
+      const { spell: other } = this.standing.find(s => s.slot === to) ?? {}, alone = slots[to];
+      return to !== own && (!other || !!HallPlaces.of(other, own))
+        && (!alone || !!HallLessons.charms[alone]?.alone[own]);
+    }) : [];
   }
+  private static at(n: number): SlotName { return n < this.second ? slotNames[n]! : 'area'; }
   // From which place on they are a second in a slot, which is the area's (Masteries).
   private static readonly second = 4;
   // Each spell that stands in a slot, and which; the signature is the missile's, all at once, and none stands there.
   get standing(): readonly { slot: SlotName; spell: SpellId }[] {
     return this.pack.sockets.flatMap(({ spell }, n) =>
-      spell ? [{ slot: n < HallSelf.second ? slotNames[n]! : 'area', spell: spell as SpellId }] : []);
+      spell ? [{ slot: HallSelf.at(n), spell: spell as SpellId }] : []);
   }
   private get spells(): Partial<Record<SlotName, SpellId>> {
     return Object.fromEntries(this.standing.toReversed().map(({ slot, spell }) => [slot, spell]));

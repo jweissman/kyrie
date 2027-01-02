@@ -1,6 +1,9 @@
 import { Charms } from '../rules/charms';
+import { HallCast } from './hall-cast';
 import { HallClock } from './hall-clock';
+import { HallLying } from './hall-lying';
 import { HallNova, type Novas } from './hall-nova';
+import { HallParts } from './hall-parts';
 import { HallRules } from './hall-rules';
 import { HallSpace } from './hall-space';
 import type { Body, Bolt, Ground, Happening, Place, Signature, Skins, Slot } from './hall-types';
@@ -24,12 +27,14 @@ export class HallShots {
   private readonly ready: number[];
   private many = 0;
   private readonly nova: HallNova;
+  private readonly lying: HallLying;
   // How much further than its reach a thing will fly after somebody who goes away from it; and how wide a bolt is.
   private static readonly after = 1.25;
   private static readonly round = 0.15;
   constructor(private readonly fight: Fight, private readonly ground: Ground, private readonly slots: readonly Slot[],
     private readonly signature?: Signature) {
     this.ready = slots.map(() => 0);
+    this.lying = new HallLying(fight);
     this.nova = new HallNova({ names: this.names.bind(this), near: this.near.bind(this),
       about: this.about.bind(this), say: fight.say,
       strikes: fight.lands, breaks: fight.breaks, ...fight.nova });
@@ -84,7 +89,9 @@ export class HallShots {
     const { player: { fighter: { shots } } } = this.fight, charm = shots?.[ability], springs = charm?.springs;
     this.sends({ ability, pace: pace / HallClock.ticks, ...where, times, wide,
       back: HallShots.sum(back, charm?.back), through: HallShots.sum(through, charm?.through),
-      on: [...cast?.on ?? [], ...springs ? [{ does: 'springs' as const, many: springs }] : []], force: cast?.force });
+      on: [...cast?.on ?? [], ...springs ? [{ does: 'springs' as const, many: springs }] : []], force: cast?.force,
+      ...cast && cast.large > 1 && { burst: HallLying.bursts * (cast.large - 1) },
+      ...cast?.stays && { staying: cast.stays / 2 } });
   }
   private static sum(a = 0, b = 0): number | undefined { return a + b || undefined; }
   private sends(bolt: Omit<Bolt, 'id'>, from?: Body): void {
@@ -92,7 +99,8 @@ export class HallShots {
     const id = ++this.many, { ability, at, to, toward } = bolt, { at: own, fighter } = this.fight.player;
     this.bolts.push({ ...bolt, id });
     this.fight.say({ kind: 'looses', bolt: id, ability, by: from || at === own ? fighter.id : 'double', at,
-      ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id } });
+      ...to === undefined ? { toward } : { to }, ...from && { from: from.fighter.id },
+      parts: HallParts.of(bolt, HallCast.flies / HallClock.ticks) });
   }
   // The most that are in the air at once.
   private static readonly most = 120;
@@ -145,6 +153,7 @@ export class HallShots {
   }
   flies(): void {
     this.nova.on();
+    this.lying.on();
     for (const bolt of this.bolts) { if (bolt.toward) { this.straight(bolt, bolt.toward); } else { this.follows(bolt);
       } }
     this.bolts = this.bolts.filter(b => b.left > 0);
@@ -193,5 +202,6 @@ export class HallShots {
     bolt.left = 0;
     this.fight.say({ kind: 'lands', bolt: bolt.id, on: foe.fighter.id, at: bolt.at });
     this.fight.lands(bolt, foe);
+    this.lying.lands(bolt, foe);
   }
 }

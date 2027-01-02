@@ -1,4 +1,4 @@
-import type { Charmed } from '../rules/charms';
+import type { Charmed, SlotName } from '../rules/charms';
 import { HallNames } from './hall-names';
 import type { HallRun } from './hall-run';
 import type { FoeKind, Place, SpellId } from './hall-types';
@@ -9,19 +9,21 @@ export type KeptFoe = readonly [kind: FoeKind, great: boolean, n: number, x: num
 // learned and found; who was there; and what lay on the floor. Another run is taken up from it (HallRun.resumes), by
 // whoever looks at the hall late in a run or measures it there (scripts/survival/hall-late.ts).
 // charms: what was grafted on each spell, and what stands alone in a slot.
+// places: where each of the spells stands.
 // primary: the spell that has taken the missile's place, and goes off as often as that slot has it.
 // whole: no blow brings whoever plays down, for a run that is to be looked at for long.
 export interface Kept { tick: number; at: Place; level: number; got: number; spells: readonly string[];
   found: readonly string[]; foes: readonly KeptFoe[]; gold: readonly Place[];
-  things: readonly (readonly [of: string, x: number, y: number])[]; whole?: true; charms?: Charmed; primary?: SpellId }
+  things: readonly (readonly [of: string, x: number, y: number])[]; whole?: true;
+  places?: Readonly<Record<string, SlotName>>; charms?: Charmed; primary?: SpellId }
 
 export class HallKept {
   private static round(n: number): number { return Math.round(n * 100) / 100; }
   private static place([x, y]: Place): [number, number] { return [this.round(x), this.round(y)]; }
-  static of({ fight, fight: { tick, player, foes }, level, got, pack, arms, sparks, things }: HallRun): Kept {
+  static of({ fight, fight: { tick, player, foes }, level, got, pack, arms, sparks, things, stands }: HallRun): Kept {
     return { tick, at: this.place(player.at), level, got,
       spells: [...pack.sockets.slice(1).flatMap(s => s.spell ?? []), ...arms],
-      charms: pack.creature.state.charms,
+      places: Object.fromEntries(stands.map(s => [s.spell, s.slot])), charms: pack.creature.state.charms,
       found: pack.things.filter(i => i.id.startsWith('found-')).map(i => i.definition),
       foes: foes.filter(f => f.fighter.hp > 0 && !fight.over).map(({ kind = 'rat', great = false, at, fighter }) =>
         [kind, great, this.number(fighter.id), ...this.place(at), fighter.hp]),

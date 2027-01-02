@@ -1,6 +1,7 @@
 import type { CombatEvent, Fighter } from '../model';
 import type { Cast, CharmName, SlotName, Step } from '../rules/charms';
 import type { MasteryName } from '../rules/masteries';
+import type { BoltParts } from './hall-parts';
 
 // A place on the floor of a hall, in squares across and down.
 export type Place = readonly [x: number, y: number];
@@ -75,10 +76,11 @@ export type Use = 'worn' | 'set' | 'drunk' | 'kept';
 // takes: which of what is offered.
 export interface Hand { strikes?: true; signs?: Place; sees?: Place; takes?: number }
 // A bolt goes after somebody (to), or straight on (toward). on: what it does when it has come to somebody
-// (Charms.next); force: with how much of its spell's.
+// (Charms.next); force: with how much of its spell's. burst: how many squares about whoever it strikes it reaches;
+// staying: for how many seconds something of it lies there.
 export interface Bolt { id: number; ability: string; to?: string; toward?: Place; at: Place; left: number;
   pace: number; through?: number; back?: number; times?: number; wide?: number;
-  met?: string[]; on?: readonly Step[]; force?: number }
+  met?: string[]; on?: readonly Step[]; force?: number; burst?: number; staying?: number }
 // What happened in a tick, for whoever draws it. touches: a spell that stands in a slot has come to somebody, and what
 // the rules say next is of that. fans: flames the way one goes. spins and frays: a web is laid, and is gone. gathers,
 // hurls, bursts: a ball of fire is gathered in the hand, is thrown, for so many seconds, and has come down. whirls,
@@ -88,6 +90,7 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // until a tick; dies: a spell has come to it at a place, from another, and is no more. raises, smites: a club is up,
 // and has come down. signs: the signature let go. novas: its sphere goes out of whoever let it go, so far,
 // so many seconds after, clothed in what is stacked on it.
+// parts: what a bolt is, for its picture (HallParts). stays: something of it lies where it struck, so far about.
 // passes: a bolt has come to somebody, and goes on. ends: by a blow or
 // a wound, and whose, and how many stood about them. rules: what the rules say of it, as in any fight of the game.
 // from: of whom a bolt has gone on, or leapt. learns: a spell. charmed: a charm has gone to a slot, and on the spell
@@ -118,11 +121,13 @@ export interface Bolt { id: number; ability: string; to?: string; toward?: Place
 // by; at whom, if at one; and how far about. ceases: one that lay there is gone, and where the fire came from, if it
 // burnt. chills: how deep the cold in somebody is now, three being frozen; and splits: one that was frozen has been
 // broken.
+// answers: a spell that is always about one goes off at somebody, for a blow.
 export type Happening =
   | { kind: 'looses'; bolt: number; ability: string; by: string; to?: string; toward?: Place; at: Place;
-    from?: string }
+    from?: string; parts: BoltParts }
   | { kind: 'signs'; at: Place }
   | { kind: 'novas'; nova: number; at: Place; far: number; after: number; skins: Skins }
+  | { kind: 'stays'; bolt: number; ability: string; at: Place; far: number; lasts: number }
   | { kind: 'passes'; bolt: number; on: string; at: Place }
   | { kind: 'lands'; bolt: number; on: string; at: Place }
   | { kind: 'stopped'; bolt: number; by: 'wall' | 'reach' | 'nobody'; at: Place }
@@ -154,6 +159,7 @@ export type Happening =
   | { kind: 'hurls'; ball: number; at: Place; to: Place; far: number; lasts: number }
   | { kind: 'bursts'; ball: number; at: Place; far: number; of?: string }
   | { kind: 'trails'; ball: number; from: Place; at: Place; lasts: number }
+  | { kind: 'answers'; who: string; on: string; ability: string; from: Place; at: Place }
   | { kind: 'crouches'; who: string }
   | { kind: 'catches'; who: string; from?: string }
   | { kind: 'quenched'; who: string }
