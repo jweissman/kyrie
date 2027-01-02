@@ -1535,7 +1535,7 @@ Feature: Dungeons and sites
     Status: open (1 Jan)
     When: M22-beta, World
 
-  @OR-14337 @P3 @requirement
+  @OR-14337 @P1 @requirement
   Scenario: A place can be looked at from the eyes of whoever stands in it
     Wanted: "what the world would look like from the character's perspective" | the owner, 1 January (asks/2027-01-01-a-city-on-the-grid.md)
     How: a tiny experiment, when the finished bay of the quay stands (DR-724): the same record, solids and lights of the one engine, with the eye
@@ -2443,6 +2443,58 @@ Feature: Dungeons and sites
     When it is walked from the falls to the top of the aviary and home
     Then each place is come to from one that is narrower or darker, and shows the next with no sign and no word
     And the labyrinth's figure is seen whole from the terrace, and the sound of its sluice leads to its heart
+
+  @OR-14420 @P1 @requirement
+  Scenario: Wending Cross is walked: its green, its brook and bridge, its three houses gone into, and the road west
+    Wanted: "starts in a village, you wander the map" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
+    How: the village's own places, drawn as one great place of solids, houses opened as one goes in. Acceptance: a life begins on the green; each of
+      its people is found, and talks at a press; the inn, the chapel and the shop are gone into with no load; the west road is walked out of the
+      village; by day and by dark it is plainly the same village
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14421 @P1 @requirement
+  Scenario: Whoever joins one in the village walks with one, and is played by a press on their portrait
+    Wanted: "you can control them/switch to them by their portraits along the right-hand side" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
+    How: the life's own company, a portrait each down the right side. Acceptance: two can be won in the village by what one does there; a press or a
+      number goes over to one of them within a tenth of a second; what is asked then is asked by them, with their skills and things; the rest
+      follow without standing in the way, or stay where they were told; after a load each is where they were
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14422 @P1 @requirement
+  Scenario: Who one was decides where one begins: the highborn in the city, others in the village, and a road joins the two
+    Wanted: "Aristocrats and princes can still start in the big city so we can always get to it" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-752)
+    How: by the background chosen when a life is made. Acceptance: a noble begins in Dun Rierdan and a ploughman at Wending Cross, in the same world;
+      each can go to the other's beginning by the road
+    Status: open (1 Jan)
+    When: M22-beta, Game
+
+  @OR-14423 @P1 @requirement
+  Scenario: The castle is five or six great places, and no small room stands alone behind a load
+    Wanted: "we need more areas as large as the main ones, not these little tiny side rooms" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-753)
+    How: planned anew on one sheet, with every place now drawn put somewhere in it or let go; rough and whole before any is finished. Acceptance: each
+      place has 4,000 squares to walk on or more; the chapel, kitchens and the like are parts of them; the city proper is come to from the
+      castle on foot and has one great ward that is walked
+    Status: open (1 Jan)
+    When: M22-beta, World
+
+  @OR-14424 @P1 @requirement
+  Scenario: Every walked place has a budget that is printed and held
+    Wanted: "overall budgets for spaces and how to bake things about the scene in" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-753)
+    How: one tool walks each place by a fixed path and prints its weight, its draws and triangles, what is alive in sight, the page's and the card's
+      time, and how long until it stands. Acceptance: a floor for each number, held by a ratchet; the largest place now drawn is inside it, and
+      what was baked to get there is told with before and after
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
+
+  @OR-14425 @P1 @requirement
+  Scenario: A place that one has left sleeps, half clear, and wakes at its threshold
+    Wanted: "swap active/realtime areas in and out as you enter/exit them for certain important thresholds" | the owner, 1 January (asks/2027-01-01-a-village-walked-with-companions.md; DR-753)
+    How: Acceptance: over a threshold the place behind is drawn from a picture at half strength, with nothing in it reckoned; the one ahead is awake
+      before the foot is down, with no frame over 33 ms; whoever was there is found, on coming back, where their day would have put them
+    Status: open (1 Jan)
+    When: M22-beta, Instruments
 
   @OR-14216 @P2 @requirement
   Scenario: A hall shows by its stones where people have gone, what has burned and what is wet

@@ -7097,3 +7097,39 @@ The owner, 1 January: "integration with the menagerie, a labyrinth, a statuary e
 - **It comes before the harbour,** and after the stairs, whose faults are seen here first.
 
 [The ask](architecture/mission-22/beta/asks/2027-01-01-the-gardens-made-striking.md); [the design](design/2027-01-01-the-palace-and-its-gardens.md). Adds to: DR-736, DR-747, DR-738. Rows: OR-14365, OR-14417, OR-14418.
+
+### DR-752 · A life begins in a village that is walked, companions are met there, and one plays whoever's portrait is pressed · 2027-01-01 · active
+The owner, 1 January: "starts in a village, you wander the map, you gain companions, you can control them/switch to them by their portraits ... and -- that's sort of it. We just see how well the map can sustain the
+actual game". The lead's calls, which can be taken back:
+
+- **The village is Wending Cross.** It is written already, in one world with the city: a green by a brook, a stone bridge, a pump, the Wheatsheaf, a chapel and Cobbet's shop, with players on the green whose wagon is
+  chained to a post. Its west road goes over the march to Pentrice and Dun Rierdan, and is walked too.
+- **The company stands down the right side,** a portrait for each. A press on one, or its number, and one is that person: the view goes over to them, and the rest follow, or stay where they were told to.
+- **Each is somebody in the life,** with their own things, skills and opinions: what one asks or tries is asked and tried by whoever is played. The explorer keeps nothing of it but where each stands.
+- **Nothing else is added to the page.** What one then finds missing on the map is what is built next, and is written down as it is found.
+- **Whoever one was decides where one begins:** the highborn in Dun Rierdan, most others at Wending Cross.
+
+Trade-off: Dun Rierdan was to be walked first (DR-731). It stays open by its door, and the village comes first because it is small enough to be finished.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-731, DR-693. Rows: OR-14420, OR-14421, OR-14422.
+
+### DR-753 · A walked place is great or it is a part of a great one; each has a budget, and only the one that is stood in is awake · 2027-01-01 · active
+The owner, 1 January: "we need more areas as large as the main ones, not these little tiny side rooms"; "overall budgets for spaces and how to bake things"; "the 'deactivated' zones could go half-transparent".
+Measured that day: the hall of the tree has some 27,800 squares to walk on, the King's Court 201 and its terrace 80. The lead's calls, which can be taken back:
+
+- **No place of its own under some 4,000 squares.** What is smaller is a room within a greater place, come to without a load. The castle is planned again as five or six great places, and the King's Court is the first.
+- **Each place has a budget before it is drawn:** what it weighs to fetch, what is drawn in a frame, how many people, fires and waters are alive in sight, and how soon it stands there when one comes in.
+- **What does not move is baked:** light, shade, far walls, leaves and the like are painted into the ground or the stone once. What moves is paid for in the frame, and is where the eye goes.
+- **A place sleeps when one leaves it.** Its people stop, its fires and water hold still, and it is drawn from a picture, half clear, until one is over the threshold again. Its neighbour is fetched as one nears the door.
+- **The room that is won is kept:** the page's share of a frame is 8 ms (DR-744), and a place that is over it is not finished.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-738, DR-744, DR-736. Rows: OR-14393, OR-14423, OR-14424, OR-14425.
+
+### DR-754 · The same places are seen from behind the shoulder and from the eye, as an experiment · 2027-01-01 · active
+The owner, 1 January: "a simple attempt at a 3-d explorer point of view". The lead's calls, which can be taken back:
+
+- **One record, seen by another eye:** the same solids and lights, with no second world made for it. It is tried where the whole place is solid already, and the village is built solid from the start.
+- **One key goes into it and out again.** What is found wanting from there is listed: ceilings, far walls, the sky.
+- **It is kept if it makes one want to stay,** and is dropped otherwise.
+
+[The ask](architecture/mission-22/beta/asks/2027-01-01-a-village-walked-with-companions.md). Adds to: DR-724, DR-692. Row: OR-14337.
