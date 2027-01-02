@@ -12,7 +12,8 @@ export interface Saying { you?: Standing; offers?: Offered; taken: readonly stri
 interface Ways { walk: boolean; fan: boolean; things: boolean; arms: boolean }
 // What can be asked of the run by its words: one of the spells, another run, what whoever plays wears and carries, and
 // the way out, where there is somewhere that it leads.
-interface Asks { level: HallLevel; takes(which: number): void; begins(): void; opens(): unknown; leaves?(): void }
+interface Asks { level: HallLevel; takes(which: number, into?: number): void; begins(): void; opens(): unknown;
+  leaves?(): void }
 
 // The words over the hall (OR-14055). While it is played they are hit points, level and time and nothing else; at a
 // level at which one is learned, the spells to choose from; what a thing does, for a moment, once it has been picked
@@ -46,12 +47,12 @@ export class HallWords {
   key(code: string): void {
     const which = Number(code.replace(/^(Digit|Numpad)/, '')) - 1;
     // No number is a key of the hall's, so none of them was meant for it (DR-744).
-    if (this.laid === 'cards' && which >= 0) { this.asks.takes(which); }
+    if (this.laid === 'cards' && which >= 0) { this.asks.level.press(which); }
     if (this.laid === 'end' && /Enter$/.test(code)) { this.begins(); }
   }
   private get early(): boolean { return performance.now() - this.since < HallWords.waits[this.laid]; }
   // Not by a press that was meant for the hall.
-  takes(which: number): void { if (!this.early) { this.asks.takes(which); } }
+  takes(which: number, into?: number): void { if (!this.early) { this.asks.takes(which, into); } }
   private begins(): void { if (!this.early) { this.asks.begins(); } }
   static time(tick: number): string {
     const all = Math.floor(tick / HallClock.ticks);
@@ -94,8 +95,7 @@ export class HallWords {
     [this.laid, this.since] = [laid, performance.now()];
     this.told.hidden = laid === 'none';
     this.told.dataset.laid = laid;
-    this.told.toggleAttribute('data-charm', !!how.offers?.charm);
-    if (laid === 'cards') { this.told.replaceChildren(...this.asks.level.lays(how.offers!)); } else {
+    if (laid === 'cards') { this.told.replaceChildren(this.asks.level.lays()); } else {
       this.asks.level.away();
     }
     if (laid === 'end') { this.told.replaceChildren(...this.end(how)); }

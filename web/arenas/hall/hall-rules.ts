@@ -3,7 +3,7 @@ import { HallClock } from '../../../src/survival/hall-clock';
 import type { Kept } from '../../../src/survival/hall-kept';
 import type { Calling, Hand, Place, Standing } from '../../../src/survival/hall-types';
 import type { Floor } from './hall-room';
-import type { Film, Said, Told, Trod } from './hall-told';
+import type { FilmAsked, Said, Told, Trod } from './hall-told';
 
 // The worker as the page needs it: what is told to one, and what is heard of it.
 export interface Far { postMessage(told: Told): void; terminate?(): void;
@@ -52,12 +52,16 @@ export class HallRules {
   private said({ data }: MessageEvent<Said>): void {
     if ('ready' in data) { this.you = data.ready; return; }
     if (!this.you) { return; }
-    if ('film' in data) { this.filmed?.(data.film, data.n); return; }
+    if ('film' in data) { this.filmed?.(data); return; }
+    if ('level' in data) { this.offered?.(data); return; }
     if ('pack' in data) { this.you = data.you; this.packed?.(data); return; }
     this.heard.push(data);
   }
   // Who shows the film of one of the things that a level offers.
-  filmed?: (film: Film, n: number) => void;
+  filmed?: (said: Extract<Said, { film: unknown }>) => void;
+  films(film: FilmAsked): void { this.far?.postMessage({ film }); }
+  // Who shows what a level offers, among their things.
+  offered?: (said: Extract<Said, { level: unknown }>) => void;
   // What is asked of the things of whoever plays, or only to be shown them, while nobody goes anywhere; and who hears
   // how they are after it.
   packed?: (said: Extract<Said, { pack: unknown }>) => void;

@@ -3326,7 +3326,7 @@
     "test/build-told.test.ts": 700,
     "test/hall-places.test.ts": 500,
     "test/hall-line.test.ts": 300,
-    "test/hall-films.test.ts": 3200,
+    "test/hall-films.test.ts": 9800,
     "test/hall-films-browser.test.ts": 340
   }
 }

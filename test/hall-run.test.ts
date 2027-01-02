@@ -89,12 +89,11 @@ describe('a run in the hall', () => {
   test('at a level a charm is to be had, and then a spell of the books, and all stands still until one is chosen', () => {
     const run = levelled(), { fight, offers } = run, { tick, foes } = fight, were = foes.map(f => f.at);
     expect([run.level, fight.player.fighter.maxHp]).toEqual([2, run.pack.creature.base.maxHp]);
-    expect([offers!.charm, offers!.spells]).toEqual(['fork', []]);
+    expect([new Set(offers!.slots!.map(s => s.charm)).size, offers!.spells]).toEqual([3, []]);
     for (let i = 0; i < 60; i++) { expect(run.on([5, 5])).toEqual([]); }
     expect([fight.tick, fight.foes.map(f => f.at)]).toEqual([tick, were]);
-    expect(run.on([5, 5], { takes: 9 })).toEqual([]);
-    const aura = offers!.slots!.findIndex(s => s.slot === 'aura');
-    expect(run.on([5, 5], { takes: aura })).toEqual([{ kind: 'charmed', charm: 'fork', slot: 'aura', tick }]);
+    expect(run.on([5, 5], { takes: 99 })).toEqual([]);
+    expect(run.on([5, 5], { takes: 0 })).toEqual([{ kind: 'charmed', ...offers!.slots![0]!, tick } as Receipt]);
     const own = run as unknown as { got: number; rises(): void };
     own.got = run.needs;
     own.rises();
@@ -105,7 +104,7 @@ describe('a run in the hall', () => {
     expect([run.offers, run.pack.sockets.some(k => k.spell === spell)]).toEqual([undefined, true]);
     expect(run.pack.creature.state.learnedAbilities).toContain(spell);
     run.on([5, 5]);
-    expect([fight.tick, [...fight.slots.standing.keys()]]).toEqual([tick + 1, ['aura:fork', spell]]);
+    expect([fight.tick, [...fight.slots.standing.keys()]]).toEqual([tick + 1, [spell]]);
   });
   test('a level has whoever plays a hundredth of their first pace quicker, and no spell of the second circle before the third', () => {
     const { self, run } = ((): { self: HallSelf; run: HallRun } => {
@@ -139,10 +138,13 @@ describe('a run in the hall', () => {
     expect([HallRules.bleeds(deep.you), told(deep) > 0]).toEqual([true, true]);
   });
   test('who only stands is down in a minute and a half, not in a quarter of one, and the run is then over', () => {
-    for (const key of ['run-0', 'run-1']) {
-      const { run, all } = played('stands', key, r => r.fight.tick >= 90 * HallClock.ticks);
-      // Who only stands still falls, by a blow or of the wound that one left.
-      expect([run.over, run.fight.tick > 15 * HallClock.ticks]).toEqual([true, true]);
+    // One in five has a ward at the first choice that bears a crowd of shooters for longer.
+    const runs = Array.from({ length: 6 }, (_, n) => played('stands', `run-${n}`, r => r.fight.tick >= 90 * HallClock.ticks));
+    const down = runs.filter(({ run }) => run.over);
+    expect(down.length).toBeGreaterThanOrEqual(4);
+    // Who only stands still falls, by a blow or of the wound that one left.
+    for (const { run, all } of down.slice(0, 2)) {
+      expect(run.fight.tick).toBeGreaterThan(15 * HallClock.ticks);
       expect(all.filter(r => r.kind === 'ends')).toMatchObject([{ by: expect.stringMatching(/^(blow|wound)$/),
         who: expect.stringMatching(/^[a-z]+-/) }]);
       expect(run.standing).toMatchObject({ hp: 0, tick: run.fight.tick });

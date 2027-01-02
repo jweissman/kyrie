@@ -51,7 +51,7 @@ class Near implements Far {
   private run?: HallRun;
   postMessage(said: Told): void {
     if ('key' in said) { this.run = new HallRun(said.key, ground, floor); this.says({ ready: this.run.standing }); return; }
-    if ('pack' in said) { return; }
+    if (!('trod' in said)) { return; }
     const run = this.run!, receipts = said.trod.flatMap(({ at, ...hand }) => run.on(at, hand));
     this.says({ receipts, you: run.standing, rats: Float32Array.from(run.fight.foes.flatMap(HallRats.telling)) });
   }
@@ -63,7 +63,8 @@ test('the blow of a bolt is seen as the bolt comes there, and of a volley one is
   for (let i = 0; i < 3000 && !play.over; i++) {
     const turn = i / 50;
     play.on(16, { asked: [], heading: [Math.cos(turn), Math.sin(turn)] });
-    if (play.offers) { play.takes(0); }
+    // Of the charms one that leaves every missile to strike whom it meets, and nobody beside them.
+    if (play.offers) { play.takes(Math.max(0, play.offers.slots?.findIndex(s => s.charm === 'fork') ?? 0)); }
     for (const blow of play.blows.all.filter(b => !seen.has(b.id))) {
       seen.add(blow.id);
       expect(blow.hard).toBeWithin(0.001, 1.001);
