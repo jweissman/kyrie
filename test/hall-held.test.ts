@@ -34,7 +34,7 @@ describe('what stands in the five slots', () => {
       expect(told(run)[0]!.many).toBe(first! > 1 ? `${first!} at once` : 'One at a time');
       const signed = run.fight.on([0, 0], { signs: [1, 0] });
       expect(signed.flatMap(r => r.kind === 'soars' ? r.bolts : [])).toHaveLength(Math.min(all.length, signature.many));
-      expect(told(run).at(-1)!.many).toStartWith(`Up to ${signature.many}`);
+      expect(told(run).at(-1)!.many).toBe(`Up to ${signature.many}`);
     }
   });
   test('there is a row for each, and one that has nothing is told to be empty', () => {

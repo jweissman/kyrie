@@ -13,7 +13,7 @@ import type { HallWork } from '../survival/hall-work';
 import { DrawnEmblems } from './drawn-emblems';
 import { EmblemCategories } from './emblem-categories';
 import { MechanicsText } from './mechanics-text';
-import { PackSpells, type Volley } from './pack-spells';
+import { PackSpells } from './pack-spells';
 import type { PackDid, PackJoin } from './pack-work';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
@@ -55,8 +55,9 @@ export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: 
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
-  // What the signature is at the level that they are.
-  private get volley(): Volley {
+  // How many missiles the signature has at the most, at the level that they are, and how many of the spell's each of
+  // them is worth.
+  private get volley(): { many: number; times: number } {
     const { base: { level } } = this.pack.creature;
     return { many: HallSignature.many(level), times: HallCast.missiles(level) };
   }
@@ -80,7 +81,7 @@ export class PackTelling {
   }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack, this.volley, this.work), set = pack.sockets.map(s => s.charm);
+    const spells = new PackSpells(pack, this.work), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: PackTelling.called[id], ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
     cells: this.cells(), ...spells.told,

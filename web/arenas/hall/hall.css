@@ -60,6 +60,8 @@ body:has(.hall-things:not([hidden])) :is(.hall-words, .hall-lights, .arena-away)
   border-top: 1px solid var(--accent-line); }
 .arenas .hall-again { align-self: flex-start; margin: 10px 0 0 -14px; color: var(--ivory); font-size: 17px; }
 @media (max-width: 819px) {
+  /* The heading of the cards is where the hit points are told; one is not laid over the other. */
+  .hall-words:has(.hall-card) > :is(.hall-line, .hall-life) { visibility: hidden; }
   .hall-ways { left: 16px; right: 16px; display: grid; grid-template-columns: 1fr 1fr; }
   .hall-things .pack-page { padding-top: 124px; }
   .hall-told[data-laid="cards"] { display: flex; flex-direction: column; gap: 8px; box-sizing: border-box;
