@@ -15,7 +15,7 @@ export class HallAura {
   told(r: Happening): void {
     if (r.kind !== 'answers') { return; }
     this.went = 0;
-    this.all.push({ key: `answer/${++this.many}`, on: r.on, from: { at: [r.from[0], r.from[1]], up: 0.75 },
+    this.all.push({ key: `answer/${++this.many}`, on: r.on, with: r.ability, from: { at: [r.from[0], r.from[1]], up: 0.75 },
       to: { at: [r.at[0], r.at[1]], up: HallTaken.meets(r.on).up }, since: 0 });
   }
   on(ms: number): void {
@@ -23,12 +23,13 @@ export class HallAura {
     for (const one of this.all) { one.since += ms / 1000; }
     this.all = this.all.filter(a => a.since < Aura.lasts);
   }
-  // at: where whoever plays is; about: whether there is such a spell about them.
-  shown(at: Point, about: boolean, rats: HallRats, still: boolean): Shown {
+  // at: where whoever plays is; about: the spell that is about them, where there is one.
+  shown(at: Point, about: string | undefined, rats: HallRats, still: boolean): Shown {
     const { t, went } = this, answers = this.all.map(one => {
       const now = rats.stands(one.on), to = now ? { ...one.to, at: now } : one.to;
       return Aura.answers({ ...one, to, since: still ? 0.13 : one.since });
     });
-    return FireParts.all([FireParts.nothing, ...answers, ...about ? [Aura.waits({ at, t, went }, still)] : []]);
+    const waits = about ? [Aura.waits({ with: about, at, t, went }, still)] : [];
+    return FireParts.all([FireParts.nothing, ...answers, ...waits]);
   }
 }
