@@ -105,6 +105,18 @@ export class HallFilm {
     answers: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6], [6.4, 0.4]], across: 13, lasts: 3 },
     'answers chain': { goes: 0, foes: [[1, 0.3], ...this.ahead, ...this.round(9), ...this.round(11)], slow: 0.2,
       across: 17, lasts: 9 },
+    // A ward takes as much as it throws back only from many; and a web is seen for as long as it has to burn.
+    'force_shield echo': { goes: 0, foes: [...this.round(1.6), ...this.round(2.4), ...this.round(3.2)], kind: 'goblin',
+      across: 11, lasts: 5 },
+    'invulnerability echo': { goes: 0, foes: [[4.4, -1.3], [4.8, 1.2], [-4.5, 0.3], [-4.9, -1.2]], kind: 'adept',
+      across: 13, lasts: 5.4 },
+    'protection_from_arrows echo': { goes: 0, foes: [[4.6, -1.2], [5, 1], [-4.8, 0.5], [-4.4, -1.3]], kind: 'archer',
+      across: 13, lasts: 4.4 },
+    'web echo': { goes: 0.5, foes: this.behind, slow: 0.6, across: 17, lasts: 5 },
+    'web return': { goes: 0.3, foes: [...this.behind, [-4.6, 3.2], [-8.8, 3.6], [-9.6, -2.4], [-5.6, -3.4]], slow: 0.3, across: 16,
+      lasts: 2.6 },
+    'answers echo': { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6], [6.4, 0.4]], across: 13, lasts: 5 },
+    'trails echo': { goes: 1.2, foes: [...this.near, ...this.sides, [-3.4, 0.4]], across: 15, lasts: 5 },
     trails: { goes: 2.2, foes: [...this.near, ...this.sides, [-3.4, 0.4]], across: 15, lasts: 3.6 },
     thorns: { goes: 0, foes: [...this.near, [-3.4, 0.4], [-3.8, -0.6]], lasts: 2.6 },
     'thorns more': { goes: 0, foes: [...this.round(2.4), ...this.round(5)], lasts: 3.2 },
@@ -266,10 +278,11 @@ export class HallFilm {
         : { slot: 'signature', grafts: [], twice: true };
   }
   // All that can be seen in it at a tick, of which so much came: what happens somewhere, and not past the edge of the
-  // picture; a blow that is turned; and the panes and the likenesses that stand there.
+  // picture; a blow that is turned; a web that burns; and the panes and the likenesses that stand there.
   seen(receipts: readonly Receipt[]): Seen[] {
     const { standing: { panes = [], likenesses = [] } } = this;
-    return [...receipts.filter(r => r.kind === 'turned' || ('at' in r && this.within(r.at))),
+    return [...receipts.filter(r => r.kind === 'turned' || ('at' in r && this.within(r.at))
+      || (r.kind === 'frays' && this.within(r.from))),
       ...panes.map(() => ({ kind: 'pane' })),
       ...likenesses.filter(l => this.within(l.at)).map(() => ({ kind: 'likeness' }))];
   }

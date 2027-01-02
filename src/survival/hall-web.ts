@@ -1,3 +1,4 @@
+import type { Cast } from '../rules/charms';
 import { HallAim } from './hall-aim';
 import { HallClock } from './hall-clock';
 import { HallRested } from './hall-rested';
@@ -5,13 +6,17 @@ import { HallSpace } from './hall-space';
 import type { Around, Stands } from './hall-standing';
 import type { Body, Place } from './hall-types';
 
-// One web: its number; where the middle of it is; until which tick it stays; and whoever is in it.
-interface Spun { id: number; at: Place; far: number; until: number; held: Set<string> }
+// One web: its number; where the middle of it is; until which tick it stays, and from which it burns, if it does by
+// itself; and whoever is in it.
+interface Spun { id: number; at: Place; far: number; until: number; burns?: number; held: Set<string> }
 
 // Web in a slot: spun behind whoever plays as they go, or toward the nearest while they stand, and it stays there. It
 // holds whoever fails to spring clear of it, and slows all others, whoever plays among them; and fire burns it, and
 // them in it. answering: it is spun as somebody strikes whoever plays, over where the blow came from, and not
 // before; trails: small ones are left all along their way (DR-758).
+//
+// One that is forked is two lesser ones, the second over whoever the first is not; one that returns draws all who are
+// near along the floor into it, as it is spun; and one with an echo takes fire a little after, by itself.
 export class HallWeb extends HallRested implements Stands {
   readonly ability = 'web';
   // The books' twenty feet about its middle, in squares.
@@ -25,15 +30,22 @@ export class HallWeb extends HallRested implements Stands {
   private static readonly trail = { far: 1.6, off: 0.4, least: 0, lasts: 7, every: 1.6, near: 7 } as const;
   // How much of its pace one keeps who has sprung clear, and is in it still.
   private static readonly slow = 0.5;
+  // lesser: how large each of two is, as part of one; reach: how far off the second is thrown. draws: how far past its
+  // edge it draws them in from. burns: after how many seconds it takes fire.
+  private static readonly grafts = { lesser: 0.7, reach: 12, draws: 3, burns: 2.5 } as const;
   all: Spun[] = [];
   private many = 0;
-  constructor(private readonly around: Around, private readonly trails = false) { super(); }
+  constructor(private readonly around: Around, private readonly cast: Cast, private readonly trails = false) {
+    super();
+  }
   private in({ at, far }: Pick<Spun, 'at' | 'far'>, body: Body): boolean {
     return HallSpace.far(body.at, at) <= far && this.around.ground.clear(at, body.at);
   }
   on(tick: number): void {
     const { around, around: { player } } = this;
-    for (const web of this.all) { if (tick >= web.until) { this.goes(web); } }
+    for (const web of this.all) {
+      if (tick >= web.until) { this.goes(web); } else if (tick >= (web.burns ?? Infinity)) { around.fire(web.at, 0); }
+    }
     if (this.due(tick)) { this.spins(tick); }
     player.slow = this.all.some(web => this.in(web, player)) ? HallWeb.slow : undefined;
     for (const foe of around.foes()) { foe.slow = undefined; }
@@ -53,7 +65,9 @@ export class HallWeb extends HallRested implements Stands {
   }
   private spins(tick: number): void {
     const { around, around: { player: { at: own }, ground }, by, trails } = this, [x, y] = own;
-    const { far, off, lasts, every, least } = { ...HallWeb.is, ...by && HallWeb.answer, ...trails && HallWeb.trail };
+    const is = { ...HallWeb.is, ...by && HallWeb.answer, ...trails && HallWeb.trail };
+    const { off, every, least } = is;
+    const far = is.far * (this.two ? HallWeb.grafts.lesser : 1);
     const [dx, dy] = by ? HallSpace.way(own, by.at) : around.back();
     const free = around.foes().filter(f => f.slow === undefined);
     const all = (by || trails ? [off] : [off, (off + HallWeb.is.near) / 2, HallWeb.is.near]).map(edge => {
@@ -66,10 +80,25 @@ export class HallWeb extends HallRested implements Stands {
     if (many < least) { return; }
     if (trails && (this.all.some(w => HallSpace.far(w.at, at) < far * 1.5)
       || !around.foes().some(f => HallSpace.far(f.at, own) < HallWeb.trail.near))) { return; }
-    const web = { id: ++this.many, at, far, until: tick + lasts * HallClock.ticks, held: new Set<string>() };
     this.gone(tick, every);
+    this.hung(tick, at, { far, lasts: is.lasts });
+    const other = this.two && new HallAim(around).thickest(free.filter(f => HallSpace.far(f.at, at) > far
+      && HallSpace.far(f.at, own) <= HallWeb.grafts.reach && ground.clear(own, f.at)), far);
+    if (other) { this.hung(tick, ground.stood(other.at, 0.3), { far, lasts: is.lasts }); }
+  }
+  private get two(): boolean { return this.cast.many > 1 && !this.trails; }
+  private hung(tick: number, at: Place, { far, lasts }: { far: number; lasts: number }): void {
+    const { around, cast: { again, path } } = this, { ticks } = HallClock, { burns, draws } = HallWeb.grafts;
+    const web: Spun = { id: ++this.many, at, far, until: tick + lasts * ticks, held: new Set<string>(),
+      ...again && { burns: tick + burns * ticks } };
     this.all.push(web);
     around.say({ kind: 'spins', web: web.id, at, far, lasts });
+    if (path !== 'returns') { return; }
+    for (const foe of around.foes()) {
+      const gap = HallSpace.far(foe.at, at);
+      if (gap < 1 || gap > far + draws || !around.ground.clear(at, foe.at)) { continue; }
+      around.slips(foe, HallSpace.way(foe.at, at), gap - 0.5);
+    }
   }
   private goes(web: Spun, from?: Place): void {
     for (const foe of this.around.foes()) { if (web.held.has(foe.fighter.id)) { HallWeb.free(foe); } }

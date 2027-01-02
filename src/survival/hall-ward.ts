@@ -18,8 +18,9 @@ export class HallWard implements Stands {
   // rests where it has let go of what it took; closes: how much further to either side it covers for each.
   private static readonly is = { stands: 1.6, rests: 5, covers: 1.35, fed: 0.3, most: 6, soon: 2,
     closes: 0.15 } as const;
-  // Of what it lets go: how far, in squares; how many squares past its edge it throws whoever it meets; how many blows
-  // it is at the least, and how many of them are the whole of one on each; and how many fill it, and it goes at once.
+  // Of what it lets go: how far, in squares; how many squares past its edge it throws whoever it meets; after how many
+  // blows at the least another stands up the sooner, and one that returns lets go at all; and how many of them are the
+  // whole of one on each, and how many fill it, and it goes at once.
   private static readonly out = { far: 4, back: 2, least: 3, whole: 6, full: 10 } as const;
   // Of a blow that goes back: how near to whoever struck it it still falls on others; and how far those are thrown, and
   // whoever struck.
@@ -101,13 +102,13 @@ export class HallWard implements Stands {
       around.gives(by, foe, { when: `back:${tick}:${by.fighter.id}`, force, from: at, back: foe === by ? own : far });
     }
   }
-  // All that it took goes out again at once, all round, on whoever is near; whether it did, after which it is not so
+  // All that it took goes out again at once, all round, on whoever is near; whether that was so much that it is not so
   // long before there is another.
   private lets(): boolean {
     const { around, around: { player: { at }, ground }, worst, tick } = this;
     const { far, back, least, whole } = HallWard.out;
     const blows = this.took.reduce((a, b) => a + b, 0);
-    if (!this.cast.again || !worst || blows < least) { return false; }
+    if (!this.cast.again || !worst || (this.cast.path === 'returns' && blows < least)) { return false; }
     around.say({ kind: 'gives', at, far, blows });
     for (const foe of around.foes()) {
       const off = HallSpace.far(at, foe.at);
@@ -115,7 +116,7 @@ export class HallWard implements Stands {
       around.gives(worst, foe, { when: `out:${tick}`, force: Math.min(1, blows / whole), from: at,
         back: Math.max(0, far - off) + back });
     }
-    return true;
+    return blows >= least;
   }
   get shown(): readonly number[] { return this.panes; }
   ends(): void { this.falls(); }

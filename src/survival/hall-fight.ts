@@ -334,7 +334,7 @@ export class HallFight {
   // What is shot and stops in the air is a blow all the same to the rules, which take it from what the ward has left: a
   // spear with half of its force, as more would come through.
   private hangs(by: Body, from: Place, to: Place): Place | undefined {
-    const { player } = this, at = HallRules.up(player.fighter) ? this.slots.hangs(from, to) : undefined;
+    const { player } = this, at = HallRules.up(player.fighter) ? this.slots.hangs(from, to, by.kind === 'captain' ? undefined : by) : undefined;
     if (at) {
       this.rules.does(by.fighter, this.rules.weaker('melee', by.kind === 'captain' ? 0.5 : 1), player.fighter.id, this.tick);
       this.told({ with: 'melee', way: HallSpace.way(by.at, player.at) });

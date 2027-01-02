@@ -83,7 +83,7 @@ export class HallShooters implements Mind {
       const { ability, by: whose } = shot, from = shot.at;
       const by = Math.min(shot.left, HallShooters.of[shot.by.kind!]!.pace / HallClock.ticks);
       const at: Place = [from[0] + shot.way[0] * by, from[1] + shot.way[1] * by];
-      const dies = ability && kept({ ability, by: whose.at, from, to: at });
+      const dies = ability && kept({ ability, by: whose.at, from, to: at, who: whose });
       if (dies) {
         shot.left = 0;
         say({ kind: 'dies', stone: shot.id, ability, from: whose.at, at: dies });

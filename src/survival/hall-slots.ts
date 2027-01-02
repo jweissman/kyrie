@@ -79,9 +79,9 @@ export class HallSlots {
       case 'missile': return new HallArrow(id, around, cast);
       case 'cone': return new HallFlames(id, around, cast);
       case 'servant': return new HallSphere(id, around, cast, goes === 'rolls');
-      case 'field': return new HallWeb(around, goes === 'trails');
-      case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around)
-        : id === 'protection_from_arrows' ? new HallArrows(id, around) : new HallWard(id, around, cast);
+      case 'field': return new HallWeb(around, cast, goes === 'trails');
+      case 'ward': return id === 'invulnerability' ? new HallGlobe(id, around, cast)
+        : id === 'protection_from_arrows' ? new HallArrows(id, around, cast) : new HallWard(id, around, cast);
       case 'ball': return slot === 'primary' ? new HallEmbers(id, around, cast) : new HallFireball(id, around, cast);
       default: return new HallWard(id, around, cast);
     }
@@ -172,7 +172,8 @@ export class HallSlots {
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.
   stops(spell: Passing): Place | undefined { return this.of(HallGlobe)?.stops(spell); }
   // Where what is shot stops in the air, if there is a ward that stops it.
-  hangs(from: Place, to: Place): Place | undefined { return this.of(HallArrows)?.hangs(from, to); }
+  // by: whose it is, if it can go back to them.
+  hangs(from: Place, to: Place, by?: Body): Place | undefined { return this.of(HallArrows)?.hangs(from, to, by); }
   // Whoever casts besides whoever plays, and all who look like them.
   get doubles(): readonly Likeness[] { return this.double.all; }
   // And those who cast a missile at a time and nothing else.

@@ -1,8 +1,10 @@
 import { Conditions } from '../ports/conditions';
+import type { Cast } from '../rules/charms';
 import { Content } from '../content';
 import { HallClock } from './hall-clock';
 import { HallRested } from './hall-rested';
 import { HallSpace } from './hall-space';
+import { HallReturned } from './hall-returned';
 import type { Around, Passing, Stands } from './hall-standing';
 import type { Place } from './hall-types';
 
@@ -14,8 +16,11 @@ export class HallGlobe extends HallRested implements Stands {
   static readonly is = { far: 2, rests: 8 } as const;
   private readonly lays: string;
   private up = false;
-  constructor(readonly ability: string, private readonly around: Around) {
+  private readonly returned: HallReturned;
+  private tick = 0;
+  constructor(readonly ability: string, private readonly around: Around, cast: Cast) {
     super();
+    this.returned = new HallReturned(around, cast);
     const laid = Content.abilities.find(a => a.id === ability)?.effects.find(e => e.kind === 'apply');
     if (laid?.kind !== 'apply') { throw new Error(`${ability} lays nothing on whoever casts it`); }
     this.lays = laid.status;
@@ -23,6 +28,8 @@ export class HallGlobe extends HallRested implements Stands {
   private get stands(): boolean { return this.around.player.fighter.statuses.some(s => s.id === this.lays); }
   on(tick: number): void {
     const { around, stands } = this;
+    this.tick = tick;
+    this.returned.on(tick);
     if (this.up && !stands) { this.up = false; this.gone(tick, HallGlobe.is.rests); }
     if (this.up || stands || !this.due(tick)) { return; }
     around.self(this.ability, String(tick));
@@ -32,12 +39,14 @@ export class HallGlobe extends HallRested implements Stands {
   }
   // Where a spell dies that goes from one place to another, if whoever cast it (by) stands outside, and it is one of
   // those that are stopped.
-  stops({ ability, by, from, to }: Passing): Place | undefined {
+  stops({ ability, by, from, to, who }: Passing): Place | undefined {
     const { around: { player: { at } }, lays } = this, { far } = HallGlobe.is;
     const level = Content.abilities.find(a => a.id === ability)?.spell?.level, most = Conditions.of(lays)?.stopsSpell;
     if (!this.stands || level === undefined || typeof most !== 'number' || level > most) { return undefined; }
     if (HallSpace.far(by, at) <= far || HallSpace.past(from, to, at) > far) { return undefined; }
-    return HallSpace.round(from, to, [at, far]);
+    const ends = HallSpace.round(from, to, [at, far]);
+    this.returned.takes(ends, this.tick, { by: who, ability });
+    return ends;
   }
   ends(): void {
     const { fighter } = this.around.player;
