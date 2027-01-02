@@ -12,10 +12,11 @@ import { HallImages } from './hall-images';
 import { HallLessons } from './hall-lessons';
 import { HallRays } from './hall-rays';
 import { HallShatter } from './hall-shatter';
+import { HallSkins } from './hall-skins';
 import { HallSphere } from './hall-sphere';
 import type { Around, Passing, Stands, Target } from './hall-standing';
 import { HallStroke } from './hall-stroke';
-import type { Body, Likeness, Place, Rolling, SpellId } from './hall-types';
+import type { Body, Likeness, Place, Rolling, Skins, SpellId } from './hall-types';
 import { HallWard } from './hall-ward';
 import { HallWeb } from './hall-web';
 
@@ -113,11 +114,11 @@ export class HallSlots {
     if (of) { decoys?.steps(tick, of); }
   }
   // The signature has been let go, from a place.
-  // What an echo alone makes of it is that everything one has goes off again with it.
   signed(at: Place, tick: number): void {
     if (this.has('signature', 'fork')) { this.double.signed(at, tick); }
-    if (this.has('signature', 'echo')) { for (const one of this.standing.values()) { one.again?.(tick); } }
   }
+  // What its sphere is clothed in, and how it goes.
+  get skins(): Skins { return HallSkins.of(this.standing.keys(), this.held.slots?.signature); }
   // Whether a ward takes a blow that somebody strikes.
   turns(by: Body): boolean { return !!this.of(HallWard)?.turns(by); }
   // Where a spell of somebody's dies on its way, if there is a globe to stop it.

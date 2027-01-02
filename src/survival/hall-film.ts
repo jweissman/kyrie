@@ -84,8 +84,8 @@ export class HallFilm {
       return { ...foe, pace: foe.pace * slow };
     });
     const many = HallCast.missiles(level), cast = Charms.cast('missile', spell === 'magic_missile' ? grafts : []);
-    this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature, times: many,
-      many: HallSignature.many(level) },
+    this.fight = new HallFight('film', HallFilm.open, you, { foes, signature: { ...first.signature,
+      ...HallSignature.grown(level, many) },
       slots: missile ? [{ ...first.slot, many, cast }] : [], armed: !!arm });
     this.fight.arms?.holds(arms);
     this.fight.level = level;
@@ -98,8 +98,8 @@ export class HallFilm {
     grafts?: Record<string, CharmName[]>; start: Place },
     n: number): HallFilm | undefined {
     const subjects: Subject[] = masteries ? masteries.map(m => this.mastered(m))
-      : charm ? slots.map(({ slot, spell }) => spell
-      ? { slot, spell, grafts: [...grafts[spell] ?? [], charm] } : { slot, grafts: [], alone: charm })
+      : charm ? slots.map(({ slot, spell, charm: own = charm }) => spell
+      ? { slot, spell, grafts: [...grafts[spell] ?? [], own] } : { slot, grafts: [], alone: own })
       : spells.map(one => ({ slot: 'area', ...HallArts.is(one)
         ? { arms: again.includes(one) ? [one, one] : [one] } : { spell: one }, grafts: [] }));
     const subject = subjects[n];

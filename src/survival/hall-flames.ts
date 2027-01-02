@@ -45,7 +45,6 @@ export class HallFlames implements Stands {
     return HallFlames.lasts * (1 + this.cast.again) + this.cast.stays / 2;
   }
   private get feeds(): boolean { return this.pace < 1; }
-  again(tick: number): void { this.ready = tick; }
   // Each way that they go out, where they are held one way.
   private ways([x, y]: Place): { way: Place; turned: number }[] {
     return Charms.turns(this.cast, false).map(turned => {

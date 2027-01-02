@@ -7,10 +7,11 @@ import { Spellcasting } from '../rules/spellcasting';
 import { HallCast } from '../survival/hall-cast';
 import { HallPack, type Made, type Reading, type Readings } from '../survival/hall-pack';
 import { HallSignature } from '../survival/hall-signature';
+import { HallSkins } from '../survival/hall-skins';
 import { DrawnEmblems } from './drawn-emblems';
 import { EmblemCategories } from './emblem-categories';
 import { MechanicsText } from './mechanics-text';
-import { PackSpells, type Volley } from './pack-spells';
+import { PackSpells, type Sphered } from './pack-spells';
 import { Words } from './words';
 import { WornSlots } from './worn-slots';
 import { WearTold } from './wear-told';
@@ -45,10 +46,11 @@ export type PackAsked = { wears: string; off?: string; at?: string } | { doffs: 
 export class PackTelling {
   // Which cell each thing worn was in: of two rings, one stays on its hand as the other comes off.
   private readonly was = new Map<string, string>();
-  // What the signature is at the level that they are.
-  private get volley(): Volley {
-    const { base: { level } } = this.pack.creature;
-    return { many: HallSignature.many(level), times: HallCast.missiles(level) };
+  // What the sphere of the signature is at the level that they are, and with the spells and the charm that they have.
+  private get sphere(): Sphered {
+    const { creature: { base: { level }, state: { charms } }, sockets } = this.pack;
+    const skins = HallSkins.of(sockets.flatMap(s => s.spell ?? []), charms?.slots?.signature);
+    return { times: HallSignature.grown(level, HallCast.missiles(level)).times, stacked: HallSkins.says(skins) };
   }
   constructor(readonly pack: HallPack) {}
   // What it asked done, by the game's own acts: why not, where it could not be.
@@ -69,7 +71,7 @@ export class PackTelling {
   }
   get told(): PackTold {
     const { pack } = this, now = pack.readings, { made } = pack;
-    const spells = new PackSpells(pack, this.volley), set = pack.sockets.map(s => s.charm);
+    const spells = new PackSpells(pack, this.sphere), set = pack.sockets.map(s => s.charm);
     return { numbers: HallPack.all.map(id => ({ id, label: this.called(id), ...this.figure(id, now),
       made: this.made(id, now, made[id]) })),
     cells: this.cells(), spells: spells.told,
@@ -113,8 +115,8 @@ export class PackTelling {
     if (id === 'pace') { return { value: `${PackTelling.number(now.pace)}%`, note: 'of an ordinary run' }; }
     const { name, kind } = this.pack.armed ? this.held : PackTelling.signature(), bolt = this.bolt(now.harm);
     if (this.pack.armed) { return { value: bolt, note: `${name}, ${kind}` }; }
-    const { many, times } = this.volley;
-    return { value: times > 1 ? `${times} × ${bolt}` : bolt, note: `${name}, ${kind}, on each of up to ${many}` };
+    const { times } = this.sphere;
+    return { value: times > 1 ? `${times} × ${bolt}` : bolt, note: `${name}, ${kind}, to all it passes` };
   }
   private static number(n: number): string { return `${Math.round(n * 100) / 100}`; }
   private static signed(n: number): string { return n < 0 ? `−${this.number(-n)}` : `+${this.number(n)}`; }

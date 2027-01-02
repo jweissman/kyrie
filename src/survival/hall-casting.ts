@@ -21,7 +21,6 @@ export abstract class HallCasting implements Stands {
   protected moves(_tick: number): void { /* Nothing, of a spell that is over as it goes off. */ }
   // How many ticks until it can go off again.
   rests(tick: number): number { return Math.max(0, this.ready - tick); }
-  again(tick: number): void { this.ready = tick; }
   on(tick: number): void {
     const { cast: { when, again, force } } = this, { ticks } = HallClock;
     this.moves(tick);

@@ -16,16 +16,14 @@ const bitten = (harm: number): Harms => ({ kind: 'harms', who: 'you', by: 'rat-1
   had: 10, most: 10, kills: false });
 const signed = (feel: HallFeel): void => { feel.told({ kind: 'signs', at: [9, 5] }, [5, 5]); };
 
-test('the ring let go pushes the view back from where it went, holds the foes three frames, and goes out over the floor', () => {
+test('the signature let go pushes the view back from where it went, and holds the foes three frames', () => {
   const feel = felt(signed), [x, y] = feel.pushes(false);
   expect([x < -5, Math.abs(y)]).toEqual([true, 0]);
   expect(feel.held).toBe(true);
-  const wide = [feel.rings([5, 5], false)[0]!.wide];
   feel.on(100);
-  wide.push(feel.rings([5, 5], false)[0]!.wide);
-  expect([wide[1]! > wide[0]! + 1, feel.held]).toEqual([true, false]);
-  feel.on(500);
-  expect([feel.pushes(false), feel.rings([5, 5], false), feel.marks([5, 5])]).toEqual([[0, 0], [], []]);
+  expect(feel.held).toBe(false);
+  feel.on(600);
+  expect([feel.pushes(false), feel.marks([5, 5])]).toEqual([[0, 0], []]);
 });
 test('a blow pushes the view the way that it went, the further the harder it was, and a wound does not', () => {
   const blows = new HallBlowsSeen();

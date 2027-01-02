@@ -117,7 +117,6 @@ export class HallWard implements Stands {
     }
     return true;
   }
-  again(tick: number): void { if (!this.panes.length) { this.ready = tick; } }
   get shown(): readonly number[] { return this.panes; }
   ends(): void { this.falls(); }
 }

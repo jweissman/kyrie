@@ -27,9 +27,9 @@ export interface Around { ground: Ground; player: Body; way(): Place; back(): Pl
   cold(on: Body): number; chills(on: Body, by: number): void; cracks(on: Body, how: Falls): void }
 // A spell that stands in a slot, and does what it does by itself. pace: how long it rests, as a part of what it would:
 // one in the first slot goes off far oftener. burns: fire has come to a place, so far about it.
-// ends: it stands there no more. again: it goes off now, however lately it did.
+// ends: it stands there no more.
 export interface Stands { readonly ability: string; pace?: number; on(tick: number): void;
-  burns?(at: Place, far: number): void; ends?(): void; again?(tick: number): void }
+  burns?(at: Place, far: number): void; ends?(): void }
 // A spell that goes from one place to another in a tick, and where whoever cast it stands.
 export interface Passing { ability: string; by: Place; from: Place; to: Place }
 // What arms ask of it besides (HallArms): a blow with what is in the hand, which the rules settle, as another act of

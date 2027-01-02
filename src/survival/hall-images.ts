@@ -26,7 +26,6 @@ export class HallImages implements Stands {
   get targets(): readonly Target[] {
     return this.all.map(({ id, at }) => ({ image: id, at, round: this.around.player.round }));
   }
-  again(tick: number): void { if (!this.many) { this.ready = tick; } }
   on(tick: number): void {
     if (this.many) { this.ready = tick + HallImages.is.rests * HallClock.ticks; } else if (tick >= this.ready) {
       this.stands(tick);

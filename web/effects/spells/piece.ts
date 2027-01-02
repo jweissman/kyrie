@@ -1,6 +1,6 @@
 import type { Box, Point } from '../effect-types';
 
-export type Drawn = 'flame' | 'roll' | 'fireBody' | 'fireFloor' | 'fireSpark' | 'forceDart' | 'forceTrail' | 'forceSplash'
+export type Drawn = 'flame' | 'roll' | 'nova' | 'fireBody' | 'fireFloor' | 'fireSpark' | 'forceDart' | 'forceTrail' | 'forceSplash'
   | 'bit' | 'fireJet' | 'fireClings' | 'webSilk' | 'webShade' | 'wardBody' | 'wardFleck' | 'wardThrown' | 'wardFacet'
   | 'globeBody' | 'globePane' | 'globeFleck' | 'ray' | 'mist' | 'pool' | 'steelCut';
 // One thing that is drawn of a spell, by plain values (DR-717). of: which program draws it. at: where on the floor it
